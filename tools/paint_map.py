@@ -10,7 +10,9 @@ Outputs dist/terrain.png  (indexed colour terrain, no trees)
         dist/info.png     (R = owner index + 1, 0 = water; G = water depth px; B = inland distance px)
         build/art.json    (tree/rock placements and the prop sprite atlas, embedded by build.py)
 """
-import json, numpy as np
+import json, gc, numpy as np, resource, time, sys
+_t0 = time.time()
+def mem(tag): print(f'[{time.time()-_t0:6.1f}s] {tag}: peak {resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/1e6:.2f} GB', flush=True)
 from scipy import ndimage as ndi
 from PIL import Image
 
@@ -19,7 +21,7 @@ B = json.load(open('build/biomes.json'))
 D = json.load(open('data/cuisine_data.json'))
 rd = lambda k: np.fromfile(f'build/fine_{k}.bin', np.uint8).reshape(H, W)
 L = rd('L').astype(bool); O = rd('O').astype(np.int32); Z = rd('Z')
-yy, xx = np.mgrid[0:H, 0:W]
+yy, xx = np.mgrid[0:H, 0:W].astype(np.int32)
 
 def hx(c): c = c.lstrip('#'); return np.array([int(c[i:i+2], 16) for i in (0, 2, 4)], np.uint8)
 def hsh(a, b, s=0):
@@ -30,17 +32,18 @@ def smooth_noise(scale, seed):
     """Low-frequency value noise, bilinear on a coarse lattice: smooth, never speckled."""
     gw, gh = W // scale + 3, H // scale + 3
     g = hsh(*np.mgrid[0:gh, 0:gw][::-1], seed)
-    return ndi.map_coordinates(g, [yy / scale, xx / scale], order=3, mode='nearest')
+    return ndi.map_coordinates(g.astype(np.float32), [yy / np.float32(scale), xx / np.float32(scale)], order=3, mode='nearest', output=np.float32)
 def disk(r): y, x = np.ogrid[-r:r+1, -r:r+1]; return x*x + y*y <= r*r + r
 def drop_small(mask, n):
     lab, k = ndi.label(mask); sz = ndi.sum(mask, lab, range(1, k+1))
     keep = np.zeros(k+1, bool); keep[1:] = sz >= n; return keep[lab]
 
+mem('land shape')
 # ---------------------------------------------------------------- land shape
 lat = np.array([v if v is not None else 0 for v in B['lat']], float)
 wave = (smooth_noise(60, 3)[0] - .5) * 18 + 70          # wavy Arctic edge instead of a hard cut
 L &= ~(yy < wave[None, :].astype(int))
-L = ndi.gaussian_filter(L.astype(np.float32), 1.8) > .5      # smooth the coastline at this resolution
+L = ndi.gaussian_filter(L.astype(np.float32), 2.2) > .5      # smooth the coastline at this resolution
 L = ndi.binary_opening(L, disk(1)); L = ndi.binary_closing(L, disk(1))
 L_raw = L.copy()
 FS = F['FS']; K2 = (2 / FS) ** 2                         # size thresholds were tuned at FS=2
@@ -59,6 +62,7 @@ for pts in P['seeds'].values():
 lab, k = ndi.label(L_raw); keep = np.unique(lab[seed & L_raw]); keep = keep[keep > 0]
 L |= np.isin(lab, keep) & ~L & ndi.binary_dilation(np.isin(lab, keep), disk(1))
 
+mem('owners')
 # ---------------------------------------------------------------- owners
 ids = F['ids']; NC = len(ids); idx = {c: i for i, c in enumerate(ids)}
 valid = (O >= 1) & (O <= NC)
@@ -76,17 +80,20 @@ for k in range(NC):                                     # absorb patches fully e
         u = np.unique(nb)
         if len(u) == 1: own[m] = u[0]
 
+del O, valid, iy, ix; gc.collect()
+mem('distances')
 # ---------------------------------------------------------------- distances
-dw = ndi.distance_transform_edt(~L)                     # water: distance to land
-dl = ndi.distance_transform_edt(L)                      # land: distance to water
+dw = ndi.distance_transform_edt(~L).astype(np.float32)                     # water: distance to land
+dl = ndi.distance_transform_edt(L).astype(np.float32)                      # land: distance to water
 
+mem('biomes')
 # ---------------------------------------------------------------- biomes
 # 0 temperate 1 savanna 2 tropical 3 desert 4 highland 5 taiga 6 tundra 7 ice
 wx = (smooth_noise(90, 11) - .5) * 70 + (smooth_noise(30, 13) - .5) * 18; wy = (smooth_noise(90, 12) - .5) * 70 + (smooth_noise(30, 14) - .5) * 18
 Zw = ndi.map_coordinates(Z, [np.clip(yy + wy, 0, H-1), np.clip(xx + wx, 0, W-1)], order=0)
 zmap = np.array([0, 1, 2, 3, 4, 7], np.uint8)
 bio = zmap[Zw]
-latp = lat[yy] + (smooth_noise(50, 21) - .5) * 4
+latp = lat.astype(np.float32)[yy] + (smooth_noise(50, 21) - .5) * 4
 cold = (bio != 3) & (bio != 7)
 bio[cold & (latp > 55)] = 5
 bio[cold & (latp > 66)] = 6
@@ -112,12 +119,14 @@ PAL = {  # base, light, dark, outline, tuft
 SAND, SAND2, WETSAND = hx('#f6dc96'), hx('#e8c880'), hx('#e2c27e')
 ROCK = {'earth': [(196, 138, 88), (160, 106, 66), (120, 80, 52)],          # the cliff colours the earlier map used
         'stone': [(186, 184, 176), (150, 148, 142), (112, 110, 106)]}
-WD = [(44, 108, 176), (52, 124, 192), (64, 146, 208), (86, 178, 222), (112, 204, 228), (150, 222, 232)]   # deep -> shallow
-FOAM = (214, 244, 250)
+WD = [(28, 92, 184), (34, 112, 206), (40, 140, 224), (58, 176, 236), (92, 210, 240), (146, 230, 244)]   # deep -> shallow
+FOAM = (218, 248, 252)
 
 img = np.zeros((H, W, 3), np.uint8)
 def paint(mask, col): img[mask] = hx(col) if isinstance(col, str) else col
 
+del wx, wy, Zw, latp; gc.collect()
+mem('water: wide smooth depth bands')
 # ---------------------------------------------------------------- water: wide smooth depth bands, pale surf band at the shore
 dws = ndi.gaussian_filter(np.minimum(dw, 120).astype(np.float32), 2.5) * FS            # world units from land
 dws = dws + np.where(dws > 30, (smooth_noise(30, 31) - .5) * 34, 0)
@@ -126,7 +135,22 @@ lvl = np.zeros((H, W), np.uint8) + 6
 for i, edge in enumerate(bands[::-1]):                                               # 18 -> 5, 32 -> 4, ...
     lvl[dws >= edge] = 5 - i
 img[~L] = np.array(WD + [FOAM], np.uint8)[np.clip(lvl, 0, 6)][~L]
+# designed wave marks across open water (light crest over a darker trough), on a staggered 14x10 grid
+WAVE = [[".llll.", "d....d"], ["lll.", "...d"], [".lll", "d..."]]
+wy_, wx_ = np.mgrid[0:H // 10 + 1, 0:W // 14 + 1]
+wh = hsh(wx_, wy_, 201)
+for mi, mot in enumerate(WAVE):
+    sel_t = (wh >= mi * .14) & (wh < (mi + 1) * .14)
+    for r_, row in enumerate(mot):
+        for c_, ch in enumerate(row):
+            if ch == '.': continue
+            ty = wy_[sel_t] * 10 + 3 + r_; tx = wx_[sel_t] * 14 + (wy_[sel_t] % 2) * 7 + 2 + c_
+            ok = (ty < H) & (tx < W); ty, tx = ty[ok], tx[ok]
+            m = ~L[ty, tx] & (lvl[ty, tx] <= 4); ty, tx = ty[m], tx[m]
+            col = img[ty, tx].astype(np.float32)
+            img[ty, tx] = np.clip(col * 1.13 + 14, 0, 255).astype(np.uint8) if ch == 'l' else (col * .9).astype(np.uint8)
 
+mem('cliffs under every coast that ')
 # ---------------------------------------------------------------- cliffs under every coast that faces down the screen
 CR = 6                                                                               # cliff height px: 3 bands x 2 rows
 up = np.full((H, W), 99, np.int16); cur = np.full(W, 99, np.int16)
@@ -159,9 +183,18 @@ for kind, msk in (('earth', ~cold), ('stone', cold)):
         if r == 0: col *= .72                                                         # shade under the grass lip
         img[sel] = col.astype(np.uint8)
 # shadow on the water at the cliff foot
-foot = (~L) & ~cliffany & ~gap & (up > CR) & (up <= CR + 4)
-img[foot] = (img[foot] * .82).astype(np.uint8)
+shore = (~L) & ~cliffany & ~gap & (dw <= 3.0)                      # sand at water level along every coast
+under = (~L) & ~cliffany & ~gap & (up > CR) & (up <= CR + 3)          # and at the foot of every cliff
+sandw = shore | under
+img[sandw] = SAND
+img[sandw & ((dw > 2.0) | (under & (up == CR + 3)))] = WETSAND
+img[sandw & ((xx + 2 * (yy // 4)) % 9 == 0) & (yy % 4 == 1) & (dw <= 2.0)] = SAND2
+foot = under & (up == CR + 1)
+img[foot] = (img[foot] * .8).astype(np.uint8)                           # cliff shadow on the sand
+wfoot = (~L) & ~cliffany & ~gap & ~sandw & (up > CR + 3) & (up <= CR + 5)
+img[wfoot] = (img[wfoot] * .86).astype(np.uint8)
 
+mem('land')
 # ---------------------------------------------------------------- land
 below = np.full((H, W), 99, np.int16); cur = np.full(W, 99, np.int16)
 for j in range(H - 1, -1, -1):
@@ -170,7 +203,7 @@ lipmask = L & (below <= 1)                                  # last land row over
 over_cliff = np.zeros_like(L)                                  # land within 8 rows straight above a cliff top
 for r in range(1, 9): over_cliff |= np.roll(cliff == 0, -r, axis=0)
 over_cliff = ndi.binary_dilation(over_cliff, np.ones((1, 3), bool))
-beach = L & (dl <= 4.6) & (below > 4) & (bio != 7) & ~over_cliff
+beach = np.zeros_like(L)                                        # beaches now sit at water level (see shore above)
 patch = smooth_noise(30, 41) + (smooth_noise(12, 43) - .5) * .35
 meadow = L & (patch > .62); meadow = ndi.binary_opening(meadow, disk(2)); meadow = drop_small(meadow, 60)
 dirt = L & (smooth_noise(16, 51) > .935) & (dl > 12) & np.isin(bio, [1, 4])
@@ -203,7 +236,7 @@ peb = dirt & ~rim & ((xx % 7 == 3) & (yy % 6 == 2)) & (hsh(xx // 7, yy // 6, 5) 
 img[peb] = DIRT[2]; img[np.roll(peb, 1, axis=1) & dirt & ~rim] = DIRT[1]
 
 # biome transitions: the greener side gets a 1px outline
-rank = np.array([4, 2, 5, 0, 1, 6, 3, 3])
+rank = np.array([4, 2, 5, 0, 1, 6, 3, 3], np.int8)
 rk = rank[bio]
 for dy, dx in ((0, 1), (1, 0), (0, -1), (-1, 0)):
     nb = np.roll(np.roll(rk, -dy, 0), -dx, 1); nbl = np.roll(np.roll(L, -dy, 0), -dx, 1)
@@ -231,7 +264,9 @@ def motifs(MOT, TG, frac, seed, mask, colfn):
     hv = hsh(gx, gy, seed); step = frac / len(MOT)
     for mi, mot in enumerate(MOT):
         sel_tiles = (hv >= mi * step) & (hv < (mi + 1) * step)
-        ox, oy = 1 + (mi * 3) % max(1, TG - 6), 1 + (mi * 5) % max(1, TG - 5)
+        mw, mh = max(len(r_) for r_ in mot), len(mot)
+        ox = (hsh(gx[sel_tiles], gy[sel_tiles], seed + 2) * max(1, TG - mw)).astype(int)   # each tile places its motif anywhere inside
+        oy = (hsh(gx[sel_tiles], gy[sel_tiles], seed + 3) * max(1, TG - mh)).astype(int)
         cidx = (hsh(gx[sel_tiles], gy[sel_tiles], seed + 1) * 97).astype(int)
         for r, row in enumerate(mot):
             for c, ch in enumerate(row):
@@ -266,6 +301,8 @@ motifs(FLOW, 7, .5, 9, fl_ok & meadow, flower_col)
 motifs(FLOW, 13, .14, 19, fl_ok & ~meadow, flower_col)
 motifs([["p"], [".p", "p."]], 11, .12, 29, inner & np.isin(bio, [1, 6]), lambda ch, ty, tx, ci: np.array([hx('#fff3b0'), hx('#e8e0ff')])[ci % 2])
 
+del rk, patch, dws; gc.collect()
+mem('water decorations (baked, desi')
 # ---------------------------------------------------------------- water decorations (baked, designed)
 def sprite(rows, pal):
     h, w = len(rows), max(len(r) for r in rows)
@@ -283,6 +320,7 @@ def stamp(spr, x, y):
     h, w = spr.shape[:2]; x0, y0 = x - w // 2, y - h // 2
     if x0 < 0 or y0 < 0 or x0 + w >= W or y0 + h >= H: return
     m = spr[..., 3] > 0; img[y0:y0+h, x0:x0+w][m] = spr[..., :3][m]
+SHAD = sprite(["..ssss..", ".ssssss.", "ssssssss", ".ssssss.", "..ssss.."], {'s': '#0a2c55'})
 def stampb(spr, x, y, a):
     """blend a stamp into the water: a = how much of the object shows through"""
     h, w = spr.shape[:2]; x0, y0 = x - w // 2, y - h // 2
@@ -299,7 +337,7 @@ CORAL = [sprite(["p..p.", "pp.p.", ".ppp.", "..p.."], {'p': '#ff7f8f'}), sprite(
 ROCKF = sprite(["..ffff..", ".foooof.", "fohhllof", "ollllmmo", "ommmmddo", ".oddddo."],
                {'o': '#3d4a55', 'h': '#e3e8ea', 'l': '#b9c2c7', 'm': '#8f9aa1', 'd': '#6b767d', 'f': '#e8fbff'})
 reg_of = {c['id']: c['region'] for c in D['cuisines']}
-_, (niy, nix) = ndi.distance_transform_edt(own < 0, return_indices=True)
+_, (niy4, nix4) = ndi.distance_transform_edt(own[::4, ::4] < 0, return_indices=True)
 TROP = ('southeast_asia', 'oceania', 'south_asia', 'africa', 'americas')
 floats = []
 G2 = 16; py_, px_ = np.mgrid[0:H // G2, 0:W // G2]
@@ -308,20 +346,23 @@ pick = hsh(px_, py_, 63); pk2 = hsh(px_, py_, 64)
 for y, x, p_, q in zip(cy.ravel(), cx.ravel(), pick.ravel(), pk2.ravel()):
     if L[y, x] or cliffany[y, x]: continue
     d = dw[y, x] * FS / 2                                       # distance to land in old (FS=2) pixels
-    oy_, ox_ = niy[y, x], nix[y, x]; o = own[oy_, ox_]; bb = bio[oy_, ox_]
+    oy_, ox_ = niy4[y // 4, x // 4] * 4, nix4[y // 4, x // 4] * 4; o = own[oy_, ox_]; bb = bio[oy_, ox_]
     rg = reg_of.get(ids[o] if o >= 0 else '', '')
     v = int(q * 97)
-    if d > 70: 
-        if p_ < .004: floats.append([int(x), int(y), ['barrel0', 'crate0'][v % 2]])
+    if d > 70:
+        if p_ < .006: floats.append([int(x), int(y), ['barrel0', 'crate0', 'log0', 'drift0'][v % 4]])
+        elif d < 140 and p_ < .05: stampb(WEED[v % 2], x, y, .35)
+        elif d < 160 and p_ < .09: stampb(UROCK[v % 2], x, y, .3)
         continue
     if 6 <= d <= 16 and p_ < .05: stamp(ROCKF, x, y)
-    elif 3 <= d <= 9 and p_ > .9 and bb in (0, 2) and rg in ('east_asia', 'southeast_asia', 'south_asia'): stamp(LILY, x, y)
+    elif 4 <= d <= 10 and p_ > .9 and bb in (0, 2) and rg in ('east_asia', 'southeast_asia', 'south_asia'): stampb(SHAD, x + 1, y + 4, .3); stamp(LILY, x, y)
     elif 2.5 <= d <= 5 and p_ > .94 and bb in (0, 5): stamp(REED, x, y)
     elif 5 <= d <= 30 and p_ < .26 and rg in TROP and bb in (0, 1, 2): stampb(CORAL[v % 3], x, y, .55)
     elif 5 <= d <= 45 and p_ < .3: stampb(WEED[v % 2], x, y, .6)
     elif 8 <= d <= 60 and p_ < .4: stampb(UROCK[v % 2], x, y, .5)
-    elif 10 <= d <= 50 and p_ > .985: floats.append([int(x), int(y), ['log0', 'log1', 'drift0', 'buoy0'][v % 4]])
+    elif 10 <= d <= 60 and p_ > .975: floats.append([int(x), int(y), ['log0', 'log1', 'drift0', 'buoy0'][v % 4]])
 
+mem('props: placements only (blitte')
 # ---------------------------------------------------------------- props: placements only (blitted at runtime)
 # groves from smooth noise (so open land stays open), one candidate per 12px cell, sorted back to front
 NV = {'baobab': 3, 'birch': 3}
@@ -361,8 +402,12 @@ for y, x, bb, rg, rr, v, lt, md, k in zip(jy[ok], jx[ok], b[ok], reg[ok], r[ok],
     if t: cand.append([int(x), int(y), t + str(int(v * NV.get(t, 4))), int(k)])
 cand.sort(key=lambda c: c[1])
 
+for _n in ('up', 'dn', 'below', 'cl', 'above_bio', 'over_cliff', 'shore', 'under', 'sandw', 'GREEN', 'tall', 'fl_ok', 'forest', 'niy4', 'nix4'):
+    globals().pop(_n, None)
+gc.collect()
+mem('outputs')
 # ---------------------------------------------------------------- outputs
-pal_img = Image.fromarray(img).quantize(colors=255, method=Image.Quantize.MAXCOVERAGE, dither=Image.Dither.NONE)
+pal_img = Image.fromarray(img).quantize(colors=255, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE)
 pal_img.save('dist/terrain.png', optimize=True)
 info = np.zeros((H, W, 3), np.uint8)
 info[..., 0] = np.where(own >= 0, own + 1, 0)
@@ -370,5 +415,7 @@ info[..., 1] = np.clip(np.where(L, 0, dw), 0, 255).astype(np.uint8)
 info[..., 2] = np.clip(np.where(L, dl, 0), 0, 255).astype(np.uint8)
 info[..., 1][cliffany] = 255                               # cliffs count as solid, never sea
 Image.fromarray(info).save('dist/info.png', optimize=True)
-json.dump({'W': W, 'H': H, 'FS': F['FS'], 'ids': ids, 'props': cand, 'floats': floats}, open('build/art.json', 'w'))
-print('terrain', W, H, 'props', len(cand), 'floats', len(floats))
+by_, bx_ = np.nonzero(meadow[::23, ::23] & inner[::23, ::23] & np.isin(bio[::23, ::23], [0, 2, 5]))
+bugs = [[int(x) * 23, int(y) * 23] for y, x in zip(by_, bx_) if hsh(np.array([x]), np.array([y]), 301)[0] < .5]
+json.dump({'W': W, 'H': H, 'FS': F['FS'], 'ids': ids, 'props': cand, 'floats': floats, 'bugs': bugs}, open('build/art.json', 'w'))
+print('terrain', W, H, 'props', len(cand), 'floats', len(floats), 'bugs', len(bugs))

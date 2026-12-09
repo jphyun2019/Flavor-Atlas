@@ -72,6 +72,9 @@ def leafy(s, region, ramp, rnd, kind='broad', step=None, skip=0., light=(-.55, -
     Every clump: mid body, shaded lower-right crescent, 1px dark underside line, bright upper-left rim,
     a 2px glint. Tone (which three ramp steps) comes from the clump's position: upper-left is lit."""
     R = [hx(c) for c in ramp]
+    mg = int(math.ceil(r[1])) + 2                                   # keep every clump and its outline on the canvas
+    yy_, xx_ = np.mgrid[0:s.h, 0:s.w]
+    region = region & (yy_ >= mg) & (xx_ >= mg) & (xx_ <= s.w - 1 - mg)
     ys, xs = np.nonzero(region)
     if not len(ys): return
     y0, y1, x0, x1 = ys.min(), ys.max(), xs.min(), xs.max()
@@ -190,15 +193,16 @@ G_CYP = ['#122a1c', '#1c3d26', '#28552f', '#36703a', '#55904a', '#86b865']
 def broadleaf(seed, ramp, bark='oak', w=36, h=46, kind='broad', cherry=False, vines=0):
     rnd = random.Random(seed); s = Cv(w, h)
     cx = w / 2 + rnd.uniform(-1, 1); base = h - 4
-    shadow(s, cx + 2, base, w * .4, 4.2)
-    ch = h * rnd.uniform(.56, .64)                     # canopy height
-    top = 3; cyc = top + ch * .48
-    rx = w / 2 - 1.5
-    parts = [(cx, cyc, rx * rnd.uniform(.86, 1.0), ch * .5)]
+    shadow(s, cx + 2, base, w * .36, 4.2)
+    mg = 7 if kind == 'big' else 6
+    ch = h * rnd.uniform(.54, .6)                      # canopy height
+    cyc = mg + ch * .6
+    rx = (w / 2 - mg) / 1.12
+    parts = [(cx, cyc, rx * rnd.uniform(.9, 1.0), ch * .5)]
     for _ in range(rnd.randint(3, 5)):
-        a = rnd.uniform(-math.pi, 0); r = rnd.uniform(.35, .6)
-        parts.append((cx + math.cos(a) * rx * r, cyc + math.sin(a) * ch * .38, rx * rnd.uniform(.42, .6), ch * rnd.uniform(.3, .42)))
-    parts.append((cx + rnd.uniform(-3, 3), cyc + ch * .16, rx * .8, ch * .3))
+        a = rnd.uniform(-math.pi * .9, -math.pi * .1); r = rnd.uniform(.3, .5)
+        parts.append((cx + math.cos(a) * rx * r, cyc + math.sin(a) * ch * .26, rx * rnd.uniform(.45, .6), ch * rnd.uniform(.26, .33)))
+    parts.append((cx + rnd.uniform(-2, 2), cyc + ch * .14, rx * .82, ch * .3))
     region = ellipse_mask(w, h, parts)
     cb = int(np.nonzero(region.any(1))[0].max())
     lean = rnd.uniform(-1.6, 1.6)
@@ -227,8 +231,8 @@ def broadleaf(seed, ramp, bark='oak', w=36, h=46, kind='broad', cherry=False, vi
 def olive(seed, w=32, h=34):
     rnd = random.Random(seed); s = Cv(w, h); cx = w / 2; base = h - 4
     shadow(s, cx + 1, base, w * .4, 3.6)
-    parts = [(cx + rnd.uniform(-8, -5), 11 + rnd.uniform(-1, 1), 7, 5.5), (cx + rnd.uniform(5, 8), 10 + rnd.uniform(-1, 1), 7.5, 5.5),
-             (cx + rnd.uniform(-2, 2), 7, 7, 5), (cx, 14, 9, 4)]
+    parts = [(cx + rnd.uniform(-6.5, -4.5), 13 + rnd.uniform(-1, 1), 6, 4.8), (cx + rnd.uniform(4.5, 6.5), 12 + rnd.uniform(-1, 1), 6.2, 4.8),
+             (cx + rnd.uniform(-2, 2), 10, 6, 4.5), (cx, 16, 8, 3.6)]
     region = ellipse_mask(w, h, parts)
     cb = int(np.nonzero(region.any(1))[0].max())
     P = [hx(c) for c in BARK['olive']]
@@ -256,7 +260,7 @@ def pine(seed, snow=False, w=28, h=50):
     for i in range(n):
         t0 = topy + span * (i * .22) - (1 if i else 0)
         t1 = topy + span * (.34 + i * .22)
-        hw = 4.5 + (w / 2 - 5.5) * (i + 1) / n
+        hw = 4 + (w / 2 - 7) * (i + 1) / n
         tiers.append((int(t0), int(min(boty, t1)), hw))
     occ = np.zeros((h, w), bool)
     for i, (t0, t1, hw) in reversed(list(enumerate(tiers))):
@@ -308,9 +312,9 @@ def cypress(seed, w=16, h=46):
     shadow(s, cx + 1, base, w * .5, 3)
     trunk(s, cx, base - 5, base, 3, 4, BARK['pine'], roots=0, streaks=False)
     y, x = np.mgrid[0:h, 0:w]
-    hh = base - 4; f = (y - 1) / hh
+    hh = base - 4; f = (y - 5) / (hh - 4)
     half = np.where(f < .55, 1 + 5.2 * np.sqrt(np.clip(f / .55, 0, 1)), 6.2 - 2.4 * ((f - .55) / .45) ** 2)
-    region = (y >= 1) & (y <= hh) & (np.abs(x + .5 - cx) <= half + rnd.uniform(-.4, .4))
+    region = (y >= 5) & (y <= hh) & (np.abs(x + .5 - cx) <= np.minimum(half, w / 2 - 5) + rnd.uniform(-.4, .4))
     leafy(s, region, G_CYP, rnd, kind='small', r=(2.3, 3.0), skip=.03, light=(-1.0, -.2))
     outline(s, sh(hx(G_CYP[0]), .8)); grass_base(s, cx, base, 3, rnd, n=[-3, 3])
     return s
@@ -361,7 +365,7 @@ def acacia(seed, w=44, h=34):
     rnd = random.Random(seed); s = Cv(w, h); cx = w / 2 + rnd.uniform(-2, 2); base = h - 4; P = [hx(c) for c in BARK['pine']]
     shadow(s, cx + 1, base, w * .36, 3.2)
     cy = 9 + rnd.uniform(-1, 1)
-    region = ellipse_mask(w, h, [(cx, cy, w * .44, 5), (cx - w * .18, cy + 1.5, w * .22, 4.2), (cx + w * .2, cy + 1, w * .2, 4.5), (cx, cy - 2, w * .26, 3.5)])
+    region = ellipse_mask(w, h, [(cx, cy, w * .36, 5), (cx - w * .18, cy + 1.5, w * .22, 4.2), (cx + w * .2, cy + 1, w * .2, 4.5), (cx, cy - 2, w * .26, 3.5)])
     cb = int(np.nonzero(region.any(1))[0].max())
     for y in range(cb - 2, base + 1):
         x = cx + (base - y) * .08
@@ -376,8 +380,8 @@ def acacia(seed, w=44, h=34):
 def baobab(seed, w=32, h=40):
     rnd = random.Random(seed); s = Cv(w, h); cx = w / 2; base = h - 4; P = BARK['baobab']
     shadow(s, cx + 2, base, w * .4, 3.6)
-    for y in range(11, base + 1):
-        t = (y - 11) / (base - 11); half = 3 + 5.5 * math.sin(min(1, t * 1.15) * math.pi * .62)
+    for y in range(16, base + 1):
+        t = (y - 16) / (base - 16); half = 3 + 5.5 * math.sin(min(1, t * 1.15) * math.pi * .62)
         for x in range(int(cx - half), int(cx + half)):
             f = (x - cx + half) / (2 * half)
             col = P[3] if f < .22 else P[2] if f < .65 else P[1]
@@ -385,8 +389,8 @@ def baobab(seed, w=32, h=40):
             s.px(x, y, col if isinstance(col, tuple) else hx(col))
     Q = [hx(c) for c in P]
     for k, (dx, L) in enumerate(((-1, 6), (1, 6), (-.4, 5), (.5, 4))):
-        for q in range(L): s.px(cx + dx * q * 1.2 + (k - 1.5), 11 - q * .9, Q[2]); s.px(cx + dx * q * 1.2 + (k - 1.5) + 1, 11 - q * .9, Q[1])
-    region = ellipse_mask(w, h, [(cx - 8, 5, 6, 3.2), (cx + 7, 4, 6.5, 3), (cx, 3, 5, 2.6)])
+        for q in range(L): s.px(cx + dx * q * 1.2 + (k - 1.5), 16 - q * .9, Q[2]); s.px(cx + dx * q * 1.2 + (k - 1.5) + 1, 16 - q * .9, Q[1])
+    region = ellipse_mask(w, h, [(cx - 7, 10, 6, 3.2), (cx + 6, 9, 6.5, 3), (cx, 8, 5, 2.6)])
     leafy(s, region, G_ACACIA, rnd, kind='small', r=(2.3, 3.0), skip=.08)
     outline(s, sh(hx(P[0]), .9)); grass_base(s, cx, base, 7, rnd, n=[-8, -5, 5, 8])
     return s
@@ -394,7 +398,7 @@ def baobab(seed, w=32, h=40):
 def birch(seed, w=24, h=46):
     rnd = random.Random(seed); s = Cv(w, h); cx = w / 2; base = h - 4
     shadow(s, cx + 2, base, w * .4, 3.4)
-    region = ellipse_mask(w, h, [(cx, 13, 8.5, 11), (cx - 4, 18, 6, 7), (cx + 4, 17, 6, 7)])
+    region = ellipse_mask(w, h, [(cx, 16, 7.5, 10), (cx - 4, 20, 5.5, 6.5), (cx + 4, 19, 5.5, 6.5)])
     P = [hx(c) for c in BARK['birch']]
     for y in range(8, base + 1):
         for u in range(3): s.px(cx - 1 + u, y, P[3] if u == 0 else P[2] if u == 1 else P[1])
@@ -408,7 +412,7 @@ def bamboo(seed, w=24, h=44):
     rnd = random.Random(seed); s = Cv(w, h); base = h - 4
     shadow(s, w / 2 + 1, base, w * .42, 3)
     G = [hx(c) for c in ['#2f5d22', '#4f8a33', '#78b44a', '#a6d468']]
-    stalks = sorted([(rnd.randint(3, 6), rnd.randint(2, 8)), (rnd.randint(9, 12), rnd.randint(0, 4)), (rnd.randint(15, 19), rnd.randint(4, 10))], key=lambda t: t[1])
+    stalks = sorted([(rnd.randint(3, 6) + 5, rnd.randint(2, 8)), (rnd.randint(9, 12) + 5, rnd.randint(0, 4)), (rnd.randint(15, 19) + 4, rnd.randint(4, 10))], key=lambda t: t[1])
     for (x0, top) in stalks:
         for y in range(top, base + 1):
             node = (y - top) % 7 == 6
@@ -487,23 +491,23 @@ def rock(seed, w=20, h=15, mossy=False):
 # ---------------------------------------------------------------- variants
 V = {}
 for i in range(4):
-    V[f'oak{i}'] = broadleaf(100 + i, G_OAK[i % 3], 'oak', w=30 + 2 * (i % 2), h=36 + 2 * (i // 2))
-    V[f'cherry{i}'] = broadleaf(200 + i, G_CHERRY, 'cherry', w=30, h=35 + i, cherry=True)
-    V[f'jungle{i}'] = broadleaf(300 + i, G_JUNGLE, 'oak', w=34, h=38, kind='big', vines=2 + i % 2)
-    V[f'olive{i}'] = olive(400 + i, w=28, h=30)
+    V[f'oak{i}'] = broadleaf(100 + i, G_OAK[i % 3], 'oak', w=40 + 2 * (i % 2), h=42 + 2 * (i // 2))
+    V[f'cherry{i}'] = broadleaf(200 + i, G_CHERRY, 'cherry', w=40, h=41 + i, cherry=True)
+    V[f'jungle{i}'] = broadleaf(300 + i, G_JUNGLE, 'oak', w=44, h=44, kind='big', vines=2 + i % 2)
+    V[f'olive{i}'] = olive(400 + i, w=34, h=32)
     V[f'pine{i}'] = pine(500 + i, w=24, h=38 + 2 * i)
     V[f'pine_snow{i}'] = pine(600 + i, True, w=24, h=36 + 2 * i)
-    V[f'cypress{i}'] = cypress(700 + i, w=14, h=34 + 2 * i)
-    V[f'palm{i}'] = palm(800 + i, w=40, h=40)
-    V[f'acacia{i}'] = acacia(900 + i, w=38, h=30)
-    V[f'bush{i}'] = bush(1000 + i, G_OAK[i % 3], berries=[None, '#e8344a', '#ffffff', '#ff8db0'][i])
-    V[f'shrub{i}'] = bush(1100 + i, G_DRY, w=16, h=13)
-    V[f'rock{i}'] = rock(1200 + i, mossy=i % 2 == 1)
+    V[f'cypress{i}'] = cypress(700 + i, w=18, h=34 + 2 * i)
+    V[f'palm{i}'] = palm(800 + i, w=56, h=40)
+    V[f'acacia{i}'] = acacia(900 + i, w=42, h=30)
+    V[f'bush{i}'] = bush(1000 + i, G_OAK[i % 3], w=24, h=18, berries=[None, '#e8344a', '#ffffff', '#ff8db0'][i])
+    V[f'shrub{i}'] = bush(1100 + i, G_DRY, w=20, h=15)
+    V[f'rock{i}'] = rock(1200 + i, w=24, h=16, mossy=i % 2 == 1)
     V[f'cactus{i}'] = cactus(1300 + i, h=30)
-    V[f'bamboo{i}'] = bamboo(1400 + i, w=22, h=38)
+    V[f'bamboo{i}'] = bamboo(1400 + i, w=34, h=38)
 for i in range(3):
-    V[f'baobab{i}'] = baobab(1500 + i, w=28, h=34)
-    V[f'birch{i}'] = birch(1600 + i, w=20, h=38)
+    V[f'baobab{i}'] = baobab(1500 + i, w=34, h=34)
+    V[f'birch{i}'] = birch(1600 + i, w=26, h=38)
 
 # ---------------------------------------------------------------- floating things (drawn by the runtime, bobbing)
 def ascii_sprite(rows, pal):
