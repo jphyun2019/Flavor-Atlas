@@ -426,9 +426,15 @@ function* composeSteps(){
  for(const[x,y,t,ow]of AR.props){const m=AR.meta[t];if(!m)continue;const[ax,ay,w,h,base]=m;
   if(DS.some(([dx,dy])=>Math.abs(dx-x)<w*.5+14&&y-dy>-12&&y-dy<h+10))continue;
   const hi=idmap[ow],mu=hi<0||mute[hi],x0=Math.round(x-w/2),y0=Math.round(y-base);
+  // ground colour under the tree: grass blades over the roots are drawn from it, and leaves lean toward it
+  const gp=(Math.min(FH-1,Math.round(y)+1)*FW+Math.max(0,Math.min(FW-1,Math.round(x))))*4,G0=d[gp],G1=d[gp+1],G2=d[gp+2];
   for(let v=0;v<h;v++){const Y=y0+v;if(Y<0||Y>=FH)continue;for(let u=0;u<w;u++){const X=x0+u;if(X<0||X>=FW)continue;const q=((ay+v)*AW+ax+u)*4,al=A[q+3];if(!al)continue;const p=(Y*FW+X)*4;
-   if(al<200){d[p]*=.78;d[p+1]*=.78;d[p+2]*=.8;continue}
+   if(al===128){d[p]*=.72;d[p+1]*=.72;d[p+2]*=.76;continue}
+   if(al===100){d[p]*=.86;d[p+1]*=.86;d[p+2]*=.88;continue}
+   if(al===40){d[p]=G0*.72;d[p+1]=G1*.74;d[p+2]=G2*.72;continue}
+   if(al===50){d[p]=Math.min(255,G0*1.12+10);d[p+1]=Math.min(255,G1*1.12+10);d[p+2]=Math.min(255,G2*1.06+6);continue}
    let r=A[q],g=A[q+1],b=A[q+2];if(mu){const l=r*.3+g*.59+b*.11;r=r*.38+(l*.92+24)*.62;g=g*.38+(l*.95+24)*.62;b=b*.38+(l*.86+20)*.62}
+   r+=(G0-r)*.08;g+=(G1-g)*.08;b+=(G2-b)*.08;
    d[p]=r;d[p+1]=g;d[p+2]=b}}
   if(++n%400===0)yield}
  LF.x.putImageData(out,0,0);landReady=true;

@@ -42,10 +42,11 @@ wave = (smooth_noise(60, 3)[0] - .5) * 18 + 70          # wavy Arctic edge inste
 L &= ~(yy < wave[None, :].astype(int))
 L = ndi.binary_opening(L, disk(1)); L = ndi.binary_closing(L, disk(1))
 L_raw = L.copy()
-L = drop_small(L, 90)                                   # islets too small to read
+FS = F['FS']; K2 = (2 / FS) ** 2                         # size thresholds were tuned at FS=2
+L = drop_small(L, int(90 * K2))                         # islets too small to read
 lakes = ~L; lab, k = ndi.label(lakes); sz = ndi.sum(lakes, lab, range(1, k+1))
 edge = np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))
-small = np.zeros(k+1, bool); small[1:] = sz < 600; small[edge] = False
+small = np.zeros(k+1, bool); small[1:] = sz < 600 * K2; small[edge] = False
 L |= small[lab]                                         # fill small lakes, keep the Caspian etc.
 L = ndi.binary_opening(L, disk(1))
 # but never drop an island a cuisine lives on (Hawaii, Trinidad, ...)
@@ -107,76 +108,65 @@ PAL = {  # base, light, dark, outline, tuft
  6: ['#a1b291', '#bdcbaa', '#86987b', '#67796b', '#7b8d73'],
  7: ['#e9f3f6', '#ffffff', '#cadee7', '#a5c0ce', '#bed4dd'],
 }
-SAND, SAND2, WETSAND = hx('#f1d696'), hx('#e2c27f'), hx('#d9b574')
-CLIFF = {'earth': ['#cd9a63', '#a87441', '#81552e', '#58371d'],
-         'sand': ['#e2aa6a', '#c6884c', '#9e6535', '#704423'],
-         'stone': ['#bdbbb2', '#9e9b93', '#7b7972', '#575550']}
-WATER = ['#2b6db6', '#3384c7', '#3d9dd8', '#58bbe5', '#8bdaec', '#e8fbff']
+SAND, SAND2, WETSAND = hx('#f6dc96'), hx('#e8c880'), hx('#e2c27e')
+ROCK = {'earth': [(196, 138, 88), (160, 106, 66), (120, 80, 52)],          # the cliff colours the earlier map used
+        'stone': [(186, 184, 176), (150, 148, 142), (112, 110, 106)]}
+WD = [(44, 108, 176), (52, 124, 192), (64, 146, 208), (86, 178, 222), (112, 204, 228), (150, 222, 232)]   # deep -> shallow
+FOAM = (214, 244, 250)
 
 img = np.zeros((H, W, 3), np.uint8)
 def paint(mask, col): img[mask] = hx(col) if isinstance(col, str) else col
 
-# ---------------------------------------------------------------- water bands
-dn = ndi.gaussian_filter(np.minimum(dw, 80).astype(np.float32), 3) + (smooth_noise(24, 31) - .5) * 6
-paint(~L, WATER[4])
-for col, lo in ((WATER[3], 5), (WATER[2], 11), (WATER[1], 22), (WATER[0], 40)):
-    paint((~L) & (dn > lo), col)
-paint((~L) & (dw <= 1.5), WATER[5])                       # 1px foam line hugging every shore
+# ---------------------------------------------------------------- water: wide smooth depth bands, pale surf band at the shore
+dws = ndi.gaussian_filter(np.minimum(dw, 120).astype(np.float32), 2.5) * FS            # world units from land
+dws = dws + np.where(dws > 30, (smooth_noise(30, 31) - .5) * 34, 0)
+bands = [170, 130, 88, 52, 26, 11]                                                   # band edges in world units
+lvl = np.zeros((H, W), np.uint8) + 6
+for i, edge in enumerate(bands[::-1]):                                               # 18 -> 5, 32 -> 4, ...
+    lvl[dws >= edge] = 5 - i
+img[~L] = np.array(WD + [FOAM], np.uint8)[np.clip(lvl, 0, 6)][~L]
 
-# ---------------------------------------------------------------- cliffs (south-facing coasts)
-below_land = np.zeros_like(L); below_land[1:] = L[:-1]
-sm = ndi.gaussian_filter(L.astype(np.float32), 4)
-gyy = ndi.sobel(sm, 0); gxx = ndi.sobel(sm, 1); mag = np.hypot(gxx, gyy) + 1e-6
-south = (-gyy / mag) > .62                                # coast faces down the screen
-top = (~L) & below_land & south
-top = ndi.binary_opening(top, np.ones((1, 4), bool))
-up = np.full((H, W), 99, np.int16)
-cur = np.full(W, 99, np.int16)
+# ---------------------------------------------------------------- cliffs under every coast that faces down the screen
+CR = 6                                                                               # cliff height px: 3 bands x 2 rows
+up = np.full((H, W), 99, np.int16); cur = np.full(W, 99, np.int16)
 for j in range(H):
     cur = np.where(L[j], 0, np.minimum(cur + 1, 99)); up[j] = cur
-CH = 7
+dn = np.full((H, W), 99, np.int16); cur = np.full(W, 99, np.int16)
+for j in range(H - 1, -1, -1):
+    cur = np.where(L[j], 0, np.minimum(cur + 1, 99)); dn[j] = cur
 cliff = np.zeros((H, W), np.int8) - 1
-for r in range(CH):
-    sel = np.roll(top, r, axis=0) & (up == r + 1) & (~L)
-    cliff[sel] = r
-# columns where land comes back within the cliff height are narrow channels: no cliff there
-back = np.zeros_like(L)
-for r in range(1, CH + 2): back |= np.roll(top, r, axis=0) & L
-bad = ndi.binary_dilation(back, np.ones((CH * 2 + 3, 1), bool))
-cliff[bad & (cliff >= 0)] = -1
-clifftype = np.full((H, W), 'earth', object)
-land_above_bio = np.zeros((H, W), np.uint8)
-for r in range(1, CH + 1):
-    sel = cliff == r - 1
-    src = np.roll(bio, r, axis=0)
-    land_above_bio[sel] = src[sel]
-TPL = ["0000000000",
-       "1112111121",
-       "1122111221",
-       "1221112211",
-       "2211122112",
-       "2222222222",
-       "3333333333"]
-TPL = np.array([[int(c) for c in row] for row in TPL])
-for kind, bset in (('earth', None), ('sand', [3, 1]), ('stone', [4, 6, 7])):
-    pal = np.array([hx(c) for c in CLIFF[kind]])
-    for r in range(CH):
-        sel = cliff == r
-        if bset is None: sel = sel & ~np.isin(land_above_bio, [3, 1, 4, 6, 7])
-        else: sel = sel & np.isin(land_above_bio, bset)
-        img[sel] = pal[TPL[r][xx[sel] % 10]]
+cand_c = (~L) & (up >= 1) & (up <= CR)
+gap = cand_c & (dn <= (CR - up + 1))                                                 # land again just below: a channel
+cl = np.where(cand_c & ~gap, up, 0)
+cliff[cl > 0] = (cl[cl > 0] - 1).astype(np.int8)
 cliffany = cliff >= 0
-under = np.zeros_like(L)                                   # water shadow + foam at cliff base
-for r in (1, 2):
-    under |= np.roll(cliff == CH - 1, r, axis=0)
-under &= ~L & ~cliffany
-paint(under & (np.roll(cliff == CH - 1, 1, axis=0)), WATER[5])
-shade = under & ~np.roll(cliff == CH - 1, 1, axis=0)
-img[shade] = (img[shade] * .82).astype(np.uint8)
+img[gap] = SAND
+above_bio = np.zeros((H, W), np.uint8)
+for r in range(1, CR + 1):
+    sel = cliff == r - 1
+    above_bio[sel] = np.roll(bio, r, axis=0)[sel]
+cold = np.isin(above_bio, [6, 7])
+for kind, msk in (('earth', ~cold), ('stone', cold)):
+    pal = np.array(ROCK[kind], np.float32)
+    for r in range(CR):
+        sel = (cliff == r) & msk
+        band = r // 2
+        col = np.repeat(pal[band][None], sel.sum(), 0)
+        xs_ = xx[sel]
+        col[(xs_ % 7 == 0) | ((xs_ + 3) % 11 == 0)] *= .84                         # vertical joints
+        if r % 2 == 1 and band < 2: col *= .9                                         # ledge line between bands
+        if r == 0: col *= .72                                                         # shade under the grass lip
+        img[sel] = col.astype(np.uint8)
+# shadow on the water at the cliff foot
+foot = (~L) & ~cliffany & ~gap & (up > CR) & (up <= CR + 4)
+img[foot] = (img[foot] * .82).astype(np.uint8)
 
 # ---------------------------------------------------------------- land
-lipmask = L & np.roll(cliffany & (cliff == 0), -1, axis=0)  # land row sitting on a cliff
-beach = L & (dl <= 3.2) & ~ndi.binary_dilation(lipmask, np.ones((5, 1), bool)) & (bio != 7)
+below = np.full((H, W), 99, np.int16); cur = np.full(W, 99, np.int16)
+for j in range(H - 1, -1, -1):
+    cur = np.where(~L[j], 0, np.minimum(cur + 1, 99)); below[j] = cur
+lipmask = L & (below <= 1)                                  # last land row over water: bright grass lip
+beach = L & (dl <= 3.2) & (below > 4) & (bio != 7)
 patch = smooth_noise(30, 41) + (smooth_noise(12, 43) - .5) * .35
 meadow = L & (patch > .62); meadow = ndi.binary_opening(meadow, disk(2)); meadow = drop_small(meadow, 60)
 dirt = L & (smooth_noise(16, 51) > .935) & (dl > 12) & np.isin(bio, [1, 4])
@@ -219,7 +209,7 @@ for dy, dx in ((0, 1), (1, 0), (0, -1), (-1, 0)):
 
 # beaches: sand with a wet band at the waterline and a grass edge behind
 img[beach] = SAND
-img[beach & (dl <= 1.5)] = WETSAND
+img[beach & (dl <= 1.2)] = WETSAND
 img[beach & (dl > 2.2) & (xx % 11 == 0) & (yy % 5 == 0)] = SAND2
 behind = L & ~beach & ndi.binary_dilation(beach, disk(1))
 for b, p in PAL.items():
@@ -228,30 +218,31 @@ for b, p in PAL.items():
 for b, p in PAL.items():
     s = lipmask & (bio == b); img[s] = hx(p[1])
 
-# grass tufts: designed motifs on a 10px grid; the hash only picks which motif goes in a tile
+# grass tufts: hand-drawn two-tone motifs (d = dark blade, l = lit tip) on a 12px grid; the hash only
+# picks which motif and whether a tile gets one
 MOT = [
- ["..t..", ".t.t."],
- [".t.t", "t.t."],
- ["t...t", ".t.t.", "..t.."],
- [".t.", "t.t"],
+ ["..l..", ".ldl.", "d.d.d"],
+ [".l.l.", "ld.dl", ".d.d."],
+ ["l...", "dl.l", ".dd."],
+ ["..l.l", ".l.d.", "dd.d."],
 ]
-TG = 10
+TG = 12
 gy, gx = np.mgrid[0:(H // TG) + 1, 0:(W // TG) + 1]
 hv = hsh(gx, gy, 7)
 inner = L & ~beach & ~dirt & (dl > 3) & ~ndi.binary_dilation(lipmask, np.ones((3, 1), bool))
 for mi, mot in enumerate(MOT):
-    sel_tiles = (hv >= mi * .12) & (hv < (mi + 1) * .12)       # 48% of tiles get a tuft
-    ox, oy = 2 + (mi * 3) % 4, 2 + (mi * 5) % 5
+    sel_tiles = (hv >= mi * .1) & (hv < (mi + 1) * .1)       # 40% of tiles get a tuft
+    ox, oy = 2 + (mi * 3) % 5, 2 + (mi * 5) % 6
     for r, row in enumerate(mot):
         for c, ch in enumerate(row):
-            if ch != 't': continue
+            if ch == '.': continue
             ty, tx = gy[sel_tiles] * TG + oy + r, gx[sel_tiles] * TG + ox + c
             ok = (ty < H) & (tx < W); ty, tx = ty[ok], tx[ok]
             m = inner[ty, tx] & (bio[ty, tx] != 3) & (bio[ty, tx] != 7)
             ty, tx = ty[m], tx[m]
             for b, p in PAL.items():
-                s = bio[ty, tx] == b
-                img[ty[s], tx[s]] = hx(p[4]) if not meadow[ty[s], tx[s]].any() else hx(p[4])
+                s_ = bio[ty, tx] == b
+                img[ty[s_], tx[s_]] = hx(p[4]) if ch == 'd' else hx(p[1])
 # flowers: 3-flower clusters, only in meadows of green biomes, on a 16px grid
 FL = [hx('#ffffff'), hx('#ffd84a'), hx('#ff8db0'), hx('#b994ff'), hx('#ff9d4d')]
 FG = 16; fy, fx = np.mgrid[0:(H // FG) + 1, 0:(W // FG) + 1]
@@ -295,35 +286,43 @@ for y, x, p in zip(cy.ravel(), cx.ravel(), pick.ravel()):
     elif 2.5 <= d <= 4 and p > .9 and bb in (0, 5): stamp(REED, x, y)
 
 # ---------------------------------------------------------------- props: placements only (blitted at runtime)
-# deliberate groves: forest mask from smooth noise, Poisson-ish via grid + min spacing
-forest = smooth_noise(36, 71) + (smooth_noise(14, 73) - .5) * .3
+# groves from smooth noise (so open land stays open), one candidate per 12px cell, sorted back to front
+NV = {'baobab': 3, 'birch': 3}
+forest = smooth_noise(40, 71) + (smooth_noise(15, 73) - .5) * .3
 cand = []
-PG = 9
+PG = 12
 qy, qx = np.mgrid[0:H // PG, 0:W // PG]
-jy = (qy * PG + hsh(qx, qy, 81) * PG).astype(int); jx = (qx * PG + hsh(qx, qy, 82) * PG).astype(int)
-ok = L[jy, jx] & (dl[jy, jx] > 6) & ~dirt[jy, jx] & ~meadow[jy, jx]
+jy = (qy * PG + 2 + hsh(qx, qy, 81) * (PG - 4)).astype(int); jx = (qx * PG + 2 + hsh(qx, qy, 82) * (PG - 4)).astype(int)
+ok = L[jy, jx] & (dl[jy, jx] > 7) & ~dirt[jy, jx] & ~meadow[jy, jx]
 f = forest[jy, jx]; b = bio[jy, jx]
-dens = np.select([b == 2, b == 5, b == 0, b == 1, b == 6, b == 4, b == 3, b == 7], [.50, .55, .50, .62, .78, .78, .82, 2], 1)
+dens = np.select([b == 2, b == 5, b == 0, b == 1, b == 6, b == 4, b == 3, b == 7], [.56, .58, .58, .68, .82, .84, .88, 2], 1)
 ok &= f > dens
-r = hsh(qx, qy, 83)
+r = hsh(qx, qy, 83); rv = hsh(qx, qy, 84)
 regions = np.array([reg_of[i] for i in ids] + ['none'])
 reg = regions[np.where(own[jy, jx] >= 0, own[jy, jx], NC)]
 latj = lat[jy]
 lon_ok_med = (latj > 30) & (latj < 46)
 def typ(bb, rg, rr, lt, mediterranean):
-    if bb == 3: return 'cactus' if rg == 'americas' and rr < .5 else ('rock' if rr < .7 else 'shrub')
+    if bb == 3: return 'cactus' if rg == 'americas' and rr < .55 else ('rock' if rr < .35 else 'shrub')
     if bb == 7: return None
-    if bb == 6: return 'rock' if rr < .5 else 'pine_snow' if rr < .8 else 'shrub'
-    if bb == 5: return 'pine_snow' if lt > 62 and rr < .3 else 'pine'
-    if bb == 4: return 'rock' if rr < .6 else 'shrub'
-    if bb == 1: return 'acacia' if rg == 'africa' or rg == 'oceania' else ('shrub' if rr < .6 else 'rock')
-    if bb == 2: return 'palm' if rr < .55 else 'bush' if rr < .8 else 'jungle'
-    if rg == 'east_asia': return 'cherry' if rr < .35 else 'pine' if rr < .6 else 'bamboo' if rr < .8 else 'oak'
+    if bb == 6: return 'rock' if rr < .45 else 'pine_snow' if rr < .8 else 'shrub'
+    if bb == 5: return 'pine_snow' if lt > 62 and rr < .3 else 'birch' if rr > .82 else 'pine'
+    if bb == 4: return 'rock' if rr < .25 else 'shrub' if rr < .8 else 'pine'
+    if bb == 1:
+        if rg == 'africa': return 'baobab' if rr < .14 else 'acacia' if rr < .75 else 'shrub'
+        if rg == 'oceania': return 'acacia' if rr < .6 else 'shrub'
+        return 'shrub' if rr < .8 else 'rock'
+    if bb == 2: return 'palm' if rr < .5 else 'jungle' if rr < .8 else 'bush'
+    if rg == 'africa': return 'jungle' if rr < .35 else 'palm' if rr < .55 else 'acacia' if rr < .75 else 'baobab' if rr < .85 else 'bush'
+    if rg == 'southeast_asia': return 'palm' if rr < .35 else 'jungle' if rr < .6 else 'bamboo' if rr < .75 else 'bush'
+    if rg == 'south_asia': return 'palm' if rr < .3 else 'jungle' if rr < .6 else 'bush' if rr < .8 else 'oak'
+    if rg == 'east_asia': return 'cherry' if rr < .3 else 'pine' if rr < .55 else 'bamboo' if rr < .72 else 'oak' if rr < .9 else 'bush'
     if mediterranean and rg in ('europe', 'west_central_asia', 'africa'): return 'cypress' if rr < .35 else 'olive' if rr < .75 else 'bush'
-    return 'oak' if rr < .55 else 'pine' if rr < .75 else 'bush'
-for y, x, bb, rg, rr, lt, md, k in zip(jy[ok], jx[ok], b[ok], reg[ok], r[ok], latj[ok], lon_ok_med[ok], own[jy[ok], jx[ok]]):
+    return 'oak' if rr < .55 else 'pine' if rr < .72 else 'birch' if rr < .8 and lt > 45 else 'bush'
+for y, x, bb, rg, rr, v, lt, md, k in zip(jy[ok], jx[ok], b[ok], reg[ok], r[ok], rv[ok], latj[ok], lon_ok_med[ok], own[jy[ok], jx[ok]]):
     t = typ(bb, rg, rr, lt, md)
-    if t: cand.append([int(x), int(y), t, int(k)])
+    if t: cand.append([int(x), int(y), t + str(int(v * NV.get(t, 4))), int(k)])
+cand.sort(key=lambda c: c[1])
 
 # ---------------------------------------------------------------- outputs
 pal_img = Image.fromarray(img).quantize(colors=255, method=Image.Quantize.MAXCOVERAGE, dither=Image.Dither.NONE)

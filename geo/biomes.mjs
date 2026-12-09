@@ -1,6 +1,6 @@
 // Climate zones (lon/lat polygons, deliberately simplified) + latitude of every art-pixel row.
 import fs from 'fs';import {geoPath,geoArea} from 'd3-geo';import {geoPatterson} from 'd3-geo-projection';
-const PX=10000,TOP=80,BOT=-56,M=100,FS=2;
+const PX=10000,TOP=80,BOT=-56,M=100,FS=2.5;
 const pr=geoPatterson().rotate([-10,0]).scale(PX/(2*Math.PI)).translate([PX/2,0]).precision(.1);
 const y0=pr([10,TOP])[1],y1=pr([10,BOT])[1];pr.translate([PX/2+M,-y0+M]);const WW=Math.ceil(PX+2*M),WH=Math.ceil(y1-y0+2*M);
 const path=geoPath(pr);
