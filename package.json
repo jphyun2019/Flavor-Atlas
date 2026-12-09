@@ -5,15 +5,17 @@
   "scripts": {
     "project": "node geo/project.mjs 10000",
     "territories": "node geo/territories.mjs",
-    "land": "node geo/render_land.js",
-    "owners": "node geo/render_territories.js",
+    "biomes": "node geo/biomes.mjs",
+    "raster": "node geo/render_fine.js",
     "probes": "node geo/probe.mjs",
-    "geo": "npm run project && npm run territories && npm run land && npm run owners && npm run probes",
+    "geo": "npm run project && npm run territories && npm run biomes && npm run raster && npm run probes",
+    "sprites": "python3 tools/sprites.py",
+    "paint": "python3 tools/paint_map.py",
     "build": "python3 tools/build.py",
     "check": "python3 tools/check_places.py",
     "preview": "python3 tools/preview_territories.py",
     "shots": "node tools/screenshot.js",
-    "all": "npm run geo && npm run build && npm run check"
+    "all": "npm run geo && npm run sprites && npm run paint && npm run build && npm run check"
   },
   "dependencies": {
     "d3-geo": "3.1.0",

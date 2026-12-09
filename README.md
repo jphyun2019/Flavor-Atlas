@@ -7,29 +7,28 @@ A Stardew-style pixel world map of every dish I've cooked. Dishes float on their
 | Path | What it is |
 |---|---|
 | `data/cuisine_data.json` | **The data you edit.** Regions, 67 cuisines (with `seeds`: lat/lon points of real influence), 68 flavor ingredients, 35 dishes with counts, native names, flavors and lineage. |
-| `src/atlas.src.html` | Page source: HUD, pixel sprite engine (every dish/ingredient sprite is drawn in code), land painter, water life, interaction. `__DATA__` and `__MASK__` get filled in by the build. |
-| `geo/project.mjs` | Projects coastlines (Natural Earth 50m, Patterson projection, 80°N to 56°S, 10000 px wide) and every cuisine's seed points. |
-| `geo/territories.mjs` | **Territory rules.** Country → cuisine table, plus sub-country splits: China by province, US by state (South, Louisiana, Hawaii), Inuit Nunangat in Canada, India north/south/Bengal, Isan, Romandy, eastern/southern DR Congo, overseas territories. |
-| `geo/render_land.js` | Rasterizes land into the bit mask (headless Chromium). |
-| `geo/render_territories.js` | Rasterizes territories, then absorbs small patches fully enclosed by another cuisine. |
-| `geo/probes.txt` | ~190 reference places and the cuisine each should belong to. |
-| `tools/` | `build.py` (assemble page), `check_places.py` (verify territories), `preview_territories.py` (flat territory map), `screenshot.js` (laptop + phone screenshots). |
-| `dist/flavor-atlas.html` | Built page, as last published. |
+| `src/atlas.src.html` | Page source: HUD, dish/ingredient sprite engine, territory recolouring, live water life, interaction. `__DATA__`, `__ART__`, `__GEO__` are filled in by the build. |
+| `geo/project.mjs` | Coastlines (Natural Earth 50m) in the Patterson projection, 80°N to 56°S, plus every cuisine's seed points. |
+| `geo/territories.mjs` | **Territory rules.** Country → cuisine table, plus splits: China by province, US by state, Inuit Nunangat, India north/south/Bengal, Isan, Romandy, DR Congo, overseas territories. |
+| `geo/biomes.mjs` | Climate zones (savanna, tropical, desert, highland, ice) and the latitude of every row. |
+| `geo/render_fine.js` | Rasterizes land, territories and climate zones at art-pixel resolution (1 px = 2 world units). |
+| `tools/sprites.py` | Tree, shrub and rock sprites, drawn from leaf clumps with fixed shading rules. |
+| `tools/paint_map.py` | **The map painter.** Coast cleanup, water depth bands and foam line, south-facing cliffs, beaches, biome ground with designed tuft/flower motifs, dunes, water decorations, tree placements. No per-pixel randomness. |
+| `tools/build.py` | Assembles `dist/flavor-atlas.html`; `dist/terrain.png` and `dist/info.png` are published next to it. |
+| `tools/check_places.py` | ~190 reference places (`geo/probes.txt`) must land in the right cuisine; no enclosed patches. |
+| `dist/` | The published page and its two map images. |
 
 ## Build
 
 ```
 npm install
 npx playwright install chromium   # once
-npm run all        # geo pipeline + build + territory checks
-npm run preview    # optional: build/territories.png
-npm run shots      # optional: build/shot_laptop.png, build/shot_phone.png
+npm run all        # geo rasters + sprites + paint + build + checks
+npm run shots      # build/shot_*.png at laptop, phone and zoomed views
+npm run preview    # build/territories.png
 ```
 
-Python needs `numpy`, `scipy`, `pillow`.
-
-- Changed only `data/cuisine_data.json` dish entries or `src/`? `npm run build` is enough.
-- Changed cuisines, seeds or `geo/territories.mjs`? Run `npm run all`.
+Python needs `numpy`, `scipy`, `pillow`. Changed only dishes or `src/`? `npm run build` is enough. Changed cuisines, territories or the painter? `npm run all`.
 
 ## Plan
 
