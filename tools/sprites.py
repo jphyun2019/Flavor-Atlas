@@ -505,6 +505,54 @@ for i in range(3):
     V[f'baobab{i}'] = baobab(1500 + i, w=28, h=34)
     V[f'birch{i}'] = birch(1600 + i, w=20, h=38)
 
+# ---------------------------------------------------------------- floating things (drawn by the runtime, bobbing)
+def ascii_sprite(rows, pal):
+    h, w = len(rows), max(len(r) for r in rows); s = Cv(w, h)
+    for y, r in enumerate(rows):
+        for x, ch in enumerate(r):
+            if ch in pal: s.px(x, y, pal[ch])
+    return s
+WOOD = {'o': '#4a2e17', 'd': '#7a4f2a', 'm': '#a06a3a', 'l': '#c9925a', 'e': '#e2bf8a', 'r': '#8a5a30', 'g': '#5d9c3f', 'G': '#8cc65a'}
+V['log0'] = ascii_sprite([
+ "..oooooooooooo..",
+ ".ollllllllllleo.",
+ "omdmmmmrmmmmmeeo",
+ "oddddddddddddero",
+ ".ooooooooooooo..", ], WOOD)
+V['log1'] = ascii_sprite([
+ "...gG...........",
+ ".oooooooooooo...",
+ "olllllllllleeo..",
+ "ommmrmmmmmmeeo..",
+ "oddddddddddero..",
+ ".ooooooooooooo..", ], WOOD)
+V['drift0'] = ascii_sprite([
+ "..........ol.",
+ ".oooo....olo.",
+ "ollllooooldo.",
+ "ommmmmmmmdo..",
+ ".oooooooooo..", ], WOOD)
+V['barrel0'] = ascii_sprite([
+ ".oooooo.",
+ "olllleeo",
+ "oddddddo",
+ "ommmmlmo",
+ "oddddddo",
+ ".oooooo.", ], WOOD)
+V['crate0'] = ascii_sprite([
+ "oooooooo",
+ "olelleeo",
+ "omdmmmdo",
+ "omdmdmdo",
+ "oddddddo",
+ "oooooooo", ], WOOD)
+V['buoy0'] = ascii_sprite([
+ "...o...",
+ "..ooo..",
+ ".owrwo.",
+ "orrwrro",
+ ".ooooo.", ], {'o': '#5a2020', 'r': '#e04a3c', 'w': '#fff4ea'})
+
 # atlas: pack in rows, record x, y, w, h and the ground line (lowest solid row)
 ROWW = 640; x0 = y0 = rowh = 0; meta = {}; place = []
 for k, s in V.items():
