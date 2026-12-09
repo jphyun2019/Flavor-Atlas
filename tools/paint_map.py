@@ -167,7 +167,10 @@ below = np.full((H, W), 99, np.int16); cur = np.full(W, 99, np.int16)
 for j in range(H - 1, -1, -1):
     cur = np.where(~L[j], 0, np.minimum(cur + 1, 99)); below[j] = cur
 lipmask = L & (below <= 1)                                  # last land row over water: bright grass lip
-beach = L & (dl <= 4.6) & (below > 4) & (bio != 7)
+over_cliff = np.zeros_like(L)                                  # land within 8 rows straight above a cliff top
+for r in range(1, 9): over_cliff |= np.roll(cliff == 0, -r, axis=0)
+over_cliff = ndi.binary_dilation(over_cliff, np.ones((1, 3), bool))
+beach = L & (dl <= 4.6) & (below > 4) & (bio != 7) & ~over_cliff
 patch = smooth_noise(30, 41) + (smooth_noise(12, 43) - .5) * .35
 meadow = L & (patch > .62); meadow = ndi.binary_opening(meadow, disk(2)); meadow = drop_small(meadow, 60)
 dirt = L & (smooth_noise(16, 51) > .935) & (dl > 12) & np.isin(bio, [1, 4])
@@ -244,13 +247,13 @@ def grass_col(ch, ty, tx, ci):
         out[s_] = hx(pp[4]) if ch == 'd' else hx(pp[1]) if ch == 'l' else hx(pp[2])
     return out
 # 1) grass tufts everywhere green
-TUFT = [["..l..", ".ldl.", "d.d.d"], [".l.l.", "ld.dl", ".d.d."], ["l...", "dl.l", ".dd."], ["..l.l", ".l.d.", "dd.d."],
-        [".l..l.", "ld.ldl", "d.d.d."], ["l.l", "d.d"]]
+TUFT = [["l...l", "d.l.d", "d.d.d"], [".l..", "ld.l", "dd.d"], ["l.l.", "d.dl", "d.d."], [".l.l", "ldld", "d.d."],
+        ["..l", "l.d", "d.d"], ["l..", "dl.", "dd."]]
 motifs(TUFT, 9, .62, 7, inner & GREEN, grass_col)
 # 2) long-grass fields: patches of dense blade texture laid on a 5x4 lattice
 tall = L & (smooth_noise(22, 91) + (smooth_noise(9, 93) - .5) * .3 > .63) & inner & np.isin(bio, [0, 1, 2, 5])
 tall = ndi.binary_opening(tall, disk(2))
-motifs([["l.l", ".d."], [".l.", "d.d"], ["l..", ".dl"], ["..l", "ld."]], 5, .8, 95, tall, grass_col)
+motifs([["l..", "d.l", "d.d"], [".l.", "ld.", "dd."], ["..l", "l.d", "d.d"], ["l.l", "d.d", "d.d"]], 6, .75, 95, tall, grass_col)
 # 3) flowers: dense in meadows, scattered across grass
 FL = [hx('#ffffff'), hx('#ffd84a'), hx('#ff8db0'), hx('#b994ff'), hx('#ff9d4d'), hx('#ff5d6c')]
 def flower_col(ch, ty, tx, ci):

@@ -398,7 +398,7 @@ function step(){
 const NPX=FW*FH,OWNI=new Uint8Array(NPX),DEP=new Uint8Array(NPX),INL=new Uint8Array(NPX);
 const idmap=AR.ids.map(id=>hubs.findIndex(H=>H.id===id));
 const LF={cv:document.createElement('canvas')};LF.cv.width=FW;LF.cv.height=FH;LF.x=LF.cv.getContext('2d');
-let BASE=null,ATL=null,ATLI=null,landReady=false,mapLoaded=false,composeJob=null;
+let BASE=null,ATL=null,ATLI=null,ATLS=null,landReady=false,mapLoaded=false,composeJob=null;
 const ownerAtW=(x,y)=>{const i=Math.floor(x/FS),j=Math.floor(y/FS);if(i<0||j<0||i>=FW||j>=FH)return -1;const v=OWNI[j*FW+i];return v?idmap[v-1]:-1};
 const depthAtW=(x,y)=>{const i=Math.floor(x/FS),j=Math.floor(y/FS);if(i<0||j<0||i>=FW||j>=FH)return 255;const k=j*FW+i;return OWNI[k]?0:DEP[k]};
 let FOAMB=new Map();const FB=128;
@@ -591,6 +591,7 @@ function draw(){
  // floating driftwood, barrels and buoys: bob in place with a small ripple
  if(ATLI)for(const f of AR.floats){const m=AR.meta[f[2]];if(!m)continue;const x=f[0]*FS,y=f[1]*FS;if(!inV(x,y,40))continue;const ph=hash(f[0],f[1])*6.28,bob=RM?0:Math.round(Math.sin(T*1.1+ph)*1)*FS,w=m[2]*FS,h=m[3]*FS;
   c.fillStyle='rgba(255,255,255,.45)';const rr=Math.round((w*.5+(RM?0:(T*.9+ph)%2)*FS*2)/FS)*FS;c.fillRect(x-rr,y+h*.5,rr*2,FS);
+  c.globalAlpha=.32;c.drawImage(ATLS,m[0],m[1],m[2],m[3],x-w/2+FS,y-h/2+2*FS,w,h);c.globalAlpha=1;
   c.drawImage(ATLI,m[0],m[1],m[2],m[3],x-w/2,y-h/2+bob,w,h)}
  for(const o of boats){if(!inV(o.x,o.y,60))continue;const s_=24*FS,bob=RM?0:Math.round(Math.sin(T*1.4+o.p)*1.5)*FS;c.drawImage(WSPR.boat,o.x-s_/2,o.y-s_/2+bob,s_,s_);const ph=RM?0:(T*1.2+o.p)%2,rr=Math.round((s_*.3+ph*FS*3)/FS)*FS;c.fillStyle=`rgba(255,255,255,${.6-ph*.28})`;c.fillRect(o.x-rr,o.y+s_*.22+bob,rr*2,FS)}
  // surface strokes: designed 4-frame shimmer, one per jittered cell, tinted by depth
@@ -647,7 +648,7 @@ function frame(now){
 requestAnimationFrame(frame);
 Promise.all([loadImg(AR.terrain||'terrain.png'),loadImg(AR.info||'info.png'),loadImg(AR.atlas)]).then(([tIm,iIm,aIm])=>{
  const inf=readPixels(iIm).data;for(let k=0;k<NPX;k++){OWNI[k]=inf[k*4];DEP[k]=inf[k*4+1];INL[k]=inf[k*4+2]}
- BASE=readPixels(tIm);ATL=readPixels(aIm);ATLI=aIm;LF.x.drawImage(tIm,0,0);mapLoaded=true;
+ BASE=readPixels(tIm);ATL=readPixels(aIm);ATLI=aIm;{const c2=document.createElement('canvas');c2.width=aIm.width;c2.height=aIm.height;const x2=c2.getContext('2d');x2.drawImage(aIm,0,0);x2.globalCompositeOperation='source-in';x2.fillStyle='#0d2c55';x2.fillRect(0,0,c2.width,c2.height);ATLS=c2}LF.x.drawImage(tIm,0,0);mapLoaded=true;
  for(let j=0;j<FH;j+=1)for(let i=(j*3)%5;i<FW;i+=5){const k=j*FW+i;if(!OWNI[k]&&DEP[k]===1){const key=Math.floor(i/FB)+','+Math.floor(j/FB);let A=FOAMB.get(key);if(!A)FOAMB.set(key,A=[]);A.push(i,j)}}
  earthDishSlots();dishes.forEach(o=>{[o.x,o.y]=target(o)});placeBoats();recompose();
 }).catch(e=>{console.error(e);const h=$('#hint');if(h){h.textContent='Map image failed to load.';h.hidden=false}});
