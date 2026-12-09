@@ -382,14 +382,22 @@ layoutHubs();layoutDishes();
 let T=0;
 function target(o){if(o.off){const bob=RM?0:Math.sin(T*1.1+o.ph)*3,sway=RM?0:Math.sin(T*.45+o.ph*1.7)*3;return[o.H.x+o.off[0]+sway,o.H.y+o.off[1]+bob]}const a=o.a0,bob=RM?0:Math.sin(T*1.1+o.ph)*3,sway=RM?0:Math.sin(T*.45+o.ph*1.7)*4;return[o.H.x+Math.cos(a)*o.R*1.15+sway,o.H.y+Math.sin(a)*o.R*.95+bob+o.H.IR*.06]}
 dishes.forEach(o=>{[o.x,o.y]=target(o)});
+function ownSpot(o,x,y){// nearest point of the dish's own land (inland a little), searched in rings
+ if(!mapLoaded)return[x,y];const hi=hubs.indexOf(o.H),ok=(X,Y)=>{const i=Math.floor(X/FS),j=Math.floor(Y/FS);if(i<0||j<0||i>=FW||j>=FH)return false;const k=j*FW+i,v=OWNI[k];return v&&idmap[v-1]===hi&&INL[k]>=6};
+ if(ok(x,y))return[x,y];for(let r=6;r<1600;r+=6){const n=Math.max(8,Math.round(r/4));for(let a=0;a<n;a++){const X=x+Math.cos(a/n*6.283)*r,Y=y+Math.sin(a/n*6.283)*r;if(ok(X,Y))return[X,Y]}}return[o.H.x,o.H.y]}
+function dropDish(o){const[x,y]=ownSpot(o,o.x,o.y+14);o.off=[x-o.H.x,y-o.H.y-14];o.settle=600;for(const q of o.H.dishes)q.settle=Math.max(q.settle||0,480)}
 function step(){
  if(!RM)T+=1/60;
- dishes.forEach(o=>{const[tx,ty]=target(o);o.vx+=(tx-o.x)*.05;o.vy+=(ty-o.y)*.05});
+ dishes.forEach(o=>{if(o.held)return;const[tx,ty]=target(o);o.vx+=(tx-o.x)*.05;o.vy+=(ty-o.y)*.05});
  for(let i=0;i<dishes.length;i++)for(let j=i+1;j<dishes.length;j++){
-  const a=dishes[i],b=dishes[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||.01,m=(a.w+b.w)*.42;
-  if(d<m){const p=(m-d)/d*.2,qx=dx*p,qy=dy*p;a.vx-=qx;a.vy-=qy;b.vx+=qx;b.vy+=qy}
+  const a=dishes[i],b=dishes[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy*.72)||.01,m=(a.w+b.w)*.55;
+  if(d<m){const p=(m-d)/d*.2,qx=dx*p,qy=dy*p*1.2;a.vx-=qx;a.vy-=qy;b.vx+=qx;b.vy+=qy}
  }
- dishes.forEach(o=>{o.vx*=.85;o.vy*=.85;o.x+=o.vx;o.y+=o.vy});
+ dishes.forEach(o=>{if(o.held)return;o.vx*=.85;o.vy*=.85;o.x+=o.vx;o.y+=o.vy});
+ // let slots follow where neighbours pushed them (on their own land), so a crowd spaces itself out
+ for(const o of dishes){if(o.held||!o.off||!(o.settle>0))continue;o.settle--;const ax=o.H.x+o.off[0],ay=o.H.y+o.off[1]+14,dx=o.x-ax,dy=o.y-ay;
+  if(Math.hypot(dx,dy)>2){const[x,y]=ownSpot(o,o.x,o.y+14);o.off[0]+=(x-o.H.x-o.off[0])*.08;o.off[1]+=(y-14-o.H.y-o.off[1])*.08;
+   for(const q of o.H.dishes)if(q!==o&&Math.hypot(q.x-o.x,q.y-o.y)<(q.w+o.w)*.5)q.settle=Math.max(q.settle||0,300)}}
 }
 
 /* land: painted offline by tools/paint_map.py (terrain.png). Here we only recolour territories
@@ -411,11 +419,13 @@ function* composeSteps(){
    if(o){const hi=idmap[o-1],H=hubs[hi];
     if(mute[hi]){const l=r*.3+g*.59+b*.11;r=r*.38+(l*.92+24)*.62;g=g*.38+(l*.95+24)*.62;b=b*.38+(l*.86+20)*.62}
     else{const t=H.tint;r+=(t[0]-r)*.1;g+=(t[1]-g)*.1;b+=(t[2]-b)*.1}
-    const oR=i+1<FW?OWNI[k+1]:o,oD=j+1<FH?OWNI[k+FW]:o;let ob=0;if(oR&&oR!==o)ob=oR;else if(oD&&oD!==o)ob=oD;
-    if(ob){const H2=hubs[idmap[ob-1]];
-     if(!mute[hi]||!mute[idmap[ob-1]]){const t=!mute[hi]?H.tint:H2.tint;r=t[0];g=t[1];b=t[2]}
-     else if(H2.c.region!==H.c.region){r*=.58;g*=.58;b*=.6}
-     else if((i+j)%3!==2){r*=.76;g*=.76;b*=.78}}
+    // border: any 4-neighbour owned by another cuisine, so the line is 2px (one on each side)
+    let ob=0;{const nb=[i+1<FW?OWNI[k+1]:o,j+1<FH?OWNI[k+FW]:o,i>0?OWNI[k-1]:o,j>0?OWNI[k-FW]:o];for(const v of nb)if(v&&v!==o){ob=v;break}}
+    if(ob){const hi2=idmap[ob-1],H2=hubs[hi2];
+     if(!mute[hi]){const t=H.tint;r=t[0]*.9;g=t[1]*.9;b=t[2]*.9}
+     else if(!mute[hi2]){r*=.42;g*=.42;b*=.46}
+     else if(H2.c.region!==H.c.region){r*=.48;g*=.48;b*=.52}
+     else{r*=.62;g*=.62;b*=.66}}
     else if(!mute[hi]){const o2=i+2<FW?OWNI[k+2]:o,o3=j+2<FH?OWNI[k+2*FW]:o,o4=i>1?OWNI[k-2]:o,o5=j>1?OWNI[k-2*FW]:o;
      if((o2&&o2!==o)||(o3&&o3!==o)||(o4&&o4!==o)||(o5&&o5!==o)){const t=H.tint;r+=(t[0]-r)*.45;g+=(t[1]-g)*.45;b+=(t[2]-b)*.45}}}
    d[p]=r;d[p+1]=g;d[p+2]=b;d[p+3]=255}
@@ -457,7 +467,7 @@ const gulls=Array.from({length:26},(_,i)=>({y:150+hash(i,23)*(WH-300),v:(18+hash
 /* view */
 const cv=$('#cv'),ctx=cv.getContext('2d'),stage=$('#stage');
 let cw=1,ch=1,dpr=1;const V={cx:WW/2,cy:WH/2,S:.5};let anim=null;
-const minS=()=>Math.min(cw/WW,ch/WH)*.8,maxS=6;
+const minS=()=>Math.max(cw/WW,ch/WH)*.98,maxS=6;
 let zt=null,inert=null;
 const clampS=s=>Math.max(minS(),Math.min(maxS,s));
 const P2=(x,y)=>[(x-V.cx)*V.S+cw/2,(y-V.cy)*V.S+ch/2];
@@ -471,7 +481,7 @@ const ro=new ResizeObserver(()=>{const r=stage.getBoundingClientRect();cw=Math.m
 ro.observe(stage);
 
 /* interaction */
-let sel=null,hover=null;const ptrs=new Map();let pan=null,pinch=null,down=null;
+let sel=null,hover=null;const ptrs=new Map();let pan=null,pinch=null,down=null,drag=null;
 const sDish=o=>Math.max(o.w*V.S,24)*o.sc;
 function hit(x,y){
  for(const o of [...dishes].reverse()){const[sx,sy]=P2(o.x,o.y),s=sDish(o);if(Math.abs(sx-x)<=s*.45&&Math.abs(sy-y)<=s*.45)return o}
@@ -486,13 +496,15 @@ cv.addEventListener('pointerdown',e=>{
  if(ptrs.size===2){pan=null;down=null;const[a,b]=[...ptrs.values()],m=[(a.x+b.x)/2,(a.y+b.y)/2];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),S:V.S,w:U(...m)};return}
  const forcePan=e.shiftKey||e.button===1||e.button===2;let __p=null;
  const h=forcePan?null:(hit(e.offsetX,e.offsetY)||landAt(e.offsetX,e.offsetY));down={x:e.offsetX,y:e.offsetY,h,m:0};
- pan={x:e.offsetX,y:e.offsetY,cx:V.cx,cy:V.cy};
+ if(h&&h.kind==='dish'){const w=U(e.offsetX,e.offsetY);drag={o:h,dx:h.x-w[0],dy:h.y-w[1]};pan=null}
+ else pan={x:e.offsetX,y:e.offsetY,cx:V.cx,cy:V.cy};
  cv.classList.add('grab');
 });
 cv.addEventListener('pointermove',e=>{
  if(ptrs.has(e.pointerId))ptrs.set(e.pointerId,{x:e.offsetX,y:e.offsetY});
  if(pinch&&ptrs.size===2){const[a,b]=[...ptrs.values()],m=[(a.x+b.x)/2,(a.y+b.y)/2];V.S=clampS(pinch.S*Math.hypot(a.x-b.x,a.y-b.y)/pinch.d);V.cx=pinch.w[0]-(m[0]-cw/2)/V.S;V.cy=pinch.w[1]-(m[1]-ch/2)/V.S;return}
  if(down)down.m=Math.max(down.m,Math.hypot(e.offsetX-down.x,e.offsetY-down.y));
+ if(drag){if(down&&down.m>=5){const w=U(e.offsetX,e.offsetY);drag.o.held=true;drag.o.x=w[0]+drag.dx;drag.o.y=w[1]+drag.dy;drag.o.vx=drag.o.vy=0;tip.hidden=true}return}
  if(pan){const now=performance.now(),dt=Math.max(1,now-(pan.t||now-16));pan.vx=(e.offsetX-(pan.lx??pan.x))/dt*16;pan.vy=(e.offsetY-(pan.ly??pan.y))/dt*16;pan.lx=e.offsetX;pan.ly=e.offsetY;pan.t=now;V.cx=pan.cx-(e.offsetX-pan.x)/V.S;V.cy=pan.cy-(e.offsetY-pan.y)/V.S;return}
  hover=hit(e.offsetX,e.offsetY);const l=hover?null:landAt(e.offsetX,e.offsetY);
  cv.classList.toggle('pt',!!hover);showTip(hover||(l&&!l.disc?l:null),e.offsetX,e.offsetY);
@@ -500,7 +512,8 @@ cv.addEventListener('pointermove',e=>{
 function endPtr(e){
  ptrs.delete(e.pointerId);cv.classList.remove('grab');
  if(pinch){if(ptrs.size<2)pinch=null;return}
- if(down&&down.m<5)select(down.h);
+ if(down&&down.m<5){select(down.h);if(down.h&&down.h.kind==='hub')focusRegion(down.h)}
+ if(drag){const o=drag.o;if(o.held){o.held=false;dropDish(o)}drag=null}
  if(pan&&pan.t&&performance.now()-pan.t<80&&Math.hypot(pan.vx,pan.vy)>1)inert={vx:pan.vx,vy:pan.vy};
  pan=null;down=null;
 }
@@ -508,6 +521,9 @@ cv.addEventListener('contextmenu',e=>e.preventDefault());
 addEventListener('keydown',e=>{const k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(k){anim=null;V.cx+=k[0]*120/V.S;V.cy+=k[1]*120/V.S}});
 cv.addEventListener('pointerup',endPtr);cv.addEventListener('pointercancel',endPtr);
 cv.addEventListener('pointerleave',()=>{hover=null;tip.hidden=true});
+function clampView(){const vw=cw/V.S,vh=ch/V.S,m=.06;
+ if(vw>=WW)V.cx=WW/2;else V.cx=Math.max(vw/2-vw*m,Math.min(WW-vw/2+vw*m,V.cx));
+ if(vh>=WH)V.cy=WH/2;else V.cy=Math.max(vh/2-vh*m,Math.min(WH-vh/2+vh*m,V.cy))}
 function zoomAt(x,y,k){const w=U(x,y);V.S=clampS(V.S*k);V.cx=w[0]-(x-cw/2)/V.S;V.cy=w[1]-(y-ch/2)/V.S}
 cv.addEventListener('wheel',e=>{e.preventDefault();anim=null;inert=null;const unit=e.deltaMode===1?33:e.deltaMode===2?ch:1;
  if(!e.ctrlKey&&Math.abs(e.deltaX)>Math.abs(e.deltaY)){V.cx+=e.deltaX*unit/V.S;return}
@@ -531,7 +547,10 @@ lg.addEventListener('click',e=>{const b=e.target.closest('.rg');if(!b)return;con
 
 /* card */
 const card=$('#card');
-function focusOn(o){const S=Math.max(V.S,.9);let cx=o.x,cy=o.y;if(cw>640)cx+=180/S;else cy+=ch*.25/S;fly({cx,cy,S})}
+function focusRegion(H){const b=H.tb||[H.x-H.IR,H.y-H.IR,H.x+H.IR,H.y+H.IR],w=b[2]-b[0],h=b[3]-b[1],wide=cw>640;
+ const aw=wide?cw-400:cw,ah=wide?ch:ch*.42,S=clampS(Math.min(aw/(w*1.18),ah/(h*1.18)));
+ let cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2;if(wide)cx+=200/S;else cy+=ch*.29/S;fly({cx,cy,S})}
+function focusOn(o){if(o&&o.kind==='hub'){focusRegion(o);return}const S=Math.max(V.S,.9);let cx=o.x,cy=o.y;if(cw>640)cx+=180/S;else cy+=ch*.25/S;fly({cx,cy,S})}
 const chip=f=>{const g=ING[f];return g?`<span class="chip">${iImg(f)}<span><b>${esc(g.name)}</b>${g.native?`<small>${esc(g.native)}</small>`:''}</span></span>`:''};
 function dishCard(o){const d=o.d,H=o.H;
  return `<div class="ch" style="--c1:${hsl(H.h,60,93)};--c2:${hsl(H.h,45,32)}"><div class="big">${dImg(d.id)}</div><div class="tt"><h2>${esc(d.name)}</h2>${d.native&&d.native!==d.name?`<div class="nat">${esc(d.native)}</div>`:''}${d.roman?`<div class="rom">${esc(d.roman)}</div>`:''}<div class="en">${esc(d.english)}</div></div><button class="x" aria-label="Close">×</button></div>
@@ -584,7 +603,7 @@ function banner(c,H,x,y){
 function corners(c,x,y,s){const k=Math.max(6,s*.18);[[3,'#2a1a10'],[1.5,'#f2b632']].forEach(([lw,col])=>{c.lineWidth=lw;c.strokeStyle=col;[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([sx,sy])=>{const X=x+sx*s/2,Y=y+sy*s/2;c.beginPath();c.moveTo(X,Y-sy*k);c.lineTo(X,Y);c.lineTo(X-sx*k,Y);c.stroke()})})}
 function draw(){
  const c=ctx;c.setTransform(dpr*V.S,0,0,dpr*V.S,dpr*(cw/2-V.cx*V.S),dpr*(ch/2-V.cy*V.S));c.imageSmoothingEnabled=false;
- c.fillStyle='#2b6db6';{const[x0,y0]=U(0,0),[x1,y1]=U(cw,ch);c.fillRect(x0-10,y0-10,x1-x0+20,y1-y0+20)}
+ c.fillStyle='#1c5cb8';{const[x0,y0]=U(0,0),[x1,y1]=U(cw,ch);c.fillRect(x0-10,y0-10,x1-x0+20,y1-y0+20)}
  if(mapLoaded)c.drawImage(LF.cv,0,0,FW*FS,FH*FS);
  const [vx0,vy0]=U(0,0),[vx1,vy1]=U(cw,ch),inV=(x,y,m=40)=>x>vx0-m&&x<vx1+m&&y>vy0-m&&y<vy1+m;
  if(mapLoaded){
@@ -641,18 +660,25 @@ function draw(){
   if(s>=34){const pw=Math.max(5,s*.09),gap=2,w0=x-(3*pw+2*gap)/2;for(let i=0;i<3;i++){c.fillStyle=i<o.n?'#f2b632':'#fffaf0';c.fillRect(w0+i*(pw+gap),ly,pw,pw);c.strokeStyle='#4a2e15';c.lineWidth=1.5;c.strokeRect(w0+i*(pw+gap),ly,pw,pw)}ly+=pw+10}
   if(s>=64||o===hover||(o.H===fH&&s>=40))label(c,o.d.name,x,ly,"800 13px Nunito,sans-serif",'#2c2116');
   c.globalAlpha=1}
- const placed=[],bord=[...hubs].sort((p,q)=>(q===sel||q===hover)-(p===sel||p===hover)||q.dishes.length-p.dishes.length||(q.c.size||0)-(p.c.size||0));
+ const BANNER_S=.42,placed=[],bord=[...hubs].sort((p,q)=>(q===sel||q===hover)-(p===sel||p===hover)||q.dishes.length-p.dishes.length||(q.c.size||0)-(p.c.size||0));
+ for(const o of dishes){const[x,y]=P2(o.x,o.y),s=sDish(o);placed.push([x-s*.5,y-s*.5,x+s*.5,y+s*.5+(s>=34?s*.12+10:0)+(s>=64?16:0)])}
+ const hitR=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];
  hubs.forEach(H=>H.bb=null);
- for(const H of bord){const rs=H.IR*V.S;if(!H.disc&&(MODE==='earth'?V.S<1.1:rs<105)&&H!==hover&&H!==sel)continue;const[x,y]=P2(H.x,H.y-H.IR*(MODE==='earth'?.35:.8));c.font="700 15px 'Pixelify Sans',monospace";const hw=c.measureText(H.c.name).width/2+(H.disc?32:8);if(x<-hw||x>cw+hw||y<-20||y>ch+20)continue;if(H!==sel&&H!==hover&&placed.some(r=>x+hw>r[0]&&x-hw<r[2]&&y+14>r[1]&&y-14<r[3]))continue;placed.push([x-hw,y-14,x+hw,y+14]);banner(c,H,x,y);
-  if(H.disc&&H.c.native&&rs>=90)label(c,H.c.native,x,y+22,"800 13px Nunito,sans-serif",hsl(H.h,40,25))}
+ for(const H of bord){const rs=H.IR*V.S,force=H===sel||H===hover;if(V.S<BANNER_S&&!force)continue;
+  const[x,y0]=P2(H.x,H.y-H.IR*.35);c.font="700 15px 'Pixelify Sans',monospace";const hw=c.measureText(H.c.name).width/2+(H.disc?32:8),nat=H.disc&&H.c.native&&rs>=90,hb=nat?34:14;
+  if(x<-hw||x>cw+hw||y0<-60||y0>ch+60)continue;
+  let y=null;for(const dy of [0,-34,34,-62,62,-92,92,-124,124]){const r=[x-hw,y0+dy-14,x+hw,y0+dy+hb];if(!placed.some(q=>hitR(r,q))){y=y0+dy;break}}
+  if(y===null){if(!force)continue;y=y0}
+  placed.push([x-hw,y-14,x+hw,y+hb]);banner(c,H,x,y);
+  if(nat)label(c,H.c.native,x,y+22,"800 13px Nunito,sans-serif",hsl(H.h,40,25))}
 }
-
 let last=performance.now(),acc=0,tick=0;
 function frame(now){
  acc+=Math.min(.1,(now-last)/1000);last=now;
  while(acc>=1/60){step();acc-=1/60}
  if(zt){const w=U(zt.ax,zt.ay);V.S=clampS(V.S+(zt.S-V.S)*.2);V.cx=w[0]-(zt.ax-cw/2)/V.S;V.cy=w[1]-(zt.ay-ch/2)/V.S;if(Math.abs(zt.S-V.S)<zt.S*.002)zt=null}
  if(inert){V.cx-=inert.vx/V.S;V.cy-=inert.vy/V.S;inert.vx*=.92;inert.vy*=.92;if(Math.hypot(inert.vx,inert.vy)<.15)inert=null}
+ clampView();
  if(anim){const k=.14;V.cx+=(anim.cx-V.cx)*k;V.cy+=(anim.cy-V.cy)*k;V.S=clampS(V.S+(anim.S-V.S)*k);if(Math.abs(anim.S-V.S)<.001&&Math.hypot(anim.cx-V.cx,anim.cy-V.cy)<.5)anim=null}
  if(composeJob){const t0=performance.now();while(performance.now()-t0<8){if(composeJob.next().done){composeJob=null;break}}}
  draw();requestAnimationFrame(frame);
@@ -660,6 +686,8 @@ function frame(now){
 requestAnimationFrame(frame);
 Promise.all([loadImg(AR.terrain||'terrain.png'),loadImg(AR.info||'info.png'),loadImg(AR.atlas)]).then(([tIm,iIm,aIm])=>{
  const inf=readPixels(iIm).data;for(let k=0;k<NPX;k++){OWNI[k]=inf[k*4];DEP[k]=inf[k*4+1];INL[k]=inf[k*4+2]}
+ {const bx=hubs.map(()=>[1e9,1e9,-1e9,-1e9]);for(let j=0;j<FH;j+=2)for(let i=0;i<FW;i+=2){const v=OWNI[j*FW+i];if(!v)continue;const hi=idmap[v-1];if(hi<0)continue;const q=bx[hi];if(i<q[0])q[0]=i;if(j<q[1])q[1]=j;if(i>q[2])q[2]=i;if(j>q[3])q[3]=j}
+  hubs.forEach((H,hi)=>{const q=bx[hi];if(q[2]>=q[0])H.tb=[q[0]*FS,q[1]*FS,(q[2]+2)*FS,(q[3]+2)*FS]})}
  BASE=readPixels(tIm);ATL=readPixels(aIm);ATLI=aIm;{const c2=document.createElement('canvas');c2.width=aIm.width;c2.height=aIm.height;const x2=c2.getContext('2d');x2.drawImage(aIm,0,0);x2.globalCompositeOperation='source-in';x2.fillStyle='#0d2c55';x2.fillRect(0,0,c2.width,c2.height);ATLS=c2}LF.x.drawImage(tIm,0,0);mapLoaded=true;
  for(let j=0;j<FH;j+=1)for(let i=(j*3)%5;i<FW;i+=5){const k=j*FW+i;if(!OWNI[k]&&DEP[k]===1){const key=Math.floor(i/FB)+','+Math.floor(j/FB);let A=FOAMB.get(key);if(!A)FOAMB.set(key,A=[]);A.push(i,j)}}
  earthDishSlots();dishes.forEach(o=>{[o.x,o.y]=target(o)});placeBoats();recompose();
