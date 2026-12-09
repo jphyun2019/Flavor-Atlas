@@ -444,17 +444,20 @@ const WSPR={};
 {const g=G();for(let y=15;y<=19;y++)rc(g,3+(y-15),y,18-2*(y-15),1,y==15?'#c98a52':y==19?'#6e4526':'#a86a3a');rc(g,11,4,1,11,'#6e4526');for(let y=5;y<=13;y++)rc(g,12,y,Math.round((y-4)*.8),1,y%3?'#fbf6ea':'#e8dcc8');rc(g,4,14,16,1,'#e0aa6a');WSPR.boat=toCanvas(outline(g))}
 const boats=[];
 function placeBoats(){boats.length=0;for(let n=0;n<4000&&boats.length<10;n++){const x=hash(n,301)*WW,y=hash(307,n)*WH,dp=depthAtW(x,y);if(dp<20||dp>70)continue;if(boats.some(b=>Math.hypot(b.x-x,b.y-y)<900))continue;boats.push({x,y,p:hash(n,311)*6.28})}}
-const swimmers=Array.from({length:40},(_,i)=>({x:hash(i,61)*WW,y:hash(67,i)*WH,r:60+hash(i,71)*120,sp:(.08+hash(73,i)*.12)*(i%2?1:-1),p:hash(i,79)*6.28,z:hash(83,i)<.25?2:1}));
+const swimmers=Array.from({length:170},(_,i)=>({x:hash(i,61)*WW,y:hash(67,i)*WH,r:60+hash(i,71)*120,sp:(.08+hash(73,i)*.12)*(i%2?1:-1),p:hash(i,79)*6.28,z:hash(83,i)<.25?2:1}));
 
-const glints=Array.from({length:260},(_,i)=>({x:hash(i,11)*WW,y:hash(13,i)*WH,p:hash(i,17)*6.28,s:.6+hash(19,i)*1.4}));
-const fish=Array.from({length:22},(_,i)=>({x:hash(i,41)*WW,y:hash(43,i)*WH,per:5+hash(i,47)*8,p:hash(53,i)*10,dir:i%2?1:-1}));
+const glints=Array.from({length:1100},(_,i)=>({x:hash(i,11)*WW,y:hash(13,i)*WH,p:hash(i,17)*6.28,s:.6+hash(19,i)*1.4}));
+const fish=Array.from({length:80},(_,i)=>({x:hash(i,41)*WW,y:hash(43,i)*WH,per:5+hash(i,47)*8,p:hash(53,i)*10,dir:i%2?1:-1}));
 const petals=[];
-const gulls=Array.from({length:9},(_,i)=>({y:150+hash(i,23)*(WH-300),v:(18+hash(29,i)*22)*(i%2?1:-1),o:hash(i,31)*WW,p:hash(37,i)*6.28}));
+const BUGC=['#ffffff','#ffd84a','#ff9ac0','#b8a0ff','#ff9d4d'];
+const bugs=(AR.bugs||[]).map(([x,y],i)=>({x:x*FS,y:y*FS,r:(4+hash(i,401)*8)*FS,sp:.3+hash(403,i)*.5,p:hash(i,407)*6.28,c:BUGC[i%5]}));
+const flocks=Array.from({length:22},(_,i)=>({y:300+hash(i,411)*(WH-600),v:(30+hash(413,i)*30)*(i%2?1:-1),o:hash(i,417)*WW,p:hash(419,i)*6.28,n:3+Math.floor(hash(i,421)*4)}));
+const gulls=Array.from({length:26},(_,i)=>({y:150+hash(i,23)*(WH-300),v:(18+hash(29,i)*22)*(i%2?1:-1),o:hash(i,31)*WW,p:hash(37,i)*6.28}));
 
 /* view */
 const cv=$('#cv'),ctx=cv.getContext('2d'),stage=$('#stage');
 let cw=1,ch=1,dpr=1;const V={cx:WW/2,cy:WH/2,S:.5};let anim=null;
-const minS=()=>Math.min(cw/WW,ch/WH)*.8,maxS=4.5;
+const minS=()=>Math.min(cw/WW,ch/WH)*.8,maxS=6;
 let zt=null,inert=null;
 const clampS=s=>Math.max(minS(),Math.min(maxS,s));
 const P2=(x,y)=>[(x-V.cx)*V.S+cw/2,(y-V.cy)*V.S+ch/2];
@@ -591,7 +594,7 @@ function draw(){
  // floating driftwood, barrels and buoys: bob in place with a small ripple
  if(ATLI)for(const f of AR.floats){const m=AR.meta[f[2]];if(!m)continue;const x=f[0]*FS,y=f[1]*FS;if(!inV(x,y,40))continue;const ph=hash(f[0],f[1])*6.28,bob=RM?0:Math.round(Math.sin(T*1.1+ph)*1)*FS,w=m[2]*FS,h=m[3]*FS;
   c.fillStyle='rgba(255,255,255,.45)';const rr=Math.round((w*.5+(RM?0:(T*.9+ph)%2)*FS*2)/FS)*FS;c.fillRect(x-rr,y+h*.5,rr*2,FS);
-  c.globalAlpha=.32;c.drawImage(ATLS,m[0],m[1],m[2],m[3],x-w/2+FS,y-h/2+2*FS,w,h);c.globalAlpha=1;
+  {const sx=Math.round(x/FS)*FS,sy=Math.round((y+h*.5+4*FS)/FS)*FS,rw=Math.max(2,Math.round(w*.5/FS))*FS;c.fillStyle='rgba(6,34,78,.2)';c.fillRect(sx-rw,sy-FS,rw*2,FS*2);c.fillRect(sx-rw+FS,sy-2*FS,rw*2-2*FS,FS*4);c.fillRect(sx-rw+3*FS,sy-3*FS,rw*2-6*FS,FS*6)}
   c.drawImage(ATLI,m[0],m[1],m[2],m[3],x-w/2,y-h/2+bob,w,h)}
  for(const o of boats){if(!inV(o.x,o.y,60))continue;const s_=24*FS,bob=RM?0:Math.round(Math.sin(T*1.4+o.p)*1.5)*FS;c.drawImage(WSPR.boat,o.x-s_/2,o.y-s_/2+bob,s_,s_);const ph=RM?0:(T*1.2+o.p)%2,rr=Math.round((s_*.3+ph*FS*3)/FS)*FS;c.fillStyle=`rgba(255,255,255,${.6-ph*.28})`;c.fillRect(o.x-rr,o.y+s_*.22+bob,rr*2,FS)}
  // surface strokes: designed 4-frame shimmer, one per jittered cell, tinted by depth
@@ -607,7 +610,16 @@ function draw(){
  // jumping fish with splash
  if(!RM)for(const f of fish){if(!inV(f.x,f.y)||depthAtW(f.x,f.y)<14)continue;const t=((T+f.p)%f.per);if(t<.9){const u=t/.9,x=Math.round((f.x+f.dir*u*36)/FS)*FS,y=Math.round((f.y-Math.sin(Math.PI*u)*30)/FS)*FS;c.fillStyle='#2a1a10';c.fillRect(x-5,y-3,10,6);c.fillStyle=u<.5?'#f6a04a':'#e8884a';c.fillRect(x-4,y-2,8,4);c.fillStyle='#fff';c.fillRect(x+f.dir*2-1,y-2,2,2);c.fillStyle='#f6a04a';c.fillRect(x-f.dir*6-2,y-2,3,4)}else if(t<1.6){const u=(t-.9)/.7,rr=6+u*16;c.fillStyle=`rgba(255,255,255,${.8*(1-u)})`;for(let a=0;a<8;a++)c.fillRect(Math.round((f.x+f.dir*36+Math.cos(a*.785)*rr)/FS)*FS,Math.round((f.y+Math.sin(a*.785)*rr*.45)/FS)*FS,4,2)}}
  // seagulls
- if(!RM){for(const g of gulls){const x=Math.round((((g.o+g.v*T)%WW+WW)%WW)/FS)*FS,y=Math.round((g.y+Math.sin(T*.5+g.p)*30)/FS)*FS,f=Math.sin(T*6+g.p)>0;if(!inV(x,y))continue;c.fillStyle='rgba(20,40,60,.18)';c.fillRect(x-6,y+40,12,2);c.fillStyle='#ffffff';c.fillRect(x-2,y,4,4);c.fillRect(x-8,y+(f?-4:2),6,2);c.fillRect(x+2,y+(f?-4:2),6,2);c.fillStyle='#2a3a48';c.fillRect(x-10,y+(f?-4:2),2,2);c.fillRect(x+8,y+(f?-4:2),2,2)}}
+ if(!RM){for(const g of gulls){const x=Math.round((((g.o+g.v*T)%WW+WW)%WW)/FS)*FS,y=Math.round((g.y+Math.sin(T*.5+g.p)*30)/FS)*FS,f=Math.sin(T*6+g.p)>0;if(!inV(x,y))continue;const u=FS;c.fillStyle='rgba(20,40,60,.18)';c.fillRect(x-3*u,y+20*u,6*u,u);c.fillStyle='#ffffff';c.fillRect(x-u,y,2*u,2*u);c.fillRect(x-4*u,y+(f?-2*u:u),3*u,u);c.fillRect(x+u,y+(f?-2*u:u),3*u,u);c.fillStyle='#2a3a48';c.fillRect(x-5*u,y+(f?-2*u:u),u,u);c.fillRect(x+4*u,y+(f?-2*u:u),u,u)}
+  // songbird flocks crossing the land, with shadows on the ground
+  for(const fl of flocks){const bx=(((fl.o+fl.v*T)%WW)+WW)%WW,by=fl.y+Math.sin(T*.3+fl.p)*40*FS;if(!inV(bx,by,200))continue;
+   for(let k=0;k<fl.n;k++){const off=(k+1)>>1,sd=k%2?1:-1,x=Math.round((bx-Math.sign(fl.v)*off*6*FS)/FS)*FS,y=Math.round((by+sd*off*4*FS+Math.sin(T*2+k)*FS)/FS)*FS,f=Math.sin(T*9+k*1.7+fl.p)>0,u=FS;
+    c.fillStyle='rgba(20,40,30,.16)';c.fillRect(x-2*u,y+16*u,4*u,u);
+    c.fillStyle='#3a3046';c.fillRect(x,y,u,u);c.fillRect(x-2*u,y+(f?-u:0),2*u,u);c.fillRect(x+u,y+(f?-u:0),2*u,u)}}
+  // butterflies over flower meadows (only when zoomed in enough to read)
+  if(V.S*FS>=1.4)for(const b of bugs){if(!inV(b.x,b.y,20))continue;const a=T*b.sp+b.p,x=Math.round((b.x+Math.cos(a)*b.r+Math.sin(a*2.3)*3*FS)/FS)*FS,y=Math.round((b.y+Math.sin(a*1.4)*b.r*.6-Math.abs(Math.sin(T*3+b.p))*2*FS)/FS)*FS,f=Math.sin(T*14+b.p)>0,u=FS;
+   c.fillStyle=b.c;if(f){c.fillRect(x-u,y,u,u);c.fillRect(x+u,y,u,u)}else{c.fillRect(x-u,y,u,u);c.fillRect(x+u,y,u,u);c.fillRect(x-u,y-u,u,u);c.fillRect(x+u,y-u,u,u)}c.fillStyle='#3a2a20';c.fillRect(x,y,u,u)}
+ }
  }
  c.setTransform(dpr,0,0,dpr,0,0);c.textAlign='center';c.textBaseline='middle';
  const fH=sel?(sel.kind==='hub'?sel:sel.H):null,hH=hover?(hover.kind==='hub'?hover:hover.H):null;
