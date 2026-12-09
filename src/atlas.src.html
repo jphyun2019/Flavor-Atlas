@@ -333,47 +333,6 @@ function toCanvas(g,w=SZ,h=SZ){const c=document.createElement('canvas');c.width=
 function seedOf(s){let h=7;for(const ch of s)h=(h*31+ch.charCodeAt(0))%2147483646;return h}
 function makeSprite(fn,id){const g=G();try{fn(g,rng(seedOf(id)))}catch(e){console.warn('sprite',id,e);pile(g,rng(1),{c:'#bbbbbb'})}return toCanvas(outline(g))}
 const DSPR={},ISPR={},URL_={};
-/* map props: trees, bushes, rocks, in a muted twin for uncharted land */
-function trunk(g,x,y,h,c){rc(g,x,y,3,h,xx=>xx==x?sh(c,.2):xx==x+2?sh(c,-.25):c)}
-function blob(g,cx,cy,rx,ry,base,dark,hi,R){el(g,cx,cy,rx,ry,base);el(g,cx+1.5,cy+ry*.35,rx*.8,ry*.6,dark,(x,y)=>y+.5>cy);el(g,cx-rx*.35,cy-ry*.35,rx*.45,ry*.4,hi);if(R){scat(g,R,inE(cx,cy,rx-1,ry-1),5,dot(sh(hi,.25)));scat(g,R,inE(cx,cy+1,rx-1,ry-1),4,dot(sh(dark,-.2)))}}
-const PROPS={
- oak(g,R){trunk(g,10,14,8,'#8a5630');blob(g,12,9,9,7.5,'#4caa44','#2f7a3c','#7ccc5a',R)},
- cherry(g,R){trunk(g,10,14,8,'#6a4030');blob(g,12,9,9.5,7,'#f39cbc','#cf6c98','#ffd2e2',R);scat(g,R,inE(12,9,8,6),4,dot('#ffffff'))},
- pine(g,R){trunk(g,11,18,4,'#7a4a2a');[[3,7,4],[7,12,6],[11,17,8]].forEach(([y0,y1,w])=>{for(let y=y0;y<=y1;y++){const hw=Math.round(w*(y-y0+1)/(y1-y0+1));rc(g,12-hw,y,hw*2,1,x=>x<12-hw+2?'#5aaa5e':x>=12?'#22603c':'#33804a')}})},
- bamboo(g,R){[[7,4,'#78c04e'],[12,2,'#6ab446'],[16,5,'#82c856']].forEach(([x,y0,c])=>{rc(g,x,y0,2,21-y0,xx=>xx==x?sh(c,.25):c);for(let y=y0+4;y<21;y+=5)rc(g,x,y,2,1,'#3f8a30');el(g,x+2,y0+1,2.5,1,'#4aa03a');el(g,x-1,y0+3,2.4,1,'#3c9234')})},
- palm(g,R){for(let y=9;y<=21;y++){const x=11+Math.round(Math.sin((21-y)*.16)*2.2);rc(g,x,y,3,1,y%3==0?'#8a5e34':x%2?'#b8844e':'#a87842')}[[-2.7,'#3f9a3a'],[-2.2,'#5bb846'],[-1.4,'#3f9a3a'],[-.7,'#5bb846'],[-.15,'#3f9a3a'],[-3.1,'#5bb846']].forEach(([a,c])=>{for(let t=0;t<10;t++){const x=13+Math.cos(a)*t,y=8+Math.sin(a)*t*.7+t*t*.07;px(g,x,y,c);px(g,x,y+1,sh(c,-.25))}});px(g,12,9,'#6a4a2a');px(g,14,9,'#6a4a2a');px(g,13,10,'#6a4a2a')},
- cypress(g,R){trunk(g,11,18,4,'#6a4428');el(g,12.5,10.5,4,9.5,x=>x<11?'#4a8a50':x>13?'#23543a':'#2f6a42')},
- olive(g,R){trunk(g,10,14,8,'#7a6450');blob(g,12,10,9,6,'#93a86a','#66804c','#bcd08e',R)},
- acacia(g,R){rc(g,11,11,2,11,'#6a4428');px(g,9,11,'#6a4428');px(g,14,11,'#6a4428');px(g,8,10,'#6a4428');px(g,15,10,'#6a4428');el(g,12,8,10.5,3.2,(x,y)=>y<7?'#9ccc5a':y>8?'#4f7e2e':'#74a842')},
- cactus(g,R){rc(g,10,5,4,17,x=>x==10?'#7cc070':x==13?'#2f7a3a':'#4f9a4a');rc(g,5,9,3,6,x=>x==5?'#7cc070':'#4f9a4a');rc(g,5,14,5,2,'#4f9a4a');rc(g,16,7,3,6,x=>x==16?'#7cc070':'#3f8a40');rc(g,14,12,4,2,'#3f8a40');scat(g,R,(x,y)=>at(g,x,y)==='#4f9a4a',5,dot('#e8f4c0'));px(g,11,4,'#f080a0');px(g,12,4,'#f080a0')},
- bush(g,R){blob(g,12,16,8.5,5.5,'#46a040','#2c7536','#78c858',R);scat(g,R,inE(12,15,7,4),4,(g,x,y)=>px(g,x,y,['#ff8fb0','#ffe05a','#ffffff'][Math.floor(R()*3)]))},
- rock(g,R){el(g,12,17,7.5,4.6,'#a2a8ae');el(g,13.5,18.4,6,3,'#767c82',(x,y)=>y>17);el(g,10.5,15.5,4,1.8,'#d2d6da');px(g,15,15,'#6aa04a');px(g,16,15,'#6aa04a')},
- flowers(g,R){for(let k=0;k<7;k++){const x=4+Math.floor(R()*16),y=12+Math.floor(R()*9),c=['#ff7aa2','#ffd84a','#ffffff','#b48cff','#ff9a4a'][k%5];px(g,x,y+1,'#3f8a30');px(g,x,y+2,'#3f8a30');px(g,x-1,y,c);px(g,x+1,y,c);px(g,x,y-1,c);px(g,x,y,'#ffe9a0')}},
-};
-const REGPROPS={east_asia:['cherry','pine','bamboo','bush','rock','cherry'],southeast_asia:['palm','palm','bamboo','bush','flowers'],south_asia:['palm','oak','bush','flowers'],west_central_asia:['cypress','olive','rock','bush'],africa:['acacia','acacia','rock','bush'],europe:['oak','pine','cypress','bush','flowers'],americas:['oak','pine','cactus','bush','rock'],oceania:['palm','palm','bush','flowers']};
-const mute=c=>{const[r,g,b]=hx(c),l=(r*.3+g*.59+b*.11);return'#'+[r,g,b].map(v=>Math.round(Math.min(255,(v*.45+l*.55)*.92+30)).toString(16).padStart(2,'0')).join('')};
-function selout(g){const o=g.slice();for(let y=0;y<SZ;y++)for(let x=0;x<SZ;x++){if(g[y*SZ+x])continue;const n=at(g,x,y-1)||at(g,x-1,y)||at(g,x+1,y)||at(g,x,y+1);if(n)o[y*SZ+x]=sh(n,-.42)}return o}
-const BIG={
- oak:(g,R)=>{tTrunk(g,17,26,12,'#8a5630');canopy(g,R,[[20,15,13,10],[11,19,7,6],[29,19,7,6],[20,8,9,6]],['#4caa44','#2f7a3c','#7ccc5a'])},
- cherry:(g,R)=>{tTrunk(g,17,26,12,'#6a4030');canopy(g,R,[[20,15,13,9.5],[11,18,7,6],[29,18,7,6],[20,8,9,6]],['#f39cbc','#cf6c98','#ffd2e2']);scat(g,R,inE(20,14,12,9),10,dot('#ffffff'))},
- olive:(g,R)=>{tTrunk(g,17,24,14,'#7a6450');px(g,16,23,'#7a6450');px(g,23,22,'#7a6450');canopy(g,R,[[20,16,13,8],[12,18,6,5],[28,17,6,5]],['#93a86a','#66804c','#bcd08e'])},
- pine:(g,R)=>{tTrunk(g,18,32,6,'#7a4a2a');[[2,12,6],[8,20,10],[14,27,13],[20,33,15]].forEach(([y0,y1,w])=>{for(let y=y0;y<=y1;y++){const hw=Math.max(1,Math.round(w*(y-y0+1)/(y1-y0+1)));rc(g,20-hw,y,hw*2,1,x=>x<20-hw+2?'#5aaa5e':x>=20+hw/3?'#22603c':'#33804a')}});scat(g,R,inE(20,22,10,12),14,dot('#2a6e44'))},
- cypress:(g,R)=>{tTrunk(g,18,33,6,'#6a4428');el(g,20.5,19,6.5,16,x=>x<18?'#4a8a50':x>22?'#23543a':'#2f6a42');scat(g,R,inE(20,19,5.5,15),12,dot('#3e7c4c'))},
- palm:(g,R)=>{for(let y=12;y<=38;y++){const x=18+Math.round(Math.sin((38-y)*.09)*3);rc(g,x,y,4,1,xx=>y%3==0?'#8a5e34':xx==x?'#c8945a':xx==x+3?'#8f6438':'#b08048')}
-  [[-2.8,'#3f9a3a'],[-2.3,'#5bb846'],[-1.7,'#3f9a3a'],[-1.1,'#5bb846'],[-.5,'#3f9a3a'],[0,'#5bb846'],[-3.2,'#4aa840']].forEach(([a,c])=>{for(let t=0;t<15;t++){const x=21+Math.cos(a)*t,y=11+Math.sin(a)*t*.65+t*t*.05;px(g,x,y,c);px(g,x,y+1,sh(c,-.28));if(t%3==1)px(g,x,y+2,sh(c,-.15))}});px(g,20,12,'#6a4a2a');px(g,22,12,'#6a4a2a');px(g,21,13,'#6a4a2a')},
- acacia:(g,R)=>{tTrunk(g,19,18,20,'#6a4428');for(let t=0;t<8;t++){px(g,19-t,18-t*.6,'#6a4428');px(g,21+t,18-t*.7,'#6a4428')}el(g,20,11,17,4.5,(x,y)=>y<9?'#9ccc5a':y>12?'#4f7e2e':'#74a842');el(g,12,13.5,7,2.2,'#5f9236')},
- bamboo:(g,R)=>{[[13,4,'#78c04e'],[19,1,'#6ab446'],[25,7,'#82c856']].forEach(([x,y0,c],n)=>{rc(g,x,y0,2,38-y0,xx=>xx==x?sh(c,.22):sh(c,-.12));for(let y=y0+6;y<38;y+=7)rc(g,x,y,2,1,'#3f8a30');for(let y=y0+3;y<y0+20;y+=6){const s_=n%2?1:-1;for(let t=1;t<=4;t++){px(g,x+(s_>0?1+t:-t),y-Math.floor(t/2),t<3?'#4aa03a':'#62b84a')}}})},
- cactus:(g,R)=>{rc(g,17,6,6,32,x=>x==17?'#7cc070':x>=21?'#2f7a3a':'#4f9a4a');el(g,20,6,3,2,'#4f9a4a');rc(g,9,14,4,10,x=>x==9?'#7cc070':'#4f9a4a');rc(g,9,22,9,3,'#4f9a4a');rc(g,27,10,4,9,x=>x==27?'#6cb860':'#3f8a40');rc(g,22,17,8,3,'#3f8a40');scat(g,R,(x,y)=>at(g,x,y)==='#4f9a4a',8,dot('#e8f4c0'))},
-};
-function tTrunk(g,x,y,h,c){rc(g,x,y,6,h,xx=>xx==x?sh(c,.22):xx>=x+4?sh(c,-.28):c);px(g,x-1,y+h-1,c);px(g,x+6,y+h-1,sh(c,-.28));px(g,x-2,y+h-1,sh(c,-.1));px(g,x+7,y+h-1,sh(c,-.3))}
-function canopy(g,R,blobs,[b,d,h]){blobs.forEach(([x,y,rx,ry])=>el(g,x,y,rx,ry,b));blobs.forEach(([x,y,rx,ry])=>el(g,x+2,y+ry*.45,rx*.85,ry*.55,d,(xx,yy)=>yy>y));blobs.forEach(([x,y,rx,ry])=>el(g,x-rx*.3,y-ry*.35,rx*.42,ry*.38,h));
- const M=(x,y)=>at(g,x,y)===b||at(g,x,y)===d||at(g,x,y)===h;for(let n=0;n<34;n++){const x=Math.floor(R()*SZ),y=Math.floor(R()*SZ);if(!M(x,y)||!M(x+1,y+1))continue;const c=at(g,x,y)===d?sh(d,-.18):at(g,x,y)===h?sh(h,.2):(R()<.5?sh(b,-.14):sh(b,.14));px(g,x,y,c);px(g,x+1,y,c);px(g,x,y+1,c)}}
-const PGRID={},PSPR={};
-function buildProp(k){const big=!!BIG[k];SZ=big?40:24;const g=G();(BIG[k]||PROPS[k])(g,rng(seedOf(k)));let base=0;for(let y=0;y<SZ;y++)for(let x=0;x<SZ;x++)if(g[y*SZ+x])base=y;
- const o=selout(g);for(let y=base+1;y<SZ;y++)for(let x=0;x<SZ;x++)o[y*SZ+x]=null;// no outline where it meets the ground
- const m=o.map(v=>v&&mute(v));PGRID[k]={g:[o,m],size:SZ,base};PSPR[k]=[toCanvas(o,SZ,SZ),toCanvas(m,SZ,SZ)];SZ=24}
-for(const k of new Set([...Object.keys(PROPS),...Object.keys(BIG)]))buildProp(k);
-
 D.dishes.forEach(d=>DSPR[d.id]=makeSprite(DA[d.id]||(g=>plate(g)),d.id));
 D.ingredients.forEach(i=>ISPR[i.id]=makeSprite(IA[i.id]||P.c('#bbbbbb',[]),i.id));
 const urlOf=(c,k)=>URL_[k]??=c.toDataURL();
@@ -381,8 +340,9 @@ const dImg=id=>`<img class="spr" alt="" src="${urlOf(DSPR[id],'d'+id)}">`;
 const iImg=id=>`<img class="spr" alt="" src="${urlOf(ISPR[id],'i'+id)}">`;
 
 /* ===== world ===== */
-const GM=__MASK__,GMB=Uint8Array.from(atob(GM.b64),ch=>ch.charCodeAt(0));
-const WW=GM.WW,WH=GM.WH,FS=2;
+const AR=__ART__,GEO=__GEO__;
+if(AR.pb){const b=Uint8Array.from(atob(AR.pb),c=>c.charCodeAt(0)),u=new Uint16Array(b.buffer);AR.props=[];for(let i=0;i<u.length;i+=4)AR.props.push([u[i],u[i+1],AR.types[u[i+2]],u[i+3]])}
+const FS=AR.FS,FW=AR.W,FH=AR.H,WW=GEO.WW,WH=GEO.WH;
 const MODE='earth';
 const byReg={};D.cuisines.forEach(c=>(byReg[c.region]??=[]).push(c));
 const hubs=[],HB={};
@@ -391,13 +351,13 @@ D.cuisines.forEach(c=>{
  const h=Math.round((REG[c.region].hue+(n>1?(i/(n-1)-.5)*44:0)+360)%360),lv=[0,5,-4,3,-2][i%5];
  const H={kind:'hub',c,id:c.id,ri:D.regions.findIndex(r=>r.id===c.region),h,ax:0,ay:0,x:0,y:0,vx:0,vy:0,bx:-999,by:-999,IR:100,dishes:[],links:[],bb:null};
  const hs=(d)=>(h+d+360)%360;H.land=[hslRgb(h,70,60+lv),hslRgb(hs(-16),58,48+lv),hslRgb(hs(12),85,73+lv),hslRgb(hs(-24),52,40+lv)];H.mute=[hslRgb(h,30,79),hslRgb(hs(-14),24,70),hslRgb(hs(10),38,87),hslRgb(hs(-20),20,62)];
- hubs.push(H);HB[c.id]=H;
+ H.tint=hslRgb(h,78,56);hubs.push(H);HB[c.id]=H;
 });
 /* Earth projection: real lon/lat, with oceans squeezed and Eurasia stretched so cuisines get room */
 
 function layoutHubs(){
  hubs.forEach(H=>{const c=H.c,nD=D.dishes.filter(d=>d.cuisine===c.id).length;
-  H.sd=GM.seeds[c.id];[H.ax,H.ay]=H.sd[0];H.IR=nD?40*Math.sqrt(nD+.6)+30:36+(c.size||2)*8;
+  H.sd=GEO.seeds[c.id];[H.ax,H.ay]=H.sd[0];H.IR=nD?40*Math.sqrt(nD+.6)+30:36+(c.size||2)*8;
   H.x=H.ax;H.y=H.ay;H.vx=H.vy=0});
  hubs.forEach(H=>{H.ax=H.x;H.ay=H.y});
 }
@@ -411,21 +371,7 @@ function layoutDishes(){hubs.forEach(H=>{
  const n=H.dishes.length,sp=Math.max(38,Math.min(H.IR*.72/Math.sqrt(n+.6),58));
  H.dishes.forEach((o,i)=>{o.R=sp*Math.sqrt(i+.6)+(n==1?0:6);o.a0=i*2.39996+.6});
 })}
-const props=[];
-function layoutProps(){props.length=0;
- if(MODE==='earth'){props.length=0;const R=rng(31337),grid=new Map(),G2=40;let k=0,t=0;const want=Math.round(1700*(WW*WH)/(10200*4560));
-  const busy=(x,y)=>{const gx=Math.floor(x/G2),gy=Math.floor(y/G2);for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const L=grid.get((gx+a)+','+(gy+b));if(L)for(const p of L)if(Math.abs(p[0]-x)<38&&Math.abs(p[1]-y)<26)return true}return false};
-  const dishNear=(x,y)=>dishes.some(o=>{const tx=o.off?o.H.ax+o.off[0]:o.H.x;const ty=o.off?o.H.ay+o.off[1]:o.H.y;return Math.abs(tx-x)<44&&y-ty>-20&&y-ty<90});
-  while(k<want&&t++<want*30){const x=R()*WW,y=R()*WH,ci=Math.floor(x/CELL),cj=Math.floor(y/CELL),kk=cj*GW+ci;if(VA[kk]<.62)continue;const H=HO[OWN[kk]];if(busy(x,y)||dishNear(x,y))continue;
-   const id=H.id,set=id==='wild'||COLD.has(id)?['pine','pine','pine','rock','bush']:DRY.has(id)?(H.c.region==='americas'?['cactus','rock','bush','cactus']:['rock','acacia','rock','bush']):(REGPROPS[H.c.region]||['oak','bush']);
-   const p={kind:'prop',H,dx:x-H.x,dy:y-H.y,type:set[Math.floor(R()*set.length)],w:24*FS,ph:R()*6.28};props.push(p);const key=Math.floor(x/G2)+','+Math.floor(y/G2);(grid.get(key)||grid.set(key,[]).get(key)).push([x,y]);k++}
-  return}
-hubs.forEach(H=>{const R=rng(seedOf(H.id)+5),set=REGPROPS[H.c.region]||['oak','bush'],maxD=H.dishes.reduce((m,o)=>Math.max(m,o.R),0),rmin=0,rmax=H.IR*.93,dishAt=H.dishes.map(o=>o.off?[o.off[0],o.off[1]]:[Math.cos(o.a0)*o.R*1.15,Math.sin(o.a0)*o.R*.95+H.IR*.06]),mine=[];
- const groves=Array.from({length:2+Math.floor(R()*2)},()=>R()*6.283);const n=Math.round(H.IR/13);for(let k=0;k<n;k++){for(let t=0;t<30;t++){const a=(k%3==2?R()*6.283:groves[k%groves.length]+(R()-.5)*.9),rr=rmin+(rmax-rmin)*Math.sqrt(R());if(rmax<=rmin)break;const dx=Math.cos(a)*rr,dy=Math.sin(a)*rr*.85;if(dy<-H.IR*.55&&Math.abs(dx)<H.IR*.45)continue;if(mine.some(p=>Math.hypot(p.dx-dx,(p.dy-dy)*1.4)<46))continue;if(dishAt.some(([x,y])=>Math.abs(x-dx)<52&&dy-y>-26&&dy-y<96))continue;const type=set[Math.floor(R()*set.length)];const p={kind:'prop',H,dx,dy,type,w:24*FS,ph:R()*6.28};mine.push(p);props.push(p);break}}});
-
-}
-const WILD={kind:'wild',id:'wild',x:0,y:0,IR:0,disc:false,c:{region:'wild',name:'Wilderness'},nat:[hslRgb(98,17,65),hslRgb(114,14,57),hslRgb(88,22,73),hslRgb(118,13,51)],natM:[hslRgb(98,17,65),hslRgb(114,14,57),hslRgb(88,22,73),hslRgb(118,13,51)],tint:[120,150,110],dishes:[],links:[]};
-const HO=[...hubs,WILD],WILDI=hubs.length;hubs.forEach(H=>{H.rt=hslRgb(REG[H.c.region].hue,55,58)});
+hubs.forEach(H=>{H.rt=hslRgb(REG[H.c.region].hue,55,58)});
 const discN=hubs.filter(H=>H.disc).length;
 $('#sDisc').textContent=discN;$('#sTot').textContent=hubs.length;$('#discBar').style.width=(discN/hubs.length*100)+'%';
 $('#sDish').textContent=dishes.length;$('#sStap').textContent=dishes.filter(o=>o.n>=3).length;
@@ -446,178 +392,52 @@ function step(){
  dishes.forEach(o=>{o.vx*=.85;o.vy*=.85;o.x+=o.vx;o.y+=o.vy});
 }
 
-/* land: coarse field (fast, used while islands move) + fine paint at sprite pixel scale once things settle.
-   Deep water is left transparent so the animated water texture underneath shows through. */
-const CELL=9,GW=Math.ceil(WW/CELL),GH=Math.ceil(WH/CELL),CO=CELL/2;
-const FW=Math.ceil(WW/FS),FH=Math.ceil(WH/FS);
-const mkLayer=(w,h)=>{const cv=document.createElement('canvas');cv.width=w;cv.height=h;const x=cv.getContext('2d');return{cv,x,img:x.createImageData(w,h),w,h}};
-const LC=mkLayer(GW,GH),LF=mkLayer(FW,FH);let fineOK=false,fineTimer=0;
-const VA=new Float32Array(GW*GH),OWN=new Int16Array(GW*GH),FV=new Uint8Array(FW*FH),FO=new Uint8Array(FW*FH);
-const RS=new Float32Array(D.regions.length),RB=new Float32Array(D.regions.length),RI=new Int16Array(D.regions.length);
-const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
-let FOAM=[],FOAMPX=CELL;
-const C={shal:[86,190,228],shal2:[118,206,236],foam:[214,244,250],sand:[246,220,150],sand2:[232,200,128],msand:[230,222,196]};
-const FLW=[[255,255,255],[255,224,80],[255,140,180],[180,140,255],[255,160,80]];
-const ROCK=[[196,138,88],[160,106,66],[120,80,52]],ROCKM=[[194,186,172],[164,156,144],[130,124,116]];
-const NAT={east_asia:[96,46,50],southeast_asia:[110,44,46],south_asia:[80,44,50],west_central_asia:[56,40,58],africa:[46,46,58],europe:[104,42,50],americas:[92,44,50],oceania:[118,44,46]};
-hubs.forEach((H,i)=>{const[nh,ns,nl]=NAT[H.c.region]||[96,44,50],h=nh+((i*37)%13-6);
- H.nat=[hslRgb(h,ns,nl),hslRgb(h+22,ns*.9,nl-9),hslRgb(h-14,ns+12,nl+12),hslRgb(h+28,ns*.8,nl-16)];
- H.natM=[hslRgb(h,ns*.35,nl+16),hslRgb(h+18,ns*.3,nl+9),hslRgb(h-10,ns*.45,nl+24),hslRgb(h+22,ns*.3,nl+3)];
- H.tint=hslRgb(H.h,80,58)});
-function vnoise(x,y){const xi=Math.floor(x),yi=Math.floor(y),tx=x-xi,ty=y-yi,sx=tx*tx*(3-2*tx),sy=ty*ty*(3-2*ty);const a=hash(xi,yi),b=hash(xi+1,yi),c=hash(xi,yi+1),d=hash(xi+1,yi+1);return(a+(b-a)*sx)*(1-sy)+(c+(d-c)*sx)*sy}
-function fbm(x,y){return(vnoise(x/260,y/260)-.5)*1+(vnoise(x/120+17,y/120+5)-.5)*.55+(vnoise(x/55+3,y/55+29)-.5)*.28}
-const RECT=(x0,y0,x1,y1)=>({x0,y0,x1,y1}),unionR=(a,b)=>!a?b:!b?a:RECT(Math.min(a.x0,b.x0),Math.min(a.y0,b.y0),Math.max(a.x1,b.x1),Math.max(a.y1,b.y1));
-const WORLD=RECT(0,0,WW,WH);
-function cleanMask(M){
- // two majority-filter passes round off pixel noise along every coastline
- for(let pass=0;pass<2;pass++){const T2=M.slice();for(let j=1;j<GH-1;j++)for(let i=1;i<GW-1;i++){let n=0;for(let dj=-1;dj<=1;dj++)for(let di=-1;di<=1;di++)n+=T2[(j+dj)*GW+i+di];M[j*GW+i]=n>=5?1:0}}
- // keep the cell under every cuisine's center as land so no cuisine loses its home
- const keep=new Uint8Array(GW*GH);hubs.forEach(H=>{const i=Math.floor(H.x/CELL),j=Math.floor(H.y/CELL);for(let dj=-2;dj<=2;dj++)for(let di=-2;di<=2;di++){const k=(j+dj)*GW+i+di;if(k>=0&&k<GW*GH)keep[k]=1}});
- const lab=new Int32Array(GW*GH).fill(-1),st=[];
- const flood=(k0,val)=>{const cells=[k0];lab[k0]=1;let edge=false,kept=false;for(let n=0;n<cells.length;n++){const k=cells[n],j=Math.floor(k/GW),i=k-j*GW;if(i===0||j===0||i===GW-1||j===GH-1)edge=true;if(keep[k])kept=true;for(const m of[k-1,k+1,k-GW,k+GW]){if(m<0||m>=GW*GH||lab[m]!==-1||M[m]!==val)continue;if((m===k-1&&i===0)||(m===k+1&&i===GW-1))continue;lab[m]=1;cells.push(m)}}return{cells,edge,kept}};
- for(let k=0;k<GW*GH;k++){if(lab[k]!==-1)continue;const val=M[k],r=flood(k,val);
-  if(val===1&&r.cells.length<90&&!r.kept)for(const c of r.cells)M[c]=0;        // specks and tiny islets go
-  else if(val===0&&!r.edge&&r.cells.length<260)for(const c of r.cells)M[c]=1}   // puddles and small lakes fill in
+/* land: painted offline by tools/paint_map.py (terrain.png). Here we only recolour territories
+   (uncharted cuisines are muted, cooked ones get a tint and a coloured border) and stamp the trees,
+   leaving room around dishes. info.png: R = owner+1, G = water depth px, B = inland distance px. */
+const NPX=FW*FH,OWNI=new Uint8Array(NPX),DEP=new Uint8Array(NPX),INL=new Uint8Array(NPX);
+const idmap=AR.ids.map(id=>hubs.findIndex(H=>H.id===id));
+const LF={cv:document.createElement('canvas')};LF.cv.width=FW;LF.cv.height=FH;LF.x=LF.cv.getContext('2d');
+let BASE=null,ATL=null,landReady=false,mapLoaded=false,composeJob=null;
+const ownerAtW=(x,y)=>{const i=Math.floor(x/FS),j=Math.floor(y/FS);if(i<0||j<0||i>=FW||j>=FH)return -1;const v=OWNI[j*FW+i];return v?idmap[v-1]:-1};
+const depthAtW=(x,y)=>{const i=Math.floor(x/FS),j=Math.floor(y/FS);if(i<0||j<0||i>=FW||j>=FH)return 255;const k=j*FW+i;return OWNI[k]?0:DEP[k]};
+let FOAMB=new Map();const FB=128;
+function loadImg(src){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>rej(new Error('could not load '+src.slice(0,40)));im.src=src})}
+function readPixels(im){const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);return x.getImageData(0,0,im.width,im.height)}
+function* composeSteps(){
+ const out=LF.x.createImageData(FW,FH),d=out.data,s=BASE.data,mute=hubs.map(H=>!H.disc);
+ for(let j=0;j<FH;j++){
+  for(let i=0;i<FW;i++){const k=j*FW+i,p=k*4,o=OWNI[k];let r=s[p],g=s[p+1],b=s[p+2];
+   if(o){const hi=idmap[o-1],H=hubs[hi];
+    if(mute[hi]){const l=r*.3+g*.59+b*.11;r=r*.38+(l*.92+24)*.62;g=g*.38+(l*.95+24)*.62;b=b*.38+(l*.86+20)*.62}
+    else{const t=H.tint;r+=(t[0]-r)*.1;g+=(t[1]-g)*.1;b+=(t[2]-b)*.1}
+    const oR=i+1<FW?OWNI[k+1]:o,oD=j+1<FH?OWNI[k+FW]:o;let ob=0;if(oR&&oR!==o)ob=oR;else if(oD&&oD!==o)ob=oD;
+    if(ob){const H2=hubs[idmap[ob-1]];
+     if(!mute[hi]||!mute[idmap[ob-1]]){const t=!mute[hi]?H.tint:H2.tint;r=t[0];g=t[1];b=t[2]}
+     else if(H2.c.region!==H.c.region){r*=.58;g*=.58;b*=.6}
+     else if((i+j)%3!==2){r*=.76;g*=.76;b*=.78}}
+    else if(!mute[hi]){const o2=i+2<FW?OWNI[k+2]:o,o3=j+2<FH?OWNI[k+2*FW]:o,o4=i>1?OWNI[k-2]:o,o5=j>1?OWNI[k-2*FW]:o;
+     if((o2&&o2!==o)||(o3&&o3!==o)||(o4&&o4!==o)||(o5&&o5!==o)){const t=H.tint;r+=(t[0]-r)*.45;g+=(t[1]-g)*.45;b+=(t[2]-b)*.45}}}
+   d[p]=r;d[p+1]=g;d[p+2]=b;d[p+3]=255}
+  if(j%90===89)yield}
+ // trees and rocks, back to front, kept clear of dishes
+ const DS=dishes.map(o=>[(o.H.x+(o.off?o.off[0]:0))/FS,(o.H.y+(o.off?o.off[1]:0))/FS]);
+ const A=ATL.data,AW=ATL.width;let n=0;
+ for(const[x,y,t,ow]of AR.props){const m=AR.meta[t];if(!m)continue;const[ax,ay,w,h,base]=m;
+  if(DS.some(([dx,dy])=>Math.abs(dx-x)<w*.5+14&&y-dy>-12&&y-dy<h+10))continue;
+  const hi=idmap[ow],mu=hi<0||mute[hi],x0=Math.round(x-w/2),y0=Math.round(y-base);
+  for(let v=0;v<h;v++){const Y=y0+v;if(Y<0||Y>=FH)continue;for(let u=0;u<w;u++){const X=x0+u;if(X<0||X>=FW)continue;const q=((ay+v)*AW+ax+u)*4,al=A[q+3];if(!al)continue;const p=(Y*FW+X)*4;
+   if(al<200){d[p]*=.78;d[p+1]*=.78;d[p+2]*=.8;continue}
+   let r=A[q],g=A[q+1],b=A[q+2];if(mu){const l=r*.3+g*.59+b*.11;r=r*.38+(l*.92+24)*.62;g=g*.38+(l*.95+24)*.62;b=b*.38+(l*.86+20)*.62}
+   d[p]=r;d[p+1]=g;d[p+2]=b}}
+  if(++n%400===0)yield}
+ LF.x.putImageData(out,0,0);landReady=true;
 }
-const COLD=new Set(['russian','nordic','inuit','canadian','mongolian']),DRY=new Set(['gulf_arabian','maghrebi','egyptian','senegalese','central_asian','australian','persian','xinjiang','tibetan','tex_mex','northern_mexican','levantine']);
-let SEEDS=[];
-function nearestSeed(x,y,only){let best=1e18,bi=WILDI;for(const s_ of (only||SEEDS)){const dx=x-s_[0],dy=y-s_[1],q=dx*dx+dy*dy;if(q<best){best=q;bi=s_[2]}}return best>WILD_D2?WILDI:bi}
-const WILD_D2=420*420;
-/* territory layer: country lines by default, split by province/state where the food actually changes */
-const OWR=(()=>{const O=GM.own,raw=Uint8Array.from(atob(O.b64),ch=>ch.charCodeAt(0)),a=new Uint8Array(O.W*O.H);let k=0;for(let i=0;i<raw.length;i+=2){a.fill(raw[i],k,k+raw[i+1]);k+=raw[i+1]}
- const map=O.ids.map(id=>D.cuisines.findIndex(c=>c.id===id));return{W:O.W,H:O.H,R:O.OR,a,map}})();
-function ownerAt(x,y){const i=Math.floor(x/OWR.R),j=Math.floor(y/OWR.R);if(i<0||j<0||i>=OWR.W||j>=OWR.H)return -1;const v=OWR.a[j*OWR.W+i];return v?OWR.map[v-1]:-1}
-function earthField(){
- SEEDS=[];hubs.forEach((H,hi)=>H.sd.forEach(([x,y])=>SEEDS.push([x,y,hi])));
- const M=new Uint8Array(GW*GH);
- for(let k=0;k<GW*GH;k++)M[k]=GMB[k>>3]>>(k&7)&1;
- // the Arctic edge of the map gets a wavy coastline instead of a straight cut
- for(let i=0;i<GW;i++){const lim=Math.floor((100+40+(fbm(i*CELL,0)+.5)*170)/CELL);for(let j=0;j<lim;j++)M[j*GW+i]=0}
- cleanMask(M);
- // chamfer distances: to water (inside land) and to land (in the sea)
- const DL=new Float32Array(GW*GH),DW=new Float32Array(GW*GH),INF=1e4;
- for(let k=0;k<GW*GH;k++){DL[k]=M[k]?INF:0;DW[k]=M[k]?0:INF}
- const pass=(A)=>{for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){const k=j*GW+i;let v=A[k];if(i>0)v=Math.min(v,A[k-1]+1);if(j>0){v=Math.min(v,A[k-GW]+1);if(i>0)v=Math.min(v,A[k-GW-1]+1.41);if(i<GW-1)v=Math.min(v,A[k-GW+1]+1.41)}A[k]=v}
-  for(let j=GH-1;j>=0;j--)for(let i=GW-1;i>=0;i--){const k=j*GW+i;let v=A[k];if(i<GW-1)v=Math.min(v,A[k+1]+1);if(j<GH-1){v=Math.min(v,A[k+GW]+1);if(i<GW-1)v=Math.min(v,A[k+GW+1]+1.41);if(i>0)v=Math.min(v,A[k+GW-1]+1.41)}A[k]=v}};
- pass(DL);pass(DW);
- for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){const k=j*GW+i,wx=i*CELL+CO,wy=j*CELL+CO;
-  VA[k]=M[k]?.5+Math.min(DL[k],6)/12:.5-Math.min(DW[k]-.5,22)/44+(DW[k]>3?fbm(wx,wy)*.04:0);
-  if(!M[k]){OWN[k]=WILDI;continue}let o=ownerAt(wx,wy);
-  if(o<0)for(let r=1;r<=4&&o<0;r++)for(const[dx,dy]of[[r,0],[-r,0],[0,r],[0,-r],[r,r],[-r,-r],[r,-r],[-r,r]]){o=ownerAt(wx+dx*OWR.R*2,wy+dy*OWR.R*2);if(o>=0)break}
-  OWN[k]=o>=0?o:nearestSeed(wx,wy)}
-}
-function field(){earthField()}
-const WD=[[44,108,176],[52,124,192],[64,146,208],[86,178,222],[112,204,228],[150,222,232]];// deep -> shallow
-const DIRT=[[176,132,86],[150,108,66],[198,156,104]],WETSAND=[226,194,126];
-function paint(L,val0,own,sc,foamKeep,X0=0,Y0=0,X1=L.w,Y1=L.h){const wpx=sc>1?FS:CELL;const VS=val0 instanceof Uint8Array?1/200:1,VX=(k)=>val0[k]*VS;
- const W=L.w,Hh=L.h,d=L.img.data,foam=[],N=W*Hh,CR=3*sc,LIM=255;
- X0=Math.max(0,X0);Y0=Math.max(0,Y0);X1=Math.min(W,X1);Y1=Math.min(Hh,Y1);
- const RW=X1-X0,ya=Math.max(0,Y0-CR-2*sc-3),yb=Math.min(Hh,Y1+2*sc+3),RH=yb-ya;
- // per-column distances to land above / water below, only for this rect plus a margin
- const UP=new Uint8Array(RW*RH),DN=new Uint8Array(RW*RH);
- for(let i=X0;i<X1;i++){const ci=i-X0;let u=LIM;for(let j=ya;j<yb;j++){const k=j*W+i;if(VX(k)>=.5)u=0;else if(u<LIM)u++;UP[(j-ya)*RW+ci]=u}
-  let w=LIM;for(let j=yb-1;j>=ya;j--){const k=j*W+i;if(VX(k)<.5)w=0;else if(w<LIM)w++;DN[(j-ya)*RW+ci]=w}}
- const up={},dn={};const UPk=(i,j)=>UP[(j-ya)*RW+i-X0],DNk=(i,j)=>DN[(j-ya)*RW+i-X0];
- // two low-frequency noise fields on a coarse grid: grass patches, dirt, water depth wobble
- const NS=sc>1?4:1,GX0=Math.floor(Math.max(0,X0-3)/NS),GY0=Math.floor(Math.max(0,Y0-3)/NS),NW=Math.ceil((X1+3)/NS)-GX0+2,NH=Math.ceil((Y1+3)/NS)-GY0+2,n1=new Float32Array(NW*NH),n2=new Float32Array(NW*NH);
- for(let gj=0;gj<NH;gj++)for(let gi=0;gi<NW;gi++){const x=(gi+GX0)*NS*wpx,y=(gj+GY0)*NS*wpx;
-  n1[gj*NW+gi]=(Math.sin(x*.0105)+Math.sin(y*.0137+x*.0041)+Math.sin((x-y)*.0079+1.3))/3+Math.sin(x*.033+y*.021)*.22+Math.sin(y*.041-x*.017)*.18;
-  n2[gj*NW+gi]=(Math.sin(x*.0151+2)+Math.sin(y*.0113-x*.006+4)+Math.sin((x+y)*.0093))/3+Math.sin(x*.047-y*.029+1)*.25+Math.sin(y*.058+x*.013)*.15}
- const bl=(arr,i,j)=>{const x=i/NS-GX0,y=j/NS-GY0,x0=Math.floor(x),y0=Math.floor(y),tx=x-x0,ty=y-y0,k=y0*NW+x0;return(arr[k]*(1-tx)+arr[k+1]*tx)*(1-ty)+(arr[k+NW]*(1-tx)+arr[k+NW+1]*tx)*ty+(hash(i+91,j+37)-.5)*.05};
- const N1=(i,j)=>bl(n1,i,j),N2=(i,j)=>bl(n2,i,j);
- const put=(k,c)=>{const p=k*4;d[p]=c[0];d[p+1]=c[1];d[p+2]=c[2];d[p+3]=255};
- const putC=(k,c)=>{const y=Math.floor(k/W),x=k-y*W;if(x>=X0&&x<X1&&y>=Y0&&y<Y1)put(k,c)};
- for(let j=Y0;j<Y1;j++)for(let i=X0;i<X1;i++){const k=j*W+i,v=VX(k),H=HO[own[k]],r=hash(i,j);let c;
-  if(v<.5){
-   const cl=UPk(i,j);
-   if(cl>=1&&cl<=CR){
-    let gap=false;for(let t=1;t<=CR-cl+1&&j+t<Hh;t++)if(VX(k+t*W)>=.5){gap=true;break}
-    if(gap)c=C.sand;
-    else{const band=Math.ceil(cl/sc),Hc=HO[own[(j-cl)*W+i]];c=(Hc.disc?ROCK:ROCKM)[band-1];if(sc>1){if(i%7==0||(i+3)%11==0)c=c.map(x=>x*.84);if(cl%sc==0&&band<3)c=c.map(x=>x*.9);if(cl==1)c=c.map(x=>x*.72)}else if(i%3==0)c=c.map(x=>x*.86)}
-   }else{
-    const dv=v>.06?v+N1(i,j)*.035:v;
-    let b=dv<.07?0:dv<.16?1:dv<.27?2:dv<.36?3:dv<.43?4:5;
-    c=WD[b];
-    if(b>0&&b<5&&r<.012)c=WD[b-1];
-    if(cl>CR&&cl<=CR+2*sc)c=c.map(x=>x*.82);// shadow line where the cliff meets the sea
-    if(b===5){if(dv>.465){c=C.foam;if(r<foamKeep)foam.push(i,j)}}
-   }
-  }else{
-   const below=DNk(i,j),pal=H.disc?H.nat:H.natM;
-   if(below<=Math.max(1,sc-1))c=pal[2];
-   else if(v<.56&&below>2*sc)c=v<.515?WETSAND:(r<.18?C.sand2:C.sand);
-   else{
-    const a1=N1(i,j),a2=N2(i,j);
-    c=pal[0];
-    if(a2>.42)c=a2<.47&&r<.5?pal[0]:pal[2];
-    else if(a2<-.48)c=a2>-.53&&r<.5?pal[0]:pal[1];
-    if(a1>(MODE==='earth'?.93:.8)&&v>.66){c=a1<(MODE==='earth'?.955:.84)?DIRT[1]:(r<.12?DIRT[2]:DIRT[0])}
-    else if(r<.035)c=pal[1];else if(r>.988)c=pal[2];
-    if(H.disc)c=mix(c,H.tint,.12);else if(H.rt)c=mix(c,H.rt,.13);
-   }
-   if(v>=.56){let o=-1;for(const n of[k+1,k+W,k-1,k-W])if(n>=0&&n<N&&VX(n)>=.56&&own[n]!==own[k]){o=own[n];break}
-    if(o>=0){const O=HO[o];if(H.disc||O.disc)c=H.disc?mix(H.tint,[255,255,255],.1):O.tint;else if(o===WILDI||own[k]===WILDI){if((i+j)%2===0)c=c.map(x=>x*.74)}else if(O.ri!==H.ri)c=c.map(x=>x*.6);else if((i+j)%3!==2)c=c.map(x=>x*.76)}
-    else if(H.disc&&sc>1){for(const n of[k+2,k+2*W,k-2,k-2*W])if(n>=0&&n<N&&VX(n)>=.56&&own[n]!==own[k]){c=mix(c,H.tint,.5);break}}}
-  }
-  put(k,c)}
- // grass tufts in clumps, flowers in patches
- for(let j=Math.max(3,Y0-2);j<Math.min(Hh-3,Y1+2);j++)for(let i=Math.max(3,X0-2);i<Math.min(W-3,X1+2);i++){const k=j*W+i;if(VX(k)<.6||j+4>=yb||DNk(i,j)<4)continue;const r=hash(i*3+1,j*5+2),a1=N1(i,j),a2=N2(i,j);if(a1>.78)continue;const H=HO[own[k]],o=own[k],pal=H.disc?H.nat:H.natM;
-  if(a2>-.1&&a2<.4&&r<(sc>1?.022:.06)){for(const[di,dj]of sc>1?[[0,0],[-1,-1],[1,-1],[-2,-2],[2,-2],[0,-1]]:[[0,0],[-1,-1],[1,-1]]){const m=(j+dj)*W+i+di;if(VX(m)>=.6&&own[m]===o)putC(m,pal[3])}}
-  else if(H.disc&&sc>1&&a1<-.5&&r>.982){const fc=FLW[Math.floor(hash(j,i)*5)];for(const[di,dj]of[[0,-1],[-1,0],[1,0],[0,1]]){const m=(j+dj)*W+i+di;if(own[m]===o)putC(m,fc)}putC(k,[255,236,150])}}
- return foam;
-}
-let fineReady=false,dirtyC=null,dirtyF=null,fineJob=null,fineGen=0;let FOAMF=[];
-const clipF=(R)=>RECT(Math.max(0,Math.floor(R.x0/FS)),Math.max(0,Math.floor(R.y0/FS)),Math.min(FW,Math.ceil(R.x1/FS)),Math.min(FH,Math.ceil(R.y1/FS)));
-function bakeCoarse(R=WORLD){field(R);const i0=Math.max(0,Math.floor(R.x0/CELL)),j0=Math.max(0,Math.floor(R.y0/CELL)),i1=Math.min(GW,Math.ceil(R.x1/CELL)),j1=Math.min(GH,Math.ceil(R.y1/CELL));paint(LC,VA,OWN,1,0,i0,j0,i1,j1);LC.x.putImageData(LC.img,0,0,i0,j0,i1-i0,j1-j0)}
-function bakeLand(R){const full=!R;R=R||WORLD;bakeCoarse(R);hubs.forEach(H=>{H.bx=H.x;H.by=H.y});if(!full)dirtyC=unionR(dirtyC,R);dirtyF=unionR(dirtyF,R);fineJob=null;fineGen++;clearTimeout(fineTimer);fineTimer=setTimeout(startFine,full?0:280)}
-function startFine(){const R=dirtyF;if(!R)return;fineJob=fineSteps(R,fineGen)}
-function* fineSteps(R,gen){
- const F=clipF(R),M=12,fy0=Math.max(0,F.y0-M),fy1=Math.min(FH,F.y1+M),fx0=Math.max(0,F.x0-M),fx1=Math.min(FW,F.x1+M);
- for(let j=fy0;j<fy1;j++){const gy=(j*FS+FS/2-CO)/CELL,j0=Math.max(0,Math.min(GH-2,Math.floor(gy))),ty=Math.max(0,Math.min(1,gy-j0)),jr=Math.max(0,Math.min(GH-1,Math.round(gy)));
-  for(let i=fx0;i<fx1;i++){const gx=(i*FS+FS/2-CO)/CELL,i0=Math.max(0,Math.min(GW-2,Math.floor(gx))),tx=Math.max(0,Math.min(1,gx-i0)),k=j0*GW+i0;
-   FV[j*FW+i]=Math.min(255,Math.max(0,Math.round(200*((VA[k]*(1-tx)+VA[k+1]*tx)*(1-ty)+(VA[k+GW]*(1-tx)+VA[k+GW+1]*tx)*ty))));if(MODE!=='earth'){FO[j*FW+i]=OWN[jr*GW+Math.max(0,Math.min(GW-1,Math.round(gx)))];continue}
-   {const o=ownerAt(i*FS+FS/2,j*FS+FS/2);FO[j*FW+i]=o>=0?o:OWN[jr*GW+Math.max(0,Math.min(GW-1,Math.round(gx)))]}}
-  if((j-fy0)%40===39)yield}
- const foam=[];
- for(let y=F.y0;y<F.y1;y+=12){foam.push(...paint(LF,FV,FO,FS,.1,F.x0,y,F.x1,Math.min(F.y1,y+12)));yield}
- bakeObjects(F);yield;
- if(gen!==fineGen)return;
- const keep=[];for(let n=0;n<FOAMF.length;n+=2){const x=FOAMF[n],y=FOAMF[n+1];if(!(x>=F.x0&&x<F.x1&&y>=F.y0&&y<F.y1))keep.push(x,y)}FOAMF=keep.concat(foam);FOAM=FOAMF;FOAMPX=FS;
- LF.x.putImageData(LF.img,0,0,F.x0,F.y0,F.x1-F.x0,F.y1-F.y0);
- fineReady=true;dirtyC=null;dirtyF=null;
-}
-const inR=(R,x,y,m=0)=>R&&x>=R.x0-m&&x<=R.x1+m&&y>=R.y0-m&&y<=R.y1+m;
-const liveAt=(x,y)=>!fineReady||inR(dirtyC,x,y,20);
-let CLIP=RECT(0,0,1e9,1e9);const inClip=(X,Y)=>X>=CLIP.x0&&X<CLIP.x1&&Y>=CLIP.y0&&Y<CLIP.y1;
-function blit(L,grid,cx,cy,n=24,x0=cx-12,y0=cy-12){const d=L.img.data;for(let y=0;y<n;y++)for(let x=0;x<n;x++){const c=grid[y*n+x];if(!c)continue;const X=x0+x,Y=y0+y;if(X<0||Y<0||X>=L.w||Y>=L.h||!inClip(X,Y))continue;const p=(Y*L.w+X)*4,[r,g,b]=hx(c);d[p]=r;d[p+1]=g;d[p+2]=b;d[p+3]=255}}
-function shade(L,cx,cy,rx,ry,t){const d=L.img.data;for(let y=Math.floor(cy-ry-1);y<=cy+ry+1;y++)for(let x=Math.floor(cx-rx-1);x<=cx+rx+1;x++){if(x<0||y<0||x>=L.w||y>=L.h||!inClip(x,y))continue;const dx=(x+.5-cx)/rx,dy=(y+.5-cy)/ry,q=dx*dx+dy*dy;if(q>1.35)continue;if(q>1&&(x+y)%2)continue;const f=q>1?(1+t)/2:q>.55?(t+.06):t;const p=(y*L.w+x)*4;d[p]*=f;d[p+1]*=f;d[p+2]*=f}}
-function tufts(L,cx,cy,pal,span){const d=L.img.data,put=(x,y,c)=>{if(x<0||y<0||x>=L.w||y>=L.h||!inClip(x,y))return;const p=(y*L.w+x)*4;d[p]=c[0];d[p+1]=c[1];d[p+2]=c[2]};for(const dx of[-span,-Math.round(span*.45),Math.round(span*.4),span]){const x=cx+dx;put(x,cy,pal[3]);put(x-1,cy-1,pal[3]);put(x+1,cy-1,pal[3]);put(x,cy-1,pal[0]);put(x,cy-2,pal[2])}}
-const WKEYS=['rock','rock2','log','boat','coral','weed','lily'];
-function bakeObjects(F){CLIP=F;const near=(x,y,m)=>x/FS>=F.x0-m&&x/FS<F.x1+m&&y/FS>=F.y0-m&&y/FS<F.y1+m;
- const onLand=(x,y)=>{const i=Math.floor(x/FS),j=Math.floor(y/FS);return i>=0&&j>=0&&i<FW&&j<FH&&FV[j*FW+i]>=100};
- for(const o of wthings){if(o.t==='boat'||!near(o.x,o.y,20)||onLand(o.x,o.y))continue;const cx=Math.round(o.x/FS),cy=Math.round(o.y/FS);if(o.t==='rock'||o.t==='rock2'||o.t==='log')shade(LF,cx,cy+5,8,2.2,.82);blit(LF,WGRID[WKEYS.indexOf(o.t)],cx,cy)}
- props.forEach(p=>{p.x=p.H.x+p.dx;p.y=p.H.y+p.dy});
- for(const p of [...props].sort((a,b)=>a.y-b.y)){if(!near(p.x,p.y,44)||!onLand(p.x,p.y))continue;const P=PGRID[p.type],cx=Math.round(p.x/FS),cy=Math.round(p.y/FS),big=P.size>24,pal=p.H.disc?p.H.nat:p.H.natM;shade(LF,cx+(big?2:1),cy,big?P.size*.33:p.type==='flowers'?5:8,big?4.5:2.6,.74);blit(LF,P.g[p.H.disc?0:1],cx,cy,P.size,cx-(P.size>>1),cy-P.base);if(p.type!=='flowers')tufts(LF,cx,cy,pal,big?5:6)}
- CLIP=RECT(0,0,1e9,1e9);
-}
-/* water life: strokes placed per world cell with jitter (no visible tiling), plus things in the water */
+function recompose(){composeJob=composeSteps()}
 const WSPR={};
-const WGRID={};
-{const mk=(f)=>{const g=G();f(g,rng(9));const o=selout(g);WGRID[Object.keys(WSPR).length]=o;return toCanvas(outline(g))};
- WSPR.rock=mk(g=>{el(g,12,15,7,4.6,'#8c949a');el(g,13.5,16.6,5.6,2.8,'#646c72',(x,y)=>y>15);el(g,10.5,13.4,4,1.8,'#c6ccd0');px(g,15,13,'#5e8a4a');px(g,16,13,'#5e8a4a')});
- WSPR.rock2=mk(g=>{el(g,9,16,4.5,3.2,'#8c949a');el(g,9,14.6,2.6,1.2,'#c6ccd0');el(g,16,17,3.4,2.4,'#7a8288');el(g,16,16,1.8,.9,'#b4bac0')});
- WSPR.log=mk(g=>{rc(g,4,14,15,4,(x,y)=>y==14?'#b07a46':y==17?'#6e4526':'#8f5e34');el(g,19,16,2.2,2.2,'#d8b07a');px(g,19,16,'#8f5e34');px(g,9,15,'#6e4526');px(g,13,16,'#6e4526');rc(g,7,13,2,1,'#5e8a4a')});
- WSPR.boat=mk(g=>{for(let y=15;y<=19;y++)rc(g,3+(y-15),y,18-2*(y-15),1,y==15?'#c98a52':y==19?'#6e4526':'#a86a3a');rc(g,11,4,1,11,'#6e4526');for(let y=5;y<=13;y++)rc(g,12,y,Math.round((y-4)*.8),1,y%3?'#fbf6ea':'#e8dcc8');rc(g,4,14,16,1,'#e0aa6a')});
- WSPR.coral=mk(g=>{[[8,18,8,'#f27a8a'],[12,18,11,'#ff9a7a'],[16,18,7,'#f27a8a']].forEach(([x,y,h,c])=>{for(let t=0;t<h;t++)px(g,x+Math.round(Math.sin(t*.7)*1),y-t,c);px(g,x-1,y-h+2,c);px(g,x+1,y-h+3,c);px(g,x,y-h,sh(c,.3))})});
- WSPR.weed=mk(g=>{[[7,'#2f7a5a'],[10,'#3a9070'],[13,'#2f7a5a'],[16,'#3a9070']].forEach(([x,c],n)=>{for(let t=0;t<9+n%2*3;t++)px(g,x+Math.round(Math.sin(t*.6+n)*1.2),20-t,c)})});
- WSPR.lily=mk(g=>{el(g,10,15,5,3,'#4f9e4a');rc(g,10,13,3,2,null);px(g,10,13,null);el(g,9,14.5,2.6,1.2,'#74c060');el(g,17,17,3,1.8,'#4f9e4a');px(g,10,14,'#f6a6c6');px(g,11,14,'#ffd0e0')});
-}
-const wthings=[];
-function placeWater(){wthings.length=0;const R=rng(4242),vAt=(x,y)=>{const i=Math.floor(x/CELL),j=Math.floor(y/CELL);return i<0||j<0||i>=GW||j>=GH?0:VA[j*GW+i]};
- const regAt=(x,y)=>{let b=null,bd=1e9;for(const H of hubs){const d=Math.hypot(H.x-x,H.y-y)-H.IR;if(d<bd){bd=d;b=H}}return b};
- const spec=[['rock',.36,.47,70],['rock2',.33,.46,60],['weed',.27,.42,80],['coral',.3,.45,60],['lily',.38,.46,25],['log',.14,.3,10],['boat',.04,.2,7]];
- for(const[t,lo,hi,n]of spec){let k=0,tries=0;while(k<n&&tries++<n*400){const x=R()*WW,y=R()*WH,v=vAt(x,y);if(v<lo||v>hi)continue;const H=regAt(x,y);if(t==='coral'&&!['southeast_asia','oceania','south_asia','africa','americas'].includes(H.c.region))continue;if(t==='lily'&&!['east_asia','southeast_asia','south_asia'].includes(H.c.region))continue;if(wthings.some(o=>Math.hypot(o.x-x,o.y-y)<40))continue;wthings.push({t,x,y,p:R()*6.28,a:t==='weed'||t==='coral'?.75:1});k++}}
- wthings.sort((a,b)=>a.y-b.y)}
+{const g=G();for(let y=15;y<=19;y++)rc(g,3+(y-15),y,18-2*(y-15),1,y==15?'#c98a52':y==19?'#6e4526':'#a86a3a');rc(g,11,4,1,11,'#6e4526');for(let y=5;y<=13;y++)rc(g,12,y,Math.round((y-4)*.8),1,y%3?'#fbf6ea':'#e8dcc8');rc(g,4,14,16,1,'#e0aa6a');WSPR.boat=toCanvas(outline(g))}
+const boats=[];
+function placeBoats(){boats.length=0;for(let n=0;n<4000&&boats.length<10;n++){const x=hash(n,301)*WW,y=hash(307,n)*WH,dp=depthAtW(x,y);if(dp<20||dp>70)continue;if(boats.some(b=>Math.hypot(b.x-x,b.y-y)<900))continue;boats.push({x,y,p:hash(n,311)*6.28})}}
 const swimmers=Array.from({length:40},(_,i)=>({x:hash(i,61)*WW,y:hash(67,i)*WH,r:60+hash(i,71)*120,sp:(.08+hash(73,i)*.12)*(i%2?1:-1),p:hash(i,79)*6.28,z:hash(83,i)<.25?2:1}));
 
 const glints=Array.from({length:260},(_,i)=>({x:hash(i,11)*WW,y:hash(13,i)*WH,p:hash(i,17)*6.28,s:.6+hash(19,i)*1.4}));
@@ -649,7 +469,7 @@ function hit(x,y){
  for(const H of hubs)if(H.bb&&x>=H.bb[0]&&x<=H.bb[2]&&y>=H.bb[1]&&y<=H.bb[3])return H;
  return null;
 }
-function landAt(x,y){const[wx,wy]=U(x,y),i=Math.floor(wx/CELL),j=Math.floor(wy/CELL);if(i<0||j<0||i>=GW||j>=GH)return null;const k=j*GW+i;return VA[k]>=.5&&OWN[k]!==WILDI?hubs[OWN[k]]:null}
+function landAt(x,y){const[wx,wy]=U(x,y),h=ownerAtW(wx,wy);return h>=0?hubs[h]:null}
 const tip=$('#tip');
 function showTip(o,x,y){if(!o){tip.hidden=true;return}const n=o.kind==='dish'?o.d.name:o.c.name,nat=o.kind==='dish'?(o.d.native!==o.d.name?o.d.native:o.d.english):(o.disc?o.c.native:'uncharted');tip.innerHTML=`${esc(n)}<small>${esc(nat)}</small>`;tip.hidden=false;tip.style.left=Math.min(x+16,cw-tip.offsetWidth-8)+'px';tip.style.top=(y+18)+'px'}
 cv.addEventListener('pointerdown',e=>{
@@ -689,10 +509,10 @@ $('#zfit').onclick=()=>fly(viewFor(boxOf(hubs,20)));
 
 /* Earth mode: put each dish on its own cuisine's land, spread out (farthest-point picks) */
 function earthDishSlots(){hubs.forEach((H,hi)=>{H.dishes.forEach(o=>o.off=null);if(MODE!=='earth'||!H.disc)return;
- const r=H.IR*2.4,cand=[];const i0=Math.max(0,Math.floor((H.x-r)/CELL)),i1=Math.min(GW,Math.ceil((H.x+r)/CELL)),j0=Math.max(0,Math.floor((H.y-r)/CELL)),j1=Math.min(GH,Math.ceil((H.y+r)/CELL));
- for(let j=j0;j<j1;j+=2)for(let i=i0;i<i1;i+=2){const k=j*GW+i;if(OWN[k]!==hi||VA[k]<.64)continue;const x=i*CELL+CO,y=j*CELL+CO;if(Math.hypot(x-H.x,y-H.y)>r)continue;cand.push([x,y])}
+ const r=H.IR*2.4,cand=[];const i0=Math.max(0,Math.floor((H.x-r)/FS)),i1=Math.min(FW,Math.ceil((H.x+r)/FS)),j0=Math.max(0,Math.floor((H.y-r)/FS)),j1=Math.min(FH,Math.ceil((H.y+r)/FS));
+ for(let j=j0;j<j1;j+=4)for(let i=i0;i<i1;i+=4){const k=j*FW+i;if(!OWNI[k]||idmap[OWNI[k]-1]!==hi||INL[k]<5)continue;const x=i*FS+FS/2,y=j*FS+FS/2;if(Math.hypot(x-H.x,y-H.y)>r)continue;cand.push([x,y])}
  if(!cand.length)return;let cx=0,cy=0;cand.forEach(([x,y])=>{cx+=x;cy+=y});cx/=cand.length;cy/=cand.length;
- const chosen=[];for(const o of H.dishes){let best=null,bs=-1e9;for(const[x,y]of cand){let md=chosen.length?1e9:200;for(const[a,b]of chosen)md=Math.min(md,Math.hypot(a-x,(b-y)*1.2));const sc=Math.min(md,70)-.18*Math.hypot(x-cx,y-cy);if(sc>bs){bs=sc;best=[x,y]}}chosen.push(best);o.off=[best[0]-H.x,best[1]-H.y-14]}})}
+ const chosen=[];for(const o of H.dishes){let best=null,bs=-1e9;for(const[x,y]of cand){let md=chosen.length?1e9:200;for(const[a,b]of chosen)md=Math.min(md,Math.hypot(a-x,(b-y)*1.2));const sc=Math.min(md,96)-.12*Math.hypot(x-cx,y-cy);if(sc>bs){bs=sc;best=[x,y]}}chosen.push(best);o.off=[best[0]-H.x,best[1]-H.y-14]}})}
 /* layout toggle: stylized islands vs Earth-shaped */
 
 /* legend */
@@ -755,27 +575,29 @@ function banner(c,H,x,y){
 function corners(c,x,y,s){const k=Math.max(6,s*.18);[[3,'#2a1a10'],[1.5,'#f2b632']].forEach(([lw,col])=>{c.lineWidth=lw;c.strokeStyle=col;[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([sx,sy])=>{const X=x+sx*s/2,Y=y+sy*s/2;c.beginPath();c.moveTo(X,Y-sy*k);c.lineTo(X,Y);c.lineTo(X-sx*k,Y);c.stroke()})})}
 function draw(){
  const c=ctx;c.setTransform(dpr*V.S,0,0,dpr*V.S,dpr*(cw/2-V.cx*V.S),dpr*(ch/2-V.cy*V.S));c.imageSmoothingEnabled=false;
- c.fillStyle='rgb(44,108,176)';{const[x0,y0]=U(0,0),[x1,y1]=U(cw,ch);c.fillRect(x0-10,y0-10,x1-x0+20,y1-y0+20)}
- if(!fineReady)c.drawImage(LC.cv,0,0,GW*CELL,GH*CELL);else{c.drawImage(LF.cv,0,0,FW*FS,FH*FS);if(dirtyC){const i0=Math.max(0,Math.floor(dirtyC.x0/CELL)),j0=Math.max(0,Math.floor(dirtyC.y0/CELL)),i1=Math.min(GW,Math.ceil(dirtyC.x1/CELL)),j1=Math.min(GH,Math.ceil(dirtyC.y1/CELL));c.drawImage(LC.cv,i0,j0,i1-i0,j1-j0,i0*CELL,j0*CELL,(i1-i0)*CELL,(j1-j0)*CELL)}}
- const [vx0,vy0]=U(0,0),[vx1,vy1]=U(cw,ch),inV=(x,y,m=40)=>x>vx0-m&&x<vx1+m&&y>vy0-m&&y<vy1+m,deepAt=(x,y)=>{const i=Math.floor(x/CELL),j=Math.floor(y/CELL);return i<0||j<0||i>=GW||j>=GH||VA[j*GW+i]<.28};
+ c.fillStyle='#2b6db6';{const[x0,y0]=U(0,0),[x1,y1]=U(cw,ch);c.fillRect(x0-10,y0-10,x1-x0+20,y1-y0+20)}
+ if(mapLoaded)c.drawImage(LF.cv,0,0,FW*FS,FH*FS);
+ const [vx0,vy0]=U(0,0),[vx1,vy1]=U(cw,ch),inV=(x,y,m=40)=>x>vx0-m&&x<vx1+m&&y>vy0-m&&y<vy1+m;
+ if(mapLoaded){
  // fish shadows gliding under the surface
- if(!RM)for(const f of swimmers){const a=T*f.sp+f.p,x=f.x+Math.cos(a)*f.r,y=f.y+Math.sin(a)*f.r*.6;if(!inV(x,y))continue;const i=Math.floor(x/CELL),j=Math.floor(y/CELL);const v=i<0||j<0||i>=GW||j>=GH?0:VA[j*GW+i];if(v>.4)continue;const dir=Math.sign(-Math.sin(a)*f.sp)||1,z=FS*f.z;c.fillStyle='rgba(20,52,96,.38)';c.fillRect(x-4*z,y-z,8*z,2*z);c.fillRect(x-3*z,y-1.5*z,6*z,3*z);c.fillRect(x-dir*5*z,y-1.5*z,z,3*z);if(Math.sin(T*1.7+f.p)>.96){c.fillStyle='rgba(230,248,255,.8)';const bt=(T*3+f.p)%1;c.fillRect(x+dir*4*z,y-6*z-bt*8*z,FS,FS)}}
- // things in the water (rocks, seaweed, coral, lily pads, logs, boats)
- for(const o of wthings){if(!inV(o.x,o.y,60))continue;if(!liveAt(o.x,o.y)&&o.t!=='boat'){if(o.t==='rock'||o.t==='rock2'||o.t==='log'){const i=Math.floor(o.x/CELL),j=Math.floor(o.y/CELL);if(i>=0&&j>=0&&i<GW&&j<GH&&VA[j*GW+i]>=.47)continue;const s_=24*FS,ph=RM?0:(T*1.2+o.p)%2,rr=s_*.3+ph*FS*3;c.fillStyle=`rgba(255,255,255,${.55-ph*.26})`;c.fillRect(Math.round((o.x-rr)/FS)*FS,Math.round((o.y+s_*.22)/FS)*FS,Math.round(rr*2/FS)*FS,FS)}continue}const i=Math.floor(o.x/CELL),j=Math.floor(o.y/CELL);if(i>=0&&j>=0&&i<GW&&j<GH&&VA[j*GW+i]>=.47)continue;const s_=24*FS,bob=(o.t==='boat'||o.t==='log'||o.t==='lily')&&!RM?Math.round(Math.sin(T*1.4+o.p)*1.5)*FS:0;c.globalAlpha=o.a;c.drawImage(WSPR[o.t],o.x-s_/2,o.y-s_/2+bob,s_,s_);c.globalAlpha=1;
-  if(o.t==='rock'||o.t==='rock2'||o.t==='boat'||o.t==='log'){const ph=RM?0:(T*1.2+o.p)%2,rr=s_*.3+ph*FS*3;c.fillStyle=`rgba(255,255,255,${.6-ph*.28})`;c.fillRect(o.x-rr,o.y+s_*.22+bob,rr*2,FS)}}
- // surface strokes: one per jittered world cell, shimmering in 4 frames
+ if(!RM)for(const f of swimmers){const a=T*f.sp+f.p,x=f.x+Math.cos(a)*f.r,y=f.y+Math.sin(a)*f.r*.6;if(!inV(x,y))continue;if(depthAtW(x,y)<10)continue;const dir=Math.sign(-Math.sin(a)*f.sp)||1,z=FS*f.z,X=Math.round(x/FS)*FS,Y=Math.round(y/FS)*FS;c.fillStyle='rgba(18,48,92,.35)';c.fillRect(X-4*z,Y-z,8*z,2*z);c.fillRect(X-3*z,Y-2*z,6*z,4*z);c.fillRect(X-dir*5*z,Y-2*z,z,4*z)}
+ // boats bobbing, with a wake
+ for(const o of boats){if(!inV(o.x,o.y,60))continue;const s_=24*FS,bob=RM?0:Math.round(Math.sin(T*1.4+o.p)*1.5)*FS;c.drawImage(WSPR.boat,o.x-s_/2,o.y-s_/2+bob,s_,s_);const ph=RM?0:(T*1.2+o.p)%2,rr=Math.round((s_*.3+ph*FS*3)/FS)*FS;c.fillStyle=`rgba(255,255,255,${.6-ph*.28})`;c.fillRect(o.x-rr,o.y+s_*.22+bob,rr*2,FS)}
+ // surface strokes: designed 4-frame shimmer, one per jittered cell, tinted by depth
  {const Gs=46,st=V.S<.22?3:V.S<.4?2:1,gx0=Math.floor(vx0/Gs)-1,gx1=Math.ceil(vx1/Gs)+1,gy0=Math.floor(vy0/Gs)-1,gy1=Math.ceil(vy1/Gs)+1;
-  for(let gy=gy0;gy<=gy1;gy+=st)for(let gx=gx0;gx<=gx1;gx+=st){const h=hash(gx+500,gy+500);if(h<.3)continue;const x=gx*Gs+hash(gy+9,gx+3)*Gs,y=gy*Gs+hash(gx+7,gy+11)*Gs;const i=Math.floor(x/CELL),j=Math.floor(y/CELL),v=i<0||j<0||i>=GW||j>=GH?0:VA[j*GW+i];if(v>.44)continue;
-   const fr=RM?0:Math.floor(T*2.4+h*16)%4,L=(3+Math.floor(h*6))*FS,dx=[0,1,2,1][fr]*FS,yy=Math.round(y/FS)*FS,xx=Math.round(x/FS)*FS+dx;const shallow=v>.3;
-   c.fillStyle=shallow?'#c6eef4':v>.16?'#8ccdee':'#6fb0e0';c.fillRect(xx,yy,L-(fr==3?FS:0),FS);if(fr==1||fr==2){c.fillStyle=shallow?'#f2fcff':'#b4e2f6';c.fillRect(xx+FS,yy-FS,L-2*FS,FS)}}}
- // shore foam lapping
- for(let b=0;b<4;b++){c.fillStyle=`rgba(255,255,255,${.18+b*.14})`;for(let n=0;n<FOAM.length;n+=2){const i=FOAM[n],j=FOAM[n+1],x=i*FOAMPX,y=j*FOAMPX;if(!inV(x,y))continue;const sc_=FOAMPX===CELL?1:CELL/FS,a=RM?.3:Math.sin(T*1.6-(i*.21+j*.17)/sc_+hash(i,j)*1.2);if(a<.15+b*.2||a>=.35+b*.2&&b<3)continue;c.fillRect(x,y,FOAMPX===CELL?CELL:FS*3,FOAMPX===CELL?CELL:FS)}}
+  for(let gy=gy0;gy<=gy1;gy+=st)for(let gx=gx0;gx<=gx1;gx+=st){const h=hash(gx+500,gy+500);if(h<.3)continue;const x=gx*Gs+hash(gy+9,gx+3)*Gs,y=gy*Gs+hash(gx+7,gy+11)*Gs;const dp=depthAtW(x,y);if(dp<6)continue;
+   const fr=RM?0:Math.floor(T*2.4+h*16)%4,L=(3+Math.floor(h*5))*FS,dx=[0,1,2,1][fr]*FS,yy=Math.round(y/FS)*FS,xx=Math.round(x/FS)*FS+dx;
+   c.fillStyle=dp<18?'#a9e6f2':dp<40?'#79c6ec':'#5aa6df';c.fillRect(xx,yy,L-(fr==3?FS:0),FS);if(fr==1||fr==2){c.fillStyle=dp<18?'#e8fbff':'#a9dcf4';c.fillRect(xx+FS,yy-FS,L-2*FS,FS)}}}
+ // shore foam lapping along the painted foam line
+ if(V.S>.22){const bx0=Math.floor(vx0/FS/FB),bx1=Math.floor(vx1/FS/FB),by0=Math.floor(vy0/FS/FB),by1=Math.floor(vy1/FS/FB);
+  for(let by=by0;by<=by1;by++)for(let bx=bx0;bx<=bx1;bx++){const A=FOAMB.get(bx+','+by);if(!A)continue;for(let n=0;n<A.length;n+=2){const i=A[n],j=A[n+1],a=RM?.3:Math.sin(T*1.6-(i*.07+j*.06)+hash(i,j)*.8);if(a<.55)continue;c.fillStyle=a>.85?'#ffffff':'rgba(255,255,255,.55)';c.fillRect(i*FS,j*FS,FS*2,FS)}}}
  // glints
- if(!RM)for(const g of glints){if(!inV(g.x,g.y)||!deepAt(g.x,g.y))continue;const a=Math.sin(T*g.s+g.p);if(a<.55)continue;const z=3*(a>.85?1.6:1);c.fillStyle=`rgba(255,255,255,${(a-.55)*2.2})`;c.fillRect(g.x-z/2,g.y-z*1.5,z,z*3);c.fillRect(g.x-z*1.5,g.y-z/2,z*3,z)}
+ if(!RM)for(const g of glints){if(!inV(g.x,g.y)||depthAtW(g.x,g.y)<14)continue;const a=Math.sin(T*g.s+g.p);if(a<.55)continue;const z=FS*(a>.85?2:1),X=Math.round(g.x/FS)*FS,Y=Math.round(g.y/FS)*FS;c.fillStyle=`rgba(255,255,255,${Math.min(1,(a-.55)*2.6)})`;c.fillRect(X,Y-z,FS,z*2+FS);c.fillRect(X-z,Y,z*2+FS,FS)}
  // jumping fish with splash
- if(!RM)for(const f of fish){if(!inV(f.x,f.y)||!deepAt(f.x,f.y))continue;const t=((T+f.p)%f.per);if(t<.9){const u=t/.9,x=f.x+f.dir*u*36,y=f.y-Math.sin(Math.PI*u)*30;c.fillStyle='#2a1a10';c.fillRect(x-5,y-3,10,6);c.fillStyle=u<.5?'#f6a04a':'#e8884a';c.fillRect(x-4,y-2,8,4);c.fillStyle='#fff';c.fillRect(x+f.dir*2-1,y-2,2,2);c.fillStyle='#f6a04a';c.fillRect(x-f.dir*6-2,y-2,3,4)}else if(t<1.6){const u=(t-.9)/.7,rr=6+u*16;c.fillStyle=`rgba(255,255,255,${.8*(1-u)})`;for(let a=0;a<8;a++)c.fillRect(f.x+f.dir*36+Math.cos(a*.785)*rr-2,f.y+Math.sin(a*.785)*rr*.45-1,4,3)}}
+ if(!RM)for(const f of fish){if(!inV(f.x,f.y)||depthAtW(f.x,f.y)<14)continue;const t=((T+f.p)%f.per);if(t<.9){const u=t/.9,x=Math.round((f.x+f.dir*u*36)/FS)*FS,y=Math.round((f.y-Math.sin(Math.PI*u)*30)/FS)*FS;c.fillStyle='#2a1a10';c.fillRect(x-5,y-3,10,6);c.fillStyle=u<.5?'#f6a04a':'#e8884a';c.fillRect(x-4,y-2,8,4);c.fillStyle='#fff';c.fillRect(x+f.dir*2-1,y-2,2,2);c.fillStyle='#f6a04a';c.fillRect(x-f.dir*6-2,y-2,3,4)}else if(t<1.6){const u=(t-.9)/.7,rr=6+u*16;c.fillStyle=`rgba(255,255,255,${.8*(1-u)})`;for(let a=0;a<8;a++)c.fillRect(Math.round((f.x+f.dir*36+Math.cos(a*.785)*rr)/FS)*FS,Math.round((f.y+Math.sin(a*.785)*rr*.45)/FS)*FS,4,2)}}
  // seagulls
- if(!RM){c.fillStyle='#ffffff';for(const g of gulls){const x=((g.o+g.v*T)%WW+WW)%WW,y=g.y+Math.sin(T*.5+g.p)*30,f=Math.sin(T*6+g.p)>0;if(!inV(x,y))continue;c.fillStyle='rgba(20,40,60,.18)';c.fillRect(x-6,y+40,12,3);c.fillStyle='#ffffff';c.fillRect(x-2,y,4,4);c.fillRect(x-8,y+(f?-4:2),6,3);c.fillRect(x+2,y+(f?-4:2),6,3);c.fillStyle='#2a3a48';c.fillRect(x-9,y+(f?-5:2),2,2);c.fillRect(x+7,y+(f?-5:2),2,2)}}
+ if(!RM){for(const g of gulls){const x=Math.round((((g.o+g.v*T)%WW+WW)%WW)/FS)*FS,y=Math.round((g.y+Math.sin(T*.5+g.p)*30)/FS)*FS,f=Math.sin(T*6+g.p)>0;if(!inV(x,y))continue;c.fillStyle='rgba(20,40,60,.18)';c.fillRect(x-6,y+40,12,2);c.fillStyle='#ffffff';c.fillRect(x-2,y,4,4);c.fillRect(x-8,y+(f?-4:2),6,2);c.fillRect(x+2,y+(f?-4:2),6,2);c.fillStyle='#2a3a48';c.fillRect(x-10,y+(f?-4:2),2,2);c.fillRect(x+8,y+(f?-4:2),2,2)}}
+ }
  c.setTransform(dpr,0,0,dpr,0,0);c.textAlign='center';c.textBaseline='middle';
  const fH=sel?(sel.kind==='hub'?sel:sel.H):null,hH=hover?(hover.kind==='hub'?hover:hover.H):null;
  c.setLineDash([6,6]);c.lineDashOffset=-T*14;
@@ -784,11 +606,8 @@ function draw(){
   const[ax,ay]=P2(Tg.x,Tg.y),[bx,by]=P2(o.x,o.y),mx=(ax+bx)/2,my=(ay+by)/2,dx=bx-ax,dy=by-ay;
   c.beginPath();c.moveTo(ax,ay);c.quadraticCurveTo(mx-dy*.18,my+dx*.18,bx,by);c.strokeStyle=on?hsl(o.H.h,60,30,.95):'rgba(70,45,20,.3)';c.lineWidth=on?2.5:1.5;c.stroke()}
  c.setLineDash([]);
- props.forEach(p=>{p.x=p.H.x+p.dx;p.y=p.H.y+p.dy});
- const order=[...props.filter(p=>liveAt(p.x,p.y)),...dishes].sort((a,b)=>(a.y+(a.kind==='prop'?a.w*.3:0)-b.y-(b.kind==='prop'?b.w*.3:0))+((a===sel||a===hover)-(b===sel||b===hover))*1e5);
- for(const o of order){if(o.kind==='prop'){const PG=PGRID[o.type],[x,y]=P2(o.x,o.y-(PG.base-PG.size/2)*FS),s=Math.max(PG.size*FS*V.S,10);if(x<-s||y<-s||x>cw+s||y>ch+s)continue;c.globalAlpha=fH&&o.H!==fH?.55:1;c.fillStyle='rgba(30,40,20,.22)';c.beginPath();c.ellipse(x,y+s*.42,s*.32,s*.08,0,0,7);c.fill();const sw=RM?0:Math.round(Math.sin(T*1.3+o.ph)*Math.max(1,s/24)*.6);c.drawImage(PSPR[o.type][o.H.disc?0:1],Math.round(x-s/2+sw),Math.round(y-s/2),Math.round(s),Math.round(s));
-   if(o.type==='cherry'&&o.H.disc&&!RM&&s>18)for(let k=0;k<3;k++){const u=((T*.25+o.ph+k*.33)%1),px_=x+Math.sin(T*1.5+k*2+o.ph)*s*.3+(k-1)*s*.2,py=y-s*.1+u*s*.7;c.fillStyle=`rgba(255,170,200,${1-u})`;c.fillRect(px_,py,Math.max(2,s/16),Math.max(2,s/22))}
-   c.globalAlpha=1;continue}
+ const order=[...dishes].sort((a,b)=>(a.y-b.y)+((a===sel||a===hover)-(b===sel||b===hover))*1e5);
+ for(const o of order){
   o.sc+=((o===sel?1.2:o===hover?1.14:1)-o.sc)*.2;
   const[x,y]=P2(o.x,o.y),s=sDish(o),base=fH&&o.H!==fH&&!(o.d.lineage||[]).includes(fH.id)?.4:1;c.globalAlpha=base;
   c.fillStyle='rgba(40,25,10,.25)';c.beginPath();c.ellipse(x,y+s*.4,s*.36,s*.1,0,0,7);c.fill();
@@ -812,10 +631,16 @@ function frame(now){
  if(zt){const w=U(zt.ax,zt.ay);V.S=clampS(V.S+(zt.S-V.S)*.2);V.cx=w[0]-(zt.ax-cw/2)/V.S;V.cy=w[1]-(zt.ay-ch/2)/V.S;if(Math.abs(zt.S-V.S)<zt.S*.002)zt=null}
  if(inert){V.cx-=inert.vx/V.S;V.cy-=inert.vy/V.S;inert.vx*=.92;inert.vy*=.92;if(Math.hypot(inert.vx,inert.vy)<.15)inert=null}
  if(anim){const k=.14;V.cx+=(anim.cx-V.cx)*k;V.cy+=(anim.cy-V.cy)*k;V.S=clampS(V.S+(anim.S-V.S)*k);if(Math.abs(anim.S-V.S)<.001&&Math.hypot(anim.cx-V.cx,anim.cy-V.cy)<.5)anim=null}
- if(fineJob){const t0=performance.now();while(performance.now()-t0<7){if(fineJob.next().done){fineJob=null;break}}}
+ if(composeJob){const t0=performance.now();while(performance.now()-t0<8){if(composeJob.next().done){composeJob=null;break}}}
  draw();requestAnimationFrame(frame);
 }
-bakeCoarse();earthDishSlots();dishes.forEach(o=>{[o.x,o.y]=target(o)});layoutProps();placeWater();hubs.forEach(H=>{H.bx=H.x;H.by=H.y});dirtyF=WORLD;fineJob=fineSteps(WORLD,fineGen);requestAnimationFrame(frame);
-window.__fa={select,DB,HB,openSheet,fly,viewFor,boxOf,VA,GW,CELL};
+requestAnimationFrame(frame);
+Promise.all([loadImg(AR.terrain||'terrain.png'),loadImg(AR.info||'info.png'),loadImg(AR.atlas)]).then(([tIm,iIm,aIm])=>{
+ const inf=readPixels(iIm).data;for(let k=0;k<NPX;k++){OWNI[k]=inf[k*4];DEP[k]=inf[k*4+1];INL[k]=inf[k*4+2]}
+ BASE=readPixels(tIm);ATL=readPixels(aIm);LF.x.drawImage(tIm,0,0);mapLoaded=true;
+ for(let j=0;j<FH;j+=1)for(let i=(j*3)%5;i<FW;i+=5){const k=j*FW+i;if(!OWNI[k]&&DEP[k]===1){const key=Math.floor(i/FB)+','+Math.floor(j/FB);let A=FOAMB.get(key);if(!A)FOAMB.set(key,A=[]);A.push(i,j)}}
+ earthDishSlots();dishes.forEach(o=>{[o.x,o.y]=target(o)});placeBoats();recompose();
+}).catch(e=>{console.error(e);const h=$('#hint');if(h){h.textContent='Map image failed to load.';h.hidden=false}});
+window.__fa={select,DB,HB,openSheet,fly,viewFor,boxOf,ready:()=>landReady};
 }
 </script>
