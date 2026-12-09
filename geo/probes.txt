@@ -1,0 +1,209 @@
+Anchorage,61.2,-149.9,american
+Fairbanks,64.8,-147.7,american
+Nome,64.5,-165.4,american
+Utqiagvik,71.3,-156.8,american
+Whitehorse,60.7,-135,canadian
+Yellowknife,62.5,-114.4,canadian
+Iqaluit,63.7,-68.5,inuit
+Nuuk,64.2,-51.7,inuit
+Vancouver,49.3,-123.1,canadian
+Seattle,47.6,-122.3,american
+Calgary,51,-114,canadian
+Great Falls,47.5,-111.3,american
+Regina,50.45,-104.6,canadian
+Fargo,46.9,-96.8,american
+Winnipeg,49.9,-97.1,canadian
+Toronto,43.65,-79.4,canadian
+Detroit,42.3,-83,american
+Montreal,45.5,-73.6,canadian
+Portland ME,43.7,-70.3,american
+Halifax,44.65,-63.6,canadian
+Boston,42.4,-71,american
+New York,40.7,-74,american
+Washington,38.9,-77,american
+Chicago,41.9,-87.6,american
+Denver,39.7,-105,american
+Los Angeles,34,-118.2,american
+Phoenix,33.45,-112,american
+Dallas,32.8,-96.8,american
+Houston,29.8,-95.4,american
+Atlanta,33.75,-84.4,southern_soul
+Nashville,36.2,-86.8,southern_soul
+Charlotte,35.2,-80.8,southern_soul
+Miami,25.8,-80.2,southern_soul
+New Orleans,30,-90,cajun_creole
+Lafayette,30.2,-92,cajun_creole
+Memphis,35.1,-90,southern_soul
+Monterrey,25.7,-100.3,mexican
+Mexico City,19.4,-99.1,mexican
+Merida,20.97,-89.6,mexican
+Guatemala City,14.6,-90.5,mexican
+San Salvador,13.7,-89.2,mexican
+Managua,12.1,-86.25,caribbean
+San Jose CR,9.9,-84.1,caribbean
+Panama City,9,-79.5,caribbean
+Havana,23.1,-82.4,caribbean
+Kingston,18,-76.8,jamaican
+Port-au-Prince,18.55,-72.3,caribbean
+San Juan,18.47,-66.1,caribbean
+Port of Spain,10.65,-61.5,caribbean
+Caracas,10.5,-66.9,caribbean
+Bogota,4.7,-74.1,caribbean
+Quito,-0.2,-78.5,peruvian
+Lima,-12,-77,peruvian
+La Paz,-16.5,-68.15,peruvian
+Manaus,-3.1,-60,brazilian
+Salvador,-12.97,-38.5,brazilian
+Sao Paulo,-23.55,-46.6,brazilian
+Porto Alegre,-30,-51.2,brazilian
+Asuncion,-25.3,-57.6,argentine
+Montevideo,-34.9,-56.2,argentine
+Buenos Aires,-34.6,-58.4,argentine
+Santiago,-33.45,-70.65,argentine
+Reykjavik,64.1,-21.9,nordic
+Dublin,53.3,-6.3,british_irish
+London,51.5,-0.1,british_irish
+Paris,48.9,2.35,french
+Brussels,50.85,4.35,french
+Amsterdam,52.4,4.9,german_austrian
+Copenhagen,55.7,12.6,nordic
+Aarhus,56.15,10.2,nordic
+Hamburg,53.55,10,german_austrian
+Berlin,52.5,13.4,german_austrian
+Geneva,46.2,6.15,french
+Zurich,47.4,8.5,german_austrian
+Vienna,48.2,16.4,german_austrian
+Prague,50.1,14.4,german_austrian
+Ljubljana,46.05,14.5,balkan
+Budapest,47.5,19,hungarian
+Warsaw,52.2,21,eastern_european
+Vilnius,54.7,25.3,eastern_european
+Riga,56.9,24.1,eastern_european
+Tallinn,59.4,24.75,eastern_european
+Helsinki,60.2,24.9,nordic
+Kyiv,50.45,30.5,eastern_european
+Minsk,53.9,27.6,eastern_european
+Chisinau,47,28.9,balkan
+Bucharest,44.4,26.1,balkan
+Belgrade,44.8,20.5,balkan
+Zagreb,45.8,16,balkan
+Sofia,42.7,23.3,balkan
+Athens,37.98,23.7,greek
+Thessaloniki,40.6,22.9,greek
+Istanbul,41,29,turkish
+Moscow,55.75,37.6,russian
+St Petersburg,59.9,30.3,russian
+Rostov,47.2,39.7,russian
+Madrid,40.4,-3.7,spanish
+Barcelona,41.4,2.2,spanish
+Lisbon,38.7,-9.1,portuguese
+Porto,41.15,-8.6,portuguese
+Rome,41.9,12.5,italian
+Milan,45.46,9.19,italian
+Palermo,38.1,13.4,italian
+Tbilisi,41.7,44.8,georgian
+Yerevan,40.2,44.5,georgian
+Baku,40.4,49.9,persian
+Tehran,35.7,51.4,persian
+Baghdad,33.3,44.4,levantine
+Damascus,33.5,36.3,levantine
+Amman,31.9,35.9,levantine
+Riyadh,24.7,46.7,arabian
+Sanaa,15.4,44.2,arabian
+Muscat,23.6,58.4,arabian
+Kabul,34.5,69.2,afghan
+Tashkent,41.3,69.2,central_asian
+Almaty,43.2,76.9,central_asian
+Urumqi,43.8,87.6,xinjiang
+Karachi,24.9,67,pakistani
+Lahore,31.5,74.3,pakistani
+Delhi,28.6,77.2,north_indian
+Ahmedabad,23,72.6,north_indian
+Mumbai,19.1,72.9,south_indian
+Chennai,13.1,80.3,south_indian
+Kolkata,22.6,88.4,bengali
+Dhaka,23.8,90.4,bengali
+Kathmandu,27.7,85.3,nepali
+Thimphu,27.5,89.6,nepali
+Lhasa,29.6,91.1,tibetan
+Colombo,6.9,79.9,sri_lankan
+Yangon,16.8,96.2,burmese
+Chiang Mai,18.8,98.9,thai
+Bangkok,13.7,100.5,thai
+Vientiane,17.9,102.6,lao
+Khon Kaen,16.4,102.8,lao
+Phnom Penh,11.6,104.9,cambodian
+Hanoi,21,105.8,vietnamese
+Saigon,10.8,106.7,vietnamese
+Kuala Lumpur,3.1,101.7,malaysian_singaporean
+Singapore,1.35,103.8,malaysian_singaporean
+Kuching,1.55,110.3,malaysian_singaporean
+Jakarta,-6.2,106.8,indonesian
+Medan,3.6,98.7,indonesian
+Bali,-8.4,115.2,indonesian
+Makassar,-5.1,119.4,indonesian
+Manila,14.6,121,filipino
+Taipei,25,121.5,taiwanese
+Fuzhou,26.1,119.3,fujian
+Xiamen,24.5,118.1,fujian
+Shanghai,31.2,121.5,jiangnan
+Nanjing,32,118.8,jiangnan
+Guangzhou,23.1,113.3,cantonese
+Nanning,22.8,108.3,cantonese
+Haikou,20,110.3,hainanese
+Changsha,28.2,112.9,hunan
+Wuhan,30.6,114.3,hunan
+Chengdu,30.6,104,sichuan
+Chongqing,29.5,106.5,sichuan
+Guiyang,26.6,106.7,sichuan
+Kunming,25,102.7,yunnan
+Xian,34.3,108.9,northern_chinese
+Beijing,39.9,116.4,northern_chinese
+Shenyang,41.8,123.4,northern_chinese
+Harbin,45.7,126.6,northern_chinese
+Hohhot,40.8,111.7,mongolian
+Ulaanbaatar,47.9,106.9,mongolian
+Pyongyang,39,125.75,korean
+Seoul,37.5,127,korean
+Tokyo,35.7,139.7,japanese
+Sapporo,43.1,141.35,japanese
+Vladivostok,43.1,131.9,russian
+Cairo,30,31.2,egyptian
+Khartoum,15.6,32.5,egyptian
+Juba,4.85,31.6,east_african
+Addis Ababa,9,38.7,ethiopian
+Mogadishu,2,45.3,ethiopian
+Nairobi,-1.3,36.8,east_african
+Kampala,0.3,32.6,east_african
+Dar es Salaam,-6.8,39.3,east_african
+Kinshasa,-4.3,15.3,west_african
+Goma,-1.7,29.2,east_african
+Lubumbashi,-11.7,27.5,south_african
+Luanda,-8.8,13.2,south_african
+Lusaka,-15.4,28.3,south_african
+Harare,-17.8,31,south_african
+Maputo,-25.9,32.6,south_african
+Nampula,-15.1,39.3,south_african
+Antananarivo,-18.9,47.5,east_african
+Cape Town,-33.9,18.4,south_african
+Windhoek,-22.6,17.1,south_african
+Lagos,6.5,3.4,nigerian
+Kano,12,8.5,nigerian
+Accra,5.6,-0.2,west_african
+Dakar,14.7,-17.4,west_african
+Bamako,12.6,-8,west_african
+Niamey,13.5,2.1,west_african
+Yaounde,3.85,11.5,west_african
+NDjamena,12.1,15,west_african
+Casablanca,33.6,-7.6,moroccan
+Algiers,36.7,3.1,moroccan
+Tunis,36.8,10.2,moroccan
+Tripoli,32.9,13.2,moroccan
+Sydney,-33.87,151.2,australian
+Perth,-31.95,115.9,australian
+Auckland,-36.85,174.8,australian
+Port Moresby,-9.4,147.2,hawaiian_polynesian
+Suva,-18.1,178.4,hawaiian_polynesian
+Honolulu,21.3,-157.85,hawaiian_polynesian
+Novosibirsk,55,82.9,russian
+Yakutsk,62,129.7,russian
