@@ -1,0 +1,29 @@
+{
+  "name": "flavor-atlas",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "project": "node geo/project.mjs 10000",
+    "territories": "node geo/territories.mjs",
+    "land": "node geo/render_land.js",
+    "owners": "node geo/render_territories.js",
+    "probes": "node geo/probe.mjs",
+    "geo": "npm run project && npm run territories && npm run land && npm run owners && npm run probes",
+    "build": "python3 tools/build.py",
+    "check": "python3 tools/check_places.py",
+    "preview": "python3 tools/preview_territories.py",
+    "shots": "node tools/screenshot.js",
+    "all": "npm run geo && npm run build && npm run check"
+  },
+  "dependencies": {
+    "d3-geo": "3.1.0",
+    "d3-geo-projection": "4.0.0",
+    "echarts": "4.9.0",
+    "topojson-client": "3.1.0",
+    "us-atlas": "3.0.1",
+    "world-atlas": "2.0.2"
+  },
+  "devDependencies": {
+    "playwright": "^1.47.0"
+  }
+}
