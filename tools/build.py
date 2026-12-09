@@ -5,7 +5,7 @@ art = json.load(open('build/art.json')); meta = json.load(open('build/props.json
 types = list(meta); tix = {t: i for i, t in enumerate(types)}
 pb = np.array([[x, y, tix[t], o] for x, y, t, o in art['props'] if t in tix], np.uint16).ravel()
 AR = {'W': art['W'], 'H': art['H'], 'FS': art['FS'], 'ids': art['ids'], 'types': types, 'meta': meta,
-      'pb': base64.b64encode(pb.tobytes()).decode(),
+      'floats': art.get('floats', []), 'pb': base64.b64encode(pb.tobytes()).decode(),
       'atlas': 'data:image/png;base64,' + base64.b64encode(open('build/props.png', 'rb').read()).decode()}
 GEO = {'WW': proj['WW'], 'WH': proj['WH'], 'seeds': proj['seeds']}
 j = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')

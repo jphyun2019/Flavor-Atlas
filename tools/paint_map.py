@@ -40,6 +40,7 @@ def drop_small(mask, n):
 lat = np.array([v if v is not None else 0 for v in B['lat']], float)
 wave = (smooth_noise(60, 3)[0] - .5) * 18 + 70          # wavy Arctic edge instead of a hard cut
 L &= ~(yy < wave[None, :].astype(int))
+L = ndi.gaussian_filter(L.astype(np.float32), 1.8) > .5      # smooth the coastline at this resolution
 L = ndi.binary_opening(L, disk(1)); L = ndi.binary_closing(L, disk(1))
 L_raw = L.copy()
 FS = F['FS']; K2 = (2 / FS) ** 2                         # size thresholds were tuned at FS=2
@@ -166,7 +167,7 @@ below = np.full((H, W), 99, np.int16); cur = np.full(W, 99, np.int16)
 for j in range(H - 1, -1, -1):
     cur = np.where(~L[j], 0, np.minimum(cur + 1, 99)); below[j] = cur
 lipmask = L & (below <= 1)                                  # last land row over water: bright grass lip
-beach = L & (dl <= 3.2) & (below > 4) & (bio != 7)
+beach = L & (dl <= 4.6) & (below > 4) & (bio != 7)
 patch = smooth_noise(30, 41) + (smooth_noise(12, 43) - .5) * .35
 meadow = L & (patch > .62); meadow = ndi.binary_opening(meadow, disk(2)); meadow = drop_small(meadow, 60)
 dirt = L & (smooth_noise(16, 51) > .935) & (dl > 12) & np.isin(bio, [1, 4])
@@ -209,8 +210,9 @@ for dy, dx in ((0, 1), (1, 0), (0, -1), (-1, 0)):
 
 # beaches: sand with a wet band at the waterline and a grass edge behind
 img[beach] = SAND
-img[beach & (dl <= 1.2)] = WETSAND
-img[beach & (dl > 2.2) & (xx % 11 == 0) & (yy % 5 == 0)] = SAND2
+img[beach & (dl <= 1.6)] = WETSAND
+img[beach & (dl > 2.6) & ((xx + 2 * (yy // 4)) % 9 == 0) & (yy % 4 == 1)] = SAND2
+img[beach & (dl > 2.6) & ((xx + 2 * (yy // 4)) % 9 == 1) & (yy % 4 == 1)] = SAND2
 behind = L & ~beach & ndi.binary_dilation(beach, disk(1))
 for b, p in PAL.items():
     s = behind & (bio == b) & (b != 3); img[s] = hx(p[3])
@@ -218,42 +220,48 @@ for b, p in PAL.items():
 for b, p in PAL.items():
     s = lipmask & (bio == b); img[s] = hx(p[1])
 
-# grass tufts: hand-drawn two-tone motifs (d = dark blade, l = lit tip) on a 12px grid; the hash only
-# picks which motif and whether a tile gets one
-MOT = [
- ["..l..", ".ldl.", "d.d.d"],
- [".l.l.", "ld.dl", ".d.d."],
- ["l...", "dl.l", ".dd."],
- ["..l.l", ".l.d.", "dd.d."],
-]
-TG = 12
-gy, gx = np.mgrid[0:(H // TG) + 1, 0:(W // TG) + 1]
-hv = hsh(gx, gy, 7)
 inner = L & ~beach & ~dirt & (dl > 3) & ~ndi.binary_dilation(lipmask, np.ones((3, 1), bool))
-for mi, mot in enumerate(MOT):
-    sel_tiles = (hv >= mi * .1) & (hv < (mi + 1) * .1)       # 40% of tiles get a tuft
-    ox, oy = 2 + (mi * 3) % 5, 2 + (mi * 5) % 6
-    for r, row in enumerate(mot):
-        for c, ch in enumerate(row):
-            if ch == '.': continue
-            ty, tx = gy[sel_tiles] * TG + oy + r, gx[sel_tiles] * TG + ox + c
-            ok = (ty < H) & (tx < W); ty, tx = ty[ok], tx[ok]
-            m = inner[ty, tx] & (bio[ty, tx] != 3) & (bio[ty, tx] != 7)
-            ty, tx = ty[m], tx[m]
-            for b, p in PAL.items():
-                s_ = bio[ty, tx] == b
-                img[ty[s_], tx[s_]] = hx(p[4]) if ch == 'd' else hx(p[1])
-# flowers: 3-flower clusters, only in meadows of green biomes, on a 16px grid
-FL = [hx('#ffffff'), hx('#ffd84a'), hx('#ff8db0'), hx('#b994ff'), hx('#ff9d4d')]
-FG = 16; fy, fx = np.mgrid[0:(H // FG) + 1, 0:(W // FG) + 1]
-fh = hsh(fx, fy, 9); fs = fh < .3
-for (ox, oy) in ((5, 6), (9, 8), (6, 10)):
-    ty, tx = fy[fs] * FG + oy, fx[fs] * FG + ox; cidx = (hsh(fx[fs], fy[fs], 13) * 5).astype(int)
-    ok = (ty < H - 1) & (tx < W - 1) & (tx > 0) & (ty > 0); ty, tx, cidx = ty[ok], tx[ok], cidx[ok]
-    m = meadow[ty, tx] & inner[ty, tx] & np.isin(bio[ty, tx], [0, 2, 5]); ty, tx, cidx = ty[m], tx[m], cidx[m]
-    for dy, dx in ((-1, 0), (1, 0), (0, -1), (0, 1)):
-        img[ty + dy, tx + dx] = np.array(FL)[cidx]
-    img[ty, tx] = hx('#ffe9a0')
+GREEN = np.isin(bio, [0, 1, 2, 4, 5, 6])
+def motifs(MOT, TG, frac, seed, mask, colfn):
+    """stamp hand-drawn motifs on a TG grid; frac of tiles get one, the hash picks which"""
+    gy, gx = np.mgrid[0:(H // TG) + 1, 0:(W // TG) + 1]
+    hv = hsh(gx, gy, seed); step = frac / len(MOT)
+    for mi, mot in enumerate(MOT):
+        sel_tiles = (hv >= mi * step) & (hv < (mi + 1) * step)
+        ox, oy = 1 + (mi * 3) % max(1, TG - 6), 1 + (mi * 5) % max(1, TG - 5)
+        cidx = (hsh(gx[sel_tiles], gy[sel_tiles], seed + 1) * 97).astype(int)
+        for r, row in enumerate(mot):
+            for c, ch in enumerate(row):
+                if ch == '.': continue
+                ty, tx = gy[sel_tiles] * TG + oy + r, gx[sel_tiles] * TG + ox + c
+                ok = (ty < H) & (tx < W); ty, tx, ci = ty[ok], tx[ok], cidx[ok]
+                m = mask[ty, tx]; ty, tx, ci = ty[m], tx[m], ci[m]
+                img[ty, tx] = colfn(ch, ty, tx, ci)
+def grass_col(ch, ty, tx, ci):
+    out = np.zeros((len(ty), 3), np.uint8)
+    for b, pp in PAL.items():
+        s_ = bio[ty, tx] == b
+        out[s_] = hx(pp[4]) if ch == 'd' else hx(pp[1]) if ch == 'l' else hx(pp[2])
+    return out
+# 1) grass tufts everywhere green
+TUFT = [["..l..", ".ldl.", "d.d.d"], [".l.l.", "ld.dl", ".d.d."], ["l...", "dl.l", ".dd."], ["..l.l", ".l.d.", "dd.d."],
+        [".l..l.", "ld.ldl", "d.d.d."], ["l.l", "d.d"]]
+motifs(TUFT, 9, .62, 7, inner & GREEN, grass_col)
+# 2) long-grass fields: patches of dense blade texture laid on a 5x4 lattice
+tall = L & (smooth_noise(22, 91) + (smooth_noise(9, 93) - .5) * .3 > .63) & inner & np.isin(bio, [0, 1, 2, 5])
+tall = ndi.binary_opening(tall, disk(2))
+motifs([["l.l", ".d."], [".l.", "d.d"], ["l..", ".dl"], ["..l", "ld."]], 5, .8, 95, tall, grass_col)
+# 3) flowers: dense in meadows, scattered across grass
+FL = [hx('#ffffff'), hx('#ffd84a'), hx('#ff8db0'), hx('#b994ff'), hx('#ff9d4d'), hx('#ff5d6c')]
+def flower_col(ch, ty, tx, ci):
+    if ch == 'c': return np.repeat(hx('#ffe9a0')[None], len(ty), 0)
+    if ch == 's': return grass_col('d', ty, tx, ci)
+    return np.array(FL)[ci % len(FL)]
+FLOW = [[".p.", "pcp", ".p.", ".s."], ["p.....", ".....p", "...p..", "..s..."], [".p..p.", "pcp.s.", ".p...."], ["..p.", ".pcp", "..s."]]
+fl_ok = inner & np.isin(bio, [0, 2, 5])
+motifs(FLOW, 7, .5, 9, fl_ok & meadow, flower_col)
+motifs(FLOW, 13, .14, 19, fl_ok & ~meadow, flower_col)
+motifs([["p"], [".p", "p."]], 11, .12, 29, inner & np.isin(bio, [1, 6]), lambda ch, ty, tx, ci: np.array([hx('#fff3b0'), hx('#e8e0ff')])[ci % 2])
 
 # ---------------------------------------------------------------- water decorations (baked, designed)
 def sprite(rows, pal):
@@ -272,18 +280,44 @@ def stamp(spr, x, y):
     h, w = spr.shape[:2]; x0, y0 = x - w // 2, y - h // 2
     if x0 < 0 or y0 < 0 or x0 + w >= W or y0 + h >= H: return
     m = spr[..., 3] > 0; img[y0:y0+h, x0:x0+w][m] = spr[..., :3][m]
-G2 = 34; py_, px_ = np.mgrid[0:H // G2, 0:W // G2]
-cy = (py_ * G2 + 6 + (hsh(px_, py_, 61) * 22)).astype(int); cx = (px_ * G2 + 6 + (hsh(px_, py_, 62) * 22)).astype(int)
-pick = hsh(px_, py_, 63)
+def stampb(spr, x, y, a):
+    """blend a stamp into the water: a = how much of the object shows through"""
+    h, w = spr.shape[:2]; x0, y0 = x - w // 2, y - h // 2
+    if x0 < 0 or y0 < 0 or x0 + w >= W or y0 + h >= H: return
+    m = (spr[..., 3] > 0) & ~L[y0:y0+h, x0:x0+w] & ~cliffany[y0:y0+h, x0:x0+w]
+    reg_ = img[y0:y0+h, x0:x0+w]
+    reg_[m] = (reg_[m] * (1 - a) + spr[..., :3][m] * a).astype(np.uint8)
+UROCK = [sprite(["..ooo...", ".olllo..", "ollmmmo.", "ommmmmdo", ".odddoo."], {'o': '#234055', 'l': '#6f8a98', 'm': '#50697a', 'd': '#38516a'}),
+         sprite(["...oo.....", "..olmo.oo.", ".olmmooldo", "ommmdoommo", ".oooo.ooo."], {'o': '#234055', 'l': '#6f8a98', 'm': '#50697a', 'd': '#38516a'})]
+WEED = [sprite([".k..k.", ".j.k..", "k..j.k", ".j.j.j", "j.jj.j", ".jjj.."], {'k': '#3f9c74', 'j': '#1f6a58'}),
+        sprite(["..k...", ".j.k..", ".j..k.", "j..j..", ".jj.j.", "..jj.."], {'k': '#3f9c74', 'j': '#1f6a58'})]
+CORAL = [sprite(["p..p.", "pp.p.", ".ppp.", "..p.."], {'p': '#ff7f8f'}), sprite([".o.o", "oo.o", ".oo.", ".o.."], {'o': '#ffa35c'}),
+         sprite(["y.y.y", ".yyy.", "..y.."], {'y': '#ffd25c'})]
+ROCKF = sprite(["..ffff..", ".foooof.", "fohhllof", "ollllmmo", "ommmmddo", ".oddddo."],
+               {'o': '#3d4a55', 'h': '#e3e8ea', 'l': '#b9c2c7', 'm': '#8f9aa1', 'd': '#6b767d', 'f': '#e8fbff'})
 reg_of = {c['id']: c['region'] for c in D['cuisines']}
 _, (niy, nix) = ndi.distance_transform_edt(own < 0, return_indices=True)
-for y, x, p in zip(cy.ravel(), cx.ravel(), pick.ravel()):
+TROP = ('southeast_asia', 'oceania', 'south_asia', 'africa', 'americas')
+floats = []
+G2 = 16; py_, px_ = np.mgrid[0:H // G2, 0:W // G2]
+cy = (py_ * G2 + 3 + (hsh(px_, py_, 61) * (G2 - 6))).astype(int); cx = (px_ * G2 + 3 + (hsh(px_, py_, 62) * (G2 - 6))).astype(int)
+pick = hsh(px_, py_, 63); pk2 = hsh(px_, py_, 64)
+for y, x, p_, q in zip(cy.ravel(), cx.ravel(), pick.ravel(), pk2.ravel()):
     if L[y, x] or cliffany[y, x]: continue
-    d = dw[y, x]; oy_, ox_ = niy[y, x], nix[y, x]; o = own[oy_, ox_]
-    bb = bio[oy_, ox_]
-    if 5 <= d <= 14 and p < .16: stamp(ROCKW, x, y)
-    elif 3 <= d <= 8 and p > .82 and bb in (0, 2) and reg_of.get(ids[o] if o >= 0 else '', '') in ('east_asia', 'southeast_asia', 'south_asia'): stamp(LILY, x, y)
-    elif 2.5 <= d <= 4 and p > .9 and bb in (0, 5): stamp(REED, x, y)
+    d = dw[y, x] * FS / 2                                       # distance to land in old (FS=2) pixels
+    oy_, ox_ = niy[y, x], nix[y, x]; o = own[oy_, ox_]; bb = bio[oy_, ox_]
+    rg = reg_of.get(ids[o] if o >= 0 else '', '')
+    v = int(q * 97)
+    if d > 70: 
+        if p_ < .004: floats.append([int(x), int(y), ['barrel0', 'crate0'][v % 2]])
+        continue
+    if 6 <= d <= 16 and p_ < .05: stamp(ROCKF, x, y)
+    elif 3 <= d <= 9 and p_ > .9 and bb in (0, 2) and rg in ('east_asia', 'southeast_asia', 'south_asia'): stamp(LILY, x, y)
+    elif 2.5 <= d <= 5 and p_ > .94 and bb in (0, 5): stamp(REED, x, y)
+    elif 5 <= d <= 30 and p_ < .26 and rg in TROP and bb in (0, 1, 2): stampb(CORAL[v % 3], x, y, .55)
+    elif 5 <= d <= 45 and p_ < .3: stampb(WEED[v % 2], x, y, .6)
+    elif 8 <= d <= 60 and p_ < .4: stampb(UROCK[v % 2], x, y, .5)
+    elif 10 <= d <= 50 and p_ > .985: floats.append([int(x), int(y), ['log0', 'log1', 'drift0', 'buoy0'][v % 4]])
 
 # ---------------------------------------------------------------- props: placements only (blitted at runtime)
 # groves from smooth noise (so open land stays open), one candidate per 12px cell, sorted back to front
@@ -333,5 +367,5 @@ info[..., 1] = np.clip(np.where(L, 0, dw), 0, 255).astype(np.uint8)
 info[..., 2] = np.clip(np.where(L, dl, 0), 0, 255).astype(np.uint8)
 info[..., 1][cliffany] = 255                               # cliffs count as solid, never sea
 Image.fromarray(info).save('dist/info.png', optimize=True)
-json.dump({'W': W, 'H': H, 'FS': F['FS'], 'ids': ids, 'props': cand}, open('build/art.json', 'w'))
-print('terrain', W, H, 'props', len(cand))
+json.dump({'W': W, 'H': H, 'FS': F['FS'], 'ids': ids, 'props': cand, 'floats': floats}, open('build/art.json', 'w'))
+print('terrain', W, H, 'props', len(cand), 'floats', len(floats))
