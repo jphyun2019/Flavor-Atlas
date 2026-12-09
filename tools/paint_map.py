@@ -50,7 +50,7 @@ FS = F['FS']; K2 = (2 / FS) ** 2                         # size thresholds were 
 L = drop_small(L, int(90 * K2))                         # islets too small to read
 lakes = ~L; lab, k = ndi.label(lakes); sz = ndi.sum(lakes, lab, range(1, k+1))
 edge = np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))
-small = np.zeros(k+1, bool); small[1:] = sz < 600 * K2; small[edge] = False
+small = np.zeros(k+1, bool); small[1:] = sz < 120 * K2; small[edge] = False
 L |= small[lab]                                         # fill small lakes, keep the Caspian etc.
 L = ndi.binary_opening(L, disk(1))
 # but never drop an island a cuisine lives on (Hawaii, Trinidad, ...)
