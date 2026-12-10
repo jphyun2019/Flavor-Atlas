@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Flavor Atlas</title>
+<meta name="description" content="A pixel-art world map of home-cooked dishes, by cuisine.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<div id="app">
+ <header class="hud">
+  <div class="brand">
+   <svg width="34" height="30" viewBox="0 0 17 15" shape-rendering="crispEdges" aria-hidden="true"><path fill="#4a2e15" d="M2 5h13v1h1v6h-1v2H2v-2H1V6h1z"/><path fill="#e0e4e6" d="M3 6h11v5H3z"/><path fill="#9aa4a8" d="M3 10h11v1H3z"/><path fill="#f2b632" d="M3 6h11v2H3z"/><path fill="#fff" d="M5 1h1v3H5zM8 0h1v4H8zM11 1h1v3h-1z" opacity=".85"/><path fill="#4a2e15" d="M0 7h1v2H0zM16 7h1v2h-1z"/></svg>
+   <h1>Flavor Atlas</h1>
+  </div>
+  <div class="ctrls">
+   <button class="hbtn" id="artBtn">Art</button>
+  </div>
+  <div class="stats">
+   <div class="stat"><span class="k">Cuisines</span><b id="sDisc">0</b><em>/ <span id="sTot">0</span></em><div class="bar"><i id="discBar"></i></div></div>
+   <div class="stat"><span class="k">Dishes</span><b id="sDish">0</b></div>
+   <div class="stat"><span class="k">Staples</span><b id="sStap">0</b></div>
+   <div class="stat opt"><span class="k">Ingredients</span><b id="sIng">0</b></div>
+  </div>
+ </header>
+ <main id="stage">
+  <canvas id="cv" aria-label="Map of cooked dishes on cuisine islands"></canvas>
+  <div id="tip" hidden></div>
+  <aside id="card" class="panel card" hidden></aside>
+  <nav id="legend" class="panel" aria-label="Regions"></nav>
+  <div id="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit" aria-label="Show whole map">Fit</button></div>
+  <section id="sheet" class="panel" hidden aria-label="Sprite sheet"></section>
+ </main>
+</div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
