@@ -71,7 +71,9 @@ button.tag:hover{background:#ffeec8}
 .dr span.t{flex:1;display:flex;flex-direction:column;line-height:1.25}
 .dr small{color:var(--muted);font-size:13px}
 .fog{padding:10px;border:2px dashed #9a8a6a;background:#f6ecd4;border-radius:4px;font-weight:700;color:#5a4a33;margin-top:12px}
-#legend{position:absolute;left:max(14px,env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:6px;max-width:min(560px,calc(100% - 100px));padding:8px;z-index:1}
+#legend{position:absolute;left:max(14px,env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:6px;z-index:1}
+.lgl{display:none;flex-direction:column;gap:4px}#legend.open .lgl{display:flex}
+.lgt{justify-content:space-between;gap:10px}.lgt .cv{display:inline-block;transition:transform .15s}#legend.open .lgt .cv{transform:rotate(180deg)}
 .rg{flex:none;display:inline-flex;align-items:center;gap:6px;padding:4px 8px;border:2px solid #dcbd8e;background:#fff;border-radius:4px;font-weight:800;font-size:13px;white-space:nowrap}
 .rg:hover{border-color:var(--wood)}
 .rg i{width:12px;height:12px;border:2px solid var(--wood-d)}
@@ -102,7 +104,7 @@ button.tag:hover{background:#ffeec8}
  .stat{padding:4px 7px}.stat b{font-size:17px}
  .bar,.stat.opt{display:none}
  #card{top:auto;left:10px;right:10px;width:auto;bottom:calc(64px + env(safe-area-inset-bottom,0px));max-height:58%}
- #legend{left:0;right:0;bottom:0;max-width:none;flex-wrap:nowrap;overflow-x:auto;border-radius:0;border-left:0;border-right:0;border-bottom:0;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px))}
+ #legend{left:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));max-height:calc(100% - 20px);overflow:auto}
  #zoom{bottom:calc(70px + env(safe-area-inset-bottom,0px))}
  #card:not([hidden])~#zoom{display:none}
  #sheet{inset:6px}
@@ -385,7 +387,31 @@ dishes.forEach(o=>{[o.x,o.y]=target(o)});
 function ownSpot(o,x,y){// nearest point of the dish's own land (inland a little), searched in rings
  if(!mapLoaded)return[x,y];const hi=hubs.indexOf(o.H),ok=(X,Y)=>{const i=Math.floor(X/FS),j=Math.floor(Y/FS);if(i<0||j<0||i>=FW||j>=FH)return false;const k=j*FW+i,v=OWNI[k];return v&&idmap[v-1]===hi&&INL[k]>=6};
  if(ok(x,y))return[x,y];for(let r=6;r<1600;r+=6){const n=Math.max(8,Math.round(r/4));for(let a=0;a<n;a++){const X=x+Math.cos(a/n*6.283)*r,Y=y+Math.sin(a/n*6.283)*r;if(ok(X,Y))return[X,Y]}}return[o.H.x,o.H.y]}
-function dropDish(o){const[x,y]=ownSpot(o,o.x,o.y+14);o.off=[x-o.H.x,y-o.H.y-14];o.settle=600;for(const q of o.H.dishes)q.settle=Math.max(q.settle||0,480)}
+/* territory distance field (4px cells): distance to the nearest other owner or water, for spacing dishes
+   and finding the middle of each territory, where its banner sits */
+let TD=null,TG=4,TW=0,TH=0;
+function computeTD(){TW=Math.ceil(FW/TG);TH=Math.ceil(FH/TG);const own=new Int16Array(TW*TH),D=new Float32Array(TW*TH);
+ for(let j=0;j<TH;j++)for(let i=0;i<TW;i++){const v=OWNI[Math.min(FH-1,j*TG+2)*FW+Math.min(FW-1,i*TG+2)];own[j*TW+i]=v?idmap[v-1]:-1}
+ for(let j=0;j<TH;j++)for(let i=0;i<TW;i++){const k=j*TW+i,o=own[k];let e=o<0;if(!e&&(i==0||j==0||i==TW-1||j==TH-1||own[k-1]!==o||own[k+1]!==o||own[k-TW]!==o||own[k+TW]!==o))e=true;D[k]=e?0:1e4}
+ for(let j=1;j<TH;j++)for(let i=1;i<TW-1;i++){const k=j*TW+i;D[k]=Math.min(D[k],D[k-1]+1,D[k-TW]+1,D[k-TW-1]+1.414,D[k-TW+1]+1.414)}
+ for(let j=TH-2;j>=0;j--)for(let i=TW-2;i>0;i--){const k=j*TW+i;D[k]=Math.min(D[k],D[k+1]+1,D[k+TW]+1,D[k+TW+1]+1.414,D[k+TW-1]+1.414)}
+ TD=D;const best=hubs.map(()=>[-1e9,0,0]),cnt=new Float64Array(hubs.length),sx=new Float64Array(hubs.length),sy=new Float64Array(hubs.length),mx=new Float32Array(hubs.length);
+ for(let k=0;k<TW*TH;k++){const o=own[k];if(o<0)continue;cnt[o]++;sx[o]+=k%TW;sy[o]+=(k/TW)|0;if(D[k]>mx[o])mx[o]=D[k]}
+ for(let k=0;k<TW*TH;k++){const o=own[k];if(o<0)continue;const i=k%TW,j=(k/TW)|0,sc=Math.min(D[k],mx[o]*.7)-.08*Math.hypot(i-sx[o]/cnt[o],j-sy[o]/cnt[o]);if(sc>best[o][0])best[o]=[sc,i,j]}
+ const cell=TG*FS;hubs.forEach((H,hi)=>{if(!cnt[hi]){H.bx=H.x;H.by=H.y;return}H.bx=(best[hi][1]+.5)*cell;H.by=(best[hi][2]+.5)*cell;
+  const area=cnt[hi]*cell*cell,n=Math.max(1,H.dishes.length),w=24*FS;H.R0=Math.max(w*1.35,Math.min(w*6,Math.sqrt(area/n)*1.05));H.margin=Math.min(H.R0*.55,mx[hi]*cell*.75)})}
+const tdAt=(x,y)=>{if(!TD)return 99;const i=Math.floor(x/FS/TG),j=Math.floor(y/FS/TG);return i<0||j<0||i>=TW||j>=TH?0:TD[j*TW+i]*TG*FS};
+function drift(){if(!TD)return;
+ for(const H of hubs){if(!H.disc)continue;const R0=H.R0,M=H.margin;
+  const bOn=V.S>=BANNER_S,bhw=bOn?Math.min(R0,(H.bpx||60)/V.S):0,bt=bOn?Math.min(R0*.5,16/V.S):0,bb=bOn?Math.min(R0*.6,(H.disc&&H.c.native?36:16)/V.S):0;
+  for(const o of H.dishes){if(o.held||!o.off)continue;const sx=H.x+o.off[0],sy=H.y+o.off[1]+14;let fx=0,fy=0;
+   for(const q of H.dishes){if(q===o||!q.off)continue;const dx=sx-(H.x+q.off[0]),dy=(sy-(H.y+q.off[1]+14))/.8,d=Math.hypot(dx,dy)||.01;if(d<R0){const k=(R0-d)/R0;fx+=dx/d*k;fy+=dy/d*k}}
+   const t=tdAt(sx,sy);if(t<M){const g=TG*FS,gx=tdAt(sx+g,sy)-tdAt(sx-g,sy),gy=tdAt(sx,sy+g)-tdAt(sx,sy-g),gl=Math.hypot(gx,gy)||1,k=(M-t)/M*1.6;fx+=gx/gl*k;fy+=gy/gl*k}
+   if(bOn){const dw=o.w*.55,cx=sx,cy=sy-14,ox=Math.min(cx+dw,H.bx+bhw)-Math.max(cx-dw,H.bx-bhw),oy=Math.min(cy+dw,H.by+bb)-Math.max(cy-dw,H.by-bt);
+    if(ox>0&&oy>0){if(ox<oy*1.4)fx+=Math.sign(cx-H.bx||1)*1.5;else fy+=Math.sign(cy-H.by||1)*1.5}}
+   const f=Math.hypot(fx,fy);if(f<.02)continue;const st=Math.min(.35,f*.25),nx=sx+fx/f*st,ny=sy+fy/f*st;
+   if(ownerAtW(nx,ny)===hubs.indexOf(H)&&tdAt(nx,ny)>0){o.off[0]=nx-H.x;o.off[1]=ny-14-H.y}}}}
+function dropDish(o){const[x,y]=ownSpot(o,o.x,o.y+14);o.off=[x-o.H.x,y-o.H.y-14]}
 function step(){
  if(!RM)T+=1/60;
  dishes.forEach(o=>{if(o.held)return;const[tx,ty]=target(o);o.vx+=(tx-o.x)*.05;o.vy+=(ty-o.y)*.05});
@@ -394,10 +420,7 @@ function step(){
   if(d<m){const p=(m-d)/d*.2,qx=dx*p,qy=dy*p*1.2;a.vx-=qx;a.vy-=qy;b.vx+=qx;b.vy+=qy}
  }
  dishes.forEach(o=>{if(o.held)return;o.vx*=.85;o.vy*=.85;o.x+=o.vx;o.y+=o.vy});
- // let slots follow where neighbours pushed them (on their own land), so a crowd spaces itself out
- for(const o of dishes){if(o.held||!o.off||!(o.settle>0))continue;o.settle--;const ax=o.H.x+o.off[0],ay=o.H.y+o.off[1]+14,dx=o.x-ax,dy=o.y-ay;
-  if(Math.hypot(dx,dy)>2){const[x,y]=ownSpot(o,o.x,o.y+14);o.off[0]+=(x-o.H.x-o.off[0])*.08;o.off[1]+=(y-14-o.H.y-o.off[1])*.08;
-   for(const q of o.H.dishes)if(q!==o&&Math.hypot(q.x-o.x,q.y-o.y)<(q.w+o.w)*.5)q.settle=Math.max(q.settle||0,300)}}
+ drift();
 }
 
 /* land: painted offline by tools/paint_map.py (terrain.png). Here we only recolour territories
@@ -466,7 +489,7 @@ const gulls=Array.from({length:26},(_,i)=>({y:150+hash(i,23)*(WH-300),v:(18+hash
 
 /* view */
 const cv=$('#cv'),ctx=cv.getContext('2d'),stage=$('#stage');
-let cw=1,ch=1,dpr=1;const V={cx:WW/2,cy:WH/2,S:.5};let anim=null;
+const BANNER_S=.42;let cw=1,ch=1,dpr=1;const V={cx:WW/2,cy:WH/2,S:.5};let anim=null;
 const minS=()=>Math.max(cw/WW,ch/WH)*.98,maxS=6;
 let zt=null,inert=null;
 const clampS=s=>Math.max(minS(),Math.min(maxS,s));
@@ -474,7 +497,10 @@ const P2=(x,y)=>[(x-V.cx)*V.S+cw/2,(y-V.cy)*V.S+ch/2];
 const U=(x,y)=>[(x-cw/2)/V.S+V.cx,(y-ch/2)/V.S+V.cy];
 function boxOf(list,pad=40){return[Math.min(...list.map(H=>H.x-H.IR))-pad,Math.min(...list.map(H=>H.y-H.IR))-pad,Math.max(...list.map(H=>H.x+H.IR))+pad,Math.max(...list.map(H=>H.y+H.IR))+pad]}
 function viewFor(b){return{cx:(b[0]+b[2])/2,cy:(b[1]+b[3])/2,S:clampS(Math.min(cw/(b[2]-b[0]),ch/(b[3]-b[1])))}}
-function fly(v){anim=v;zt=null;inert=null}
+function clampTo(v){const S=clampS(v.S),vw=cw/S,vh=ch/S,m=.06;let cx=v.cx,cy=v.cy;
+ cx=vw>=WW?WW/2:Math.max(vw/2-vw*m,Math.min(WW-vw/2+vw*m,cx));cy=vh>=WH?WH/2:Math.max(vh/2-vh*m,Math.min(WH-vh/2+vh*m,cy));return{cx,cy,S}}
+function fly(v){const to=clampTo(v),d=Math.hypot(to.cx-V.cx,to.cy-V.cy)*Math.min(V.S,to.S),z=Math.abs(Math.log(to.S/V.S));
+ anim={from:{cx:V.cx,cy:V.cy,S:V.S},to,t0:performance.now(),dur:Math.min(1600,650+d*.35+z*260)};zt=null;inert=null}
 function homeView(){return viewFor(boxOf(hubs.filter(H=>H.disc&&(cw>=700||H.c.region!=='europe')),cw<700?0:20))}
 let sized=false;
 const ro=new ResizeObserver(()=>{const r=stage.getBoundingClientRect();cw=Math.max(1,r.width);ch=Math.max(1,r.height);dpr=Math.min(2,devicePixelRatio||1);cv.width=cw*dpr;cv.height=ch*dpr;if(!sized){Object.assign(V,homeView());sized=true}V.S=clampS(V.S)});
@@ -542,13 +568,13 @@ function earthDishSlots(){hubs.forEach((H,hi)=>{H.dishes.forEach(o=>o.off=null);
 
 /* legend */
 const lg=$('#legend');
-lg.innerHTML=`<button class="rg" data-r="*"><i style="background:#fff4dc"></i>World</button>`+D.regions.map(r=>{const L=hubs.filter(H=>H.c.region===r.id);return `<button class="rg" data-r="${esc(r.id)}"><i style="background:${hsl(r.hue,50,63)}"></i>${esc(r.name)} <b>${L.filter(H=>H.disc).length}/${L.length}</b></button>`}).join('');
-lg.addEventListener('click',e=>{const b=e.target.closest('.rg');if(!b)return;const r=b.dataset.r;fly(viewFor(boxOf(r==='*'?hubs:hubs.filter(H=>H.c.region===r),20)))});
+lg.innerHTML=`<div class="lgl">`+`<button class="rg" data-r="*"><i style="background:#fff4dc"></i>World</button>`+D.regions.map(r=>{const L=hubs.filter(H=>H.c.region===r.id);return `<button class="rg" data-r="${esc(r.id)}"><i style="background:${hsl(r.hue,50,63)}"></i>${esc(r.name)} <b>${L.filter(H=>H.disc).length}/${L.length}</b></button>`}).join('')+`</div><button class="rg lgt" aria-expanded="false"><span>Regions <b>${discN}/${hubs.length}</b></span><span class="cv">▴</span></button>`;
+lg.addEventListener('click',e=>{const t=e.target.closest('.lgt');if(t){const o=lg.classList.toggle('open');t.setAttribute('aria-expanded',o);return}const b=e.target.closest('.rg');if(!b)return;lg.classList.remove('open');lg.querySelector('.lgt').setAttribute('aria-expanded','false');const r=b.dataset.r;fly(viewFor(boxOf(r==='*'?hubs:hubs.filter(H=>H.c.region===r),20)))});
 
 /* card */
 const card=$('#card');
 function focusRegion(H){const b=H.tb||[H.x-H.IR,H.y-H.IR,H.x+H.IR,H.y+H.IR],w=b[2]-b[0],h=b[3]-b[1],wide=cw>640;
- const aw=wide?cw-400:cw,ah=wide?ch:ch*.42,S=clampS(Math.min(aw/(w*1.18),ah/(h*1.18)));
+ const aw=wide?cw-400:cw,ah=wide?ch-20:ch*.42,S=clampS(Math.min(aw/(w*1.06),ah/(h*1.06)));
  let cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2;if(wide)cx+=200/S;else cy+=ch*.29/S;fly({cx,cy,S})}
 function focusOn(o){if(o&&o.kind==='hub'){focusRegion(o);return}const S=Math.max(V.S,.9);let cx=o.x,cy=o.y;if(cw>640)cx+=180/S;else cy+=ch*.25/S;fly({cx,cy,S})}
 const chip=f=>{const g=ING[f];return g?`<span class="chip">${iImg(f)}<span><b>${esc(g.name)}</b>${g.native?`<small>${esc(g.native)}</small>`:''}</span></span>`:''};
@@ -660,15 +686,13 @@ function draw(){
   if(s>=34){const pw=Math.max(5,s*.09),gap=2,w0=x-(3*pw+2*gap)/2;for(let i=0;i<3;i++){c.fillStyle=i<o.n?'#f2b632':'#fffaf0';c.fillRect(w0+i*(pw+gap),ly,pw,pw);c.strokeStyle='#4a2e15';c.lineWidth=1.5;c.strokeRect(w0+i*(pw+gap),ly,pw,pw)}ly+=pw+10}
   if(s>=64||o===hover||(o.H===fH&&s>=40))label(c,o.d.name,x,ly,"800 13px Nunito,sans-serif",'#2c2116');
   c.globalAlpha=1}
- const BANNER_S=.42,placed=[],bord=[...hubs].sort((p,q)=>(q===sel||q===hover)-(p===sel||p===hover)||q.dishes.length-p.dishes.length||(q.c.size||0)-(p.c.size||0));
- for(const o of dishes){const[x,y]=P2(o.x,o.y),s=sDish(o);placed.push([x-s*.5,y-s*.5,x+s*.5,y+s*.5+(s>=34?s*.12+10:0)+(s>=64?16:0)])}
+ const placed=[],bord=[...hubs].sort((p,q)=>(q===sel||q===hover)-(p===sel||p===hover)||q.dishes.length-p.dishes.length||(q.c.size||0)-(p.c.size||0));
  const hitR=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];
  hubs.forEach(H=>H.bb=null);
  for(const H of bord){const rs=H.IR*V.S,force=H===sel||H===hover;if(V.S<BANNER_S&&!force)continue;
-  const[x,y0]=P2(H.x,H.y-H.IR*.35);c.font="700 15px 'Pixelify Sans',monospace";const hw=c.measureText(H.c.name).width/2+(H.disc?32:8),nat=H.disc&&H.c.native&&rs>=90,hb=nat?34:14;
-  if(x<-hw||x>cw+hw||y0<-60||y0>ch+60)continue;
-  let y=null;for(const dy of [0,-34,34,-62,62,-92,92,-124,124]){const r=[x-hw,y0+dy-14,x+hw,y0+dy+hb];if(!placed.some(q=>hitR(r,q))){y=y0+dy;break}}
-  if(y===null){if(!force)continue;y=y0}
+  const[x,y]=P2(H.bx??H.x,H.by??H.y);c.font="700 15px 'Pixelify Sans',monospace";const hw=c.measureText(H.c.name).width/2+(H.disc?32:8),nat=H.disc&&H.c.native&&rs>=90,hb=nat?34:14;H.bpx=hw;
+  if(x<-hw||x>cw+hw||y<-60||y>ch+60)continue;
+  if(!force&&placed.some(q=>hitR([x-hw,y-14,x+hw,y+hb],q)))continue;
   placed.push([x-hw,y-14,x+hw,y+hb]);banner(c,H,x,y);
   if(nat)label(c,H.c.native,x,y+22,"800 13px Nunito,sans-serif",hsl(H.h,40,25))}
 }
@@ -678,8 +702,11 @@ function frame(now){
  while(acc>=1/60){step();acc-=1/60}
  if(zt){const w=U(zt.ax,zt.ay);V.S=clampS(V.S+(zt.S-V.S)*.2);V.cx=w[0]-(zt.ax-cw/2)/V.S;V.cy=w[1]-(zt.ay-ch/2)/V.S;if(Math.abs(zt.S-V.S)<zt.S*.002)zt=null}
  if(inert){V.cx-=inert.vx/V.S;V.cy-=inert.vy/V.S;inert.vx*=.92;inert.vy*=.92;if(Math.hypot(inert.vx,inert.vy)<.15)inert=null}
- clampView();
- if(anim){const k=.14;V.cx+=(anim.cx-V.cx)*k;V.cy+=(anim.cy-V.cy)*k;V.S=clampS(V.S+(anim.S-V.S)*k);if(Math.abs(anim.S-V.S)<.001&&Math.hypot(anim.cx-V.cx,anim.cy-V.cy)<.5)anim=null}
+ if(anim){const u=Math.min(1,(now-anim.t0)/anim.dur),e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2,a=anim.from,b=anim.to;
+  // zoom in log space; move the centre in screen terms so the target glides in steadily
+  const S=Math.exp(Math.log(a.S)+(Math.log(b.S)-Math.log(a.S))*e),w=(1/S-1/a.S)/((1/b.S-1/a.S)||1e-9),f=Math.abs(b.S-a.S)<1e-6?e:Math.max(0,Math.min(1,w));
+  V.S=S;V.cx=a.cx+(b.cx-a.cx)*f;V.cy=a.cy+(b.cy-a.cy)*f;if(u>=1){V.cx=b.cx;V.cy=b.cy;V.S=b.S;anim=null}}
+ else clampView();
  if(composeJob){const t0=performance.now();while(performance.now()-t0<8){if(composeJob.next().done){composeJob=null;break}}}
  draw();requestAnimationFrame(frame);
 }
@@ -690,8 +717,8 @@ Promise.all([loadImg(AR.terrain||'terrain.png'),loadImg(AR.info||'info.png'),loa
   hubs.forEach((H,hi)=>{const q=bx[hi];if(q[2]>=q[0])H.tb=[q[0]*FS,q[1]*FS,(q[2]+2)*FS,(q[3]+2)*FS]})}
  BASE=readPixels(tIm);ATL=readPixels(aIm);ATLI=aIm;{const c2=document.createElement('canvas');c2.width=aIm.width;c2.height=aIm.height;const x2=c2.getContext('2d');x2.drawImage(aIm,0,0);x2.globalCompositeOperation='source-in';x2.fillStyle='#0d2c55';x2.fillRect(0,0,c2.width,c2.height);ATLS=c2}LF.x.drawImage(tIm,0,0);mapLoaded=true;
  for(let j=0;j<FH;j+=1)for(let i=(j*3)%5;i<FW;i+=5){const k=j*FW+i;if(!OWNI[k]&&DEP[k]===1){const key=Math.floor(i/FB)+','+Math.floor(j/FB);let A=FOAMB.get(key);if(!A)FOAMB.set(key,A=[]);A.push(i,j)}}
- earthDishSlots();dishes.forEach(o=>{[o.x,o.y]=target(o)});placeBoats();recompose();
+ computeTD();earthDishSlots();dishes.forEach(o=>{[o.x,o.y]=target(o)});placeBoats();recompose();
 }).catch(e=>{console.error(e);const h=$('#hint');if(h){h.textContent='Map image failed to load.';h.hidden=false}});
-window.__fa={select,DB,HB,openSheet,fly,viewFor,boxOf,ready:()=>landReady};
+window.__fa={select,DB,HB,openSheet,fly,viewFor,boxOf,ready:()=>landReady,view:()=>({...V})};
 }
 </script>
