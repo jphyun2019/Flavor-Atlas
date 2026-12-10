@@ -538,7 +538,7 @@ cv.addEventListener('pointermove',e=>{
 function endPtr(e){
  ptrs.delete(e.pointerId);cv.classList.remove('grab');
  if(pinch){if(ptrs.size<2)pinch=null;return}
- if(down&&down.m<5){select(down.h);if(down.h&&down.h.kind==='hub')focusRegion(down.h)}
+ if(down&&down.m<5){select(down.h);if(down.h)focusOn(down.h)}
  if(drag){const o=drag.o;if(o.held){o.held=false;dropDish(o)}drag=null}
  if(pan&&pan.t&&performance.now()-pan.t<80&&Math.hypot(pan.vx,pan.vy)>1)inert={vx:pan.vx,vy:pan.vy};
  pan=null;down=null;
@@ -576,7 +576,7 @@ const card=$('#card');
 function focusRegion(H){const b=H.tb||[H.x-H.IR,H.y-H.IR,H.x+H.IR,H.y+H.IR],w=b[2]-b[0],h=b[3]-b[1],wide=cw>640;
  const aw=wide?cw-400:cw,ah=wide?ch-20:ch*.42,S=clampS(Math.min(aw/(w*1.06),ah/(h*1.06)));
  let cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2;if(wide)cx+=200/S;else cy+=ch*.29/S;fly({cx,cy,S})}
-function focusOn(o){if(o&&o.kind==='hub'){focusRegion(o);return}const S=Math.max(V.S,.9);let cx=o.x,cy=o.y;if(cw>640)cx+=180/S;else cy+=ch*.25/S;fly({cx,cy,S})}
+function focusOn(o){if(o&&o.kind==='hub'){focusRegion(o);return}const S=clampS(Math.max(V.S*1.15,2.4));let cx=o.x,cy=o.y;if(cw>640)cx+=180/S;else cy+=ch*.25/S;fly({cx,cy,S})}
 const chip=f=>{const g=ING[f];return g?`<span class="chip">${iImg(f)}<span><b>${esc(g.name)}</b>${g.native?`<small>${esc(g.native)}</small>`:''}</span></span>`:''};
 function dishCard(o){const d=o.d,H=o.H;
  return `<div class="ch" style="--c1:${hsl(H.h,60,93)};--c2:${hsl(H.h,45,32)}"><div class="big">${dImg(d.id)}</div><div class="tt"><h2>${esc(d.name)}</h2>${d.native&&d.native!==d.name?`<div class="nat">${esc(d.native)}</div>`:''}${d.roman?`<div class="rom">${esc(d.roman)}</div>`:''}<div class="en">${esc(d.english)}</div></div><button class="x" aria-label="Close">×</button></div>
