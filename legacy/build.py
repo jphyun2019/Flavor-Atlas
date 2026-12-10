@@ -1,6 +1,6 @@
 """Assemble dist/flavor-atlas.html (+ dist/terrain.png, dist/info.png) from src, data and build outputs."""
 import json, base64, shutil, numpy as np
-d = json.load(open('data/cuisine_data.json')); s = open('src/atlas.src.html').read()
+d = json.load(open('data/cuisine_data.json')); s = open('legacy/atlas.src.html').read()
 art = json.load(open('build/art.json')); meta = json.load(open('build/props.json')); proj = json.load(open('build/projection.json'))
 types = list(meta); tix = {t: i for i, t in enumerate(types)}
 pb = np.array([[x, y, tix[t], o] for x, y, t, o in art['props'] if t in tix], np.uint16).ravel()
