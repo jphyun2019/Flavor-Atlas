@@ -39,8 +39,9 @@ billed per use, which matters once other players exist.
 
 ## Phase 0: Deploy the site (needs Jonny)
 
-1. Jonny creates Vercel (or Cloudflare Pages) and Supabase accounts and connects the GitHub repo.
-2. Deploy `web/` as a read-only public site that matches today's page.
+1. In Vercel: Add New Project, import `jphyun2019/Flavor-Atlas`, set Root Directory to `web`
+   (build settings come from `web/vercel.json`). Every push to main then deploys.
+2. The site is read-only and matches today's page; Supabase is not used until Phase 2.
 3. Check the live site on his phone. The map images are about 4 MB; if the phone struggles, add a
    lighter image set for small screens.
 
