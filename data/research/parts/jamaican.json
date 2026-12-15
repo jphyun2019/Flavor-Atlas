@@ -492,6 +492,22 @@
       6,
       7
      ]
+    },
+    {
+     "id": "sweet_potato_pudding",
+     "name": "Sweet potato pudding",
+     "native": "Sweet potato pudding",
+     "roman": null,
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      6,
+      7
+     ]
     }
    ],
    "pantry": [
@@ -634,7 +650,8 @@
     "Id: red_peas_soup also stands for the gungo peas soup family. saltfish_fritters is the Jamaican stamp and go.",
     "Id: scotch_bonnet, allspice, thyme, curry_powder, coconut_milk, ginger and clove reuse ids already used by other cuisines. jerk_seasoning and white_vinegar are new ids.",
     "Scope: scallion, garlic, onion and salt cod are left out of the pantry as near universal or as a main protein. The pantry is short (9) because food writers mostly list the same few seasonings.",
-    "Id: jamaican_fried_chicken is suffixed because fried_chicken is already used by the American and Southern cuisines."
+    "Id: jamaican_fried_chicken is suffixed because fried_chicken is already used by the American and Southern cuisines.",
+    "Scope: re-added at merge after Jonny clarified that the baking rule covers only baked goods such as breads, pastries, cakes and cookies, not oven-cooked puddings, custards or casseroles. Added: sweet_potato_pudding."
    ]
   }
  }

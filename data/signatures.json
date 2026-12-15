@@ -28750,6 +28750,22 @@
       2,
       12
      ]
+    },
+    {
+     "id": "om_ali",
+     "name": "Om Ali",
+     "native": "أم علي",
+     "roman": "umm ʿali",
+     "tier": "core",
+     "category": "dessert",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      9,
+      12,
+      2
+     ]
     }
    ],
    "pantry": [
@@ -28927,7 +28943,8 @@
     "Id: tahini is kept separate from the existing sesame_paste id (Chinese toasted sesame paste). chili_flakes is used for generic chili powder (shatta).",
     "Candidate: hummus, baba ghanoush, shakshuka, sayadiya variants, fatet shawarma, torly and renga appear on lists but were left out (shared Levantine dishes, spit, or one source).",
     "Candidate: nigella seed, aniseed, dill, bay leaf and rose water had one or no Egypt-specific pantry source among the pages that loaded.",
-    "Uncertain: mahshi is categorised as other (stuffed vegetables and vine leaves); macarona bechamel is categorised noodle (pasta bake)."
+    "Uncertain: mahshi is categorised as other (stuffed vegetables and vine leaves); macarona bechamel is categorised noodle (pasta bake).",
+    "Scope: re-added at merge after Jonny clarified that the baking rule covers only baked goods such as breads, pastries, cakes and cookies, not oven-cooked puddings, custards or casseroles. Added: om_ali."
    ]
   },
   "west_african": {
@@ -33420,6 +33437,20 @@
       8,
       18
      ]
+    },
+    {
+     "id": "bread_and_butter_pudding",
+     "name": "Bread and butter pudding",
+     "native": "Bread and butter pudding",
+     "roman": null,
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      2,
+      18
+     ]
     }
    ],
    "pantry": [
@@ -33553,7 +33584,8 @@
     "Candidate: potted shrimp, pease pudding, pigs in blankets, kippers, faggots, ploughman's lunch, coronation chicken, fish pie, mince and tatties, Cumberland sausage, summer pudding and Anglesey eggs each had only one readable source or only a Wikipedia mention, so they are left out.",
     "Candidate: pantry items mint sauce, apple sauce, Marmite, piccalilli, pickled onions and Stilton each had only one readable source.",
     "Candidate: black pudding is named in many sources but is treated as a breakfast component, not a separate dish.",
-    "Scope: Falklands, Saint Helena, Channel Islands and Isle of Man have no separate dishes on the list. Welsh, Scottish and Irish dishes sit in one cuisine by the game's map."
+    "Scope: Falklands, Saint Helena, Channel Islands and Isle of Man have no separate dishes on the list. Welsh, Scottish and Irish dishes sit in one cuisine by the game's map.",
+    "Scope: re-added at merge after Jonny clarified that the baking rule covers only baked goods such as breads, pastries, cakes and cookies, not oven-cooked puddings, custards or casseroles. Added: bread_and_butter_pudding."
    ]
   },
   "nordic": {
@@ -36460,6 +36492,21 @@
       6,
       4
      ]
+    },
+    {
+     "id": "salzburger_nockerl",
+     "name": "Salzburger Nockerl",
+     "native": "Salzburger Nockerl",
+     "roman": null,
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      3,
+      12,
+      13
+     ]
     }
    ],
    "pantry": [
@@ -36676,7 +36723,8 @@
     "Uncertain: tafelspitz, weisswurst, leberkase, saumagen and blutwurst use category other because no listed category fits (boiled beef, simmered sausage, loaf, stuffed stomach).",
     "Uncertain: Goulash (Gulasch) is a common Austrian and German dish too, but its home is Hungary, so the bare id goulash is in hungarian.json and not repeated here.",
     "Uncertain: pantry bacon and lard are listed because Speck and Schmalz recur across the dish pages; the evidence is dish text rather than a dedicated pantry page. Pumpkin seed oil has only austria.info, Chef's Pencil, Will Fly for Food or Wikipedia as support and is Styrian specific.",
-    "Uncertain: beer, rye flour, potato and cabbage from the earlier pantry were dropped as drink, staple starch and ordinary vegetables."
+    "Uncertain: beer, rye flour, potato and cabbage from the earlier pantry were dropped as drink, staple starch and ordinary vegetables.",
+    "Scope: re-added at merge after Jonny clarified that the baking rule covers only baked goods such as breads, pastries, cakes and cookies, not oven-cooked puddings, custards or casseroles. Added: salzburger_nockerl."
    ]
   },
   "eastern_european": {
@@ -37517,6 +37565,20 @@
       34,
       31
      ]
+    },
+    {
+     "id": "varskes_apkepas",
+     "name": "Varškės apkepas (curd casserole)",
+     "native": "Varškės apkepas",
+     "roman": null,
+     "tier": "extended",
+     "category": "other",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      12,
+      13
+     ]
     }
    ],
    "pantry": [
@@ -37738,7 +37800,8 @@
     "Candidate: machanka (Wikipedia only), kapusniak, ogórkowa, krupnik soup, kulish, chicken Kyiv (Wikipedia only), syrnyky (Mashed plus a Lithuanian page, different dish), forshmak (UkraineWorld only), Olivier salad (also Russian), kisiel, drachena (Travel Food Atlas only), Lithuanian žemaičių blynai, šaltibarščiai variants, Estonian sült on its own, Latvian maizes zupa and frikadeļu zupa (Will Fly for Food only).",
     "Uncertain: halushky is the Ukrainian dumpling (UkraineWorld plus Wikipedia); The Takeout's Haluski is a Polish-American cabbage and noodle dish and was not used as support.",
     "Uncertain: flaki is core only because Poland-heavy lists name it; tagged rare. Verashchaka is tagged legendary because only Travel Food Atlas and Wikipedia name it. Core is about 40 percent but weighted to Poland since Polish sources are the richest.",
-    "Uncertain: dried wild mushrooms are typed other because the types list has no mushroom category. Skilandis and salo count as pantry cured meats, not dishes. Kielbasa is a dish (grill), not pantry."
+    "Uncertain: dried wild mushrooms are typed other because the types list has no mushroom category. Skilandis and salo count as pantry cured meats, not dishes. Kielbasa is a dish (grill), not pantry.",
+    "Scope: re-added at merge after Jonny clarified that the baking rule covers only baked goods such as breads, pastries, cakes and cookies, not oven-cooked puddings, custards or casseroles. Added: varskes_apkepas."
    ]
   },
   "russian": {
@@ -40522,6 +40585,20 @@
       6,
       8
      ]
+    },
+    {
+     "id": "pudim_flan",
+     "name": "Pudim flan (caramel custard)",
+     "native": "Pudim flã",
+     "roman": null,
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      11,
+      14
+     ]
     }
    ],
    "pantry": [
@@ -40665,7 +40742,8 @@
     "Candidate: massa de pimentão (red pepper paste) had only the Taste of Lisboa page; salt cod (bacalhau) is the defining ingredient but is a main protein and so is left out of the pantry.",
     "Candidate: rissois (fried pastry turnovers); only Wikipedia and Wikivoyage support it, which count as one publisher.",
     "Candidate: arroz de cabidela; only Wikipedia and Wikivoyage support it, which count as one publisher.",
-    "Scope: pudim flan dropped; it is baked in a water bath, like flan elsewhere, and had only Wikipedia support."
+    "Scope: pudim flan dropped; it is baked in a water bath, like flan elsewhere, and had only Wikipedia support.",
+    "Scope: re-added at merge after Jonny clarified that the baking rule covers only baked goods such as breads, pastries, cakes and cookies, not oven-cooked puddings, custards or casseroles. Added: pudim_flan."
    ]
   },
   "italian": {
@@ -41834,7 +41912,7 @@
     "Scope: web-fetch budget ran out mid-task, so Saveur, Food Republic, Italy Magazine and Tasting Table pantry pages were not read and not cited. The Marks and Spencer page loaded only in part and is not cited.",
     "Id: olive_oil, basil, oregano, peperoncino, parmigiano and pecorino reuse existing ids. anchovy, olive, capers, rosemary, dried_porcini, canned_tomatoes, prosciutto, nduja, mortadella, wine_vinegar, balsamic_vinegar and gorgonzola are new here and may collide with other helpers.",
     "Id: risotto, gnocchi, ravioli, polenta and supli are bare ids owned by Italian; other cuisines listing similar dishes should suffix theirs.",
-    "Scope: focaccia removed at merge as an oven-baked bread. Pizza is kept pending a decision from Jonny."
+    "Scope: focaccia removed at merge as an oven-baked bread. Pizza is kept as a dish."
    ]
   },
   "balkan": {
@@ -45603,6 +45681,20 @@
       3,
       0
      ]
+    },
+    {
+     "id": "bread_pudding",
+     "name": "Bread pudding with whiskey sauce",
+     "native": "Bread pudding",
+     "roman": null,
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      6
+     ]
     }
    ],
    "pantry": [
@@ -45739,7 +45831,8 @@
     "Candidate: Grillades and grits, crawfish pie, crawfish bisque, oysters Bienville, calas, pain perdu, trout meuniere, eggs Sardou, stuffed mirliton, chicken fricassee, yaka mein, head cheese and smothered turkey necks (Wikipedia or one other page only); fried alligator (Mashed, Cook Clean Repeat and Wikipedia mention it but not as a named staple dish); bread pudding with whiskey sauce (baked, left out); boudin balls are folded into boudin.",
     "Scope: Pantry leaves out the holy trinity vegetables (bell pepper, celery, onion), garlic and scallion as ordinary vegetables or near-universal aromatics, and leaves out rice, flour, okra, tomato and the proteins (crawfish, shrimp, oyster) that the earlier pass listed.",
     "Uncertain: andouille and tasso are kept as cured meats used as seasoning (Cooking Louisiana calls them seasoning meats); crab boil seasoning is only on Wikipedia pages and is not listed.",
-    "Id: pecan, hot_sauce, cayenne, thyme, parsley and bay_leaf are shared ids with southern_soul and other regions. Gumbo z'herbes is a separate id from gumbo because sources name it as its own Good Friday dish."
+    "Id: pecan, hot_sauce, cayenne, thyme, parsley and bay_leaf are shared ids with southern_soul and other regions. Gumbo z'herbes is a separate id from gumbo because sources name it as its own Good Friday dish.",
+    "Scope: re-added at merge after Jonny clarified that the baking rule covers only baked goods such as breads, pastries, cakes and cookies, not oven-cooked puddings, custards or casseroles. Added: bread_pudding."
    ]
   },
   "mexican": {
@@ -48185,6 +48278,22 @@
       0,
       5
      ]
+    },
+    {
+     "id": "flan_caribbean",
+     "name": "Flan (Cuban, Puerto Rican and Dominican)",
+     "native": "Flan",
+     "roman": null,
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      16,
+      26,
+      30,
+      31
+     ]
     }
    ],
    "pantry": [
@@ -48479,7 +48588,8 @@
     "Candidate: arroz con leche, flan, tres leches and Cuban natilla have ids already used by other cuisines or are generic Spanish-origin desserts, so they are left to those cuisines.",
     "Uncertain: aji_dulce has only two sources (17, 36). hot_sauce is the shared id for Caribbean pepper sauce even though other cuisines use it for Louisiana sauce. green_seasoning (culantro, scallion, thyme blend) has only one source and is not listed.",
     "Id: allspice, scotch_bonnet, thyme, clove, culantro, achiote, cumin, oregano, coconut_milk, curry_powder, tamarind and hot_sauce reuse ids used by other cuisines. sofrito, adobo_seasoning, sazon, sour_orange, mojo, cassareep, colombo_powder, aji_dulce, pikliz and djon_djon are new ids.",
-    "Scope: Garlic, onion, scallion, salt cod, pigeon peas and plantains are left out of the pantry as near universal, main proteins or staple starches."
+    "Scope: Garlic, onion, scallion, salt cod, pigeon peas and plantains are left out of the pantry as near universal, main proteins or staple starches.",
+    "Scope: re-added at merge after Jonny clarified that the baking rule covers only baked goods such as breads, pastries, cakes and cookies, not oven-cooked puddings, custards or casseroles. Added: flan_caribbean."
    ]
   },
   "jamaican": {
@@ -48973,6 +49083,22 @@
       6,
       7
      ]
+    },
+    {
+     "id": "sweet_potato_pudding",
+     "name": "Sweet potato pudding",
+     "native": "Sweet potato pudding",
+     "roman": null,
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      6,
+      7
+     ]
     }
    ],
    "pantry": [
@@ -49097,7 +49223,8 @@
     "Id: red_peas_soup also stands for the gungo peas soup family. saltfish_fritters is the Jamaican stamp and go.",
     "Id: scotch_bonnet, allspice, thyme, curry_powder, coconut_milk, ginger and clove reuse ids already used by other cuisines. jerk_seasoning and white_vinegar are new ids.",
     "Scope: scallion, garlic, onion and salt cod are left out of the pantry as near universal or as a main protein. The pantry is short (9) because food writers mostly list the same few seasonings.",
-    "Id: jamaican_fried_chicken is suffixed because fried_chicken is already used by the American and Southern cuisines."
+    "Id: jamaican_fried_chicken is suffixed because fried_chicken is already used by the American and Southern cuisines.",
+    "Scope: re-added at merge after Jonny clarified that the baking rule covers only baked goods such as breads, pastries, cakes and cookies, not oven-cooked puddings, custards or casseroles. Added: sweet_potato_pudding."
    ]
   },
   "peruvian": {
@@ -50491,6 +50618,36 @@
       7,
       11
      ]
+    },
+    {
+     "id": "pudim_de_leite",
+     "name": "Pudim de leite (condensed milk flan)",
+     "native": "Pudim de leite condensado",
+     "roman": null,
+     "tier": "core",
+     "category": "dessert",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      3,
+      8,
+      11
+     ]
+    },
+    {
+     "id": "quindim",
+     "name": "Quindim",
+     "native": "Quindim",
+     "roman": null,
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      3,
+      4,
+      8
+     ]
     }
    ],
    "pantry": [
@@ -50682,7 +50839,8 @@
     "Id: kibe_brazilian and cocada_brazilian are suffixed because kibbeh and cocadas are already game ids (Levantine and Mexican). caldo_verde is Portuguese-home and already used, so it is not listed here.",
     "Candidate: Maniçoba, vaca atolada, dobradinha, rabada, frango com molho pardo, sarapatel, buchada, cuxa, peixada, pe de moleque, bolo-style sweets; each had fewer than two independent sources or is baked or a drink.",
     "Id: moqueca is Bahian (moqueca baiana, with dende and coconut milk) and moqueca_capixaba is the Espirito Santo version without them, so they are separate dishes.",
-    "Scope: Cachaca, caipirinha and guarana are drinks and are left out. Farinha de mandioca and tapioca flour are staple starches and not in the pantry."
+    "Scope: Cachaca, caipirinha and guarana are drinks and are left out. Farinha de mandioca and tapioca flour are staple starches and not in the pantry.",
+    "Scope: re-added at merge after Jonny clarified that the baking rule covers only baked goods such as breads, pastries, cakes and cookies, not oven-cooked puddings, custards or casseroles. Added: pudim_de_leite, quindim."
    ]
   },
   "argentine": {
@@ -51372,6 +51530,21 @@
       16,
       25
      ]
+    },
+    {
+     "id": "flan_argentine",
+     "name": "Flan mixto (flan with dulce de leche)",
+     "native": "Flan mixto",
+     "roman": null,
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      9,
+      17
+     ]
     }
    ],
    "pantry": [
@@ -51576,7 +51749,8 @@
     "Id: morcilla_argentine is suffixed because morcilla is already a Spanish id; asado, humita, milanesa and chivito are bare ids with home in this cuisine. milanesa differs from cotoletta_alla_milanese. noquis_del_29 is separate from the Italian gnocchi id.",
     "Uncertain: Pastel de jaiba and pastel de choclo are oven casseroles, not pastry, so they are kept. Humita covers the Argentine, Chilean and Andean corn dish and is listed here only.",
     "Candidate: Mote con huesillo (thick but a drink), payagua mascada, bori bori, chupe de locos, pantruca, yopara, arrollado huaso, bondiola sandwich, vitel tone; each had fewer than two independent sources or is a drink.",
-    "Uncertain: Pebre and chimichurri are sauces, listed under pantry and not as dishes."
+    "Uncertain: Pebre and chimichurri are sauces, listed under pantry and not as dishes.",
+    "Scope: re-added at merge after Jonny clarified that the baking rule covers only baked goods such as breads, pastries, cakes and cookies, not oven-cooked puddings, custards or casseroles. Added: flan_argentine."
    ]
   },
   "canadian": {

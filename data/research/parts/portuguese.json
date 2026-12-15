@@ -592,6 +592,20 @@
     6,
     8
    ]
+  },
+  {
+   "id": "pudim_flan",
+   "name": "Pudim flan (caramel custard)",
+   "native": "Pudim flã",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    11,
+    14
+   ]
   }
  ],
  "pantry": [
@@ -757,6 +771,7 @@
   "Candidate: massa de pimentão (red pepper paste) had only the Taste of Lisboa page; salt cod (bacalhau) is the defining ingredient but is a main protein and so is left out of the pantry.",
   "Candidate: rissois (fried pastry turnovers); only Wikipedia and Wikivoyage support it, which count as one publisher.",
   "Candidate: arroz de cabidela; only Wikipedia and Wikivoyage support it, which count as one publisher.",
-  "Scope: pudim flan dropped; it is baked in a water bath, like flan elsewhere, and had only Wikipedia support."
+  "Scope: pudim flan dropped; it is baked in a water bath, like flan elsewhere, and had only Wikipedia support.",
+  "Scope: re-added at merge after Jonny clarified that the baking rule covers only baked goods such as breads, pastries, cakes and cookies, not oven-cooked puddings, custards or casseroles. Added: pudim_flan."
  ]
 }

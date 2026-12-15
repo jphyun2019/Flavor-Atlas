@@ -361,6 +361,20 @@
     3,
     0
    ]
+  },
+  {
+   "id": "bread_pudding",
+   "name": "Bread pudding with whiskey sauce",
+   "native": "Bread pudding",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    6
+   ]
   }
  ],
  "pantry": [
@@ -523,6 +537,7 @@
   "Candidate: Grillades and grits, crawfish pie, crawfish bisque, oysters Bienville, calas, pain perdu, trout meuniere, eggs Sardou, stuffed mirliton, chicken fricassee, yaka mein, head cheese and smothered turkey necks (Wikipedia or one other page only); fried alligator (Mashed, Cook Clean Repeat and Wikipedia mention it but not as a named staple dish); bread pudding with whiskey sauce (baked, left out); boudin balls are folded into boudin.",
   "Scope: Pantry leaves out the holy trinity vegetables (bell pepper, celery, onion), garlic and scallion as ordinary vegetables or near-universal aromatics, and leaves out rice, flour, okra, tomato and the proteins (crawfish, shrimp, oyster) that the earlier pass listed.",
   "Uncertain: andouille and tasso are kept as cured meats used as seasoning (Cooking Louisiana calls them seasoning meats); crab boil seasoning is only on Wikipedia pages and is not listed.",
-  "Id: pecan, hot_sauce, cayenne, thyme, parsley and bay_leaf are shared ids with southern_soul and other regions. Gumbo z'herbes is a separate id from gumbo because sources name it as its own Good Friday dish."
+  "Id: pecan, hot_sauce, cayenne, thyme, parsley and bay_leaf are shared ids with southern_soul and other regions. Gumbo z'herbes is a separate id from gumbo because sources name it as its own Good Friday dish.",
+  "Scope: re-added at merge after Jonny clarified that the baking rule covers only baked goods such as breads, pastries, cakes and cookies, not oven-cooked puddings, custards or casseroles. Added: bread_pudding."
  ]
 }

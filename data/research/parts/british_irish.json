@@ -659,6 +659,20 @@
     8,
     18
    ]
+  },
+  {
+   "id": "bread_and_butter_pudding",
+   "name": "Bread and butter pudding",
+   "native": "Bread and butter pudding",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    18
+   ]
   }
  ],
  "pantry": [
@@ -812,6 +826,7 @@
   "Candidate: potted shrimp, pease pudding, pigs in blankets, kippers, faggots, ploughman's lunch, coronation chicken, fish pie, mince and tatties, Cumberland sausage, summer pudding and Anglesey eggs each had only one readable source or only a Wikipedia mention, so they are left out.",
   "Candidate: pantry items mint sauce, apple sauce, Marmite, piccalilli, pickled onions and Stilton each had only one readable source.",
   "Candidate: black pudding is named in many sources but is treated as a breakfast component, not a separate dish.",
-  "Scope: Falklands, Saint Helena, Channel Islands and Isle of Man have no separate dishes on the list. Welsh, Scottish and Irish dishes sit in one cuisine by the game's map."
+  "Scope: Falklands, Saint Helena, Channel Islands and Isle of Man have no separate dishes on the list. Welsh, Scottish and Irish dishes sit in one cuisine by the game's map.",
+  "Scope: re-added at merge after Jonny clarified that the baking rule covers only baked goods such as breads, pastries, cakes and cookies, not oven-cooked puddings, custards or casseroles. Added: bread_and_butter_pudding."
  ]
 }

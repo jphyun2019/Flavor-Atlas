@@ -838,6 +838,20 @@
     34,
     31
    ]
+  },
+  {
+   "id": "varskes_apkepas",
+   "name": "Varškės apkepas (curd casserole)",
+   "native": "Varškės apkepas",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    12,
+    13
+   ]
   }
  ],
  "pantry": [
@@ -1093,6 +1107,7 @@
   "Candidate: machanka (Wikipedia only), kapusniak, ogórkowa, krupnik soup, kulish, chicken Kyiv (Wikipedia only), syrnyky (Mashed plus a Lithuanian page, different dish), forshmak (UkraineWorld only), Olivier salad (also Russian), kisiel, drachena (Travel Food Atlas only), Lithuanian žemaičių blynai, šaltibarščiai variants, Estonian sült on its own, Latvian maizes zupa and frikadeļu zupa (Will Fly for Food only).",
   "Uncertain: halushky is the Ukrainian dumpling (UkraineWorld plus Wikipedia); The Takeout's Haluski is a Polish-American cabbage and noodle dish and was not used as support.",
   "Uncertain: flaki is core only because Poland-heavy lists name it; tagged rare. Verashchaka is tagged legendary because only Travel Food Atlas and Wikipedia name it. Core is about 40 percent but weighted to Poland since Polish sources are the richest.",
-  "Uncertain: dried wild mushrooms are typed other because the types list has no mushroom category. Skilandis and salo count as pantry cured meats, not dishes. Kielbasa is a dish (grill), not pantry."
+  "Uncertain: dried wild mushrooms are typed other because the types list has no mushroom category. Skilandis and salo count as pantry cured meats, not dishes. Kielbasa is a dish (grill), not pantry.",
+  "Scope: re-added at merge after Jonny clarified that the baking rule covers only baked goods such as breads, pastries, cakes and cookies, not oven-cooked puddings, custards or casseroles. Added: varskes_apkepas."
  ]
 }

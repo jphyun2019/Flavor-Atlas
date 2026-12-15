@@ -712,6 +712,36 @@
     7,
     11
    ]
+  },
+  {
+   "id": "pudim_de_leite",
+   "name": "Pudim de leite (condensed milk flan)",
+   "native": "Pudim de leite condensado",
+   "roman": null,
+   "tier": "core",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    8,
+    11
+   ]
+  },
+  {
+   "id": "quindim",
+   "name": "Quindim",
+   "native": "Quindim",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    4,
+    8
+   ]
   }
  ],
  "pantry": [
@@ -939,6 +969,7 @@
   "Id: kibe_brazilian and cocada_brazilian are suffixed because kibbeh and cocadas are already game ids (Levantine and Mexican). caldo_verde is Portuguese-home and already used, so it is not listed here.",
   "Candidate: Maniçoba, vaca atolada, dobradinha, rabada, frango com molho pardo, sarapatel, buchada, cuxa, peixada, pe de moleque, bolo-style sweets; each had fewer than two independent sources or is baked or a drink.",
   "Id: moqueca is Bahian (moqueca baiana, with dende and coconut milk) and moqueca_capixaba is the Espirito Santo version without them, so they are separate dishes.",
-  "Scope: Cachaca, caipirinha and guarana are drinks and are left out. Farinha de mandioca and tapioca flour are staple starches and not in the pantry."
+  "Scope: Cachaca, caipirinha and guarana are drinks and are left out. Farinha de mandioca and tapioca flour are staple starches and not in the pantry.",
+  "Scope: re-added at merge after Jonny clarified that the baking rule covers only baked goods such as breads, pastries, cakes and cookies, not oven-cooked puddings, custards or casseroles. Added: pudim_de_leite, quindim."
  ]
 }

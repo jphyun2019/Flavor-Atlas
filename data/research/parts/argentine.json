@@ -687,6 +687,21 @@
     16,
     25
    ]
+  },
+  {
+   "id": "flan_argentine",
+   "name": "Flan mixto (flan with dulce de leche)",
+   "native": "Flan mixto",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    9,
+    17
+   ]
   }
  ],
  "pantry": [
@@ -927,6 +942,7 @@
   "Id: morcilla_argentine is suffixed because morcilla is already a Spanish id; asado, humita, milanesa and chivito are bare ids with home in this cuisine. milanesa differs from cotoletta_alla_milanese. noquis_del_29 is separate from the Italian gnocchi id.",
   "Uncertain: Pastel de jaiba and pastel de choclo are oven casseroles, not pastry, so they are kept. Humita covers the Argentine, Chilean and Andean corn dish and is listed here only.",
   "Candidate: Mote con huesillo (thick but a drink), payagua mascada, bori bori, chupe de locos, pantruca, yopara, arrollado huaso, bondiola sandwich, vitel tone; each had fewer than two independent sources or is a drink.",
-  "Uncertain: Pebre and chimichurri are sauces, listed under pantry and not as dishes."
+  "Uncertain: Pebre and chimichurri are sauces, listed under pantry and not as dishes.",
+  "Scope: re-added at merge after Jonny clarified that the baking rule covers only baked goods such as breads, pastries, cakes and cookies, not oven-cooked puddings, custards or casseroles. Added: flan_argentine."
  ]
 }

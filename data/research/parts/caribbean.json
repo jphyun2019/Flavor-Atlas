@@ -1411,6 +1411,22 @@
       0,
       5
      ]
+    },
+    {
+     "id": "flan_caribbean",
+     "name": "Flan (Cuban, Puerto Rican and Dominican)",
+     "native": "Flan",
+     "roman": null,
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      16,
+      26,
+      30,
+      31
+     ]
     }
    ],
    "pantry": [
@@ -1749,7 +1765,8 @@
     "Candidate: arroz con leche, flan, tres leches and Cuban natilla have ids already used by other cuisines or are generic Spanish-origin desserts, so they are left to those cuisines.",
     "Uncertain: aji_dulce has only two sources (17, 36). hot_sauce is the shared id for Caribbean pepper sauce even though other cuisines use it for Louisiana sauce. green_seasoning (culantro, scallion, thyme blend) has only one source and is not listed.",
     "Id: allspice, scotch_bonnet, thyme, clove, culantro, achiote, cumin, oregano, coconut_milk, curry_powder, tamarind and hot_sauce reuse ids used by other cuisines. sofrito, adobo_seasoning, sazon, sour_orange, mojo, cassareep, colombo_powder, aji_dulce, pikliz and djon_djon are new ids.",
-    "Scope: Garlic, onion, scallion, salt cod, pigeon peas and plantains are left out of the pantry as near universal, main proteins or staple starches."
+    "Scope: Garlic, onion, scallion, salt cod, pigeon peas and plantains are left out of the pantry as near universal, main proteins or staple starches.",
+    "Scope: re-added at merge after Jonny clarified that the baking rule covers only baked goods such as breads, pastries, cakes and cookies, not oven-cooked puddings, custards or casseroles. Added: flan_caribbean."
    ]
   }
  }
