@@ -1,23 +1,17 @@
 # Flavor Atlas
 
-A Stardew-style pixel-art world map of every dish Jonny has cooked, growing into a cooking game:
+A Stardew-style cozy rpg pixel-art world map of every dish Jonny has cooked, growing into a cooking game:
 cuisines are territories on a real world map, dishes are sprites living on them, and progress
 (region stars, chef rank, pantry proficiency, collection book, quests) comes from a cooking log.
 An LLM is part of the game loop: it turns "I made kimchi jjigae tonight" into an entry and draws
 new sprites, but it never controls points. See PLAN.md for the roadmap and current status.
 
-## Working with Jonny
 
 - Go in the order of PLAN.md. Stop at the end of each step, show the result (screenshots for
   anything visual), and wait for his confirmation before starting the next step.
 - Say immediately when something won't work with the actual tools or platform, rather than quietly
   designing around it. Flag ideas that look bad while there is still time to change them.
-- Writing style, in chat, docs, UI copy and commit messages: never use em dashes; avoid
-  "it's not X, it's Y" sentences; be comprehensive but concise; no flamboyant language.
-- He is a very visual learner. Prefer a screenshot, a small diagram or a table over a long paragraph.
-- Pages and UI are light mode only (no dark theme, no following the system theme).
-- When something is uncertain (research coverage, a formula you guessed), say so plainly instead of
-  filling the gap with assumptions.
+
 
 ## Repository layout
 
