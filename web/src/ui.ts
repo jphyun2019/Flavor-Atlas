@@ -7,8 +7,7 @@ import { $, CNT, D, ING, REG, esc } from './core';
 import { V, ch, clampS, cw, fly } from './view';
 import { DSPR, ISPR, dImg, iImg } from './sprites';
 import { nextStar } from './game/rules';
-import { brushBg, canvas, imgHtml, star } from './pix';
-import { landmark, tierOf } from './landmark';
+import { TIER_NAMES, badge, badgeBox, tierOf } from './landmark';
 import { buildHud, setSheetOpener } from './hud';
 /* Earth mode: put each dish on its own cuisine's land, spread out (farthest-point picks) */
 function earthDishSlots(){hubs.forEach((H,hi)=>{H.dishes.forEach(o=>o.off=null);if(MODE!=='earth'||!H.disc)return;
@@ -24,18 +23,18 @@ function focusRegion(H){const b=H.tb||[H.x-H.IR,H.y-H.IR,H.x+H.IR,H.y+H.IR],w=b[
  const aw=wide?cw-460:cw,ah=wide?ch-120:ch*.4,S=clampS(Math.min(aw/(w*1.45),ah/(h*1.45)));
  let cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2;if(wide)cx+=220/S;else cy+=ch*.27/S;fly({cx,cy,S})}
 function focusOn(o){if(o&&o.kind==='hub'){focusRegion(o);return}const S=clampS(Math.max(V.S*1.15,2.4));let cx=o.x,cy=o.y;if(wideLayout())cx+=200/S;else cy+=ch*.25/S;fly({cx,cy,S})}
-const TIER=['Empty dais','Cairn','Brazier','Banner pillar','Lantern court','Roofed shrine','Gilded shrine'];
-function head(title,nat,sub,hue){return `<div class="ph" style="--hue:${hue}"><div class="brush" style="background-image:url(${brushBg(150,20,hue)})"><h2>${esc(title)}</h2>${nat?`<span class="nat">${esc(nat)}</span>`:''}</div><button class="x" aria-label="Close">×</button></div>${sub?`<p class="sub">${esc(sub)}</p>`:''}`}
-function starsEl(n){const{cv,c}=canvas(5*11,9);for(let i=0;i<5;i++)star(c,i*11,0,i<n);return imgHtml(cv)}
+const TIER=TIER_NAMES;
+function head(title,nat,sub,hue){return `<div class="ph" style="--hue:${hue}"><div class="tt"><h2>${esc(title)}</h2>${nat?`<span class="nat">${esc(nat)}</span>`:''}</div><button class="x" aria-label="Close">×</button></div>${sub?`<p class="sub">${esc(sub)}</p>`:''}`}
+function starsEl(n){return `<span class="stars" aria-label="${n} of 5 stars">${[0,1,2,3,4].map(i=>`<i class="${i<n?'on':''}">★</i>`).join('')}</span>`}
 const tile=o=>`<button class="tile${o.n>=3?' staple':''}" data-dish="${esc(o.d.id)}" title="${esc(o.d.name)}">${dImg(o.d.id)}<b>${o.n}</b></button>`;
 const ingTile=f=>{const g=ING[f];return g?`<span class="tile ing" title="${esc(g.name)}${g.native?' '+esc(g.native):''}">${iImg(f)}</span>`:''};
-function landmarkEl(H){const t=tierOf(H.disc,H.cs.stars);return {img:imgHtml(landmark(H.h,t)),name:TIER[t],next:t>0&&t<6?TIER[t+1]:null}}
+function landmarkEl(H){const t=tierOf(H.disc,H.cs.stars),D=64,B=badgeBox(D),top=H.dishes[0],cv=badge(H.h,t,top?top.spr:null,D,top?top.d.id:'');return {img:`<img class="badge" src="${cv.toDataURL()}" width="${B.w}" height="${B.h}" alt="">`,name:TIER[t],next:t>0&&t<6?TIER[t+1]:null}}
 function hubCard(H){const c=H.c,cs=H.cs,lm=landmarkEl(H);
- if(!H.disc)return head(c.name,c.native,REG[c.region].name,H.h)+`<div class="lm">${lm.img}<p>An empty dais. Cook any ${esc(c.name)} dish to raise a marker here.</p></div>`+
+ if(!H.disc)return head(c.name,c.native,REG[c.region].name,H.h)+`<div class="lm">${lm.img}<p>Uncharted. Cook any ${esc(c.name)} dish to raise a marker here.</p></div>`+
   (H.links.length?`<h3>Your dishes linked here</h3><div class="tiles">${H.links.map(tile).join('')}</div>`:'');
  const nx=nextStar(c.size,cs),need=nx?[nx.points?`${nx.points} more point${nx.points==1?'':'s'}`:'',nx.staples?`${nx.staples} more staple${nx.staples==1?'':'s'}`:''].filter(Boolean).join(' and '):'';
  return head(c.name,c.native,REG[c.region].name,H.h)+
- `<div class="lm">${lm.img}<div><div class="st">${starsEl(cs.stars)}<b>${cs.points} pts</b></div><p class="tn">${esc(lm.name)}</p><p class="nx">${nx?`${esc(need)} to raise the ${esc(lm.next.toLowerCase())}.`:'Fully raised.'}</p></div></div>`+
+ `<div class="lm">${lm.img}<div><div class="st">${starsEl(cs.stars)}<b>${cs.points} pts</b></div><p class="tn">${esc(lm.name)}</p><p class="nx">${nx?`${esc(need)} to reach the ${esc(lm.next.toLowerCase())}.`:'The badge is fully upgraded.'}</p></div></div>`+
  `<h3>Dishes <small>${H.dishes.length} cooked, ${cs.staples} staple${cs.staples==1?'':'s'}</small></h3><div class="tiles">${H.dishes.map(tile).join('')}</div>`+
  (c.pantryOwned.length?`<h3>Your pantry here</h3><div class="tiles small">${c.pantryOwned.map(ingTile).join('')}</div>`:'')+
  (H.links.length?`<h3>Linked from other cuisines</h3><div class="tiles">${H.links.map(tile).join('')}</div>`:'')}

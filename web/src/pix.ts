@@ -18,10 +18,10 @@ export function canvas(w: number, h: number): { cv: HTMLCanvasElement; c: Ctx } 
 }
 
 /** Show a canvas at UI scale as a pixelated element. */
-export function asEl(cv: HTMLCanvasElement, cls = ''): HTMLCanvasElement {
+export function asEl(cv: HTMLCanvasElement, cls = '', scale = UI_SCALE): HTMLCanvasElement {
   cv.className = ('px ' + cls).trim();
-  cv.style.width = cv.width * UI_SCALE + 'px';
-  cv.style.height = cv.height * UI_SCALE + 'px';
+  cv.style.width = cv.width * scale + 'px';
+  cv.style.height = cv.height * scale + 'px';
   return cv;
 }
 
@@ -224,43 +224,4 @@ export const basketIcon = (): HTMLCanvasElement => icon(22, 17, c => {
 export function star(c: Ctx, x: number, y: number, on: boolean): void {
   sprite(c, ['....k....', '...kYk...', '...kYk...', 'kkkkYYkkk', 'kYYYYYYMk', '.kYYYYMk.', '..kYMYk..', '.kYk.kMk.', '.kk...kk.'],
     on ? { k: '#5a3d12', Y: '#ffd23a', M: '#d99a1e' } : { k: '#b8a888', Y: '#ece2cc', M: '#ddd0b4' }, x, y);
-}
-
-/* ---------- slanted dark counter, as a background image ---------- */
-
-const counterCache = new Map<string, string>();
-
-/** Dark bar with a thin brass edge and a slanted right end (a data URL for a CSS background). */
-export function counterBg(w: number, h: number, fill = 'rgba(24,18,22,.84)', edge = '#e8c06a'): string {
-  const key = `${w}x${h}${fill}${edge}`;
-  const hit = counterCache.get(key);
-  if (hit) return hit;
-  const { cv, c } = canvas(w + 2, h + 2);
-  const right = (j: number) => w - (h - 1 - j);
-  c.fillStyle = 'rgba(10,6,4,.35)';
-  for (let j = 0; j < h; j++) c.fillRect(2, j + 2, right(j), 1);
-  for (let j = 0; j < h; j++) {
-    c.clearRect(0, j, right(j), 1);
-    put(c, 0, j, fill, right(j), 1);
-    put(c, 0, j, edge);
-    put(c, right(j) - 1, j, edge);
-  }
-  put(c, 0, 0, edge, right(0), 1);
-  put(c, 0, h - 1, edge, w, 1);
-  const url = cv.toDataURL();
-  counterCache.set(key, url);
-  return url;
-}
-
-/** A ragged brush stroke behind a title, in the cuisine's colour. */
-export function brushBg(w: number, h: number, hue: number): string {
-  const { cv, c } = canvas(w, h);
-  const lead = [2, 1, 0, 0, 1, 0, 0, 1, 0, 2, 1, 3], tail = [3, 1, 4, 2, 0, 5, 2, 3, 1, 4, 2, 6, 1, 3];
-  const l = `hsl(${hue} 55% 58%)`, m = `hsl(${hue} 52% 44%)`, d = `hsl(${hue} 52% 32%)`;
-  for (let j = 0; j < h; j++) {
-    const x0 = lead[j % lead.length], x1 = w - 18 - tail[j % tail.length] * 2;
-    put(c, x0, j, j < 2 ? l : j > h - 3 ? d : m, x1 - x0, 1);
-    for (let k = 0; k < 3; k++) if ((j + k) % 3 === 0) put(c, x1 + 2 + k * 4 + ((j * 5 + k * 3) % 3), j, m, 2, 1);
-  }
-  return cv.toDataURL();
 }

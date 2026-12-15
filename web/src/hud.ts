@@ -7,8 +7,7 @@ import { boxOf, fly, viewFor } from './view';
 import { currentState } from './game/fromData';
 import { clearLabels } from './landmark';
 import {
-  RED, asEl, basketIcon, bookIcon, canvas, cardIcon, coin, compassIcon, counterBg, disc, discShadow,
-  outlinedText, potIcon, put, scrollIcon,
+  asEl, basketIcon, bookIcon, canvas, cardIcon, compassIcon, potIcon, scrollIcon,
 } from './pix';
 
 // sprites.ts and world.ts are still untyped; give their exports the shapes used here.
@@ -29,14 +28,28 @@ export function toast(msg: string): void {
   toastTimer = window.setTimeout(() => (t.hidden = true), 2600);
 }
 
-/* ---------- counters: slanted dark backgrounds sized to their box ---------- */
-function paintCounters(): void {
-  document.querySelectorAll<HTMLElement>('.counter').forEach(el => {
-    const w = Math.ceil(el.offsetWidth / 2), h = Math.ceil(el.offsetHeight / 2);
-    if (w < 2 || h < 2) return;
-    el.style.backgroundImage = `url(${counterBg(w, h)})`;
-    el.style.backgroundSize = `${(w + 2) * 2}px ${(h + 2) * 2}px`;
-  });
+/* ---------- smooth canvases at device resolution ---------- */
+function hiCanvas(w: number, h: number): { cv: HTMLCanvasElement; c: CanvasRenderingContext2D } {
+  const dpr = Math.max(1, Math.min(3, window.devicePixelRatio || 1)), cv = document.createElement('canvas');
+  cv.width = Math.round(w * dpr);
+  cv.height = Math.round(h * dpr);
+  cv.style.width = w + 'px';
+  cv.style.height = h + 'px';
+  const c = cv.getContext('2d')!;
+  c.scale(dpr, dpr);
+  return { cv, c };
+}
+
+/** A gold coin, drawn smooth. */
+function coinIcon(size = 22): HTMLCanvasElement {
+  const { cv, c } = hiCanvas(size, size), r = size / 2 - 1, x = size / 2, y = size / 2;
+  const g = c.createLinearGradient(0, 0, size, size);
+  g.addColorStop(0, '#fff0a6'); g.addColorStop(0.5, '#f0b232'); g.addColorStop(1, '#a8700f');
+  c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fillStyle = g; c.fill();
+  c.lineWidth = 1.5; c.strokeStyle = '#5a3a0c'; c.stroke();
+  c.beginPath(); c.arc(x, y, r * 0.62, 0, Math.PI * 2); c.strokeStyle = 'rgba(122,78,10,.75)'; c.lineWidth = 1.2; c.stroke();
+  c.fillStyle = '#a8700f'; c.fillRect(x - 1, y - r * 0.35, 2, r * 0.7);
+  return cv;
 }
 
 /* ---------- profile: chosen icon in a circle, XP as a ring, level in a badge ---------- */
@@ -50,30 +63,40 @@ function chosenIcon(): string {
 }
 
 function drawAvatar(): void {
-  const R = 25, cx = 27, cy = 27, frac = LV.next ? LV.into / LV.next : 1, seg = 40, lit = Math.round(frac * seg);
-  const { cv, c } = canvas(58, 58);
-  const OUT = '#2a1a12';
-  discShadow(c, cx, cy, R);
-  for (let y = -R; y < R; y++)
-    for (let x = -R; x < R; x++) {
-      const d = Math.hypot(x + 0.5, y + 0.5);
-      if (d > R) continue;
-      const a = (Math.atan2(x + 0.5, -(y + 0.5)) + Math.PI * 2) % (Math.PI * 2), si = Math.floor((a / (Math.PI * 2)) * seg);
-      let col: string | null = null;
-      if (d > R - 1.2) col = OUT;
-      else if (d > R - 5) col = si < lit ? (d > R - 2.4 ? '#ffe9a0' : '#f2b632') : d > R - 2.4 ? '#6b5a4a' : '#4f4034';
-      else if (d > R - 6.2) col = OUT;
-      if (col) put(c, cx + x, cy + y, col);
-    }
-  disc(c, cx, cy, R - 6, { k: OUT, d: '#8fb0c8', m: '#a9c8dc', l: '#c2dbea', h: '#dcecf5' });
-  c.drawImage(DSPR[chosenIcon()], cx - 12, cy - 13);
-  const bx = cx + 18, by = cy + 18;
-  discShadow(c, bx, by, 9);
-  disc(c, bx, by, 9, RED);
-  const t = outlinedText(String(LV.level), 'bold 12px Galmuri11', '#ffffff', OUT);
-  c.drawImage(t, bx - Math.floor(t.width / 2), by - Math.floor(t.height / 2));
-  const btn = $('#avatar');
-  btn.replaceChildren(asEl(cv));
+  const S = 84, cx = 42, cy = 42, R = 38, frac = LV.next ? LV.into / LV.next : 1;
+  const { cv, c } = hiCanvas(S + 8, S + 8);
+  c.fillStyle = 'rgba(40,22,8,.3)';
+  c.beginPath(); c.arc(cx + 2, cy + 3, R, 0, Math.PI * 2); c.fill();
+  // wood frame
+  const wood = c.createLinearGradient(0, 0, S, S);
+  wood.addColorStop(0, '#e2a868'); wood.addColorStop(0.5, '#b4702f'); wood.addColorStop(1, '#7a4219');
+  c.beginPath(); c.arc(cx, cy, R, 0, Math.PI * 2); c.fillStyle = wood; c.fill();
+  c.lineWidth = 2; c.strokeStyle = '#4a2810'; c.stroke();
+  // XP track and fill
+  c.lineCap = 'round';
+  c.lineWidth = 5; c.strokeStyle = '#5a3418';
+  c.beginPath(); c.arc(cx, cy, R - 6, 0, Math.PI * 2); c.stroke();
+  if (frac > 0) {
+    c.strokeStyle = '#ffd23a';
+    c.beginPath(); c.arc(cx, cy, R - 6, -Math.PI / 2, -Math.PI / 2 + Math.max(0.08, frac) * Math.PI * 2); c.stroke();
+  }
+  // inner disc and the chosen dish
+  const ri = R - 10, g = c.createRadialGradient(cx - 8, cy - 10, 4, cx, cy, ri);
+  g.addColorStop(0, '#fff6df'); g.addColorStop(1, '#e8cf9c');
+  c.beginPath(); c.arc(cx, cy, ri, 0, Math.PI * 2); c.fillStyle = g; c.fill();
+  c.lineWidth = 2; c.strokeStyle = '#7a4219'; c.stroke();
+  c.imageSmoothingEnabled = false;
+  c.drawImage(DSPR[chosenIcon()], cx - 24, cy - 25, 48, 48);
+  // level badge
+  const bx = cx + 27, by = cy + 27;
+  c.beginPath(); c.arc(bx, by, 13, 0, Math.PI * 2);
+  const rb = c.createLinearGradient(bx - 13, by - 13, bx + 13, by + 13);
+  rb.addColorStop(0, '#e9766e'); rb.addColorStop(1, '#9e2630');
+  c.fillStyle = rb; c.fill(); c.lineWidth = 2; c.strokeStyle = '#4a1414'; c.stroke();
+  c.font = 'bold 12px Galmuri11'; c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.lineWidth = 3; c.strokeStyle = '#4a1414'; c.lineJoin = 'round';
+  c.strokeText(String(LV.level), bx, by + 1); c.fillStyle = '#fff'; c.fillText(String(LV.level), bx, by + 1);
+  $('#avatar').replaceChildren(cv);
 }
 
 function buildPicker(): void {
@@ -106,7 +129,7 @@ const PREVIEW = [
 function buildQuests(): void {
   const done = PREVIEW.filter(q => q.n >= q.of).length;
   $('#questN').textContent = `${done}/${PREVIEW.length}`;
-  $('#questIcon').replaceChildren(asEl(scrollIcon()));
+  $('#questIcon').replaceChildren(asEl(scrollIcon(), '', 1));
   const month = new Date().toLocaleString('en-US', { month: 'long' });
   const list = $('#questList');
   list.innerHTML = `<h3>${esc(month)} quests <small>preview</small></h3>` + PREVIEW.map(q =>
@@ -185,7 +208,7 @@ export function buildHud(): void {
   $('#rank').textContent = LV.rank;
   $('#xpFill').style.width = (LV.next ? (LV.into / LV.next) * 100 : 100) + '%';
   $('#me').title = LV.next ? `Level ${LV.level}: ${LV.into} of ${LV.next} XP` : `Level ${LV.level}`;
-  $('#goldIcon').replaceChildren(asEl(coin()));
+  $('#goldIcon').replaceChildren(coinIcon());
   const d = new Date();
   $('#dateTxt').textContent = `${d.toLocaleString('en-US', { weekday: 'short' })} ${d.getMonth() + 1}.${String(d.getDate()).padStart(2, '0')}`;
   drawAvatar();
@@ -194,10 +217,7 @@ export function buildHud(): void {
   buildQuests();
   buildTravel();
   buildDock();
-  paintCounters();
-  new ResizeObserver(paintCounters).observe($('#hud'));
   // Canvas text needs the pixel font loaded; redraw anything drawn before it arrived.
-  Promise.all(['12px Galmuri11', 'bold 12px Galmuri11', '10px Galmuri9', '8px Galmuri7'].map(f => document.fonts.load(f)))
-    .then(() => { drawAvatar(); clearLabels(); paintCounters(); }, () => {});
+  Promise.all(["800 15px 'Alegreya Sans'", "700 13px 'Alegreya Sans'", "500 13px 'Alegreya Sans'", '12px Galmuri11'].map(f => document.fonts.load(f)))
+    .then(() => { drawAvatar(); clearLabels(); }, () => {});
 }
-export { paintCounters };
