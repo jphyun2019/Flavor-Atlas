@@ -15,6 +15,17 @@
     0,
     1,
     2
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "turkish",
+     "dish": null,
+     "note": "The word ćevap comes from Ottoman Turkish kebap; first mentioned in former Yugoslavia from the 1850s.",
+     "src": [
+      20
+     ]
+    }
    ]
   },
   {
@@ -45,6 +56,17 @@
     0,
     2,
     6
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "turkish",
+     "dish": "yaprak_sarma",
+     "note": "Sarma is the Ottoman dish of rolled leaves; the Balkan form uses sour cabbage.",
+     "src": [
+      19
+     ]
+    }
    ]
   },
   {
@@ -90,6 +112,17 @@
     0,
     6,
     7
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "greek",
+     "dish": "moussaka",
+     "note": "Balkan musaka is built on potatoes with minced meat and a yogurt-egg top; Greek moussaka uses aubergine and béchamel.",
+     "src": [
+      24
+     ]
+    }
    ]
   },
   {
@@ -105,6 +138,26 @@
     0,
     2,
     6
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "greek",
+     "dish": "tzatziki",
+     "note": "Cold cucumber and yogurt soup, same family as tzatziki and cacık.",
+     "src": [
+      25
+     ]
+    },
+    {
+     "type": "version",
+     "cuisine": "turkish",
+     "dish": null,
+     "note": "Cold cucumber and yogurt soup, same family as tzatziki and cacık.",
+     "src": [
+      25
+     ]
+    }
    ]
   },
   {
@@ -345,6 +398,17 @@
     0,
     1,
     6
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "turkish",
+     "dish": "kofte",
+     "note": "Name comes from Turkish köfte; Bosnian and Serbian meatballs.",
+     "src": [
+      21
+     ]
+    }
    ]
   },
   {
@@ -360,6 +424,17 @@
     1,
     2,
     9
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "russian",
+     "dish": "chicken_kiev",
+     "note": "Created in Belgrade in 1956 or 1957 by chef Mića Stojanović as an improvisation of chicken Kiev, using veal.",
+     "src": [
+      22
+     ]
+    }
    ]
   },
   {
@@ -375,6 +450,17 @@
     0,
     2,
     6
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "russian",
+     "dish": "olivier_salad",
+     "note": "Romanian version of Olivier salad; the page says it closely resembles it.",
+     "src": [
+      23
+     ]
+    }
    ]
   },
   {
@@ -419,6 +505,10 @@
     0,
     2,
     6
+   ],
+   "aliases": [
+    "Ciorbă de burtă",
+    "Tripe soup"
    ]
   },
   {
@@ -665,20 +755,6 @@
     14,
     15,
     16
-   ]
-  },
-  {
-   "id": "ciorba_de_burta",
-   "name": "Ciorbă de burtă",
-   "native": "Ciorbă de burtă",
-   "roman": null,
-   "tier": "extended",
-   "category": "soup",
-   "rarity": "common",
-   "abroad": false,
-   "src": [
-    0,
-    6
    ]
   },
   {
@@ -1063,7 +1139,14 @@
   "https://www.trafalgar.com/real-word/albanian-food-the-tastes-dishes-from-borek-to-byrek/",
   "https://travelfoodatlas.com/albanian-food",
   "https://www.fifteen.net/dishes/macedonian/",
-  "https://inghams.co.uk/walking-holidays/insider-guides/traditional-slovenian-food"
+  "https://inghams.co.uk/walking-holidays/insider-guides/traditional-slovenian-food",
+  "https://en.wikipedia.org/wiki/Sarma_(food)",
+  "https://en.wikipedia.org/wiki/%C4%86evapi",
+  "https://en.wikipedia.org/wiki/Swedish_meatballs",
+  "https://en.wikipedia.org/wiki/Kara%C4%91or%C4%91eva_%C5%A1nicla",
+  "https://en.wikipedia.org/wiki/Salata_de_boeuf",
+  "https://en.wikipedia.org/wiki/Moussaka",
+  "https://en.wikipedia.org/wiki/Tzatziki"
  ],
  "matches": {},
  "notes": [

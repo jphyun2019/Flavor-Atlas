@@ -32,6 +32,15 @@
     1,
     2,
     9
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "nigerian",
+     "dish": "jollof_rice_nigerian",
+     "note": "Nigerian and Ghanaian jollof differ in rice and method.",
+     "src": []
+    }
    ]
   },
   {
@@ -80,6 +89,15 @@
     1,
     2,
     5
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "nigerian",
+     "dish": "fufu_nigerian",
+     "note": "Nigerian fufu is fermented cassava; Ghanaian is pounded cassava and plantain.",
+     "src": []
+    }
    ]
   },
   {
@@ -219,6 +237,15 @@
     4,
     5,
     6
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "nigerian",
+     "dish": "okra_soup_nigerian",
+     "note": "Nigerian okra soup differs (palm oil, assorted meats).",
+     "src": []
+    }
    ]
   },
   {
@@ -324,7 +351,8 @@
     2,
     10,
     11
-   ]
+   ],
+   "shared": true
   },
   {
    "id": "domoda",
@@ -511,6 +539,10 @@
    "src": [
     10,
     11
+   ],
+   "aliases": [
+    "Okok",
+    "Koko"
    ]
   },
   {
@@ -612,20 +644,6 @@
    ]
   },
   {
-   "id": "okok",
-   "name": "Okok",
-   "native": "Okok",
-   "roman": null,
-   "tier": "extended",
-   "category": "stew",
-   "rarity": "rare",
-   "abroad": false,
-   "src": [
-    10,
-    11
-   ]
-  },
-  {
    "id": "njama_njama",
    "name": "Njama njama",
    "native": "Njama njama",
@@ -680,6 +698,15 @@
     10,
     12,
     13
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "moroccan",
+     "dish": "brochettes",
+     "note": "West African street brochettes differ from Moroccan.",
+     "src": []
+    }
    ]
   },
   {
@@ -835,6 +862,57 @@
    "src": [
     17,
     20
+   ]
+  },
+  {
+   "id": "canja_cape_verdean",
+   "name": "Canja (Cape Verdean chicken and rice soup)",
+   "native": "Canja de galinha",
+   "roman": null,
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    25,
+    26
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "portuguese",
+     "dish": "canja_de_galinha",
+     "note": "Chicken and rice soup from Portuguese rule of the islands (colonised 1462 to 1975), now a Cape Verdean comfort dish.",
+     "src": [
+      26,
+      25
+     ]
+    }
+   ]
+  },
+  {
+   "id": "feijoada_cape_verdean",
+   "name": "Cape Verdean feijoada",
+   "native": "Feijoada",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    25,
+    26
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "portuguese",
+     "dish": "feijoada_portuguese",
+     "note": "Bean and cured pork stew shared with Portugal and Brazil through Portuguese colonial rule; served with rice.",
+     "src": [
+      25
+     ]
+    }
    ]
   }
  ],
@@ -1050,7 +1128,9 @@
   "https://en.wikipedia.org/wiki/Cameroonian_cuisine",
   "https://en.wikipedia.org/wiki/Burkinabe_cuisine",
   "https://en.wikipedia.org/wiki/Cuisine_of_Cape_Verde",
-  "https://www.salon.com/2021/03/09/the-seven-pantry-essentials-in-my-nigerian-kitchen_partner/"
+  "https://www.salon.com/2021/03/09/the-seven-pantry-essentials-in-my-nigerian-kitchen_partner/",
+  "https://www.fifteen.net/dishes/cape-verdean",
+  "https://www.crumbsnatched.com/cape-verdean-food-recipes/"
  ],
  "matches": {},
  "notes": [
@@ -1069,6 +1149,8 @@
   "Uncertain: grains_of_paradise cites a Salon essay by a Nigerian cook (alligator pepper as grains of paradise) next to Wikipedia; grains_of_selim cites Wikipedia and a Liberian travel guide.",
   "Candidate: bourakhe, ketoun and yetisse (Guinea), garba, claclo, placali and foutou (Cote d'Ivoire), mokor and granat cake (Sierra Leone), akoumé-like watche/atassi, hankpete and telibo (Benin), thiakry, firire and pastels (Senegal), calulu (Cabo Verde), ebbeh, angwamo, yam pottage (asaro) and ayoyo soup (Ghana) each had only one readable source and are left out.",
   "Candidate: Hausa koko and koose (Ghana) only had one source naming koko as a dish, and koose is covered by Nigerian akara; fonio and bissap are a grain and a drink and were left out. Dibi/suya-style grills are covered by brochettes and dibi.",
-  "Candidate: pantry items with one source only (ogiri, baobab leaf powder, kpakpo shito chili, prekese, tamarind, nutmeg) were left out; a Mali, Burkina Faso and Guinea sauce-and-to block is thin because Chef's Pencil pages for Mali and Burkina Faso did not load."
+  "Candidate: pantry items with one source only (ogiri, baobab leaf powder, kpakpo shito chili, prekese, tamarind, nutmeg) were left out; a Mali, Burkina Faso and Guinea sauce-and-to block is thin because Chef's Pencil pages for Mali and Burkina Faso did not load.",
+  "Scope: canja_cape_verdean added in the 2026-12-15 links review (fusion or descended dish).",
+  "Scope: feijoada_cape_verdean added in the 2026-12-15 links review (fusion or descended dish)."
  ]
 }

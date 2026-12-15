@@ -80,6 +80,24 @@
     1,
     2,
     3
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "french",
+     "dish": null,
+     "note": "Croquette originates in French cuisine and is most widespread in Spain, where béchamel croquetas with ham are the standard.",
+     "src": [
+      22
+     ]
+    },
+    {
+     "type": "version",
+     "cuisine": "caribbean",
+     "dish": "croquetas_cuban",
+     "note": "Cuban croquetas are ham-based and cylindrical, a staple of their own.",
+     "src": []
+    }
    ]
   },
   {
@@ -96,6 +114,15 @@
     1,
     2,
     4
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "mexican",
+     "dish": "churros_mexican",
+     "note": "Mexican churros are thinner, cinnamon-sugared and often filled.",
+     "src": []
+    }
    ]
   },
   {
@@ -208,6 +235,15 @@
     6,
     7,
     9
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "portuguese",
+     "dish": "cozido_a_portuguesa",
+     "note": "Boiled meat, sausage and chickpea or vegetable pot.",
+     "src": []
+    }
    ]
   },
   {
@@ -272,6 +308,17 @@
     6,
     7,
     13
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "russian",
+     "dish": "olivier_salad",
+     "note": "Spanish tapas form of Olivier salad (Russian salad), made with tuna and mayonnaise.",
+     "src": [
+      23
+     ]
+    }
    ]
   },
   {
@@ -320,6 +367,15 @@
     3,
     6,
     7
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "french",
+     "dish": "ratatouille",
+     "note": "Slow-cooked tomato, pepper and courgette stew, the Manchegan counterpart of ratatouille.",
+     "src": []
+    }
    ]
   },
   {
@@ -336,6 +392,15 @@
     2,
     6,
     20
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "french",
+     "dish": "creme_brulee",
+     "note": "Burnt-sugar custard; Catalan version is stovetop and flavoured with citrus and cinnamon.",
+     "src": []
+    }
    ]
   },
   {
@@ -368,6 +433,15 @@
     1,
     2,
     3
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "argentine",
+     "dish": "morcilla_argentine",
+     "note": "Argentine morcilla is softer and sweeter.",
+     "src": []
+    }
    ]
   },
   {
@@ -384,6 +458,15 @@
     4,
     6,
     9
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "portuguese",
+     "dish": "migas_alentejanas",
+     "note": "Fried breadcrumb dish; Portuguese migas are made with bread and pork fat in the Alentejo.",
+     "src": []
+    }
    ]
   },
   {
@@ -660,6 +743,15 @@
     5,
     19,
     21
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "argentine",
+     "dish": "puchero",
+     "note": "Argentine puchero uses different cuts and vegetables.",
+     "src": []
+    }
    ]
   },
   {
@@ -693,7 +785,7 @@
    ]
   },
   {
-   "id": "flan_spanish",
+   "id": "flan",
    "name": "Flan",
    "native": "Flan",
    "roman": null,
@@ -706,10 +798,11 @@
     6,
     7,
     19
-   ]
+   ],
+   "shared": true
   },
   {
-   "id": "arroz_con_leche_spanish",
+   "id": "arroz_con_leche",
    "name": "Arroz con leche",
    "native": "Arroz con leche",
    "roman": null,
@@ -722,7 +815,8 @@
     2,
     19,
     20
-   ]
+   ],
+   "shared": true
   },
   {
    "id": "torrijas",
@@ -1012,7 +1106,9 @@
   "https://www.foodswinesfromspain.com/en/food/articles/2026/September/spotlight-on-paella-ingredients",
   "https://www.whats4eats.com/?p=717",
   "https://www.food.com/ideas/spanish-food-recipes-at-home-7122",
-  "https://www.spanish-fiestas.com/recipes/"
+  "https://www.spanish-fiestas.com/recipes/",
+  "https://en.wikipedia.org/wiki/Croquette",
+  "https://en.wikipedia.org/wiki/Olivier_salad"
  ],
  "matches": {},
  "notes": [

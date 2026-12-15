@@ -157,21 +157,6 @@
     0,
     2
    ]
-  },
-  {
-   "id": "general_tsos_chicken_hunan",
-   "name": "General Tso's chicken",
-   "native": "左宗棠鸡",
-   "roman": "zuǒ zōngtáng jī",
-   "tier": "extended",
-   "category": "fried",
-   "rarity": "rare",
-   "abroad": true,
-   "src": [
-    3,
-    6,
-    7
-   ]
   }
  ],
  "pantry": [

@@ -105,6 +105,26 @@
     6,
     8,
     13
+   ],
+   "links": [
+    {
+     "type": "fusion",
+     "cuisine": "persian",
+     "dish": null,
+     "note": "Combines Persian, Indian and Malay spices; the origin story names the 17th century Ayutthaya court and the Persian merchant Sheikh Ahmad Qomi.",
+     "src": [
+      31
+     ]
+    },
+    {
+     "type": "fusion",
+     "cuisine": "north_indian",
+     "dish": null,
+     "note": "Combines Persian, Indian and Malay spices; the origin story names the 17th century Ayutthaya court and the Persian merchant Sheikh Ahmad Qomi.",
+     "src": [
+      31
+     ]
+    }
    ]
   },
   {
@@ -174,6 +194,15 @@
     13,
     14,
     17
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "lao",
+     "dish": "khao_soi_lao",
+     "note": "Lao khao soi is a pork and tomato noodle soup with no curry; a different dish.",
+     "src": []
+    }
    ]
   },
   {
@@ -192,6 +221,17 @@
     6,
     8,
     10
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "lao",
+     "dish": "som_tam_lao",
+     "note": "Thai papaya salad is the Bangkok and Isan version of Lao tam mak hoong, which sources describe as created by the Lao.",
+     "src": [
+      34
+     ]
+    }
    ]
   },
   {
@@ -209,7 +249,8 @@
     6,
     13,
     14
-   ]
+   ],
+   "shared": true
   },
   {
    "id": "gai_yang",
@@ -379,6 +420,17 @@
     2,
     9,
     10
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "hainanese",
+     "dish": "wenchang_chicken",
+     "note": "Thai version of Hainanese chicken rice, which is based on Wenchang chicken.",
+     "src": [
+      30
+     ]
+    }
    ]
   },
   {
@@ -515,6 +567,17 @@
     0,
     6,
     7
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "indonesian",
+     "dish": "satay",
+     "note": "Thai satay descends from Javanese and Malay satay, which Wikipedia says reached Thailand through trade.",
+     "src": [
+      33
+     ]
+    }
    ]
   },
   {
@@ -533,7 +596,8 @@
     8,
     13,
     14
-   ]
+   ],
+   "shared": true
   },
   {
    "id": "moo_ping",
@@ -930,6 +994,17 @@
    "src": [
     0,
     6
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "portuguese",
+     "dish": null,
+     "note": "Thai royal dessert derived from Portuguese massapao (marzipan), with mung beans in place of almonds.",
+     "src": [
+      32
+     ]
+    }
    ]
   },
   {
@@ -988,6 +1063,56 @@
     0,
     15,
     16
+   ]
+  },
+  {
+   "id": "thong_yod",
+   "name": "Thong yod",
+   "native": "ทองหยอด",
+   "roman": "thong yot",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    27,
+    28
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "portuguese",
+     "dish": "ovos_moles",
+     "note": "Adapted from Portuguese ovos moles by Maria Guyomar de Pinha in the Ayutthaya royal kitchen.",
+     "src": [
+      27
+     ]
+    }
+   ]
+  },
+  {
+   "id": "foi_thong",
+   "name": "Foi thong",
+   "native": "ฝอยทอง",
+   "roman": "foi thong",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    29,
+    28
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "portuguese",
+     "dish": null,
+     "note": "Egg yolk threads in syrup from Portuguese fios de ovos, popularized by Maria Guyomar de Pinha.",
+     "src": [
+      28
+     ]
+    }
    ]
   }
  ],
@@ -1313,7 +1438,16 @@
   "https://sunset.com/food-wine/flavors-of-the-west/well-stocked-thai-pantry",
   "https://rachelcooksthai.com/category/essential-ingredients/",
   "https://www.slurrp.com/article/fish-sauce-to-palm-sugar-a-concise-guide-to-essential-thai-ingredients-1684676677358",
-  "https://en.wikipedia.org/wiki/Thai_cuisine"
+  "https://en.wikipedia.org/wiki/Thai_cuisine",
+  "https://en.wikipedia.org/wiki/Thong_yod",
+  "https://www.nationalgeographic.com/travel/article/best-portuguese-food-in-bangkok",
+  "https://en.wikipedia.org/wiki/Foi_thong",
+  "https://en.wikipedia.org/wiki/Hainanese_chicken_rice",
+  "https://en.wikipedia.org/wiki/Massaman_curry",
+  "https://en.wikipedia.org/wiki/Luk_chup",
+  "https://en.wikipedia.org/wiki/Satay",
+  "https://en.wikipedia.org/wiki/Papaya_salad",
+  "https://en.wikipedia.org/wiki/Larb"
  ],
  "matches": {
   "gaeng_phet": "gaeng_phet",
@@ -1331,6 +1465,8 @@
   "Candidate: khao moo daeng, gaeng jued, gaeng liang, tom saep, kuay jab, mu kratha, chuchi pla, pad prik king, pad pong karee, goong ob woon sen, yam pla dook foo, pandan chicken, gai tod, por pia, khao khluk kapi, gaeng pa (jungle curry), hor mok, pla rad prik, pla neung manao, yam som o and mee krob had only one usable source or only a Wikipedia entry among pages read (Michelin pages could not be read by the helper).",
   "Candidate: kai jeow poo (crab omelette) appears on one page only and is tied to a single restaurant.",
   "Uncertain: pantry stock and a plain light soy sauce are shared ids; yellow_curry_paste and red_curry_paste reuse existing ids.",
-  "Uncertain: white pepper, coriander seed and cumin are used in Thai pastes but no pantry page read lists them as staples, so they are not in the pantry."
+  "Uncertain: white pepper, coriander seed and cumin are used in Thai pastes but no pantry page read lists them as staples, so they are not in the pantry.",
+  "Scope: thong_yod added in the 2026-12-15 links review (fusion or descended dish).",
+  "Scope: foi_thong added in the 2026-12-15 links review (fusion or descended dish)."
  ]
 }

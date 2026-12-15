@@ -30,6 +30,17 @@
     0,
     1,
     2
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "sichuan",
+     "dish": null,
+     "note": "Created in Kaohsiung military dependents' villages by Sichuanese Kuomintang veterans after 1949.",
+     "src": [
+      16
+     ]
+    }
    ]
   },
   {
@@ -45,6 +56,17 @@
     0,
     1,
     2
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "fujian",
+     "dish": "oyster_omelette",
+     "note": "Taiwanese form of the Southern Min oyster omelette, popular in Minnan and Taiwan.",
+     "src": [
+      20
+     ]
+    }
    ]
   },
   {
@@ -90,6 +112,17 @@
     0,
     1,
     2
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "fujian",
+     "dish": null,
+     "note": "Fujianese lotus leaf bun (koah-pau) carried to Taiwan.",
+     "src": [
+      17
+     ]
+    }
    ]
   },
   {
@@ -180,6 +213,17 @@
     2,
     6,
     7
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "japanese",
+     "dish": "tempura",
+     "note": "Taiwanese fish cake from Japanese satsuma-age, called tempura in Kyushu, introduced under Japanese rule.",
+     "src": [
+      18
+     ]
+    }
    ]
   },
   {
@@ -341,6 +385,17 @@
     2,
     6,
     10
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "japanese",
+     "dish": null,
+     "note": "Lunch box culture grew under Japanese rule (1895 to 1945) from the Japanese bento and the railway ekiben.",
+     "src": [
+      19
+     ]
+    }
    ]
   },
   {
@@ -708,7 +763,12 @@
   "https://omnivorescookbook.com/lu-rou-fan/",
   "https://thewoksoflife.com/lu-rou-fan-taiwanese-braised-pork-rice-bowl/",
   "https://omnivorescookbook.com/taiwanese-beef-noodle-soup/",
-  "https://thewoksoflife.com/taiwanese-beef-noodle-soup-instant-pot/"
+  "https://thewoksoflife.com/taiwanese-beef-noodle-soup-instant-pot/",
+  "https://en.wikipedia.org/wiki/Taiwanese_beef_noodle_soup",
+  "https://en.wikipedia.org/wiki/Gua_bao",
+  "https://en.wikipedia.org/wiki/Satsuma-age",
+  "https://topics.amcham.com.tw/2019/01/the-biandang-from-japanese-days-to-the-present/",
+  "https://en.wikipedia.org/wiki/Oyster_omelette"
  ],
  "matches": {},
  "notes": [

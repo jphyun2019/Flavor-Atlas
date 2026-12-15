@@ -220,6 +220,18 @@
     5,
     13,
     14
+   ],
+   "links": [
+    {
+     "type": "fusion",
+     "cuisine": "north_indian",
+     "dish": "samosa",
+     "note": "Indian samosa chopped into a Burmese tossed thoke salad with cabbage, herbs and tamarind.",
+     "src": [
+      22,
+      20
+     ]
+    }
    ]
   },
   {
@@ -250,6 +262,17 @@
     5,
     7,
     16
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "north_indian",
+     "dish": "biryani",
+     "note": "Myanmar's answer to Indian biryani, brought by the Indian Muslim community.",
+     "src": [
+      21
+     ]
+    }
    ]
   },
   {
@@ -370,6 +393,18 @@
     0,
     13,
     14
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "north_indian",
+     "dish": null,
+     "note": "Burmese interpretation of Indian paratha, brought by Indian communities under British rule.",
+     "src": [
+      19,
+      20
+     ]
+    }
    ]
   },
   {
@@ -479,6 +514,17 @@
     0,
     8,
     16
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "pakistani",
+     "dish": "falooda",
+     "note": "Burmese falooda, a descendant of Persian faloodeh via India.",
+     "src": [
+      23
+     ]
+    }
    ]
   },
   {
@@ -804,7 +850,12 @@
   "https://thesmartlocal.com/read/yangon-street-food/amp/",
   "https://www.fifteen.net/dishes/burmese",
   "https://theburmalicious.com/ingredients",
-  "https://en.wikipedia.org/wiki/List_of_ingredients_in_Burmese_cuisine"
+  "https://en.wikipedia.org/wiki/List_of_ingredients_in_Burmese_cuisine",
+  "https://roadsandkingdoms.com/2017/the-soothing-familiarity-of-curry-scooping-bread/",
+  "https://en.wikipedia.org/wiki/Burmese_cuisine",
+  "https://www.sbs.com.au/food/article/feels-like-home-myanmars-answer-to-the-indian-biryani/jwdnfp5aw",
+  "https://www.thechoppingblock.com/blog/burmese-street-food-samosa-thoke",
+  "https://en.wikipedia.org/wiki/Falooda"
  ],
  "matches": {},
  "notes": [

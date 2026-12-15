@@ -58,6 +58,26 @@
     5,
     6,
     7
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "northern_chinese",
+     "dish": null,
+     "note": "Began in Yokohama Chinatown in the late 19th century from Chinese wheat noodle soups (shina soba).",
+     "src": [
+      21
+     ]
+    },
+    {
+     "type": "descends",
+     "cuisine": "cantonese",
+     "dish": null,
+     "note": "Began in Yokohama Chinatown in the late 19th century from Chinese wheat noodle soups (shina soba).",
+     "src": [
+      21
+     ]
+    }
    ]
   },
   {
@@ -79,6 +99,17 @@
     6,
     7,
     9
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "portuguese",
+     "dish": "peixinhos_da_horta",
+     "note": "Batter-frying technique learned from Portuguese Jesuits in 16th century Nagasaki; the peixinhos da horta tie is the common theory.",
+     "src": [
+      30
+     ]
+    }
    ]
   },
   {
@@ -176,6 +207,18 @@
     5,
     6,
     7
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "french",
+     "dish": null,
+     "note": "Pork version made in 1899 at Rengatei, Tokyo, from the European cutlet (katsuretsu), one of the three great yoshoku dishes.",
+     "src": [
+      23,
+      24
+     ]
+    }
    ]
   },
   {
@@ -211,6 +254,18 @@
     2,
     5,
     7
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "british_irish",
+     "dish": null,
+     "note": "Curry arrived in Meiji Japan via the British Royal Navy and its curry powder stew served over rice.",
+     "src": [
+      25,
+      26
+     ]
+    }
    ]
   },
   {
@@ -232,6 +287,17 @@
     6,
     7,
     9
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "northern_chinese",
+     "dish": "pork_chive_dumplings",
+     "note": "Japanese form of jiaozi, spread by Japanese returning from China after World War II.",
+     "src": [
+      22
+     ]
+    }
    ]
   },
   {
@@ -270,6 +336,17 @@
     7,
     8,
     10
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "british_irish",
+     "dish": null,
+     "note": "One story says Admiral Togo had cooks copy the Royal Navy beef stew in 1895; the story is disputed.",
+     "src": [
+      27
+     ]
+    }
    ]
   },
   {
@@ -374,6 +451,17 @@
     4,
     7,
     8
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "cantonese",
+     "dish": null,
+     "note": "Grew from Chinese fried noodles served by Chinese restaurants and shina soba stalls in Asakusa from about 1907.",
+     "src": [
+      29
+     ]
+    }
    ]
   },
   {
@@ -441,6 +529,17 @@
     2,
     5,
     7
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "northern_chinese",
+     "dish": "shuan_yangrou",
+     "note": "One account says it comes from Inner Mongolian instant-boiled mutton hot pot, brought home by Japanese who lived in Beijing.",
+     "src": [
+      28
+     ]
+    }
    ]
   },
   {
@@ -491,6 +590,17 @@
     4,
     5,
     7
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "korean",
+     "dish": "bulgogi",
+     "note": "Contemporary yakiniku comes from Korean barbecue, renamed in the early Showa period.",
+     "src": [
+      31
+     ]
+    }
    ]
   },
   {
@@ -728,6 +838,79 @@
    "src": [
     1,
     7
+   ]
+  },
+  {
+   "id": "naporitan",
+   "name": "Naporitan (spaghetti Napolitan)",
+   "native": "ナポリタン",
+   "roman": "naporitan",
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    16,
+    17
+   ],
+   "links": [
+    {
+     "type": "fusion",
+     "cuisine": "italian",
+     "dish": null,
+     "note": "Yokohama chef Irie Shigetada's pasta stir-fried with ketchup, said to be made for General MacArthur after World War II.",
+     "src": [
+      16,
+      32
+     ]
+    },
+    {
+     "type": "fusion",
+     "cuisine": "american",
+     "dish": null,
+     "note": "Yokohama chef Irie Shigetada's pasta stir-fried with ketchup, said to be made for General MacArthur after World War II.",
+     "src": [
+      16,
+      32
+     ]
+    }
+   ]
+  },
+  {
+   "id": "taco_rice",
+   "name": "Taco rice",
+   "native": "タコライス",
+   "roman": "takoraisu",
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    18,
+    19,
+    20
+   ],
+   "links": [
+    {
+     "type": "fusion",
+     "cuisine": "mexican",
+     "dish": null,
+     "note": "Created in 1984 in Kin, Okinawa, outside Camp Hansen, as Tex-Mex taco meat over rice for US service members.",
+     "src": [
+      18,
+      20
+     ]
+    },
+    {
+     "type": "fusion",
+     "cuisine": "american",
+     "dish": null,
+     "note": "Created in 1984 in Kin, Okinawa, outside Camp Hansen, as Tex-Mex taco meat over rice for US service members.",
+     "src": [
+      18,
+      20
+     ]
+    }
    ]
   }
  ],
@@ -996,7 +1179,24 @@
   "https://publish.illinois.edu/japanesefood/home/pantry-html",
   "https://www.tasteofhome.com/collection/japanese-ingredients-you-need-in-your-kitchen/",
   "https://www.chopstickchronicles.com/pantry/",
-  "https://japanesetaste.com/blogs/japanese-taste-blog/15-must-have-japanese-pantry-staples-for-everyday-cooking"
+  "https://japanesetaste.com/blogs/japanese-taste-blog/15-must-have-japanese-pantry-staples-for-everyday-cooking",
+  "https://www.nippon.com/en/articles/-/19824",
+  "https://www.gov-online.go.jp/hlj/en/august_2025/august_2025-02.html",
+  "https://en.wikipedia.org/wiki/Taco_rice",
+  "https://www.chowhound.com/1919396/taco-rice-origin-story/",
+  "https://www.wearethemighty.com/articles/taco-rice-cheese-okinawa/",
+  "https://en.wikipedia.org/wiki/Ramen",
+  "https://en.wikipedia.org/wiki/Gyoza",
+  "https://en.wikipedia.org/wiki/Tonkatsu",
+  "https://www.nippon.com/en/articles/print/15886",
+  "https://en.wikipedia.org/wiki/Japanese_curry",
+  "https://www.gov-online.go.jp/hlj/en/april_2026/april_2026-03.html",
+  "https://en.wikipedia.org/wiki/Nikujaga",
+  "https://en.wikipedia.org/wiki/Shabu-shabu",
+  "https://en.wikipedia.org/wiki/Yakisoba",
+  "https://en.wikipedia.org/wiki/Tempura",
+  "https://en.wikipedia.org/wiki/Yakiniku",
+  "https://en.wikipedia.org/wiki/Naporitan"
  ],
  "matches": {
   "ramen": "ramen",
@@ -1013,6 +1213,8 @@
   "Candidate: tsukemen, chicken nanban, menchi katsu, korokke, hayashi rice, hiyayakko, yudofu, tendon, chazuke, kitsune udon, tonjiru, buta kakuni, saba shioyaki, saba misoni, kinpira gobo, Japanese potato salad, goya champuru, nikuman, fugu, katsuo no tataki, doria, taco rice each had only one source read this pass.",
   "Candidate: saikyo-yaki (miso-marinated fish) appears in Sudachi only; miso-glazed salmon (miso_salmon) stays off-list, and curry udon does not match curry_rice.",
   "Scope: web-fetch budget ran out mid-task, so lists rest on japan-guide, Japanese Taste, Sudachi, Saveur, Tsunagu Japan and the earlier pass's pages; TasteAtlas and Just One Cookbook would not load.",
-  "Id: pantry items from the earlier pass that are not flavor-defining (rice, soba noodles, panko, potato starch, daikon, tofu, aburaage, scallion, wakame) were dropped; aonori and beni_shoga had no source this pass and are not listed."
+  "Id: pantry items from the earlier pass that are not flavor-defining (rice, soba noodles, panko, potato starch, daikon, tofu, aburaage, scallion, wakame) were dropped; aonori and beni_shoga had no source this pass and are not listed.",
+  "Scope: naporitan added in the 2026-12-15 links review (fusion or descended dish).",
+  "Scope: taco_rice added in the 2026-12-15 links review (fusion or descended dish)."
  ]
 }

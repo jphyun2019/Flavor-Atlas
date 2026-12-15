@@ -67,6 +67,17 @@
       2,
       3,
       5
+     ],
+     "links": [
+      {
+       "type": "descends",
+       "cuisine": "north_indian",
+       "dish": null,
+       "note": "Goat curry was brought to Jamaica by Indian indentured labourers.",
+       "src": [
+        15
+       ]
+      }
      ]
     },
     {
@@ -133,6 +144,26 @@
       3,
       6,
       7
+     ],
+     "links": [
+      {
+       "type": "descends",
+       "cuisine": "spanish",
+       "dish": null,
+       "note": "Inherited from Spanish and Portuguese escabeche during the colonial era.",
+       "src": [
+        16
+       ]
+      },
+      {
+       "type": "descends",
+       "cuisine": "portuguese",
+       "dish": null,
+       "note": "Inherited from Spanish and Portuguese escabeche during the colonial era.",
+       "src": [
+        16
+       ]
+      }
      ]
     },
     {
@@ -634,7 +665,9 @@
     "https://www.mashed.com/1597976/caribbean-dishes-to-try-once",
     "https://blackpeoplesrecipes.com/jamaican-breakfast-recipes/",
     "https://blackdoctor.org/hearty-jamaican-soups-to-try/",
-    "https://www.remitly.com/blog/food/caribbean-cuisine"
+    "https://www.remitly.com/blog/food/caribbean-cuisine",
+    "https://en.wikipedia.org/wiki/Curry_goat",
+    "https://en.wikipedia.org/wiki/Escabeche"
    ],
    "matches": {},
    "notes": [

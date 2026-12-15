@@ -22,6 +22,28 @@
     10,
     12,
     16
+   ],
+   "links": [
+    {
+     "type": "fusion",
+     "cuisine": "north_indian",
+     "dish": "khichdi",
+     "note": "Name and rice-lentil base come from Hindi khichri, reportedly brought by Indians with British soldiers in the early 1900s; the pasta is attributed to Italians living in Egypt (origin is disputed).",
+     "src": [
+      17,
+      18
+     ]
+    },
+    {
+     "type": "fusion",
+     "cuisine": "italian",
+     "dish": null,
+     "note": "Name and rice-lentil base come from Hindi khichri, reportedly brought by Indians with British soldiers in the early 1900s; the pasta is attributed to Italians living in Egypt (origin is disputed).",
+     "src": [
+      17,
+      18
+     ]
+    }
    ]
   },
   {
@@ -62,6 +84,15 @@
     7,
     10,
     12
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "levantine",
+     "dish": "falafel",
+     "note": "Taameya is made with fava beans.",
+     "src": []
+    }
    ]
   },
   {
@@ -84,6 +115,15 @@
     10,
     12,
     13
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "levantine",
+     "dish": "molokhia_levantine",
+     "note": "Levantine version keeps the leaves whole; Egyptian is minced into a soup.",
+     "src": []
+    }
    ]
   },
   {
@@ -119,6 +159,15 @@
     10,
     12,
     16
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "levantine",
+     "dish": "fatteh",
+     "note": "Egyptian fattah is rice, bread and meat with vinegar garlic sauce.",
+     "src": []
+    }
    ]
   },
   {
@@ -153,6 +202,28 @@
     9,
     13,
     14
+   ],
+   "links": [
+    {
+     "type": "fusion",
+     "cuisine": "greek",
+     "dish": "pastitsio",
+     "note": "Egyptian baked pasta shaped by the Greek community's pastitsio, with bechamel brought by French-trained chefs of the khedivial palace and hotels.",
+     "src": [
+      2,
+      19
+     ]
+    },
+    {
+     "type": "fusion",
+     "cuisine": "french",
+     "dish": null,
+     "note": "Egyptian baked pasta shaped by the Greek community's pastitsio, with bechamel brought by French-trained chefs of the khedivial palace and hotels.",
+     "src": [
+      2,
+      19
+     ]
+    }
    ]
   },
   {
@@ -203,6 +274,15 @@
     2,
     9,
     16
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "afghan",
+     "dish": "kofta_afghan",
+     "note": "Afghan kofta curry and Egyptian grilled kofta are different dishes of one family.",
+     "src": []
+    }
    ]
   },
   {
@@ -359,7 +439,8 @@
     2,
     9,
     11
-   ]
+   ],
+   "shared": true
   },
   {
    "id": "mahalabiya",
@@ -610,7 +691,10 @@
   "https://cairoscene.com/Listicles/6-Egyptian-Dishes",
   "https://egyptianstreets.com/2025/01/07/macarona-bechamel-egypts-superior-answer-to-lasagna/",
   "https://mashed.com/910228/egyptian-dishes-you-probably-havent-tried-yet-but-should",
-  "https://www.lacademie.com/?p=11954"
+  "https://www.lacademie.com/?p=11954",
+  "https://egyptianstreets.com/2021/09/21/the-history-of-koshari/",
+  "https://en.wikipedia.org/wiki/Koshary",
+  "https://en.wikipedia.org/wiki/Pastitsio"
  ],
  "matches": {},
  "notes": [

@@ -31,7 +31,8 @@
     1,
     2,
     3
-   ]
+   ],
+   "shared": true
   },
   {
    "id": "montreal_smoked_meat",
@@ -46,6 +47,17 @@
     0,
     1,
     2
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "eastern_european",
+     "dish": null,
+     "note": "Smoked cured brisket created by Jewish immigrants in Montreal who came from Romania or Eastern Europe, close to pastrami.",
+     "src": [
+      18
+     ]
+    }
    ]
   },
   {
@@ -91,6 +103,26 @@
     0,
     3,
     5
+   ],
+   "links": [
+    {
+     "type": "fusion",
+     "cuisine": "turkish",
+     "dish": null,
+     "note": "Created by Peter Gamoulakos in Halifax area in the early 1970s as a Canadian variation of the Greek gyro, itself derived from the Turkish doner kebab, with a sweet condensed milk sauce.",
+     "src": [
+      19
+     ]
+    },
+    {
+     "type": "fusion",
+     "cuisine": "greek",
+     "dish": null,
+     "note": "Created by Peter Gamoulakos in Halifax area in the early 1970s as a Canadian variation of the Greek gyro, itself derived from the Turkish doner kebab, with a sweet condensed milk sauce.",
+     "src": [
+      19
+     ]
+    }
    ]
   },
   {
@@ -138,35 +170,6 @@
    ]
   },
   {
-   "id": "lobster_roll_canadian",
-   "name": "Maritime lobster roll",
-   "native": "Maritime lobster roll",
-   "roman": null,
-   "tier": "extended",
-   "category": "street",
-   "rarity": "common",
-   "abroad": false,
-   "src": [
-    1,
-    8,
-    9
-   ]
-  },
-  {
-   "id": "pierogi_canadian",
-   "name": "Perogies",
-   "native": "Perogies",
-   "roman": null,
-   "tier": "extended",
-   "category": "dumpling",
-   "rarity": "common",
-   "abroad": false,
-   "src": [
-    8,
-    11
-   ]
-  },
-  {
    "id": "cretons",
    "name": "Cretons",
    "native": "Cretons",
@@ -194,6 +197,26 @@
     1,
     4,
     10
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "british_irish",
+     "dish": "cottage_pie",
+     "note": "Quebec layered meat, corn and mashed potato dish compared to shepherd's pie, cottage pie and French hachis Parmentier, differing by the corn layer.",
+     "src": [
+      20
+     ]
+    },
+    {
+     "type": "version",
+     "cuisine": "french",
+     "dish": null,
+     "note": "Quebec layered meat, corn and mashed potato dish compared to shepherd's pie, cottage pie and French hachis Parmentier, differing by the corn layer.",
+     "src": [
+      20
+     ]
+    }
    ]
   },
   {
@@ -369,6 +392,58 @@
     5,
     13
    ]
+  },
+  {
+   "id": "hawaiian_pizza",
+   "name": "Hawaiian pizza",
+   "native": "Hawaiian pizza",
+   "roman": null,
+   "tier": "core",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    14,
+    15
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "italian",
+     "dish": "pizza_napoletana",
+     "note": "Created by Greek-born Sam Panopoulos in Chatham, Ontario in 1962, inspired by Canadian Chinese sweet and sour dishes.",
+     "src": [
+      21,
+      15
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ginger_beef",
+   "name": "Ginger beef",
+   "native": "Ginger beef",
+   "roman": null,
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    16,
+    17
+   ],
+   "links": [
+    {
+     "type": "fusion",
+     "cuisine": "cantonese",
+     "dish": null,
+     "note": "Calgary Chinese Canadian dish of fried beef in a sweet sauce, developed at the Silver Inn by George Wong in the 1970s.",
+     "src": [
+      16,
+      17
+     ]
+    }
+   ]
   }
  ],
  "pantry": [
@@ -467,7 +542,15 @@
   "https://www.narcity.com/canadian-foods-provinces-trying-to-keep-secret-newcomers-to-canada-should-try/shaft-cocktail",
   "https://www.worldnomads.com/explore/north-america/canada/must-try-food-in-canada",
   "https://fifteen.net/dishes/canadian",
-  "https://en.wikipedia.org/wiki/Canadian_cuisine"
+  "https://en.wikipedia.org/wiki/Canadian_cuisine",
+  "https://thecanadianencyclopedia.ca/en/article/hawaiian-pizza",
+  "https://www.cbc.ca/1.4155044",
+  "https://www.thecanadianencyclopedia.ca/en/article/ginger-beef",
+  "https://en.wikipedia.org/wiki/Ginger_beef",
+  "https://en.wikipedia.org/wiki/Montreal-style_smoked_meat",
+  "https://en.wikipedia.org/wiki/Donair",
+  "https://en.wikipedia.org/wiki/P%C3%A2t%C3%A9_chinois",
+  "https://en.wikipedia.org/wiki/Hawaiian_pizza"
  ],
  "matches": {},
  "notes": [
@@ -478,6 +561,8 @@
   "Id: lobster_roll_canadian is the Maritime version of the lobster roll; the bare id lobster_roll belongs to American. pierogi_canadian suffixes the Polish and Ukrainian home dish. bannock keeps the bare id here and Inuit uses bannock_inuit. soupe_aux_pois uses the Quebec name to avoid clashing with generic pea soup ids.",
   "Candidate: Calgary ginger beef, hot chicken sandwich, Quebec baked beans (fèves au lard), jellied moose nose, fish cakes, cod au gratin, Newfoundland cold plate, blueberry grunt, fries with the works, Kraft Dinner and pizza-ghetti each have only one usable source this pass.",
   "Uncertain: Canadian maple syrup, cheese curds and gravy are pantry entries because poutine and Quebec cooking depend on them; native names are Quebec French where a French name is used.",
-  "Scope: Inuit foods (muktuk, Arctic char and similar) are in the inuit cuisine, and pemmican is kept here because Wikipedia and the lists place it with Canadian Indigenous food generally."
+  "Scope: Inuit foods (muktuk, Arctic char and similar) are in the inuit cuisine, and pemmican is kept here because Wikipedia and the lists place it with Canadian Indigenous food generally.",
+  "Scope: hawaiian_pizza added in the 2026-12-15 links review (fusion or descended dish).",
+  "Scope: ginger_beef added in the 2026-12-15 links review (fusion or descended dish)."
  ]
 }

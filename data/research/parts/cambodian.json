@@ -65,6 +65,17 @@
     0,
     1,
     4
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "vietnamese",
+     "dish": "bo_luc_lac",
+     "note": "Spread from Vietnamese bo luc lac (shaking beef), itself French-inspired, to Cambodia where it became a national dish.",
+     "src": [
+      7
+     ]
+    }
    ]
   },
   {
@@ -145,6 +156,26 @@
     1,
     2,
     4
+   ],
+   "links": [
+    {
+     "type": "fusion",
+     "cuisine": "french",
+     "dish": null,
+     "note": "Baguettes entered Cambodian food during the French protectorate; filled with pate, pickles and herbs.",
+     "src": [
+      8
+     ]
+    },
+    {
+     "type": "version",
+     "cuisine": "vietnamese",
+     "dish": "banh_mi",
+     "note": "Khmer baguette sandwich, a regional version of the Vietnamese banh mi.",
+     "src": [
+      8
+     ]
+    }
    ]
   },
   {
@@ -714,7 +745,9 @@
   "https://www.olivemagazine.com/travel/asia/love-cambodian-cuisine/",
   "https://helloangkor.com/traditional-dishes-of-cambodian-cuisine/",
   "https://grantourismotravels.com/cambodian-curry-paste-kroeung/",
-  "https://www.nationalgeographic.com/travel/article/culinary-guide-cambodia-ancient-recipes-street-food"
+  "https://www.nationalgeographic.com/travel/article/culinary-guide-cambodia-ancient-recipes-street-food",
+  "https://en.wikipedia.org/wiki/Shaking_beef",
+  "https://en.wikipedia.org/wiki/Num_pang"
  ],
  "matches": {},
  "notes": [

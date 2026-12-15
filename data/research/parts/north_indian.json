@@ -49,6 +49,10 @@
     1,
     2,
     4
+   ],
+   "aliases": [
+    "Bhatura",
+    "Chole bhatura"
    ]
   },
   {
@@ -65,6 +69,24 @@
     1,
     5,
     6
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "persian",
+     "dish": null,
+     "note": "Thought to derive from a Persian rice dish, pilau or birinj biryan, combined with Indian spicing in the Mughal court.",
+     "src": [
+      16
+     ]
+    },
+    {
+     "type": "version",
+     "cuisine": "east_african",
+     "dish": "biryani_swahili",
+     "note": "Swahili biryani is a distinct coastal style.",
+     "src": []
+    }
    ]
   },
   {
@@ -111,6 +133,15 @@
     0,
     5,
     6
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "bengali",
+     "dish": "singara",
+     "note": "Singara has a different filling and fold.",
+     "src": []
+    }
    ]
   },
   {
@@ -195,22 +226,6 @@
    ]
   },
   {
-   "id": "bhatura",
-   "name": "Bhatura",
-   "native": "भटूरा",
-   "roman": "bhatura",
-   "tier": "extended",
-   "category": "bread",
-   "rarity": "common",
-   "abroad": false,
-   "src": [
-    1,
-    2,
-    5,
-    6
-   ]
-  },
-  {
    "id": "kulfi",
    "name": "Kulfi",
    "native": "कुल्फ़ी",
@@ -255,6 +270,15 @@
    "src": [
     0,
     6
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "bengali",
+     "dish": "phuchka",
+     "note": "Phuchka uses tamarind water and a mashed potato filling.",
+     "src": []
+    }
    ]
   },
   {
@@ -379,7 +403,8 @@
     3,
     5,
     6
-   ]
+   ],
+   "shared": true
   },
   {
    "id": "panchratna_dal",
@@ -409,6 +434,15 @@
     1,
     5,
     6
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "bengali",
+     "dish": "khichuri",
+     "note": "Bengali khichuri is richer, a festive dish.",
+     "src": []
+    }
    ]
   },
   {
@@ -454,6 +488,17 @@
     0,
     5,
     6
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "arabian",
+     "dish": null,
+     "note": "Earliest known recipe is the Arabic zalabiya in the 10th century cookbook Kitab al-Tabikh; the name derives from Arabic zulabiya or Persian zolbiya.",
+     "src": [
+      17
+     ]
+    }
    ]
   },
   {
@@ -753,7 +798,8 @@
     0,
     5,
     6
-   ]
+   ],
+   "shared": true
   },
   {
    "id": "aloo_tikki",
@@ -800,6 +846,169 @@
     0,
     5,
     6
+   ]
+  },
+  {
+   "id": "chicken_manchurian",
+   "name": "Chicken Manchurian",
+   "native": "चिकन मंचूरियन",
+   "roman": "chikan manchuriyan",
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    8,
+    9,
+    10,
+    11
+   ],
+   "links": [
+    {
+     "type": "fusion",
+     "cuisine": "cantonese",
+     "dish": null,
+     "note": "Invented in 1975 by Nelson Wang in Mumbai: chopped chicken in an Indian garlic, ginger and chilli base with soy sauce and cornstarch.",
+     "src": [
+      8,
+      9,
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gobi_manchurian",
+   "name": "Gobi Manchurian",
+   "native": "गोबी मंचूरियन",
+   "roman": "gobi manchuriyan",
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    8,
+    11
+   ],
+   "links": [
+    {
+     "type": "fusion",
+     "cuisine": "cantonese",
+     "dish": null,
+     "note": "Cauliflower version of Nelson Wang's Manchurian sauce dish, sold in Chinese restaurants and street carts across India.",
+     "src": [
+      8,
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chilli_chicken",
+   "name": "Chilli chicken",
+   "native": "चिली चिकन",
+   "roman": "chili chikan",
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    12,
+    9,
+    10
+   ],
+   "links": [
+    {
+     "type": "fusion",
+     "cuisine": "cantonese",
+     "dish": null,
+     "note": "Indian Chinese dish created by Chinese restaurants of Kolkata and Mumbai from Hakka-Chinese cooking with Indian ingredients; Hakka has no cuisine id, so Cantonese (Guangdong) is the nearest.",
+     "src": [
+      12,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hakka_noodles",
+   "name": "Hakka noodles (Indian Chinese chow mein)",
+   "native": "हक्का नूडल्स",
+   "roman": "hakka nudals",
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    13,
+    9,
+    10,
+    11
+   ],
+   "links": [
+    {
+     "type": "fusion",
+     "cuisine": "cantonese",
+     "dish": null,
+     "note": "Stir-fried wheat noodles in the Indian Chinese style of Kolkata's Hakka community, sold across India as chowmein.",
+     "src": [
+      13,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chicken_lollipop",
+   "name": "Chicken lollipop",
+   "native": "चिकन लॉलीपॉप",
+   "roman": "chikan lolipop",
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    13,
+    9,
+    10
+   ],
+   "links": [
+    {
+     "type": "fusion",
+     "cuisine": "cantonese",
+     "dish": null,
+     "note": "Indian Chinese appetizer popularised by Nelson Wang, often sold as Schezwan chicken lollipop.",
+     "src": [
+      9,
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "id": "railway_mutton_curry",
+   "name": "Railway mutton curry",
+   "native": "रेलवे मटन करी",
+   "roman": "relave maTan kari",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    14,
+    15
+   ],
+   "links": [
+    {
+     "type": "fusion",
+     "cuisine": "british_irish",
+     "dish": null,
+     "note": "Anglo-Indian curry reportedly invented on long-distance trains of British India; no Anglo-Indian cuisine exists in the game.",
+     "src": [
+      14,
+      15
+     ]
+    }
    ]
   }
  ],
@@ -1036,7 +1245,17 @@
   "https://www.tasteatlas.com/best-rated-street-food-in-northern-india",
   "https://www.culturalindia.net/indian-food/punjabi.html",
   "https://en.wikipedia.org/wiki/Punjabi_cuisine",
-  "https://en.wikipedia.org/wiki/North_Indian_cuisine"
+  "https://en.wikipedia.org/wiki/North_Indian_cuisine",
+  "https://en.wikipedia.org/wiki/Chicken_Manchurian",
+  "https://www.slurrp.com/article/tracing-the-history-of-indian-chinese-culinary-trails-1643969303466",
+  "https://homegrown.co.in/amp/story/homegrown-explore/why-schezwan-and-manchurian-exist-only-in-india",
+  "https://thebetterindia.com/275426/how-indian-chinese-food-emerged-in-kolkata-mumbai-nelson-wang",
+  "https://en.wikipedia.org/wiki/Chilli_chicken",
+  "https://en.wikipedia.org/wiki/Indian_Chinese_cuisine",
+  "https://www.sbs.com.au/food/article/get-on-board-with-railway-mutton-curry/5irqo0s39",
+  "https://www.slurrp.com/article/railway-mutton-curry-tracing-history-of-the-golden-curry-from-the-british-indian-railways-1639204073896",
+  "https://en.wikipedia.org/wiki/Biryani",
+  "https://en.wikipedia.org/wiki/Jalebi"
  ],
  "matches": {},
  "notes": [
@@ -1047,6 +1266,12 @@
   "Uncertain: TasteAtlas pages (indices 2, 3, 4) count as one publisher; their rankings were only readable for the first 20 entries. Rarity and tier labels are my judgement, not from sources.",
   "Uncertain: Lassi is kept as a thick food-like drink; kulfi and pani puri are placed here though Pakistani sources also list them.",
   "Scope: Pantry leaves out garlic, onion, tomato, cream, milk, besan and dals as non-flavor or staple items. Asafoetida, mustard oil, chaat masala, kewra and khoya were named by only one opened source and are left out.",
-  "Id: Biryani, korma, lassi, kheer, kulfi, naan, samosa and jalebi keep their ids from the earlier pass; check against pakistani for overlaps."
+  "Id: Biryani, korma, lassi, kheer, kulfi, naan, samosa and jalebi keep their ids from the earlier pass; check against pakistani for overlaps.",
+  "Scope: chicken_manchurian added in the 2026-12-15 links review (fusion or descended dish).",
+  "Scope: gobi_manchurian added in the 2026-12-15 links review (fusion or descended dish).",
+  "Scope: chilli_chicken added in the 2026-12-15 links review (fusion or descended dish).",
+  "Scope: hakka_noodles added in the 2026-12-15 links review (fusion or descended dish).",
+  "Scope: chicken_lollipop added in the 2026-12-15 links review (fusion or descended dish).",
+  "Scope: railway_mutton_curry added in the 2026-12-15 links review (fusion or descended dish)."
  ]
 }

@@ -207,22 +207,6 @@
    ]
   },
   {
-   "id": "nasi_pecel",
-   "name": "Nasi pecel",
-   "native": "Nasi pecel",
-   "roman": null,
-   "tier": "extended",
-   "category": "rice",
-   "rarity": "rare",
-   "abroad": false,
-   "src": [
-    3,
-    4,
-    6,
-    9
-   ]
-  },
-  {
    "id": "mie_goreng",
    "name": "Mie goreng",
    "native": "Mie goreng",
@@ -236,6 +220,17 @@
     6,
     7,
     8
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "cantonese",
+     "dish": null,
+     "note": "Wikipedia says the dish derives from Chinese chow mein and is tied to Chinese Indonesian cooking.",
+     "src": [
+      38
+     ]
+    }
    ]
   },
   {
@@ -389,6 +384,15 @@
    "src": [
     0,
     7
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "malaysian_singaporean",
+     "dish": "kari_ayam",
+     "note": "Malaysian and Indonesian chicken curries use different spice pastes.",
+     "src": []
+    }
    ]
   },
   {
@@ -492,7 +496,8 @@
     7,
     8,
     9
-   ]
+   ],
+   "shared": true
   },
   {
    "id": "pepes_ikan",
@@ -616,6 +621,9 @@
     4,
     6,
     9
+   ],
+   "aliases": [
+    "Nasi pecel"
    ]
   },
   {
@@ -691,22 +699,9 @@
     6,
     8,
     9
-   ]
-  },
-  {
-   "id": "ketupat_sayur",
-   "name": "Ketupat sayur",
-   "native": "Ketupat sayur",
-   "roman": null,
-   "tier": "extended",
-   "category": "rice",
-   "rarity": "rare",
-   "abroad": false,
-   "src": [
-    5,
-    6,
-    7,
-    8
+   ],
+   "aliases": [
+    "Ketupat sayur"
    ]
   },
   {
@@ -769,6 +764,17 @@
     6,
     7,
     9
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "cantonese",
+     "dish": "siu_mai",
+     "note": "Chinese Indonesian version of shumai (siu mai).",
+     "src": [
+      39
+     ]
+    }
    ]
   },
   {
@@ -813,6 +819,18 @@
    "src": [
     8,
     9
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": null,
+     "dish": null,
+     "note": "Believed to derive from Dutch frikadel (no Dutch cuisine id exists, see notes).",
+     "src": [
+      42
+     ],
+     "origin": "Dutch"
+    }
    ]
   },
   {
@@ -906,6 +924,17 @@
     4,
     9,
     22
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "fujian",
+     "dish": "popiah_fujian",
+     "note": "Lumpia was introduced by Chinese settlers; the name comes from Hokkien lun pia, the Fujianese spring roll.",
+     "src": [
+      40
+     ]
+    }
    ]
   },
   {
@@ -922,6 +951,17 @@
     4,
     5,
     7
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "arabian",
+     "dish": "mutabbaq",
+     "note": "Sweet thick pancake version of mutabbaq via Indian Muslim traders.",
+     "src": [
+      41
+     ]
+    }
    ]
   },
   {
@@ -938,6 +978,17 @@
     4,
     5,
     6
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "arabian",
+     "dish": "mutabbaq",
+     "note": "Indonesian martabak descends from the Yemeni and Saudi stuffed pan bread mutabbaq.",
+     "src": [
+      41
+     ]
+    }
    ]
   },
   {
@@ -1062,7 +1113,7 @@
    ]
   },
   {
-   "id": "cendol_indonesian",
+   "id": "cendol",
    "name": "Es cendol (es dawet)",
    "native": "Es cendol",
    "roman": null,
@@ -1075,7 +1126,8 @@
     8,
     16,
     17
-   ]
+   ],
+   "shared": true
   },
   {
    "id": "bubur_sumsum",
@@ -1106,7 +1158,7 @@
    ]
   },
   {
-   "id": "pisang_goreng_indonesian",
+   "id": "pisang_goreng",
    "name": "Pisang goreng",
    "native": "Pisang goreng",
    "roman": null,
@@ -1119,7 +1171,8 @@
     8,
     9,
     17
-   ]
+   ],
+   "shared": true
   },
   {
    "id": "getuk",
@@ -1219,6 +1272,15 @@
    "src": [
     16,
     17
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "sri_lankan",
+     "dish": "dodol",
+     "note": "Sri Lankan kalu dodol and Indonesian dodol differ in ingredients and texture.",
+     "src": []
+    }
    ]
   },
   {
@@ -1277,6 +1339,111 @@
    "src": [
     0,
     6
+   ]
+  },
+  {
+   "id": "selat_solo",
+   "name": "Selat solo",
+   "native": "Selat Solo",
+   "roman": null,
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    30,
+    31
+   ],
+   "links": [
+    {
+     "type": "fusion",
+     "cuisine": null,
+     "dish": null,
+     "note": "Javanese braised beef steak in sweet sauce from Dutch East Indies era beefsteak and salad; Dutch cuisine has no id.",
+     "src": [
+      30
+     ],
+     "origin": "Dutch"
+    }
+   ]
+  },
+  {
+   "id": "bistik_jawa",
+   "name": "Bistik Jawa",
+   "native": "Bistik Jawa",
+   "roman": null,
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    32,
+    33
+   ],
+   "links": [
+    {
+     "type": "fusion",
+     "cuisine": null,
+     "dish": null,
+     "note": "Javanese beefsteak modified from a western steak (Dutch biefstuk); Dutch cuisine has no id.",
+     "src": [
+      32,
+      33
+     ],
+     "origin": "Dutch"
+    }
+   ]
+  },
+  {
+   "id": "semur_daging",
+   "name": "Semur daging",
+   "native": "Semur daging",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    34,
+    35
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": null,
+     "dish": null,
+     "note": "Name derives from Dutch smoren (to braise); Dutch Indonesian 'smoor'. Dutch cuisine has no id.",
+     "src": [
+      34
+     ],
+     "origin": "Dutch"
+    }
+   ]
+  },
+  {
+   "id": "lontong_cap_go_meh",
+   "name": "Lontong cap go meh",
+   "native": "Lontong cap go meh",
+   "roman": null,
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    36,
+    37
+   ],
+   "links": [
+    {
+     "type": "fusion",
+     "cuisine": null,
+     "dish": null,
+     "note": "Chinese Indonesian (Peranakan) Lunar New Year dish adapted from Javanese lontong, opor and sayur lodeh; the Chinese region is not named by sources.",
+     "src": [
+      37
+     ],
+     "origin": "Chinese Indonesian (Peranakan)"
+    }
    ]
   }
  ],
@@ -1700,7 +1867,20 @@
   "https://asianinspirations.com.au/food-knowledge/the-secrets-to-authentic-indonesian-flavours/",
   "https://asianinspirations.com.au/abc-sweet-soy-sauce/",
   "https://www.sbs.com.au/food/article/how-to-cook-indonesian/uc2sg15v9",
-  "https://www.thetakeout.com/1815000/indonesian-ingredients/"
+  "https://www.thetakeout.com/1815000/indonesian-ingredients/",
+  "https://en.wikipedia.org/wiki/Selat_solo",
+  "https://www.goodnewsfromindonesia.id/2022/01/19/selat-solo-makanan-khas-jawa-dengan-sentuhan-eropa",
+  "https://tastingtable.com/1348780/bistik-jawa-europe-indo-fusion-steak",
+  "https://tasty-indonesian-food.com/indonesian-food-recipes/beef/bistik-daging-sapi-ala-jawa/",
+  "https://en.wikipedia.org/wiki/Semur_(Indonesian_stew)",
+  "https://www.byandreajanssen.com/slow-cooker-semur-daging/",
+  "https://en.wikipedia.org/wiki/Lontong_cap_go_meh",
+  "https://www.indonesia.travel/gb/en/travel-ideas/gastronomy/the-scrumptious-story-of-lontong-cap-go-meh",
+  "https://en.wikipedia.org/wiki/Mie_goreng",
+  "https://en.wikipedia.org/wiki/Siomay",
+  "https://en.wikipedia.org/wiki/Lumpia",
+  "https://en.wikipedia.org/wiki/Martabak",
+  "https://en.wikipedia.org/wiki/Perkedel"
  ],
  "matches": {
   "nasi_goreng": "nasi_goreng",
@@ -1716,6 +1896,10 @@
   "Uncertain: Tumpeng is a festive cone of rice with side dishes, not a single recipe; kept as rare and not core.",
   "Candidate: soto Lamongan, sop konro, semur, sate maranggi, karedok, rujak cingur, bakwan, capcay, risoles, lemper, es doger, babi kecap, sate babi, empal gentong, tahu campur, lontong balap, tahu telur, bakmi Jawa, mie kocok, sop iga had only Wikipedia or one other source in this pass.",
   "Uncertain: Many sources are travel listicles. Wikipedia list pages are used as one of two sources for most extended dishes.",
-  "Uncertain: Pantry entries rely on cookbook pantry pages from SBS, Sous Chef (Lara Lee), Daily Cooking Quest, Asian Inspirations and The Takeout, supplemented by dish-list pages that mention the ingredient as part of typical dishes. Spices such as cumin, cinnamon and nutmeg have thin support."
+  "Uncertain: Pantry entries rely on cookbook pantry pages from SBS, Sous Chef (Lara Lee), Daily Cooking Quest, Asian Inspirations and The Takeout, supplemented by dish-list pages that mention the ingredient as part of typical dishes. Spices such as cumin, cinnamon and nutmeg have thin support.",
+  "Scope: selat_solo added in the 2026-12-15 links review (fusion or descended dish).",
+  "Scope: bistik_jawa added in the 2026-12-15 links review (fusion or descended dish).",
+  "Scope: semur_daging added in the 2026-12-15 links review (fusion or descended dish).",
+  "Scope: lontong_cap_go_meh added in the 2026-12-15 links review (fusion or descended dish)."
  ]
 }

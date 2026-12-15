@@ -364,6 +364,15 @@
     2,
     3,
     7
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "german_austrian",
+     "dish": "wiener_schnitzel",
+     "note": "See Wiener Schnitzel.",
+     "src": []
+    }
    ]
   },
   {
@@ -423,6 +432,15 @@
    "src": [
     1,
     6
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "balkan",
+     "dish": "mamaliga",
+     "note": "Boiled cornmeal; Romanian mămăligă is the same dish made thicker and eaten with sour cream and cheese.",
+     "src": []
+    }
    ]
   },
   {
@@ -628,6 +646,15 @@
     2,
     3,
     4
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "german_austrian",
+     "dish": "knodel",
+     "note": "South Tyrol Knödel.",
+     "src": []
+    }
    ]
   },
   {
@@ -699,6 +726,15 @@
    "src": [
     3,
     4
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "balkan",
+     "dish": "brodet",
+     "note": "Adriatic fish stew shared across both coasts.",
+     "src": []
+    }
    ]
   },
   {
@@ -1185,7 +1221,6 @@
  "matches": {
   "spaghetti_marinara": null,
   "carbonara": "carbonara",
-  "shrimp_scampi": null,
   "risotto": "risotto"
  },
  "notes": [

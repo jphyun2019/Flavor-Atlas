@@ -85,6 +85,15 @@
     2,
     3,
     4
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "balkan",
+     "dish": "sarma",
+     "note": "Stuffed sour cabbage, the Hungarian form of the sarma family.",
+     "src": []
+    }
    ]
   },
   {

@@ -34,6 +34,17 @@
     2,
     3,
     4
+   ],
+   "links": [
+    {
+     "type": "fusion",
+     "cuisine": "french",
+     "dish": null,
+     "note": "Baguette and pate from French colonial rule combined with Vietnamese pickles, herbs and fillings in 1950s Saigon.",
+     "src": [
+      17
+     ]
+    }
    ]
   },
   {
@@ -281,6 +292,17 @@
     1,
     8,
     7
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "french",
+     "dish": "pot_au_feu",
+     "note": "Wikipedia says it arose in French colonial southern Vietnam and is believed to be an interpretation of French pot-au-feu or boeuf bourguignon, with Chinese spices added.",
+     "src": [
+      18
+     ]
+    }
    ]
   },
   {
@@ -297,6 +319,17 @@
     2,
     11,
     7
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "cambodian",
+     "dish": "kuy_teav",
+     "note": "The Phnom Penh style, hu tieu Nam Vang, comes from Cambodian kuy teav; the Vietnamese noodle soup family itself is Teochew in origin.",
+     "src": [
+      19
+     ]
+    }
    ]
   },
   {
@@ -1282,7 +1315,10 @@
   "https://www.vietnamtourism.com/en/north-vs-central-vs-south-how-vietnamese-cuisine-changes-across-the-country",
   "https://www.sbs.com.au/food/article/key-ingredients-vietnamese/uxfhes9m1",
   "https://www.tastingtable.com/1697346/best-ingredients-vietnamese-grocery-store",
-  "https://www.cooksmarts.com/articles/pantry-staples-of-vietnamese-food/"
+  "https://www.cooksmarts.com/articles/pantry-staples-of-vietnamese-food/",
+  "https://en.wikipedia.org/wiki/B%C3%A1nh_m%C3%AC",
+  "https://en.wikipedia.org/wiki/B%C3%B2_kho",
+  "https://en.wikipedia.org/wiki/H%E1%BB%A7_ti%E1%BA%BFu"
  ],
  "matches": {
   "bun_cha": "bun_cha",

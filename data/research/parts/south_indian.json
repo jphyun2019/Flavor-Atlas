@@ -739,6 +739,17 @@
     3,
     13,
     21
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "north_indian",
+     "dish": "biryani",
+     "note": "Thalassery biryani uses kaima aromatic rice instead of basmati and shows Mughal influence.",
+     "src": [
+      39
+     ]
+    }
    ]
   },
   {
@@ -842,6 +853,17 @@
     3,
     17,
     19
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "portuguese",
+     "dish": null,
+     "note": "Name and dish derive from Portuguese Goan carne de vinha d'alhos (pork in garlic wine or vinegar), adapted with palm vinegar and spices, later spread through Anglo-Indian cooking.",
+     "src": [
+      41
+     ]
+    }
    ]
   },
   {
@@ -964,6 +986,15 @@
     3,
     10,
     13
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "north_indian",
+     "dish": "kheer",
+     "note": "Southern rice or vermicelli pudding made with jaggery and coconut milk.",
+     "src": []
+    }
    ]
   },
   {
@@ -1144,6 +1175,17 @@
     3,
     8,
     9
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "north_indian",
+     "dish": "biryani",
+     "note": "Hyderabadi biryani was created in the kitchens of the Nizam of Hyderabad and combines Hyderabadi and Mughlai cooking.",
+     "src": [
+      38
+     ]
+    }
    ]
   },
   {
@@ -1160,6 +1202,31 @@
     9,
     12,
     19
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "arabian",
+     "dish": "harees",
+     "note": "Hyderabadi haleem originated with the Chaush (Hyderabadi Arabs) from harees.",
+     "src": [
+      40
+     ]
+    },
+    {
+     "type": "version",
+     "cuisine": "bengali",
+     "dish": "haleem_bengali",
+     "note": "Hyderabadi haleem is a distinct GI-tagged style; Bengali and Pakistani versions differ.",
+     "src": []
+    },
+    {
+     "type": "version",
+     "cuisine": "pakistani",
+     "dish": "haleem",
+     "note": "Hyderabadi haleem is a distinct GI-tagged style; Bengali and Pakistani versions differ.",
+     "src": []
+    }
    ]
   },
   {
@@ -1237,6 +1304,59 @@
     8,
     9,
     30
+   ]
+  },
+  {
+   "id": "sorpotel",
+   "name": "Sorpotel",
+   "native": "सोरपोतेल",
+   "roman": "sorpotel",
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    33,
+    34
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "portuguese",
+     "dish": null,
+     "note": "Goan pork and offal dish in vinegar descending from Portuguese sarapatel of the Alentejo.",
+     "src": [
+      34,
+      33
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chicken_cafreal",
+   "name": "Chicken cafreal",
+   "native": "चिकन काफ्रियल",
+   "roman": "chikan kafriyal",
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    35,
+    36,
+    37
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "portuguese",
+     "dish": null,
+     "note": "Goan green-masala chicken that came with Portuguese colonial cooks from the African colonies (Mozambique), originally guinea fowl.",
+     "src": [
+      35,
+      36
+     ]
+    }
    ]
   }
  ],
@@ -1604,7 +1724,16 @@
   "https://www.siasat.com/flavors-of-hyderabad-a-list-of-citys-signature-dishes-3071303",
   "https://blog.swiggy.com/?p=16758",
   "https://www.wikipedia.org/wiki/Hyderabadi_cuisine",
-  "https://www.cathaypacific.com/cx/en_GB/inspiration/dining/tamil-nadu-flavours.html"
+  "https://www.cathaypacific.com/cx/en_GB/inspiration/dining/tamil-nadu-flavours.html",
+  "https://en.wikipedia.org/wiki/Goan_cuisine",
+  "https://www.thegoan.net/life-sunday/sorpotel-a-journey-from-survival-to-celebration/149361.html",
+  "https://en.wikipedia.org/wiki/Cafreal",
+  "https://www.slurrp.com/article/chicken-cafreal-the-story-if-a-dish-that-travelled-allthe-way-from-africa-to-goa-1650538335236",
+  "https://www.deccanherald.com/lifestyle/food-and-drink/when-maputo-meets-mapusa-3103088",
+  "https://en.wikipedia.org/wiki/Hyderabadi_biryani",
+  "https://en.wikipedia.org/wiki/Thalassery_biryani",
+  "https://en.wikipedia.org/wiki/Hyderabadi_haleem",
+  "https://en.wikipedia.org/wiki/Vindaloo"
  ],
  "matches": {},
  "notes": [
@@ -1621,6 +1750,8 @@
   "Scope: Drinks left out: filter coffee, Irani chai and jigarthanda. Baked items left out: Osmania biscuit, bebinca, khara biscuit style items.",
   "Candidate: Kothu parotta, pepper chicken fry, mutton chukka, nandu masala, kola urundai, kal dosa, ariselu, adhirasam, unniyappam, egg roast, vangi bath, goli baje, Mangalore buns, set dosa, kosambari, shahi tukda, shikampuri kebab, dum ka murgh, lukhmi, pathar ka gosht, pappu, uppudu pindi, ragi sangati with natu kodi pulusu; each had one publisher or only a passing mention.",
   "Uncertain: Pantry type for kokum is other (a souring agent with no listed type). gingelly_oil is kept apart from the toasted sesame_oil id because cold pressed nallennai is not swappable. Candidates left out of the pantry for one source: sambar powder, garam masala, poppy seed.",
-  "Uncertain: Pantry native names are Tamil except kokum (Kannada), saffron, gongura and avakaya (Telugu). fresh_chili was chosen over green_chili (used in north_indian) because fresh_chili is the id already used in the earlier south_asia pass; merge later."
+  "Uncertain: Pantry native names are Tamil except kokum (Kannada), saffron, gongura and avakaya (Telugu). fresh_chili was chosen over green_chili (used in north_indian) because fresh_chili is the id already used in the earlier south_asia pass; merge later.",
+  "Scope: sorpotel added in the 2026-12-15 links review (fusion or descended dish).",
+  "Scope: chicken_cafreal added in the 2026-12-15 links review (fusion or descended dish)."
  ]
 }

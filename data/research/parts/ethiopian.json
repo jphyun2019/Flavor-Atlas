@@ -138,6 +138,10 @@
     9,
     10,
     11
+   ],
+   "aliases": [
+    "Tsebhi birsen",
+    "Birsen"
    ]
   },
   {
@@ -272,6 +276,9 @@
     0,
     3,
     9
+   ],
+   "aliases": [
+    "Sambuus"
    ]
   },
   {
@@ -364,21 +371,6 @@
    ]
   },
   {
-   "id": "tsebhi_birsen",
-   "name": "Tsebhi birsen",
-   "native": "ጸብሒ ብርስን",
-   "roman": "tsebhi birsen",
-   "tier": "extended",
-   "category": "stew",
-   "rarity": "rare",
-   "abroad": false,
-   "src": [
-    12,
-    17,
-    18
-   ]
-  },
-  {
    "id": "ful_ethiopian",
    "name": "Ful (fuul)",
    "native": "ፉል",
@@ -392,20 +384,20 @@
     12,
     17,
     18
-   ]
-  },
-  {
-   "id": "shahan_ful",
-   "name": "Shahan ful",
-   "native": "ሸሃን ፉል",
-   "roman": "shahan ful",
-   "tier": "extended",
-   "category": "street",
-   "rarity": "rare",
-   "abroad": false,
-   "src": [
-    17,
-    18
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "egyptian",
+     "dish": "ful_medames",
+     "note": "Ful in Ethiopia and Eritrea is the Egyptian ful medames topped with oil and berbere and eaten with wheat bread, not injera.",
+     "src": [
+      24
+     ]
+    }
+   ],
+   "aliases": [
+    "Shahan ful"
    ]
   },
   {
@@ -543,21 +535,6 @@
    ]
   },
   {
-   "id": "sambuus",
-   "name": "Sambuus",
-   "native": "Sambuus",
-   "roman": null,
-   "tier": "extended",
-   "category": "snack",
-   "rarity": "common",
-   "abroad": false,
-   "src": [
-    14,
-    15,
-    16
-   ]
-  },
-  {
    "id": "kac_kac",
    "name": "Kac kac",
    "native": "Kac kac",
@@ -614,6 +591,72 @@
     14,
     15,
     16
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "italian",
+     "dish": null,
+     "note": "Spaghetti or penne with a xawaash-spiced meat sauce and a banana, introduced during the Italian colonial period.",
+     "src": [
+      13,
+      19,
+      22
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lasagna_ethiopian",
+   "name": "Ethiopian and Eritrean lasagna",
+   "native": null,
+   "roman": null,
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    19,
+    20,
+    21
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "italian",
+     "dish": "lasagne",
+     "note": "Italian colonial-era lasagna, rebuilt with berbere beef sauce and served at Eritrean and Ethiopian gatherings beside native dishes.",
+     "src": [
+      21,
+      19
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pasta_al_sugo_berbere",
+   "name": "Pasta with berbere tomato sauce (pasta al sugo e berbere)",
+   "native": null,
+   "roman": null,
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    19,
+    21
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "italian",
+     "dish": null,
+     "note": "Italian spaghetti with sugo from the colonial period, with berbere in the sauce; in Ethiopian restaurants often served on injera.",
+     "src": [
+      21,
+      19
+     ]
+    }
    ]
   }
  ],
@@ -784,7 +827,13 @@
   "https://www.chefspencil.com/the-top-10-traditional-somali-foods/",
   "https://www.fifteen.net/dishes/somali",
   "https://www.lacademie.com/eritrean-foods",
-  "https://www.fifteen.net/dishes/eritrean"
+  "https://www.fifteen.net/dishes/eritrean",
+  "https://www.kqed.org/bayareabites/138982/how-colonialism-brought-a-new-evolution-of-pasta-to-east-africa",
+  "https://www.sbs.com.au/language/english/audio/what-is-east-african-lasagne",
+  "https://en.wikipedia.org/wiki/Italian_Eritrean_cuisine",
+  "https://www.sbs.com.au/food/article/pasta-in-other-cuisines/dt2rmbnfk",
+  "https://en.wikipedia.org/wiki/Samosa",
+  "https://en.wikipedia.org/wiki/Ful_medames"
  ],
  "matches": {},
  "notes": [
@@ -798,6 +847,8 @@
   "Id: xalwo uses the Somali name because Somali xalwo is a starch and ghee confection, not tahini or semolina halva.",
   "Candidate: ayibe cheese, minchet abish, yataklete kilkil, fossolia, timatim, asa tibs, dabo kolo, atkilt wat, suqaar, soor and mushaari each had one source among the pages read.",
   "Candidate: Eritrean tsebhi dinich, shlsi and qulwa came from one source (Chef's Pencil) only.",
-  "Uncertain: ajwain, nigella and fenugreek are spices that the pantry sources name as Ethiopian staples; cardamom is separate from korarima because both are named separately in sources."
+  "Uncertain: ajwain, nigella and fenugreek are spices that the pantry sources name as Ethiopian staples; cardamom is separate from korarima because both are named separately in sources.",
+  "Scope: lasagna_ethiopian added in the 2026-12-15 links review (fusion or descended dish).",
+  "Scope: pasta_al_sugo_berbere added in the 2026-12-15 links review (fusion or descended dish)."
  ]
 }

@@ -31,6 +31,10 @@
     3,
     4,
     5
+   ],
+   "aliases": [
+    "maktaaq",
+    "mattak"
    ]
   },
   {
@@ -48,7 +52,7 @@
    ]
   },
   {
-   "id": "bannock_inuit",
+   "id": "bannock",
    "name": "Inuit bannock",
    "native": "Inuit bannock",
    "roman": null,
@@ -60,7 +64,8 @@
     0,
     1,
     2
-   ]
+   ],
+   "shared": true
   },
   {
    "id": "reindeer_steak",

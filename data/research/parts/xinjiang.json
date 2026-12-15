@@ -20,6 +20,31 @@
     5,
     6,
     7
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "central_asian",
+     "dish": "plov",
+     "note": "Xinjiang polu is the Uyghur form of Central Asian plov.",
+     "src": [
+      8
+     ]
+    },
+    {
+     "type": "version",
+     "cuisine": "afghan",
+     "dish": "kabuli_pulao",
+     "note": "Distinct regional rice pilafs.",
+     "src": []
+    },
+    {
+     "type": "version",
+     "cuisine": "east_african",
+     "dish": "pilau_swahili",
+     "note": "Distinct regional rice pilafs.",
+     "src": []
+    }
    ]
   },
   {
@@ -40,6 +65,26 @@
     5,
     6,
     7
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "northern_chinese",
+     "dish": null,
+     "note": "Laghman is likely a loanword from Chinese lamian (pulled noodles) and adapts northern Chinese noodle dishes.",
+     "src": [
+      9
+     ]
+    },
+    {
+     "type": "version",
+     "cuisine": "central_asian",
+     "dish": "laghman_central_asian",
+     "note": "Central Asian lagman is the same pulled-noodle dish in a Dungan and Kazakh form.",
+     "src": [
+      9
+     ]
+    }
    ]
   },
   {
@@ -59,6 +104,17 @@
     4,
     5,
     7
+   ],
+   "links": [
+    {
+     "type": "fusion",
+     "cuisine": "sichuan",
+     "dish": null,
+     "note": "Invented in Shawan in the 1980s by a Sichuan migrant chef who mixed chili with chicken and potatoes to recreate a Sichuan taste, then made halal for Uyghur customers.",
+     "src": [
+      10
+     ]
+    }
    ]
   },
   {
@@ -300,7 +356,10 @@
   "https://www.chinaxiantour.com/xinjiang-travel-guide/xinjiang-cuisine.html",
   "https://www.thebeijinger.com/node/1667462",
   "https://www.uncorneredmarket.com/top-10-xinjiang-dishes/",
-  "https://dcist.com/story/17/01/26/uyghur-cuisine-explainer"
+  "https://dcist.com/story/17/01/26/uyghur-cuisine-explainer",
+  "https://en.wikipedia.org/wiki/Pilaf",
+  "https://en.wikipedia.org/wiki/Laghman_%28food%29",
+  "https://en.wikipedia.org/wiki/Dapanji"
  ],
  "matches": {},
  "notes": [

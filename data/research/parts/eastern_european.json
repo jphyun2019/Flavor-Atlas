@@ -68,6 +68,15 @@
     2,
     5,
     4
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "russian",
+     "dish": null,
+     "note": "Beet soup; Ukrainian and Polish forms against the Russian beef-and-cabbage form.",
+     "src": []
+    }
    ]
   },
   {
@@ -85,6 +94,15 @@
     2,
     5,
     4
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "balkan",
+     "dish": "sarma",
+     "note": "Fresh cabbage leaves round rice and meat in tomato sauce; Balkan sarma uses sour cabbage leaves.",
+     "src": []
+    }
    ]
   },
   {
@@ -102,6 +120,15 @@
     3,
     5,
     4
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "german_austrian",
+     "dish": "wiener_schnitzel",
+     "note": "Breaded fried pork cutlet, the Polish form of the Central European schnitzel.",
+     "src": []
+    }
    ]
   },
   {
@@ -542,7 +569,8 @@
     8,
     9,
     4
-   ]
+   ],
+   "shared": true
   },
   {
    "id": "halushky",

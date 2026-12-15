@@ -222,6 +222,26 @@
     1,
     2,
     11
+   ],
+   "links": [
+    {
+     "type": "fusion",
+     "cuisine": "north_indian",
+     "dish": null,
+     "note": "Chicken tikka in a spiced tomato cream sauce, created in a British restaurant, possibly by Ali Ahmed Aslam in Glasgow.",
+     "src": [
+      28
+     ]
+    },
+    {
+     "type": "fusion",
+     "cuisine": "pakistani",
+     "dish": null,
+     "note": "Chicken tikka in a spiced tomato cream sauce, created in a British restaurant, possibly by Ali Ahmed Aslam in Glasgow.",
+     "src": [
+      28
+     ]
+    }
    ]
   },
   {
@@ -360,6 +380,17 @@
     2,
     3,
     11
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "north_indian",
+     "dish": "khichdi",
+     "note": "Anglo-Indian breakfast dish brought home by British colonials, adapted from khichri (rice and lentils) with smoked fish and egg.",
+     "src": [
+      29
+     ]
+    }
    ]
   },
   {
@@ -673,6 +704,73 @@
     2,
     18
    ]
+  },
+  {
+   "id": "chicken_balti",
+   "name": "Balti",
+   "native": "Balti",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    21,
+    22
+   ],
+   "links": [
+    {
+     "type": "fusion",
+     "cuisine": "pakistani",
+     "dish": null,
+     "note": "Stir-fried curry cooked and served in a steel bowl, developed in Birmingham in the 1970s from Pakistani and Kashmiri cooking.",
+     "src": [
+      21,
+      22
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mulligatawny",
+   "name": "Mulligatawny",
+   "native": "Mulligatawny",
+   "roman": null,
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    23,
+    24
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "south_indian",
+     "dish": null,
+     "note": "From the Tamil pepper water (milagu thanni) broth, transformed in Anglo-Indian kitchens during the colonial period.",
+     "src": [
+      23,
+      24
+     ]
+    }
+   ]
+  },
+  {
+   "id": "coronation_chicken",
+   "name": "Coronation chicken",
+   "native": "Coronation chicken",
+   "roman": null,
+   "tier": "extended",
+   "category": "salad",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    25,
+    26,
+    27
+   ]
   }
  ],
  "pantry": [
@@ -813,7 +911,16 @@
   "https://www.lovefood.com/gallerylist/576661/the-uks-most-beloved-food-and-drink-ranked",
   "https://en.wikipedia.org/wiki/British_cuisine",
   "https://en.wikipedia.org/wiki/Irish_cuisine",
-  "https://www.nationalgeographic.com/travel/article/paid-content-welsh-culinary-classics-to-try-laverbread-rarebit"
+  "https://www.nationalgeographic.com/travel/article/paid-content-welsh-culinary-classics-to-try-laverbread-rarebit",
+  "https://en.wikipedia.org/wiki/Balti_(food)",
+  "https://www.nationalgeographic.com/travel/article/story-behind-balti-birmingham-uk",
+  "https://en.wikipedia.org/wiki/Mulligatawny",
+  "https://www.bbcgoodfood.com/recipes/mulligatawny-soup",
+  "https://en.wikipedia.org/wiki/Coronation_chicken",
+  "https://boroughmarket.org.uk/market-blog/crowning-glory/",
+  "https://www.cooksinfo.com/coronation-chicken",
+  "https://en.wikipedia.org/wiki/Chicken_tikka_masala",
+  "https://en.wikipedia.org/wiki/Kedgeree"
  ],
  "matches": {},
  "notes": [
@@ -827,6 +934,9 @@
   "Candidate: pantry items mint sauce, apple sauce, Marmite, piccalilli, pickled onions and Stilton each had only one readable source.",
   "Candidate: black pudding is named in many sources but is treated as a breakfast component, not a separate dish.",
   "Scope: Falklands, Saint Helena, Channel Islands and Isle of Man have no separate dishes on the list. Welsh, Scottish and Irish dishes sit in one cuisine by the game's map.",
-  "Scope: re-added at merge after Jonny clarified that the baking rule covers only baked goods such as breads, pastries, cakes and cookies, not oven-cooked puddings, custards or casseroles. Added: bread_and_butter_pudding."
+  "Scope: re-added at merge after Jonny clarified that the baking rule covers only baked goods such as breads, pastries, cakes and cookies, not oven-cooked puddings, custards or casseroles. Added: bread_and_butter_pudding.",
+  "Scope: chicken_balti added in the 2026-12-15 links review (fusion or descended dish).",
+  "Scope: mulligatawny added in the 2026-12-15 links review (fusion or descended dish).",
+  "Scope: coronation_chicken added in the 2026-12-15 links review (fusion or descended dish)."
  ]
 }

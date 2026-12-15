@@ -37,6 +37,24 @@
     3,
     4,
     5
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "tibetan",
+     "dish": "momo",
+     "note": "Momo is a Tibetan dumpling that has become one of the most popular foods in Nepal.",
+     "src": [
+      6
+     ]
+    },
+    {
+     "type": "version",
+     "cuisine": "tibetan",
+     "dish": "momo",
+     "note": "Nepali momo come with tomato achar and different fillings.",
+     "src": []
+    }
    ]
   },
   {
@@ -118,22 +136,6 @@
     0,
     1,
     2,
-    5
-   ]
-  },
-  {
-   "id": "thukpa_nepali",
-   "name": "Thukpa",
-   "native": "थुक्पा",
-   "roman": "thukpa",
-   "tier": "core",
-   "category": "noodle",
-   "rarity": "common",
-   "abroad": false,
-   "src": [
-    1,
-    3,
-    4,
     5
    ]
   },
@@ -578,7 +580,8 @@
   "https://bhutan.travel/journal/editorial/the-diverse-and-delicious-food-of-bhutan",
   "https://en.wikipedia.org/wiki/Bhutanese_cuisine",
   "https://theannapurnaexpress.com/story/47727",
-  "https://www.196flavors.com/nepal-dal-bhat/"
+  "https://www.196flavors.com/nepal-dal-bhat/",
+  "https://en.wikipedia.org/wiki/Thukpa"
  ],
  "matches": {},
  "notes": [

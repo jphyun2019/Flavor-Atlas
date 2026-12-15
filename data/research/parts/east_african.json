@@ -48,6 +48,39 @@
     1,
     4,
     5
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "central_asian",
+     "dish": "plov",
+     "note": "Swahili pilau descends from pulao (Central Asia) via Omani, Yemeni and Persian settlers on the coast; Wikipedia calls the Zanzibar pilau clearly Arab in origin.",
+     "src": [
+      10,
+      11
+     ]
+    },
+    {
+     "type": "version",
+     "cuisine": "central_asian",
+     "dish": "plov",
+     "note": "Distinct regional rice pilafs.",
+     "src": []
+    },
+    {
+     "type": "version",
+     "cuisine": "xinjiang",
+     "dish": "polo_xinjiang",
+     "note": "Distinct regional rice pilafs.",
+     "src": []
+    },
+    {
+     "type": "version",
+     "cuisine": "afghan",
+     "dish": "kabuli_pulao",
+     "note": "Distinct regional rice pilafs.",
+     "src": []
+    }
    ]
   },
   {
@@ -80,6 +113,17 @@
     1,
     2,
     5
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "north_indian",
+     "dish": null,
+     "note": "Fried East African chapati came from the Indian chapati through trade and Indian indentured railway workers.",
+     "src": [
+      13
+     ]
+    }
    ]
   },
   {
@@ -263,6 +307,26 @@
     0,
     1,
     5
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "north_indian",
+     "dish": "biryani",
+     "note": "Biryani reached the Swahili coast with the Omani sultanate's trade links to India.",
+     "src": [
+      11,
+      10,
+      12
+     ]
+    },
+    {
+     "type": "version",
+     "cuisine": "north_indian",
+     "dish": "biryani",
+     "note": "Swahili biryani is a distinct coastal style.",
+     "src": []
+    }
    ]
   },
   {
@@ -292,6 +356,18 @@
     0,
     1,
     5
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "north_indian",
+     "dish": "pakora",
+     "note": "Coastal potato bhajia is the Indian bhajia (pakora family) of Gujarati and other Indian communities.",
+     "src": [
+      12,
+      11
+     ]
+    }
    ]
   },
   {
@@ -379,22 +455,6 @@
     2,
     4,
     9
-   ]
-  },
-  {
-   "id": "samosa_east_african",
-   "name": "Samosa",
-   "native": "Samosa",
-   "roman": null,
-   "tier": "extended",
-   "category": "snack",
-   "rarity": "common",
-   "abroad": false,
-   "src": [
-    0,
-    1,
-    2,
-    5
    ]
   },
   {
@@ -638,7 +698,11 @@
   "https://www.remitly.com/blog/food/east-african-cuisine",
   "https://www.whats4eats.com/?p=458",
   "https://en.wikipedia.org/wiki/Tanzanian_cuisine",
-  "https://en.wikipedia.org/wiki/Kenyan_cuisine"
+  "https://en.wikipedia.org/wiki/Kenyan_cuisine",
+  "https://www.theelephant.info/analysis/2022/09/20/food-culture-at-the-kenyan-coast/",
+  "https://en.wikipedia.org/wiki/Zanzibari_cuisine",
+  "https://matadornetwork.com/read/essential-kenya-dishes-swahili-coast",
+  "https://en.wikipedia.org/wiki/Chapati"
  ],
  "matches": {},
  "notes": [

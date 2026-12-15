@@ -16,6 +16,26 @@
     4,
     5,
     6
+   ],
+   "links": [
+    {
+     "type": "fusion",
+     "cuisine": "british_irish",
+     "dish": null,
+     "note": "Traced to Scottish deep-fried chicken in fat with seasonings and to West African seasoned fried chicken cooked in palm oil.",
+     "src": [
+      16
+     ]
+    },
+    {
+     "type": "fusion",
+     "cuisine": "west_african",
+     "dish": null,
+     "note": "Traced to Scottish deep-fried chicken in fat with seasonings and to West African seasoned fried chicken cooked in palm oil.",
+     "src": [
+      16
+     ]
+    }
    ]
   },
   {
@@ -155,6 +175,17 @@
     4,
     5,
     6
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "west_african",
+     "dish": null,
+     "note": "May have evolved from rice-and-bean mixtures of enslaved West Africans and is traced to similar West African dishes; Gullah in origin.",
+     "src": [
+      15
+     ]
+    }
    ]
   },
   {
@@ -373,6 +404,18 @@
    "src": [
     2,
     6
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "west_african",
+     "dish": "thieboudienne",
+     "note": "Brought to the US by enslaved West Africans and tied to Gullah and Geechee heritage; listed with thieboudienne and jollof rice as similar dishes.",
+     "src": [
+      17,
+      18
+     ]
+    }
    ]
   },
   {
@@ -658,7 +701,11 @@
   "https://www.2foodtrippers.com/american-food-favorites/",
   "https://www.chowhound.com/2318509/staple-ingredients-in-southern-kitchens/",
   "https://www.cheapism.com/best-regional-condiments-america",
-  "https://www.salon.com/2022/01/28/the-southern-and-low-country-pantry-ingredients-one-cook-cant-live-without_partner/"
+  "https://www.salon.com/2022/01/28/the-southern-and-low-country-pantry-ingredients-one-cook-cant-live-without_partner/",
+  "https://en.wikipedia.org/wiki/Hoppin%27_John",
+  "https://en.wikipedia.org/wiki/Fried_chicken",
+  "https://en.wikipedia.org/wiki/Charleston_red_rice",
+  "https://en.wikipedia.org/wiki/Jollof_rice"
  ],
  "matches": {},
  "notes": [

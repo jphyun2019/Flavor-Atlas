@@ -30,6 +30,17 @@
     0,
     1,
     2
+   ],
+   "links": [
+    {
+     "type": "fusion",
+     "cuisine": "cantonese",
+     "dish": null,
+     "note": "Chifa stir-fry made by Chinese Peruvians, combining a wok beef stir-fry with Peruvian onions, tomato, aji and fries.",
+     "src": [
+      20
+     ]
+    }
    ]
   },
   {
@@ -120,6 +131,17 @@
     2,
     3,
     4
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "cantonese",
+     "dish": "cantonese_fried_rice",
+     "note": "Localized Chinese fried rice (chaofan) from Chinese immigrants in the late 19th century.",
+     "src": [
+      21
+     ]
+    }
    ]
   },
   {
@@ -195,6 +217,17 @@
     0,
     2,
     3
+   ],
+   "links": [
+    {
+     "type": "fusion",
+     "cuisine": "japanese",
+     "dish": null,
+     "note": "Raw fish cut like sashimi in a Peruvian spicy sauce, reflecting Japanese immigrants.",
+     "src": [
+      22
+     ]
+    }
    ]
   },
   {
@@ -225,6 +258,17 @@
     0,
     3,
     5
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "spanish",
+     "dish": null,
+     "note": "Created in colonial Lima as a cheaper replacement for Spanish buñuelos.",
+     "src": [
+      24
+     ]
+    }
    ]
   },
   {
@@ -404,6 +448,17 @@
     3,
     7,
     8
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "caribbean",
+     "dish": "arroz_con_pollo_caribbean",
+     "note": "Same rice and chicken dish; the Peruvian version is the green cilantro one, the Caribbean one uses beer, annatto or sofrito.",
+     "src": [
+      25
+     ]
+    }
    ]
   },
   {
@@ -504,6 +559,18 @@
    "src": [
     9,
     13
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "spanish",
+     "dish": null,
+     "note": "Peruvian version of the Iberian escabeche pickled fish.",
+     "src": [
+      23,
+      13
+     ]
+    }
    ]
   },
   {
@@ -519,6 +586,58 @@
     0,
     3,
     8
+   ]
+  },
+  {
+   "id": "tallarin_saltado",
+   "name": "Tallarín saltado",
+   "native": "Tallarín saltado",
+   "roman": null,
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    15,
+    16
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "cantonese",
+     "dish": null,
+     "note": "Chifa version of Cantonese stir-fried noodles (chow mein, lo mein) with Peruvian ingredients.",
+     "src": [
+      15,
+      16
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tallarines_verdes",
+   "name": "Tallarines verdes",
+   "native": "Tallarines verdes",
+   "roman": null,
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    17,
+    18,
+    19
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "italian",
+     "dish": "pesto_genovese",
+     "note": "Italian immigrants' pesto genovese became a local pasta with spinach and basil.",
+     "src": [
+      17
+     ]
+    }
    ]
   }
  ],
@@ -693,7 +812,18 @@
   "https://www.intrepidtravel.com/de/peru/what-to-eat-in-peru",
   "https://www.lacademie.com/?p=38588",
   "https://en.wikipedia.org/wiki/Peruvian_cuisine",
-  "https://en.wikipedia.com/wiki/List_of_Peruvian_dishes"
+  "https://en.wikipedia.com/wiki/List_of_Peruvian_dishes",
+  "https://en.wikipedia.org/wiki/Tallar%C3%ADn_saltado",
+  "https://www.177milkstreet.com/2022/11/perus-saut%C3%A9ed-noodles-pack-big-flavor-into-a-simple-stir-fry?token=274",
+  "https://diariocorreo.pe/gastronomia/el-viaje-del-tallarin-verde-859359",
+  "https://prod.177milkstreet.com/stories/peruvian-pesto",
+  "https://www.americastestkitchen.com/articles/8611-tallarines-verdes-peruvian-pesto",
+  "https://en.wikipedia.org/wiki/Lomo_saltado",
+  "https://en.wikipedia.org/wiki/Arroz_chaufa",
+  "https://en.wikipedia.org/wiki/Tiradito",
+  "https://en.wikipedia.org/wiki/Escabeche",
+  "https://en.wikipedia.org/wiki/Picarones",
+  "https://en.wikipedia.org/wiki/Arroz_con_pollo"
  ],
  "matches": {},
  "notes": [
@@ -704,6 +834,8 @@
   "Id: arroz_con_pollo_peruvian is suffixed because arroz con pollo is also a Spanish and Caribbean dish (green cilantro version here).",
   "Candidate: Tequenos (wonton-wrapped cheese sticks), sopa a la criolla, tallarines verdes, olluquito con charqui, arroz zambito, chanfainita, tallarin saltado; each had fewer than two independent sources or is Venezuelan in origin.",
   "Candidate: Humita (also eaten in the Andes) is listed once under the argentine cuisine with id humita; chicha de jora and pisco drinks are excluded as drinks.",
-  "Uncertain: Pantry types are judged from food-writer lists, not a single authoritative Peruvian source. Wikipedia and travel blogs name aji amarillo, panca, rocoto and huacatay consistently."
+  "Uncertain: Pantry types are judged from food-writer lists, not a single authoritative Peruvian source. Wikipedia and travel blogs name aji amarillo, panca, rocoto and huacatay consistently.",
+  "Scope: tallarin_saltado added in the 2026-12-15 links review (fusion or descended dish).",
+  "Scope: tallarines_verdes added in the 2026-12-15 links review (fusion or descended dish)."
  ]
 }

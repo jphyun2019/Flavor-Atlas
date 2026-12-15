@@ -15,6 +15,11 @@
     3,
     7,
     8
+   ],
+   "aliases": [
+    "Ilish bhapa",
+    "Shorshe ilish bhapa",
+    "Bhapa ilish"
    ]
   },
   {
@@ -86,6 +91,15 @@
     3,
     4,
     5
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "north_indian",
+     "dish": "pani_puri",
+     "note": "Kolkata form of pani puri with a tamarind water and mashed potato filling.",
+     "src": []
+    }
    ]
   },
   {
@@ -137,6 +151,15 @@
     8,
     9,
     10
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "north_indian",
+     "dish": "puri",
+     "note": "Bengali luchi is made with refined flour and is a version of puri.",
+     "src": []
+    }
    ]
   },
   {
@@ -168,6 +191,15 @@
     2,
     4,
     7
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "north_indian",
+     "dish": "khichdi",
+     "note": "Bengali festive khichuri of rice and dal cooked with ghee and spices, a version of khichdi.",
+     "src": []
+    }
    ]
   },
   {
@@ -293,6 +325,15 @@
     0,
     2,
     8
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "north_indian",
+     "dish": "kheer",
+     "note": "Bengali rice pudding with gobindobhog rice and date palm jaggery.",
+     "src": []
+    }
    ]
   },
   {
@@ -322,6 +363,17 @@
    "src": [
     5,
     6
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "north_indian",
+     "dish": "biryani",
+     "note": "Created in the kitchen of Nawab Wajid Ali Shah in exile in Calcutta (1856) as a cheaper, lighter version of Lucknow biryani, with potato added.",
+     "src": [
+      16
+     ]
+    }
    ]
   },
   {
@@ -351,6 +403,17 @@
    "src": [
     2,
     8
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "north_indian",
+     "dish": "samosa",
+     "note": "Bengali singara is the local form of the samosa.",
+     "src": [
+      21
+     ]
+    }
    ]
   },
   {
@@ -365,6 +428,18 @@
    "src": [
     3,
     5
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "british_irish",
+     "dish": null,
+     "note": "Cutlets and chops in Kolkata cabins came with the British Raj and were localised with fish, prawn and kasundi.",
+     "src": [
+      13,
+      18
+     ]
+    }
    ]
   },
   {
@@ -442,6 +517,15 @@
     2,
     7,
     8
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "north_indian",
+     "dish": "gulab_jamun",
+     "note": "Bengali fried and syrup-soaked chhena sweet, close relative of gulab jamun made from khoya.",
+     "src": []
+    }
    ]
   },
   {
@@ -529,6 +613,18 @@
    "src": [
     2,
     6
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "british_irish",
+     "dish": null,
+     "note": "Kolkata fish fry was made for British officials in Calcutta and is said to derive from British fish and chips.",
+     "src": [
+      20,
+      18
+     ]
+    }
    ]
   },
   {
@@ -543,6 +639,18 @@
    "src": [
     2,
     6
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "british_irish",
+     "dish": null,
+     "note": "Inspired by British devilled eggs; the batter-fried boiled egg with a potato or keema coat was made in colonial India.",
+     "src": [
+      18,
+      19
+     ]
+    }
    ]
   },
   {
@@ -585,6 +693,31 @@
    "src": [
     0,
     4
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "arabian",
+     "dish": "harees",
+     "note": "Haleem evolved from the Arab dish harees; the Dhaka version is a local form.",
+     "src": [
+      17
+     ]
+    },
+    {
+     "type": "version",
+     "cuisine": "pakistani",
+     "dish": "haleem",
+     "note": "Hyderabadi haleem is a distinct GI-tagged style; Bengali and Pakistani versions differ.",
+     "src": []
+    },
+    {
+     "type": "version",
+     "cuisine": "south_indian",
+     "dish": "haleem_hyderabadi",
+     "note": "Hyderabadi haleem is a distinct GI-tagged style; Bengali and Pakistani versions differ.",
+     "src": []
+    }
    ]
   },
   {
@@ -599,20 +732,6 @@
    "src": [
     0,
     7
-   ]
-  },
-  {
-   "id": "ilish_bhapa",
-   "name": "Ilish bhapa",
-   "native": "ইলিশ ভাপা",
-   "roman": "ilish bhapa",
-   "tier": "extended",
-   "category": "braise",
-   "rarity": "legendary",
-   "abroad": false,
-   "src": [
-    7,
-    10
    ]
   },
   {
@@ -670,6 +789,33 @@
    "src": [
     8,
     10
+   ]
+  },
+  {
+   "id": "fish_kabiraji",
+   "name": "Fish kabiraji",
+   "native": "ফিশ কবিরাজি",
+   "roman": "phish kobiraji",
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    13,
+    14,
+    15
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "british_irish",
+     "dish": null,
+     "note": "A cutlet from the British Raj in Calcutta (name from 'coverage'), crumbed European cutlets turned Bengali with fish and an egg lace coating.",
+     "src": [
+      13,
+      14
+     ]
+    }
    ]
   }
  ],
@@ -924,7 +1070,16 @@
   "https://ling-app.com/blog/bengali-food/",
   "https://www.scrolldroll.com/?p=36532",
   "https://www.bongeats.com/recipe/panch-phoron",
-  "https://thefinancialexpress.com.bd/food/the-magic-of-five-the-journey-of-paanchphoron"
+  "https://thefinancialexpress.com.bd/food/the-magic-of-five-the-journey-of-paanchphoron",
+  "https://www.slurrp.com/article/uncovering-the-history-of-kolkatas-kobiraji-cutlet-1643792795751",
+  "https://curlytales.com/from-coverage-to-kobiraji-chef-ranveer-brar-revealed-the-surprising-origins-of-kolkatas-iconic-cutlet",
+  "https://www.eazydiner.com/food-trends/top-5-anglo-indian-dishes-in-kolkata-and-the-best-restaurants-to-savor-them_1",
+  "https://en.wikipedia.org/wiki/Kolkata_biryani",
+  "https://en.wikipedia.org/wiki/Haleem",
+  "https://www.differenttruths.com/how-the-sahibs-influenced-bengali-cuisine/",
+  "https://dailyo.in/lifestyle/durga-pujo-bengali-cuisine-dimer-devil-colonialism-lord-clive-battle-of-plassey-raja-harinath-of-cossimbazar-keema-chop-vijaya-dashami-6939",
+  "https://www.slurrp.com/article/kolkata-fish-fry-the-iconic-snack-with-british-link-heres-the-backstory-1674118513623",
+  "https://en.wikipedia.org/wiki/Samosa"
  ],
  "matches": {},
  "notes": [
@@ -937,6 +1092,7 @@
   "Uncertain: Several deep cuts (daab chingri, muri ghonto, moong dal with fish head, lau chingri, mochar ghonto) are backed mostly by Cultural India's long list plus one other source. Daab chingri is served in a coconut shell and may be hard to make at home.",
   "Uncertain: Nigella, fennel, fenugreek and radhuni entries rest on panch phoron pages and Cultural India, which name them as parts of the blend or of the Bengali spice set.",
   "Candidate: Kasundi, posto bata, chotpoti, mughlai paratha, rezala, panta bhat, shutki bhuna, dhokar dalna, kanchkolar kofta, chhanar dalna, sitabhog, mihidana and doi chira were each named by only one source I could read.",
-  "Scope: Cutlets and fish kabiraji are left out as overlapping with fish fry and chop."
+  "Scope: Cutlets and fish kabiraji are left out as overlapping with fish fry and chop.",
+  "Scope: fish_kabiraji added in the 2026-12-15 links review (fusion or descended dish)."
  ]
 }

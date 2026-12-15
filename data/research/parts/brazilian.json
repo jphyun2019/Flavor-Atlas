@@ -15,6 +15,17 @@
     0,
     1,
     2
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "portuguese",
+     "dish": "feijoada_portuguese",
+     "note": "Brazilian national dish of black beans and pork cuts; the feijoada family originates in Portugal.",
+     "src": [
+      20
+     ]
+    }
    ]
   },
   {
@@ -75,6 +86,18 @@
     0,
     1,
     2
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "nigerian",
+     "dish": "akara",
+     "note": "Descended from Yoruba akara, brought to Bahia by enslaved Yoruba people and fried in dende oil.",
+     "src": [
+      21,
+      22
+     ]
+    }
    ]
   },
   {
@@ -90,6 +113,17 @@
     1,
     4,
     5
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "nigerian",
+     "dish": null,
+     "note": "Afro-Brazilian dish of West African origin that arrived with the Yoruba as ehba-tápa.",
+     "src": [
+      23
+     ]
+    }
    ]
   },
   {
@@ -180,6 +214,28 @@
     0,
     1,
     2
+   ],
+   "links": [
+    {
+     "type": "fusion",
+     "cuisine": "cantonese",
+     "dish": "cantonese_spring_rolls",
+     "note": "Fried turnover said to come from Chinese spring rolls, popularized by Japanese immigrants in São Paulo; origin is debated.",
+     "src": [
+      25,
+      26
+     ]
+    },
+    {
+     "type": "fusion",
+     "cuisine": "japanese",
+     "dish": null,
+     "note": "Fried turnover said to come from Chinese spring rolls, popularized by Japanese immigrants in São Paulo; origin is debated.",
+     "src": [
+      25,
+      26
+     ]
+    }
    ]
   },
   {
@@ -210,6 +266,17 @@
     1,
     3,
     4
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "nigerian",
+     "dish": null,
+     "note": "Shrimp bobó is nearly identical to the West African dish ipetê.",
+     "src": [
+      24
+     ]
+    }
    ]
   },
   {
@@ -240,6 +307,18 @@
     5,
     7,
     8
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "levantine",
+     "dish": "kibbeh",
+     "note": "Brazilian quibe comes from kibbeh brought by Lebanese immigrants and is eaten widely among Brazilians.",
+     "src": [
+      17,
+      18
+     ]
+    }
    ]
   },
   {
@@ -461,6 +540,17 @@
     10,
     13,
     14
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "russian",
+     "dish": "beef_stroganoff",
+     "note": "Brazilian estrogonofe uses tomato paste or ketchup and mushrooms and is served with rice and potato straws.",
+     "src": [
+      19
+     ]
+    }
    ]
   },
   {
@@ -610,7 +700,8 @@
    "src": [
     8,
     11
-   ]
+   ],
+   "shared": true
   },
   {
    "id": "curau",
@@ -959,7 +1050,17 @@
   "https://lacademie.com/brazilian-recipes",
   "https://caminhoslanguages.com/blog/es/brazilian-foods-must-try",
   "https://www.ciachef.edu/blog/brazilian-cuisine-bold-flavors-shaped-people-culture-climate/",
-  "https://en.wikipedia.org/wiki/Brazilian_cuisine"
+  "https://en.wikipedia.org/wiki/Brazilian_cuisine",
+  "https://en.wikipedia.org/wiki/Lebanese_Brazilians",
+  "https://en.wikipedia.org/wiki/Kibbeh",
+  "https://en.wikipedia.org/wiki/Beef_Stroganoff",
+  "https://en.wikipedia.org/wiki/Feijoada",
+  "https://en.wikipedia.org/wiki/Acarajé",
+  "https://en.wikipedia.org/wiki/Akara",
+  "https://en.wikipedia.org/wiki/Vatapá",
+  "https://en.wikipedia.org/wiki/Bobó_de_camarão",
+  "https://en.wikipedia.org/wiki/Pastel_(Brazilian_food)",
+  "https://www.sbs.com.au/food/article/2020/08/14/try-gyoza-inspired-brazilian-snack"
  ],
  "matches": {},
  "notes": [

@@ -51,6 +51,17 @@
     2,
     8,
     11
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "korean",
+     "dish": "jjajangmyeon",
+     "note": "Korean jjajangmyeon is the Korean-Chinese version of the northern fried bean sauce noodle.",
+     "src": [
+      18
+     ]
+    }
    ]
   },
   {
@@ -613,7 +624,8 @@
   "https://www.chinahighlights.com/xian/food-restaurant.htm",
   "https://www.travelchinaguide.com/shandong-noodles.htm",
   "https://omnivorescookbook.com/cuisine/northern-cuisine/",
-  "https://www.chinahighlights.com/harbin/food-restaurant.htm"
+  "https://www.chinahighlights.com/harbin/food-restaurant.htm",
+  "https://en.wikipedia.org/wiki/Zhajiangmian"
  ],
  "matches": {
   "pork_chive_dumplings": "pork_chive_dumplings"

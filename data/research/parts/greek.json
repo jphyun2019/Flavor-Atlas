@@ -60,6 +60,17 @@
     1,
     10,
     12
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "turkish",
+     "dish": "cacik",
+     "note": "Greek tzatziki is thicker, with garlic and olive oil, against Turkish cacık.",
+     "src": [
+      15
+     ]
+    }
    ]
   },
   {
@@ -75,6 +86,22 @@
     2,
     3,
     5
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "turkish",
+     "dish": "dolma",
+     "note": "Stuffed vine leaves, the Greek form of the Ottoman dolma family.",
+     "src": []
+    },
+    {
+     "type": "version",
+     "cuisine": "levantine",
+     "dish": "warak_enab",
+     "note": "Stuffed vine leaves, versions of the dolma family.",
+     "src": []
+    }
    ]
   },
   {
@@ -90,6 +117,17 @@
     1,
     2,
     12
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "italian",
+     "dish": null,
+     "note": "Named after the Venetian pasticcio, a family of baked savoury pies including pasta ones.",
+     "src": [
+      14
+     ]
+    }
    ]
   },
   {
@@ -164,6 +202,15 @@
     1,
     5,
     8
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "turkish",
+     "dish": "kofte",
+     "note": "Fried herb meatballs, Greek form of the köfte family.",
+     "src": []
+    }
    ]
   },
   {
@@ -223,6 +270,15 @@
    "src": [
     3,
     10
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "levantine",
+     "dish": "baba_ghanoush",
+     "note": "Smoked aubergine dip; Greek uses olive oil, garlic and vinegar, Levantine uses tahini.",
+     "src": []
+    }
    ]
   },
   {
@@ -790,7 +846,9 @@
   "https://www.inyourpocket.com/greece/athens/articles/greek-glossary",
   "https://en.wikipedia.org/wiki/Greek_cuisine",
   "https://cyprus-mail.com/2025/12/09/traditional-cypriot-dishes-a-guide-to-the-most-popular-foods-in-cyprus",
-  "https://www.international.ucla.edu/ccs/article/139341"
+  "https://www.international.ucla.edu/ccs/article/139341",
+  "https://en.wikipedia.org/wiki/Pastitsio",
+  "https://en.wikipedia.org/wiki/Tzatziki"
  ],
  "matches": {},
  "notes": [

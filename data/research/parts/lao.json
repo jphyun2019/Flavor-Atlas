@@ -3,7 +3,7 @@
  "cuisine": "lao",
  "dishes": [
   {
-   "id": "larb_lao",
+   "id": "larb",
    "name": "Larb (Lao minced meat salad)",
    "native": "ລາບ",
    "roman": "laap",
@@ -17,7 +17,8 @@
     2,
     3,
     4
-   ]
+   ],
+   "shared": true
   },
   {
    "id": "som_tam_lao",
@@ -34,6 +35,15 @@
     2,
     3,
     4
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "thai",
+     "dish": "som_tam",
+     "note": "Lao tam mak hoong uses padaek (fermented fish), sharper and funkier.",
+     "src": []
+    }
    ]
   },
   {
@@ -87,7 +97,7 @@
    ]
   },
   {
-   "id": "sai_oua_lao",
+   "id": "sai_oua",
    "name": "Sai oua (Lao herb sausage)",
    "native": "ໄສ້ອົວ",
    "roman": "sai oua",
@@ -101,7 +111,8 @@
     5,
     7,
     6
-   ]
+   ],
+   "shared": true
   },
   {
    "id": "mok_pa",
@@ -216,6 +227,15 @@
     4,
     5,
     6
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "thai",
+     "dish": "khao_soi",
+     "note": "Lao khao soi is a pork and tomato noodle soup with no curry; a different dish.",
+     "src": []
+    }
    ]
   },
   {
@@ -260,6 +280,17 @@
     0,
     1,
     7
+   ],
+   "links": [
+    {
+     "type": "fusion",
+     "cuisine": "french",
+     "dish": null,
+     "note": "Baguettes sold on the street in Vientiane are a French legacy of French Indochina, filled with pate and Lao fillings.",
+     "src": [
+      0
+     ]
+    }
    ]
   },
   {

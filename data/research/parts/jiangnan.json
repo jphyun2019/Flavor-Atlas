@@ -60,6 +60,15 @@
     0,
     1,
     6
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "hunan",
+     "dish": "maos_braised_pork",
+     "note": "Mao's braised pork is the Hunan red-braised pork belly, a different recipe.",
+     "src": []
+    }
    ]
   },
   {
@@ -178,6 +187,15 @@
    "src": [
     1,
     4
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "cantonese",
+     "dish": "wonton_noodle_soup",
+     "note": "Different wrapper, vegetable filling and plain broth versus Cantonese shrimp wonton in noodle soup.",
+     "src": []
+    }
    ]
   },
   {
@@ -443,6 +461,33 @@
     20,
     24
    ]
+  },
+  {
+   "id": "luo_song_tang",
+   "name": "Luo song tang (Shanghai-style borscht)",
+   "native": "罗宋汤",
+   "roman": "luó sòng tāng",
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    27,
+    28,
+    29
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "russian",
+     "dish": null,
+     "note": "Russian emigres brought borscht to Shanghai in the early 20th century; locals swapped beetroot for tomato. Also a Hong Kong cafe staple.",
+     "src": [
+      28,
+      30
+     ]
+    }
+   ]
   }
  ],
  "pantry": [
@@ -637,7 +682,11 @@
   "https://en.wikipedia.org/wiki/Jiangsu_cuisine",
   "https://thewoksoflife.com/shanghai-cai-fan-rice-salted-pork-greens/",
   "https://thewoksoflife.com/shanghai-smoked-fish-xun-yu/",
-  "https://thewoksoflife.com/shrimp-stir-fry-shanghai/"
+  "https://thewoksoflife.com/shrimp-stir-fry-shanghai/",
+  "https://en.wikipedia.org/wiki/Haipai_cuisine",
+  "https://www.sbs.com.au/food/article/luo-song-tang-the-ultimate-leftover-soup-whether-i-like-it-or-not/54yvr9mrw",
+  "https://www.madewithlau.com/recipes/cantonese-borscht-soup",
+  "https://www.goldthread2.com/food/how-russian-borscht-became-hong-kong-staple/article/3000268"
  ],
  "matches": {},
  "notes": [
@@ -650,6 +699,7 @@
   "Uncertain: tangbao (汤包) is cited from lists that call it small steamed bun or tang bao in Nanjing and Shanghai; dishes with one thin source were kept out.",
   "Candidate: yanduxian (腌笃鲜), yangchun noodles, drunken chicken, drunken crab, eight-treasure duck, osmanthus lotus root, Wuxi spare ribs, three-nested duck, Pingqiao tofu soup, Shanghai borscht, braised wheat gluten (kaofu), Shanghai vegetable rice (cai fan), jiuniang yuanzi. Each had only one publisher in what I could read.",
   "Candidate pantry: wine lees (糟), fermented tofu, sweet bean sauce, pickled potherb mustard (xuecai); no second readable source.",
-  "Scope: no Jonny dishes are assigned to this cuisine, so matches is empty. Bubble-tea style drinks and tea are not listed; longjing_tea is a flavoring ingredient only."
+  "Scope: no Jonny dishes are assigned to this cuisine, so matches is empty. Bubble-tea style drinks and tea are not listed; longjing_tea is a flavoring ingredient only.",
+  "Scope: luo_song_tang added in the 2026-12-15 links review (fusion or descended dish)."
  ]
 }

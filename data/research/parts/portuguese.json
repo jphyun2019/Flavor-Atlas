@@ -64,6 +64,17 @@
     1,
     2,
     3
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "french",
+     "dish": "croque_monsieur",
+     "note": "Daniel da Silva returned to Porto from France and tried to adapt the croque monsieur to Portuguese tastes; first served in 1953.",
+     "src": [
+      16
+     ]
+    }
    ]
   },
   {
@@ -96,6 +107,15 @@
     1,
     2,
     3
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "spanish",
+     "dish": "cocido_madrileno",
+     "note": "See Spanish cocido.",
+     "src": []
+    }
    ]
   },
   {
@@ -128,6 +148,15 @@
     2,
     3,
     4
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "brazilian",
+     "dish": "bolinho_de_bacalhau",
+     "note": "Salt cod fritters, shared across Portugal and Brazil.",
+     "src": []
+    }
    ]
   },
   {
@@ -271,6 +300,15 @@
     0,
     1,
     6
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "brazilian",
+     "dish": "feijoada",
+     "note": "Bean and pork stew; the Brazilian feijoada uses black beans and the Portuguese ancestor uses white beans.",
+     "src": []
+    }
    ]
   },
   {
@@ -501,6 +539,15 @@
     1,
     6,
     8
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "spanish",
+     "dish": "migas",
+     "note": "See Spanish migas.",
+     "src": []
+    }
    ]
   },
   {
@@ -534,7 +581,7 @@
    ]
   },
   {
-   "id": "arroz_doce_portuguese",
+   "id": "arroz_doce",
    "name": "Arroz doce",
    "native": "Arroz doce",
    "roman": null,
@@ -547,7 +594,8 @@
     3,
     4,
     8
-   ]
+   ],
+   "shared": true
   },
   {
    "id": "ovos_moles",
@@ -594,7 +642,7 @@
    ]
   },
   {
-   "id": "pudim_flan",
+   "id": "flan",
    "name": "Pudim flan (caramel custard)",
    "native": "Pudim flã",
    "roman": null,
@@ -605,7 +653,8 @@
    "src": [
     11,
     14
-   ]
+   ],
+   "shared": true
   }
  ],
  "pantry": [
@@ -755,7 +804,8 @@
   "https://theplanetd.com/traditional-portuguese-food/",
   "https://www.sbs.com.au/food/article/key-ingredients-portuguese/gp0tsxfw9",
   "https://www.tasteoflisboa.com/blog/what-portuguese-people-usually-have-in-their-pantry/",
-  "https://en.wikivoyage.org/wiki/Portuguese_cuisine"
+  "https://en.wikivoyage.org/wiki/Portuguese_cuisine",
+  "https://en.wikipedia.org/wiki/Francesinha"
  ],
  "matches": {},
  "notes": [

@@ -160,6 +160,18 @@
     1,
     2,
     3
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "indonesian",
+     "dish": null,
+     "note": "Introduced by the Dutch Burgher community from Dutch lomprijst, with roots also suggested in Indonesian lemper (no Dutch cuisine exists in the game).",
+     "src": [
+      15,
+      16
+     ]
+    }
    ]
   },
   {
@@ -404,6 +416,17 @@
     0,
     3,
     10
+   ],
+   "links": [
+    {
+     "type": "fusion",
+     "cuisine": "cantonese",
+     "dish": null,
+     "note": "Listed as a Sri Lankan Chinese dish, from Colombo Chinese restaurants adapted to local taste since the 1940s.",
+     "src": [
+      3
+     ]
+    }
    ]
   },
   {
@@ -419,6 +442,17 @@
     1,
     4,
     7
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "indonesian",
+     "dish": null,
+     "note": "Believed to have been brought to Sri Lanka by Sri Lankan Malays who came from Indonesia under Dutch rule in the 18th century.",
+     "src": [
+      17
+     ]
+    }
    ]
   },
   {
@@ -479,6 +513,17 @@
     0,
     3,
     10
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "indonesian",
+     "dish": "dodol_indonesian",
+     "note": "Sri Lankan kalu dodol uses local low-gluten rice flour and kithul jaggery instead of glutinous rice flour.",
+     "src": [
+      18
+     ]
+    }
    ]
   },
   {
@@ -799,7 +844,11 @@
   "https://nomadicboys.com/sri-lankan-food/",
   "https://visitmaldives.com/en/experience/maldivian-cuisine-a-myriad-of-rich-tastes-and-flavors",
   "https://www.remitly.com/blog/en-au/food/national-dish-of-maldives",
-  "https://www.tourradar.com/days-to-come/your-sri-lankan-food-guide/"
+  "https://www.tourradar.com/days-to-come/your-sri-lankan-food-guide/",
+  "https://en.wikipedia.org/wiki/Lamprais",
+  "https://roadsandkingdoms.com/2014/history-baked-in-banana-leaf/",
+  "https://en.wikipedia.org/wiki/Watalappam",
+  "https://en.wikipedia.org/wiki/Dodol"
  ],
  "matches": {},
  "notes": [

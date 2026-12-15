@@ -405,6 +405,36 @@
     3,
     11,
     9
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "central_asian",
+     "dish": "dolma_central_asian",
+     "note": "Georgian tolma, Persian dolmeh and Iraqi dolma differ in filling and sauce; Turkish is the home.",
+     "src": []
+    },
+    {
+     "type": "version",
+     "cuisine": "levantine",
+     "dish": "dolma_iraqi",
+     "note": "Georgian tolma, Persian dolmeh and Iraqi dolma differ in filling and sauce; Turkish is the home.",
+     "src": []
+    },
+    {
+     "type": "version",
+     "cuisine": "persian",
+     "dish": "dolma_persian",
+     "note": "Georgian tolma, Persian dolmeh and Iraqi dolma differ in filling and sauce; Turkish is the home.",
+     "src": []
+    },
+    {
+     "type": "version",
+     "cuisine": "turkish",
+     "dish": "dolma",
+     "note": "Georgian tolma, Persian dolmeh and Iraqi dolma differ in filling and sauce; Turkish is the home.",
+     "src": []
+    }
    ]
   },
   {

@@ -496,6 +496,17 @@
    "src": [
     5,
     24
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "russian",
+     "dish": "beef_stroganoff",
+     "note": "Swedish school-meal variation of beef stroganoff with falukorv in place of beef, from the 1950s.",
+     "src": [
+      37
+     ]
+    }
    ]
   },
   {
@@ -696,6 +707,17 @@
    "src": [
     26,
     30
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "turkish",
+     "dish": "yaprak_sarma",
+     "note": "Finnish cabbage rolls follow Swedish kåldolmar (cabbage dolma), said to come from the Ottoman stay of Charles XII's army at Bender after 1709.",
+     "src": [
+      38
+     ]
+    }
    ]
   },
   {
@@ -1016,7 +1038,9 @@
   "https://www.re.is/blog/traditional-icelandic-food",
   "https://www.islandshotel.is/explore-iceland/blog/10-must-try-icelandic-foods/",
   "https://visitreykjavik.is/index.php/traditional-icelandic-dishes-try-reykjavik",
-  "https://magazine.preferredhotels.com/articles/fooddrink-10-can-t-miss-nordic-foods-to-try"
+  "https://magazine.preferredhotels.com/articles/fooddrink-10-can-t-miss-nordic-foods-to-try",
+  "https://en.wikipedia.org/wiki/Korv_stroganoff",
+  "https://en.wikipedia.org/wiki/Cabbage_roll"
  ],
  "matches": {},
  "notes": [

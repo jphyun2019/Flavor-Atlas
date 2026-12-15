@@ -17,6 +17,15 @@
     2,
     3,
     4
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "italian",
+     "dish": "cotoletta_alla_milanese",
+     "note": "Breaded veal cutlet; the Milan cutlet is bone-in and fried in butter. The claim that one came from the other is disputed, so this is only a version link.",
+     "src": []
+    }
    ]
   },
   {
@@ -85,6 +94,17 @@
     5,
     6,
     4
+   ],
+   "links": [
+    {
+     "type": "fusion",
+     "cuisine": "british_irish",
+     "dish": null,
+     "note": "Herta Heuwer made it in Berlin in 1949 from ketchup or Worcestershire sauce and curry powder obtained from British soldiers.",
+     "src": [
+      26
+     ]
+    }
    ]
   },
   {
@@ -119,6 +139,15 @@
     2,
     5,
     4
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "italian",
+     "dish": "canederli",
+     "note": "Canederli are the South Tyrol bread dumplings, the same family as Austrian and Bavarian Knödel.",
+     "src": []
+    }
    ]
   },
   {
@@ -432,6 +461,15 @@
     9,
     14,
     15
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "balkan",
+     "dish": "sarma",
+     "note": "Cabbage leaves rolled round minced meat; Balkan sarma uses fermented cabbage and rice.",
+     "src": []
+    }
    ]
   },
   {
@@ -622,6 +660,15 @@
     10,
     14,
     13
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "hungarian",
+     "dish": "szilvas_gomboc",
+     "note": "Fruit-filled potato or curd dough dumpling, apricot in Austria and plum in Hungary.",
+     "src": []
+    }
    ]
   },
   {
@@ -651,6 +698,15 @@
     3,
     10,
     13
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "hungarian",
+     "dish": "palacsinta",
+     "note": "Austrian name and form of the thin filled pancake; Hungarian palacsinta is the same pancake with Hungarian fillings.",
+     "src": []
+    }
    ]
   },
   {
@@ -714,6 +770,32 @@
     3,
     12,
     13
+   ]
+  },
+  {
+   "id": "soljanka",
+   "name": "Soljanka",
+   "native": "Soljanka",
+   "roman": null,
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    23,
+    24,
+    25
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "russian",
+     "dish": "solyanka",
+     "note": "East German form of Russian solyanka, one of the most available dishes in the GDR.",
+     "src": [
+      23
+     ]
+    }
    ]
   }
  ],
@@ -955,7 +1037,11 @@
   "https://www.sbs.com.au/food/article/key-ingredients-german/3i3pxw2qi",
   "https://ling-app.com/blog/german-herbs-and-spices/",
   "https://yummybazaar.com/blogs/blog/german-grocery-store-essentials",
-  "https://sallybernstein.com/food/cuisines/germany/b.htm"
+  "https://sallybernstein.com/food/cuisines/germany/b.htm",
+  "https://en.wikipedia.org/wiki/Solyanka",
+  "https://www.familie.de/familienleben/von-soljanka-bis-broiler-24-ddr-gerichte-die-auch-heute-noch-kult-sind--01H2SZ276G871S3XAMC5FTZMD5",
+  "https://www.berliner-kurier.de/rezepte/nach-original-rezept-so-kochten-ddr-gastronomen-russische-soljanka-li.2293153",
+  "https://en.wikipedia.org/wiki/Currywurst"
  ],
  "matches": {},
  "notes": [
@@ -968,6 +1054,7 @@
   "Uncertain: Goulash (Gulasch) is a common Austrian and German dish too, but its home is Hungary, so the bare id goulash is in hungarian.json and not repeated here.",
   "Uncertain: pantry bacon and lard are listed because Speck and Schmalz recur across the dish pages; the evidence is dish text rather than a dedicated pantry page. Pumpkin seed oil has only austria.info, Chef's Pencil, Will Fly for Food or Wikipedia as support and is Styrian specific.",
   "Uncertain: beer, rye flour, potato and cabbage from the earlier pantry were dropped as drink, staple starch and ordinary vegetables.",
-  "Scope: re-added at merge after Jonny clarified that the baking rule covers only baked goods such as breads, pastries, cakes and cookies, not oven-cooked puddings, custards or casseroles. Added: salzburger_nockerl."
+  "Scope: re-added at merge after Jonny clarified that the baking rule covers only baked goods such as breads, pastries, cakes and cookies, not oven-cooked puddings, custards or casseroles. Added: salzburger_nockerl.",
+  "Scope: soljanka added in the 2026-12-15 links review (fusion or descended dish)."
  ]
 }

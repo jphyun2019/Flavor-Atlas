@@ -302,6 +302,36 @@
     0,
     1,
     11
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "central_asian",
+     "dish": "dolma_central_asian",
+     "note": "Georgian tolma, Persian dolmeh and Iraqi dolma differ in filling and sauce; Turkish is the home.",
+     "src": []
+    },
+    {
+     "type": "version",
+     "cuisine": "georgian",
+     "dish": "dolma_georgian",
+     "note": "Georgian tolma, Persian dolmeh and Iraqi dolma differ in filling and sauce; Turkish is the home.",
+     "src": []
+    },
+    {
+     "type": "version",
+     "cuisine": "levantine",
+     "dish": "dolma_iraqi",
+     "note": "Georgian tolma, Persian dolmeh and Iraqi dolma differ in filling and sauce; Turkish is the home.",
+     "src": []
+    },
+    {
+     "type": "version",
+     "cuisine": "turkish",
+     "dish": "dolma",
+     "note": "Georgian tolma, Persian dolmeh and Iraqi dolma differ in filling and sauce; Turkish is the home.",
+     "src": []
+    }
    ]
   },
   {
@@ -412,6 +442,15 @@
     2,
     3,
     6
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "pakistani",
+     "dish": "haleem",
+     "note": "Iranian wheat and meat porridge served with sugar and cinnamon, versus spiced lentil haleem.",
+     "src": []
+    }
    ]
   },
   {
@@ -688,6 +727,32 @@
     3,
     6,
     11
+   ]
+  },
+  {
+   "id": "salad_olivieh",
+   "name": "Salad Olivieh",
+   "native": "سالاد الویه",
+   "roman": "salad-e olivier",
+   "tier": "extended",
+   "category": "salad",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    16,
+    17
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "russian",
+     "dish": "olivier_salad",
+     "note": "Potato, egg, chicken and mayonnaise salad that came from Russian Olivier salad.",
+     "src": [
+      16,
+      17
+     ]
+    }
    ]
   }
  ],
@@ -983,7 +1048,9 @@
   "https://www.ckbk.com/blog/najmiehs-persian-pantry",
   "https://myjewishlearning.com/the-nosher/the-8-jewish-persian-dishes-you-need-to-try",
   "https://thecaspianchef.com/2022/07/the-persian-pantry/",
-  "https://www.cooksmarts.com/?p=21047"
+  "https://www.cooksmarts.com/?p=21047",
+  "https://en.wikipedia.org/wiki/Olivier_salad",
+  "https://hooshmand.net/persian-salad-olivier-olivieh-olvieh/"
  ],
  "matches": {},
  "notes": [
@@ -999,6 +1066,7 @@
   "Candidate: ash-e jo (barley soup), reshteh polo, kabab tabei, kuku sibzamini, sirabi, khoresh gheisi, ash-e anar, havij polo and halva had only one non-Wikipedia source in what was read.",
   "Candidate: ghee (roghan heyvani) and dried plum (aloo bokhara) appear on only one pantry page that was read.",
   "Excluded: doogh (thin yogurt drink), tea, sangak, barbari and lavash (baked breads), baklava, koloocheh and nan-e berenji (baked sweets).",
-  "Scope: the input file lists no jonnyDishes for this cuisine, so matches is empty."
+  "Scope: the input file lists no jonnyDishes for this cuisine, so matches is empty.",
+  "Scope: salad_olivieh added in the 2026-12-15 links review (fusion or descended dish)."
  ]
 }

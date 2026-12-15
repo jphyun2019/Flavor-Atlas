@@ -81,6 +81,18 @@
       5,
       6,
       8
+     ],
+     "links": [
+      {
+       "type": "descends",
+       "cuisine": "portuguese",
+       "dish": null,
+       "note": "Trinidadian and Guyanese garlic pork is the Portuguese carne de vinha d'alhos, introduced in the early 19th century.",
+       "src": [
+        56,
+        57
+       ]
+      }
      ]
     },
     {
@@ -98,6 +110,17 @@
       3,
       4,
       5
+     ],
+     "links": [
+      {
+       "type": "descends",
+       "cuisine": "north_indian",
+       "dish": "chole_bhature",
+       "note": "Indo-Trinidadian street food speculated to be inspired by chole bhature.",
+       "src": [
+        51
+       ]
+      }
      ]
     },
     {
@@ -129,6 +152,17 @@
      "src": [
       9,
       10
+     ],
+     "links": [
+      {
+       "type": "descends",
+       "cuisine": "north_indian",
+       "dish": null,
+       "note": "Caribbean form of paratha brought by Indian indentured labourers, torn up after cooking.",
+       "src": [
+        52
+       ]
+      }
      ]
     },
     {
@@ -145,6 +179,17 @@
       9,
       10,
       11
+     ],
+     "links": [
+      {
+       "type": "descends",
+       "cuisine": "north_indian",
+       "dish": "samosa",
+       "note": "Indo-Trinidadian fried potato pastry similar to a samosa, from Indian indentured labourers.",
+       "src": [
+        53
+       ]
+      }
      ]
     },
     {
@@ -161,6 +206,17 @@
       7,
       10,
       11
+     ],
+     "links": [
+      {
+       "type": "descends",
+       "cuisine": "north_indian",
+       "dish": "pakora",
+       "note": "Fritter brought to Trinidad, Guyana and Suriname by Indian indentured migrants and adapted to local ingredients.",
+       "src": [
+        54
+       ]
+      }
      ]
     },
     {
@@ -193,6 +249,26 @@
       4,
       9,
       11
+     ],
+     "links": [
+      {
+       "type": "fusion",
+       "cuisine": "north_indian",
+       "dish": null,
+       "note": "Indian indentured servants passed their pilaf to enslaved Africans, who added caramelized meat.",
+       "src": [
+        55
+       ]
+      },
+      {
+       "type": "fusion",
+       "cuisine": "west_african",
+       "dish": null,
+       "note": "Indian indentured servants passed their pilaf to enslaved Africans, who added caramelized meat.",
+       "src": [
+        55
+       ]
+      }
      ]
     },
     {
@@ -425,6 +501,17 @@
      "src": [
       20,
       21
+     ],
+     "links": [
+      {
+       "type": "descends",
+       "cuisine": "british_irish",
+       "dish": "haggis",
+       "note": "Barbadian Christmas dish believed to come from Scottish haggis brought by Scottish immigrants in the 1600s.",
+       "src": [
+        60
+       ]
+      }
      ]
     },
     {
@@ -568,6 +655,17 @@
       28,
       29,
       30
+     ],
+     "links": [
+      {
+       "type": "descends",
+       "cuisine": "spanish",
+       "dish": null,
+       "note": "Originated in Spain (Sephardic Shabbat stew, Canary Islands) and reached Cuba with Canary Islanders.",
+       "src": [
+        58
+       ]
+      }
      ]
     },
     {
@@ -652,6 +750,15 @@
       28,
       29,
       30
+     ],
+     "links": [
+      {
+       "type": "version",
+       "cuisine": "peruvian",
+       "dish": "arroz_con_pollo_peruvian",
+       "note": "Peruvian version is green with cilantro.",
+       "src": []
+      }
      ]
     },
     {
@@ -701,6 +808,15 @@
       28,
       30,
       32
+     ],
+     "links": [
+      {
+       "type": "version",
+       "cuisine": "spanish",
+       "dish": "croquetas",
+       "note": "Cuban croquetas are ham-based and cylindrical, a staple of their own.",
+       "src": []
+      }
      ]
     },
     {
@@ -733,6 +849,17 @@
       16,
       17,
       18
+     ],
+     "links": [
+      {
+       "type": "descends",
+       "cuisine": "west_african",
+       "dish": "fufu",
+       "note": "Mashed plantain dish rooted in West and Central African mashing traditions.",
+       "src": [
+        59
+       ]
+      }
      ]
     },
     {
@@ -1137,6 +1264,17 @@
       33,
       34,
       36
+     ],
+     "links": [
+      {
+       "type": "descends",
+       "cuisine": "levantine",
+       "dish": "kibbeh",
+       "note": "Dominican quipe was brought by Lebanese immigrants.",
+       "src": [
+        61
+       ]
+      }
      ]
     },
     {
@@ -1413,7 +1551,7 @@
      ]
     },
     {
-     "id": "flan_caribbean",
+     "id": "flan",
      "name": "Flan (Cuban, Puerto Rican and Dominican)",
      "native": "Flan",
      "roman": null,
@@ -1426,6 +1564,84 @@
       26,
       30,
       31
+     ],
+     "shared": true
+    },
+    {
+     "id": "chofan",
+     "name": "Chofán",
+     "native": "Chofán",
+     "roman": null,
+     "tier": "extended",
+     "category": "rice",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      45,
+      46
+     ],
+     "links": [
+      {
+       "type": "descends",
+       "cuisine": "cantonese",
+       "dish": "cantonese_fried_rice",
+       "note": "Dominican fried rice from chow fan, brought by the Chinese-Dominican community.",
+       "src": [
+        62,
+        45
+       ]
+      }
+     ]
+    },
+    {
+     "id": "guyanese_chow_mein",
+     "name": "Guyanese chow mein",
+     "native": "Guyanese chow mein",
+     "roman": null,
+     "tier": "extended",
+     "category": "noodle",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      47,
+      48
+     ],
+     "links": [
+      {
+       "type": "fusion",
+       "cuisine": "cantonese",
+       "dish": null,
+       "note": "Chow mein of Guyana's small Cantonese community, seasoned with Caribbean curry and soy sauce.",
+       "src": [
+        47
+       ]
+      }
+     ]
+    },
+    {
+     "id": "baigan_choka",
+     "name": "Baigan choka",
+     "native": "Baigan choka",
+     "roman": null,
+     "tier": "extended",
+     "category": "side",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      49,
+      50
+     ],
+     "links": [
+      {
+       "type": "descends",
+       "cuisine": "north_indian",
+       "dish": "baingan_bharta",
+       "note": "Trinidadian roasted eggplant dip of the Indian community, from Indian baingan chokha.",
+       "src": [
+        49,
+        63
+       ]
+      }
      ]
     }
    ],
@@ -1746,7 +1962,26 @@
     "https://www.savorythoughts.com/haitian-dishes/",
     "https://transitionsabroad.com/listings/travel/articles/creole-martinique-culinary-specialties.shtml",
     "https://www.afar.com/magazine/foods-to-eat-in-martinique-and-where-to-try-them",
-    "https://www.martinique.org/en/about/culture/gastronomy"
+    "https://www.martinique.org/en/about/culture/gastronomy",
+    "https://www.dominicancooking.com/chofan-dominican-fried-rice-recipe",
+    "https://loisa.com/blogs/comida-real/chofan-dominican-fried-rice",
+    "https://csmonitor.com/The-Culture/Food/Stir-It-Up/2011/0430/Guyanese-chow-mein",
+    "https://en.wikipedia.org/wiki/Caribbean_Chinese_cuisine",
+    "https://www.sbs.com.au/food/recipe/trinidadian-vegetable-dip-with-grilled-flatbreads-choka-with-bakes/965c627mj",
+    "https://www.guardian.co.tt/article/keeping-tradition-alive-one-choka-at-a-time-6.2.2664055.b8a4cb6305",
+    "https://en.wikipedia.org/wiki/Doubles_(food)",
+    "https://en.wikipedia.org/wiki/Buss_up_shut",
+    "https://en.wikipedia.org/wiki/Aloo_pie",
+    "https://en.wikipedia.org/wiki/Pholourie",
+    "https://en.wikipedia.org/wiki/Pelau",
+    "https://en.wikipedia.org/wiki/Garlic_pork",
+    "https://en.wikipedia.org/wiki/Cuisine_of_Trinidad_and_Tobago",
+    "https://en.wikipedia.org/wiki/Ropa_vieja",
+    "https://en.wikipedia.org/wiki/Mofongo",
+    "https://www.barbados.org/barbados-recipes-jug-jug.htm",
+    "https://en.wikipedia.org/wiki/Kibbeh",
+    "https://www.dominicancooking.com/dominican-chinese-food",
+    "https://en.wikipedia.org/wiki/Begun_bhorta"
    ],
    "matches": {},
    "notes": [
@@ -1766,7 +2001,10 @@
     "Uncertain: aji_dulce has only two sources (17, 36). hot_sauce is the shared id for Caribbean pepper sauce even though other cuisines use it for Louisiana sauce. green_seasoning (culantro, scallion, thyme blend) has only one source and is not listed.",
     "Id: allspice, scotch_bonnet, thyme, clove, culantro, achiote, cumin, oregano, coconut_milk, curry_powder, tamarind and hot_sauce reuse ids used by other cuisines. sofrito, adobo_seasoning, sazon, sour_orange, mojo, cassareep, colombo_powder, aji_dulce, pikliz and djon_djon are new ids.",
     "Scope: Garlic, onion, scallion, salt cod, pigeon peas and plantains are left out of the pantry as near universal, main proteins or staple starches.",
-    "Scope: re-added at merge after Jonny clarified that the baking rule covers only baked goods such as breads, pastries, cakes and cookies, not oven-cooked puddings, custards or casseroles. Added: flan_caribbean."
+    "Scope: re-added at merge after Jonny clarified that the baking rule covers only baked goods such as breads, pastries, cakes and cookies, not oven-cooked puddings, custards or casseroles. Added: flan_caribbean.",
+    "Scope: chofan added in the 2026-12-15 links review (fusion or descended dish).",
+    "Scope: guyanese_chow_mein added in the 2026-12-15 links review (fusion or descended dish).",
+    "Scope: baigan_choka added in the 2026-12-15 links review (fusion or descended dish)."
    ]
   }
  }

@@ -38,6 +38,31 @@
     4,
     6,
     7
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "arabian",
+     "dish": "harees",
+     "note": "Haleem is generally considered to have evolved from the Arab dish harees (harisa).",
+     "src": [
+      8
+     ]
+    },
+    {
+     "type": "version",
+     "cuisine": "bengali",
+     "dish": "haleem_bengali",
+     "note": "Hyderabadi haleem is a distinct GI-tagged style; Bengali and Pakistani versions differ.",
+     "src": []
+    },
+    {
+     "type": "version",
+     "cuisine": "south_indian",
+     "dish": "haleem_hyderabadi",
+     "note": "Hyderabadi haleem is a distinct GI-tagged style; Bengali and Pakistani versions differ.",
+     "src": []
+    }
    ]
   },
   {
@@ -89,6 +114,15 @@
     0,
     5,
     6
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "north_indian",
+     "dish": "biryani",
+     "note": "Regional Sindhi style of biryani.",
+     "src": []
+    }
    ]
   },
   {
@@ -140,7 +174,7 @@
    ]
   },
   {
-   "id": "tarka_dal_pakistani",
+   "id": "dal_tadka",
    "name": "Tarka daal",
    "native": "ترکہ دال",
    "roman": "tarka daal",
@@ -152,7 +186,8 @@
     1,
     2,
     4
-   ]
+   ],
+   "shared": true
   },
   {
    "id": "chana_chaat",
@@ -215,7 +250,7 @@
    ]
   },
   {
-   "id": "sheer_khurma_pakistani",
+   "id": "sheer_khurma",
    "name": "Sheer khurma",
    "native": "شیر خرما",
    "roman": "sheer khurma",
@@ -226,7 +261,8 @@
    "src": [
     0,
     5
-   ]
+   ],
+   "shared": true
   },
   {
    "id": "falooda",
@@ -240,6 +276,17 @@
    "src": [
     0,
     2
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "persian",
+     "dish": "faloodeh",
+     "note": "Falooda has origins in the Persian dish faloodeh and became a Mughlai cold dessert.",
+     "src": [
+      9
+     ]
+    }
    ]
   },
   {
@@ -272,7 +319,7 @@
    ]
   },
   {
-   "id": "pakora_pakistani",
+   "id": "pakora",
    "name": "Pakora",
    "native": "پکوڑے",
    "roman": "pakore",
@@ -283,7 +330,8 @@
    "src": [
     2,
     5
-   ]
+   ],
+   "shared": true
   },
   {
    "id": "aloo_gosht_pakistani",
@@ -295,21 +343,6 @@
    "rarity": "common",
    "abroad": false,
    "src": [
-    5,
-    6
-   ]
-  },
-  {
-   "id": "kabuli_pulao_pakistani",
-   "name": "Kabuli pulao",
-   "native": "کابلی پلاؤ",
-   "roman": "kabuli pulao",
-   "tier": "extended",
-   "category": "rice",
-   "rarity": "rare",
-   "abroad": false,
-   "src": [
-    3,
     5,
     6
    ]
@@ -862,7 +895,9 @@
   "https://blog.remitly.com/lifestyle-culture/top-dishes-from-pakistan",
   "https://en.wikipedia.org/wiki/Pakistani_cuisine",
   "https://www.jidlonacestach.cz/en/pakistan/",
-  "https://artsandculture.google.com/story/tQWxt2Xaoc2Fqw"
+  "https://artsandculture.google.com/story/tQWxt2Xaoc2Fqw",
+  "https://en.wikipedia.org/wiki/Haleem",
+  "https://en.wikipedia.org/wiki/Falooda"
  ],
  "matches": {},
  "notes": [

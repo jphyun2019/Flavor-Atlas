@@ -32,6 +32,17 @@
     9,
     11,
     13
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "hainanese",
+     "dish": "wenchang_chicken",
+     "note": "Adapted by Hainanese immigrants from Wenchang chicken.",
+     "src": [
+      32
+     ]
+    }
    ]
   },
   {
@@ -112,6 +123,17 @@
     11,
     13,
     16
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "fujian",
+     "dish": null,
+     "note": "The dishes are indigenous to Southeast Asia but thought to descend from Fujianese lor mee.",
+     "src": [
+      38
+     ]
+    }
    ]
   },
   {
@@ -128,6 +150,17 @@
     5,
     6,
     9
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "south_indian",
+     "dish": null,
+     "note": "Created by the South Indian diaspora in Southeast Asia from the Indian flatbread (paratha) tradition.",
+     "src": [
+      34
+     ]
+    }
    ]
   },
   {
@@ -172,6 +205,17 @@
     9,
     11,
     13
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "fujian",
+     "dish": null,
+     "note": "Believed to come from Minnan, said to be based on a Quanzhou beef rib herbal stew; origin is disputed.",
+     "src": [
+      41
+     ]
+    }
    ]
   },
   {
@@ -188,7 +232,8 @@
     9,
     11,
     13
-   ]
+   ],
+   "shared": true
   },
   {
    "id": "ais_kacang",
@@ -250,6 +295,17 @@
    "src": [
     27,
     28
+   ],
+   "links": [
+    {
+     "type": "fusion",
+     "cuisine": "south_indian",
+     "dish": null,
+     "note": "Singapore dish credited to Kerala chef M.J. Gomez, adapting a Kerala-style curry to Chinese customers who prized fish head.",
+     "src": [
+      36
+     ]
+    }
    ]
   },
   {
@@ -281,6 +337,17 @@
     10,
     26,
     27
+   ],
+   "links": [
+    {
+     "type": "fusion",
+     "cuisine": "british_irish",
+     "dish": null,
+     "note": "Hainanese cooks adapted the toast and eggs breakfast of British ships and homes with kaya jam.",
+     "src": [
+      33
+     ]
+    }
    ]
   },
   {
@@ -355,6 +422,17 @@
    "src": [
     0,
     10
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "cantonese",
+     "dish": "wonton_noodle_soup",
+     "note": "Malaysian dry version of Cantonese wonton noodles, with char siu added.",
+     "src": [
+      39
+     ]
+    }
    ]
   },
   {
@@ -461,22 +539,6 @@
    ]
   },
   {
-   "id": "satay_malaysian",
-   "name": "Satay",
-   "native": "Sate",
-   "roman": null,
-   "tier": "core",
-   "category": "grill",
-   "rarity": "common",
-   "abroad": false,
-   "src": [
-    4,
-    6,
-    7,
-    9
-   ]
-  },
-  {
    "id": "satay_celup",
    "name": "Satay celup",
    "native": "Satay celup",
@@ -508,7 +570,7 @@
    ]
   },
   {
-   "id": "ikan_bakar_malaysian",
+   "id": "ikan_bakar",
    "name": "Ikan bakar",
    "native": "Ikan bakar",
    "roman": null,
@@ -521,7 +583,8 @@
     10,
     12,
     13
-   ]
+   ],
+   "shared": true
   },
   {
    "id": "otak_otak",
@@ -540,22 +603,6 @@
    ]
   },
   {
-   "id": "rendang_malaysian",
-   "name": "Rendang",
-   "native": "Rendang",
-   "roman": null,
-   "tier": "core",
-   "category": "braise",
-   "rarity": "common",
-   "abroad": false,
-   "src": [
-    4,
-    5,
-    6,
-    8
-   ]
-  },
-  {
    "id": "kari_ayam",
    "name": "Kari ayam",
    "native": "Kari ayam",
@@ -569,6 +616,15 @@
     10,
     12,
     13
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "indonesian",
+     "dish": "kari_ayam_indonesian",
+     "note": "Malaysian and Indonesian chicken curries use different spice pastes.",
+     "src": []
+    }
    ]
   },
   {
@@ -788,6 +844,24 @@
     9,
     19,
     28
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "fujian",
+     "dish": "popiah_fujian",
+     "note": "Fujianese and Teochew fresh spring roll (bobiah), brought by migrants.",
+     "src": [
+      37
+     ]
+    },
+    {
+     "type": "version",
+     "cuisine": "fujian",
+     "dish": "popiah_fujian",
+     "note": "Nyonya popiah has jicama and sweet sauce; Fujian run bing differs in filling.",
+     "src": []
+    }
    ]
   },
   {
@@ -830,6 +904,15 @@
    "src": [
     9,
     27
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "fujian",
+     "dish": "oyster_omelette",
+     "note": "Singapore orh luak is starchier and crisped; Fujian/Taiwan version is softer with sweet chili sauce.",
+     "src": []
+    }
    ]
   },
   {
@@ -860,6 +943,17 @@
     9,
     10,
     12
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "arabian",
+     "dish": "mutabbaq",
+     "note": "Mamak stalls adapted the Yemeni and Saudi stuffed pan bread mutabbaq.",
+     "src": [
+      35
+     ]
+    }
    ]
   },
   {
@@ -904,6 +998,17 @@
     10,
     13,
     29
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "fujian",
+     "dish": null,
+     "note": "Descends from Fujian man jian guo (ban jian kueh) pancake.",
+     "src": [
+      40
+     ]
+    }
    ]
   },
   {
@@ -953,7 +1058,7 @@
    ]
   },
   {
-   "id": "pisang_goreng_malaysian",
+   "id": "pisang_goreng",
    "name": "Pisang goreng",
    "native": "Pisang goreng",
    "roman": null,
@@ -964,7 +1069,8 @@
    "src": [
     10,
     30
-   ]
+   ],
+   "shared": true
   },
   {
    "id": "ayam_buah_keluak",
@@ -980,6 +1086,17 @@
     16,
     17,
     18
+   ],
+   "links": [
+    {
+     "type": "fusion",
+     "cuisine": "indonesian",
+     "dish": null,
+     "note": "Peranakan dish built on keluak nuts brought to Malacca from Java and Sumatra; Wikipedia says it was influenced more by Indonesian cooking than most Peranakan dishes.",
+     "src": [
+      42
+     ]
+    }
    ]
   },
   {
@@ -1399,7 +1516,20 @@
   "https://www.roughguides.com/singapore/eating-drinking/",
   "https://www.therakyatpost.com/taste/2022/01/12/14-top-foods-to-try-in-each-every-malaysian-state-part-1/",
   "https://www.therakyatpost.com/taste/2022/01/15/14-different-foods-that-you-should-taste-in-each-malaysian-state-part-2/",
-  "https://www.tripzilla.com/malaysia-best-dishes/16082"
+  "https://www.tripzilla.com/malaysia-best-dishes/16082",
+  "https://en.wikipedia.org/wiki/Hainanese_chicken_rice",
+  "https://en.wikipedia.org/wiki/Kaya_toast",
+  "https://en.wikipedia.org/wiki/Roti_canai",
+  "https://en.wikipedia.org/wiki/Murtabak",
+  "https://en.wikipedia.org/wiki/Fish_head_curry",
+  "https://en.wikipedia.org/wiki/Popiah",
+  "https://en.wikipedia.org/wiki/Hokkien_mee",
+  "https://en.wikipedia.org/wiki/Wonton_noodles",
+  "https://en.wikipedia.org/wiki/Apam_balik",
+  "https://en.wikipedia.org/wiki/Bak_kut_teh",
+  "https://en.wikipedia.org/wiki/Ayam_buah_keluak",
+  "https://en.wikipedia.org/wiki/Rendang",
+  "https://en.wikipedia.org/wiki/Satay"
  ],
  "matches": {
   "hainanese_chicken_rice": "hainanese_chicken_rice"

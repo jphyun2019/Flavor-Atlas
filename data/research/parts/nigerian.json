@@ -16,6 +16,15 @@
     3,
     4,
     9
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "west_african",
+     "dish": "jollof_rice",
+     "note": "Nigerian jollof is a separate regional version of the Senegambian jollof rice.",
+     "src": []
+    }
    ]
   },
   {
@@ -92,6 +101,15 @@
     2,
     3,
     9
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "west_african",
+     "dish": "okra_soup",
+     "note": "Nigerian okra soup (with palm oil, crayfish, stockfish) versus Ghanaian okro soup; uncertain, may be one dish.",
+     "src": []
+    }
    ]
   },
   {
@@ -348,6 +366,15 @@
     3,
     4,
     9
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "west_african",
+     "dish": "fufu",
+     "note": "Nigerian fufu (cassava or yam, pounded or swallowed) differs from the plantain and cassava fufu of Ghana and Cote d'Ivoire; uncertain whether a cook would count them as two dishes.",
+     "src": []
+    }
    ]
   },
   {
@@ -585,7 +612,7 @@
    ]
   },
   {
-   "id": "puff_puff_nigerian",
+   "id": "puff_puff",
    "name": "Nigerian puff-puff",
    "native": "Puff-puff",
    "roman": null,
@@ -596,7 +623,8 @@
    "src": [
     3,
     4
-   ]
+   ],
+   "shared": true
   },
   {
    "id": "ekpang_nkukwo",

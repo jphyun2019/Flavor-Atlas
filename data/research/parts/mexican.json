@@ -18,6 +18,17 @@
     15,
     16,
     18
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "levantine",
+     "dish": null,
+     "note": "Based on the lamb shawarma brought to Puebla by Lebanese immigrants in the late 19th and early 20th centuries, with pork and chile marinade.",
+     "src": [
+      19
+     ]
+    }
    ]
   },
   {
@@ -686,6 +697,17 @@
     5,
     15,
     18
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "spanish",
+     "dish": "churros",
+     "note": "Churros are a fried dough from Spanish and Portuguese cuisine found across Latin America; the Mexican version is typically served with filled or chocolate sauces.",
+     "src": [
+      20
+     ]
+    }
    ]
   },
   {
@@ -701,7 +723,8 @@
     14,
     15,
     18
-   ]
+   ],
+   "shared": true
   },
   {
    "id": "flan",
@@ -715,7 +738,8 @@
    "src": [
     14,
     18
-   ]
+   ],
+   "shared": true
   },
   {
    "id": "buenuelos",
@@ -1066,7 +1090,9 @@
   "https://mamaslatinas.com/food-home/152314-traditional-mexican-dishes-you-have-to-know-how-to-make/birria_comes_from_jalisco_state",
   "https://amp.cnn.com/cnn/travel/article/best-mexican-food-dishes",
   "https://www.spanishdict.com/guide/10-mexican-dishes-that-arent-tacos",
-  "https://www.berlitz.com/blog/mexican-food-cuisine-dishes-desserts-appetizers"
+  "https://www.berlitz.com/blog/mexican-food-cuisine-dishes-desserts-appetizers",
+  "https://en.wikipedia.org/wiki/Tacos_al_pastor",
+  "https://en.wikipedia.org/wiki/Churro"
  ],
  "matches": {},
  "notes": [

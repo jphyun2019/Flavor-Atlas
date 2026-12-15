@@ -141,6 +141,26 @@
     4,
     5,
     6
+   ],
+   "links": [
+    {
+     "type": "fusion",
+     "cuisine": "fujian",
+     "dish": null,
+     "note": "Noodles introduced by Chinese immigrants, cooked with Spanish guisado technique.",
+     "src": [
+      41
+     ]
+    },
+    {
+     "type": "fusion",
+     "cuisine": "spanish",
+     "dish": null,
+     "note": "Noodles introduced by Chinese immigrants, cooked with Spanish guisado technique.",
+     "src": [
+      41
+     ]
+    }
    ]
   },
   {
@@ -157,6 +177,26 @@
     4,
     9,
     11
+   ],
+   "links": [
+    {
+     "type": "fusion",
+     "cuisine": "fujian",
+     "dish": null,
+     "note": "Noodles introduced by Chinese immigrants, cooked with Spanish guisado technique.",
+     "src": [
+      41
+     ]
+    },
+    {
+     "type": "fusion",
+     "cuisine": "spanish",
+     "dish": null,
+     "note": "Noodles introduced by Chinese immigrants, cooked with Spanish guisado technique.",
+     "src": [
+      41
+     ]
+    }
    ]
   },
   {
@@ -361,6 +401,17 @@
     9,
     11,
     12
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "spanish",
+     "dish": null,
+     "note": "Filipino version comes directly from Spanish caldereta.",
+     "src": [
+      48
+     ]
+    }
    ]
   },
   {
@@ -375,6 +426,17 @@
    "src": [
     0,
     3
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "spanish",
+     "dish": null,
+     "note": "Based on the Spanish technique of larding beef with strips of pork fat.",
+     "src": [
+      49
+     ]
+    }
    ]
   },
   {
@@ -389,6 +451,17 @@
    "src": [
     0,
     3
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "spanish",
+     "dish": null,
+     "note": "Name and method come from Spanish fritada.",
+     "src": [
+      50
+     ]
+    }
    ]
   },
   {
@@ -418,6 +491,17 @@
    "src": [
     0,
     20
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "spanish",
+     "dish": "puchero_spanish",
+     "note": "Filipino pochero is the Spanish puchero stew.",
+     "src": [
+      51
+     ]
+    }
    ]
   },
   {
@@ -554,6 +638,17 @@
     3,
     4,
     20
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "cantonese",
+     "dish": null,
+     "note": "Savory lugaw is derived from Chinese congee brought by Chinese-Filipino migrants.",
+     "src": [
+      44
+     ]
+    }
    ]
   },
   {
@@ -584,6 +679,17 @@
     4,
     8,
     21
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "mexican",
+     "dish": "champurrado",
+     "note": "Native adaptation of Mexican champurrado, via the Manila galleon trade.",
+     "src": [
+      45
+     ]
+    }
    ]
   },
   {
@@ -644,6 +750,17 @@
    "src": [
     4,
     9
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "fujian",
+     "dish": null,
+     "note": "Indigenized Fujianese baozi, introduced by Hokkien immigrants in the Spanish colonial period.",
+     "src": [
+      42
+     ]
+    }
    ]
   },
   {
@@ -863,6 +980,17 @@
     5,
     6,
     8
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "japanese",
+     "dish": null,
+     "note": "Traced to pre-war Japanese Filipinos and the kakigori class of desserts, via mongo-ya.",
+     "src": [
+      47
+     ]
+    }
    ]
   },
   {
@@ -879,6 +1007,17 @@
     5,
     8,
     9
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "spanish",
+     "dish": "flan",
+     "note": "Spanish colonial descendant of Spanish flan.",
+     "src": [
+      53
+     ]
+    }
    ]
   },
   {
@@ -1033,6 +1172,17 @@
     10,
     16,
     17
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "fujian",
+     "dish": null,
+     "note": "Originated in China; its name is the Hokkien word for soft tofu.",
+     "src": [
+      43
+     ]
+    }
    ]
   },
   {
@@ -1133,6 +1283,26 @@
     4,
     9,
     20
+   ],
+   "links": [
+    {
+     "type": "fusion",
+     "cuisine": "american",
+     "dish": null,
+     "note": "Spaghetti with Bolognese sauce introduced in the American colonial period, adapted with banana ketchup and hot dogs.",
+     "src": [
+      46
+     ]
+    },
+    {
+     "type": "fusion",
+     "cuisine": "italian",
+     "dish": null,
+     "note": "Spaghetti with Bolognese sauce introduced in the American colonial period, adapted with banana ketchup and hot dogs.",
+     "src": [
+      46
+     ]
+    }
    ]
   },
   {
@@ -1147,6 +1317,17 @@
    "src": [
     0,
     20
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "spanish",
+     "dish": null,
+     "note": "Takes its name and form from the Spanish dish arroz a la cubana.",
+     "src": [
+      52
+     ]
+    }
    ]
   },
   {
@@ -1161,6 +1342,56 @@
    "src": [
     0,
     9
+   ]
+  },
+  {
+   "id": "bistek_tagalog",
+   "name": "Bistek Tagalog",
+   "native": "Bistek",
+   "roman": null,
+   "tier": "core",
+   "category": "braise",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    37,
+    38
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "spanish",
+     "dish": null,
+     "note": "Version of Spanish bistec encebollado with soy sauce and calamansi.",
+     "src": [
+      38
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sopas",
+   "name": "Sopas",
+   "native": "Sopas",
+   "roman": null,
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    39,
+    40
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "american",
+     "dish": null,
+     "note": "Filipino version of American chicken noodle soup, introduced in the American colonial period.",
+     "src": [
+      39
+     ]
+    }
    ]
   }
  ],
@@ -1394,7 +1625,24 @@
   "https://altonbrown.com/the-filipino-pantry/",
   "https://www.yahoo.com/entertainment/stock-filipino-pantry-154955614.html",
   "https://blog.remitly.com/food/filipino-ingredient-swaps",
-  "https://www.thedailymeal.com/1331297/filipino-vinegar-you-need-pantry"
+  "https://www.thedailymeal.com/1331297/filipino-vinegar-you-need-pantry",
+  "https://en.wikipedia.org/wiki/Bistek",
+  "https://www.tastingtable.com/1900533/how-filipino-steak-bistek-tagalog-differs-usual-steak",
+  "https://en.wikipedia.org/wiki/Sopas",
+  "https://panlasangpinoy.com/pinoy-chicken-sopas/",
+  "https://en.wikipedia.org/wiki/Pancit",
+  "https://en.wikipedia.org/wiki/Siopao",
+  "https://en.wikipedia.org/wiki/Taho",
+  "https://en.wikipedia.org/wiki/Lugaw",
+  "https://en.wikipedia.org/wiki/Champorado",
+  "https://en.wikipedia.org/wiki/Filipino_spaghetti",
+  "https://en.wikipedia.org/wiki/Halo-halo",
+  "https://en.wikipedia.org/wiki/Kaldereta",
+  "https://en.wikipedia.org/wiki/Mechado",
+  "https://en.wikipedia.org/wiki/Afritada",
+  "https://en.wikipedia.org/wiki/Pochero",
+  "https://en.wikipedia.org/wiki/Arroz_a_la_cubana",
+  "https://en.wikipedia.org/wiki/Leche_flan"
  ],
  "matches": {
   "lugaw": "lugaw"
@@ -1408,6 +1656,8 @@
   "Uncertain: Siopao and siomai are Chinese-Filipino dishes now treated as Filipino street and snack food; siopao has two sources, siomai only Wikipedia.",
   "Candidate: dinengdeng, bistek Tagalog, escabeche, beef pares, siomai, ensaladang talong, igado, palitaw, camote cue, adobong pusit, sinampalukang manok, salpicao, lechon paksiw had only Wikipedia or fewer than two sources in this pass.",
   "Uncertain: Filipino sources used are mostly travel and food-media listicles plus Wikipedia lists; Kawaling Pinoy was not readable. Panlasang Pinoy pages are used where they list dishes.",
-  "Uncertain: Pantry rests on seven pantry pages (Tasting Table, Splendid Table, Tatler Asia, SBS, Alton Brown, Yahoo, Remitly, Daily Meal). Bagoong is kept as its own id rather than merged with terasi because a cook would not swap them in kare-kare or pinakbet."
+  "Uncertain: Pantry rests on seven pantry pages (Tasting Table, Splendid Table, Tatler Asia, SBS, Alton Brown, Yahoo, Remitly, Daily Meal). Bagoong is kept as its own id rather than merged with terasi because a cook would not swap them in kare-kare or pinakbet.",
+  "Scope: bistek_tagalog added in the 2026-12-15 links review (fusion or descended dish).",
+  "Scope: sopas added in the 2026-12-15 links review (fusion or descended dish)."
  ]
 }

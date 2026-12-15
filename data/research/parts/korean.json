@@ -137,6 +137,17 @@
     4,
     7,
     10
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "japanese",
+     "dish": "sushi",
+     "note": "Developed from Japanese norimaki (makizushi) introduced during Japanese colonial rule.",
+     "src": [
+      34
+     ]
+    }
    ]
   },
   {
@@ -223,6 +234,17 @@
     4,
     8,
     9
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "american",
+     "dish": null,
+     "note": "Wikipedia says the US military presence after the Korean War introduced deep-fried chicken; the modern double-fried style came in the 1970s.",
+     "src": [
+      35
+     ]
+    }
    ]
   },
   {
@@ -290,6 +312,17 @@
     4,
     7,
     8
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "northern_chinese",
+     "dish": null,
+     "note": "Sweet filled griddle cake first sold in Korea by Chinese merchants selling dough snacks in the 19th century.",
+     "src": [
+      33
+     ]
+    }
    ]
   },
   {
@@ -306,6 +339,19 @@
     2,
     4,
     7
+   ],
+   "links": [
+    {
+     "type": "fusion",
+     "cuisine": "american",
+     "dish": null,
+     "note": "Post Korean War stew built on US army base Spam, sausages and hot dogs with Korean gochujang broth.",
+     "src": [
+      28,
+      29,
+      30
+     ]
+    }
    ]
   },
   {
@@ -351,6 +397,18 @@
     0,
     7,
     20
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "northern_chinese",
+     "dish": "zhajiangmian",
+     "note": "Korean version of zhajiangmian brought by Shandong migrant workers in Incheon in the late 19th century.",
+     "src": [
+      31,
+      32
+     ]
+    }
    ]
   },
   {
@@ -782,6 +840,57 @@
     7,
     22
    ]
+  },
+  {
+   "id": "tangsuyuk",
+   "name": "Tangsuyuk",
+   "native": "탕수육",
+   "roman": "tangsuyuk",
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    24,
+    25
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "northern_chinese",
+     "dish": "guobaorou",
+     "note": "Made first by Chinese merchants in Incheon from Shandong guobaorou sweet and sour pork.",
+     "src": [
+      24
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ramyeon",
+   "name": "Korean ramyeon",
+   "native": "라면",
+   "roman": "ramyeon",
+   "tier": "core",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    26,
+    27
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "japanese",
+     "dish": "ramen",
+     "note": "Samyang's 1963 instant noodles were inspired by Japanese instant noodles, and the name is a loan from ramen.",
+     "src": [
+      26,
+      27
+     ]
+    }
+   ]
   }
  ],
  "pantry": [
@@ -966,7 +1075,19 @@
   "https://www.koreanbapsang.com/all-recipes/",
   "https://www.koreanbapsang.com/category/side-dish/",
   "https://www.koreanbapsang.com/category/dessertssweets/",
-  "https://www.koreanbapsang.com/category/stew/"
+  "https://www.koreanbapsang.com/category/stew/",
+  "https://en.wikipedia.org/wiki/Tangsuyuk",
+  "https://thisiskoreatours.com/tangsuyuk-china-korea/",
+  "https://www.koreaherald.com/article/10872698",
+  "https://asianews.network/ramen-ramyun-or-ramyeon-stories-behind-the-popular-instant-noodles/",
+  "https://en.wikipedia.org/wiki/Budae-jjigae",
+  "https://www.csmonitor.com/World/Global-News/2011/1109/US-troops-brought-South-Korea-democracy-hot-dogs-and-Spam",
+  "https://www.foodrepublic.com/1807877/budae-jjigae-army-base-stew-korean/",
+  "https://en.wikipedia.org/wiki/Jajangmyeon",
+  "https://www.koreajoongangdaily.com/lifestyle/celebrating-100-years-of-jajangmyeon/11278308",
+  "https://en.wikipedia.org/wiki/Hotteok",
+  "https://en.wikipedia.org/wiki/Gimbap",
+  "https://en.wikipedia.org/wiki/Korean_fried_chicken"
  ],
  "matches": {
   "sundubu_jjigae": "sundubu_jjigae",
@@ -990,6 +1111,8 @@
   "Candidate: kongguksu, chueotang, gopchang, tangsuyuk, kimchijeon, yaksik, jatjuk, danpatjuk, jangjorim, myeolchi bokkeum, daegutang, manduguk, wanjajeon, gyeongdan, hwajeon, dasik, yakgwa, dotori-muk, baechu doenjangguk, jjimdak, dakgomtang, kimchi jjim, kongbiji jjigae, gilgeori toast, eomuk bokkeum each had only one source read (Joy of Korean, Korean Bapsang or Chef's Pencil).",
   "Scope: gyeran-ppang (egg bread) and bungeoppang were left out as oven-baked; sikhye, dalgona coffee and omija tea are drinks. Dalgona candy (pulled sugar) is an unbaked street sweet and is kept.",
   "Scope: web search was unavailable in this pass and Maangchi, Masterclass and Eat This returned 403, so Korean Bapsang category pages and the already-read list pages were the second sources. A third pass with TasteAtlas-type sources could add the candidates above.",
-  "Scope: pantry second pass added only Korean fish sauce (aekjeot; Tasting Table and Kimchimari). guk ganjang, ssamjang and chunjang each had one source (Kimchimari or Tasting Table) and stay out; guk ganjang and chunjang already exist as game ids if a later pass finds a second source."
+  "Scope: pantry second pass added only Korean fish sauce (aekjeot; Tasting Table and Kimchimari). guk ganjang, ssamjang and chunjang each had one source (Kimchimari or Tasting Table) and stay out; guk ganjang and chunjang already exist as game ids if a later pass finds a second source.",
+  "Scope: tangsuyuk added in the 2026-12-15 links review (fusion or descended dish).",
+  "Scope: ramyeon added in the 2026-12-15 links review (fusion or descended dish)."
  ]
 }

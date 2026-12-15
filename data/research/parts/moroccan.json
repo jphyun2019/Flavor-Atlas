@@ -367,6 +367,15 @@
     0,
     3,
     8
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "west_african",
+     "dish": "brochettes_west_african",
+     "note": "West African street brochettes differ from Moroccan.",
+     "src": []
+    }
    ]
   },
   {

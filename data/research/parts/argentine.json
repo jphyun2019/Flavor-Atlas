@@ -75,6 +75,17 @@
     0,
     1,
     2
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "italian",
+     "dish": "cotoletta_alla_milanese",
+     "note": "Widely believed to derive from cotoletta alla milanese, brought by Italian immigrants from Lombardy.",
+     "src": [
+      31
+     ]
+    }
    ]
   },
   {
@@ -90,6 +101,17 @@
     3,
     6,
     7
+   ],
+   "links": [
+    {
+     "type": "fusion",
+     "cuisine": "italian",
+     "dish": null,
+     "note": "Milanesa topped with tomato sauce, ham and cheese, created in Buenos Aires, not Naples.",
+     "src": [
+      31
+     ]
+    }
    ]
   },
   {
@@ -165,6 +187,15 @@
     0,
     1,
     3
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "spanish",
+     "dish": "puchero_spanish",
+     "note": "Argentine puchero uses different cuts and vegetables.",
+     "src": []
+    }
    ]
   },
   {
@@ -225,6 +256,17 @@
     0,
     1,
     9
+   ],
+   "links": [
+    {
+     "type": "fusion",
+     "cuisine": "italian",
+     "dish": "ravioli",
+     "note": "Large round stuffed pasta created in Mar del Plata by Italian immigrants, a local variant of Italian ravioli capresi.",
+     "src": [
+      32
+     ]
+    }
    ]
   },
   {
@@ -240,6 +282,17 @@
     0,
     3,
     13
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "italian",
+     "dish": null,
+     "note": "Argentine and Uruguayan version of Italian cannelloni, served baked with sauce.",
+     "src": [
+      34
+     ]
+    }
    ]
   },
   {
@@ -300,6 +353,17 @@
     1,
     12,
     15
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "russian",
+     "dish": "olivier_salad",
+     "note": "Argentine version of the Olivier (Russian) salad.",
+     "src": [
+      33
+     ]
+    }
    ]
   },
   {
@@ -388,6 +452,15 @@
     3,
     13,
     18
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "spanish",
+     "dish": "morcilla",
+     "note": "Argentine morcilla is softer and sweeter.",
+     "src": []
+    }
    ]
   },
   {
@@ -689,7 +762,7 @@
    ]
   },
   {
-   "id": "flan_argentine",
+   "id": "flan",
    "name": "Flan mixto (flan with dulce de leche)",
    "native": "Flan mixto",
    "roman": null,
@@ -701,6 +774,34 @@
     1,
     9,
     17
+   ],
+   "shared": true
+  },
+  {
+   "id": "fugazzeta",
+   "name": "Fugazzeta",
+   "native": "Fugazzeta",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    28,
+    29,
+    30
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "italian",
+     "dish": null,
+     "note": "Cheese-stuffed Argentine pizza that grew out of fugazza, from Genoese fugassa focaccia, made by Italian immigrants.",
+     "src": [
+      28,
+      35
+     ]
+    }
    ]
   }
  ],
@@ -932,7 +1033,15 @@
   "https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-chile",
   "https://matadornetwork.com/read/traditional-chilean-dishes",
   "https://www.chefspencil.com/25-most-popular-dishes-in-chile-with-photos/",
-  "https://www.chile.travel/en/blog-en-2/chilean-food-day-5-dishes-of-our-nations-gastronomy-you-must-try/"
+  "https://www.chile.travel/en/blog-en-2/chilean-food-day-5-dishes-of-our-nations-gastronomy-you-must-try/",
+  "https://www.foodrepublic.com/1629779/argentinian-fugazzeta-pizza-explained",
+  "https://www.tastingtable.com/1196466/the-south-america-pizza-that-comes-smothered-in-sweet-onions",
+  "https://en.wikipedia.org/wiki/Argentine_pizza",
+  "https://en.wikipedia.org/wiki/Milanesa",
+  "https://en.wikipedia.org/wiki/Sorrentinos",
+  "https://en.wikipedia.org/wiki/Russian_salad",
+  "https://en.wikipedia.org/wiki/Cannelloni",
+  "https://en.wikipedia.org/wiki/Fugazza"
  ],
  "matches": {},
  "notes": [
@@ -943,6 +1052,7 @@
   "Uncertain: Pastel de jaiba and pastel de choclo are oven casseroles, not pastry, so they are kept. Humita covers the Argentine, Chilean and Andean corn dish and is listed here only.",
   "Candidate: Mote con huesillo (thick but a drink), payagua mascada, bori bori, chupe de locos, pantruca, yopara, arrollado huaso, bondiola sandwich, vitel tone; each had fewer than two independent sources or is a drink.",
   "Uncertain: Pebre and chimichurri are sauces, listed under pantry and not as dishes.",
-  "Scope: re-added at merge after Jonny clarified that the baking rule covers only baked goods such as breads, pastries, cakes and cookies, not oven-cooked puddings, custards or casseroles. Added: flan_argentine."
+  "Scope: re-added at merge after Jonny clarified that the baking rule covers only baked goods such as breads, pastries, cakes and cookies, not oven-cooked puddings, custards or casseroles. Added: flan_argentine.",
+  "Scope: fugazzeta added in the 2026-12-15 links review (fusion or descended dish)."
  ]
 }

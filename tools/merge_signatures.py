@@ -88,7 +88,7 @@ def main():
     existing_ing = {i['id']: i for i in D['ingredients']}
     errors, warns = [], []
     merged_c, ing_seen = {}, defaultdict(list)  # ing id -> [(cuisine, entry)]
-    dish_owner = {}
+    dish_owner, shared_flag, shared_in = {}, {}, defaultdict(list)
     parts = {}
     for path in sorted(glob.glob(os.path.join(ROOT, 'data/research/parts/*.json'))):
         R = json.load(open(path))  # raises on invalid JSON
@@ -120,9 +120,13 @@ def main():
             if len(pubs) < 2:
                 errors.append(f'{cid}: {kind} {x.get("id")} has {len(pubs)} publisher(s) {sorted(pubs)}')
         for d in dishes:
-            if d['id'] in dish_owner:
+            if d['id'] in dish_owner and not (d.get('shared') and shared_flag.get(d['id'])):
                 errors.append(f'dish id {d["id"]} in both {dish_owner[d["id"]]} and {cid}')
-            dish_owner[d['id']] = cid
+            if d['id'] in dish_owner and d.get('shared') != shared_flag.get(d['id']):
+                errors.append(f'shared dish {d["id"]} must be marked shared in every cuisine')
+            dish_owner.setdefault(d['id'], cid)
+            shared_flag[d['id']] = bool(d.get('shared'))
+            shared_in[d['id']].append(cid)
             if d.get('category') not in CATEGORIES:
                 errors.append(f'{cid}: dish {d["id"]} bad category {d.get("category")}')
             if d.get('tier') not in ('core', 'extended'):
@@ -132,6 +136,19 @@ def main():
             if not re.fullmatch(r'[a-z0-9_]+', d['id']):
                 errors.append(f'{cid}: dish id not snake_case: {d["id"]}')
             chk_src('dish', d)
+            for l in d.get('links', []):
+                if l.get('type') not in ('fusion', 'descends', 'version'):
+                    errors.append(f'{cid}: dish {d["id"]} link has bad type {l.get("type")}')
+                if l.get('cuisine') is None:
+                    if not l.get('origin'):
+                        errors.append(f'{cid}: dish {d["id"]} link has neither cuisine nor origin')
+                elif l['cuisine'] not in cuisines or l['cuisine'] == cid:
+                    errors.append(f'{cid}: dish {d["id"]} link to bad cuisine {l["cuisine"]}')
+                bad = [i for i in l.get('src', []) if not isinstance(i, int) or i >= len(srcs)]
+                if bad:
+                    errors.append(f'{cid}: dish {d["id"]} link src out of range {bad}')
+                if l.get('type') != 'version' and not l.get('src'):
+                    warns.append(f'{cid}: {l["type"]} link on {d["id"]} has no source')
             if d.get('category') == 'drink':
                 warns.append(f'{cid}: drink {d["id"]} (allowed only if thick and food-like)')
             for k in ('home', 'weak', 'infeasible'):
@@ -188,6 +205,17 @@ def main():
             'nativeBy': {c: p.get('native') for c, p in uses if p.get('native')},
             'cuisines': [c for c, _ in uses],
         })
+    # links that name a dish must name one in that cuisine; shared dishes list every cuisine
+    for cid, e in merged_c.items():
+        for d in e['dishes']:
+            for l in d.get('links', []):
+                if l.get('dish') and cid and l.get('cuisine') and l['cuisine'] in merged_c and \
+                        l['dish'] not in {x['id'] for x in merged_c[l['cuisine']]['dishes']}:
+                    errors.append(f'{cid}: dish {d["id"]} links to {l["dish"]}, not in {l["cuisine"]}')
+            if d.get('shared'):
+                d['cuisines'] = shared_in[d['id']]
+                if len(d['cuisines']) < 2:
+                    errors.append(f'{cid}: dish {d["id"]} marked shared but listed in one cuisine')
     ing_ids = {i['id'] for i in ingredients}
     for cid, e in merged_c.items():
         for p in e['pantry']:

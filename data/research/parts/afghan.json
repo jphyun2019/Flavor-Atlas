@@ -16,6 +16,29 @@
     1,
     2,
     3
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "central_asian",
+     "dish": "plov",
+     "note": "Pilaf with a caramelized-sugar rice, carrots and raisins, versus fried-rice plov.",
+     "src": []
+    },
+    {
+     "type": "version",
+     "cuisine": "xinjiang",
+     "dish": "polo_xinjiang",
+     "note": "Distinct regional rice pilafs.",
+     "src": []
+    },
+    {
+     "type": "version",
+     "cuisine": "east_african",
+     "dish": "pilau_swahili",
+     "note": "Distinct regional rice pilafs.",
+     "src": []
+    }
    ]
   },
   {
@@ -48,6 +71,22 @@
     1,
     2,
     3
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "central_asian",
+     "dish": "manty",
+     "note": "Smaller steamed dumpling topped with yogurt and a meat or lentil sauce.",
+     "src": []
+    },
+    {
+     "type": "version",
+     "cuisine": "turkish",
+     "dish": "manti",
+     "note": "Different sizes, sauces and folds.",
+     "src": []
+    }
    ]
   },
   {
@@ -189,6 +228,15 @@
     3,
     4,
     10
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "egyptian",
+     "dish": "kofta_egyptian",
+     "note": "Afghan kofta curry and Egyptian grilled kofta are different dishes of one family.",
+     "src": []
+    }
    ]
   },
   {
@@ -207,7 +255,7 @@
    ]
   },
   {
-   "id": "sheer_khurma_afghan",
+   "id": "sheer_khurma",
    "name": "Sheer khurma",
    "native": "شیر خرما",
    "roman": "shīr khormā",
@@ -220,7 +268,8 @@
     1,
     2,
     3
-   ]
+   ],
+   "shared": true
   },
   {
    "id": "gosh_e_fil",
@@ -243,21 +292,6 @@
    "name": "Sheer yakh",
    "native": "شیر یخ",
    "roman": "shīr yakh",
-   "tier": "extended",
-   "category": "dessert",
-   "rarity": "rare",
-   "abroad": false,
-   "src": [
-    1,
-    2,
-    3
-   ]
-  },
-  {
-   "id": "jalebi_afghan",
-   "name": "Jalebi",
-   "native": "جلیبی",
-   "roman": "jalībī",
    "tier": "extended",
    "category": "dessert",
    "rarity": "rare",

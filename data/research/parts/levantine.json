@@ -32,6 +32,15 @@
     2,
     3,
     4
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "egyptian",
+     "dish": "taameya",
+     "note": "Taameya is made with fava beans.",
+     "src": []
+    }
    ]
   },
   {
@@ -188,6 +197,22 @@
     1,
     4,
     5
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "greek",
+     "dish": "dolmades_greek",
+     "note": "Stuffed vine leaves, versions of the dolma family.",
+     "src": []
+    },
+    {
+     "type": "version",
+     "cuisine": "turkish",
+     "dish": "yaprak_sarma",
+     "note": "Stuffed vine leaves, versions of the dolma family.",
+     "src": []
+    }
    ]
   },
   {
@@ -251,6 +276,15 @@
     2,
     3,
     4
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "egyptian",
+     "dish": "fattah",
+     "note": "Levantine fatteh layers toasted bread with chickpeas and yogurt; Egyptian fattah uses rice, broth and garlic-vinegar sauce.",
+     "src": []
+    }
    ]
   },
   {
@@ -377,6 +411,15 @@
     0,
     11,
     13
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "egyptian",
+     "dish": "molokhia",
+     "note": "Levantine mulukhiyah is cooked with whole or cut leaves, chicken and coriander-garlic, versus the finely chopped Egyptian soup.",
+     "src": []
+    }
    ]
   },
   {
@@ -405,22 +448,6 @@
    "src": [
     13,
     14
-   ]
-  },
-  {
-   "id": "ful_medames_levantine",
-   "name": "Ful mudammas",
-   "native": "فول مدمس",
-   "roman": "fūl mudammas",
-   "tier": "extended",
-   "category": "side",
-   "rarity": "common",
-   "abroad": false,
-   "src": [
-    2,
-    5,
-    7,
-    11
    ]
   },
   {
@@ -497,6 +524,17 @@
     18,
     19,
     20
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "moroccan",
+     "dish": null,
+     "note": "Maghrebi egg-and-tomato dish brought to Israel by North African Jewish migrants in the 1950s; not previously part of Levantine cooking.",
+     "src": [
+      37
+     ]
+    }
    ]
   },
   {
@@ -542,6 +580,17 @@
    "src": [
     20,
     22
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "arabian",
+     "dish": null,
+     "note": "Yemenite Jewish laminated pan bread (same dough as jachnun) brought to Israel by Yemenite Jews.",
+     "src": [
+      38
+     ]
+    }
    ]
   },
   {
@@ -658,7 +707,7 @@
    ]
   },
   {
-   "id": "atayef_levantine",
+   "id": "atayef",
    "name": "Atayef",
    "native": "قطايف",
    "roman": "qaṭāʾif",
@@ -670,10 +719,11 @@
     3,
     4,
     13
-   ]
+   ],
+   "shared": true
   },
   {
-   "id": "sahlab",
+   "id": "salep",
    "name": "Sahlab",
    "native": "سحلب",
    "roman": "saḥlab",
@@ -684,7 +734,8 @@
    "src": [
     20,
     16
-   ]
+   ],
+   "shared": true
   },
   {
    "id": "masgouf",
@@ -716,6 +767,36 @@
     6,
     29,
     30
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "central_asian",
+     "dish": "dolma_central_asian",
+     "note": "Georgian tolma, Persian dolmeh and Iraqi dolma differ in filling and sauce; Turkish is the home.",
+     "src": []
+    },
+    {
+     "type": "version",
+     "cuisine": "georgian",
+     "dish": "dolma_georgian",
+     "note": "Georgian tolma, Persian dolmeh and Iraqi dolma differ in filling and sauce; Turkish is the home.",
+     "src": []
+    },
+    {
+     "type": "version",
+     "cuisine": "persian",
+     "dish": "dolma_persian",
+     "note": "Georgian tolma, Persian dolmeh and Iraqi dolma differ in filling and sauce; Turkish is the home.",
+     "src": []
+    },
+    {
+     "type": "version",
+     "cuisine": "turkish",
+     "dish": "dolma",
+     "note": "Georgian tolma, Persian dolmeh and Iraqi dolma differ in filling and sauce; Turkish is the home.",
+     "src": []
+    }
    ]
   },
   {
@@ -818,6 +899,33 @@
    "src": [
     30,
     33
+   ]
+  },
+  {
+   "id": "schnitzel_israeli",
+   "name": "Israeli schnitzel",
+   "native": "שניצל",
+   "roman": "shnitsel",
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    34,
+    35,
+    36
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "german_austrian",
+     "dish": "wiener_schnitzel",
+     "note": "Breaded chicken or turkey cutlet adapted from Wiener schnitzel by Central European immigrants.",
+     "src": [
+      35,
+      36
+     ]
+    }
    ]
   }
  ],
@@ -1176,7 +1284,12 @@
   "https://travelfoodatlas.com/iraqi-food",
   "https://www.lacademie.com/iraqi-foods/",
   "https://www.sbs.com.au/food/article/about-iraqi-food/x5wlj9a2k",
-  "https://en.wikipedia.org/wiki/Iraqi_cuisine"
+  "https://en.wikipedia.org/wiki/Iraqi_cuisine",
+  "https://en.wikipedia.org/wiki/Schnitzel",
+  "https://www.myjewishlearning.com/the-nosher/how-schnitzel-became-an-israeli-staple/",
+  "https://jta.org/?p=1695550",
+  "https://en.wikipedia.org/wiki/Shakshouka",
+  "https://en.wikipedia.org/wiki/Malawach"
  ],
  "matches": {},
  "notes": [
@@ -1192,6 +1305,7 @@
   "Uncertain: the native Arabic and Hebrew spellings and the romanizations were written from general knowledge, not verified on each source page.",
   "Uncertain: musakhan is served on taboon bread, which is baked; it is kept because the dish is a roast chicken and onion dish, with the bread as the base.",
   "Candidate: kibbeh labanieh (one publisher), yalanji, kishk soup, ashta, znoud el sit, hindbeh, samke harra, rishta, farrouj meshwi, halloumi, galayet bandora, sumagiyyeh and hummus bil lahme appeared on only one publisher or only in passing.",
-  "Candidate: bamia (okra stew) appears for Levantine cooks too, but the Egyptian helper holds bamia; it was not listed here. Lentil soup (shorbat adas) had no solid second publisher."
+  "Candidate: bamia (okra stew) appears for Levantine cooks too, but the Egyptian helper holds bamia; it was not listed here. Lentil soup (shorbat adas) had no solid second publisher.",
+  "Scope: schnitzel_israeli added in the 2026-12-15 links review (fusion or descended dish)."
  ]
 }
