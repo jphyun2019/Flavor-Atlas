@@ -23,7 +23,7 @@ D.cuisines.forEach(c=>{
 
 function layoutHubs(){
  hubs.forEach(H=>{const c=H.c,nD=D.dishes.filter(d=>d.cuisine===c.id).length;
-  H.sd=GEO.seeds[c.id];[H.ax,H.ay]=H.sd[0];H.IR=nD?40*Math.sqrt(nD+.6)+30:36+(c.size||2)*8;
+  H.sd=GEO.seeds[c.id];[H.ax,H.ay]=H.sd[0];H.IR=nD?40*Math.sqrt(nD+.6)+30:36+(c.size||2)*13;
   H.x=H.ax;H.y=H.ay;H.vx=H.vy=0});
  hubs.forEach(H=>{H.ax=H.x;H.ay=H.y});
 }

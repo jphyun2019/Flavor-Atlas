@@ -17,7 +17,7 @@ new sprites, but it never controls points. See PLAN.md for the roadmap and curre
 
 | Path | What it is |
 |---|---|
-| `data/cuisine_data.json` | Regions, 67 cuisines (names, native names, size 1 to 5, seed lat/lon), 68 ingredients, Jonny's 35 dishes |
+| `data/cuisine_data.json` | Regions, 67 cuisines (names, native names, size 1 to 3, seed lat/lon), 67 ingredients, Jonny's 35 dishes |
 | `geo/` | Node scripts: Patterson projection, territories (country, province and state to cuisine), climate zones, lakes, rasterization |
 | `tools/sprites.py` | Tree, shrub, rock and floating-object sprites (leaf-clump canopies, 3 to 4 variants each) -> `build/props.png` |
 | `tools/paint_map.py` | Paints the whole map at art-pixel resolution -> `dist/terrain.png`, `dist/info.png`, `build/art.json` |

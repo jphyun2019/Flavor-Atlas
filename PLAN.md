@@ -6,7 +6,7 @@ Last updated 2026-12-15. Work top to bottom; stop after each step for Jonny's re
 
 | Done | Item |
 |---|---|
-| Yes | Dataset: 67 cuisines, 68 tracked ingredients, Jonny's 35 dishes with counts |
+| Yes | Dataset: 67 cuisines, 67 tracked ingredients, Jonny's 35 dishes with counts |
 | Yes | Map: Patterson projection, territories on real borders, 37 big lakes, painted pixel-art terrain at FS 1.7 |
 | Yes | Art: leaf-clump trees with variants, cliffs and beaches at water level, sea life, birds, butterflies |
 | Yes | UI: region focus with eased flights, draggable dishes that drift to an even spread, centred banners, regions dropdown |
