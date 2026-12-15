@@ -45,7 +45,7 @@ function computeTD(){TW=Math.ceil(FW/TG);TH=Math.ceil(FH/TG);const own=new Int16
 const tdAt=(x,y)=>{if(!TD)return 99;const i=Math.floor(x/FS/TG),j=Math.floor(y/FS/TG);return i<0||j<0||i>=TW||j>=TH?0:TD[j*TW+i]*TG*FS};
 function drift(){if(!TD)return;
  for(const H of hubs){if(!H.disc)continue;const R0=H.R0,M=H.margin;
-  const bOn=V.S>=BANNER_S,bhw=bOn?Math.min(R0,(H.bpx||60)/V.S):0,bt=bOn?Math.min(R0*.5,16/V.S):0,bb=bOn?Math.min(R0*.6,(H.disc&&H.c.native?36:16)/V.S):0;
+  const bOn=V.S>=BANNER_S,bhw=bOn?Math.min(R0,(H.bpx||60)/V.S):0,bt=bOn?Math.min(R0*.9,(H.btp||16)/V.S):0,bb=bOn?Math.min(R0*.6,(H.bbp||16)/V.S):0;
   for(const o of H.dishes){if(o.held||!o.off)continue;const sx=H.x+o.off[0],sy=H.y+o.off[1]+14;let fx=0,fy=0;
    for(const q of H.dishes){if(q===o||!q.off)continue;const dx=sx-(H.x+q.off[0]),dy=(sy-(H.y+q.off[1]+14))/.8,d=Math.hypot(dx,dy)||.01;if(d<R0){const k=(R0-d)/R0;fx+=dx/d*k;fy+=dy/d*k}}
    const t=tdAt(sx,sy);if(t<M){const g=TG*FS,gx=tdAt(sx+g,sy)-tdAt(sx-g,sy),gy=tdAt(sx,sy+g)-tdAt(sx,sy-g),gl=Math.hypot(gx,gy)||1,k=(M-t)/M*1.6;fx+=gx/gl*k;fy+=gy/gl*k}

@@ -12,7 +12,7 @@ if(AR.pb){const b=Uint8Array.from(atob(AR.pb),c=>c.charCodeAt(0)),u=new Uint16Ar
 const FS=AR.FS,FW=AR.W,FH=AR.H,WW=GEO.WW,WH=GEO.WH;
 const MODE='earth';
 const byReg={};D.cuisines.forEach(c=>(byReg[c.region]??=[]).push(c));
-const hubs=[],HB={};
+const hubs:any[]=[],HB={};
 D.cuisines.forEach(c=>{
  const L=byReg[c.region],i=L.indexOf(c),n=L.length;
  const h=Math.round((REG[c.region].hue+(n>1?(i/(n-1)-.5)*44:0)+360)%360),lv=[0,5,-4,3,-2][i%5];
@@ -40,12 +40,7 @@ function layoutDishes(){hubs.forEach(H=>{
 })}
 hubs.forEach(H=>{H.rt=hslRgb(REG[H.c.region].hue,55,58)});
 const discN=hubs.filter(H=>H.disc).length;
-$('#sDisc').textContent=discN;$('#sTot').textContent=hubs.length;$('#discBar').style.width=(discN/hubs.length*100)+'%';
-$('#sDish').textContent=dishes.length;$('#sStap').textContent=dishes.filter(o=>o.n>=3).length;
-$('#sIng').textContent=new Set(dishes.flatMap(o=>o.d.flavors)).size;
-const GS=currentState(),LV=GS.level;
+const GS=currentState();
 hubs.forEach(H=>{H.cs=GS.cuisines[H.id]||{points:0,staples:0,dishes:0,stars:0}});
-$('#sStap').textContent=Object.values(GS.dishes).filter(d=>d.staple).length;$('#sRank').textContent=LV.rank;$('#sLvl').textContent=LV.level;
-$('#xpBar').style.width=(LV.next?LV.into/LV.next*100:100)+'%';$('#sXp').textContent=LV.next?`${LV.into}/${LV.next}`:'max';
 
 export { AR, GEO, FS, FW, FH, WW, WH, MODE, byReg, hubs, HB, layoutHubs, DB, dishes, layoutDishes, discN };
