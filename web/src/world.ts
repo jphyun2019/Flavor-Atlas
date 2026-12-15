@@ -45,7 +45,7 @@ $('#sDish').textContent=dishes.length;$('#sStap').textContent=dishes.filter(o=>o
 $('#sIng').textContent=new Set(dishes.flatMap(o=>o.d.flavors)).size;
 const GS=currentState(),LV=GS.level;
 hubs.forEach(H=>{H.cs=GS.cuisines[H.id]||{points:0,staples:0,dishes:0,stars:0}});
-$('#sRank').textContent=LV.rank;$('#sLvl').textContent=LV.level;
+$('#sStap').textContent=Object.values(GS.dishes).filter(d=>d.staple).length;$('#sRank').textContent=LV.rank;$('#sLvl').textContent=LV.level;
 $('#xpBar').style.width=(LV.next?LV.into/LV.next*100:100)+'%';$('#sXp').textContent=LV.next?`${LV.into}/${LV.next}`:'max';
 
 export { AR, GEO, FS, FW, FH, WW, WH, MODE, byReg, hubs, HB, layoutHubs, DB, dishes, layoutDishes, discN };
