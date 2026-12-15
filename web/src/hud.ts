@@ -6,9 +6,8 @@ import { dishes, hubs as hubs_ } from './world';
 import { boxOf, fly, viewFor } from './view';
 import { currentState } from './game/fromData';
 import { clearLabels } from './landmark';
-import {
-  asEl, basketIcon, bookIcon, canvas, cardIcon, compassIcon, potIcon, scrollIcon,
-} from './pix';
+import { RED, asEl, canvas, disc, discShadow, outlinedText, put } from './pix';
+import { K, installKit, iBasket, iBook, iCoin, iJar, iLetter, iMap, iPot, iScroll, slotCanvas } from './kit';
 
 // sprites.ts and world.ts are still untyped; give their exports the shapes used here.
 const DSPR = DSPR_ as Record<string, HTMLCanvasElement>;
@@ -28,30 +27,6 @@ export function toast(msg: string): void {
   toastTimer = window.setTimeout(() => (t.hidden = true), 2600);
 }
 
-/* ---------- smooth canvases at device resolution ---------- */
-function hiCanvas(w: number, h: number): { cv: HTMLCanvasElement; c: CanvasRenderingContext2D } {
-  const dpr = Math.max(1, Math.min(3, window.devicePixelRatio || 1)), cv = document.createElement('canvas');
-  cv.width = Math.round(w * dpr);
-  cv.height = Math.round(h * dpr);
-  cv.style.width = w + 'px';
-  cv.style.height = h + 'px';
-  const c = cv.getContext('2d')!;
-  c.scale(dpr, dpr);
-  return { cv, c };
-}
-
-/** A gold coin, drawn smooth. */
-function coinIcon(size = 22): HTMLCanvasElement {
-  const { cv, c } = hiCanvas(size, size), r = size / 2 - 1, x = size / 2, y = size / 2;
-  const g = c.createLinearGradient(0, 0, size, size);
-  g.addColorStop(0, '#fff0a6'); g.addColorStop(0.5, '#f0b232'); g.addColorStop(1, '#a8700f');
-  c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fillStyle = g; c.fill();
-  c.lineWidth = 1.5; c.strokeStyle = '#5a3a0c'; c.stroke();
-  c.beginPath(); c.arc(x, y, r * 0.62, 0, Math.PI * 2); c.strokeStyle = 'rgba(122,78,10,.75)'; c.lineWidth = 1.2; c.stroke();
-  c.fillStyle = '#a8700f'; c.fillRect(x - 1, y - r * 0.35, 2, r * 0.7);
-  return cv;
-}
-
 /* ---------- profile: chosen icon in a circle, XP as a ring, level in a badge ---------- */
 const ICON_KEY = 'fa.icon';
 const cooked = dishes.filter((o: { n: number }) => o.n > 0);
@@ -63,40 +38,30 @@ function chosenIcon(): string {
 }
 
 function drawAvatar(): void {
-  const S = 84, cx = 42, cy = 42, R = 38, frac = LV.next ? LV.into / LV.next : 1;
-  const { cv, c } = hiCanvas(S + 8, S + 8);
-  c.fillStyle = 'rgba(40,22,8,.3)';
-  c.beginPath(); c.arc(cx + 2, cy + 3, R, 0, Math.PI * 2); c.fill();
-  // wood frame
-  const wood = c.createLinearGradient(0, 0, S, S);
-  wood.addColorStop(0, '#e2a868'); wood.addColorStop(0.5, '#b4702f'); wood.addColorStop(1, '#7a4219');
-  c.beginPath(); c.arc(cx, cy, R, 0, Math.PI * 2); c.fillStyle = wood; c.fill();
-  c.lineWidth = 2; c.strokeStyle = '#4a2810'; c.stroke();
-  // XP track and fill
-  c.lineCap = 'round';
-  c.lineWidth = 5; c.strokeStyle = '#5a3418';
-  c.beginPath(); c.arc(cx, cy, R - 6, 0, Math.PI * 2); c.stroke();
-  if (frac > 0) {
-    c.strokeStyle = '#ffd23a';
-    c.beginPath(); c.arc(cx, cy, R - 6, -Math.PI / 2, -Math.PI / 2 + Math.max(0.08, frac) * Math.PI * 2); c.stroke();
-  }
-  // inner disc and the chosen dish
-  const ri = R - 10, g = c.createRadialGradient(cx - 8, cy - 10, 4, cx, cy, ri);
-  g.addColorStop(0, '#fff6df'); g.addColorStop(1, '#e8cf9c');
-  c.beginPath(); c.arc(cx, cy, ri, 0, Math.PI * 2); c.fillStyle = g; c.fill();
-  c.lineWidth = 2; c.strokeStyle = '#7a4219'; c.stroke();
-  c.imageSmoothingEnabled = false;
-  c.drawImage(DSPR[chosenIcon()], cx - 24, cy - 25, 48, 48);
-  // level badge
-  const bx = cx + 27, by = cy + 27;
-  c.beginPath(); c.arc(bx, by, 13, 0, Math.PI * 2);
-  const rb = c.createLinearGradient(bx - 13, by - 13, bx + 13, by + 13);
-  rb.addColorStop(0, '#e9766e'); rb.addColorStop(1, '#9e2630');
-  c.fillStyle = rb; c.fill(); c.lineWidth = 2; c.strokeStyle = '#4a1414'; c.stroke();
-  c.font = 'bold 12px Galmuri11'; c.textAlign = 'center'; c.textBaseline = 'middle';
-  c.lineWidth = 3; c.strokeStyle = '#4a1414'; c.lineJoin = 'round';
-  c.strokeText(String(LV.level), bx, by + 1); c.fillStyle = '#fff'; c.fillText(String(LV.level), bx, by + 1);
-  $('#avatar').replaceChildren(cv);
+  // a wood ring with the XP filling it in gold, the chosen dish inside, the level in a red badge
+  const R = 22, cx = 24, cy = 24, frac = LV.next ? LV.into / LV.next : 1, seg = 36, lit = Math.round(frac * seg);
+  const { cv, c } = canvas(50, 50);
+  discShadow(c, cx, cy, R);
+  for (let y = -R; y < R; y++)
+    for (let x = -R; x < R; x++) {
+      const d = Math.hypot(x + 0.5, y + 0.5);
+      if (d > R) continue;
+      const a = (Math.atan2(x + 0.5, -(y + 0.5)) + Math.PI * 2) % (Math.PI * 2), si = Math.floor((a / (Math.PI * 2)) * seg);
+      let col: string | null = null;
+      if (d > R - 1.2) col = K.out;
+      else if (d > R - 2.2) col = x + y < 0 ? K.woodH : K.woodD;
+      else if (d > R - 5.2) col = si < lit ? (d > R - 3.4 ? K.goldL : K.gold) : d > R - 3.4 ? K.wood : K.woodD;
+      else if (d > R - 6.2) col = K.out;
+      if (col) put(c, cx + x, cy + y, col);
+    }
+  disc(c, cx, cy, R - 6, { k: K.out, d: K.paperS, m: K.paper, l: K.paperL, h: '#fff8e0' });
+  c.drawImage(DSPR[chosenIcon()], cx - 12, cy - 13);
+  const bx = cx + 16, by = cy + 16;
+  discShadow(c, bx, by, 8);
+  disc(c, bx, by, 8, RED);
+  const t = outlinedText(String(LV.level), '8px Galmuri7', '#ffffff', '#3a1010');
+  c.drawImage(t, bx - Math.floor(t.width / 2), by - Math.floor(t.height / 2));
+  $('#avatar').replaceChildren(asEl(cv));
 }
 
 function buildPicker(): void {
@@ -129,7 +94,7 @@ const PREVIEW = [
 function buildQuests(): void {
   const done = PREVIEW.filter(q => q.n >= q.of).length;
   $('#questN').textContent = `${done}/${PREVIEW.length}`;
-  $('#questIcon').replaceChildren(asEl(scrollIcon(), '', 1));
+  $('#questIcon').replaceChildren(asEl(iScroll()));
   const month = new Date().toLocaleString('en-US', { month: 'long' });
   const list = $('#questList');
   list.innerHTML = `<h3>${esc(month)} quests <small>preview</small></h3>` + PREVIEW.map(q =>
@@ -171,18 +136,13 @@ function only(sel: string | null): void {
   if (sel) $(sel).hidden = !$(sel).hidden;
 }
 const ITEMS: DockItem[] = [
-  { key: 'E', label: 'Log a cook', icon: potIcon, act: () => toast('Logging cooks arrives in Phase 2.'), main: true },
-  { key: '1', label: 'Quests', icon: scrollIcon, act: () => $('#questChip').click() },
-  { key: '2', label: 'Recipes', icon: bookIcon, act: () => openSheet() },
-  { key: '3', label: 'Pantry', icon: () => {
-    const { cv, c } = canvas(24, 24);
-    const ing = D.ingredients.find((i: { id: string }) => i.id === 'gochujang') ?? D.ingredients[0];
-    c.drawImage(ISPR[ing.id], 0, 0);
-    return cv;
-  }, act: () => toast('The pantry arrives in Phase 4.') },
-  { key: '4', label: 'Travel', icon: compassIcon, act: () => only('#travel') },
-  { key: '5', label: 'Share', icon: cardIcon, act: () => toast('Share cards arrive in Phase 8.') },
-  { key: '6', label: 'Market', icon: basketIcon, act: () => toast('The market opens with gold in Phase 6.') },
+  { key: 'E', label: 'Log a cook', icon: iPot, act: () => toast('Logging cooks arrives in Phase 2.'), main: true },
+  { key: '1', label: 'Quests', icon: iScroll, act: () => $('#questChip').click() },
+  { key: '2', label: 'Recipes', icon: iBook, act: () => openSheet() },
+  { key: '3', label: 'Pantry', icon: iJar, act: () => toast('The pantry arrives in Phase 4.') },
+  { key: '4', label: 'Travel', icon: iMap, act: () => only('#travel') },
+  { key: '5', label: 'Share', icon: iLetter, act: () => toast('Share cards arrive in Phase 8.') },
+  { key: '6', label: 'Market', icon: iBasket, act: () => toast('The market opens with gold in Phase 6.') },
 ];
 
 function buildDock(): void {
@@ -190,8 +150,9 @@ function buildDock(): void {
   for (const it of ITEMS) {
     const b = document.createElement('button');
     b.className = 'dk' + (it.main ? ' main' : '');
-    b.innerHTML = `<kbd>${it.key}</kbd><span class="ic"></span><span class="lb">${esc(it.label)}</span>`;
-    b.querySelector('.ic')!.append(asEl(it.icon()));
+    b.setAttribute('aria-label', `${it.label} (${it.key})`);
+    b.innerHTML = `<span class="lb">${esc(it.label)}</span>`;
+    b.prepend(asEl(slotCanvas(it.icon(), it.key, it.main)));
     b.onclick = it.act;
     dock.append(b);
   }
@@ -205,10 +166,11 @@ function buildDock(): void {
 
 /* ---------- build ---------- */
 export function buildHud(): void {
+  installKit();
   $('#rank').textContent = LV.rank;
   $('#xpFill').style.width = (LV.next ? (LV.into / LV.next) * 100 : 100) + '%';
   $('#me').title = LV.next ? `Level ${LV.level}: ${LV.into} of ${LV.next} XP` : `Level ${LV.level}`;
-  $('#goldIcon').replaceChildren(coinIcon());
+  $('#goldIcon').replaceChildren(asEl(iCoin()));
   const d = new Date();
   $('#dateTxt').textContent = `${d.toLocaleString('en-US', { weekday: 'short' })} ${d.getMonth() + 1}.${String(d.getDate()).padStart(2, '0')}`;
   drawAvatar();
@@ -218,6 +180,6 @@ export function buildHud(): void {
   buildTravel();
   buildDock();
   // Canvas text needs the pixel font loaded; redraw anything drawn before it arrived.
-  Promise.all(["800 15px 'Alegreya Sans'", "700 13px 'Alegreya Sans'", "500 13px 'Alegreya Sans'", '12px Galmuri11'].map(f => document.fonts.load(f)))
+  Promise.all(['12px Galmuri11', 'bold 12px Galmuri11', '10px Galmuri9', '8px Galmuri7'].map(f => document.fonts.load(f)))
     .then(() => { drawAvatar(); clearLabels(); }, () => {});
 }

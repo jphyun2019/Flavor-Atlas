@@ -1,7 +1,6 @@
-/* Alegreya Sans (SIL OFL 1.1) for reading; Galmuri11 (SIL OFL 1.1, (c) Lee Minseo) for small
-   numbers and key hints, where a pixel face suits the game. */
-@font-face{font-family:'Alegreya Sans';font-weight:500;font-display:swap;src:url('@fontsource/alegreya-sans/files/alegreya-sans-latin-500-normal.woff2') format('woff2')}
-@font-face{font-family:'Alegreya Sans';font-weight:700;font-display:swap;src:url('@fontsource/alegreya-sans/files/alegreya-sans-latin-700-normal.woff2') format('woff2')}
-@font-face{font-family:'Alegreya Sans';font-weight:800;font-display:swap;src:url('@fontsource/alegreya-sans/files/alegreya-sans-latin-800-normal.woff2') format('woff2')}
+/* Galmuri pixel fonts (SIL Open Font License 1.1, (c) Lee Minseo), only the faces the UI uses.
+   Always set at twice their native size (7 -> 16px, 9 -> 20px, 11 -> 24px) to stay on the 2x grid. */
 @font-face{font-family:Galmuri11;font-weight:400;font-display:swap;src:url('galmuri/dist/Galmuri11.woff2') format('woff2')}
 @font-face{font-family:Galmuri11;font-weight:700;font-display:swap;src:url('galmuri/dist/Galmuri11-Bold.woff2') format('woff2')}
+@font-face{font-family:Galmuri9;font-weight:400;font-display:swap;src:url('galmuri/dist/Galmuri9.woff2') format('woff2')}
+@font-face{font-family:Galmuri7;font-weight:400;font-display:swap;src:url('galmuri/dist/Galmuri7.woff2') format('woff2')}

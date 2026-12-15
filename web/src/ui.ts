@@ -7,7 +7,9 @@ import { $, CNT, D, ING, REG, esc } from './core';
 import { V, ch, clampS, cw, fly } from './view';
 import { DSPR, ISPR, dImg, iImg } from './sprites';
 import { nextStar } from './game/rules';
-import { TIER_NAMES, badge, badgeBox, tierOf } from './landmark';
+import { TIER_NAMES, badge, tierOf } from './landmark';
+import { imgHtml } from './pix';
+import { iClip, iTally } from './kit';
 import { buildHud, setSheetOpener } from './hud';
 /* Earth mode: put each dish on its own cuisine's land, spread out (farthest-point picks) */
 function earthDishSlots(){hubs.forEach((H,hi)=>{H.dishes.forEach(o=>o.off=null);if(MODE!=='earth'||!H.disc)return;
@@ -24,27 +26,32 @@ function focusRegion(H){const b=H.tb||[H.x-H.IR,H.y-H.IR,H.x+H.IR,H.y+H.IR],w=b[
  let cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2;if(wide)cx+=220/S;else cy+=ch*.27/S;fly({cx,cy,S})}
 function focusOn(o){if(o&&o.kind==='hub'){focusRegion(o);return}const S=clampS(Math.max(V.S*1.15,2.4));let cx=o.x,cy=o.y;if(wideLayout())cx+=200/S;else cy+=ch*.25/S;fly({cx,cy,S})}
 const TIER=TIER_NAMES;
-function head(title,nat,sub,hue){return `<div class="ph" style="--hue:${hue}"><div class="tt"><h2>${esc(title)}</h2>${nat?`<span class="nat">${esc(nat)}</span>`:''}</div><button class="x" aria-label="Close">×</button></div>${sub?`<p class="sub">${esc(sub)}</p>`:''}`}
-function starsEl(n){return `<span class="stars" aria-label="${n} of 5 stars">${[0,1,2,3,4].map(i=>`<i class="${i<n?'on':''}">★</i>`).join('')}</span>`}
-const tile=o=>`<button class="tile${o.n>=3?' staple':''}" data-dish="${esc(o.d.id)}" title="${esc(o.d.name)}">${dImg(o.d.id)}<b>${o.n}</b></button>`;
-const ingTile=f=>{const g=ING[f];return g?`<span class="tile ing" title="${esc(g.name)}${g.native?' '+esc(g.native):''}">${iImg(f)}</span>`:''};
-function landmarkEl(H){const t=tierOf(H.disc,H.cs.stars),D=64,B=badgeBox(D),top=H.dishes[0],cv=badge(H.h,t,top?top.spr:null,D,top?top.d.id:'');return {img:`<img class="badge" src="${cv.toDataURL()}" width="${B.w}" height="${B.h}" alt="">`,name:TIER[t],next:t>0&&t<6?TIER[t+1]:null}}
-function hubCard(H){const c=H.c,cs=H.cs,lm=landmarkEl(H);
- if(!H.disc)return head(c.name,c.native,REG[c.region].name,H.h)+`<div class="lm">${lm.img}<p>Uncharted. Cook any ${esc(c.name)} dish to raise a marker here.</p></div>`+
-  (H.links.length?`<h3>Your dishes linked here</h3><div class="tiles">${H.links.map(tile).join('')}</div>`:'');
+/* Cards are notebook pages: blue rules, a red margin line, a paperclip, ink text. */
+const CLIP=imgHtml(iClip(),'clip');
+function head(title,nat,sub,hue,right=''){return `${CLIP}<div class="ph"><div class="tt"><h2>${esc(title)}</h2>${nat?`<span class="nat">${esc(nat)}</span>`:''}${sub?`<p class="sub">${esc(sub)}</p>`:''}</div>${right}<button class="x" aria-label="Close">×</button></div>`}
+/* tally marks for how often a dish was cooked (1 to 3; three is a staple, in red) */
+const TALLY=[1,2,3].map(n=>imgHtml(iTally(n),'tally'));
+function tally(n){return `<span class="tl3" title="${esc(CNT[Math.min(3,n)]||'')}">${TALLY[Math.min(3,Math.max(1,n))-1]}</span>`}
+const row=o=>`<button class="row" data-dish="${esc(o.d.id)}">${dImg(o.d.id)}<span class="nm"><b>${esc(o.d.name)}</b>${o.d.native&&o.d.native!==o.d.name?`<small>${esc(o.d.native)}</small>`:''}</span>${tally(o.n)}</button>`;
+const ingRow=f=>{const g=ING[f];return g?`<div class="row ing">${iImg(f)}<span class="nm"><b>${esc(g.name)}</b>${g.native?`<small>${esc(g.native)}</small>`:''}</span></div>`:''};
+const ingDot=f=>{const g=ING[f];return g?`<span class="ingd" title="${esc(g.name)}${g.native?' '+esc(g.native):''}">${iImg(f)}</span>`:''};
+function badgeImg(H){const t=tierOf(H.disc,H.cs.stars),top=H.dishes[0];return imgHtml(badge(H.h,t,top?top.spr:null,top?top.d.id:''),'badge').replace('alt=""',`alt="${esc(TIER[t])}" title="${esc(TIER[t])}"`)}
+function hubCard(H){const c=H.c,cs=H.cs,t=tierOf(H.disc,cs.stars);
+ if(!H.disc)return head(c.name,c.native,REG[c.region].name,H.h,badgeImg(H))+`<p class="ink">Uncharted. Cook any ${esc(c.name)} dish to put it on the map.</p>`+
+  (H.links.length?`<h3>Your dishes linked here</h3><div class="rows">${H.links.map(row).join('')}</div>`:'');
  const nx=nextStar(c.size,cs),need=nx?[nx.points?`${nx.points} more point${nx.points==1?'':'s'}`:'',nx.staples?`${nx.staples} more staple${nx.staples==1?'':'s'}`:''].filter(Boolean).join(' and '):'';
- return head(c.name,c.native,REG[c.region].name,H.h)+
- `<div class="lm">${lm.img}<div><div class="st">${starsEl(cs.stars)}<b>${cs.points} pts</b></div><p class="tn">${esc(lm.name)}</p><p class="nx">${nx?`${esc(need)} to reach the ${esc(lm.next.toLowerCase())}.`:'The badge is fully upgraded.'}</p></div></div>`+
- `<h3>Dishes <small>${H.dishes.length} cooked, ${cs.staples} staple${cs.staples==1?'':'s'}</small></h3><div class="tiles">${H.dishes.map(tile).join('')}</div>`+
- (c.pantryOwned.length?`<h3>Your pantry here</h3><div class="tiles small">${c.pantryOwned.map(ingTile).join('')}</div>`:'')+
- (H.links.length?`<h3>Linked from other cuisines</h3><div class="tiles">${H.links.map(tile).join('')}</div>`:'')}
+ return head(c.name,c.native,REG[c.region].name,H.h,badgeImg(H))+
+ `<div class="rows">${H.dishes.map(row).join('')}</div>`+
+ `<p class="red">${cs.points} points. ${nx?`${esc(need)} for the ${esc(TIER[t+1].toLowerCase())}.`:'The badge is fully upgraded.'}</p>`+
+ (c.pantryOwned.length?`<h3>Pantry</h3><div class="ings">${c.pantryOwned.map(ingDot).join('')}</div>`:'')+
+ (H.links.length?`<h3>Linked from other cuisines</h3><div class="rows">${H.links.map(row).join('')}</div>`:'')}
 function dishCard(o){const d=o.d,H=o.H;
  return head(d.name,d.native&&d.native!==d.name?d.native:'',d.roman?`${d.roman}, ${d.english}`:d.english,H.h)+
- `<div class="dh"><span class="tile big${o.n>=3?' staple':''}">${dImg(d.id)}</span><div><button class="tag" data-hub="${esc(H.id)}">${esc(H.c.name)} <span class="nat">${esc(H.c.native)}</span></button><p class="cnt">${esc(CNT[o.n])}</p></div></div>`+
- `<h3>Flavor ingredients</h3><div class="tiles small">${d.flavors.map(ingTile).join('')}</div>`+
- ((d.also||[]).length?`<h3>Also in it</h3><p class="also">${esc(d.also.join(', '))}</p>`:'')+
- ((d.lineage||[]).length?`<h3>Lineage</h3><p class="also">${esc(d.lineageNote||'')}</p><div class="tags">${d.lineage.map(id=>`<button class="tag" data-hub="${esc(id)}">${esc(HB[id].c.name)}${HB[id].disc?'':' (uncharted)'}</button>`).join('')}</div>`:'')+
- (d.note?`<p class="also">${esc(d.note)}</p>`:'')}
+ `<div class="dh"><span class="big">${dImg(d.id)}</span><div><button class="tag" data-hub="${esc(H.id)}">${esc(H.c.name)} <span class="nat">${esc(H.c.native)}</span></button><p class="cnt">${tally(o.n)} ${esc(CNT[Math.min(3,o.n)]||'')}</p></div></div>`+
+ `<h3>Flavor ingredients</h3><div class="rows">${d.flavors.map(ingRow).join('')}</div>`+
+ ((d.also||[]).length?`<h3>Also in it</h3><p class="ink">${esc(d.also.join(', '))}</p>`:'')+
+ ((d.lineage||[]).length?`<h3>Lineage</h3><p class="ink">${esc(d.lineageNote||'')}</p><div class="tags">${d.lineage.map(id=>`<button class="tag" data-hub="${esc(id)}">${esc(HB[id].c.name)}${HB[id].disc?'':' (uncharted)'}</button>`).join('')}</div>`:'')+
+ (d.note?`<p class="ink">${esc(d.note)}</p>`:'')}
 function select(o){st.sel=o;if(!o){card.hidden=true;return}card.innerHTML=o.kind==='dish'?dishCard(o):hubCard(o);card.hidden=false;card.scrollTop=0}
 card.addEventListener('click',e=>{
  if(e.target.closest('.x')){select(null);return}

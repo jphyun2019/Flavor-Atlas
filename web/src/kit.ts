@@ -1,0 +1,339 @@
+// The pixel UI kit. Every piece is drawn at 1 art pixel and shown at 2x (UI_SCALE), the same
+// scale as the dish sprites, so all frames, slots, icons and text share one pixel grid.
+// Frames are 9-slice sources used as CSS border-images; icons are 16 x 16 hand-placed sprites.
+// Light comes from the upper left; outlines are the darkest tone of each material.
+import { canvas, put, sprite, type Ctx, type Pal } from './pix';
+
+/* ---------- palette ---------- */
+export const K = {
+  out: '#4f2510', woodH: '#f0b25c', wood: '#d68a36', woodD: '#a85a1c', inner: '#7a3a12',
+  paper: '#f8dca0', paperS: '#e9bf77', paperL: '#fff0c8',
+  slotO: '#9a5520', slotS: '#d9a058', slot: '#f3cd88', slotL: '#fff1c6',
+  note: '#fbf3de', noteEdge: '#c9b089', rule: '#bcd0ea', margin: '#e58b80',
+  ink: '#4a2a12', inkSoft: '#8a6038', red: '#c0392b',
+  gold: '#f2b632', goldD: '#b87a12', goldL: '#ffe48a', goldK: '#5a3a0c',
+};
+
+/* ---------- 9-slice frame sources (data URLs) ---------- */
+type Layer = (x: number, y: number, w: number, h: number) => string | null;
+
+function nine(w: number, h: number, f: Layer): string {
+  const { cv, c } = canvas(w, h);
+  for (let y = 0; y < h; y++)
+    for (let x = 0; x < w; x++) {
+      const col = f(x, y, w, h);
+      if (col) put(c, x, y, col);
+    }
+  return cv.toDataURL();
+}
+
+/** Distance in from the nearest edge, with the outer corner pixel cut (a one-step rounded corner). */
+function depth(x: number, y: number, w: number, h: number): number {
+  const dx = Math.min(x, w - 1 - x), dy = Math.min(y, h - 1 - y);
+  if (dx === 0 && dy === 0) return -1;
+  return Math.min(dx, dy);
+}
+
+const cacheURL = new Map<string, string>();
+function memo(key: string, f: () => string): string {
+  let u = cacheURL.get(key);
+  if (!u) { u = f(); cacheURL.set(key, u); }
+  return u;
+}
+
+/** Wood panel frame: outline, lit/shaded rim, wood band, inner dark line, paper with a top-left shadow. 16 x 16, slice 7. */
+export const woodFrame = (): string => memo('wood', () => nine(16, 16, (x, y, w, h) => {
+  const d = depth(x, y, w, h), topLeft = x < w / 2 && y < h / 2 ? true : x + y < w - 1;
+  if (d < 0) return null;
+  if (d === 0) return K.out;
+  if (d === 1) return y === 1 || x === 1 ? K.woodH : K.woodD;
+  if (d === 2 || d === 3) return y <= 3 && d === Math.min(y, h - 1 - y) && y < h / 2 ? (d === 2 ? K.woodH : K.wood) : K.wood;
+  if (d === 4) return K.inner;
+  if (d === 5) return (y === 5 || x === 5) && topLeft ? K.paperS : K.paper;
+  return K.paper;
+}));
+
+/** Item slot: an inset box with a shadow on the top and left. 12 x 12, slice 5. */
+export const slotFrame = (): string => memo('slot', () => nine(12, 12, (x, y, w, h) => {
+  const d = depth(x, y, w, h);
+  if (d < 0) return null;
+  if (d === 0) return K.slotO;
+  if (d === 1) return x === 1 || y === 1 ? K.slotS : K.slotL;
+  return K.slot;
+}));
+
+/** Highlighted slot (the main action, or a staple): gold rim. 12 x 12, slice 5. */
+export const slotGold = (): string => memo('slotGold', () => nine(12, 12, (x, y, w, h) => {
+  const d = depth(x, y, w, h);
+  if (d < 0) return null;
+  if (d === 0) return K.goldK;
+  if (d === 1) return x === 1 || y === 1 ? K.goldL : K.goldD;
+  if (d === 2) return x === 2 || y === 2 ? K.slotS : K.slotL;
+  return K.slot;
+}));
+
+/** Small plate for counters: thin wood rim around paper. 10 x 10, slice 4. */
+export const plateFrame = (): string => memo('plate', () => nine(10, 10, (x, y, w, h) => {
+  const d = depth(x, y, w, h);
+  if (d < 0) return null;
+  if (d === 0) return K.out;
+  if (d === 1) return x === 1 || y === 1 ? K.woodH : K.woodD;
+  if (d === 2) return K.wood;
+  if (d === 3) return K.inner;
+  return K.paper;
+}));
+
+/** Notebook page edge: a thin edge line and a 1 px drop shadow at the bottom right. 8 x 8, slice 3. */
+export const noteFrame = (): string => memo('note', () => nine(8, 8, (x, y, w, h) => {
+  if ((x === w - 1 && y === 0) || (y === h - 1 && x === 0)) return null;
+  if (x === w - 1 || y === h - 1) return 'rgba(60,30,10,.35)';
+  if (x === 0 || y === 0 || x === w - 2 || y === h - 2) return K.noteEdge;
+  return K.note;
+}));
+
+/** CSS for each frame, as custom properties set once on :root. */
+export function installKit(): void {
+  const r = document.documentElement.style;
+  r.setProperty('--f-wood', `url(${woodFrame()})`);
+  r.setProperty('--f-slot', `url(${slotFrame()})`);
+  r.setProperty('--f-gold', `url(${slotGold()})`);
+  r.setProperty('--f-plate', `url(${plateFrame()})`);
+  r.setProperty('--f-note', `url(${noteFrame()})`);
+}
+
+/* ---------- icons, 16 x 16 ---------- */
+function icon(rows: string[], pal: Pal): HTMLCanvasElement {
+  const { cv, c } = canvas(16, 16);
+  sprite(c, rows, pal, 0, 0);
+  return cv;
+}
+
+const STEEL = { k: '#2f3238', H: '#eef2f4', L: '#b9c3ca', M: '#8d99a2', D: '#626d76' };
+
+/** Stock pot with a red lid and steam: log a cook. */
+export const iPot = (): HTMLCanvasElement => icon([
+  '................',
+  '.....w...w......',
+  '......w...w.....',
+  '.....w...w......',
+  '................',
+  '......kkkk......',
+  '.....kRrrRk.....',
+  '..kkkkkkkkkkkk..',
+  '.kRRrrrrrrrrDDk.',
+  'kkkkkkkkkkkkkkkk',
+  'kMkHLLLLLLLLMkMk',
+  'kkkHLLLLLLLLMkkk',
+  '..kLLLLLLLLLMk..',
+  '..kMLLLLLLLMMk..',
+  '..kDMMMMMMMMDk..',
+  '...kkkkkkkkkk...',
+], { w: '#ffffff', k: STEEL.k, H: STEEL.H, L: STEEL.L, M: STEEL.M, D: STEEL.D, R: '#f0756a', r: '#d9453a' });
+
+/** A rolled scroll: quests. */
+export const iScroll = (): HTMLCanvasElement => icon([
+  '................',
+  '..kkkkkkkkkkkk..',
+  '.kAAAAAAAAAAAAk.',
+  '.kBBBBBBBBBBBBk.',
+  '..kkkkkkkkkkkk..',
+  '...kPPPPPPPPk...',
+  '...kPllllllPk...',
+  '...kPPPPPPPPk...',
+  '...kPllllPPPk...',
+  '...kPPPPPPPPk...',
+  '...kPlllllPPk...',
+  '...kPPPPPPPSk...',
+  '..kkkkkkkkkkkk..',
+  '.kAAAAAAAAAAAAk.',
+  '.kBBBBBBBBBBBBk.',
+  '..kkkkkkkkkkkk..',
+], { k: '#5a3214', A: '#e0a861', B: '#a8662c', P: '#fff3d6', S: '#ead2a2', l: '#a08a6e' });
+
+/** A recipe book with a bookmark ribbon. */
+export const iBook = (): HTMLCanvasElement => icon([
+  '................',
+  '..kkkkkkkkkkk...',
+  '.kRHHHHHHHHHRk..',
+  '.kRrrrrrrrrrRkk.',
+  '.kRrrkkkkkrrRkPk',
+  '.kRrkYYYYYkrRkPk',
+  '.kRrkYOOOYkrRkPk',
+  '.kRrkYYYYYkrRkPk',
+  '.kRrrkkkkkrrRkPk',
+  '.kRrrrrrrrrrRkPk',
+  '.kRrrrrrrrrrRkPk',
+  '.kRrrrrrrrrrRkPk',
+  '.kRDDDDDDDDDRkPk',
+  '.kkkkkkkkkkkkkPk',
+  '..kPPPPPPPPPPPPk',
+  '...kkkkkkkkkkkk.',
+], { k: '#3e1416', R: '#8e1f2c', H: '#e9766e', r: '#c23a3f', D: '#7a1822', Y: '#f2b632', O: '#fff0b8', P: '#fff3d6' });
+
+/** A jar of red paste with a cloth lid: pantry. */
+export const iJar = (): HTMLCanvasElement => icon([
+  '................',
+  '....kkkkkkkk....',
+  '...kCcCcCcCck...',
+  '...kkkkkkkkkk...',
+  '....kWWWWWWk....',
+  '...kGHGGGGGGk...',
+  '..kGHGGGGGGGGk..',
+  '..kGHkkkkkkGGk..',
+  '..kGHkPPPPkGGk..',
+  '..kGHkPrrPkGGk..',
+  '..kGGkPPPPkGDk..',
+  '..kGGkkkkkkGDk..',
+  '..kGGGGGGGGDDk..',
+  '...kGGGGGGDDk...',
+  '....kkkkkkkk....',
+  '................',
+], { k: '#3e1a10', C: '#e9766e', c: '#fff3d6', W: '#d9c6a8', G: '#c8442e', H: '#f08a6a', D: '#8e2a1c', P: '#fff3d6', r: '#c8442e' });
+
+/** A folded map with a dotted route: travel. */
+export const iMap = (): HTMLCanvasElement => icon([
+  '................',
+  '.kkkkk.kkkk.kkk.',
+  '.kAAAAkBBBBkAAk.',
+  '.kAgAAkBBBBkAAk.',
+  '.kAggAkBBrBkAAk.',
+  '.kAAgAkBBBBkAAk.',
+  '.kAAAAkBrBBkAgk.',
+  '.kAAAAkBBBBkggk.',
+  '.kAArAkBBBBkAgk.',
+  '.kAAAAkBBBBkAAk.',
+  '.kArAAkBBBBkAAk.',
+  '.kAAAAkBBBBkXAk.',
+  '.kAAAAkBBBBkAAk.',
+  '.kAAAAkBBBBkAAk.',
+  '.kkkkk.kkkk.kkk.',
+  '................',
+], { k: '#5a3a1a', A: '#fff0c8', B: '#e9cf98', g: '#7fae4a', r: '#c0392b', X: '#c0392b' });
+
+/** An envelope with a red seal: share. */
+export const iLetter = (): HTMLCanvasElement => icon([
+  '................',
+  '................',
+  '................',
+  'kkkkkkkkkkkkkkkk',
+  'kWkPPPPPPPPPPkWk',
+  'kPWkPPPPPPPPkWPk',
+  'kPPWkPPPPPPkWPPk',
+  'kPPPWkPPPPkWPPPk',
+  'kPPPPWkRRkWPPPPk',
+  'kPPPPPkRrkPPPPPk',
+  'kPPPPWPkkPWPPPPk',
+  'kPPPWPPPPPPWPPPk',
+  'kSSSSSSSSSSSSSSk',
+  'kkkkkkkkkkkkkkkk',
+  '................',
+  '................',
+], { k: '#5a4a3a', W: '#d9cbb0', P: '#fffaf0', S: '#e6dcc4', R: '#d9453a', r: '#8e1f2c' });
+
+/** A basket of produce: market. */
+export const iBasket = (): HTMLCanvasElement => icon([
+  '................',
+  '.....kkkkkk.....',
+  '....k......k....',
+  '...k..gg....k...',
+  '...k.gGGg.yy k..',
+  '..kkrrkGkyYYyk..',
+  '..krRRrkkyYYyk..',
+  'kkkrRRrkkkyykkkk',
+  'kLLkrrkLLLkkLLLk',
+  'kLMMkkMMLMMMLMMk',
+  '.kLLMLLMLLMLLMk.',
+  '.kMMLMMLMMLMMLk.',
+  '.kLLMLLMLLMLLMk.',
+  '..kMMLMMLMMLMk..',
+  '...kkkkkkkkkk...',
+  '................',
+], { k: '#4f2a10', g: '#3f7a2a', G: '#7fbf4a', r: '#8e1f2c', R: '#e2483a', y: '#b87a12', Y: '#ffd23a', L: '#e8b070', M: '#b87838' });
+
+/** A small gold coin, 10 x 10. */
+export const iCoin = (): HTMLCanvasElement => {
+  const { cv, c } = canvas(10, 10);
+  sprite(c, [
+    '..kkkkkk..',
+    '.kLHHHHMk.',
+    'kLHMMMMHMk',
+    'kHMLLLDHMk',
+    'kHMLDDDHMk',
+    'kHMLDDDHMk',
+    'kHMDDDDHMk',
+    'kMHHHHHHDk',
+    '.kMMMMMDk.',
+    '..kkkkkk..',
+  ], { k: K.goldK, H: K.goldL, L: '#fff6c8', M: K.gold, D: K.goldD }, 0, 0);
+  return cv;
+};
+
+/** Paperclip for the notebook page, 7 x 18. */
+export const iClip = (): HTMLCanvasElement => {
+  const { cv, c } = canvas(7, 18);
+  sprite(c, [
+    '..kkk..',
+    '.kLLLk.',
+    'kL...Lk',
+    'kL.k.Lk',
+    'kL.L.Lk',
+    'kL.L.Lk',
+    'kL.L.Lk',
+    'kL.L.Lk',
+    'kL.L.Lk',
+    'kL.L.Lk',
+    'kL.L.Lk',
+    'kL.L.Lk',
+    'kL.k.Lk',
+    'kL...Lk',
+    'kL...Lk',
+    '.kLLLk.',
+    '..kkk..',
+    '.......',
+  ], { k: '#4a5058', L: '#c9d0d8' }, 0, 0);
+  return cv;
+};
+
+/** Tally marks, 1 to 3, 11 x 9; a staple's three marks are red. */
+export function iTally(n: number): HTMLCanvasElement {
+  const { cv, c } = canvas(11, 9);
+  const col = n >= 3 ? K.red : K.ink;
+  for (let i = 0; i < Math.min(3, n); i++)
+    for (let j = 0; j < 9; j++) put(c, i * 4 + Math.floor((8 - j) / 3), j, col);
+  return cv;
+}
+
+export type { Ctx };
+
+/* ---------- tiny 3 x 5 digits for key hints ---------- */
+const GLYPH: Record<string, string[]> = {
+  '1': ['.k.', 'kk.', '.k.', '.k.', 'kkk'], '2': ['kk.', '..k', '.k.', 'k..', 'kkk'], '3': ['kk.', '..k', '.k.', '..k', 'kk.'],
+  '4': ['k.k', 'k.k', 'kkk', '..k', '..k'], '5': ['kkk', 'k..', 'kk.', '..k', 'kk.'], '6': ['.kk', 'k..', 'kk.', 'k.k', '.k.'],
+  E: ['kkk', 'k..', 'kk.', 'k..', 'kkk'],
+};
+
+function drawNine(c: Ctx, src: (x: number, y: number, w: number, h: number) => string | null, w: number, h: number): void {
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const col = src(x, y, w, h); if (col) put(c, x, y, col); }
+}
+
+/** A toolbar slot, 26 x 26: inset box (gold rim for the main action), the icon, and its key. */
+export function slotCanvas(ic: HTMLCanvasElement, key: string, gold = false): HTMLCanvasElement {
+  const { cv, c } = canvas(26, 26);
+  drawNine(c, (x, y, w, h) => {
+    const d = depth(x, y, w, h);
+    if (d < 0) return null;
+    if (gold) {
+      if (d === 0) return K.goldK;
+      if (d === 1) return x === 1 || y === 1 ? K.goldL : K.goldD;
+      if (d === 2) return x === 2 || y === 2 ? K.slotS : K.slotL;
+      return K.slot;
+    }
+    if (d === 0) return K.slotO;
+    if (d === 1) return x === 1 || y === 1 ? K.slotS : K.slotL;
+    return K.slot;
+  }, 26, 26);
+  c.drawImage(ic, 6, 6);
+  const g = GLYPH[key];
+  if (g) sprite(c, g, { k: gold ? K.goldK : K.inkSoft }, 3, 3);
+  return cv;
+}
