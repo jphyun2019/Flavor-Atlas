@@ -1,0 +1,704 @@
+{
+ "region": "africa",
+ "cuisine": "moroccan",
+ "dishes": [
+  {
+   "id": "couscous",
+   "name": "Couscous",
+   "native": "كسكس",
+   "roman": "kuskus",
+   "tier": "core",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "tagine",
+   "name": "Tagine",
+   "native": "طاجين",
+   "roman": "tajin",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    3,
+    4,
+    8,
+    10
+   ]
+  },
+  {
+   "id": "chicken_tagine",
+   "name": "Chicken tagine with preserved lemon and olives",
+   "native": "طاجين الدجاج بالزيتون والحامض المصير",
+   "roman": "tajin ddjaj bzzitun w lhamd lmsiyr",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    9
+   ]
+  },
+  {
+   "id": "kefta_tagine",
+   "name": "Kefta tagine",
+   "native": "طاجين الكفتة",
+   "roman": "tajin lkefta",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    3,
+    7,
+    9
+   ]
+  },
+  {
+   "id": "mrouzia",
+   "name": "Mrouzia (lamb with honey and prunes)",
+   "native": "مروزية",
+   "roman": "mrouzia",
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    10
+   ]
+  },
+  {
+   "id": "harira",
+   "name": "Harira",
+   "native": "حريرة",
+   "roman": "harira",
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    8,
+    10
+   ]
+  },
+  {
+   "id": "bissara",
+   "name": "Bissara",
+   "native": "بصارة",
+   "roman": "bissara",
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    7,
+    8,
+    10
+   ]
+  },
+  {
+   "id": "zaalouk",
+   "name": "Zaalouk",
+   "native": "زعلوك",
+   "roman": "zaalouk",
+   "tier": "core",
+   "category": "salad",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    8,
+    10
+   ]
+  },
+  {
+   "id": "taktouka",
+   "name": "Taktouka",
+   "native": "تكتوكة",
+   "roman": "taktouka",
+   "tier": "extended",
+   "category": "salad",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    8,
+    9
+   ]
+  },
+  {
+   "id": "maakouda",
+   "name": "Maakouda",
+   "native": "معقودة",
+   "roman": "maakouda",
+   "tier": "extended",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    4,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "msemen",
+   "name": "Msemen",
+   "native": "مسمن",
+   "roman": "msemmen",
+   "tier": "core",
+   "category": "bread",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    8,
+    10
+   ]
+  },
+  {
+   "id": "baghrir",
+   "name": "Baghrir",
+   "native": "بغرير",
+   "roman": "baghrir",
+   "tier": "extended",
+   "category": "bread",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    3,
+    8
+   ]
+  },
+  {
+   "id": "harcha",
+   "name": "Harcha",
+   "native": "حرشة",
+   "roman": "harsha",
+   "tier": "extended",
+   "category": "bread",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    8
+   ]
+  },
+  {
+   "id": "sfenj",
+   "name": "Sfenj",
+   "native": "سفنج",
+   "roman": "sfenj",
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    8
+   ]
+  },
+  {
+   "id": "seffa",
+   "name": "Seffa",
+   "native": "سفة",
+   "roman": "seffa",
+   "tier": "extended",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "sellou",
+   "name": "Sellou",
+   "native": "سلو",
+   "roman": "sellou",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    8,
+    9
+   ]
+  },
+  {
+   "id": "chebakia",
+   "name": "Chebakia",
+   "native": "شباكية",
+   "roman": "shabakiya",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    4,
+    8,
+    10
+   ]
+  },
+  {
+   "id": "briouat",
+   "name": "Briouat",
+   "native": "بريوات",
+   "roman": "briwat",
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    8
+   ]
+  },
+  {
+   "id": "tanjia",
+   "name": "Tanjia",
+   "native": "طنجية",
+   "roman": "tanjiya",
+   "tier": "core",
+   "category": "braise",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    3,
+    10
+   ]
+  },
+  {
+   "id": "rfissa",
+   "name": "Rfissa",
+   "native": "رفيسة",
+   "roman": "rfisa",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    8,
+    10
+   ]
+  },
+  {
+   "id": "sardines_mchermel",
+   "name": "Stuffed fried sardines with chermoula",
+   "native": "سردين مشرمل",
+   "roman": "sardin mcharmel",
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    8,
+    10
+   ]
+  },
+  {
+   "id": "fish_chermoula",
+   "name": "Fish in chermoula",
+   "native": "سمك بالشرمولة",
+   "roman": "smak bshermula",
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    4,
+    8
+   ]
+  },
+  {
+   "id": "brochettes",
+   "name": "Moroccan brochettes (kebabs)",
+   "native": "قطبان",
+   "roman": "qtban",
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    3,
+    8
+   ]
+  },
+  {
+   "id": "babbouche",
+   "name": "Babbouche (snail soup)",
+   "native": "ببوش",
+   "roman": "babush",
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    8
+   ]
+  }
+ ],
+ "pantry": [
+  {
+   "id": "ras_el_hanout",
+   "name": "Ras el hanout",
+   "native": "رأس الحانوت",
+   "type": "spice",
+   "src": [
+    2,
+    6,
+    8,
+    10
+   ]
+  },
+  {
+   "id": "preserved_lemon",
+   "name": "Preserved lemon",
+   "native": "الحامض المصير",
+   "type": "pickle",
+   "src": [
+    5,
+    6,
+    8,
+    10
+   ]
+  },
+  {
+   "id": "smen",
+   "name": "Smen (aged butter)",
+   "native": "سمن",
+   "type": "fat",
+   "src": [
+    2,
+    3,
+    6
+   ]
+  },
+  {
+   "id": "harissa",
+   "name": "Harissa",
+   "native": "هريسة",
+   "type": "paste",
+   "src": [
+    5,
+    6,
+    7,
+    10
+   ]
+  },
+  {
+   "id": "chermoula",
+   "name": "Chermoula",
+   "native": "شرمولة",
+   "type": "sauce",
+   "src": [
+    2,
+    4,
+    8,
+    10
+   ]
+  },
+  {
+   "id": "argan_oil",
+   "name": "Argan oil",
+   "native": "زيت أركان",
+   "type": "fat",
+   "src": [
+    1,
+    2,
+    3,
+    9
+   ]
+  },
+  {
+   "id": "amlou",
+   "name": "Amlou (almond, argan and honey spread)",
+   "native": "أملو",
+   "type": "paste",
+   "src": [
+    3,
+    9
+   ]
+  },
+  {
+   "id": "orange_blossom_water",
+   "name": "Orange blossom water",
+   "native": "ماء الزهر",
+   "type": "other",
+   "src": [
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "cumin",
+   "name": "Cumin",
+   "native": "كمون",
+   "type": "spice",
+   "src": [
+    4,
+    5,
+    8,
+    10
+   ]
+  },
+  {
+   "id": "paprika",
+   "name": "Paprika",
+   "native": "فلفل حلو",
+   "type": "spice",
+   "src": [
+    4,
+    5,
+    8,
+    10
+   ]
+  },
+  {
+   "id": "cinnamon",
+   "name": "Cinnamon",
+   "native": "قرفة",
+   "type": "spice",
+   "src": [
+    3,
+    5,
+    8,
+    10
+   ]
+  },
+  {
+   "id": "turmeric",
+   "name": "Turmeric",
+   "native": "كركم",
+   "type": "spice",
+   "src": [
+    0,
+    5,
+    8,
+    10
+   ]
+  },
+  {
+   "id": "saffron",
+   "name": "Saffron",
+   "native": "زعفران",
+   "type": "spice",
+   "src": [
+    2,
+    5,
+    8,
+    10
+   ]
+  },
+  {
+   "id": "ginger",
+   "name": "Ginger",
+   "native": "سكينجبير",
+   "type": "aromatic",
+   "src": [
+    5,
+    8,
+    10
+   ]
+  },
+  {
+   "id": "fenugreek",
+   "name": "Fenugreek",
+   "native": "حلبة",
+   "type": "spice",
+   "src": [
+    5,
+    8,
+    10
+   ]
+  },
+  {
+   "id": "cilantro",
+   "name": "Cilantro",
+   "native": "قزبر",
+   "type": "herb",
+   "src": [
+    0,
+    2,
+    5,
+    8
+   ]
+  },
+  {
+   "id": "parsley",
+   "name": "Parsley",
+   "native": "معدنوس",
+   "type": "herb",
+   "src": [
+    0,
+    5,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "mint",
+   "name": "Mint",
+   "native": "نعناع",
+   "type": "herb",
+   "src": [
+    2,
+    5,
+    8
+   ]
+  },
+  {
+   "id": "olive",
+   "name": "Olives",
+   "native": "زيتون",
+   "type": "pickle",
+   "src": [
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "olive_oil",
+   "name": "Olive oil",
+   "native": "زيت الزيتون",
+   "type": "fat",
+   "src": [
+    2,
+    5,
+    8,
+    10
+   ]
+  },
+  {
+   "id": "honey",
+   "name": "Honey",
+   "native": "عسل",
+   "type": "sweetener",
+   "src": [
+    3,
+    4,
+    6,
+    8
+   ]
+  },
+  {
+   "id": "almond",
+   "name": "Almonds",
+   "native": "لوز",
+   "type": "nut",
+   "src": [
+    2,
+    6,
+    8,
+    9
+   ]
+  },
+  {
+   "id": "sesame_seed",
+   "name": "Sesame seeds",
+   "native": "سمسم",
+   "type": "nut",
+   "src": [
+    6,
+    8,
+    10
+   ]
+  },
+  {
+   "id": "dried_fruit",
+   "name": "Prunes, apricots and raisins",
+   "native": "فواكه مجففة",
+   "type": "other",
+   "src": [
+    5,
+    6,
+    10
+   ]
+  },
+  {
+   "id": "khlea",
+   "name": "Khlea (preserved meat)",
+   "native": "خليع",
+   "type": "cured_meat",
+   "src": [
+    1,
+    2
+   ]
+  }
+ ],
+ "sources": [
+  "https://www.tastingtable.com/1622722/traditional-moroccan-dishes-to-try",
+  "https://www.chefspencil.com/top-25-most-popular-foods-in-morocco/",
+  "https://en.wikipedia.org/wiki/Moroccan_cuisine",
+  "https://www.frommers.com/destinations/morocco/in-depth/food--drink/",
+  "https://www.originaltravel.co.uk/travel-blog/traditional-food-in-morocco",
+  "https://marocmama.com/moroccan-spices-and-pantry-items-to-have-on-hand/",
+  "https://www.tastingtable.com/1449521/essential-ingredients-moroccan-cooking",
+  "https://www.barcelo.com/guia-turismo/en/morocco/marrakech/things-to-do/traditional-moroccan-food/",
+  "https://www.willflyforfood.net/moroccan-food/",
+  "https://www.gadventures.com/blog/national-dish-of-morocco/",
+  "https://www.celebritycruises.com/blog/moroccan-food"
+ ],
+ "matches": {},
+ "notes": [
+  "Scope: the map territory also covers Algeria, Tunisia, Libya and Mauritania. No dishes from those cuisines were added. Candidates if wanted: Tunisian brik and shakshuka, Algerian chakhchoukha.",
+  "Uncertain: pastilla (bastilla) was dropped from the earlier pass because it is a baked pie of warqa pastry. It is the best known Moroccan dish abroad, so a reviewer may want it back as an exception.",
+  "Scope: mechoui (whole roast lamb) dropped as a showpiece; khobz, krachel, kaab el ghazal and ghoriba dropped as baked goods; Moroccan mint tea dropped as a thin drink.",
+  "Uncertain: briouat can be baked or fried. It is kept as a fried snack, with sources naming it as a Moroccan staple (Wikipedia and Will Fly for Food).",
+  "Uncertain: tagine, chicken tagine, kefta tagine and mrouzia overlap. Generic tagine is the family id; the three specific ones were listed because lists name them separately. couscous is likewise one id for the whole family (seven-vegetable, tfaya).",
+  "Uncertain: chicken_tagine has only two sources, Tasting Table (chicken tagine) and G Adventures (chicken with olives and preserved lemons).",
+  "Uncertain: category for couscous and seffa set to other (grain dish); tanjia is rated legendary because it is a long slow urn braise cooked in hammam embers, adapted at home in an oven or pot.",
+  "Candidate: batbout, moufleta, meloui, shakshuka, assida, loubia (white bean stew), merguez and couscous with tfaya each had only one source among the pages read.",
+  "Id: all ids are Moroccan-native or generic; kefta_tagine and brochettes are not suffixed because no other cuisine uses the same id so far.",
+  "Uncertain: dried_fruit is a grouped pantry id (prunes, apricots, raisins used in sweet and savory tagines); olive is typed pickle because it is a brined condiment and tagine ingredient."
+ ]
+}

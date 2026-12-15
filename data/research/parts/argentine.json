@@ -1,0 +1,932 @@
+{
+ "region": "americas",
+ "cuisine": "argentine",
+ "dishes": [
+  {
+   "id": "asado",
+   "name": "Asado a la parrilla",
+   "native": "Asado",
+   "roman": null,
+   "tier": "core",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "choripan",
+   "name": "Choripan",
+   "native": "Choripán",
+   "roman": null,
+   "tier": "core",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "bife_de_chorizo",
+   "name": "Bife de chorizo",
+   "native": "Bife de chorizo",
+   "roman": null,
+   "tier": "core",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "provoleta",
+   "name": "Provoleta",
+   "native": "Provoleta",
+   "roman": null,
+   "tier": "core",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "milanesa",
+   "name": "Milanesa",
+   "native": "Milanesa",
+   "roman": null,
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "milanesa_a_la_napolitana",
+   "name": "Milanesa a la napolitana",
+   "native": "Milanesa a la napolitana",
+   "roman": null,
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    6,
+    7
+   ]
+  },
+  {
+   "id": "empanada_criolla",
+   "name": "Empanadas fritas",
+   "native": "Empanadas criollas",
+   "roman": null,
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "locro",
+   "name": "Locro",
+   "native": "Locro",
+   "roman": null,
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "humita",
+   "name": "Humita",
+   "native": "Humita",
+   "roman": null,
+   "tier": "core",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "carbonada",
+   "name": "Carbonada criolla",
+   "native": "Carbonada",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    5,
+    8
+   ]
+  },
+  {
+   "id": "puchero",
+   "name": "Puchero",
+   "native": "Puchero",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "guiso_de_lentejas",
+   "name": "Guiso de lentejas",
+   "native": "Guiso de lentejas",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "matambre_relleno",
+   "name": "Matambre relleno",
+   "native": "Matambre relleno",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "noquis_del_29",
+   "name": "Noquis del 29",
+   "native": "Ñoquis del 29",
+   "roman": null,
+   "tier": "core",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    11,
+    12
+   ]
+  },
+  {
+   "id": "sorrentinos",
+   "name": "Sorrentinos",
+   "native": "Sorrentinos",
+   "roman": null,
+   "tier": "extended",
+   "category": "dumpling",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    9
+   ]
+  },
+  {
+   "id": "canelones",
+   "name": "Canelones",
+   "native": "Canelones",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    3,
+    13
+   ]
+  },
+  {
+   "id": "sandwich_de_miga",
+   "name": "Sandwich de miga",
+   "native": "Sándwich de miga",
+   "roman": null,
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    12,
+    14,
+    15
+   ]
+  },
+  {
+   "id": "lomito",
+   "name": "Lomito",
+   "native": "Lomito",
+   "roman": null,
+   "tier": "extended",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    5,
+    16
+   ]
+  },
+  {
+   "id": "revuelto_gramajo",
+   "name": "Revuelto gramajo",
+   "native": "Revuelto Gramajo",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    9,
+    12,
+    15
+   ]
+  },
+  {
+   "id": "ensalada_rusa",
+   "name": "Ensalada rusa",
+   "native": "Ensalada rusa",
+   "roman": null,
+   "tier": "extended",
+   "category": "salad",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    12,
+    15
+   ]
+  },
+  {
+   "id": "pastel_de_papa",
+   "name": "Pastel de papa",
+   "native": "Pastel de papa",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    10
+   ]
+  },
+  {
+   "id": "picada",
+   "name": "Picada",
+   "native": "Picada",
+   "roman": null,
+   "tier": "core",
+   "category": "snack",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    5,
+    9,
+    14
+   ]
+  },
+  {
+   "id": "torta_frita",
+   "name": "Torta frita",
+   "native": "Torta frita",
+   "roman": null,
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    6,
+    7
+   ]
+  },
+  {
+   "id": "panqueque_dulce_de_leche",
+   "name": "Panqueques con dulce de leche",
+   "native": "Panqueques con dulce de leche",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    17
+   ]
+  },
+  {
+   "id": "queso_y_dulce",
+   "name": "Queso y dulce",
+   "native": "Queso y dulce",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    5,
+    12
+   ]
+  },
+  {
+   "id": "morcilla_argentine",
+   "name": "Morcilla",
+   "native": "Morcilla",
+   "roman": null,
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    13,
+    18
+   ]
+  },
+  {
+   "id": "chivito",
+   "name": "Chivito",
+   "native": "Chivito",
+   "roman": null,
+   "tier": "core",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    14,
+    19
+   ]
+  },
+  {
+   "id": "olimpico",
+   "name": "Olimpico",
+   "native": "Olímpico",
+   "roman": null,
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    12,
+    20
+   ]
+  },
+  {
+   "id": "asado_de_tira",
+   "name": "Asado de tira",
+   "native": "Asado de tira",
+   "roman": null,
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    5,
+    13,
+    17
+   ]
+  },
+  {
+   "id": "mbeju",
+   "name": "Mbeju",
+   "native": "Mbejú",
+   "roman": null,
+   "tier": "core",
+   "category": "bread",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    6,
+    21,
+    22
+   ]
+  },
+  {
+   "id": "soo_yosopy",
+   "name": "So'o yosopy",
+   "native": "Sooyosopy",
+   "roman": null,
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    6,
+    21,
+    22
+   ]
+  },
+  {
+   "id": "kiveve",
+   "name": "Kiveve",
+   "native": "Kiveve",
+   "roman": null,
+   "tier": "extended",
+   "category": "side",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    22,
+    23
+   ]
+  },
+  {
+   "id": "vori_vori",
+   "name": "Vori vori",
+   "native": "Vori vori",
+   "roman": null,
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    6,
+    21,
+    22
+   ]
+  },
+  {
+   "id": "pastel_de_choclo",
+   "name": "Pastel de choclo",
+   "native": "Pastel de choclo",
+   "roman": null,
+   "tier": "core",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    24,
+    25,
+    26
+   ]
+  },
+  {
+   "id": "cazuela_chilena",
+   "name": "Cazuela",
+   "native": "Cazuela",
+   "roman": null,
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    25,
+    26
+   ]
+  },
+  {
+   "id": "porotos_granados",
+   "name": "Porotos granados",
+   "native": "Porotos granados",
+   "roman": null,
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    24,
+    25,
+    26
+   ]
+  },
+  {
+   "id": "charquican",
+   "name": "Charquican",
+   "native": "Charquicán",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    16,
+    25,
+    26
+   ]
+  },
+  {
+   "id": "completo",
+   "name": "Completo",
+   "native": "Completo",
+   "roman": null,
+   "tier": "core",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    8,
+    25,
+    26
+   ]
+  },
+  {
+   "id": "chorrillana",
+   "name": "Chorrillana",
+   "native": "Chorrillana",
+   "roman": null,
+   "tier": "core",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    25,
+    26,
+    27
+   ]
+  },
+  {
+   "id": "pastel_de_jaiba",
+   "name": "Pastel de jaiba",
+   "native": "Pastel de jaiba",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    8,
+    25,
+    27
+   ]
+  },
+  {
+   "id": "machas_a_la_parmesana",
+   "name": "Machas a la parmesana",
+   "native": "Machas a la parmesana",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    24,
+    25,
+    26
+   ]
+  },
+  {
+   "id": "paila_marina",
+   "name": "Paila marina",
+   "native": "Paila marina",
+   "roman": null,
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    10,
+    16,
+    24
+   ]
+  },
+  {
+   "id": "caldillo_de_congrio",
+   "name": "Caldillo de congrio",
+   "native": "Caldillo de congrio",
+   "roman": null,
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    16,
+    26,
+    27
+   ]
+  },
+  {
+   "id": "sopaipillas",
+   "name": "Sopaipillas",
+   "native": "Sopaipillas",
+   "roman": null,
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    8,
+    26,
+    27
+   ]
+  },
+  {
+   "id": "barros_luco",
+   "name": "Barros luco",
+   "native": "Barros Luco",
+   "roman": null,
+   "tier": "extended",
+   "category": "street",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    8,
+    16,
+    26
+   ]
+  },
+  {
+   "id": "ensalada_chilena",
+   "name": "Ensalada chilena",
+   "native": "Ensalada chilena",
+   "roman": null,
+   "tier": "extended",
+   "category": "salad",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    10,
+    16,
+    25
+   ]
+  }
+ ],
+ "pantry": [
+  {
+   "id": "chimichurri",
+   "name": "Chimichurri",
+   "native": "Chimichurri",
+   "type": "sauce",
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "salsa_criolla",
+   "name": "Salsa criolla",
+   "native": "Salsa criolla",
+   "type": "sauce",
+   "src": [
+    1,
+    3,
+    12
+   ]
+  },
+  {
+   "id": "oregano",
+   "name": "Oregano",
+   "native": "Orégano",
+   "type": "herb",
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "paprika",
+   "name": "Paprika",
+   "native": "Pimentón",
+   "type": "spice",
+   "src": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "cumin",
+   "name": "Cumin",
+   "native": "Comino",
+   "type": "spice",
+   "src": [
+    1,
+    26,
+    27
+   ]
+  },
+  {
+   "id": "dulce_de_leche",
+   "name": "Dulce de leche",
+   "native": "Dulce de leche",
+   "type": "sweetener",
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "provolone",
+   "name": "Provolone",
+   "native": "Provolone",
+   "type": "cheese",
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "merken",
+   "name": "Merken (smoked Chilean chili)",
+   "native": "Merkén",
+   "type": "spice",
+   "src": [
+    8,
+    26,
+    27
+   ]
+  },
+  {
+   "id": "pebre",
+   "name": "Pebre",
+   "native": "Pebre",
+   "type": "sauce",
+   "src": [
+    24,
+    25,
+    26
+   ]
+  },
+  {
+   "id": "quince_paste",
+   "name": "Quince paste",
+   "native": "Dulce de membrillo",
+   "type": "sweetener",
+   "src": [
+    0,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "wine_vinegar",
+   "name": "Wine vinegar",
+   "native": "Vinagre",
+   "type": "sauce",
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "chorizo",
+   "name": "Chorizo (fresh)",
+   "native": "Chorizo",
+   "type": "cured_meat",
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "chili_flakes",
+   "name": "Chili flakes",
+   "native": "Ají molido",
+   "type": "spice",
+   "src": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "parsley",
+   "name": "Parsley",
+   "native": "Perejil",
+   "type": "herb",
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "olive_oil",
+   "name": "Olive oil",
+   "native": "Aceite de oliva",
+   "type": "fat",
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "cilantro",
+   "name": "Cilantro",
+   "native": "Cilantro",
+   "type": "herb",
+   "src": [
+    1,
+    16,
+    25
+   ]
+  },
+  {
+   "id": "mozzarella",
+   "name": "Mozzarella",
+   "native": "Muzzarella",
+   "type": "cheese",
+   "src": [
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "bay_leaf",
+   "name": "Bay leaf",
+   "native": "Laurel",
+   "type": "herb",
+   "src": [
+    1,
+    6,
+    26
+   ]
+  }
+ ],
+ "sources": [
+  "https://www.savoredjourneys.com/?p=34812",
+  "https://argentineasado.com/recipes/30-dishes-from-argentine-cuisine/",
+  "https://rainforestcruises.com/guides/argentina-traditional-food",
+  "https://willflyforfood.net/food-in-argentina",
+  "https://travelfoodatlas.com/paraguayan-food",
+  "https://solsalute.com/blog/popular-food-in-argentina/",
+  "https://www.fifteen.net/dishes/paraguayan",
+  "https://www.celebritycruises.com/blog/uruguayan-food",
+  "https://worldlyadventurer.com/?p=10683",
+  "https://pickupthefork.substack.com/p/36-dishes-every-traveler-should-try",
+  "https://en.wikipedia.org/wiki/Chilean_cuisine",
+  "https://www.selectlatinamerica.co.uk/blog/guide-uruguayan-food/",
+  "https://lacademie.com/uruguayan-foods",
+  "https://gobackpacking.com/travel-guides/uruguay/uruguayan-food-typical-traditional-cuisine/",
+  "https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-argentina",
+  "https://www.roughguides.com/argentina/best-food-buenos-aires/",
+  "https://www.baconismagic.ca/chile/traditional-chilean-food/",
+  "https://en.wikipedia.org/wiki/Argentine_cuisine",
+  "https://www.nationalgeographic.com/travel/article/culinary-guide-montevideo-uruguay",
+  "https://www.worldtravelguide.net/guides/south-america/uruguay/food-and-drink",
+  "https://en.wikipedia.org/wiki/Uruguayan_cuisine",
+  "https://southamericabackpacker.com/paraguay-food/",
+  "https://paraguayembassy.in/cuisine/",
+  "https://en.wikipedia.org/wiki/Paraguayan_cuisine",
+  "https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-chile",
+  "https://matadornetwork.com/read/traditional-chilean-dishes",
+  "https://www.chefspencil.com/25-most-popular-dishes-in-chile-with-photos/",
+  "https://www.chile.travel/en/blog-en-2/chilean-food-day-5-dishes-of-our-nations-gastronomy-you-must-try/"
+ ],
+ "matches": {},
+ "notes": [
+  "Scope: Argentine, Chilean, Paraguayan and Uruguayan dishes are pooled because the cuisine covers all four territories.",
+  "Uncertain: Empanadas are baked in Buenos Aires and fried in several provinces and in Chile (empanadas fritas). Only the fried version is listed; empanada de pino (baked) is left out by the no-baking rule.",
+  "Scope: Left out as baked: alfajores, medialunas, pizza, fainá, fugazzeta, tartas, pascualina, pionono, flan, chipa, sopa paraguaya, pan amasado. Whole-animal asado al palo and curanto en hoyo (earth oven) are left out as showpieces.",
+  "Id: morcilla_argentine is suffixed because morcilla is already a Spanish id; asado, humita, milanesa and chivito are bare ids with home in this cuisine. milanesa differs from cotoletta_alla_milanese. noquis_del_29 is separate from the Italian gnocchi id.",
+  "Uncertain: Pastel de jaiba and pastel de choclo are oven casseroles, not pastry, so they are kept. Humita covers the Argentine, Chilean and Andean corn dish and is listed here only.",
+  "Candidate: Mote con huesillo (thick but a drink), payagua mascada, bori bori, chupe de locos, pantruca, yopara, arrollado huaso, bondiola sandwich, vitel tone; each had fewer than two independent sources or is a drink.",
+  "Uncertain: Pebre and chimichurri are sauces, listed under pantry and not as dishes."
+ ]
+}

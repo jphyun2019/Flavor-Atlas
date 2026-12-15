@@ -1,0 +1,860 @@
+{
+ "region": "africa",
+ "cuisine": "nigerian",
+ "dishes": [
+  {
+   "id": "jollof_rice_nigerian",
+   "name": "Nigerian jollof rice",
+   "native": "Jollof",
+   "roman": null,
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    4,
+    9
+   ]
+  },
+  {
+   "id": "nigerian_fried_rice",
+   "name": "Nigerian fried rice",
+   "native": "Fried rice",
+   "roman": null,
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    8,
+    9
+   ]
+  },
+  {
+   "id": "ofada_stew",
+   "name": "Ofada rice and ayamase",
+   "native": "Ọ̀fadà / Ayamase",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    4,
+    9
+   ]
+  },
+  {
+   "id": "egusi_soup",
+   "name": "Egusi soup",
+   "native": "Ọbẹ̀ ẹ̀gúsí / Ofe egusi",
+   "roman": null,
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    4,
+    9
+   ]
+  },
+  {
+   "id": "ogbono_soup",
+   "name": "Ogbono soup",
+   "native": "Ofe ogbono",
+   "roman": null,
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "okra_soup_nigerian",
+   "name": "Nigerian okra soup",
+   "native": "Obe ila / Okro soup",
+   "roman": null,
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    9
+   ]
+  },
+  {
+   "id": "efo_riro",
+   "name": "Efo riro",
+   "native": "Ẹ̀fọ́ rírò",
+   "roman": null,
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    4,
+    9
+   ]
+  },
+  {
+   "id": "banga_soup",
+   "name": "Banga soup",
+   "native": "Banga / Ofe akwu",
+   "roman": null,
+   "tier": "core",
+   "category": "soup",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    4,
+    9
+   ]
+  },
+  {
+   "id": "amala_and_ewedu",
+   "name": "Amala and ewedu",
+   "native": "Àmàlà àti ẹ̀wẹ́dú",
+   "roman": null,
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    4,
+    9
+   ]
+  },
+  {
+   "id": "gbegiri",
+   "name": "Gbegiri",
+   "native": "Gbegiri",
+   "roman": null,
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    4,
+    8,
+    9
+   ]
+  },
+  {
+   "id": "edikang_ikong",
+   "name": "Edikang ikong",
+   "native": "Edikang ikong",
+   "roman": null,
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    4,
+    8,
+    10
+   ]
+  },
+  {
+   "id": "afang_soup",
+   "name": "Afang soup",
+   "native": "Afang",
+   "roman": null,
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "oha_soup",
+   "name": "Oha soup",
+   "native": "Ofe oha",
+   "roman": null,
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "ofe_nsala",
+   "name": "Ofe nsala (white soup)",
+   "native": "Ofe nsala",
+   "roman": null,
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    7,
+    8,
+    10
+   ]
+  },
+  {
+   "id": "bitterleaf_soup",
+   "name": "Bitterleaf soup",
+   "native": "Ofe onugbu",
+   "roman": null,
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    7,
+    8,
+    10
+   ]
+  },
+  {
+   "id": "miyan_kuka",
+   "name": "Miyan kuka",
+   "native": "Miyan kuka",
+   "roman": null,
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    4,
+    8
+   ]
+  },
+  {
+   "id": "miyan_taushe",
+   "name": "Miyan taushe",
+   "native": "Miyan taushe",
+   "roman": null,
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    7,
+    8
+   ]
+  },
+  {
+   "id": "atama_soup",
+   "name": "Atama soup",
+   "native": "Atama",
+   "roman": null,
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    7,
+    8,
+    10
+   ]
+  },
+  {
+   "id": "pepper_soup",
+   "name": "Pepper soup",
+   "native": "Pepper soup",
+   "roman": null,
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    4,
+    9
+   ]
+  },
+  {
+   "id": "pounded_yam",
+   "name": "Pounded yam",
+   "native": "Iyán",
+   "roman": null,
+   "tier": "core",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    4,
+    9
+   ]
+  },
+  {
+   "id": "eba",
+   "name": "Eba",
+   "native": "Èbà",
+   "roman": null,
+   "tier": "core",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "tuwo_shinkafa",
+   "name": "Tuwo shinkafa",
+   "native": "Tuwon shinkafa",
+   "roman": null,
+   "tier": "core",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "fufu_nigerian",
+   "name": "Nigerian fufu",
+   "native": "Fufu / Akpu",
+   "roman": null,
+   "tier": "extended",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    4,
+    9
+   ]
+  },
+  {
+   "id": "suya",
+   "name": "Suya",
+   "native": "Suya / Tsire",
+   "roman": null,
+   "tier": "core",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "asun",
+   "name": "Asun",
+   "native": "Asun",
+   "roman": null,
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    4,
+    7
+   ]
+  },
+  {
+   "id": "kilishi",
+   "name": "Kilishi",
+   "native": "Kilishi",
+   "roman": null,
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    4,
+    7
+   ]
+  },
+  {
+   "id": "nkwobi",
+   "name": "Nkwobi",
+   "native": "Nkwobi",
+   "roman": null,
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    9
+   ]
+  },
+  {
+   "id": "isi_ewu",
+   "name": "Isi ewu",
+   "native": "Isi ewu",
+   "roman": null,
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    9,
+    10
+   ]
+  },
+  {
+   "id": "gizdodo",
+   "name": "Gizdodo",
+   "native": "Gizdodo",
+   "roman": null,
+   "tier": "extended",
+   "category": "street",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    4,
+    7
+   ]
+  },
+  {
+   "id": "dodo",
+   "name": "Dodo (fried plantain)",
+   "native": "Dòdò",
+   "roman": null,
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "akara",
+   "name": "Akara",
+   "native": "Àkàrà / Kosai",
+   "roman": null,
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "moi_moi",
+   "name": "Moi moi",
+   "native": "Mọ́ín-mọ́ín",
+   "roman": null,
+   "tier": "core",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    4,
+    9
+   ]
+  },
+  {
+   "id": "ewa_agoyin",
+   "name": "Ewa agoyin",
+   "native": "Ẹ̀wà agọ̀yìn",
+   "roman": null,
+   "tier": "core",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "abacha",
+   "name": "Abacha and ugba (African salad)",
+   "native": "Abacha na ugba",
+   "roman": null,
+   "tier": "extended",
+   "category": "salad",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    4,
+    9
+   ]
+  },
+  {
+   "id": "okpa",
+   "name": "Okpa",
+   "native": "Okpa",
+   "roman": null,
+   "tier": "extended",
+   "category": "street",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    7
+   ]
+  },
+  {
+   "id": "masa",
+   "name": "Masa",
+   "native": "Masa / Waina",
+   "roman": null,
+   "tier": "extended",
+   "category": "street",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    7,
+    8
+   ]
+  },
+  {
+   "id": "yam_porridge",
+   "name": "Yam porridge",
+   "native": "Asaro",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    9,
+    10
+   ]
+  },
+  {
+   "id": "nigerian_stew",
+   "name": "Nigerian pepper stew",
+   "native": "Obe ata",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    8,
+    9
+   ]
+  },
+  {
+   "id": "chin_chin",
+   "name": "Chin chin",
+   "native": "Chin chin",
+   "roman": null,
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    4,
+    9
+   ]
+  },
+  {
+   "id": "puff_puff_nigerian",
+   "name": "Nigerian puff-puff",
+   "native": "Puff-puff",
+   "roman": null,
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "ekpang_nkukwo",
+   "name": "Ekpang nkukwo",
+   "native": "Ekpang nkukwo",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    7,
+    10
+   ]
+  }
+ ],
+ "pantry": [
+  {
+   "id": "palm_oil",
+   "name": "Red palm oil",
+   "native": "Epo pupa / mmanu nri",
+   "type": "fat",
+   "src": [
+    5,
+    6,
+    4
+   ]
+  },
+  {
+   "id": "scotch_bonnet",
+   "name": "Scotch bonnet chili",
+   "native": "Ata rodo",
+   "type": "spice",
+   "src": [
+    3,
+    4,
+    9
+   ]
+  },
+  {
+   "id": "chili_powder",
+   "name": "Dry pepper (ground chili)",
+   "native": "Ata gigun",
+   "type": "spice",
+   "src": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "crayfish",
+   "name": "Ground dried crayfish",
+   "native": "Ede / oporo",
+   "type": "other",
+   "src": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "stockfish",
+   "name": "Stockfish (dried cod)",
+   "native": "Panla / okporoko",
+   "type": "other",
+   "src": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "dried_fish",
+   "name": "Smoked and dried fish",
+   "native": "Eja gbigbe / azu",
+   "type": "other",
+   "src": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "locust_bean",
+   "name": "Fermented locust beans (iru)",
+   "native": "Iru / dawadawa / ogiri okpei",
+   "type": "paste",
+   "src": [
+    3,
+    4,
+    9
+   ]
+  },
+  {
+   "id": "ogbono",
+   "name": "Ogbono (wild mango seeds)",
+   "native": "Ogbono / apon",
+   "type": "nut",
+   "src": [
+    3,
+    4,
+    6
+   ]
+  },
+  {
+   "id": "egusi",
+   "name": "Egusi (melon seeds)",
+   "native": "Ẹ̀gúsí",
+   "type": "nut",
+   "src": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "uziza",
+   "name": "Uziza seeds",
+   "native": "Uziza",
+   "type": "spice",
+   "src": [
+    3,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "calabash_nutmeg",
+   "name": "Calabash nutmeg",
+   "native": "Ehuru / ehu",
+   "type": "spice",
+   "src": [
+    3,
+    5,
+    9
+   ]
+  },
+  {
+   "id": "alligator_pepper",
+   "name": "Alligator pepper",
+   "native": "Ata ire / mmimi",
+   "type": "spice",
+   "src": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "grains_of_selim",
+   "name": "Grains of Selim",
+   "native": "Urheri / kimba",
+   "type": "spice",
+   "src": [
+    1,
+    5
+   ]
+  },
+  {
+   "id": "yaji",
+   "name": "Yaji (suya spice)",
+   "native": "Yaji / kuli-kuli mix",
+   "type": "spice",
+   "src": [
+    0,
+    2,
+    4
+   ]
+  },
+  {
+   "id": "ugba",
+   "name": "Ugba (fermented oil bean)",
+   "native": "Ugba / ukpaka",
+   "type": "pickle",
+   "src": [
+    4,
+    5,
+    7
+   ]
+  },
+  {
+   "id": "utazi",
+   "name": "Utazi leaf",
+   "native": "Utazi",
+   "type": "herb",
+   "src": [
+    2,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "scent_leaf",
+   "name": "Scent leaf",
+   "native": "Efirin / nchanwu",
+   "type": "herb",
+   "src": [
+    5,
+    7
+   ]
+  },
+  {
+   "id": "curry_powder",
+   "name": "Curry powder",
+   "native": "Curry",
+   "type": "spice",
+   "src": [
+    3,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "thyme",
+   "name": "Thyme",
+   "native": "Thyme",
+   "type": "herb",
+   "src": [
+    3,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "bouillon_cube",
+   "name": "Bouillon cube",
+   "native": "Maggi / Knorr",
+   "type": "stock",
+   "src": [
+    4,
+    6
+   ]
+  }
+ ],
+ "sources": [
+  "https://www.nationalgeographic.com/travel/article/essential-west-african-dishes-recipes",
+  "https://en.wikipedia.org/wiki/West_African_cuisine",
+  "https://www.chefspencil.com/top-20-nigerian-foods/",
+  "https://www.remitly.com/blog/lifestyle-culture/nigerian-dishes/",
+  "https://willflyforfood.net/food-in-nigeria",
+  "https://www.salon.com/2021/03/09/the-seven-pantry-essentials-in-my-nigerian-kitchen_partner/",
+  "https://allnigerianfoods.com/21-nigerian-foodstuffs-and-ingredients",
+  "https://en.wikipedia.org/wiki/Nigerian_cuisine",
+  "https://cheflolaskitchen.com/a-guide-to-the-delicious-nigerian-food/",
+  "https://thekitchencommunity.org/our-best-nigerian-food-recipes-2/",
+  "https://www.africanfoods.co.uk/nigerian-foods.html"
+ ],
+ "matches": {},
+ "notes": [
+  "Id: jollof_rice_nigerian is the Nigerian version; the bare jollof_rice sits with West African because sources trace the dish to the Jolof (Wolof) Empire.",
+  "Id: fufu_nigerian, puff_puff_nigerian and okra_soup_nigerian are suffixed because fufu, puff_puff and okra_soup are bare ids in west_african; Nigerian sources list all three.",
+  "Id: stockfish is a new id kept apart from dried_fish (dried salted cod versus smoked river and sea fish); crayfish is a new id kept apart from dried_shrimp (smoked ground product). Reviewer may merge.",
+  "Id: yaji, calabash_nutmeg, alligator_pepper, uziza, ugba, utazi, scent_leaf and stockfish are new ingredient ids; the rest reuse existing ids.",
+  "Uncertain: banga_soup is marked rare but is a big Niger Delta dish; ofe nsala, miyan taushe, atama soup, nkwobi, isi ewu and ekpang nkukwo are marked legendary as regional or labour-intensive dishes, a guess.",
+  "Uncertain: many entries rely on regional lists (kitchencommunity, Chef Lola, africanfoods.co.uk) that may borrow from each other; Wikipedia is used at most once per entry.",
+  "Uncertain: moi_moi has category other because no category fits a steamed bean pudding; ewa_agoyin and okpa are categorized as street rather than stew.",
+  "Uncertain: nigerian_stew (obe ata) is a base sauce eaten with rice, yam and swallows; its sources (Chef Lola and kitchencommunity) name beef or pepper stew rather than one fixed dish.",
+  "Uncertain: grains_of_selim cites Wikipedia (West African cuisine) and a Salon essay; alligator_pepper and calabash_nutmeg are named as pepper soup spices in a few lists but the Salon essay equates alligator pepper with grains of paradise.",
+  "Scope: baked items (meat pie, Nigerian buns, egg roll, sausage roll) and drinks (zobo, kunu, fura, palm wine) are left out; boli, chin chin and puff-puff are fried so they stay.",
+  "Candidate: boli (roasted plantain), ponmo, pate, kuli kuli, ukwa, tuwo masara, dambu nama, ofe owerri, ofe akwu, sinasir, beans and plantain, Nigerian shawarma and ekuru each had one readable source or only a passing mention.",
+  "Candidate: pantry items with one source only (pepper soup spice blend, potash or akaun, ogiri, banga spice) were left out."
+ ]
+}

@@ -1,0 +1,661 @@
+{
+ "region": "europe",
+ "cuisine": "hungarian",
+ "dishes": [
+  {
+   "id": "goulash",
+   "name": "Goulash (Gulyásleves)",
+   "native": "Gulyásleves",
+   "roman": null,
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "chicken_paprikash",
+   "name": "Chicken paprikash",
+   "native": "Paprikás csirke",
+   "roman": null,
+   "tier": "core",
+   "category": "braise",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "langos",
+   "name": "Lángos",
+   "native": "Lángos",
+   "roman": null,
+   "tier": "core",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "halaszle",
+   "name": "Fisherman's soup",
+   "native": "Halászlé",
+   "roman": null,
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "toltott_kaposzta",
+   "name": "Stuffed cabbage",
+   "native": "Töltött káposzta",
+   "roman": null,
+   "tier": "core",
+   "category": "braise",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "lecso",
+   "name": "Lecsó",
+   "native": "Lecsó",
+   "roman": null,
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    3,
+    5,
+    4
+   ]
+  },
+  {
+   "id": "porkolt",
+   "name": "Pörkölt",
+   "native": "Pörkölt",
+   "roman": null,
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "fozelek",
+   "name": "Főzelék",
+   "native": "Főzelék",
+   "roman": null,
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    3,
+    6,
+    4
+   ]
+  },
+  {
+   "id": "turos_csusza",
+   "name": "Túrós csusza",
+   "native": "Túrós csusza",
+   "roman": null,
+   "tier": "core",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    3,
+    7,
+    8,
+    4
+   ]
+  },
+  {
+   "id": "hortobagyi_palacsinta",
+   "name": "Hortobágyi palacsinta",
+   "native": "Hortobágyi palacsinta",
+   "roman": null,
+   "tier": "core",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "nokedli",
+   "name": "Nokedli",
+   "native": "Nokedli",
+   "roman": null,
+   "tier": "core",
+   "category": "dumpling",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    3,
+    6,
+    4
+   ]
+  },
+  {
+   "id": "meggyleves",
+   "name": "Sour cherry soup",
+   "native": "Meggyleves",
+   "roman": null,
+   "tier": "core",
+   "category": "soup",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    3,
+    6,
+    7,
+    4
+   ]
+  },
+  {
+   "id": "jokai_bableves",
+   "name": "Jókai bean soup",
+   "native": "Jókai bableves",
+   "roman": null,
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    3,
+    6,
+    4
+   ]
+  },
+  {
+   "id": "orjaleves",
+   "name": "Pork bone soup",
+   "native": "Orjaleves",
+   "roman": null,
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "korhelyleves",
+   "name": "Sauerkraut soup (Korhelyleves)",
+   "native": "Korhelyleves",
+   "roman": null,
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    7,
+    8,
+    4
+   ]
+  },
+  {
+   "id": "husleves",
+   "name": "Hungarian meat soup",
+   "native": "Húsleves",
+   "roman": null,
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    6,
+    7,
+    4
+   ]
+  },
+  {
+   "id": "pacal_porkolt",
+   "name": "Tripe stew",
+   "native": "Pacalpörkölt",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    1,
+    6,
+    7,
+    8,
+    4
+   ]
+  },
+  {
+   "id": "szekelykaposzta",
+   "name": "Székely goulash (Székelykáposzta)",
+   "native": "Székelykáposzta",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    6,
+    7,
+    4
+   ]
+  },
+  {
+   "id": "paprikas_krumpli",
+   "name": "Potato paprikash",
+   "native": "Paprikás krumpli",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    6,
+    7,
+    4
+   ]
+  },
+  {
+   "id": "rakott_krumpli",
+   "name": "Rakott krumpli",
+   "native": "Rakott krumpli",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    3,
+    7,
+    4
+   ]
+  },
+  {
+   "id": "kaposztas_teszta",
+   "name": "Káposztás tészta",
+   "native": "Káposztás tészta",
+   "roman": null,
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    3,
+    7
+   ]
+  },
+  {
+   "id": "rantott_sajt",
+   "name": "Fried cheese (Rántott sajt)",
+   "native": "Rántott sajt",
+   "roman": null,
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    4
+   ]
+  },
+  {
+   "id": "korozott",
+   "name": "Körözött (paprika cheese spread)",
+   "native": "Körözött",
+   "roman": null,
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    6,
+    7,
+    4
+   ]
+  },
+  {
+   "id": "libamaj",
+   "name": "Goose liver (Libamáj)",
+   "native": "Libamáj",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    1,
+    9,
+    6,
+    7
+   ]
+  },
+  {
+   "id": "kolbasz",
+   "name": "Kolbász (Hungarian sausage)",
+   "native": "Kolbász",
+   "roman": null,
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    6,
+    7,
+    4
+   ]
+  },
+  {
+   "id": "hurka",
+   "name": "Hurka (liver and blood sausage)",
+   "native": "Hurka",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    6,
+    7,
+    4
+   ]
+  },
+  {
+   "id": "turogomboc",
+   "name": "Túrógombóc (cottage cheese dumplings)",
+   "native": "Túrógombóc",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    6,
+    7,
+    4
+   ]
+  },
+  {
+   "id": "szilvas_gomboc",
+   "name": "Plum dumplings (Szilvás gombóc)",
+   "native": "Szilvás gombóc",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    7,
+    4
+   ]
+  },
+  {
+   "id": "madartej",
+   "name": "Madártej (floating island)",
+   "native": "Madártej",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    6
+   ]
+  },
+  {
+   "id": "makos_guba",
+   "name": "Mákos guba",
+   "native": "Mákos guba",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    1,
+    7
+   ]
+  },
+  {
+   "id": "palacsinta",
+   "name": "Palacsinta (Hungarian crêpes)",
+   "native": "Palacsinta",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  }
+ ],
+ "pantry": [
+  {
+   "id": "paprika",
+   "name": "Hungarian paprika (Pirospaprika)",
+   "native": "Pirospaprika",
+   "type": "spice",
+   "src": [
+    0,
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "eros_pista",
+   "name": "Paprika paste (Erős Pista, Édes Csemege)",
+   "native": "Erős Pista",
+   "type": "paste",
+   "src": [
+    6,
+    7,
+    4
+   ]
+  },
+  {
+   "id": "sour_cream",
+   "name": "Sour cream (Tejföl)",
+   "native": "Tejföl",
+   "type": "dairy",
+   "src": [
+    0,
+    1,
+    2,
+    4
+   ]
+  },
+  {
+   "id": "caraway",
+   "name": "Caraway seed (Kömény)",
+   "native": "Kömény",
+   "type": "spice",
+   "src": [
+    0,
+    1,
+    7,
+    4
+   ]
+  },
+  {
+   "id": "marjoram",
+   "name": "Marjoram (Majoránna)",
+   "native": "Majoránna",
+   "type": "herb",
+   "src": [
+    0,
+    1,
+    4
+   ]
+  },
+  {
+   "id": "dill",
+   "name": "Dill (Kapor)",
+   "native": "Kapor",
+   "type": "herb",
+   "src": [
+    0,
+    1,
+    2,
+    4
+   ]
+  },
+  {
+   "id": "bay_leaf",
+   "name": "Bay leaf (Babérlevél)",
+   "native": "Babérlevél",
+   "type": "herb",
+   "src": [
+    0,
+    2,
+    4
+   ]
+  },
+  {
+   "id": "quark",
+   "name": "Túró (quark)",
+   "native": "Túró",
+   "type": "dairy",
+   "src": [
+    0,
+    1,
+    6,
+    4
+   ]
+  },
+  {
+   "id": "lard",
+   "name": "Lard (Zsír)",
+   "native": "Zsír",
+   "type": "fat",
+   "src": [
+    0,
+    1,
+    2,
+    4
+   ]
+  },
+  {
+   "id": "bacon",
+   "name": "Smoked bacon (Szalonna)",
+   "native": "Szalonna",
+   "type": "cured_meat",
+   "src": [
+    0,
+    1,
+    6,
+    4
+   ]
+  },
+  {
+   "id": "poppy_seed",
+   "name": "Poppy seed (Mák)",
+   "native": "Mák",
+   "type": "nut",
+   "src": [
+    1,
+    9,
+    6,
+    4
+   ]
+  }
+ ],
+ "sources": [
+  "https://www.tastingtable.com/1473472/hungarian-dishes-try-at-least-once",
+  "https://www.willflyforfood.net/hungarian-food/",
+  "https://travelfoodatlas.com/hungarian-food",
+  "https://www.insightvacations.com/blog/traditional-hungarian-dishes/",
+  "https://en.wikipedia.org/wiki/Hungarian_cuisine",
+  "https://www.nationalgeographic.com/travel/article/goulash-paprikas-food-tour-budapest",
+  "https://welovebudapest.com/en/article/2014/12/16/the-hungarian-food-you-must-try-at-least-once-in-your-life",
+  "https://www.offbeatbudapest.com/budapest-city-guide/best-traditional-hungarian-dishes/",
+  "https://theplanetd.com/traditional-hungarian-food/",
+  "https://www.nationalgeographic.com/travel/article/flavours-hungary"
+ ],
+ "matches": {},
+ "notes": [
+  "Scope: baked goods dropped from the earlier pass (chimney cake, Dobos torta) and not re-added: Somlói galuska, Krémes, Rigó Jancsi, Eszterházy, pogácsa, rétes, beigli (all sponge, pastry or baked). Chimney cake is also roasted on a spit.",
+  "Uncertain: Mákos guba is made from stale rolls soaked in milk and poppy seed and is often warmed in the oven; kept as a pudding, tagged legendary because only Will Fly for Food and Offbeat Budapest list it.",
+  "Candidate: Brassói aprópecsenye, Cholent (sólet, National Geographic only), Pisztráng (trout, Insight Vacations only), Túró Rudi (snack bar, Insight Vacations only), Kocsonya (aspic) and gesztenyepüré each lacked a second source naming them as a dish.",
+  "Id: goulash is the bare id for Hungarian gulyásleves (home of the dish); German, Polish and others should suffix. toltott_kaposzta is the Hungarian stuffed cabbage; gołąbki and holubtsi sit in eastern_european under golabki. kolbasz is listed as a dish because Tasting Table, Travel Food Atlas and two Budapest guides name it.",
+  "Uncertain: Hortobágyi palacsinta, rakott krumpli, hurka and libamáj use category other (meat-filled crêpes, layered potato casserole, offal sausage, foie gras). Libamáj and pacalpörkölt are tagged legendary as hard for a home cook, not as impossible.",
+  "Uncertain: halászlé and töltött káposzta are core because five or more guides list them first; the earlier pass had them as extended.",
+  "Uncertain: no drink is listed. Pálinka and Tokaji are drinks and have no thick form; none added.",
+  "Uncertain: onion, garlic, potato, pork, beef, chicken, tomato, cabbage and pasta from the earlier pantry were dropped under the leave-out rule (near-universal, proteins, starches, ordinary vegetables). Fresh Hungarian wax pepper was also left out as a vegetable."
+ ]
+}

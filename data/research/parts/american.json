@@ -1,0 +1,983 @@
+{
+ "region": "americas",
+ "cuisine": "american",
+ "dishes": [
+  {
+   "id": "hamburger",
+   "name": "Hamburger",
+   "native": "Hamburger",
+   "roman": null,
+   "tier": "core",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    7
+   ]
+  },
+  {
+   "id": "hot_dog",
+   "name": "Hot dog",
+   "native": "Hot dog",
+   "roman": null,
+   "tier": "core",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    7
+   ]
+  },
+  {
+   "id": "clam_chowder",
+   "name": "New England clam chowder",
+   "native": "New England clam chowder",
+   "roman": null,
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    4,
+    6
+   ]
+  },
+  {
+   "id": "buffalo_wings",
+   "name": "Buffalo wings",
+   "native": "Buffalo wings",
+   "roman": null,
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    6
+   ]
+  },
+  {
+   "id": "philly_cheesesteak",
+   "name": "Philly cheesesteak",
+   "native": "Philly cheesesteak",
+   "roman": null,
+   "tier": "core",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    6
+   ]
+  },
+  {
+   "id": "new_york_pizza",
+   "name": "New York-style pizza",
+   "native": "New York-style pizza",
+   "roman": null,
+   "tier": "core",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "chili_con_carne",
+   "name": "Chili con carne",
+   "native": "Chili con carne",
+   "roman": null,
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    7
+   ]
+  },
+  {
+   "id": "texas_brisket",
+   "name": "Texas barbecue brisket",
+   "native": "Texas barbecue brisket",
+   "roman": null,
+   "tier": "core",
+   "category": "grill",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": "bbq_ribs",
+   "name": "Barbecued ribs",
+   "native": "Barbecued ribs",
+   "roman": null,
+   "tier": "core",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    7
+   ]
+  },
+  {
+   "id": "pancakes",
+   "name": "Pancakes",
+   "native": "Pancakes",
+   "roman": null,
+   "tier": "core",
+   "category": "bread",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "lobster_roll",
+   "name": "Lobster roll",
+   "native": "Lobster roll",
+   "roman": null,
+   "tier": "core",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    7
+   ]
+  },
+  {
+   "id": "cobb_salad",
+   "name": "Cobb salad",
+   "native": "Cobb salad",
+   "roman": null,
+   "tier": "core",
+   "category": "salad",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    6
+   ]
+  },
+  {
+   "id": "crab_cakes",
+   "name": "Maryland crab cakes",
+   "native": "Maryland crab cakes",
+   "roman": null,
+   "tier": "core",
+   "category": "fried",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    3,
+    6,
+    7
+   ]
+  },
+  {
+   "id": "meatloaf",
+   "name": "Meatloaf",
+   "native": "Meatloaf",
+   "roman": null,
+   "tier": "core",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    7
+   ]
+  },
+  {
+   "id": "roast_turkey",
+   "name": "Thanksgiving roast turkey",
+   "native": "Thanksgiving roast turkey",
+   "roman": null,
+   "tier": "core",
+   "category": "other",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    2,
+    8
+   ]
+  },
+  {
+   "id": "pot_roast",
+   "name": "Pot roast",
+   "native": "Pot roast",
+   "roman": null,
+   "tier": "core",
+   "category": "braise",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    8
+   ]
+  },
+  {
+   "id": "eggs_benedict",
+   "name": "Eggs Benedict",
+   "native": "Eggs Benedict",
+   "roman": null,
+   "tier": "core",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    7
+   ]
+  },
+  {
+   "id": "spaghetti_and_meatballs",
+   "name": "Spaghetti and meatballs",
+   "native": "Spaghetti and meatballs",
+   "roman": null,
+   "tier": "core",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "nachos",
+   "name": "Nachos",
+   "native": "Nachos",
+   "roman": null,
+   "tier": "core",
+   "category": "snack",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "chicago_deep_dish_pizza",
+   "name": "Chicago deep-dish pizza",
+   "native": "Chicago deep-dish pizza",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    6
+   ]
+  },
+  {
+   "id": "cincinnati_chili",
+   "name": "Cincinnati chili",
+   "native": "Cincinnati chili",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    6
+   ]
+  },
+  {
+   "id": "pastrami_on_rye",
+   "name": "Pastrami on rye",
+   "native": "Pastrami on rye",
+   "roman": null,
+   "tier": "extended",
+   "category": "street",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    9
+   ]
+  },
+  {
+   "id": "reuben",
+   "name": "Reuben sandwich",
+   "native": "Reuben sandwich",
+   "roman": null,
+   "tier": "extended",
+   "category": "street",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "fried_cheese_curds",
+   "name": "Fried cheese curds",
+   "native": "Fried cheese curds",
+   "roman": null,
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "chicken_fried_steak",
+   "name": "Chicken-fried steak",
+   "native": "Chicken-fried steak",
+   "roman": null,
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    6
+   ]
+  },
+  {
+   "id": "fajitas",
+   "name": "Fajitas",
+   "native": "Fajitas",
+   "roman": null,
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    9
+   ]
+  },
+  {
+   "id": "coleslaw",
+   "name": "Coleslaw",
+   "native": "Coleslaw",
+   "roman": null,
+   "tier": "extended",
+   "category": "salad",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    9
+   ]
+  },
+  {
+   "id": "doughnuts",
+   "name": "Doughnuts",
+   "native": "Doughnuts",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "peanut_butter_and_jelly",
+   "name": "Peanut butter and jelly sandwich",
+   "native": "Peanut butter and jelly sandwich",
+   "roman": null,
+   "tier": "extended",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    8
+   ]
+  },
+  {
+   "id": "shrimp_cocktail",
+   "name": "Shrimp cocktail",
+   "native": "Shrimp cocktail",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    7
+   ]
+  },
+  {
+   "id": "general_tsos_chicken",
+   "name": "General Tso's chicken",
+   "native": "General Tso's chicken",
+   "roman": null,
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    7
+   ]
+  },
+  {
+   "id": "crunchy_beef_taco",
+   "name": "Hard-shell ground beef taco",
+   "native": "Hard-shell ground beef taco",
+   "roman": null,
+   "tier": "extended",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    7
+   ]
+  },
+  {
+   "id": "matzo_ball_soup",
+   "name": "Matzo ball soup",
+   "native": "Matzo ball soup",
+   "roman": null,
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    7,
+    8
+   ]
+  },
+  {
+   "id": "cioppino",
+   "name": "Cioppino",
+   "native": "Cioppino",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    9
+   ]
+  },
+  {
+   "id": "italian_beef",
+   "name": "Chicago Italian beef sandwich",
+   "native": "Chicago Italian beef sandwich",
+   "roman": null,
+   "tier": "extended",
+   "category": "street",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    5,
+    9
+   ]
+  },
+  {
+   "id": "french_dip",
+   "name": "French dip sandwich",
+   "native": "French dip sandwich",
+   "roman": null,
+   "tier": "extended",
+   "category": "street",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    9
+   ]
+  },
+  {
+   "id": "juicy_lucy",
+   "name": "Juicy Lucy",
+   "native": "Juicy Lucy",
+   "roman": null,
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "coney_dog",
+   "name": "Coney dog",
+   "native": "Coney dog",
+   "roman": null,
+   "tier": "extended",
+   "category": "street",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    9
+   ]
+  },
+  {
+   "id": "boston_baked_beans",
+   "name": "Boston baked beans",
+   "native": "Boston baked beans",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    9
+   ]
+  },
+  {
+   "id": "half_smoke",
+   "name": "Half-smoke",
+   "native": "Half-smoke",
+   "roman": null,
+   "tier": "extended",
+   "category": "street",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    6
+   ]
+  },
+  {
+   "id": "sonoran_hot_dog",
+   "name": "Sonoran hot dog",
+   "native": "Sonoran hot dog",
+   "roman": null,
+   "tier": "extended",
+   "category": "street",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": "santa_maria_tri_tip",
+   "name": "Santa Maria barbecue tri-tip",
+   "native": "Santa Maria barbecue tri-tip",
+   "roman": null,
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    9
+   ]
+  },
+  {
+   "id": "beef_on_weck",
+   "name": "Beef on weck",
+   "native": "Beef on weck",
+   "roman": null,
+   "tier": "extended",
+   "category": "street",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    5,
+    9
+   ]
+  },
+  {
+   "id": "toasted_ravioli",
+   "name": "Toasted ravioli",
+   "native": "Toasted ravioli",
+   "roman": null,
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    3,
+    9
+   ]
+  },
+  {
+   "id": "garbage_plate",
+   "name": "Garbage plate",
+   "native": "Garbage plate",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    3,
+    6
+   ]
+  },
+  {
+   "id": "chislic",
+   "name": "Chislic",
+   "native": "Chislic",
+   "roman": null,
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "spiedies",
+   "name": "Spiedies",
+   "native": "Spiedies",
+   "roman": null,
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    3,
+    9
+   ]
+  },
+  {
+   "id": "horseshoe_sandwich",
+   "name": "Horseshoe sandwich",
+   "native": "Horseshoe sandwich",
+   "roman": null,
+   "tier": "extended",
+   "category": "street",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    3,
+    9
+   ]
+  },
+  {
+   "id": "chicken_riggies",
+   "name": "Chicken riggies",
+   "native": "Chicken riggies",
+   "roman": null,
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    3,
+    9
+   ]
+  },
+  {
+   "id": "goetta",
+   "name": "Goetta",
+   "native": "Goetta",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    5,
+    9
+   ]
+  },
+  {
+   "id": "scrapple",
+   "name": "Scrapple",
+   "native": "Scrapple",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "banana_split",
+   "name": "Banana split",
+   "native": "Banana split",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    6
+   ]
+  },
+  {
+   "id": "ice_cream_sundae",
+   "name": "Hot fudge sundae",
+   "native": "Hot fudge sundae",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    7
+   ]
+  },
+  {
+   "id": "milkshake",
+   "name": "Milkshake",
+   "native": "Milkshake",
+   "roman": null,
+   "tier": "extended",
+   "category": "drink",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    8
+   ]
+  }
+ ],
+ "pantry": [
+  {
+   "id": "ketchup",
+   "name": "Ketchup",
+   "native": "Ketchup",
+   "type": "sauce",
+   "src": [
+    11,
+    0
+   ]
+  },
+  {
+   "id": "yellow_mustard",
+   "name": "Yellow mustard",
+   "native": "Yellow mustard",
+   "type": "sauce",
+   "src": [
+    11,
+    1,
+    10
+   ]
+  },
+  {
+   "id": "mayonnaise",
+   "name": "Mayonnaise",
+   "native": "Mayonnaise",
+   "type": "sauce",
+   "src": [
+    10,
+    8
+   ]
+  },
+  {
+   "id": "bbq_sauce",
+   "name": "Barbecue sauce",
+   "native": "Barbecue sauce",
+   "type": "sauce",
+   "src": [
+    10,
+    13
+   ]
+  },
+  {
+   "id": "ranch_dressing",
+   "name": "Ranch dressing",
+   "native": "Ranch dressing",
+   "type": "sauce",
+   "src": [
+    2,
+    8
+   ]
+  },
+  {
+   "id": "hot_sauce",
+   "name": "Hot sauce",
+   "native": "Hot sauce",
+   "type": "sauce",
+   "src": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": "pickle_relish",
+   "name": "Sweet pickle relish",
+   "native": "Sweet pickle relish",
+   "type": "pickle",
+   "src": [
+    1,
+    11
+   ]
+  },
+  {
+   "id": "dill_pickle",
+   "name": "Dill pickles",
+   "native": "Dill pickles",
+   "type": "pickle",
+   "src": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": "horseradish",
+   "name": "Horseradish",
+   "native": "Horseradish",
+   "type": "aromatic",
+   "src": [
+    1,
+    10
+   ]
+  },
+  {
+   "id": "maple_syrup",
+   "name": "Maple syrup",
+   "native": "Maple syrup",
+   "type": "sweetener",
+   "src": [
+    10,
+    12,
+    0
+   ]
+  },
+  {
+   "id": "vanilla",
+   "name": "Vanilla",
+   "native": "Vanilla",
+   "type": "spice",
+   "src": [
+    12,
+    8
+   ]
+  },
+  {
+   "id": "cinnamon",
+   "name": "Cinnamon",
+   "native": "Cinnamon",
+   "type": "spice",
+   "src": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": "peanut_butter",
+   "name": "Peanut butter",
+   "native": "Peanut butter",
+   "type": "nut",
+   "src": [
+    11,
+    8
+   ]
+  },
+  {
+   "id": "pecan",
+   "name": "Pecan",
+   "native": "Pecan",
+   "type": "nut",
+   "src": [
+    12,
+    13
+   ]
+  },
+  {
+   "id": "bacon",
+   "name": "Bacon",
+   "native": "Bacon",
+   "type": "cured_meat",
+   "src": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": "cheddar",
+   "name": "Cheddar",
+   "native": "Cheddar",
+   "type": "cheese",
+   "src": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": "blue_cheese",
+   "name": "Blue cheese",
+   "native": "Blue cheese",
+   "type": "cheese",
+   "src": [
+    1,
+    0
+   ]
+  }
+ ],
+ "sources": [
+  "https://www.finedininglovers.com/index%2Ephp/explore/articles/top-iconic-american-foods-try",
+  "https://www.2foodtrippers.com/american-food-favorites/",
+  "https://www.lovefood.com/gallerylist/111974/americas-top-50-foods-of-all-time",
+  "https://247wallst.com/special-report/2023/09/01/50-signature-dishes-that-define-american-cuisine/",
+  "https://www.foxnews.com/food-drink/the-most-iconic-american-regional-foods.print",
+  "https://www.aol.com/11-tried-true-regional-food-144000555.html",
+  "https://stacker.com/stories/food-drink/signature-dishes-30-american-cities/",
+  "https://247wallst.com/special-report/2023/08/11/iconic-dishes-america-gist-world/",
+  "https://en.wikipedia.org/wiki/American_cuisine",
+  "https://en.wikipedia.org/wiki/List_of_regional_dishes_of_the_United_States",
+  "https://www.cheapism.com/best-regional-condiments-america",
+  "https://www.chowhound.com/2217452/condiment-americans-love-the-most-peanut-butter/",
+  "https://www.tastingtable.com/1949328/iconic-ingredients-native-north-america",
+  "https://www.sbs.com.au/food/article/key-ingredients-american/wsqna6f1l"
+ ],
+ "matches": {},
+ "notes": [
+  "Scope: Southern and soul dishes (fried chicken, chicken and waffles, biscuits and gravy, mac and cheese, shrimp and grits, Hot Brown, Nashville hot chicken, cornbread, pecan and key lime pie) and Cajun and Creole dishes (gumbo, jambalaya, po' boy) are left to southern_soul and cajun_creole. Hawaiian poke and spam musubi are left out because Hawaii is outside this territory.",
+  "Scope: baked goods are left out (apple pie, cookies, brownies, cheesecake, bagels, biscuits, soft pretzels, Runza, kringle, Chicago-style pasties). Whole hog barbecue and clambake pit feasts are left out as showpieces. Ice cream soda from the earlier pass is dropped as a thin drink; milkshake stays as a thick one.",
+  "Uncertain: pizza is oven baked but is kept as a dish (new_york_pizza, chicago_deep_dish_pizza) to match the Italian list, which includes pizza as a dish rather than a bread. Reviewers may prefer to drop both.",
+  "Uncertain: texas_brisket rests on 2foodtrippers (brisket in Texas) and 24/7 Wall St (Lockhart barbecue, generic). No page read names brisket as the dish itself in two places, so treat the support as thin. The Michelin page used in the earlier pass returned no text this time and is no longer cited.",
+  "Uncertain: general_tsos_chicken and crunchy_beef_taco are American-invented versions of Chinese and Mexican food, kept because lovefood and 24/7 Wall St list them as American dishes. spaghetti_and_meatballs, nachos and fajitas are kept as Italian-American and Tex-Mex dishes.",
+  "Uncertain: several pairs cite two 24/7 Wall St pages or Wikipedia as one publisher, so each entry is paired with a different publisher. Many regional entries (spiedies, chicken_riggies, horseshoe_sandwich, goetta, scrapple, toasted_ravioli) rest on one list article plus Wikipedia's regional dish list.",
+  "Uncertain: American pantry support is thin because no source lists American flavor ingredients as such. Entries were kept where a condiment poll or list (Chowhound, Cheapism, Tasting Table) or a dish list names them; ketchup and cheddar in particular are named in passing.",
+  "Candidate: French fries, tater tots, deviled eggs, popcorn, grilled cheese, BLT, Caesar salad, tuna melt, Kansas City burnt ends, Cuban sandwich (Southern), s'mores, sloppy joe, hotdish, Navajo taco and fry bread, Polish boy and loose meat sandwich each have only one usable source this pass.",
+  "Id: existing id hamburger, hot_dog, clam_chowder, buffalo_wings, philly_cheesesteak, new_york_pizza, chili_con_carne, texas_brisket, lobster_roll, pancakes, pastrami_on_rye, reuben, cobb_salad, crab_cakes, fried_cheese_curds, roast_turkey, chicken_fried_steak kept from the earlier pass.",
+  "Uncertain: native equals the English name for every entry, since the cuisine's language is English. Rarity and tier are judgement calls on a list this broad."
+ ]
+}

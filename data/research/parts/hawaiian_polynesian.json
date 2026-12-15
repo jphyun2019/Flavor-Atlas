@@ -1,0 +1,686 @@
+{
+ "region": "oceania",
+ "cuisines": {
+  "hawaiian_polynesian": {
+   "dishes": [
+    {
+     "id": "kokoda",
+     "name": "Kokoda",
+     "native": "Kokoda",
+     "roman": null,
+     "tier": "core",
+     "category": "salad",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "palusami",
+     "name": "Palusami",
+     "native": "Palusami",
+     "roman": null,
+     "tier": "core",
+     "category": "side",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "rourou",
+     "name": "Rourou",
+     "native": "Rourou",
+     "roman": null,
+     "tier": "extended",
+     "category": "side",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "poke",
+     "name": "Poke",
+     "native": "Poke",
+     "roman": null,
+     "tier": "core",
+     "category": "salad",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "lomi_salmon",
+     "name": "Lomi lomi salmon",
+     "native": "Lomi lomi salmon",
+     "roman": null,
+     "tier": "core",
+     "category": "salad",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "laulau",
+     "name": "Laulau",
+     "native": "Laulau",
+     "roman": null,
+     "tier": "core",
+     "category": "other",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "poi",
+     "name": "Poi",
+     "native": "Poi",
+     "roman": null,
+     "tier": "core",
+     "category": "side",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "haupia",
+     "name": "Haupia",
+     "native": "Haupia",
+     "roman": null,
+     "tier": "core",
+     "category": "dessert",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      6,
+      8,
+      9,
+      10,
+      11
+     ]
+    },
+    {
+     "id": "loco_moco",
+     "name": "Loco moco",
+     "native": "Loco moco",
+     "roman": null,
+     "tier": "core",
+     "category": "rice",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      9,
+      10,
+      12,
+      13,
+      14
+     ]
+    },
+    {
+     "id": "spam_musubi",
+     "name": "Spam musubi",
+     "native": "Spam musubi",
+     "roman": null,
+     "tier": "core",
+     "category": "snack",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      7,
+      8,
+      9,
+      10,
+      12
+     ]
+    },
+    {
+     "id": "saimin",
+     "name": "Saimin",
+     "native": "Saimin",
+     "roman": null,
+     "tier": "core",
+     "category": "noodle",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      10,
+      11,
+      12,
+      13,
+      14
+     ]
+    },
+    {
+     "id": "chicken_long_rice",
+     "name": "Chicken long rice",
+     "native": "Chicken long rice",
+     "roman": null,
+     "tier": "core",
+     "category": "noodle",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      7,
+      8,
+      10,
+      12,
+      14
+     ]
+    },
+    {
+     "id": "chicken_katsu",
+     "name": "Chicken katsu",
+     "native": "Chicken katsu",
+     "roman": null,
+     "tier": "extended",
+     "category": "fried",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      10,
+      12,
+      13,
+      14,
+      15
+     ]
+    },
+    {
+     "id": "kalbi",
+     "name": "Kalbi short ribs",
+     "native": "Kalbi short ribs",
+     "roman": null,
+     "tier": "extended",
+     "category": "grill",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      10,
+      12,
+      15
+     ]
+    },
+    {
+     "id": "shoyu_chicken",
+     "name": "Shoyu chicken",
+     "native": "Shoyu chicken",
+     "roman": null,
+     "tier": "extended",
+     "category": "braise",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      10,
+      11,
+      12,
+      14,
+      15
+     ]
+    },
+    {
+     "id": "teriyaki_beef",
+     "name": "Teriyaki beef",
+     "native": "Teriyaki beef",
+     "roman": null,
+     "tier": "extended",
+     "category": "grill",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      10,
+      11,
+      12,
+      14,
+      15
+     ]
+    },
+    {
+     "id": "huli_huli_chicken",
+     "name": "Huli huli chicken",
+     "native": "Huli huli chicken",
+     "roman": null,
+     "tier": "extended",
+     "category": "grill",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      9,
+      10,
+      14
+     ]
+    },
+    {
+     "id": "mochiko_chicken",
+     "name": "Mochiko chicken",
+     "native": "Mochiko chicken",
+     "roman": null,
+     "tier": "extended",
+     "category": "fried",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      10,
+      12,
+      14,
+      15
+     ]
+    },
+    {
+     "id": "garlic_shrimp",
+     "name": "Garlic shrimp",
+     "native": "Garlic shrimp",
+     "roman": null,
+     "tier": "extended",
+     "category": "fried",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      10,
+      12,
+      13,
+      14,
+      16
+     ]
+    },
+    {
+     "id": "portuguese_bean_soup",
+     "name": "Portuguese bean soup",
+     "native": "Portuguese bean soup",
+     "roman": null,
+     "tier": "extended",
+     "category": "soup",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      10,
+      12,
+      14,
+      15
+     ]
+    },
+    {
+     "id": "macaroni_salad",
+     "name": "Macaroni salad",
+     "native": "Macaroni salad",
+     "roman": null,
+     "tier": "extended",
+     "category": "side",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      8,
+      10,
+      11,
+      12,
+      14
+     ]
+    },
+    {
+     "id": "manapua",
+     "name": "Manapua",
+     "native": "Manapua",
+     "roman": null,
+     "tier": "extended",
+     "category": "dumpling",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      10,
+      13,
+      14,
+      15
+     ]
+    },
+    {
+     "id": "squid_luau",
+     "name": "Squid luau",
+     "native": "Squid luau",
+     "roman": null,
+     "tier": "extended",
+     "category": "stew",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      8,
+      14,
+      15
+     ]
+    },
+    {
+     "id": "pipikaula",
+     "name": "Pipikaula",
+     "native": "Pipikaula",
+     "roman": null,
+     "tier": "extended",
+     "category": "other",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      6,
+      10,
+      14,
+      15
+     ]
+    },
+    {
+     "id": "oxtail_soup",
+     "name": "Oxtail soup",
+     "native": "Oxtail soup",
+     "roman": null,
+     "tier": "extended",
+     "category": "soup",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      10,
+      15
+     ]
+    },
+    {
+     "id": "kulolo",
+     "name": "Kulolo",
+     "native": "Kulolo",
+     "roman": null,
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      6,
+      8,
+      10,
+      11,
+      14
+     ]
+    },
+    {
+     "id": "malasadas",
+     "name": "Malasadas",
+     "native": "Malasadas",
+     "roman": null,
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      8,
+      9,
+      10,
+      12,
+      14
+     ]
+    },
+    {
+     "id": "shave_ice",
+     "name": "Hawaiian shave ice",
+     "native": "Hawaiian shave ice",
+     "roman": null,
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      8,
+      9,
+      10,
+      11,
+      14
+     ]
+    }
+   ],
+   "pantry": [
+    {
+     "id": "soy_sauce",
+     "name": "Shoyu (soy sauce)",
+     "native": "Shoyu",
+     "type": "sauce",
+     "src": [
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "sesame_oil",
+     "name": "Sesame oil",
+     "native": "Sesame oil",
+     "type": "fat",
+     "src": [
+      6,
+      10,
+      14,
+      15,
+      16
+     ]
+    },
+    {
+     "id": "hawaiian_salt",
+     "name": "Hawaiian sea salt (alaea)",
+     "native": "Paʻakai",
+     "type": "spice",
+     "src": [
+      6,
+      7,
+      8,
+      10,
+      16
+     ]
+    },
+    {
+     "id": "candlenut",
+     "name": "Inamona (roasted kukui nut)",
+     "native": "ʻInamona",
+     "type": "nut",
+     "src": [
+      11,
+      14,
+      15,
+      17
+     ]
+    },
+    {
+     "id": "limu",
+     "name": "Limu (fresh seaweed)",
+     "native": "Limu",
+     "type": "garnish",
+     "src": [
+      6,
+      7,
+      10,
+      15,
+      17
+     ]
+    },
+    {
+     "id": "ti_leaf",
+     "name": "Ti leaf",
+     "native": "Lau kī",
+     "type": "herb",
+     "src": [
+      6,
+      9,
+      11,
+      14,
+      15
+     ]
+    },
+    {
+     "id": "coconut_milk",
+     "name": "Coconut milk",
+     "native": "Coconut milk",
+     "type": "fat",
+     "src": [
+      0,
+      1,
+      4,
+      5,
+      18
+     ]
+    },
+    {
+     "id": "lime",
+     "name": "Lime",
+     "native": "Lime",
+     "type": "citrus",
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "ginger",
+     "name": "Ginger",
+     "native": "Ginger",
+     "type": "aromatic",
+     "src": [
+      7,
+      10,
+      12,
+      14
+     ]
+    },
+    {
+     "id": "dashi",
+     "name": "Dashi",
+     "native": "Dashi",
+     "type": "stock",
+     "src": [
+      10,
+      13,
+      14,
+      15
+     ]
+    },
+    {
+     "id": "chili_pepper_water",
+     "name": "Hawaiian chili pepper water",
+     "native": "Chili pepper water",
+     "type": "sauce",
+     "src": [
+      6,
+      10,
+      11,
+      13,
+      15
+     ]
+    },
+    {
+     "id": "li_hing_mui",
+     "name": "Li hing mui (dried plum)",
+     "native": "Li hing mui",
+     "type": "other",
+     "src": [
+      8,
+      10,
+      11,
+      14,
+      15
+     ]
+    },
+    {
+     "id": "furikake",
+     "name": "Furikake",
+     "native": "Furikake",
+     "type": "garnish",
+     "src": [
+      10,
+      12,
+      15
+     ]
+    },
+    {
+     "id": "teriyaki_sauce",
+     "name": "Teriyaki sauce",
+     "native": "Teriyaki",
+     "type": "sauce",
+     "src": [
+      8,
+      10,
+      11,
+      12,
+      14
+     ]
+    }
+   ],
+   "sources": [
+    "https://www.intrepidtravel.com/us/fiji/what-to-eat-in-fiji",
+    "https://nzherald.co.nz/travel/top-eats-in-the-pacific/OW3K2O5LIPDIROWTFREWIKOVXM",
+    "https://www.remitly.com/blog/food/oceanic-cuisine",
+    "https://en.wikipedia.org/wiki/Fijian_cuisine",
+    "https://www.cozymeal.com/magazine/islander-food",
+    "https://www.airnewzealand.com/en-nz/destination-samoa-food-and-cuisine",
+    "https://hawaii.com/blog/10-traditional-hawaiian-foods-you-must-try",
+    "https://migrationology.com/traditional-hawaiian-food-dishes/",
+    "https://matadornetwork.com/abroad/foodie-primer-for-hawaii-13-local-foods-to-try",
+    "https://www.lovebigisland.com/local-specialities/",
+    "https://www.hawaii-guide.com/hawaii-eats/what-to-eat",
+    "https://www.frommers.com/destinations/hawaii/in-depth/food--drink",
+    "https://hawaii.com/blog/everything-you-need-to-know-about-the-iconic-hawaiian-plate-lunch-and-where-to-eat-them",
+    "https://matadornetwork.com/read/classic-hawaiian-foods/",
+    "https://saltandwind.com/what-to-eat-in-hawaii/",
+    "https://en.wikipedia.org/wiki/List_of_Hawaiian_dishes",
+    "https://www.royalcaribbean.com/inspire/what-to-eat-in-hawaii",
+    "https://www.polynesia.com/blog/limu-hawaiian-superfood-recipe",
+    "https://tongapocketguide.com/5-unique-foods-in-tonga-you-have-to-try/"
+   ],
+   "matches": {},
+   "notes": [
+    "Scope: This cuisine covers Hawaii plus the wider Pacific (Polynesia, Melanesia, Micronesia). Most of the list is Hawaii local food because it is far better documented in English; kokoda, palusami and rourou are the only dishes from Fiji, Samoa and Tonga with two usable sources.",
+    "Scope: Removed from the earlier pass under the new rules: kalua_pig (imu earth-oven pig) and laplap (Vanuatu earth-oven dish). Umu, lovo and imu feasts are not listed.",
+    "Scope: Hawaii local food (plate lunch era dishes such as saimin, chicken katsu, kalbi, teriyaki beef, mochiko chicken, shoyu chicken, spam musubi, macaroni salad, manapua) is included because Hawaii food writers treat it as part of the cuisine, even though the dishes came from Japanese, Chinese, Korean, Filipino and Portuguese cooks.",
+    "Scope: The plate lunch itself (sources 6, 7, 8, 9, 10, 11, 12, 13, 14, 16) is a way of serving, not one dish, so it has no entry. Okazuya, butter mochi, banana bread, haupia cake, Portuguese sweet bread and pies are left out as baked goods.",
+    "Uncertain: manapua is steamed or baked char siu buns; only the steamed form is meant. Reviewer may drop it if baked buns count out.",
+    "Uncertain: kulolo (steamed or baked taro and coconut pudding), poi and laulau were traditionally imu foods but are made on a stovetop or in a steamer at home, so they stay. Laulau is category other because wrapped steaming fits no category.",
+    "Uncertain: poi is rare and core because it defines Native Hawaiian food but few cooks make it from fresh taro. Reviewer may prefer rare/extended.",
+    "Uncertain: malasadas are fried yeast doughnuts (Portuguese origin); kept because fried sweets are allowed. Shave ice is an ice dessert.",
+    "Id: kokoda stands for the raw fish in citrus and coconut family: kokoda (Fiji), ota ika (Tonga), oka (Samoa), ika mata (Cook Islands), poisson cru (Tahiti). Only Fiji's name is used as the id; sources 0, 1, 2 name kokoda, and Wikipedia pages (source 3) list the family.",
+    "Id: palusami also covers Tongan lu pulu. rourou is Fijian taro leaves in coconut milk, close to palusami but listed separately in sources 0, 3, 4.",
+    "Candidate: ika lolo (Tonga, source 4 only), faikakai and kelevi ika (Tonga, source 18 only), vakalolo (Fiji, source 3 only), fish suruwa and simboro or tuluk (Vanuatu, one page each), sapasui (Samoa, one page) and Micronesian dishes such as Chamorro kelaguen have one usable source.",
+    "Candidate: Hawaiian pork adobo, hamburger steak, fried rice, tempura, beef stew and kimchi appear on only one or two Hawaii pages as local food.",
+    "Uncertain: hawaiian_salt may be dropped under the plain-salt rule. It is kept because red alaea salt is named as a defining seasoning of poke and laulau. li_hing_mui and furikake are Hawaii-local seasonings borrowed from Chinese and Japanese cooks.",
+    "Id: soy_sauce, sesame_oil, candlenut, coconut_milk, lime, ginger, dashi and furikake reuse ids already in the game; hawaiian_salt, limu and ti_leaf are kept from the earlier pass. chili_pepper_water, li_hing_mui and teriyaki_sauce are new ids. banana_leaf and fresh_chili from the earlier pass were dropped (wrapper and generic chili)."
+   ]
+  }
+ }
+}

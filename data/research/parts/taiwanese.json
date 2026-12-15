@@ -1,0 +1,723 @@
+{
+ "region": "east_asia",
+ "cuisine": "taiwanese",
+ "dishes": [
+  {
+   "id": "lu_rou_fan",
+   "name": "Lu rou fan (braised pork rice)",
+   "native": "滷肉飯",
+   "roman": "lǔròu fàn",
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "taiwanese_beef_noodle_soup",
+   "name": "Taiwanese beef noodle soup",
+   "native": "牛肉麵",
+   "roman": "niúròu miàn",
+   "tier": "core",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "oyster_omelet",
+   "name": "Oyster omelet",
+   "native": "蚵仔煎",
+   "roman": "ô-a-tsian",
+   "tier": "core",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "three_cup_chicken",
+   "name": "Three-cup chicken",
+   "native": "三杯雞",
+   "roman": "sānbēi jī",
+   "tier": "core",
+   "category": "braise",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "stinky_tofu",
+   "name": "Stinky tofu",
+   "native": "臭豆腐",
+   "roman": "chòu dòufu",
+   "tier": "core",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "gua_bao",
+   "name": "Gua bao (pork belly bun)",
+   "native": "刈包",
+   "roman": "guà bāo",
+   "tier": "core",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "danzai_noodles",
+   "name": "Danzai noodles",
+   "native": "擔仔麵",
+   "roman": "dānzǎi miàn",
+   "tier": "core",
+   "category": "noodle",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    4
+   ]
+  },
+  {
+   "id": "taiwanese_chicken_cutlet",
+   "name": "Taiwanese fried chicken cutlet",
+   "native": "炸雞排",
+   "roman": "zhá jīpái",
+   "tier": "core",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    5
+   ]
+  },
+  {
+   "id": "oyster_vermicelli",
+   "name": "Oyster vermicelli",
+   "native": "蚵仔麵線",
+   "roman": "ô-a-mī-suànn",
+   "tier": "core",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "scallion_pancake_taiwanese",
+   "name": "Taiwanese scallion pancake",
+   "native": "蔥油餅",
+   "roman": "cōngyóu bǐng",
+   "tier": "core",
+   "category": "bread",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "ba_wan",
+   "name": "Ba-wan (Taiwanese meatball)",
+   "native": "肉圓",
+   "roman": "bà-wān",
+   "tier": "core",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "tian_bu_la",
+   "name": "Tian bu la (Taiwanese fried fish cake)",
+   "native": "甜不辣",
+   "roman": "tiánbùlà",
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    6,
+    7
+   ]
+  },
+  {
+   "id": "taiwanese_shaved_ice",
+   "name": "Taiwanese shaved ice (mango shaved ice)",
+   "native": "剉冰",
+   "roman": "chuò bīng",
+   "tier": "core",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "tube_rice_pudding",
+   "name": "Tube rice pudding",
+   "native": "筒仔米糕",
+   "roman": "tǒngzǎi mǐgāo",
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    2,
+    5
+   ]
+  },
+  {
+   "id": "fish_ball_soup",
+   "name": "Fish ball soup",
+   "native": "魚丸湯",
+   "roman": "yúwán tāng",
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    4,
+    8
+   ]
+  },
+  {
+   "id": "turkey_rice",
+   "name": "Turkey rice",
+   "native": "火雞肉飯",
+   "roman": "huǒjī ròu fàn",
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    5,
+    9
+   ]
+  },
+  {
+   "id": "taiwanese_sausage_sticky_rice_sausage",
+   "name": "Small sausage in large sausage",
+   "native": "大腸包小腸",
+   "roman": "dàcháng bāo xiǎocháng",
+   "tier": "extended",
+   "category": "street",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    5
+   ]
+  },
+  {
+   "id": "iron_eggs",
+   "name": "Iron eggs (tiedan)",
+   "native": "鐵蛋",
+   "roman": "tiědàn",
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    6,
+    10
+   ]
+  },
+  {
+   "id": "sweet_potato_balls",
+   "name": "Sweet potato balls",
+   "native": "地瓜球",
+   "roman": "dìguā qiú",
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    7
+   ]
+  },
+  {
+   "id": "taiwanese_popcorn_chicken",
+   "name": "Taiwanese popcorn chicken",
+   "native": "鹽酥雞",
+   "roman": "yánsū jī",
+   "tier": "core",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    6
+   ]
+  },
+  {
+   "id": "pig_blood_cake",
+   "name": "Pig's blood rice cake",
+   "native": "豬血糕",
+   "roman": "zhū xiě gāo",
+   "tier": "extended",
+   "category": "street",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    2,
+    6,
+    8
+   ]
+  },
+  {
+   "id": "aiyu_jelly",
+   "name": "Aiyu jelly",
+   "native": "愛玉凍",
+   "roman": "àiyù dòng",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    11
+   ]
+  },
+  {
+   "id": "taiwanese_biandang",
+   "name": "Biandang (Taiwanese lunch box)",
+   "native": "便當",
+   "roman": "biàndāng",
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    6,
+    10
+   ]
+  },
+  {
+   "id": "milkfish_soup",
+   "name": "Milkfish belly soup",
+   "native": "虱目魚湯",
+   "roman": "shīmùyú tāng",
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    6,
+    8
+   ]
+  },
+  {
+   "id": "herbal_pork_rib_soup",
+   "name": "Herbal stewed pork ribs",
+   "native": "藥燉排骨",
+   "roman": "yàodùn páigǔ",
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    2,
+    5
+   ]
+  },
+  {
+   "id": "tofu_pudding",
+   "name": "Taiwanese tofu pudding (douhua)",
+   "native": "豆花",
+   "roman": "dòuhuā",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "id": "taro_balls",
+   "name": "Taro balls (yuyuan)",
+   "native": "芋圓",
+   "roman": "yùyuán",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    4,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "coffin_bread",
+   "name": "Coffin bread (guancaiban)",
+   "native": "棺材板",
+   "roman": "guāncáibǎn",
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "pidan_tofu",
+   "name": "Century egg tofu",
+   "native": "皮蛋豆腐",
+   "roman": "pídàn dòufu",
+   "tier": "extended",
+   "category": "side",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    6
+   ]
+  },
+  {
+   "id": "ding_bian_cuo",
+   "name": "Ding bian cuo",
+   "native": "鼎邊趖",
+   "roman": "dǐngbiān cuō",
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    2,
+    4
+   ]
+  },
+  {
+   "id": "lu_wei",
+   "name": "Lu wei (braised snacks)",
+   "native": "滷味",
+   "roman": "lǔwèi",
+   "tier": "extended",
+   "category": "street",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    5
+   ]
+  },
+  {
+   "id": "peanut_ice_cream_roll",
+   "name": "Peanut ice cream roll",
+   "native": "花生捲冰淇淋",
+   "roman": "huāshēng juǎn bīngqílín",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    5
+   ]
+  },
+  {
+   "id": "tea_eggs",
+   "name": "Tea eggs",
+   "native": "茶葉蛋",
+   "roman": "cháyè dàn",
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "fried_chicken_wing_rice",
+   "name": "Chicken wing wrapped rice",
+   "native": "雞翅包飯",
+   "roman": "jīchì bāo fàn",
+   "tier": "extended",
+   "category": "street",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    6
+   ]
+  },
+  {
+   "id": "dan_bing",
+   "name": "Dan bing (egg crepe)",
+   "native": "蛋餅",
+   "roman": "dànbǐng",
+   "tier": "extended",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    5,
+    9
+   ]
+  }
+ ],
+ "pantry": [
+  {
+   "id": "soy_sauce",
+   "name": "Soy sauce",
+   "native": "醬油",
+   "type": "sauce",
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "rice_wine",
+   "name": "Taiwanese rice cooking wine (mijiu)",
+   "native": "米酒",
+   "type": "sauce",
+   "src": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "sesame_oil",
+   "name": "Sesame oil",
+   "native": "麻油",
+   "type": "fat",
+   "src": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "white_pepper",
+   "name": "White pepper",
+   "native": "白胡椒",
+   "type": "spice",
+   "src": [
+    0,
+    5,
+    7
+   ]
+  },
+  {
+   "id": "five_spice",
+   "name": "Five-spice powder",
+   "native": "五香粉",
+   "type": "spice",
+   "src": [
+    0,
+    2,
+    7
+   ]
+  },
+  {
+   "id": "fried_shallots",
+   "name": "Fried shallots",
+   "native": "油蔥酥",
+   "type": "garnish",
+   "src": [
+    5,
+    12,
+    13
+   ]
+  },
+  {
+   "id": "rock_sugar",
+   "name": "Rock sugar",
+   "native": "冰糖",
+   "type": "sweetener",
+   "src": [
+    0,
+    3,
+    12
+   ]
+  },
+  {
+   "id": "star_anise",
+   "name": "Star anise",
+   "native": "八角",
+   "type": "spice",
+   "src": [
+    0,
+    2,
+    12
+   ]
+  },
+  {
+   "id": "thai_basil",
+   "name": "Taiwanese basil (jiucengta)",
+   "native": "九層塔",
+   "type": "herb",
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "black_vinegar",
+   "name": "Black vinegar",
+   "native": "烏醋",
+   "type": "sauce",
+   "src": [
+    0,
+    6,
+    11
+   ]
+  },
+  {
+   "id": "preserved_radish",
+   "name": "Preserved radish (caipu)",
+   "native": "菜脯",
+   "type": "pickle",
+   "src": [
+    5,
+    12
+   ]
+  },
+  {
+   "id": "doubanjiang",
+   "name": "Doubanjiang",
+   "native": "豆瓣醬",
+   "type": "paste",
+   "src": [
+    14,
+    15
+   ]
+  },
+  {
+   "id": "pork_floss",
+   "name": "Pork floss",
+   "native": "肉鬆",
+   "type": "cured_meat",
+   "src": [
+    2,
+    5
+   ]
+  },
+  {
+   "id": "ground_peanut",
+   "name": "Ground peanut and sugar powder",
+   "native": "花生粉",
+   "type": "nut",
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "chili_sauce",
+   "name": "Sweet chili sauce",
+   "native": "甜辣醬",
+   "type": "sauce",
+   "src": [
+    1,
+    2,
+    6
+   ]
+  },
+  {
+   "id": "suancai",
+   "name": "Pickled mustard greens",
+   "native": "酸菜",
+   "type": "pickle",
+   "src": [
+    0,
+    7,
+    12
+   ]
+  }
+ ],
+ "sources": [
+  "https://www.aaa.com/tripcanvas/article/9-foods-to-try-on-your-visit-to-taiwan-CM1722",
+  "https://www.chinahighlights.com/taiwan/food-restaurant.htm",
+  "https://edition-prod-cf.sitemirror.cnn.com/travel/article/40-taiwan-food/index.html",
+  "https://goingplaces.malaysiaairlines.com/the-best-of-taiwans-street-eats/",
+  "https://www.roughguides.com/articles/taiwan-street-food/",
+  "https://en.wikipedia.org/wiki/Taiwanese_cuisine",
+  "https://matadornetwork.com/read/23-taiwanese-foods-rest-world-know-love/",
+  "https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-taiwan",
+  "https://www.intrepidtravel.com/adventures/taiwan-food-guide/",
+  "https://www.roughguides.com/taiwan/eating-drinking/",
+  "https://www.responsibletravel.com/holidays/taiwan/travel-guide/food",
+  "https://www.worldtravelguide.net/guides/asia/taiwan/food-and-drink",
+  "https://omnivorescookbook.com/lu-rou-fan/",
+  "https://thewoksoflife.com/lu-rou-fan-taiwanese-braised-pork-rice-bowl/",
+  "https://omnivorescookbook.com/taiwanese-beef-noodle-soup/",
+  "https://thewoksoflife.com/taiwanese-beef-noodle-soup-instant-pot/"
+ ],
+ "matches": {},
+ "notes": [
+  "Scope: left out as baked or oven items: pineapple cake, sun cake, pepper bun (胡椒餅, drum oven), Wu Pao Chun breads. Left out as drinks: bubble tea, other teas. Shaved ice and douhua are desserts and are kept.",
+  "Id: scallion_pancake_taiwanese carries a suffix because the dish is shared across Chinese regional cuisines; taiwanese_beef_noodle_soup is separate from lanzhou_beef_noodles.",
+  "Uncertain: several dishes (turkey rice, tea eggs, lu wei, peanut ice cream roll, iron eggs) rely on Wikipedia's Taiwanese cuisine list plus one travel source. I treated those as supported by two publishers.",
+  "Candidate: sesame oil chicken (麻油雞), ginger duck (薑母鴨), Hakka stir-fry, pan-fried buns (水煎包), oil rice (油飯), beef rolls (牛肉捲餅), fan tuan (飯糰), squid thick soup, basil clams, popiah (潤餅). Each had one readable publisher.",
+  "Candidate pantry: soy paste (醬油膏), shacha sauce, fermented tofu; one readable publisher each.",
+  "Uncertain: rarity labels follow how widely known a dish is outside Taiwan; ding_bian_cuo, coffin_bread, tube_rice_pudding, herbal_pork_rib_soup and pig_blood_cake were set to legendary as deep cuts, not by difficulty.",
+  "Scope: no Jonny dishes are assigned to this cuisine, so matches is empty. Taiwanese traditional characters are used for native names."
+ ]
+}

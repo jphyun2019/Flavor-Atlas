@@ -1,0 +1,1098 @@
+{
+ "region": "europe",
+ "cuisine": "eastern_european",
+ "dishes": [
+  {
+   "id": "pierogi",
+   "name": "Pierogi",
+   "native": "Pierogi",
+   "roman": null,
+   "tier": "core",
+   "category": "dumpling",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "bigos",
+   "name": "Bigos (hunter's stew)",
+   "native": "Bigos",
+   "roman": null,
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "zurek",
+   "name": "Żurek (sour rye soup)",
+   "native": "Żurek",
+   "roman": null,
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "borscht",
+   "name": "Borscht",
+   "native": "Борщ / Barszcz",
+   "roman": null,
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    5,
+    4
+   ]
+  },
+  {
+   "id": "golabki",
+   "name": "Gołąbki (stuffed cabbage rolls)",
+   "native": "Gołąbki / Голубці / Balandėliai",
+   "roman": null,
+   "tier": "core",
+   "category": "braise",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    5,
+    4
+   ]
+  },
+  {
+   "id": "kotlet_schabowy",
+   "name": "Kotlet schabowy",
+   "native": "Kotlet schabowy",
+   "roman": null,
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    3,
+    5,
+    4
+   ]
+  },
+  {
+   "id": "placki_ziemniaczane",
+   "name": "Potato pancakes (placki ziemniaczane, draniki, deruny)",
+   "native": "Placki ziemniaczane / Дранікі / Bulviniai blynai",
+   "roman": null,
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    3,
+    5,
+    4
+   ]
+  },
+  {
+   "id": "rosol",
+   "name": "Rosół (chicken broth with noodles)",
+   "native": "Rosół",
+   "roman": null,
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    4
+   ]
+  },
+  {
+   "id": "kielbasa",
+   "name": "Kiełbasa (smoked sausage)",
+   "native": "Kiełbasa / Ковбаса",
+   "roman": null,
+   "tier": "core",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    5,
+    4
+   ]
+  },
+  {
+   "id": "varenyky",
+   "name": "Varenyky",
+   "native": "Вареники",
+   "roman": null,
+   "tier": "core",
+   "category": "dumpling",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "cepelinai",
+   "name": "Cepelinai",
+   "native": "Cepelinai",
+   "roman": null,
+   "tier": "core",
+   "category": "dumpling",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ]
+  },
+  {
+   "id": "saltibarsciai",
+   "name": "Cold beet soup (šaltibarščiai, chłodnik, aukstā zupa)",
+   "native": "Šaltibarščiai / Chłodnik / Aukstā zupa",
+   "roman": null,
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    16,
+    12,
+    13,
+    4
+   ]
+  },
+  {
+   "id": "paczki",
+   "name": "Pączki",
+   "native": "Pączki",
+   "roman": null,
+   "tier": "core",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    17,
+    4
+   ]
+  },
+  {
+   "id": "kugelis",
+   "name": "Kugelis",
+   "native": "Kugelis",
+   "roman": null,
+   "tier": "core",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    11,
+    12,
+    13,
+    18,
+    15
+   ]
+  },
+  {
+   "id": "pelekie_zirni",
+   "name": "Pelēkie zirņi ar speķi (grey peas with bacon)",
+   "native": "Pelēkie zirņi ar speķi",
+   "roman": null,
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    14,
+    19,
+    20,
+    21
+   ]
+  },
+  {
+   "id": "mulgipuder",
+   "name": "Mulgipuder",
+   "native": "Mulgipuder",
+   "roman": null,
+   "tier": "core",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    22,
+    23,
+    24,
+    25,
+    26
+   ]
+  },
+  {
+   "id": "kepta_duona",
+   "name": "Kepta duona (fried garlic rye bread)",
+   "native": "Kepta duona",
+   "roman": null,
+   "tier": "core",
+   "category": "snack",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    11,
+    12,
+    13,
+    18,
+    4
+   ]
+  },
+  {
+   "id": "nalesniki",
+   "name": "Naleśniki (crêpes)",
+   "native": "Naleśniki / Налисники / Lietiniai blynai",
+   "roman": null,
+   "tier": "core",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    5,
+    7,
+    13,
+    4
+   ]
+  },
+  {
+   "id": "flaki",
+   "name": "Flaki (tripe soup)",
+   "native": "Flaki",
+   "roman": null,
+   "tier": "core",
+   "category": "soup",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    3,
+    27,
+    28,
+    4
+   ]
+  },
+  {
+   "id": "kopytka",
+   "name": "Kopytka",
+   "native": "Kopytka",
+   "roman": null,
+   "tier": "extended",
+   "category": "dumpling",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    16,
+    4
+   ]
+  },
+  {
+   "id": "kluski_slaskie",
+   "name": "Kluski śląskie",
+   "native": "Kluski śląskie",
+   "roman": null,
+   "tier": "extended",
+   "category": "dumpling",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    28,
+    16,
+    4
+   ]
+  },
+  {
+   "id": "pyzy",
+   "name": "Pyzy",
+   "native": "Pyzy",
+   "roman": null,
+   "tier": "extended",
+   "category": "dumpling",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    28,
+    16,
+    4
+   ]
+  },
+  {
+   "id": "uszka",
+   "name": "Uszka (little ear dumplings)",
+   "native": "Uszka",
+   "roman": null,
+   "tier": "extended",
+   "category": "dumpling",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    5,
+    16,
+    4
+   ]
+  },
+  {
+   "id": "zapiekanka",
+   "name": "Zapiekanka",
+   "native": "Zapiekanka",
+   "roman": null,
+   "tier": "extended",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    5,
+    16,
+    4
+   ]
+  },
+  {
+   "id": "kaszanka",
+   "name": "Kaszanka (buckwheat blood sausage)",
+   "native": "Kaszanka",
+   "roman": null,
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    3,
+    5,
+    28,
+    16
+   ]
+  },
+  {
+   "id": "mizeria",
+   "name": "Mizeria (cucumber salad)",
+   "native": "Mizeria",
+   "roman": null,
+   "tier": "extended",
+   "category": "salad",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    16,
+    4
+   ]
+  },
+  {
+   "id": "sledz",
+   "name": "Śledź (herring in oil or cream)",
+   "native": "Śledź",
+   "roman": null,
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    4
+   ]
+  },
+  {
+   "id": "zrazy",
+   "name": "Zrazy (stuffed beef rolls)",
+   "native": "Zrazy",
+   "roman": null,
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    16,
+    11,
+    4
+   ]
+  },
+  {
+   "id": "faworki",
+   "name": "Faworki (angel wings)",
+   "native": "Faworki",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    28,
+    16,
+    4
+   ]
+  },
+  {
+   "id": "oscypek",
+   "name": "Oscypek (grilled smoked sheep cheese)",
+   "native": "Oscypek",
+   "roman": null,
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    3,
+    16,
+    4
+   ]
+  },
+  {
+   "id": "golonka",
+   "name": "Golonka (pork knuckle)",
+   "native": "Golonka",
+   "roman": null,
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    5,
+    4
+   ]
+  },
+  {
+   "id": "zupa_pomidorowa",
+   "name": "Zupa pomidorowa (tomato soup)",
+   "native": "Zupa pomidorowa",
+   "roman": null,
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    4
+   ]
+  },
+  {
+   "id": "kholodets",
+   "name": "Kholodets (meat aspic)",
+   "native": "Холодець / Studzienina / Sült / Šaltiena",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    6,
+    7,
+    8,
+    9,
+    4
+   ]
+  },
+  {
+   "id": "halushky",
+   "name": "Halushky (Ukrainian dumplings)",
+   "native": "Галушки",
+   "roman": null,
+   "tier": "extended",
+   "category": "dumpling",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    8,
+    10
+   ]
+  },
+  {
+   "id": "banosh",
+   "name": "Banosh (cornmeal with sour cream and cheese)",
+   "native": "Бануш",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "kutia",
+   "name": "Kutia (wheat berry and poppy seed pudding)",
+   "native": "Кутя",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    17,
+    7,
+    10
+   ]
+  },
+  {
+   "id": "bograch",
+   "name": "Bohrach (Hutsul goulash)",
+   "native": "Бограч",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    8,
+    9
+   ]
+  },
+  {
+   "id": "koldunai",
+   "name": "Koldūnai (Lithuanian dumplings)",
+   "native": "Koldūnai",
+   "roman": null,
+   "tier": "extended",
+   "category": "dumpling",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    11,
+    13,
+    15
+   ]
+  },
+  {
+   "id": "bulviniai_vedarai",
+   "name": "Bulviniai vėdarai (potato sausage)",
+   "native": "Bulviniai vėdarai",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    13,
+    14,
+    29,
+    15
+   ]
+  },
+  {
+   "id": "spurgos",
+   "name": "Lithuanian doughnuts (spurgos)",
+   "native": "Spurgos",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    12,
+    13,
+    15
+   ]
+  },
+  {
+   "id": "rupjmaizes_kartojums",
+   "name": "Rupjmaizes kārtojums",
+   "native": "Rupjmaizes kārtojums",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    14,
+    19,
+    20,
+    21,
+    30
+   ]
+  },
+  {
+   "id": "skabenu_zupa",
+   "name": "Skābeņu zupa (sorrel soup)",
+   "native": "Skābeņu zupa",
+   "roman": null,
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    19,
+    20,
+    21,
+    31
+   ]
+  },
+  {
+   "id": "herring_under_a_fur_coat",
+   "name": "Herring under a fur coat",
+   "native": "Siļķe kažokā / Селедка под шубой",
+   "roman": null,
+   "tier": "extended",
+   "category": "salad",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    20,
+    10
+   ]
+  },
+  {
+   "id": "verivorst",
+   "name": "Verivorst (Estonian blood sausage)",
+   "native": "Verivorst",
+   "roman": null,
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    19,
+    21,
+    23,
+    24,
+    26
+   ]
+  },
+  {
+   "id": "kama",
+   "name": "Kama (roasted grain flour dessert)",
+   "native": "Kama",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    22,
+    23,
+    24,
+    32,
+    26
+   ]
+  },
+  {
+   "id": "kohuke",
+   "name": "Kohuke (curd snack)",
+   "native": "Kohuke",
+   "roman": null,
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    14,
+    22,
+    23,
+    24,
+    33
+   ]
+  },
+  {
+   "id": "rosolje",
+   "name": "Rosolje (beet and herring salad)",
+   "native": "Rosolje",
+   "roman": null,
+   "tier": "extended",
+   "category": "salad",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    23,
+    25,
+    26
+   ]
+  },
+  {
+   "id": "mulgikapsad",
+   "name": "Mulgikapsad (sauerkraut and barley stew)",
+   "native": "Mulgikapsad",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    23,
+    25,
+    32,
+    26
+   ]
+  },
+  {
+   "id": "hernesupp",
+   "name": "Hernesupp (Estonian pea soup)",
+   "native": "Hernesupp",
+   "roman": null,
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    23,
+    32,
+    26
+   ]
+  },
+  {
+   "id": "kiluvoileib",
+   "name": "Kiluvõileib (sprat sandwich)",
+   "native": "Kiluvõileib",
+   "roman": null,
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    22,
+    23,
+    24,
+    25,
+    26
+   ]
+  },
+  {
+   "id": "eesti_kartulisalat",
+   "name": "Eesti kartulisalat (Estonian potato salad)",
+   "native": "Eesti kartulisalat",
+   "roman": null,
+   "tier": "extended",
+   "category": "salad",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    23,
+    25,
+    32
+   ]
+  },
+  {
+   "id": "verashchaka",
+   "name": "Verashchaka (Belarusian pork in sauce)",
+   "native": "Вярашчака",
+   "roman": null,
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    34,
+    31
+   ]
+  }
+ ],
+ "pantry": [
+  {
+   "id": "dill",
+   "name": "Dill (Koperek, Кріп, Krapas)",
+   "native": "Koperek",
+   "type": "herb",
+   "src": [
+    1,
+    16,
+    7,
+    9
+   ]
+  },
+  {
+   "id": "sour_cream",
+   "name": "Sour cream (Śmietana, Smetana)",
+   "native": "Śmietana",
+   "type": "dairy",
+   "src": [
+    0,
+    1,
+    7,
+    10
+   ]
+  },
+  {
+   "id": "horseradish",
+   "name": "Horseradish (Chrzan)",
+   "native": "Chrzan",
+   "type": "sauce",
+   "src": [
+    2,
+    5,
+    17,
+    4
+   ]
+  },
+  {
+   "id": "marjoram",
+   "name": "Marjoram (Majeranek)",
+   "native": "Majeranek",
+   "type": "herb",
+   "src": [
+    2,
+    28,
+    17,
+    4
+   ]
+  },
+  {
+   "id": "allspice",
+   "name": "Allspice (Ziele angielskie)",
+   "native": "Ziele angielskie",
+   "type": "spice",
+   "src": [
+    17,
+    16,
+    24,
+    30
+   ]
+  },
+  {
+   "id": "bay_leaf",
+   "name": "Bay leaf (Liść laurowy)",
+   "native": "Liść laurowy",
+   "type": "herb",
+   "src": [
+    2,
+    5,
+    17,
+    16
+   ]
+  },
+  {
+   "id": "caraway",
+   "name": "Caraway seed (Kminek)",
+   "native": "Kminek",
+   "type": "spice",
+   "src": [
+    5,
+    16,
+    19,
+    30
+   ]
+  },
+  {
+   "id": "juniper_berry",
+   "name": "Juniper berry (Jałowiec)",
+   "native": "Jałowiec",
+   "type": "spice",
+   "src": [
+    2,
+    17,
+    11,
+    4
+   ]
+  },
+  {
+   "id": "dill_pickle",
+   "name": "Fermented dill pickles (Ogórki kiszone)",
+   "native": "Ogórki kiszone",
+   "type": "pickle",
+   "src": [
+    0,
+    2,
+    35,
+    4
+   ]
+  },
+  {
+   "id": "dried_porcini",
+   "name": "Dried wild mushrooms (Suszone grzyby)",
+   "native": "Suszone grzyby",
+   "type": "other",
+   "src": [
+    17,
+    16,
+    15
+   ]
+  },
+  {
+   "id": "lard",
+   "name": "Lard (Smalec)",
+   "native": "Smalec",
+   "type": "fat",
+   "src": [
+    1,
+    5,
+    35,
+    4
+   ]
+  },
+  {
+   "id": "salo",
+   "name": "Salo (cured pork fat)",
+   "native": "Сало / Lašiniai / Speķis",
+   "type": "cured_meat",
+   "src": [
+    6,
+    7,
+    11,
+    10
+   ]
+  },
+  {
+   "id": "skilandis",
+   "name": "Skilandis (Lithuanian smoked sausage)",
+   "native": "Skilandis",
+   "type": "cured_meat",
+   "src": [
+    11,
+    12,
+    29,
+    15
+   ]
+  },
+  {
+   "id": "kefir",
+   "name": "Kefir (Kefir, Kefyras, Kefīrs)",
+   "native": "Kefir",
+   "type": "dairy",
+   "src": [
+    0,
+    28,
+    35,
+    12
+   ]
+  },
+  {
+   "id": "quark",
+   "name": "Twaróg (farmer cheese, quark)",
+   "native": "Twaróg",
+   "type": "dairy",
+   "src": [
+    0,
+    2,
+    28,
+    13
+   ]
+  },
+  {
+   "id": "poppy_seed",
+   "name": "Poppy seed (Mak)",
+   "native": "Mak",
+   "type": "nut",
+   "src": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "sorrel",
+   "name": "Sorrel (Szczaw, Skābene)",
+   "native": "Szczaw",
+   "type": "herb",
+   "src": [
+    17,
+    19,
+    20,
+    10
+   ]
+  }
+ ],
+ "sources": [
+  "https://www.willflyforfood.net/polish-food/",
+  "https://travelfoodatlas.com/polish-food",
+  "https://www.thetakeout.com/2090646/polish-foods-must-try/",
+  "https://amp.cnn.com/cnn/travel/article/best-polish-foods",
+  "https://en.wikipedia.org/wiki/Polish_cuisine",
+  "https://www.inyourpocket.com/poland/warsaw/articles/polish-food-13-dishes-you-must-try",
+  "https://travelfoodatlas.com/ukrainian-food",
+  "https://www.mashed.com/794144/ukrainian-foods-you-need-to-try",
+  "https://ukraineworld.org/articles/ukraine-explained/eat-ukraine-10-tastiest-ukrainian-dishes",
+  "https://matadornetwork.com/read/traditional-ukrainian-dishes/",
+  "https://en.wikipedia.org/wiki/Ukrainian_cuisine",
+  "https://willflyforfood.net/food-in-lithuania",
+  "https://travelfoodatlas.com/lithuanian-food",
+  "https://fullsuitcase.com/lithuanian-food/",
+  "https://www.minimalistjourneys.com/baltics-cuisine/",
+  "https://en.wikipedia.org/wiki/Lithuanian_cuisine",
+  "https://folkways.today/dictionary-polish-food/",
+  "https://www.polonist.com/polish-pantry-essentials/",
+  "https://www.remitly.com/blog/en-au/food/national-dish-of-lithuania",
+  "https://www.willflyforfood.net/latvian-food/",
+  "https://travelfoodatlas.com/latvian-food",
+  "https://folkways.today/dictionary-latvian-food/",
+  "https://visitestonia.com/en/five-classic-foods-to-try-in-estonia",
+  "https://www.bradtguides.com/everything-you-need-to-know-about-food-in-estonia/",
+  "https://www.trafalgar.com/real-word/first-timers-guide-estonian-food/",
+  "https://www.willflyforfood.net/food-in-estonia",
+  "https://en.wikipedia.org/wiki/Estonian_cuisine",
+  "https://www.inyourpocket.com/poland/krakow/articles/polish-food-14-essential-dishes-to-try-in-krakow",
+  "https://www.kayak.com/news/traditional-polish-food/",
+  "https://www.inyourpocket.com/lithuania/vilnius/articles/lithuanian-cuisine",
+  "https://en.wikipedia.org/wiki/Latvian_cuisine",
+  "https://en.wikipedia.org/wiki/Belarusian_cuisine",
+  "https://travelfoodatlas.com/estonian-food",
+  "https://www.inyourpocket.com/tallinn/flavours-of-estonia_74689f",
+  "https://travelfoodatlas.com/belarusian-food",
+  "https://polishfoodies.com/pantry/"
+ ],
+ "matches": {},
+ "notes": [
+  "Scope: eastern_european covers Poland, Ukraine, Lithuania, Latvia, Estonia and Belarus. Russian and Balkan cuisines are done elsewhere. Dishes shared across the region are merged into one entry with all local names in name and native: gołąbki also covers holubtsi and balandėliai; placki ziemniaczane also covers draniki, deruny, bulviniai blynai and kartupeļu pankūkas; cold beet soup covers šaltibarščiai, chłodnik, aukstā zupa and Belarusian kholodnik; naleśniki also covers nalysnyky, nalistniki and lietiniai blynai; kholodets also covers sült, aukstā gaļa and šaltiena.",
+  "Id: borscht is the bare id because Ukrainian borshch is where it is most at home; Russian and Balkan helpers should suffix it. varenyky is bare for the Ukrainian dumpling; Russian vareniki and Polish pierogi stay separate entries. Pelmeni and kolduny: Lithuanian koldūnai is listed, pelmeni is left to russian. herring_under_a_fur_coat (shuba) is also a Russian staple; Latvian listing is supported by Travel Food Atlas plus Wikipedia, so keep only one copy at merge.",
+  "Id: dill_pickle, dried_porcini, sorrel, poppy_seed, lard and quark are shared ids with the German, Hungarian and other lists (existing ids reused where one existed). salo is its own id (Ukrainian cured fat) and is not merged into lard.",
+  "Scope: baked goods left out: pierniki and gingerbread, makowiec, sernik, szarlotka, mazurek, babka, strucle, paska and korovai, pampushky, kibinai, šakotis, pirukas and pīrāgi, rupjmaize and black rye bread, Lithuanian kūčiukai, Lithuanian varškės apkepas (baked curd). Drinks left out: kvass, krupnik liqueur, midus, kompot, kisiel (thin).",
+  "Uncertain: zapiekanka is a split baguette topped with mushrooms and cheese and grilled; kept as a street dish, though it sits on a baked bread. Kugelis is baked in an oven but is a casserole, not a baked good. Rupjmaizes kārtojums layers rye crumbs with jam and cream, no baking at assembly.",
+  "Candidate: machanka (Wikipedia only), kapusniak, ogórkowa, krupnik soup, kulish, chicken Kyiv (Wikipedia only), syrnyky (Mashed plus a Lithuanian page, different dish), forshmak (UkraineWorld only), Olivier salad (also Russian), kisiel, drachena (Travel Food Atlas only), Lithuanian žemaičių blynai, šaltibarščiai variants, Estonian sült on its own, Latvian maizes zupa and frikadeļu zupa (Will Fly for Food only).",
+  "Uncertain: halushky is the Ukrainian dumpling (UkraineWorld plus Wikipedia); The Takeout's Haluski is a Polish-American cabbage and noodle dish and was not used as support.",
+  "Uncertain: flaki is core only because Poland-heavy lists name it; tagged rare. Verashchaka is tagged legendary because only Travel Food Atlas and Wikipedia name it. Core is about 40 percent but weighted to Poland since Polish sources are the richest.",
+  "Uncertain: dried wild mushrooms are typed other because the types list has no mushroom category. Skilandis and salo count as pantry cured meats, not dishes. Kielbasa is a dish (grill), not pantry."
+ ]
+}

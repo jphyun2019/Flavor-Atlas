@@ -1,0 +1,1033 @@
+{
+ "region": "europe",
+ "cuisine": "nordic",
+ "dishes": [
+  {
+   "id": "swedish_meatballs",
+   "name": "Swedish meatballs",
+   "native": "Köttbullar",
+   "roman": null,
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "gravlax",
+   "name": "Gravlax",
+   "native": "Gravlax",
+   "roman": null,
+   "tier": "core",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "pickled_herring",
+   "name": "Pickled herring",
+   "native": "Inlagd sill",
+   "roman": null,
+   "tier": "core",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    3,
+    6
+   ]
+  },
+  {
+   "id": "smorrebrod",
+   "name": "Smørrebrød",
+   "native": "Smørrebrød",
+   "roman": null,
+   "tier": "core",
+   "category": "snack",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    4,
+    6
+   ]
+  },
+  {
+   "id": "frikadeller",
+   "name": "Frikadeller",
+   "native": "Frikadeller",
+   "roman": null,
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    4,
+    7
+   ]
+  },
+  {
+   "id": "stegt_flaesk",
+   "name": "Stegt flæsk med persillesovs",
+   "native": "Stegt flæsk med persillesovs",
+   "roman": null,
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    8,
+    9
+   ]
+  },
+  {
+   "id": "flaeskesteg",
+   "name": "Flæskesteg",
+   "native": "Flæskesteg",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    8,
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "id": "leverpostej",
+   "name": "Leverpostej",
+   "native": "Leverpostej",
+   "roman": null,
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    6,
+    8
+   ]
+  },
+  {
+   "id": "medisterpolse",
+   "name": "Medisterpølse",
+   "native": "Medisterpølse",
+   "roman": null,
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    8,
+    13
+   ]
+  },
+  {
+   "id": "danish_hot_dog",
+   "name": "Danish hot dog",
+   "native": "Pølse",
+   "roman": null,
+   "tier": "core",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "rodgrod_med_flode",
+   "name": "Rødgrød med fløde",
+   "native": "Rødgrød med fløde",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    11,
+    13,
+    14
+   ]
+  },
+  {
+   "id": "risalamande",
+   "name": "Risalamande",
+   "native": "Risalamande",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    13,
+    15
+   ]
+  },
+  {
+   "id": "aebleskiver",
+   "name": "Æbleskiver",
+   "native": "Æbleskiver",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    4,
+    12,
+    13
+   ]
+  },
+  {
+   "id": "fiskefrikadeller",
+   "name": "Fiskefrikadeller",
+   "native": "Fiskefrikadeller",
+   "roman": null,
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    4,
+    8
+   ]
+  },
+  {
+   "id": "farikal",
+   "name": "Fårikål",
+   "native": "Fårikål",
+   "roman": null,
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    3,
+    6
+   ]
+  },
+  {
+   "id": "kjottkaker",
+   "name": "Kjøttkaker",
+   "native": "Kjøttkaker",
+   "roman": null,
+   "tier": "core",
+   "category": "braise",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    16,
+    17,
+    18
+   ]
+  },
+  {
+   "id": "lapskaus",
+   "name": "Lapskaus",
+   "native": "Lapskaus",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    16,
+    18,
+    19
+   ]
+  },
+  {
+   "id": "pinnekjott",
+   "name": "Pinnekjøtt",
+   "native": "Pinnekjøtt",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    3,
+    16,
+    17,
+    20
+   ]
+  },
+  {
+   "id": "rommegrot",
+   "name": "Rømmegrøt",
+   "native": "Rømmegrøt",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    16,
+    17,
+    20
+   ]
+  },
+  {
+   "id": "fiskesuppe",
+   "name": "Fiskesuppe",
+   "native": "Fiskesuppe",
+   "roman": null,
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    4,
+    17
+   ]
+  },
+  {
+   "id": "fiskekaker",
+   "name": "Fiskekaker",
+   "native": "Fiskekaker",
+   "roman": null,
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    4,
+    16,
+    18
+   ]
+  },
+  {
+   "id": "lutefisk",
+   "name": "Lutefisk",
+   "native": "Lutefisk",
+   "roman": null,
+   "tier": "core",
+   "category": "other",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    3,
+    15,
+    16
+   ]
+  },
+  {
+   "id": "rakfisk",
+   "name": "Rakfisk",
+   "native": "Rakfisk",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    3,
+    17,
+    19
+   ]
+  },
+  {
+   "id": "lefse",
+   "name": "Lefse",
+   "native": "Lefse",
+   "roman": null,
+   "tier": "extended",
+   "category": "bread",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    4,
+    16
+   ]
+  },
+  {
+   "id": "sodd",
+   "name": "Sodd",
+   "native": "Sodd",
+   "roman": null,
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    16,
+    18,
+    20
+   ]
+  },
+  {
+   "id": "janssons_frestelse",
+   "name": "Janssons frestelse",
+   "native": "Janssons frestelse",
+   "roman": null,
+   "tier": "core",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    15,
+    21,
+    22,
+    23
+   ]
+  },
+  {
+   "id": "pytt_i_panna",
+   "name": "Pytt i panna",
+   "native": "Pytt i panna",
+   "roman": null,
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    5,
+    23
+   ]
+  },
+  {
+   "id": "raggmunk",
+   "name": "Raggmunk",
+   "native": "Raggmunk",
+   "roman": null,
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    5,
+    21,
+    22,
+    23
+   ]
+  },
+  {
+   "id": "kroppkakor",
+   "name": "Kroppkakor",
+   "native": "Kroppkakor",
+   "roman": null,
+   "tier": "extended",
+   "category": "dumpling",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    5,
+    23,
+    24
+   ]
+  },
+  {
+   "id": "artsoppa",
+   "name": "Yellow pea soup with pork",
+   "native": "Ärtsoppa med fläsk",
+   "roman": null,
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    5,
+    22
+   ]
+  },
+  {
+   "id": "kalops",
+   "name": "Kalops",
+   "native": "Kalops",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    5,
+    22,
+    23
+   ]
+  },
+  {
+   "id": "korv_stroganoff",
+   "name": "Korv stroganoff",
+   "native": "Korvstroganoff",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    5,
+    24
+   ]
+  },
+  {
+   "id": "toast_skagen",
+   "name": "Toast Skagen",
+   "native": "Toast Skagen",
+   "roman": null,
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    21,
+    23
+   ]
+  },
+  {
+   "id": "wallenbergare",
+   "name": "Wallenbergare",
+   "native": "Wallenbergare",
+   "roman": null,
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    5,
+    21,
+    24
+   ]
+  },
+  {
+   "id": "kraftor",
+   "name": "Crayfish (kräftor)",
+   "native": "Kräftor",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    3,
+    5,
+    23
+   ]
+  },
+  {
+   "id": "surstromming",
+   "name": "Surströmming",
+   "native": "Surströmming",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    3,
+    6,
+    21,
+    22
+   ]
+  },
+  {
+   "id": "swedish_pancakes",
+   "name": "Swedish pancakes",
+   "native": "Pannkakor",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    5,
+    22,
+    23
+   ]
+  },
+  {
+   "id": "karjalanpaisti",
+   "name": "Karjalanpaisti",
+   "native": "Karjalanpaisti",
+   "roman": null,
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    25,
+    26,
+    27,
+    28
+   ]
+  },
+  {
+   "id": "lohikeitto",
+   "name": "Lohikeitto",
+   "native": "Lohikeitto",
+   "roman": null,
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    25,
+    26,
+    27,
+    28
+   ]
+  },
+  {
+   "id": "poronkaristys",
+   "name": "Poronkäristys",
+   "native": "Poronkäristys",
+   "roman": null,
+   "tier": "core",
+   "category": "fried",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    3,
+    25,
+    29
+   ]
+  },
+  {
+   "id": "mustamakkara",
+   "name": "Mustamakkara",
+   "native": "Mustamakkara",
+   "roman": null,
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    25,
+    26,
+    28
+   ]
+  },
+  {
+   "id": "leipajuusto",
+   "name": "Leipäjuusto",
+   "native": "Leipäjuusto",
+   "roman": null,
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    25,
+    26,
+    27,
+    28
+   ]
+  },
+  {
+   "id": "hernekeitto",
+   "name": "Hernekeitto",
+   "native": "Hernekeitto",
+   "roman": null,
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    26,
+    30
+   ]
+  },
+  {
+   "id": "silakka",
+   "name": "Fried Baltic herring",
+   "native": "Paistetut silakat",
+   "roman": null,
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    6,
+    22
+   ]
+  },
+  {
+   "id": "kaalikaaryleet",
+   "name": "Kaalikääryleet",
+   "native": "Kaalikääryleet",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    26,
+    30
+   ]
+  },
+  {
+   "id": "hangikjot",
+   "name": "Hangikjöt",
+   "native": "Hangikjöt",
+   "roman": null,
+   "tier": "core",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    15,
+    31,
+    32,
+    33
+   ]
+  },
+  {
+   "id": "kjotsupa",
+   "name": "Kjötsúpa",
+   "native": "Kjötsúpa",
+   "roman": null,
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    6,
+    31,
+    32,
+    33
+   ]
+  },
+  {
+   "id": "plokkfiskur",
+   "name": "Plokkfiskur",
+   "native": "Plokkfiskur",
+   "roman": null,
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    31,
+    32,
+    33,
+    34
+   ]
+  },
+  {
+   "id": "humarsupa",
+   "name": "Humarsúpa",
+   "native": "Humarsúpa",
+   "roman": null,
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    31,
+    32,
+    35
+   ]
+  },
+  {
+   "id": "skyr",
+   "name": "Skyr",
+   "native": "Skyr",
+   "roman": null,
+   "tier": "core",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    3,
+    32
+   ]
+  },
+  {
+   "id": "hardfiskur",
+   "name": "Harðfiskur",
+   "native": "Harðfiskur",
+   "roman": null,
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    31,
+    32,
+    33
+   ]
+  },
+  {
+   "id": "pylsur",
+   "name": "Icelandic hot dog",
+   "native": "Pylsur",
+   "roman": null,
+   "tier": "extended",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    4,
+    31,
+    32
+   ]
+  }
+ ],
+ "pantry": [
+  {
+   "id": "dill",
+   "name": "Dill",
+   "native": "Dill (dill, dild)",
+   "type": "herb",
+   "src": [
+    0,
+    1,
+    4,
+    6
+   ]
+  },
+  {
+   "id": "lingonberry",
+   "name": "Lingonberry",
+   "native": "Lingon, tyttebær, puolukka",
+   "type": "other",
+   "src": [
+    0,
+    1,
+    2,
+    4
+   ]
+  },
+  {
+   "id": "cloudberry",
+   "name": "Cloudberry",
+   "native": "Hjortron, multe, lakka",
+   "type": "other",
+   "src": [
+    0,
+    1,
+    3,
+    15
+   ]
+  },
+  {
+   "id": "juniper_berry",
+   "name": "Juniper berry",
+   "native": "Enebær",
+   "type": "spice",
+   "src": [
+    3,
+    18,
+    22
+   ]
+  },
+  {
+   "id": "allspice",
+   "name": "Allspice",
+   "native": "Kryddpeppar",
+   "type": "spice",
+   "src": [
+    1,
+    4,
+    8,
+    22
+   ]
+  },
+  {
+   "id": "cardamom",
+   "name": "Cardamom",
+   "native": "Kardemumma",
+   "type": "spice",
+   "src": [
+    0,
+    2,
+    4,
+    7
+   ]
+  },
+  {
+   "id": "caraway",
+   "name": "Caraway",
+   "native": "Kummin",
+   "type": "spice",
+   "src": [
+    1,
+    16,
+    32,
+    36
+   ]
+  },
+  {
+   "id": "brunost",
+   "name": "Brunost (brown cheese)",
+   "native": "Brunost",
+   "type": "cheese",
+   "src": [
+    0,
+    2,
+    3,
+    16
+   ]
+  },
+  {
+   "id": "remoulade",
+   "name": "Remoulade",
+   "native": "Remoulade",
+   "type": "sauce",
+   "src": [
+    1,
+    4,
+    6,
+    36
+   ]
+  },
+  {
+   "id": "pickled_cucumber",
+   "name": "Pickled cucumber",
+   "native": "Pickles agurk, inlagd gurka",
+   "type": "pickle",
+   "src": [
+    0,
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "mustard",
+   "name": "Mustard",
+   "native": "Senap, sennep",
+   "type": "paste",
+   "src": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "anchovy",
+   "name": "Anchovies and sprats",
+   "native": "Ansjovis",
+   "type": "other",
+   "src": [
+    5,
+    15,
+    21,
+    22
+   ]
+  },
+  {
+   "id": "sour_cream",
+   "name": "Sour cream",
+   "native": "Rømme, gräddfil",
+   "type": "dairy",
+   "src": [
+    1,
+    2,
+    3,
+    6
+   ]
+  },
+  {
+   "id": "fish_roe",
+   "name": "Fish roe",
+   "native": "Löjrom, rogn",
+   "type": "other",
+   "src": [
+    0,
+    3,
+    22,
+    23
+   ]
+  }
+ ],
+ "sources": [
+  "https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-scandinavia",
+  "https://www.remitly.com/blog/food/northern-european-cuisine",
+  "https://www.nordicvisitor.com/scandinavia/travel-guide/food/",
+  "https://en.wikivoyage.org/wiki/Nordic_cuisine",
+  "https://www.tastingtable.com/1910142/scandinavian-dishes-try-once/",
+  "https://www.willflyforfood.net/swedish-food/",
+  "https://sunheron.com/blog/cuisine/what-to-eat-in-nordic-countries/",
+  "https://www.tasteofhome.com/collection/scandinavian-recipes-make-grandmas-proud/",
+  "https://www.willflyforfood.net/danish-food/",
+  "https://www.visitdenmark.com/denmark/things-do/eat-drink/traditional-danish-food",
+  "https://olivemagazine.com/travel/europe/scandinavia/cook-like-a-local-nordic",
+  "https://www.sbs.com.au/food/article/about-danish-food/p1gxd5is7",
+  "https://www.fifteen.net/dishes/danish/",
+  "https://en.wikipedia.org/wiki/Danish_cuisine",
+  "https://www.tastingtable.com/2236818/traditional-danish-food-everyone-should-try/",
+  "https://www.tastingtable.com/2324754/nordic-holiday-dishes-everyone-try/",
+  "https://www.chefspencil.com/traditional-norwegian-foods-dishes/",
+  "https://thehiddennorth.com/traditional-norwegian-foods-to-try/",
+  "https://www.kayak.com/news/norwegian-food/",
+  "https://en.wikipedia.org/wiki/Norwegian_cuisine",
+  "https://hurtigruten.com/en-us/inspiration/norway/traditional-cuisine",
+  "https://visitsweden.com/what-to-do/food-drink/swedish-kitchen/swedish-food-you-must-try",
+  "https://www.discoverwalks.com/blog/sweden/15-must-try-traditional-swedish-foods/",
+  "https://blog.remitly.com/lifestyle-culture/swedish-dishes-to-try-at-home",
+  "https://en.wikipedia.org/wiki/Swedish_cuisine",
+  "https://www.visitfinland.com/en/articles/finlands-traditional-and-iconic-foods/",
+  "https://www.baconismagic.ca/finland/food-of-finland/",
+  "https://www.fifteen.net/dishes/finnish",
+  "https://www.remitly.com/blog/en-au/food/national-dish-of-finland/",
+  "https://www.chefspencil.com/most-popular-finnish-foods/",
+  "https://en.wikipedia.org/wiki/Finnish_cuisine",
+  "https://www.willflyforfood.net/icelandic-food/",
+  "https://theplanetd.com/icelandic-food",
+  "https://www.re.is/blog/traditional-icelandic-food",
+  "https://www.islandshotel.is/explore-iceland/blog/10-must-try-icelandic-foods/",
+  "https://visitreykjavik.is/index.php/traditional-icelandic-dishes-try-reykjavik",
+  "https://magazine.preferredhotels.com/articles/fooddrink-10-can-t-miss-nordic-foods-to-try"
+ ],
+ "matches": {},
+ "notes": [
+  "Uncertain: hangikjöt (smoked lamb, boiled) is listed as an ordinary festive dish and not the pit-smoked showpiece; if the earlier decision to leave out the hangikjöt pit was meant to cover the dish itself, remove it.",
+  "Scope: left out as baked goods: rye bread, knäckebröd, cinnamon buns, semlor, kanelbullar, Karelian pies, kalakukko, mämmi, Wienerbrød, kransekake, krumkake, tarteletter shells, ostkaka and waffles. Rye and crispbread are baked breads under the brief.",
+  "Scope: left out as outrageous or not home-cookable: hákarl (fermented shark), svið and smalahove (singed sheep heads), fenalår cured legs. Drinks left out: glögg, aquavit, brennivín, koldskål (thin buttermilk drink).",
+  "Uncertain: lefse and leipäjuusto are kept as griddle or pan-finished items; a stricter reading could treat leipäjuusto (baked cheese) as baked.",
+  "Uncertain: smørrebrød is listed as a dish although it is built on rye bread; the entry is the topped open sandwich, not the bread.",
+  "Id: pytt_i_panna, gravlax, pickled_herring and smorrebrod are shared Nordic dishes and use bare ids.",
+  "Candidate: Norwegian bacalao and raspeballer (only one readable source each), gubbröra, prinskorv, makaronilaatikko, kropsu, kesäkeitto, flatkaka, lapskaus-style stews, fiskegrateng, Icelandic kleina, pönnukökur and Danish koldskål, tarteletter each had only one readable source or only Wikipedia and are left out.",
+  "Candidate: pantry salt-liquorice, aquavit, white pepper, horseradish, saffron and chives had one readable source and are left out.",
+  "Scope: Faroese and Åland dishes are not listed separately; Faroese ræst and skerpikjøt were not found in a readable source."
+ ]
+}

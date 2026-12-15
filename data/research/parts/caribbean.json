@@ -1,0 +1,1756 @@
+{
+ "region": "americas",
+ "cuisines": {
+  "caribbean": {
+   "dishes": [
+    {
+     "id": "callaloo_soup",
+     "name": "Callaloo soup",
+     "native": "Callaloo",
+     "roman": null,
+     "tier": "core",
+     "category": "soup",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "pepperpot",
+     "name": "Guyanese pepperpot",
+     "native": "Pepperpot",
+     "roman": null,
+     "tier": "core",
+     "category": "stew",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      5
+     ]
+    },
+    {
+     "id": "cook_up_rice",
+     "name": "Cook-up rice",
+     "native": "Cook-up rice",
+     "roman": null,
+     "tier": "core",
+     "category": "rice",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "metemgee",
+     "name": "Metemgee",
+     "native": "Metemgee",
+     "roman": null,
+     "tier": "extended",
+     "category": "stew",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      5,
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "garlic_pork",
+     "name": "Garlic pork",
+     "native": "Garlic pork",
+     "roman": null,
+     "tier": "extended",
+     "category": "braise",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      5,
+      6,
+      8
+     ]
+    },
+    {
+     "id": "doubles",
+     "name": "Doubles",
+     "native": "Doubles",
+     "roman": null,
+     "tier": "core",
+     "category": "street",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "curry_and_roti",
+     "name": "Roti with curry",
+     "native": "Roti",
+     "roman": null,
+     "tier": "core",
+     "category": "bread",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      3,
+      4,
+      9
+     ]
+    },
+    {
+     "id": "buss_up_shut",
+     "name": "Buss up shut",
+     "native": "Buss up shut",
+     "roman": null,
+     "tier": "extended",
+     "category": "bread",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      9,
+      10
+     ]
+    },
+    {
+     "id": "aloo_pie",
+     "name": "Aloo pie",
+     "native": "Aloo pie",
+     "roman": null,
+     "tier": "extended",
+     "category": "fried",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      4,
+      9,
+      10,
+      11
+     ]
+    },
+    {
+     "id": "pholourie",
+     "name": "Pholourie",
+     "native": "Pholourie",
+     "roman": null,
+     "tier": "extended",
+     "category": "fried",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      4,
+      7,
+      10,
+      11
+     ]
+    },
+    {
+     "id": "bake_and_shark",
+     "name": "Bake and shark",
+     "native": "Bake and shark",
+     "roman": null,
+     "tier": "core",
+     "category": "street",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      2,
+      4,
+      5,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "pelau",
+     "name": "Pelau",
+     "native": "Pelau",
+     "roman": null,
+     "tier": "core",
+     "category": "rice",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      4,
+      9,
+      11
+     ]
+    },
+    {
+     "id": "crab_and_dumpling",
+     "name": "Crab and dumpling",
+     "native": "Crab and dumpling",
+     "roman": null,
+     "tier": "extended",
+     "category": "stew",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      4,
+      9,
+      10,
+      11
+     ]
+    },
+    {
+     "id": "corn_soup",
+     "name": "Corn soup",
+     "native": "Corn soup",
+     "roman": null,
+     "tier": "extended",
+     "category": "soup",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      4,
+      9,
+      10,
+      11
+     ]
+    },
+    {
+     "id": "chow",
+     "name": "Chow",
+     "native": "Chow",
+     "roman": null,
+     "tier": "extended",
+     "category": "snack",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      4,
+      9,
+      10,
+      11
+     ]
+    },
+    {
+     "id": "souse",
+     "name": "Souse",
+     "native": "Souse",
+     "roman": null,
+     "tier": "extended",
+     "category": "other",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      4,
+      7,
+      9,
+      10,
+      11
+     ]
+    },
+    {
+     "id": "black_pudding_caribbean",
+     "name": "Black pudding",
+     "native": "Black pudding",
+     "roman": null,
+     "tier": "extended",
+     "category": "other",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      4,
+      5,
+      7,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "buljol",
+     "name": "Buljol",
+     "native": "Buljol",
+     "roman": null,
+     "tier": "extended",
+     "category": "salad",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      3,
+      4,
+      9,
+      10,
+      11
+     ]
+    },
+    {
+     "id": "oil_down",
+     "name": "Oil down",
+     "native": "Oil down",
+     "roman": null,
+     "tier": "extended",
+     "category": "stew",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      4,
+      5,
+      9
+     ]
+    },
+    {
+     "id": "macaroni_pie",
+     "name": "Macaroni pie",
+     "native": "Macaroni pie",
+     "roman": null,
+     "tier": "core",
+     "category": "side",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      4,
+      9,
+      12,
+      13
+     ]
+    },
+    {
+     "id": "pasteles",
+     "name": "Pasteles",
+     "native": "Pasteles",
+     "roman": null,
+     "tier": "core",
+     "category": "dumpling",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      14,
+      15,
+      16,
+      17,
+      18
+     ]
+    },
+    {
+     "id": "flying_fish_and_cou_cou",
+     "name": "Flying fish and cou-cou",
+     "native": "Flying fish and cou-cou",
+     "roman": null,
+     "tier": "core",
+     "category": "other",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      5
+     ]
+    },
+    {
+     "id": "pudding_and_souse",
+     "name": "Pudding and souse",
+     "native": "Pudding and souse",
+     "roman": null,
+     "tier": "extended",
+     "category": "other",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      12,
+      13,
+      19,
+      20,
+      21
+     ]
+    },
+    {
+     "id": "bajan_fish_cakes",
+     "name": "Bajan fish cakes",
+     "native": "Fish cakes",
+     "roman": null,
+     "tier": "extended",
+     "category": "fried",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      7,
+      12,
+      13,
+      19,
+      20
+     ]
+    },
+    {
+     "id": "conkies",
+     "name": "Conkies",
+     "native": "Conkies",
+     "roman": null,
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      5,
+      7,
+      12,
+      19,
+      20
+     ]
+    },
+    {
+     "id": "jug_jug",
+     "name": "Jug jug",
+     "native": "Jug jug",
+     "roman": null,
+     "tier": "extended",
+     "category": "other",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      20,
+      21
+     ]
+    },
+    {
+     "id": "cracked_conch",
+     "name": "Cracked conch",
+     "native": "Cracked conch",
+     "roman": null,
+     "tier": "core",
+     "category": "fried",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      22,
+      23,
+      24
+     ]
+    },
+    {
+     "id": "conch_salad",
+     "name": "Conch salad",
+     "native": "Conch salad",
+     "roman": null,
+     "tier": "core",
+     "category": "salad",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      22,
+      23,
+      24,
+      25
+     ]
+    },
+    {
+     "id": "conch_fritters",
+     "name": "Conch fritters",
+     "native": "Conch fritters",
+     "roman": null,
+     "tier": "core",
+     "category": "fried",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      2,
+      5,
+      23,
+      25
+     ]
+    },
+    {
+     "id": "conch_chowder",
+     "name": "Conch chowder",
+     "native": "Conch chowder",
+     "roman": null,
+     "tier": "extended",
+     "category": "soup",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      22,
+      23,
+      24
+     ]
+    },
+    {
+     "id": "boil_fish",
+     "name": "Boil fish",
+     "native": "Boil fish",
+     "roman": null,
+     "tier": "extended",
+     "category": "soup",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      22,
+      23,
+      24
+     ]
+    },
+    {
+     "id": "chicken_souse",
+     "name": "Bahamian chicken souse",
+     "native": "Chicken souse",
+     "roman": null,
+     "tier": "extended",
+     "category": "soup",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      23,
+      25
+     ]
+    },
+    {
+     "id": "guava_duff",
+     "name": "Guava duff",
+     "native": "Guava duff",
+     "roman": null,
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      22,
+      23,
+      24,
+      25
+     ]
+    },
+    {
+     "id": "pigeon_peas_and_rice",
+     "name": "Pigeon peas and rice",
+     "native": "Peas and rice",
+     "roman": null,
+     "tier": "extended",
+     "category": "rice",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      20,
+      23,
+      24,
+      25
+     ]
+    },
+    {
+     "id": "ropa_vieja",
+     "name": "Ropa vieja",
+     "native": "Ropa vieja",
+     "roman": null,
+     "tier": "core",
+     "category": "braise",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      26,
+      27,
+      28,
+      29,
+      30
+     ]
+    },
+    {
+     "id": "picadillo",
+     "name": "Picadillo",
+     "native": "Picadillo",
+     "roman": null,
+     "tier": "core",
+     "category": "stew",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      26,
+      27,
+      28,
+      29,
+      30
+     ]
+    },
+    {
+     "id": "vaca_frita",
+     "name": "Vaca frita",
+     "native": "Vaca frita",
+     "roman": null,
+     "tier": "extended",
+     "category": "fried",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      26,
+      28,
+      30,
+      31
+     ]
+    },
+    {
+     "id": "moros_y_cristianos",
+     "name": "Moros y cristianos",
+     "native": "Moros y cristianos",
+     "roman": null,
+     "tier": "core",
+     "category": "rice",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      26,
+      27,
+      28,
+      29,
+      31
+     ]
+    },
+    {
+     "id": "congri",
+     "name": "Congri",
+     "native": "Congrí",
+     "roman": null,
+     "tier": "extended",
+     "category": "rice",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      26,
+      28,
+      29,
+      30,
+      31
+     ]
+    },
+    {
+     "id": "arroz_con_pollo_caribbean",
+     "name": "Arroz con pollo",
+     "native": "Arroz con pollo",
+     "roman": null,
+     "tier": "extended",
+     "category": "rice",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      14,
+      26,
+      28,
+      29,
+      30
+     ]
+    },
+    {
+     "id": "ajiaco_caribbean",
+     "name": "Ajiaco cubano",
+     "native": "Ajiaco",
+     "roman": null,
+     "tier": "extended",
+     "category": "stew",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      26,
+      27,
+      28,
+      30
+     ]
+    },
+    {
+     "id": "cuban_sandwich",
+     "name": "Cuban sandwich",
+     "native": "Sándwich cubano",
+     "roman": null,
+     "tier": "core",
+     "category": "street",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      26,
+      27,
+      28,
+      29,
+      30
+     ]
+    },
+    {
+     "id": "croquetas_cuban",
+     "name": "Cuban croquetas",
+     "native": "Croquetas",
+     "roman": null,
+     "tier": "core",
+     "category": "fried",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      26,
+      28,
+      30,
+      32
+     ]
+    },
+    {
+     "id": "yuca_con_mojo",
+     "name": "Yuca con mojo",
+     "native": "Yuca con mojo",
+     "roman": null,
+     "tier": "extended",
+     "category": "side",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      5,
+      26,
+      31
+     ]
+    },
+    {
+     "id": "mofongo",
+     "name": "Mofongo",
+     "native": "Mofongo",
+     "roman": null,
+     "tier": "core",
+     "category": "fried",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      14,
+      15,
+      16,
+      17,
+      18
+     ]
+    },
+    {
+     "id": "arroz_con_gandules",
+     "name": "Arroz con gandules",
+     "native": "Arroz con gandules",
+     "roman": null,
+     "tier": "core",
+     "category": "rice",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      14,
+      15,
+      16,
+      17,
+      18
+     ]
+    },
+    {
+     "id": "pernil",
+     "name": "Pernil",
+     "native": "Pernil",
+     "roman": null,
+     "tier": "core",
+     "category": "braise",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      14,
+      15,
+      16,
+      17,
+      28
+     ]
+    },
+    {
+     "id": "alcapurrias",
+     "name": "Alcapurrias",
+     "native": "Alcapurrias",
+     "roman": null,
+     "tier": "extended",
+     "category": "fried",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      14,
+      15,
+      16,
+      17,
+      18
+     ]
+    },
+    {
+     "id": "bacalaitos",
+     "name": "Bacalaítos",
+     "native": "Bacalaítos",
+     "roman": null,
+     "tier": "extended",
+     "category": "fried",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      14,
+      15,
+      16,
+      17
+     ]
+    },
+    {
+     "id": "pastelon",
+     "name": "Pastelón",
+     "native": "Pastelón",
+     "roman": null,
+     "tier": "core",
+     "category": "other",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      14,
+      15,
+      33,
+      34,
+      35
+     ]
+    },
+    {
+     "id": "asopao",
+     "name": "Asopao de pollo",
+     "native": "Asopao",
+     "roman": null,
+     "tier": "core",
+     "category": "stew",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      14,
+      15,
+      16
+     ]
+    },
+    {
+     "id": "tembleque",
+     "name": "Tembleque",
+     "native": "Tembleque",
+     "roman": null,
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      14,
+      15,
+      16,
+      17,
+      18
+     ]
+    },
+    {
+     "id": "arroz_con_dulce",
+     "name": "Arroz con dulce",
+     "native": "Arroz con dulce",
+     "roman": null,
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      14,
+      15,
+      16,
+      17
+     ]
+    },
+    {
+     "id": "sorullitos",
+     "name": "Sorullitos",
+     "native": "Sorullitos",
+     "roman": null,
+     "tier": "extended",
+     "category": "fried",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      14,
+      15
+     ]
+    },
+    {
+     "id": "tripleta",
+     "name": "Tripleta",
+     "native": "Tripleta",
+     "roman": null,
+     "tier": "extended",
+     "category": "street",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      14,
+      15
+     ]
+    },
+    {
+     "id": "rellenos_de_papa",
+     "name": "Rellenos de papa",
+     "native": "Rellenos de papa",
+     "roman": null,
+     "tier": "extended",
+     "category": "fried",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      14,
+      15,
+      31
+     ]
+    },
+    {
+     "id": "bistec_encebollado",
+     "name": "Bistec encebollado",
+     "native": "Bistec encebollado",
+     "roman": null,
+     "tier": "extended",
+     "category": "braise",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      14,
+      15,
+      17
+     ]
+    },
+    {
+     "id": "pollo_guisado",
+     "name": "Pollo guisado",
+     "native": "Pollo guisado",
+     "roman": null,
+     "tier": "core",
+     "category": "stew",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      14,
+      15,
+      32,
+      33,
+      34
+     ]
+    },
+    {
+     "id": "empanadillas",
+     "name": "Empanadillas",
+     "native": "Empanadillas",
+     "roman": null,
+     "tier": "extended",
+     "category": "fried",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      14,
+      15,
+      16,
+      18
+     ]
+    },
+    {
+     "id": "tostones",
+     "name": "Tostones",
+     "native": "Tostones",
+     "roman": null,
+     "tier": "core",
+     "category": "side",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      14,
+      15,
+      16,
+      17,
+      18
+     ]
+    },
+    {
+     "id": "platanos_maduros",
+     "name": "Plátanos maduros",
+     "native": "Plátanos maduros",
+     "roman": null,
+     "tier": "core",
+     "category": "side",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      14,
+      16,
+      26,
+      32,
+      34
+     ]
+    },
+    {
+     "id": "chicharron_caribbean",
+     "name": "Chicharrón",
+     "native": "Chicharrón",
+     "roman": null,
+     "tier": "extended",
+     "category": "fried",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      14,
+      16,
+      17,
+      32,
+      34
+     ]
+    },
+    {
+     "id": "la_bandera",
+     "name": "La bandera dominicana",
+     "native": "La bandera",
+     "roman": null,
+     "tier": "core",
+     "category": "rice",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      32,
+      33,
+      34,
+      35
+     ]
+    },
+    {
+     "id": "sancocho_caribbean",
+     "name": "Sancocho dominicano",
+     "native": "Sancocho",
+     "roman": null,
+     "tier": "core",
+     "category": "stew",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      32,
+      33,
+      34,
+      35
+     ]
+    },
+    {
+     "id": "mangu",
+     "name": "Mangú",
+     "native": "Mangú",
+     "roman": null,
+     "tier": "core",
+     "category": "side",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      32,
+      33,
+      34,
+      35,
+      36
+     ]
+    },
+    {
+     "id": "pica_pollo",
+     "name": "Pica pollo",
+     "native": "Pica pollo",
+     "roman": null,
+     "tier": "extended",
+     "category": "fried",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      32,
+      34,
+      36
+     ]
+    },
+    {
+     "id": "locrio",
+     "name": "Locrio",
+     "native": "Locrio",
+     "roman": null,
+     "tier": "extended",
+     "category": "rice",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      32,
+      34,
+      35,
+      36
+     ]
+    },
+    {
+     "id": "moro_de_guandules",
+     "name": "Moro de guandules",
+     "native": "Moro de guandules",
+     "roman": null,
+     "tier": "extended",
+     "category": "rice",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      33,
+      34,
+      35,
+      36
+     ]
+    },
+    {
+     "id": "habichuelas_con_dulce",
+     "name": "Habichuelas con dulce",
+     "native": "Habichuelas con dulce",
+     "roman": null,
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      32,
+      33,
+      35,
+      36
+     ]
+    },
+    {
+     "id": "quipe",
+     "name": "Quipe",
+     "native": "Quipe",
+     "roman": null,
+     "tier": "extended",
+     "category": "fried",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      32,
+      33,
+      34,
+      36
+     ]
+    },
+    {
+     "id": "chivo_guisado",
+     "name": "Chivo guisado",
+     "native": "Chivo guisado",
+     "roman": null,
+     "tier": "extended",
+     "category": "stew",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      32,
+      34
+     ]
+    },
+    {
+     "id": "griot",
+     "name": "Griot",
+     "native": "Griyo",
+     "roman": null,
+     "tier": "core",
+     "category": "braise",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      37,
+      38,
+      39,
+      40,
+      41
+     ]
+    },
+    {
+     "id": "soup_joumou",
+     "name": "Soup joumou",
+     "native": "Soup joumou",
+     "roman": null,
+     "tier": "core",
+     "category": "soup",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      37,
+      38,
+      39,
+      40,
+      41
+     ]
+    },
+    {
+     "id": "diri_kole_ak_pwa",
+     "name": "Diri kole ak pwa",
+     "native": "Diri kole ak pwa",
+     "roman": null,
+     "tier": "core",
+     "category": "rice",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      39,
+      40,
+      41
+     ]
+    },
+    {
+     "id": "diri_ak_djon_djon",
+     "name": "Diri ak djon djon",
+     "native": "Diri ak djon djon",
+     "roman": null,
+     "tier": "extended",
+     "category": "rice",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      38,
+      40,
+      41
+     ]
+    },
+    {
+     "id": "legim",
+     "name": "Legim",
+     "native": "Legim",
+     "roman": null,
+     "tier": "core",
+     "category": "stew",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      38,
+      39,
+      40
+     ]
+    },
+    {
+     "id": "tchaka",
+     "name": "Tchaka",
+     "native": "Tchaka",
+     "roman": null,
+     "tier": "extended",
+     "category": "stew",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      38,
+      39,
+      40,
+      41
+     ]
+    },
+    {
+     "id": "lambi",
+     "name": "Lambi",
+     "native": "Lambi",
+     "roman": null,
+     "tier": "extended",
+     "category": "stew",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      40,
+      41,
+      42
+     ]
+    },
+    {
+     "id": "bouyon",
+     "name": "Bouyon",
+     "native": "Bouyon",
+     "roman": null,
+     "tier": "extended",
+     "category": "soup",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      5,
+      38,
+      39,
+      40
+     ]
+    },
+    {
+     "id": "tonmtonm",
+     "name": "Tonmtonm",
+     "native": "Tonmtonm",
+     "roman": null,
+     "tier": "extended",
+     "category": "side",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      38,
+      39
+     ]
+    },
+    {
+     "id": "marinad",
+     "name": "Marinad",
+     "native": "Marinad",
+     "roman": null,
+     "tier": "extended",
+     "category": "fried",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      38,
+      39,
+      40
+     ]
+    },
+    {
+     "id": "mayi_moulen",
+     "name": "Mayi moulen",
+     "native": "Mayi moulen",
+     "roman": null,
+     "tier": "extended",
+     "category": "other",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      38,
+      40,
+      41
+     ]
+    },
+    {
+     "id": "colombo",
+     "name": "Colombo",
+     "native": "Colombo",
+     "roman": null,
+     "tier": "core",
+     "category": "stew",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      42,
+      43,
+      44
+     ]
+    },
+    {
+     "id": "accra",
+     "name": "Accras",
+     "native": "Accras de morue",
+     "roman": null,
+     "tier": "core",
+     "category": "fried",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      9,
+      40,
+      42,
+      43,
+      44
+     ]
+    },
+    {
+     "id": "boudin_creole",
+     "name": "Boudin créole",
+     "native": "Boudin créole",
+     "roman": null,
+     "tier": "extended",
+     "category": "other",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      5,
+      42,
+      44
+     ]
+    },
+    {
+     "id": "crabes_farcis",
+     "name": "Crabes farcis",
+     "native": "Crabes farcis",
+     "roman": null,
+     "tier": "extended",
+     "category": "other",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      0,
+      42
+     ]
+    },
+    {
+     "id": "goat_water",
+     "name": "Goat water",
+     "native": "Goat water",
+     "roman": null,
+     "tier": "extended",
+     "category": "stew",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "green_fig_and_saltfish",
+     "name": "Green fig and saltfish",
+     "native": "Green fig and saltfish",
+     "roman": null,
+     "tier": "extended",
+     "category": "other",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      5
+     ]
+    }
+   ],
+   "pantry": [
+    {
+     "id": "allspice",
+     "name": "Allspice (pimento)",
+     "native": "Pimento",
+     "type": "spice",
+     "src": [
+      0,
+      2,
+      3,
+      5,
+      10
+     ]
+    },
+    {
+     "id": "scotch_bonnet",
+     "name": "Scotch bonnet pepper",
+     "native": "Scotch bonnet",
+     "type": "spice",
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      5
+     ]
+    },
+    {
+     "id": "thyme",
+     "name": "Thyme",
+     "native": "Thyme",
+     "type": "herb",
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      5
+     ]
+    },
+    {
+     "id": "clove",
+     "name": "Cloves",
+     "native": "Cloves",
+     "type": "spice",
+     "src": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "sofrito",
+     "name": "Sofrito",
+     "native": "Sofrito",
+     "type": "paste",
+     "src": [
+      14,
+      17,
+      26,
+      28,
+      30
+     ]
+    },
+    {
+     "id": "adobo_seasoning",
+     "name": "Adobo seasoning",
+     "native": "Adobo",
+     "type": "spice",
+     "src": [
+      14,
+      15,
+      18
+     ]
+    },
+    {
+     "id": "sazon",
+     "name": "Sazón",
+     "native": "Sazón",
+     "type": "spice",
+     "src": [
+      14,
+      33,
+      36
+     ]
+    },
+    {
+     "id": "culantro",
+     "name": "Culantro (recao, chadon beni)",
+     "native": "Culantro",
+     "type": "herb",
+     "src": [
+      4,
+      9,
+      14,
+      36
+     ]
+    },
+    {
+     "id": "achiote",
+     "name": "Achiote (annatto)",
+     "native": "Achiote",
+     "type": "spice",
+     "src": [
+      14,
+      26,
+      34
+     ]
+    },
+    {
+     "id": "sour_orange",
+     "name": "Sour orange",
+     "native": "Naranja agria",
+     "type": "citrus",
+     "src": [
+      26,
+      27,
+      28,
+      29,
+      30
+     ]
+    },
+    {
+     "id": "mojo",
+     "name": "Mojo criollo",
+     "native": "Mojo",
+     "type": "sauce",
+     "src": [
+      0,
+      14,
+      26,
+      28,
+      30
+     ]
+    },
+    {
+     "id": "cumin",
+     "name": "Cumin (geera)",
+     "native": "Comino",
+     "type": "spice",
+     "src": [
+      10,
+      26,
+      27,
+      28,
+      34
+     ]
+    },
+    {
+     "id": "oregano",
+     "name": "Oregano",
+     "native": "Orégano",
+     "type": "herb",
+     "src": [
+      14,
+      26,
+      27,
+      28,
+      30
+     ]
+    },
+    {
+     "id": "coconut_milk",
+     "name": "Coconut milk",
+     "native": "Coconut milk",
+     "type": "fat",
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      5
+     ]
+    },
+    {
+     "id": "curry_powder",
+     "name": "Curry powder",
+     "native": "Curry powder",
+     "type": "spice",
+     "src": [
+      1,
+      2,
+      3,
+      6,
+      9
+     ]
+    },
+    {
+     "id": "tamarind",
+     "name": "Tamarind",
+     "native": "Tamarind",
+     "type": "paste",
+     "src": [
+      1,
+      2,
+      4,
+      5,
+      9
+     ]
+    },
+    {
+     "id": "cassareep",
+     "name": "Cassareep",
+     "native": "Cassareep",
+     "type": "sauce",
+     "src": [
+      2,
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "colombo_powder",
+     "name": "Colombo powder",
+     "native": "Colombo",
+     "type": "spice",
+     "src": [
+      42,
+      43,
+      44
+     ]
+    },
+    {
+     "id": "aji_dulce",
+     "name": "Ají dulce (seasoning pepper)",
+     "native": "Ají dulce",
+     "type": "spice",
+     "src": [
+      17,
+      36
+     ]
+    },
+    {
+     "id": "pikliz",
+     "name": "Pikliz",
+     "native": "Pikliz",
+     "type": "pickle",
+     "src": [
+      37,
+      38,
+      39,
+      40,
+      41
+     ]
+    },
+    {
+     "id": "djon_djon",
+     "name": "Djon djon (black mushrooms)",
+     "native": "Djon djon",
+     "type": "other",
+     "src": [
+      38,
+      40,
+      41
+     ]
+    },
+    {
+     "id": "hot_sauce",
+     "name": "Caribbean pepper sauce",
+     "native": "Pepper sauce",
+     "type": "sauce",
+     "src": [
+      0,
+      2,
+      4,
+      5,
+      9
+     ]
+    }
+   ],
+   "sources": [
+    "https://www.nationalgeographic.com/travel/article/around-caribbean-in-dishes",
+    "https://theplanetd.com/best-caribbean-food",
+    "https://www.remitly.com/blog/food/caribbean-cuisine",
+    "https://www.mashed.com/1597976/caribbean-dishes-to-try-once",
+    "https://www.chefspencil.com/top-25-foods-in-trinidad-and-tobago-with-pictures/",
+    "https://nomadparadise.com/caribbean-food",
+    "https://www.chefspencil.com/top-25-foods-from-guyana-with-pictures/",
+    "https://www.fifteen.net/dishes/guyanese/",
+    "https://en.wikipedia.org/wiki/Guyanese_cuisine",
+    "https://roughguides.com/trinidad-tobago/eating-drinking/",
+    "https://matadornetwork.com/pulse/10-unforgettable-street-foods-try-trinidad-tobago",
+    "https://en.wikipedia.org/wiki/Trinidad_and_Tobago_cuisine",
+    "https://www.remitly.com/blog/lifestyle-culture/nationaldishes-cou-cou-flying-fish-barbados",
+    "https://barbados.org/blog/discovering-the-flavors-of-barbados-a-foodies-guide/",
+    "https://www.tastingtable.com/669332/popular-puerto-rican-foods-you-have-to-try-at-least-once/",
+    "https://theplanetd.com/puerto-rican-food/",
+    "https://matadornetwork.com/read/23-puerto-rican-foods-rest-world-know-love/",
+    "https://www.thetakeout.com/2143865/puerto-rican-foods-never-pass-up/",
+    "https://www.familysearch.org/en/blog/puerto-rican-dishes-to-try",
+    "https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-barbados",
+    "https://sandals.com/blog/barbados-foods-drinks",
+    "https://en.wikipedia.org/wiki/Barbadian_cuisine",
+    "https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-the-bahamas",
+    "https://www.willflyforfood.net/bahamian-food/",
+    "https://en.wikipedia.org/wiki/Bahamian_cuisine",
+    "https://matadornetwork.com/read/traditional-bahamian-dishes/",
+    "https://theplanetd.com/cuban-food/",
+    "https://www.lonelyplanet.com/articles/cuba-best-foods",
+    "https://www.baconismagic.ca/?p=16280",
+    "https://hiplatina.com/foods-every-cuban-grew-eating/",
+    "https://matadornetwork.com/read/traditional-cuban-foods-authentic",
+    "https://en.wikipedia.org/wiki/Cuban_cuisine",
+    "https://www.dominicancooking.com/dominican-food-guide",
+    "https://www.remitly.com/blog/lifestyle-culture/dominican-republic-food/",
+    "https://www.willflyforfood.net/food-in-the-dominican-republic/",
+    "https://www.barcelo.com/guia-turismo/en/dominican-republic/republica-dominicana/things-to-do/dominican-food/",
+    "https://en.wikipedia.org/wiki/Dominican_Republic_cuisine",
+    "https://www.tastingtable.com/2144810/haitian-dishes-try-once/",
+    "https://www.chefspencil.com/top-haitian-foods/",
+    "https://theplanetd.com/haitian-food",
+    "https://uncorneredmarket.com/haitian-food/",
+    "https://www.savorythoughts.com/haitian-dishes/",
+    "https://transitionsabroad.com/listings/travel/articles/creole-martinique-culinary-specialties.shtml",
+    "https://www.afar.com/magazine/foods-to-eat-in-martinique-and-where-to-try-them",
+    "https://www.martinique.org/en/about/culture/gastronomy"
+   ],
+   "matches": {},
+   "notes": [
+    "Scope: The map territory also holds Colombia, Venezuela, Costa Rica, Panama, Nicaragua and Belize. This list follows the island Caribbean plus Guyana, the French Antilles, Cuba, Puerto Rico, the Dominican Republic, Haiti, Trinidad, Barbados and the Bahamas. Mainland dishes (arepas, gallo pinto, bandeja paisa and similar) are left to other cuisines.",
+    "Scope: Jamaican dishes live in the jamaican file under bare ids. Dishes shared with Jamaica use distinct ids here (callaloo_soup, pepperpot). Rice and peas, curry goat, jerk and escovitch are not repeated.",
+    "Scope: Lechon asado and any whole roast pig are not listed. Pernil (roast pork shoulder) is listed because it fits a home oven.",
+    "Scope: Left out as baked goods: Jamaican and Trinidadian patties, bakes, coconut bread, black cake, pone, pan de Mallorca, bizcochos, tres leches and Haitian pate kode (baked or fried, so not counted). Fried doughs (doubles bara, bake and shark, accras, pholourie, marinad) are in.",
+    "Scope: Drinks such as ti punch, sorrel, coquito, cocoa tea and morir sonando are out. Akasan, a thick Haitian corn drink, is a candidate with one source (source 38).",
+    "Uncertain: pasteles stands for Puerto Rican pasteles, Trinidadian pastelles and the Dominican pastel en hoja, all leaf-wrapped cornmeal or root parcels. A reviewer may want them split.",
+    "Uncertain: tostones covers the fried green plantain of Cuba, Puerto Rico, the Dominican Republic and Haiti (banane peze, patacones). It is a side dish but is core everywhere in the region.",
+    "Uncertain: pastelon (plantain and beef casserole) and macaroni_pie are oven-finished casseroles, which the brief allows. Pastelon is category other.",
+    "Uncertain: curry_and_roti is one entry for the Trinidadian roti with curry family (dhalpuri, paratha or buss up shut, with chicken, goat, channa and potato). buss_up_shut is also listed on its own because two sources name it.",
+    "Id: ajiaco_caribbean, sancocho_caribbean, arroz_con_pollo_caribbean, croquetas_cuban, chicharron_caribbean and black_pudding_caribbean are suffixed because a home cuisine elsewhere (Colombian, Spanish, Mexican, British) may claim the bare id. quipe is the Dominican kibbeh (kibbeh is already taken).",
+    "Id: accra covers Martinique and Guadeloupe accras de morue, Haitian akra and Trinidadian accra. lambi is Haitian stewed conch; the Bahamian conch dishes are separate ids. bouyon covers Haitian and Saint Lucian bouyon.",
+    "Candidate: pork pow (Trinidad, source 3), avocado balls (Saint Lucia, source 5), sea eggs (Barbados, sources 5 and 20), fungee and pepperpot (Antigua, source 0), bake and saltfish (Guyana, source 6), Cuban black beans or potaje (source 30), pan con lechon, tasajo, yaroa, mondongo, guava cheese and Trinidad cow heel soup each have one source.",
+    "Candidate: arroz con leche, flan, tres leches and Cuban natilla have ids already used by other cuisines or are generic Spanish-origin desserts, so they are left to those cuisines.",
+    "Uncertain: aji_dulce has only two sources (17, 36). hot_sauce is the shared id for Caribbean pepper sauce even though other cuisines use it for Louisiana sauce. green_seasoning (culantro, scallion, thyme blend) has only one source and is not listed.",
+    "Id: allspice, scotch_bonnet, thyme, clove, culantro, achiote, cumin, oregano, coconut_milk, curry_powder, tamarind and hot_sauce reuse ids used by other cuisines. sofrito, adobo_seasoning, sazon, sour_orange, mojo, cassareep, colombo_powder, aji_dulce, pikliz and djon_djon are new ids.",
+    "Scope: Garlic, onion, scallion, salt cod, pigeon peas and plantains are left out of the pantry as near universal, main proteins or staple starches."
+   ]
+  }
+ }
+}
