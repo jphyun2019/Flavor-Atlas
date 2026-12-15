@@ -1,9 +1,9 @@
 // The rules module: derives every score from the cook log. Pure: no DOM, no clock, no UI imports,
 // so the same code can run on a server later. Spec: docs/superpowers/specs/2026-12-15-rules-module-design.md
 import {
-  BACKDATE_DAYS, COOK_XP, DAILY_CAP, DUPLICATE_HOURS, NEW_CUISINE_XP, REGION_POINTS, REGION_STAR_XP,
+  BACKDATE_DAYS, COOK_XP, DAILY_CAP, DUPLICATE_HOURS, INGREDIENT_STARS, INGREDIENT_STAR_XP, NEW_CUISINE_XP, REGION_POINTS, REGION_STAR_XP,
   REPEAT_XP, STAPLE_BONUS_XP, STAPLE_COOKS, STAR_POINTS, STAR_STAPLES,
-  LEVEL_COST, levelFor, type Level,
+  LEVEL_COST, levelFor, reachTier, type Level,
 } from './tables';
 import type { Cook, Dish, Reach, RulesData, Size } from './types';
 
@@ -77,6 +77,7 @@ export function derive(dishes: Dish[], cooks: Cook[], data: RulesData): GameStat
 
   const perDay = new Map<string, number>();
   const lastRewarded = new Map<string, number>();
+  const use = new Map<string, { cooks: number; dishes: Set<string>; cuisines: Set<string> }>();
 
   replayOrder(cooks).forEach((c, n) => {
     const d = dishById.get(c.dishId);
@@ -125,6 +126,24 @@ export function derive(dishes: Dish[], cooks: Cook[], data: RulesData): GameStat
         state.events.push({ kind: 'region_star', cuisine: cid, stars: k, cook: n });
       }
       cs.stars = stars;
+    }
+
+    for (const ing of new Set(d.flavors)) {
+      let u = use.get(ing);
+      if (!u) use.set(ing, (u = { cooks: 0, dishes: new Set(), cuisines: new Set() }));
+      u.cooks++;
+      u.dishes.add(d.id);
+      for (const cid of d.cuisines) u.cuisines.add(cid);
+      const tier = reachTier(data.reach[ing] ?? 0);
+      const score = u.cooks + 3 * u.dishes.size + 3 * u.cuisines.size;
+      let stars = 0;
+      while (stars < 5 && score >= INGREDIENT_STARS[tier][stars]) stars++;
+      const before = state.ingredients[ing]?.stars ?? 0;
+      for (let k = before + 1; k <= stars; k++) {
+        state.xp += INGREDIENT_STAR_XP * k;
+        state.events.push({ kind: 'ingredient_star', ingredient: ing, stars: k, cook: n });
+      }
+      state.ingredients[ing] = { score, tier, stars };
     }
 
     const level = levelFor(state.xp);

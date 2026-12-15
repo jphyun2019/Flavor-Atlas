@@ -141,3 +141,35 @@ describe('XP and level', () => {
     expect(s.level.level).toBeGreaterThanOrEqual(6);
   });
 });
+
+describe('ingredient stars', () => {
+  it('scores cooks + 3 per dish + 3 per cuisine', () => {
+    const s = derive([dish('a', 'm', ['soy'])], [cook('a', 0)], data);
+    expect(s.ingredients.soy).toEqual({ score: 7, tier: 'global', stars: 0 });
+  });
+
+  it('uses thresholds by reach tier', () => {
+    const ds = [dish('a', 'm', ['soy', 'sumac']), dish('b', 'l', ['soy', 'sumac'])];
+    const s = derive(ds, [cook('a', 0), cook('b', 1)], data);
+    expect(s.ingredients.soy).toEqual({ score: 14, tier: 'global', stars: 0 });
+    expect(s.ingredients.sumac).toEqual({ score: 14, tier: 'local', stars: 1 });
+    expect(s.events).toContainEqual({ kind: 'ingredient_star', ingredient: 'sumac', stars: 1, cook: 1 });
+  });
+
+  it('gives 20 x star number XP', () => {
+    const ds = [dish('a', 'm', ['soy', 'sumac']), dish('b', 'l', ['soy', 'sumac'])];
+    const withStar = derive(ds, [cook('a', 0), cook('b', 1)], data).xp;
+    const ds2 = [dish('a', 'm', ['soy']), dish('b', 'l', ['soy'])];
+    expect(withStar - derive(ds2, [cook('a', 0), cook('b', 1)], data).xp).toBe(20);
+  });
+
+  it('treats an ingredient missing from the pantry lists as local', () => {
+    const s = derive([dish('a', 'm', ['mystery'])], [cook('a', 0)], data);
+    expect(s.ingredients.mystery.tier).toBe('local');
+  });
+
+  it('handles a dish with no flavors', () => {
+    const s = derive([dish('a', 'm', [])], [cook('a', 0)], data);
+    expect(s.ingredients).toEqual({});
+  });
+});
