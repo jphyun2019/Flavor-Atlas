@@ -109,3 +109,35 @@ describe('events', () => {
     expect(s.events).toContainEqual({ kind: 'staple', dishId: 'd0', cook: 4 });
   });
 });
+
+describe('XP and level', () => {
+  it('gives 30 for a new dish plus 50 for a new cuisine', () => {
+    expect(derive([dish('a', 'm')], [cook('a', 0)], data).xp).toBe(80);
+  });
+
+  it('gives 30/25/25 + 40 staple bonus, then 5 a cook', () => {
+    // 3 cooks: 30 + 25 + 25 + 40 + 50 (cuisine) + 25 (1 star at 5 points)
+    expect(derive([dish('a', 'm')], cooksOf('a', 3), data).xp).toBe(195);
+    expect(derive([dish('a', 'm')], cooksOf('a', 5), data).xp).toBe(205);
+  });
+
+  it('gives cook XP once for a shared dish, cuisine XP for each', () => {
+    expect(derive([dish('c', ['m', 'l'])], [cook('c', 0)], data).xp).toBe(130);
+  });
+
+  it('gives 25 x star number for region stars', () => {
+    const ds = many('d', 's', 5);
+    // 5 new dishes: 150 cook XP + 50 cuisine + star 1 (25) + star 2 (50)
+    expect(derive(ds, ds.map((d, i) => cook(d.id, i)), data).xp).toBe(275);
+  });
+
+  it('emits new cuisine and level-up moments', () => {
+    const ds = many('d', 'm', 8);
+    const s = derive(ds, ds.flatMap((d, i) => cooksOf(d.id, 3, i * 10)), data);
+    expect(s.events[0]).toEqual({ kind: 'new_dish', dishId: 'd0', cook: 0 });
+    expect(s.events[1]).toEqual({ kind: 'new_cuisine', cuisine: 'm', cook: 0 });
+    const up = s.events.find(e => e.kind === 'level_up' && e.level === 6);
+    expect(up).toMatchObject({ rank: 'Prep Cook' });
+    expect(s.level.level).toBeGreaterThanOrEqual(6);
+  });
+});
