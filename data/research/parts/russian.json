@@ -1,0 +1,582 @@
+{
+ "region": "europe",
+ "cuisine": "russian",
+ "dishes": [
+  {
+   "id": "pelmeni",
+   "name": "Pelmeni",
+   "native": "Пельмени",
+   "roman": "pelmeni",
+   "tier": "core",
+   "category": "dumpling",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "borscht_russian",
+   "name": "Borscht (Russian style)",
+   "native": "Борщ",
+   "roman": "borshch",
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "blini",
+   "name": "Blini",
+   "native": "Блины",
+   "roman": "bliny",
+   "tier": "core",
+   "category": "bread",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "shchi",
+   "name": "Shchi",
+   "native": "Щи",
+   "roman": "shchi",
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "solyanka",
+   "name": "Solyanka",
+   "native": "Солянка",
+   "roman": "solyanka",
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    3,
+    5
+   ]
+  },
+  {
+   "id": "olivier_salad",
+   "name": "Olivier salad",
+   "native": "Салат оливье",
+   "roman": "salat olivye",
+   "tier": "core",
+   "category": "salad",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "beef_stroganoff",
+   "name": "Beef stroganoff",
+   "native": "Бефстроганов",
+   "roman": "befstroganov",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    3,
+    5
+   ]
+  },
+  {
+   "id": "buckwheat_kasha",
+   "name": "Buckwheat kasha",
+   "native": "Гречневая каша",
+   "roman": "grechnevaya kasha",
+   "tier": "core",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    3,
+    5
+   ]
+  },
+  {
+   "id": "syrniki",
+   "name": "Syrniki",
+   "native": "Сырники",
+   "roman": "syrniki",
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    5
+   ]
+  },
+  {
+   "id": "okroshka",
+   "name": "Okroshka",
+   "native": "Окрошка",
+   "roman": "okroshka",
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    4
+   ]
+  },
+  {
+   "id": "shashlik_russian",
+   "name": "Shashlik",
+   "native": "Шашлык",
+   "roman": "shashlyk",
+   "tier": "core",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    3,
+    6
+   ]
+  },
+  {
+   "id": "golubtsy",
+   "name": "Golubtsy",
+   "native": "Голубцы",
+   "roman": "golubtsy",
+   "tier": "core",
+   "category": "braise",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    5
+   ]
+  },
+  {
+   "id": "ukha",
+   "name": "Ukha",
+   "native": "Уха",
+   "roman": "ukha",
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    3,
+    6
+   ]
+  },
+  {
+   "id": "rassolnik",
+   "name": "Rassolnik",
+   "native": "Рассольник",
+   "roman": "rassolnik",
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "kholodets_russian",
+   "name": "Kholodets",
+   "native": "Холодец",
+   "roman": "kholodets",
+   "tier": "extended",
+   "category": "other",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    8
+   ]
+  },
+  {
+   "id": "chicken_kiev",
+   "name": "Chicken Kiev",
+   "native": "Котлета по-киевски",
+   "roman": "kotleta po-kiyevski",
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "id": "pozharsky_cutlets",
+   "name": "Pozharsky cutlets",
+   "native": "Пожарские котлеты",
+   "roman": "pozharskiye kotlety",
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    8,
+    9
+   ]
+  },
+  {
+   "id": "kotlety",
+   "name": "Kotlety (Russian meat patties)",
+   "native": "Котлеты",
+   "roman": "kotlety",
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "vinegret",
+   "name": "Vinegret",
+   "native": "Винегрет",
+   "roman": "vinegret",
+   "tier": "extended",
+   "category": "salad",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    5,
+    7
+   ]
+  },
+  {
+   "id": "chebureki",
+   "name": "Chebureki",
+   "native": "Чебуреки",
+   "roman": "chebureki",
+   "tier": "extended",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    5,
+    8
+   ]
+  },
+  {
+   "id": "mimosa_salad",
+   "name": "Mimosa salad",
+   "native": "Салат мимоза",
+   "roman": "salat mimoza",
+   "tier": "extended",
+   "category": "salad",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    4,
+    5,
+    8
+   ]
+  },
+  {
+   "id": "crab_stick_salad",
+   "name": "Crab stick salad",
+   "native": "Крабовый салат",
+   "roman": "krabovy salat",
+   "tier": "extended",
+   "category": "salad",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "eggplant_ikra",
+   "name": "Eggplant ikra",
+   "native": "Баклажанная икра",
+   "roman": "baklazhannaya ikra",
+   "tier": "extended",
+   "category": "side",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    5,
+    6,
+    8
+   ]
+  },
+  {
+   "id": "draniki",
+   "name": "Draniki",
+   "native": "Драники",
+   "roman": "draniki",
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    5,
+    9
+   ]
+  },
+  {
+   "id": "mushroom_julienne",
+   "name": "Mushroom julienne",
+   "native": "Грибной жюльен",
+   "roman": "gribnoy zhyulyen",
+   "tier": "extended",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    9
+   ]
+  },
+  {
+   "id": "lazy_vareniki",
+   "name": "Lazy vareniki",
+   "native": "Ленивые вареники",
+   "roman": "lenivye vareniki",
+   "tier": "extended",
+   "category": "dumpling",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    4,
+    8
+   ]
+  },
+  {
+   "id": "paskha",
+   "name": "Paskha",
+   "native": "Пасха",
+   "roman": "paskha",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "pastila",
+   "name": "Pastila",
+   "native": "Пастила",
+   "roman": "pastila",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    6,
+    8
+   ]
+  },
+  {
+   "id": "kissel",
+   "name": "Kissel",
+   "native": "Кисель",
+   "roman": "kisel",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    8,
+    10
+   ]
+  }
+ ],
+ "pantry": [
+  {
+   "id": "dill",
+   "name": "Dill",
+   "native": "Укроп",
+   "type": "herb",
+   "src": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "sour_cream",
+   "name": "Sour cream (smetana)",
+   "native": "Сметана",
+   "type": "dairy",
+   "src": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "mayonnaise",
+   "name": "Mayonnaise",
+   "native": "Майонез",
+   "type": "sauce",
+   "src": [
+    1,
+    3,
+    5
+   ]
+  },
+  {
+   "id": "horseradish",
+   "name": "Horseradish",
+   "native": "Хрен",
+   "type": "spice",
+   "src": [
+    8,
+    9
+   ]
+  },
+  {
+   "id": "mustard",
+   "name": "Mustard",
+   "native": "Горчица",
+   "type": "sauce",
+   "src": [
+    0,
+    5,
+    8
+   ]
+  },
+  {
+   "id": "pickled_cucumber",
+   "name": "Pickled cucumbers",
+   "native": "Солёные огурцы",
+   "type": "pickle",
+   "src": [
+    1,
+    3,
+    5
+   ]
+  },
+  {
+   "id": "kefir",
+   "name": "Kefir",
+   "native": "Кефир",
+   "type": "dairy",
+   "src": [
+    1,
+    2,
+    5
+   ]
+  },
+  {
+   "id": "quark",
+   "name": "Tvorog (farmer cheese)",
+   "native": "Творог",
+   "type": "dairy",
+   "src": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "sorrel",
+   "name": "Sorrel",
+   "native": "Щавель",
+   "type": "herb",
+   "src": [
+    1,
+    8,
+    9
+   ]
+  },
+  {
+   "id": "cranberry",
+   "name": "Cranberry",
+   "native": "Клюква",
+   "type": "other",
+   "src": [
+    0,
+    8,
+    9
+   ]
+  },
+  {
+   "id": "fish_roe",
+   "name": "Caviar and fish roe",
+   "native": "Икра",
+   "type": "other",
+   "src": [
+    1,
+    2,
+    3
+   ]
+  }
+ ],
+ "sources": [
+  "https://www.advantour.com/russia/dishes.htm",
+  "https://www.chefspencil.com/top-25-most-popular-foods-in-russia/",
+  "https://www.expatica.com/ru/about/cuisine/top-recipes-on-expatica-moscow-105282",
+  "https://www.inyourpocket.com/russia/veliky-novgorod/articles/russian-food-and-reading-russian-menus",
+  "https://www.recipesfromeurope.com/recipes/russian-recipes/",
+  "https://grantourismotravels.com/best-russian-recipes/",
+  "https://trek.zone/en/russia/cuisine",
+  "https://www.sbs.com.au/food/article/what-you-need-to-know-about-russian-food/2wjn6o6zv",
+  "https://www.gw2ru.com/russian-kitchen/61896-100-main-russian-dishes",
+  "https://rusmania.com/russian-cuisine",
+  "https://en.wikipedia.org/wiki/Russian_cuisine"
+ ],
+ "matches": {},
+ "notes": [
+  "Id: borscht_russian, kholodets_russian and shashlik_russian are suffixed because borscht and kholodets belong to eastern_european and shashlik to central_asian. herring under a fur coat and varenyky are left to eastern_european.",
+  "Scope: baked items (pirozhki, kulebyaka, vatrushka, kulich, medovik, pryaniki, napoleon cake) were left out under the no-baking rule; chebureki are deep-fried so they stay.",
+  "Uncertain: mushroom julienne is baked in cream and cheese in small pans; kept as a baked dish, not a pastry. Sources are only inyourpocket and rusmania.",
+  "Uncertain: draniki are Belarusian in origin and eastern_european owns placki ziemniaczane; kept here because Russian lists (inyourpocket, rusmania, grantourismo) treat them as Russian.",
+  "Uncertain: kissel is a thick fruit starch drink and was filed as a dessert; support is gw2ru plus Wikipedia only.",
+  "Candidate: zharkoe (rusmania only), sorrel soup, botvinya, belyashi, oladyi, stuffed peppers, makarony po-flotsky, plombir ice cream, chak-chak had one clear source or conflicting baked or fried descriptions.",
+  "Scope: kvass, mors, sbiten and kompot are thin drinks and were left out. Pantry leaves out garlic, onion, beet, rye and potato under the flavor-only rule.",
+  "Id: pantry reuses sour_cream, mayonnaise, mustard, kefir, quark, fish_roe, dill, pickled_cucumber that other cuisines already use or may add."
+ ]
+}

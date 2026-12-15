@@ -1,0 +1,676 @@
+{
+ "region": "west_central_asia",
+ "cuisine": "georgian",
+ "dishes": [
+  {
+   "id": "khinkali",
+   "name": "Khinkali",
+   "native": "ხინკალი",
+   "roman": "khinkali",
+   "tier": "core",
+   "category": "dumpling",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "pkhali",
+   "name": "Pkhali",
+   "native": "ფხალი",
+   "roman": "pkhali",
+   "tier": "core",
+   "category": "salad",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "lobio",
+   "name": "Lobio",
+   "native": "ლობიო",
+   "roman": "lobio",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "mtsvadi",
+   "name": "Mtsvadi",
+   "native": "მწვადი",
+   "roman": "mtsvadi",
+   "tier": "core",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "kharcho",
+   "name": "Kharcho",
+   "native": "ხარჩო",
+   "roman": "kharcho",
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    5,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "satsivi",
+   "name": "Satsivi",
+   "native": "საცივი",
+   "roman": "satsivi",
+   "tier": "core",
+   "category": "braise",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "chakapuli",
+   "name": "Chakapuli",
+   "native": "ჩაქაფული",
+   "roman": "chakapuli",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "shkmeruli",
+   "name": "Shkmeruli (chicken in garlic milk sauce)",
+   "native": "შქმერული",
+   "roman": "shkmeruli",
+   "tier": "core",
+   "category": "braise",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "chicken_tabaka",
+   "name": "Chicken tabaka",
+   "native": "წიწილა ტაბაკა",
+   "roman": "tsitsila tabaka",
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    4,
+    6
+   ]
+  },
+  {
+   "id": "chakhokhbili",
+   "name": "Chakhokhbili",
+   "native": "ჩახოხბილი",
+   "roman": "chakhokhbili",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "ajapsandali",
+   "name": "Ajapsandali",
+   "native": "აჯაფსანდალი",
+   "roman": "ajapsandali",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "badrijani_nigvzit",
+   "name": "Badrijani nigvzit (eggplant with walnut)",
+   "native": "ბადრიჯანი ნიგვზით",
+   "roman": "badrijani nigvzit",
+   "tier": "core",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "mchadi",
+   "name": "Mchadi (fried cornmeal cakes)",
+   "native": "მჭადი",
+   "roman": "mchadi",
+   "tier": "core",
+   "category": "bread",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "chikhirtma",
+   "name": "Chikhirtma",
+   "native": "ჩიხირთმა",
+   "roman": "chikhirtma",
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "ojakhuri",
+   "name": "Ojakhuri",
+   "native": "ოჯახური",
+   "roman": "ojakhuri",
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "chashushuli",
+   "name": "Chashushuli (ostri)",
+   "native": "ჩაშუშული",
+   "roman": "chashushuli",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "chanakhi",
+   "name": "Chanakhi",
+   "native": "ჩანახი",
+   "roman": "chanakhi",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    7,
+    6
+   ]
+  },
+  {
+   "id": "kuchmachi",
+   "name": "Kuchmachi",
+   "native": "კუჭმაჭი",
+   "roman": "kuchmachi",
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    3,
+    4,
+    7
+   ]
+  },
+  {
+   "id": "khashi",
+   "name": "Khashi (tripe soup)",
+   "native": "ხაში",
+   "roman": "khashi",
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    3,
+    4,
+    7
+   ]
+  },
+  {
+   "id": "khashlama",
+   "name": "Khashlama (boiled beef or lamb)",
+   "native": "ხაშლამა",
+   "roman": "khashlama",
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    4,
+    9
+   ]
+  },
+  {
+   "id": "kupati",
+   "name": "Kupati",
+   "native": "კუპატი",
+   "roman": "kupati",
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    4,
+    7
+   ]
+  },
+  {
+   "id": "elarji",
+   "name": "Elarji",
+   "native": "ელარჯი",
+   "roman": "elarji",
+   "tier": "extended",
+   "category": "side",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "ghomi",
+   "name": "Ghomi (cornmeal porridge)",
+   "native": "ღომი",
+   "roman": "ghomi",
+   "tier": "extended",
+   "category": "side",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    5,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "chvishtari",
+   "name": "Chvishtari (cheese cornmeal cakes)",
+   "native": "ჭვიშტარი",
+   "roman": "chvishtari",
+   "tier": "extended",
+   "category": "bread",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "tashmijabi",
+   "name": "Tashmijabi",
+   "native": "თაშმიჯაბი",
+   "roman": "tashmijabi",
+   "tier": "extended",
+   "category": "side",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    3,
+    4,
+    10
+   ]
+  },
+  {
+   "id": "gebzhalia",
+   "name": "Gebzhalia",
+   "native": "გებჟალია",
+   "roman": "gebzhalia",
+   "tier": "extended",
+   "category": "side",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    5,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "dolma_georgian",
+   "name": "Tolma (Georgian stuffed grape leaves)",
+   "native": "ტოლმა",
+   "roman": "tolma",
+   "tier": "extended",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    11,
+    9
+   ]
+  },
+  {
+   "id": "churchkhela",
+   "name": "Churchkhela",
+   "native": "ჩურჩხელა",
+   "roman": "churchkhela",
+   "tier": "core",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "gozinaki",
+   "name": "Gozinaki",
+   "native": "გოზინაყი",
+   "roman": "gozinaki",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    4,
+    7
+   ]
+  },
+  {
+   "id": "pelamushi",
+   "name": "Pelamushi",
+   "native": "ფელამუში",
+   "roman": "pelamushi",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    4,
+    12
+   ]
+  },
+  {
+   "id": "tklapi",
+   "name": "Tklapi (fruit leather)",
+   "native": "ტყლაპი",
+   "roman": "tklapi",
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    4,
+    7
+   ]
+  }
+ ],
+ "pantry": [
+  {
+   "id": "walnut",
+   "name": "Walnut",
+   "native": "ნიგოზი",
+   "type": "nut",
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "khmeli_suneli",
+   "name": "Khmeli suneli",
+   "native": "ხმელი სუნელი",
+   "type": "spice",
+   "src": [
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "blue_fenugreek",
+   "name": "Blue fenugreek (utskho suneli)",
+   "native": "უცხო სუნელი",
+   "type": "spice",
+   "src": [
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "marigold",
+   "name": "Dried marigold petals",
+   "native": "ყვითელი ყვავილი",
+   "type": "spice",
+   "src": [
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "coriander_seed",
+   "name": "Coriander seed",
+   "native": "ქინძის თესლი",
+   "type": "spice",
+   "src": [
+    1,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "adjika",
+   "name": "Adjika",
+   "native": "აჯიკა",
+   "type": "sauce",
+   "src": [
+    5,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "tkemali",
+   "name": "Tkemali (sour plum sauce)",
+   "native": "ტყემალი",
+   "type": "sauce",
+   "src": [
+    3,
+    4,
+    8
+   ]
+  },
+  {
+   "id": "satsebeli",
+   "name": "Satsebeli (tomato sauce)",
+   "native": "საწებელი",
+   "type": "sauce",
+   "src": [
+    3,
+    4,
+    8
+   ]
+  },
+  {
+   "id": "bazhe",
+   "name": "Bazhe (walnut sauce)",
+   "native": "ბაჟე",
+   "type": "sauce",
+   "src": [
+    3,
+    4,
+    7
+   ]
+  },
+  {
+   "id": "jonjoli",
+   "name": "Jonjoli (pickled bladdernut)",
+   "native": "ჯონჯოლი",
+   "type": "pickle",
+   "src": [
+    0,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "cilantro",
+   "name": "Cilantro",
+   "native": "ქინძი",
+   "type": "herb",
+   "src": [
+    2,
+    3,
+    7
+   ]
+  },
+  {
+   "id": "tarragon",
+   "name": "Tarragon",
+   "native": "ტარხუნა",
+   "type": "herb",
+   "src": [
+    0,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "basil",
+   "name": "Basil (green and opal)",
+   "native": "რეჰანი",
+   "type": "herb",
+   "src": [
+    2,
+    3,
+    12
+   ]
+  },
+  {
+   "id": "savory",
+   "name": "Summer savory",
+   "native": "ქონდარი",
+   "type": "herb",
+   "src": [
+    0,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "sulguni",
+   "name": "Sulguni and imeruli cheese",
+   "native": "სულგუნი",
+   "type": "cheese",
+   "src": [
+    13,
+    4,
+    7
+   ]
+  },
+  {
+   "id": "yogurt",
+   "name": "Yogurt (matsoni)",
+   "native": "მაწონი",
+   "type": "dairy",
+   "src": [
+    3,
+    7,
+    14
+   ]
+  }
+ ],
+ "sources": [
+  "https://georgia.travel/top-eleven-georgian-food",
+  "https://www.nationalgeographic.com/travel/article/paid-content-six-must-try-dishes-georgia",
+  "https://www.thedailymeal.com/1199478/best-georgian-dishes-you-must-try",
+  "https://georgianeats.com/food-culture/soups-stews/",
+  "https://thegeorgianguide.com/food-wine/what-to-eat-georgia/",
+  "https://georgia.travel/georgian-cuisine",
+  "https://cookingcounty.com/top-georgian-foods/",
+  "https://beyonder.travel/europe/georgia/the-flavours-of-georgia/",
+  "https://nofrillskitchen.com/georgian-recipes/",
+  "https://en.wikipedia.org/wiki/Georgian_cuisine",
+  "https://www.journalofnomads.com/georgian-food-georgian-cuisine/",
+  "https://georgianrecipes.net/2013/07/28/spices-and-herbs-used-in-georgian-cuisine",
+  "https://peregrinetreks.com/blog/georgian-food",
+  "https://georgianeats.com/food-culture/vegetarian-vegan-guide/",
+  "https://blog.onevasco.com/famous-food/georgia"
+ ],
+ "matches": {},
+ "notes": [
+  "Scope: Armenia is in the map territory but no Armenian dishes were added (khorovats, harissa porridge not researched); the list covers Georgian cuisine only.",
+  "Scope: left out by rule: khachapuri, lobiani, kubdari, shotis puri, pkhlovani, achma, nazuki, kada and other baked breads and pies. Wine, chacha and tea are out as drinks.",
+  "Uncertain: mchadi and chvishtari are listed as pan-fried cornmeal cakes (Georgian sources call mchadi cornbread, but it is fried in a pan or clay dish, not baked). Remove both if you read them as cornbread.",
+  "Uncertain: chanakhi is traditionally cooked in a clay pot in the oven; kept as a stew, not a baked good.",
+  "Id: dolma_georgian is the Georgian tolma (dolma is the Turkish home id). yogurt (matsoni) reuses the shared yogurt id. sulguni stands for sulguni and imeruli. chashushuli covers ostri, listed as one dish.",
+  "Candidate: abkhazura (3 sources), nadughi, kababi, soko ketsze (fried mushrooms), tatara, guda cheese, chirbuli, kikliko and borano each had fewer than two usable sources or were baked.",
+  "Uncertain: size 1 cuisine with 31 dishes; Georgian sources are unusually rich in list pages, so the count follows the sources rather than the size hint."
+ ]
+}

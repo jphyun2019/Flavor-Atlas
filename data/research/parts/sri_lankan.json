@@ -1,0 +1,816 @@
+{
+ "region": "south_asia",
+ "cuisine": "sri_lankan",
+ "dishes": [
+  {
+   "id": "rice_and_curry",
+   "name": "Rice and curry",
+   "native": "බත් සහ කරි",
+   "roman": "bath saha kari",
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "hoppers",
+   "name": "Hoppers",
+   "native": "ආප්ප / ஆப்பம்",
+   "roman": "appa / appam",
+   "tier": "core",
+   "category": "bread",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "string_hoppers",
+   "name": "String hoppers",
+   "native": "ඉඳිආප්ප / இடியாப்பம்",
+   "roman": "indiappa / idiyappam",
+   "tier": "core",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "kottu_roti",
+   "name": "Kottu roti",
+   "native": "කොත්තු රොටී / கொத்து ரொட்டி",
+   "roman": "kottu roti",
+   "tier": "core",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "pol_sambol",
+   "name": "Pol sambol",
+   "native": "පොල් සම්බෝල",
+   "roman": "pol sambola",
+   "tier": "core",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "seeni_sambol",
+   "name": "Seeni sambol",
+   "native": "සීනි සම්බෝල",
+   "roman": "seeni sambola",
+   "tier": "core",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "lunu_miris",
+   "name": "Lunu miris",
+   "native": "ලුණු මිරිස්",
+   "roman": "lunu miris",
+   "tier": "extended",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "parippu",
+   "name": "Dhal curry (parippu)",
+   "native": "පරිප්පු",
+   "roman": "parippu",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    3,
+    5
+   ]
+  },
+  {
+   "id": "kiribath",
+   "name": "Kiribath",
+   "native": "කිරිබත්",
+   "roman": "kiribath",
+   "tier": "core",
+   "category": "rice",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    3,
+    6
+   ]
+  },
+  {
+   "id": "lamprais",
+   "name": "Lamprais",
+   "native": "ලම්ප්‍රයිස්",
+   "roman": "lamprais",
+   "tier": "core",
+   "category": "rice",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "fish_ambul_thiyal",
+   "name": "Fish ambul thiyal",
+   "native": "මාළු ඇඹුල් තියල්",
+   "roman": "malu ambul thiyal",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    4,
+    7
+   ]
+  },
+  {
+   "id": "sri_lankan_fish_curry",
+   "name": "Sri Lankan fish curry",
+   "native": "මාළු කරි",
+   "roman": "malu kari",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "kukul_mas_curry",
+   "name": "Kukul mas curry",
+   "native": "කුකුල් මස් කරි",
+   "roman": "kukul mas kari",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    8,
+    9
+   ]
+  },
+  {
+   "id": "polos_curry",
+   "name": "Polos (young jackfruit curry)",
+   "native": "පොලොස්",
+   "roman": "polos",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    3,
+    9
+   ]
+  },
+  {
+   "id": "beetroot_curry",
+   "name": "Beetroot curry",
+   "native": "බීට්රූට් කරි",
+   "roman": "beetroot kari",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    6,
+    10,
+    11
+   ]
+  },
+  {
+   "id": "jaffna_crab_curry",
+   "name": "Jaffna crab curry",
+   "native": "යාපනේ කකුළුවා කරි / யாழ்ப்பாண நண்டு கறி",
+   "roman": "yapane kakuluwa kari / yazhpanam nandu kari",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    3,
+    5
+   ]
+  },
+  {
+   "id": "negombo_black_pork_curry",
+   "name": "Black pork curry (kalu uru mas)",
+   "native": "කළු ඌරු මස් කරි",
+   "roman": "kalu uru mas kari",
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    3,
+    10
+   ]
+  },
+  {
+   "id": "gotu_kola_sambol",
+   "name": "Gotu kola sambol (mallung)",
+   "native": "ගොටු කොළ සම්බෝල",
+   "roman": "gotu kola sambola",
+   "tier": "extended",
+   "category": "salad",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    9
+   ]
+  },
+  {
+   "id": "wambatu_moju",
+   "name": "Wambatu moju",
+   "native": "වම්බටු මොජු",
+   "roman": "wambatu moju",
+   "tier": "extended",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    10,
+    11
+   ]
+  },
+  {
+   "id": "kola_kanda",
+   "name": "Kola kanda",
+   "native": "කොළ කැඳ",
+   "roman": "kola kanda",
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    3,
+    7
+   ]
+  },
+  {
+   "id": "pol_roti",
+   "name": "Pol roti",
+   "native": "පොල් රොටි",
+   "roman": "pol roti",
+   "tier": "core",
+   "category": "bread",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    3,
+    6,
+    7
+   ]
+  },
+  {
+   "id": "pittu",
+   "name": "Pittu",
+   "native": "පිට්ටු",
+   "roman": "pittu",
+   "tier": "extended",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    10
+   ]
+  },
+  {
+   "id": "isso_vadai",
+   "name": "Isso vadai",
+   "native": "ඉස්සෝ වඩේ",
+   "roman": "isso wade",
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    3,
+    6,
+    10
+   ]
+  },
+  {
+   "id": "fish_cutlets",
+   "name": "Fish cutlets",
+   "native": "ෆිෂ් කට්ලට්",
+   "roman": "fish cutlet",
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    10
+   ]
+  },
+  {
+   "id": "mutton_rolls",
+   "name": "Mutton rolls",
+   "native": "මටන් රෝල්",
+   "roman": "mutton roll",
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    5,
+    11
+   ]
+  },
+  {
+   "id": "hot_butter_cuttlefish",
+   "name": "Hot butter cuttlefish",
+   "native": "හොට් බටර් කටල්ෆිෂ්",
+   "roman": "hot butter cuttlefish",
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    3,
+    10
+   ]
+  },
+  {
+   "id": "watalappan",
+   "name": "Watalappan",
+   "native": "වටලප්පන් / வட்டலப்பம்",
+   "roman": "watalappan / vattalappam",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    1,
+    4,
+    7
+   ]
+  },
+  {
+   "id": "curd_and_treacle",
+   "name": "Buffalo curd with kithul treacle",
+   "native": "මීකිරි සහ කිතුල් පැණි",
+   "roman": "mikiri saha kithul pani",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    3,
+    10
+   ]
+  },
+  {
+   "id": "kavum",
+   "name": "Kavum (oil cake)",
+   "native": "කැවුම්",
+   "roman": "kavum",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    3,
+    10,
+    11
+   ]
+  },
+  {
+   "id": "kokis",
+   "name": "Kokis",
+   "native": "කොකිස්",
+   "roman": "kokis",
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "dodol",
+   "name": "Dodol",
+   "native": "දොදොල්",
+   "roman": "dodol",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    3,
+    10
+   ]
+  },
+  {
+   "id": "mas_huni",
+   "name": "Mas huni",
+   "native": "މަސްހުނި",
+   "roman": "mas huni",
+   "tier": "core",
+   "category": "salad",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    12,
+    13
+   ]
+  },
+  {
+   "id": "garudhiya",
+   "name": "Garudhiya",
+   "native": "ގަރުދިޔަ",
+   "roman": "garudhiya",
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    12,
+    13
+   ]
+  }
+ ],
+ "pantry": [
+  {
+   "id": "coconut",
+   "name": "Coconut",
+   "native": "පොල්",
+   "type": "nut",
+   "src": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "coconut_milk",
+   "name": "Coconut milk",
+   "native": "පොල් කිරි",
+   "type": "fat",
+   "src": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "coconut_oil",
+   "name": "Coconut oil",
+   "native": "පොල්තෙල්",
+   "type": "fat",
+   "src": [
+    3,
+    13,
+    14
+   ]
+  },
+  {
+   "id": "curry_leaf",
+   "name": "Curry leaves",
+   "native": "කරපිංචා",
+   "type": "herb",
+   "src": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "pandan",
+   "name": "Pandan leaf (rampe)",
+   "native": "රම්පෙ",
+   "type": "herb",
+   "src": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "lemongrass",
+   "name": "Lemongrass (sera)",
+   "native": "සේර",
+   "type": "aromatic",
+   "src": [
+    0,
+    2,
+    3,
+    5
+   ]
+  },
+  {
+   "id": "goraka",
+   "name": "Goraka (garcinia)",
+   "native": "ගොරකා",
+   "type": "other",
+   "src": [
+    1,
+    3,
+    4,
+    8
+   ]
+  },
+  {
+   "id": "tamarind",
+   "name": "Tamarind",
+   "native": "සියඹලා",
+   "type": "paste",
+   "src": [
+    0,
+    1,
+    3,
+    5
+   ]
+  },
+  {
+   "id": "maldive_fish",
+   "name": "Maldive fish (dried cured tuna)",
+   "native": "උම්බලකඩ",
+   "type": "other",
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "cinnamon",
+   "name": "Ceylon cinnamon",
+   "native": "කුරුඳු",
+   "type": "spice",
+   "src": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "cardamom",
+   "name": "Cardamom",
+   "native": "එනසාල්",
+   "type": "spice",
+   "src": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "clove",
+   "name": "Clove",
+   "native": "කරාබු නැටි",
+   "type": "spice",
+   "src": [
+    1,
+    2,
+    3,
+    11
+   ]
+  },
+  {
+   "id": "black_pepper",
+   "name": "Black pepper",
+   "native": "ගම්මිරිස්",
+   "type": "spice",
+   "src": [
+    0,
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "cumin",
+   "name": "Cumin",
+   "native": "සූදුරු",
+   "type": "spice",
+   "src": [
+    1,
+    2,
+    3,
+    5
+   ]
+  },
+  {
+   "id": "fennel_seed",
+   "name": "Fennel seed",
+   "native": "මහදුරු",
+   "type": "spice",
+   "src": [
+    2,
+    3,
+    5,
+    8
+   ]
+  },
+  {
+   "id": "fenugreek_seed",
+   "name": "Fenugreek seed",
+   "native": "උළුහාල්",
+   "type": "spice",
+   "src": [
+    1,
+    2,
+    3,
+    7
+   ]
+  },
+  {
+   "id": "turmeric",
+   "name": "Turmeric",
+   "native": "කහ",
+   "type": "spice",
+   "src": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "roasted_curry_powder",
+   "name": "Roasted curry powder",
+   "native": "බැදපු තුනපහ",
+   "type": "spice",
+   "src": [
+    1,
+    2,
+    10
+   ]
+  },
+  {
+   "id": "chili_powder",
+   "name": "Chili powder",
+   "native": "මිරිස් කුඩු",
+   "type": "spice",
+   "src": [
+    1,
+    2,
+    11
+   ]
+  },
+  {
+   "id": "fresh_chili",
+   "name": "Green chili",
+   "native": "අමු මිරිස්",
+   "type": "spice",
+   "src": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "shallot",
+   "name": "Red onion (shallot)",
+   "native": "රතු ළූණු",
+   "type": "aromatic",
+   "src": [
+    1,
+    2,
+    3,
+    5
+   ]
+  },
+  {
+   "id": "lime",
+   "name": "Lime",
+   "native": "දෙහි",
+   "type": "citrus",
+   "src": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "kithul_jaggery",
+   "name": "Kithul jaggery and treacle",
+   "native": "කිතුල් හකුරු",
+   "type": "sweetener",
+   "src": [
+    0,
+    1,
+    3,
+    6
+   ]
+  }
+ ],
+ "sources": [
+  "https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-sri-lanka",
+  "https://www.roughguides.com/articles/10-sri-lankan-foods-you-need-to-try",
+  "https://timeout.com/sri-lanka/things-to-do/ten-foods-every-visitor-to-sri-lanka-should-savour",
+  "https://en.wikipedia.org/wiki/Sri_Lankan_cuisine",
+  "https://www.tatlerasia.com/dining/food/essential-dishes-to-try-in-sri-lanka",
+  "https://www.nationalgeographic.com/travel/article/chef-cynthia-shanmugalingam-sri-lanka-must-try-dishes",
+  "https://www.womanandhome.com/travel/must-try-food-and-drinks-from-sri-lanka/",
+  "https://www.andbeyond.com/magazine/the-lure-of-sri-lankas-street-food/",
+  "https://curlytales.com/food/must-try-sri-lankan-dishes-that-capture-the-countrys-bold-flavours/",
+  "https://gulfnews.com/world/asia/7-must-have-sri-lankan-dishes-1.1644489198594",
+  "https://www.notquitenigella.com/2019/10/16/sri-lankan-food-what-to-eat/",
+  "https://nomadicboys.com/sri-lankan-food/",
+  "https://visitmaldives.com/en/experience/maldivian-cuisine-a-myriad-of-rich-tastes-and-flavors",
+  "https://www.remitly.com/blog/en-au/food/national-dish-of-maldives",
+  "https://www.tourradar.com/days-to-come/your-sri-lankan-food-guide/"
+ ],
+ "matches": {},
+ "notes": [
+  "Scope: The Maldives is in this territory. Two Maldivian dishes are included, mas huni and garudhiya, both from Visit Maldives and Remitly only. Kulhi boakibaa, bajiyaa and mas roshi came from the same two pages but their cooking method is unclear, so they are candidates.",
+  "Id: hoppers includes egg hoppers (sources list them as a variant). string_hoppers and hoppers keep Sri Lankan ids, separate from the South Indian idiyappam and appam.",
+  "Scope: Baked items left out: love cake, bibikkan, fish buns, Sri Lankan tea buns and patties. Drink left out: Ceylon tea (kept only as a note) and kola kanda stays because sources describe it as a porridge, though Lonely Planet calls it a drink.",
+  "Uncertain: Fish cutlets and mutton rolls are fried short eats with a crumb or pancake wrapper; kept as fried, not baked. Kavum and kokis are deep fried sweets and are kept.",
+  "Uncertain: Tier and rarity are my judgement. Kiribath is marked rare although it is a festive staple; lamprais, watalappan, kavum and Negombo black pork curry are marked legendary as festive or regional.",
+  "Uncertain: The kithul jaggery id stays separate from palm_sugar because it comes from the kithul palm and is sold as treacle and jaggery. chili_powder is used instead of chili_flakes to match the existing pantry ids. goraka and maldive_fish are type other.",
+  "Uncertain: Native names are Sinhala (Tamil too where the dish is shared with Jaffna) and Dhivehi for the two Maldivian dishes, written from memory. Please spot check the scripts.",
+  "Candidate: Godamba roti (the bread used in kottu), generic mallung, kiri hodi, pineapple curry, sago payasam, lavariya, cashew curry, kool, mallum rolls; each had one publisher or only a passing mention.",
+  "Uncertain: Pantry support comes from general food pages that list each item among typical flavors, as no source gives a ranked pantry list."
+ ]
+}

@@ -1,0 +1,1229 @@
+{
+ "region": "west_central_asia",
+ "cuisine": "turkish",
+ "dishes": [
+  {
+   "id": "adana_kebab",
+   "name": "Adana kebab",
+   "native": "Adana kebap",
+   "roman": null,
+   "tier": "core",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "sis_kebab",
+   "name": "Shish kebab",
+   "native": "Şiş kebap",
+   "roman": null,
+   "tier": "core",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "tavuk_sis",
+   "name": "Chicken shish",
+   "native": "Tavuk şiş",
+   "roman": null,
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    4,
+    2
+   ]
+  },
+  {
+   "id": "urfa_kebab",
+   "name": "Urfa kebab",
+   "native": "Urfa kebap",
+   "roman": null,
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "id": "kofte",
+   "name": "Köfte (grilled meatballs)",
+   "native": "Köfte",
+   "roman": null,
+   "tier": "core",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    8,
+    2
+   ]
+  },
+  {
+   "id": "kokorec",
+   "name": "Kokoreç",
+   "native": "Kokoreç",
+   "roman": null,
+   "tier": "extended",
+   "category": "street",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    5,
+    6,
+    9
+   ]
+  },
+  {
+   "id": "tantuni",
+   "name": "Tantuni",
+   "native": "Tantuni",
+   "roman": null,
+   "tier": "core",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "midye_dolma",
+   "name": "Midye dolma (stuffed mussels)",
+   "native": "Midye dolma",
+   "roman": null,
+   "tier": "core",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    8,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "balik_ekmek",
+   "name": "Balık ekmek (fish sandwich)",
+   "native": "Balık ekmek",
+   "roman": null,
+   "tier": "core",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    5,
+    6,
+    9
+   ]
+  },
+  {
+   "id": "kumpir",
+   "name": "Kumpir",
+   "native": "Kumpir",
+   "roman": null,
+   "tier": "core",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    5
+   ]
+  },
+  {
+   "id": "gozleme",
+   "name": "Gözleme",
+   "native": "Gözleme",
+   "roman": null,
+   "tier": "core",
+   "category": "bread",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "mercimek_corbasi",
+   "name": "Mercimek çorbası (red lentil soup)",
+   "native": "Mercimek çorbası",
+   "roman": null,
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "ezogelin_corbasi",
+   "name": "Ezogelin çorbası",
+   "native": "Ezogelin çorbası",
+   "roman": null,
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "tarhana_corbasi",
+   "name": "Tarhana çorbası",
+   "native": "Tarhana çorbası",
+   "roman": null,
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    11
+   ]
+  },
+  {
+   "id": "yayla_corbasi",
+   "name": "Yayla çorbası (yogurt soup)",
+   "native": "Yayla çorbası",
+   "roman": null,
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    12,
+    1,
+    13
+   ]
+  },
+  {
+   "id": "iskembe_corbasi",
+   "name": "İşkembe çorbası (tripe soup)",
+   "native": "İşkembe çorbası",
+   "roman": null,
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    13
+   ]
+  },
+  {
+   "id": "dugun_corbasi",
+   "name": "Düğün çorbası (wedding soup)",
+   "native": "Düğün çorbası",
+   "roman": null,
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    12,
+    13
+   ]
+  },
+  {
+   "id": "manti",
+   "name": "Mantı",
+   "native": "Mantı",
+   "roman": null,
+   "tier": "core",
+   "category": "dumpling",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    5
+   ]
+  },
+  {
+   "id": "icli_kofte",
+   "name": "İçli köfte",
+   "native": "İçli köfte",
+   "roman": null,
+   "tier": "core",
+   "category": "fried",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    10,
+    13
+   ]
+  },
+  {
+   "id": "cig_kofte",
+   "name": "Çiğ köfte",
+   "native": "Çiğ köfte",
+   "roman": null,
+   "tier": "core",
+   "category": "snack",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    5,
+    9
+   ]
+  },
+  {
+   "id": "mercimek_koftesi",
+   "name": "Mercimek köftesi (red lentil balls)",
+   "native": "Mercimek köftesi",
+   "roman": null,
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    14,
+    4,
+    2
+   ]
+  },
+  {
+   "id": "mucver",
+   "name": "Mücver (zucchini fritters)",
+   "native": "Mücver",
+   "roman": null,
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    6,
+    3
+   ]
+  },
+  {
+   "id": "hamsi_tava",
+   "name": "Hamsi tava (fried anchovies)",
+   "native": "Hamsi tava",
+   "roman": null,
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    10
+   ]
+  },
+  {
+   "id": "dolma",
+   "name": "Dolma (stuffed vegetables)",
+   "native": "Dolma",
+   "roman": null,
+   "tier": "core",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    8,
+    2,
+    5
+   ]
+  },
+  {
+   "id": "yaprak_sarma",
+   "name": "Yaprak sarma (stuffed vine leaves)",
+   "native": "Yaprak sarması",
+   "roman": null,
+   "tier": "core",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    8,
+    2
+   ]
+  },
+  {
+   "id": "kuru_fasulye",
+   "name": "Kuru fasulye",
+   "native": "Kuru fasulye",
+   "roman": null,
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "taze_fasulye",
+   "name": "Taze fasulye (green beans in olive oil)",
+   "native": "Taze fasulye",
+   "roman": null,
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    3,
+    15
+   ]
+  },
+  {
+   "id": "imam_bayildi",
+   "name": "İmam bayıldı",
+   "native": "İmam bayıldı",
+   "roman": null,
+   "tier": "core",
+   "category": "braise",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    4,
+    2
+   ]
+  },
+  {
+   "id": "karniyarik",
+   "name": "Karnıyarık",
+   "native": "Karnıyarık",
+   "roman": null,
+   "tier": "core",
+   "category": "braise",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    5,
+    3
+   ]
+  },
+  {
+   "id": "hunkar_begendi",
+   "name": "Hünkâr beğendi",
+   "native": "Hünkâr beğendi",
+   "roman": null,
+   "tier": "core",
+   "category": "stew",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    5
+   ]
+  },
+  {
+   "id": "testi_kebabi",
+   "name": "Testi kebabı (pottery kebab)",
+   "native": "Testi kebabı",
+   "roman": null,
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    6,
+    13
+   ]
+  },
+  {
+   "id": "pilav",
+   "name": "Pilav (rice with orzo)",
+   "native": "Pilav",
+   "roman": null,
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    4,
+    2
+   ]
+  },
+  {
+   "id": "bulgur_pilavi",
+   "name": "Bulgur pilavı",
+   "native": "Bulgur pilavı",
+   "roman": null,
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    5,
+    13
+   ]
+  },
+  {
+   "id": "menemen",
+   "name": "Menemen",
+   "native": "Menemen",
+   "roman": null,
+   "tier": "core",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "cilbir",
+   "name": "Çılbır (poached eggs with yogurt)",
+   "native": "Çılbır",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    16,
+    13
+   ]
+  },
+  {
+   "id": "saksuka",
+   "name": "Şakşuka",
+   "native": "Şakşuka",
+   "roman": null,
+   "tier": "extended",
+   "category": "side",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    8,
+    13
+   ]
+  },
+  {
+   "id": "kisir",
+   "name": "Kısır (bulgur salad)",
+   "native": "Kısır",
+   "roman": null,
+   "tier": "extended",
+   "category": "salad",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    8,
+    2
+   ]
+  },
+  {
+   "id": "cacik",
+   "name": "Cacık",
+   "native": "Cacık",
+   "roman": null,
+   "tier": "core",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    8,
+    2
+   ]
+  },
+  {
+   "id": "haydari",
+   "name": "Haydari",
+   "native": "Haydari",
+   "roman": null,
+   "tier": "extended",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    14,
+    8,
+    6
+   ]
+  },
+  {
+   "id": "ezme",
+   "name": "Ezme",
+   "native": "Ezme",
+   "roman": null,
+   "tier": "extended",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    14,
+    8,
+    17
+   ]
+  },
+  {
+   "id": "coban_salatasi",
+   "name": "Çoban salatası (shepherd's salad)",
+   "native": "Çoban salatası",
+   "roman": null,
+   "tier": "extended",
+   "category": "salad",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    4,
+    2,
+    13
+   ]
+  },
+  {
+   "id": "patlican_salatasi",
+   "name": "Patlıcan salatası (smoked eggplant salad)",
+   "native": "Patlıcan salatası",
+   "roman": null,
+   "tier": "extended",
+   "category": "salad",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    6,
+    17
+   ]
+  },
+  {
+   "id": "fava_meze",
+   "name": "Fava (broad bean purée)",
+   "native": "Fava",
+   "roman": null,
+   "tier": "extended",
+   "category": "side",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    14,
+    8,
+    6
+   ]
+  },
+  {
+   "id": "sutlac",
+   "name": "Sütlaç (rice pudding)",
+   "native": "Sütlaç",
+   "roman": null,
+   "tier": "core",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    4,
+    18
+   ]
+  },
+  {
+   "id": "kazandibi",
+   "name": "Kazandibi",
+   "native": "Kazandibi",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    18,
+    11
+   ]
+  },
+  {
+   "id": "tavuk_gogsu",
+   "name": "Tavuk göğsü (chicken breast pudding)",
+   "native": "Tavuk göğsü",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    18,
+    19
+   ]
+  },
+  {
+   "id": "muhallebi",
+   "name": "Muhallebi",
+   "native": "Muhallebi",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    20,
+    18,
+    11
+   ]
+  },
+  {
+   "id": "asure",
+   "name": "Aşure (Noah's pudding)",
+   "native": "Aşure",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    8,
+    18
+   ]
+  },
+  {
+   "id": "kunefe",
+   "name": "Künefe",
+   "native": "Künefe",
+   "roman": null,
+   "tier": "core",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    18,
+    5
+   ]
+  },
+  {
+   "id": "lokum",
+   "name": "Lokum (Turkish delight)",
+   "native": "Lokum",
+   "roman": null,
+   "tier": "core",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    4,
+    2
+   ]
+  },
+  {
+   "id": "helva",
+   "name": "Helva (semolina or flour halva)",
+   "native": "Helva",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    20,
+    18,
+    3
+   ]
+  },
+  {
+   "id": "lokma",
+   "name": "Lokma (fried dough balls)",
+   "native": "Lokma",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    20,
+    18,
+    21
+   ]
+  },
+  {
+   "id": "tulumba",
+   "name": "Tulumba",
+   "native": "Tulumba",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    18,
+    21
+   ]
+  },
+  {
+   "id": "kabak_tatlisi",
+   "name": "Kabak tatlısı (candied pumpkin)",
+   "native": "Kabak tatlısı",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    19,
+    21,
+    13
+   ]
+  },
+  {
+   "id": "ayva_tatlisi",
+   "name": "Ayva tatlısı (candied quince)",
+   "native": "Ayva tatlısı",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    20,
+    18,
+    19
+   ]
+  },
+  {
+   "id": "gullac",
+   "name": "Güllaç",
+   "native": "Güllaç",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    18,
+    3
+   ]
+  },
+  {
+   "id": "pismaniye",
+   "name": "Pişmaniye",
+   "native": "Pişmaniye",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    20,
+    18,
+    19
+   ]
+  },
+  {
+   "id": "dondurma",
+   "name": "Maraş dondurma",
+   "native": "Dondurma",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    18,
+    21
+   ]
+  },
+  {
+   "id": "salep",
+   "name": "Salep (hot orchid drink)",
+   "native": "Salep",
+   "roman": null,
+   "tier": "extended",
+   "category": "drink",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    4,
+    18
+   ]
+  }
+ ],
+ "pantry": [
+  {
+   "id": "olive_oil",
+   "name": "Olive oil",
+   "native": "Zeytinyağı",
+   "type": "fat",
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "butter",
+   "name": "Butter",
+   "native": "Tereyağı",
+   "type": "fat",
+   "src": [
+    0,
+    4,
+    2
+   ]
+  },
+  {
+   "id": "yogurt",
+   "name": "Yogurt",
+   "native": "Yoğurt",
+   "type": "dairy",
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "kaymak",
+   "name": "Kaymak (clotted cream)",
+   "native": "Kaymak",
+   "type": "dairy",
+   "src": [
+    0,
+    19,
+    21
+   ]
+  },
+  {
+   "id": "white_cheese",
+   "name": "Brined white cheese",
+   "native": "Beyaz peynir",
+   "type": "cheese",
+   "src": [
+    8,
+    2,
+    6
+   ]
+  },
+  {
+   "id": "tahini",
+   "name": "Tahini",
+   "native": "Tahin",
+   "type": "paste",
+   "src": [
+    14,
+    8,
+    18
+   ]
+  },
+  {
+   "id": "red_pepper_paste",
+   "name": "Red pepper paste",
+   "native": "Biber salçası",
+   "type": "paste",
+   "src": [
+    0,
+    1,
+    22
+   ]
+  },
+  {
+   "id": "tomato_paste",
+   "name": "Tomato paste",
+   "native": "Domates salçası",
+   "type": "paste",
+   "src": [
+    0,
+    2,
+    5
+   ]
+  },
+  {
+   "id": "pomegranate_molasses",
+   "name": "Pomegranate molasses",
+   "native": "Nar ekşisi",
+   "type": "sauce",
+   "src": [
+    0,
+    8,
+    2
+   ]
+  },
+  {
+   "id": "grape_molasses",
+   "name": "Grape molasses",
+   "native": "Pekmez",
+   "type": "sweetener",
+   "src": [
+    23,
+    13
+   ]
+  },
+  {
+   "id": "lemon",
+   "name": "Lemon",
+   "native": "Limon",
+   "type": "citrus",
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "aleppo_pepper",
+   "name": "Pul biber (Aleppo-style pepper flakes)",
+   "native": "Pul biber",
+   "type": "spice",
+   "src": [
+    4,
+    16,
+    23
+   ]
+  },
+  {
+   "id": "urfa_biber",
+   "name": "Urfa pepper (isot)",
+   "native": "Isot / Urfa biberi",
+   "type": "spice",
+   "src": [
+    4,
+    16,
+    23
+   ]
+  },
+  {
+   "id": "sumac",
+   "name": "Sumac",
+   "native": "Sumak",
+   "type": "spice",
+   "src": [
+    0,
+    8,
+    2
+   ]
+  },
+  {
+   "id": "cumin",
+   "name": "Cumin",
+   "native": "Kimyon",
+   "type": "spice",
+   "src": [
+    14,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "black_pepper",
+   "name": "Black pepper",
+   "native": "Karabiber",
+   "type": "spice",
+   "src": [
+    4,
+    2,
+    16
+   ]
+  },
+  {
+   "id": "allspice",
+   "name": "Allspice",
+   "native": "Yenibahar",
+   "type": "spice",
+   "src": [
+    4,
+    2,
+    16
+   ]
+  },
+  {
+   "id": "cinnamon",
+   "name": "Cinnamon",
+   "native": "Tarçın",
+   "type": "spice",
+   "src": [
+    20,
+    4,
+    2
+   ]
+  },
+  {
+   "id": "nigella_seed",
+   "name": "Nigella seeds",
+   "native": "Çörek otu",
+   "type": "spice",
+   "src": [
+    4,
+    22,
+    24
+   ]
+  },
+  {
+   "id": "sesame_seed",
+   "name": "Sesame seeds",
+   "native": "Susam",
+   "type": "nut",
+   "src": [
+    0,
+    4,
+    2
+   ]
+  },
+  {
+   "id": "mastic",
+   "name": "Mastic",
+   "native": "Sakız",
+   "type": "spice",
+   "src": [
+    0,
+    18,
+    11
+   ]
+  },
+  {
+   "id": "mint",
+   "name": "Dried mint",
+   "native": "Nane",
+   "type": "herb",
+   "src": [
+    0,
+    1,
+    16
+   ]
+  },
+  {
+   "id": "oregano",
+   "name": "Kekik (dried oregano or thyme)",
+   "native": "Kekik",
+   "type": "herb",
+   "src": [
+    14,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "dill",
+   "name": "Dill",
+   "native": "Dereotu",
+   "type": "herb",
+   "src": [
+    14,
+    8,
+    2
+   ]
+  },
+  {
+   "id": "pistachio",
+   "name": "Pistachio",
+   "native": "Antep fıstığı",
+   "type": "nut",
+   "src": [
+    0,
+    8,
+    2
+   ]
+  },
+  {
+   "id": "sucuk",
+   "name": "Sucuk",
+   "native": "Sucuk",
+   "type": "cured_meat",
+   "src": [
+    0,
+    2,
+    6
+   ]
+  },
+  {
+   "id": "pastirma",
+   "name": "Pastırma",
+   "native": "Pastırma",
+   "type": "cured_meat",
+   "src": [
+    11,
+    24,
+    25
+   ]
+  }
+ ],
+ "sources": [
+  "https://yummyistanbul.com/turkish-foods/",
+  "https://www.chasingthedonkey.com/turkish-soups-in-turkey/",
+  "https://thekitchencommunity.org/our-best-turkish-recipes/",
+  "https://turkey.redblueguide.com/en/turkish-cuisine-the-most-favorite-turkish-meals",
+  "https://chasingthedonkey.com/turkish-spices-from-turkey/",
+  "https://turkeyguzel.com/most-popular-turkish-foods/",
+  "https://www.onenationtravel.com/turkish-food-guide/",
+  "https://www.196flavors.com/turkey/",
+  "https://www.chasingthedonkey.com/turkish-meze-in-turkiye/",
+  "https://istanbul.com/blog/turkish-cuisine/traditional-turkish-cuisine",
+  "https://www.turkeysforlife.com/2024/06/turkish-street-food.html",
+  "https://goturkiye.com/gastronomy/turkish-cuisine",
+  "https://yummyistanbul.com/turkish-soups-recipes/",
+  "https://en.wikipedia.org/wiki/Turkish_cuisine",
+  "https://yummyistanbul.com/turkish-mezes/",
+  "https://www.roughguides.com/articles/an-a-z-of-turkish-cuisine/",
+  "https://istanbul.com/blog/food-drink/turkish-spices-explained",
+  "https://www.bbcgoodfood.com/recipes/collection/turkish-recipes",
+  "https://thekitchencommunity.org/our-best-turkish-desserts/",
+  "https://theistanbulinsider.com/most-popular-turkish-desserts-their-ingredients/",
+  "https://yummyistanbul.com/turkish-desserts/",
+  "https://cookingchew.com/turkish-desserts.html",
+  "https://www.sbs.com.au/food/article/key-ingredients-turkish/4p1nmkhyi",
+  "https://durulezzetler.com/sofra/turkish-pantry-spices/",
+  "https://discovermore.tr/turkish-cuisine/turkish-ingredients/",
+  "https://myturkeyadventure.com/blog/turkish-spices-guide-2026-essential-spices-where-to-buy"
+ ],
+ "matches": {},
+ "notes": [
+  "Scope: Northern Cyprus is in the map territory but no Turkish Cypriot dishes were added; the list covers mainland Turkish cuisine.",
+  "Scope: left out by rule: doner and cag kebab (vertical spit), Iskender kebab (built on doner meat), kuzu tandir (pit or tandir), and all baked goods (pide, lahmacun, borek including sigara boregi, simit, baklava, pogaca, revani, sekerpare, etli ekmek, perde pilavi). Ayran, boza, tea and coffee are out as drinks.",
+  "Id: dolma is the bare id for stuffed vegetables (biber and patlican dolmasi); yaprak_sarma is kept separate for stuffed vine leaves; midye_dolma is stuffed mussels. Other cuisines suffix dolma.",
+  "Id: aleppo_pepper is used for pul biber, red_pepper_paste for biber salcasi, white_cheese for beyaz peynir, mint for dried mint (nane), oregano for kekik (Turkish kekik is oregano or thyme), grape_molasses for pekmez, mastic for sakiz (shared with Greek).",
+  "Uncertain: kunefe is kept although many cooks finish it in an oven; the traditional pan version is stovetop and no dough is baked as a pastry. Gullac uses ready-made starch wafers and is unbaked at home.",
+  "Uncertain: kokorec (offal on a horizontal skewer over charcoal) and testi kebabi (sealed clay jug broken at the table) are kept as rare home-doable grill and pot dishes; remove them if you see them as showpieces.",
+  "Uncertain: salep is listed as a thick hot drink (category drink) under the thick-drink exception; Turkish delight (lokum) and pismaniye are unbaked sweets.",
+  "Uncertain: sutlac is often browned under a grill or in an oven, but it is a stovetop pudding first, so it stays.",
+  "Candidate: katmer (Gaziantep, usually baked or griddled, pistachio and kaymak), bazlama, kuymak or mihlama, piyaz, sucuklu yumurta, hamsili pilav, kavurma, tas kebabi, Ali Nazik, Beyti, kagit kebabi, tirit, papaz yahnisi, lahana sarma, cevizli sucuk, keskül, zerde and ciger (liver) dishes each have only one usable source or are borderline on baking.",
+  "Uncertain: sources are mostly travel and food-blog list pages (yummyistanbul.com pages count as one publisher, chasingthedonkey.com pages count as one publisher); goturkiye.com, bbcgoodfood.com and 196flavors.com back only part of the list. TasteAtlas pages could not be read.",
+  "Uncertain: sbs.com.au backs tomato_paste and red_pepper_paste, nar eksisi and sucuk with one short glossary entry each; their second source is Wikipedia or a blog."
+ ]
+}

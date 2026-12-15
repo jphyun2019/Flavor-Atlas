@@ -1,0 +1,1304 @@
+{
+ "region": "southeast_asia",
+ "cuisine": "vietnamese",
+ "dishes": [
+  {
+   "id": "pho",
+   "name": "Pho",
+   "native": "Phở",
+   "roman": null,
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "banh_mi",
+   "name": "Banh mi",
+   "native": "Bánh mì",
+   "roman": null,
+   "tier": "core",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "bun_cha",
+   "name": "Bun cha",
+   "native": "Bún chả",
+   "roman": null,
+   "tier": "core",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "goi_cuon",
+   "name": "Goi cuon (fresh spring rolls)",
+   "native": "Gỏi cuốn",
+   "roman": null,
+   "tier": "core",
+   "category": "snack",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "com_tam",
+   "name": "Com tam (broken rice)",
+   "native": "Cơm tấm",
+   "roman": null,
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "bun_bo_hue",
+   "name": "Bun bo Hue",
+   "native": "Bún bò Huế",
+   "roman": null,
+   "tier": "core",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "banh_xeo",
+   "name": "Banh xeo",
+   "native": "Bánh xèo",
+   "roman": null,
+   "tier": "core",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "cha_gio",
+   "name": "Cha gio (fried spring rolls)",
+   "native": "Chả giò / Nem rán",
+   "roman": null,
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "id": "banh_cuon",
+   "name": "Banh cuon",
+   "native": "Bánh cuốn",
+   "roman": null,
+   "tier": "core",
+   "category": "dumpling",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    4,
+    6
+   ]
+  },
+  {
+   "id": "ca_kho_to",
+   "name": "Ca kho to (caramelized clay pot fish)",
+   "native": "Cá kho tộ",
+   "roman": null,
+   "tier": "core",
+   "category": "braise",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    5,
+    8,
+    9
+   ]
+  },
+  {
+   "id": "canh_chua",
+   "name": "Canh chua (sour soup)",
+   "native": "Canh chua",
+   "roman": null,
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    10,
+    8,
+    7
+   ]
+  },
+  {
+   "id": "bun_rieu",
+   "name": "Bun rieu (crab noodle soup)",
+   "native": "Bún riêu",
+   "roman": null,
+   "tier": "core",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    3,
+    4,
+    6
+   ]
+  },
+  {
+   "id": "mi_quang",
+   "name": "Mi Quang",
+   "native": "Mì Quảng",
+   "roman": null,
+   "tier": "core",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "id": "cao_lau",
+   "name": "Cao lau",
+   "native": "Cao lầu",
+   "roman": null,
+   "tier": "core",
+   "category": "noodle",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    4,
+    6,
+    11
+   ]
+  },
+  {
+   "id": "cha_ca_la_vong",
+   "name": "Cha ca La Vong",
+   "native": "Chả cá Lã Vọng",
+   "roman": null,
+   "tier": "core",
+   "category": "fried",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "thit_kho",
+   "name": "Thit kho (caramelized pork and eggs)",
+   "native": "Thịt kho / Thịt kho tàu",
+   "roman": null,
+   "tier": "core",
+   "category": "braise",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    8,
+    7
+   ]
+  },
+  {
+   "id": "bo_kho",
+   "name": "Bo kho (beef stew)",
+   "native": "Bò kho",
+   "roman": null,
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    8,
+    7
+   ]
+  },
+  {
+   "id": "hu_tieu",
+   "name": "Hu tieu",
+   "native": "Hủ tiếu",
+   "roman": null,
+   "tier": "core",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    11,
+    7
+   ]
+  },
+  {
+   "id": "banh_chung",
+   "name": "Banh chung",
+   "native": "Bánh chưng",
+   "roman": null,
+   "tier": "core",
+   "category": "other",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    1,
+    12,
+    8,
+    7
+   ]
+  },
+  {
+   "id": "che",
+   "name": "Che",
+   "native": "Chè",
+   "roman": null,
+   "tier": "core",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    4,
+    8
+   ]
+  },
+  {
+   "id": "xoi",
+   "name": "Xoi (sticky rice)",
+   "native": "Xôi",
+   "roman": null,
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    3,
+    4,
+    12,
+    8
+   ]
+  },
+  {
+   "id": "chao",
+   "name": "Chao (rice porridge)",
+   "native": "Cháo",
+   "roman": null,
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "rau_muong_xao",
+   "name": "Rau muong xao (stir-fried water spinach)",
+   "native": "Rau muống xào",
+   "roman": null,
+   "tier": "core",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    4,
+    6
+   ]
+  },
+  {
+   "id": "bun_thit_nuong",
+   "name": "Bun thit nuong (grilled pork vermicelli bowl)",
+   "native": "Bún thịt nướng",
+   "roman": null,
+   "tier": "core",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    3,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "bo_luc_lac",
+   "name": "Bo luc lac (shaking beef)",
+   "native": "Bò lúc lắc",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    4,
+    6,
+    8
+   ]
+  },
+  {
+   "id": "goi_du_du",
+   "name": "Goi du du (green papaya salad)",
+   "native": "Gỏi đu đủ",
+   "roman": null,
+   "tier": "extended",
+   "category": "salad",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    8,
+    7
+   ]
+  },
+  {
+   "id": "nom_hoa_chuoi",
+   "name": "Nom hoa chuoi (banana blossom salad)",
+   "native": "Nộm hoa chuối / Gỏi hoa chuối",
+   "roman": null,
+   "tier": "extended",
+   "category": "salad",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "banh_beo",
+   "name": "Banh beo",
+   "native": "Bánh bèo",
+   "roman": null,
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    3,
+    6,
+    11
+   ]
+  },
+  {
+   "id": "banh_khot",
+   "name": "Banh khot",
+   "native": "Bánh khọt",
+   "roman": null,
+   "tier": "extended",
+   "category": "street",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    4,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "banh_canh",
+   "name": "Banh canh",
+   "native": "Bánh canh",
+   "roman": null,
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    6,
+    11,
+    7
+   ]
+  },
+  {
+   "id": "banh_bot_loc",
+   "name": "Banh bot loc",
+   "native": "Bánh bột lọc",
+   "roman": null,
+   "tier": "extended",
+   "category": "dumpling",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    13
+   ]
+  },
+  {
+   "id": "bun_dau_mam_tom",
+   "name": "Bun dau mam tom",
+   "native": "Bún đậu mắm tôm",
+   "roman": null,
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    4,
+    5,
+    7
+   ]
+  },
+  {
+   "id": "bun_ca",
+   "name": "Bun ca (fish noodle soup)",
+   "native": "Bún cá",
+   "roman": null,
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    5,
+    12
+   ]
+  },
+  {
+   "id": "bun_cha_ca",
+   "name": "Bun cha ca (fish cake noodle soup)",
+   "native": "Bún chả cá",
+   "roman": null,
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    11,
+    12
+   ]
+  },
+  {
+   "id": "bun_bo_nam_bo",
+   "name": "Bun bo Nam Bo",
+   "native": "Bún bò Nam Bộ",
+   "roman": null,
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "com_hen",
+   "name": "Com hen (clam rice)",
+   "native": "Cơm hến",
+   "roman": null,
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    10
+   ]
+  },
+  {
+   "id": "com_ga",
+   "name": "Com ga (Hoi An chicken rice)",
+   "native": "Cơm gà",
+   "roman": null,
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    9
+   ]
+  },
+  {
+   "id": "com_chien",
+   "name": "Com chien (Vietnamese fried rice)",
+   "native": "Cơm chiên / Cơm rang",
+   "roman": null,
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "banh_uot",
+   "name": "Banh uot (steamed rice sheets)",
+   "native": "Bánh ướt",
+   "roman": null,
+   "tier": "extended",
+   "category": "street",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    4,
+    5,
+    7
+   ]
+  },
+  {
+   "id": "bo_la_lot",
+   "name": "Bo la lot (beef in betel leaf)",
+   "native": "Bò lá lốt",
+   "roman": null,
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "bo_bit_tet",
+   "name": "Bo bit tet (Vietnamese beefsteak and eggs)",
+   "native": "Bò bít tết",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "lau",
+   "name": "Lau (Vietnamese hot pot)",
+   "native": "Lẩu",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    4,
+    5,
+    7
+   ]
+  },
+  {
+   "id": "pho_cuon",
+   "name": "Pho cuon (pho rolls)",
+   "native": "Phở cuốn",
+   "roman": null,
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    4,
+    5,
+    8
+   ]
+  },
+  {
+   "id": "bun_oc",
+   "name": "Bun oc (snail noodle soup)",
+   "native": "Bún ốc",
+   "roman": null,
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    11,
+    7
+   ]
+  },
+  {
+   "id": "oc",
+   "name": "Oc (snail dishes)",
+   "native": "Ốc",
+   "roman": null,
+   "tier": "extended",
+   "category": "street",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    6,
+    11
+   ]
+  },
+  {
+   "id": "banh_trang_nuong",
+   "name": "Banh trang nuong (Da Lat grilled rice paper)",
+   "native": "Bánh tráng nướng",
+   "roman": null,
+   "tier": "extended",
+   "category": "street",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    7
+   ]
+  },
+  {
+   "id": "banh_hoi",
+   "name": "Banh hoi",
+   "native": "Bánh hỏi",
+   "roman": null,
+   "tier": "extended",
+   "category": "side",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    6,
+    7
+   ]
+  },
+  {
+   "id": "sup_cua",
+   "name": "Sup cua (crab soup)",
+   "native": "Súp cua",
+   "roman": null,
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    4,
+    6,
+    7
+   ]
+  },
+  {
+   "id": "ga_tan",
+   "name": "Ga tan (herbal chicken stew)",
+   "native": "Gà tần",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    4,
+    5,
+    7
+   ]
+  },
+  {
+   "id": "xoi_gac",
+   "name": "Xoi gac (red sticky rice)",
+   "native": "Xôi gấc",
+   "roman": null,
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    5,
+    12,
+    8
+   ]
+  },
+  {
+   "id": "che_troi_nuoc",
+   "name": "Che troi nuoc (glutinous rice balls in ginger syrup)",
+   "native": "Chè trôi nước",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    8,
+    7
+   ]
+  },
+  {
+   "id": "banh_tet",
+   "name": "Banh tet",
+   "native": "Bánh tét",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    6,
+    12,
+    7
+   ]
+  },
+  {
+   "id": "banh_gio",
+   "name": "Banh gio (pyramid rice dumpling)",
+   "native": "Bánh giò",
+   "roman": null,
+   "tier": "extended",
+   "category": "dumpling",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    8,
+    7
+   ]
+  },
+  {
+   "id": "nem_lui",
+   "name": "Nem lui (grilled pork skewers)",
+   "native": "Nem lụi / Nem nướng",
+   "roman": null,
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    6,
+    13,
+    7
+   ]
+  },
+  {
+   "id": "cha_lua",
+   "name": "Cha lua (Vietnamese pork sausage)",
+   "native": "Chả lụa / Giò lụa",
+   "roman": null,
+   "tier": "extended",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "mi_vit_tiem",
+   "name": "Mi vit tiem (braised duck noodle soup)",
+   "native": "Mì vịt tiềm",
+   "roman": null,
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    11,
+    7
+   ]
+  },
+  {
+   "id": "bun_mam",
+   "name": "Bun mam",
+   "native": "Bún mắm",
+   "roman": null,
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    6,
+    7
+   ]
+  },
+  {
+   "id": "dau_phu_sot_ca_chua",
+   "name": "Dau phu sot ca chua (tofu in tomato sauce)",
+   "native": "Đậu phụ sốt cà chua",
+   "roman": null,
+   "tier": "extended",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    4,
+    5
+   ]
+  }
+ ],
+ "pantry": [
+  {
+   "id": "fish_sauce",
+   "name": "Fish sauce",
+   "native": "nước mắm",
+   "type": "sauce",
+   "src": [
+    14,
+    15,
+    1,
+    7
+   ]
+  },
+  {
+   "id": "mam_tom",
+   "name": "Fermented shrimp paste (mam tom, mam ruoc)",
+   "native": "mắm tôm / mắm ruốc",
+   "type": "sauce",
+   "src": [
+    14,
+    15,
+    7
+   ]
+  },
+  {
+   "id": "mam_nem",
+   "name": "Fermented anchovy sauce",
+   "native": "mắm nêm",
+   "type": "sauce",
+   "src": [
+    14,
+    7
+   ]
+  },
+  {
+   "id": "soy_sauce",
+   "name": "Soy sauce",
+   "native": "xì dầu / nước tương",
+   "type": "sauce",
+   "src": [
+    15,
+    2,
+    7
+   ]
+  },
+  {
+   "id": "hoisin_sauce",
+   "name": "Hoisin sauce",
+   "native": "tương đen",
+   "type": "sauce",
+   "src": [
+    14,
+    15,
+    1
+   ]
+  },
+  {
+   "id": "oyster_sauce",
+   "name": "Oyster sauce",
+   "native": "dầu hào",
+   "type": "sauce",
+   "src": [
+    15,
+    6
+   ]
+  },
+  {
+   "id": "nuoc_mau",
+   "name": "Caramel sauce",
+   "native": "nước màu",
+   "type": "sauce",
+   "src": [
+    9,
+    7
+   ]
+  },
+  {
+   "id": "chili_sauce",
+   "name": "Chili sauce",
+   "native": "tương ớt",
+   "type": "sauce",
+   "src": [
+    14,
+    15
+   ]
+  },
+  {
+   "id": "tamarind",
+   "name": "Tamarind",
+   "native": "me",
+   "type": "paste",
+   "src": [
+    15,
+    2,
+    7
+   ]
+  },
+  {
+   "id": "lemongrass",
+   "name": "Lemongrass",
+   "native": "sả",
+   "type": "aromatic",
+   "src": [
+    16,
+    9,
+    7
+   ]
+  },
+  {
+   "id": "ginger",
+   "name": "Ginger",
+   "native": "gừng",
+   "type": "aromatic",
+   "src": [
+    7,
+    15
+   ]
+  },
+  {
+   "id": "galangal",
+   "name": "Galangal",
+   "native": "riềng",
+   "type": "aromatic",
+   "src": [
+    7,
+    9,
+    12
+   ]
+  },
+  {
+   "id": "turmeric",
+   "name": "Turmeric",
+   "native": "nghệ",
+   "type": "spice",
+   "src": [
+    15,
+    2,
+    12
+   ]
+  },
+  {
+   "id": "birds_eye_chili",
+   "name": "Bird's eye chili",
+   "native": "ớt hiểm",
+   "type": "spice",
+   "src": [
+    15,
+    1,
+    7
+   ]
+  },
+  {
+   "id": "star_anise",
+   "name": "Star anise",
+   "native": "hoa hồi",
+   "type": "spice",
+   "src": [
+    14,
+    12
+   ]
+  },
+  {
+   "id": "cinnamon",
+   "name": "Cinnamon and cassia",
+   "native": "quế",
+   "type": "spice",
+   "src": [
+    14,
+    2,
+    12
+   ]
+  },
+  {
+   "id": "annatto_oil",
+   "name": "Annatto oil",
+   "native": "dầu điều",
+   "type": "fat",
+   "src": [
+    7,
+    12,
+    11
+   ]
+  },
+  {
+   "id": "coconut_milk",
+   "name": "Coconut milk",
+   "native": "nước cốt dừa",
+   "type": "fat",
+   "src": [
+    15,
+    1
+   ]
+  },
+  {
+   "id": "coconut_water",
+   "name": "Coconut water (for braising)",
+   "native": "nước dừa",
+   "type": "other",
+   "src": [
+    7,
+    9
+   ]
+  },
+  {
+   "id": "lime",
+   "name": "Lime",
+   "native": "chanh",
+   "type": "citrus",
+   "src": [
+    14,
+    15
+   ]
+  },
+  {
+   "id": "pandan",
+   "name": "Pandan leaf",
+   "native": "lá dứa",
+   "type": "herb",
+   "src": [
+    3,
+    9
+   ]
+  },
+  {
+   "id": "rau_thom",
+   "name": "Vietnamese herb plate",
+   "native": "rau thơm",
+   "type": "herb",
+   "src": [
+    14,
+    16
+   ]
+  },
+  {
+   "id": "cilantro",
+   "name": "Cilantro",
+   "native": "ngò rí / rau mùi",
+   "type": "herb",
+   "src": [
+    14,
+    16,
+    15
+   ]
+  },
+  {
+   "id": "rau_ram",
+   "name": "Vietnamese coriander",
+   "native": "rau răm",
+   "type": "herb",
+   "src": [
+    14,
+    15,
+    16
+   ]
+  },
+  {
+   "id": "perilla",
+   "name": "Perilla",
+   "native": "tía tô",
+   "type": "herb",
+   "src": [
+    14,
+    15,
+    16
+   ]
+  },
+  {
+   "id": "culantro",
+   "name": "Culantro (sawtooth coriander)",
+   "native": "ngò gai",
+   "type": "herb",
+   "src": [
+    14,
+    16,
+    7
+   ]
+  },
+  {
+   "id": "rice_paddy_herb",
+   "name": "Rice paddy herb",
+   "native": "ngò om",
+   "type": "herb",
+   "src": [
+    14,
+    16,
+    7
+   ]
+  },
+  {
+   "id": "thai_basil",
+   "name": "Thai basil",
+   "native": "húng quế",
+   "type": "herb",
+   "src": [
+    14,
+    16
+   ]
+  },
+  {
+   "id": "mint",
+   "name": "Mint",
+   "native": "húng lủi / bạc hà",
+   "type": "herb",
+   "src": [
+    14,
+    16
+   ]
+  },
+  {
+   "id": "fish_mint",
+   "name": "Fish mint",
+   "native": "diếp cá",
+   "type": "herb",
+   "src": [
+    14,
+    7
+   ]
+  },
+  {
+   "id": "dill",
+   "name": "Dill",
+   "native": "thì là",
+   "type": "herb",
+   "src": [
+    1,
+    2,
+    7
+   ]
+  },
+  {
+   "id": "do_chua",
+   "name": "Pickled carrot and daikon",
+   "native": "đồ chua",
+   "type": "pickle",
+   "src": [
+    2,
+    12,
+    7
+   ]
+  },
+  {
+   "id": "peanut",
+   "name": "Roasted peanuts",
+   "native": "lạc rang / đậu phộng",
+   "type": "nut",
+   "src": [
+    15,
+    1
+   ]
+  },
+  {
+   "id": "dried_shrimp",
+   "name": "Dried shrimp",
+   "native": "tôm khô",
+   "type": "other",
+   "src": [
+    12,
+    11,
+    7
+   ]
+  }
+ ],
+ "sources": [
+  "https://vietnam.travel/things-to-do/21-must-try-vietnamese-dishes",
+  "https://www.hungryhuy.com/vietnamese-food-guide/",
+  "https://roughguides.com/articles/best-vietnamese-food",
+  "https://www.tastingtable.com/1998626/vietnamese-dishes-to-try/",
+  "https://edition.cnn.com/travel/article/vietnam-food-dishes/index.html",
+  "https://vietnamtravel.com/vietnamese-food-50-delicious-dishes-you-need-to-try",
+  "https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-vietnam",
+  "https://en.wikipedia.org/wiki/Vietnamese_cuisine",
+  "https://pbssocal.org/shows/the-migrant-kitchen/a-visual-glossary-of-vietnamese-cuisine",
+  "https://www.sbs.com.au/food/article/the-lowdown-vietnamese-cuisine/czqu2am6p",
+  "https://www.lonelyplanet.com/articles/vietnams-unique-edible-delights",
+  "https://vietnamtourism.com/en/beyond-pho-15-vietnamese-noodle-soups-you-ve-never-heard-of",
+  "https://www.vietnamairlines.com/at/en/plan-book/travel/travel-guide/traditional-food-in-vietnam",
+  "https://www.vietnamtourism.com/en/north-vs-central-vs-south-how-vietnamese-cuisine-changes-across-the-country",
+  "https://www.sbs.com.au/food/article/key-ingredients-vietnamese/uxfhes9m1",
+  "https://www.tastingtable.com/1697346/best-ingredients-vietnamese-grocery-store",
+  "https://www.cooksmarts.com/articles/pantry-staples-of-vietnamese-food/"
+ ],
+ "matches": {
+  "bun_cha": "bun_cha",
+  "bo_luc_lac": "bo_luc_lac"
+ },
+ "notes": [
+  "Id: all Vietnamese ids are bare (pho, banh_mi, bun_cha, ...). Bare Vietnamese ids that Thai or Cambodian helpers might also want (for example kuy_teav) are not used here. mam_tom is kept separate from the existing terasi id (wet purple shrimp paste against dried block paste); a reviewer may prefer to merge them.",
+  "Scope: banh_mi is a sandwich on bought bread, so it stays as street food and no baguette is listed. banh bao, banh flan, banh pia and other baked or bun-type items were left out; banh bao also because CNN says it is not traditionally Vietnamese.",
+  "Scope: drinks left out (ca phe, ca phe trung, sinh to, nuoc mia). Che is in as a dessert. Whole roasted pig (heo quay) and similar roasts were left out.",
+  "Uncertain: legendary was given to festive or labour-heavy dishes (banh chung, banh tet, banh gio, xoi gac, che troi nuoc, ga tan, mi vit tiem, bun mam). Mi vit tiem and ga tan are only supported by two sources each and could be rare.",
+  "Uncertain: thit_kho, goi_du_du, banh_hoi, banh_trang_nuong, bun_oc, mi_vit_tiem, bun_mam, banh_gio, che_troi_nuoc and bo_kho rest on Wikipedia plus one other publisher, so their support is thinner than the rest.",
+  "Uncertain: cha_ca_la_vong is rated rare and core: it is famous but a Hanoi specialty. Cao lau is rare for the same reason (Hoi An only) but kept core because every list names it.",
+  "Uncertain: kuy_teav is listed under Cambodian (Hu tieu Nam Vang derives from it); hu_tieu here is the Vietnamese noodle soup family.",
+  "Uncertain: category for banh_chung, banh_tet, bo_luc_lac and bo_bit_tet is other; the first two are boiled sticky rice cakes, the others pan-seared beef.",
+  "Candidate: banh_bao, mien_ga, banh_trang_tron, mi_vit_tiem variants, banh_canh_cua (listed under banh_canh), bo_nhung_dam, nem_chua, goi_ga, banh_duc, banh_bo, banh_it, banh_cong and ca_ri_ga had only Wikipedia or one other page.",
+  "Candidate: vickypham.com returned HTTP 429 when read, so it is not cited; rice vinegar, shallot, fried shallot, five-spice, sa te, white pepper, rice paper and jasmine rice lacked a second readable flavor-focused publisher or were excluded by the pantry rule.",
+  "Uncertain: rau_thom overlaps with the single herbs listed next to it; it stays because the game already uses that id. Pantry sources for herbs are the SBS and Cook Smarts herb sections; Cook Smarts' pantry infographic text did not load, so its condiment list was not used."
+ ]
+}

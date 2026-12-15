@@ -1,0 +1,611 @@
+{
+ "region": "west_central_asia",
+ "cuisine": "arabian",
+ "dishes": [
+  {
+   "id": "kabsa",
+   "name": "Kabsa",
+   "native": "كبسة",
+   "roman": "kabsa",
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "machboos",
+   "name": "Machboos",
+   "native": "مجبوس",
+   "roman": "majbūs",
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    4,
+    0,
+    1,
+    5
+   ]
+  },
+  {
+   "id": "mandi",
+   "name": "Mandi",
+   "native": "مندي",
+   "roman": "mandī",
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    6,
+    3,
+    7
+   ]
+  },
+  {
+   "id": "bukhari_rice",
+   "name": "Bukhari rice",
+   "native": "رز بخاري",
+   "roman": "ruzz bukhārī",
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    8,
+    9
+   ]
+  },
+  {
+   "id": "harees",
+   "name": "Harees",
+   "native": "هريس",
+   "roman": "harīs",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    4,
+    0,
+    6,
+    3
+   ]
+  },
+  {
+   "id": "jareesh",
+   "name": "Jareesh",
+   "native": "جريش",
+   "roman": "jarīsh",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    10,
+    11,
+    9
+   ]
+  },
+  {
+   "id": "saleeg",
+   "name": "Saleeg",
+   "native": "سليق",
+   "roman": "salīq",
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    10,
+    8
+   ]
+  },
+  {
+   "id": "thareed",
+   "name": "Thareed",
+   "native": "ثريد",
+   "roman": "tharīd",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    11,
+    8
+   ]
+  },
+  {
+   "id": "saltah",
+   "name": "Saltah",
+   "native": "سلتة",
+   "roman": "saltah",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    6,
+    3,
+    7
+   ]
+  },
+  {
+   "id": "fahsa",
+   "name": "Fahsa",
+   "native": "فحسة",
+   "roman": "faḥsa",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    6,
+    3,
+    7
+   ]
+  },
+  {
+   "id": "zurbian",
+   "name": "Zurbian",
+   "native": "زربيان",
+   "roman": "zurbiyān",
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    6,
+    7
+   ]
+  },
+  {
+   "id": "shafout",
+   "name": "Shafout",
+   "native": "شفوت",
+   "roman": "shafūt",
+   "tier": "extended",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    6,
+    12
+   ]
+  },
+  {
+   "id": "aseeda",
+   "name": "Aseeda",
+   "native": "عصيدة",
+   "roman": "ʿaṣīda",
+   "tier": "extended",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    4,
+    6,
+    3,
+    7
+   ]
+  },
+  {
+   "id": "balaleet",
+   "name": "Balaleet",
+   "native": "بالاليط",
+   "roman": "balālīṭ",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    4,
+    0,
+    13
+   ]
+  },
+  {
+   "id": "luqaimat",
+   "name": "Luqaimat",
+   "native": "لقيمات",
+   "roman": "luqaymāt",
+   "tier": "core",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    4,
+    0,
+    1,
+    14
+   ]
+  },
+  {
+   "id": "mutabbaq",
+   "name": "Mutabbaq",
+   "native": "مطبق",
+   "roman": "muṭabbaq",
+   "tier": "core",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    6,
+    10
+   ]
+  },
+  {
+   "id": "chebab",
+   "name": "Chebab",
+   "native": "شباب",
+   "roman": "shabāb",
+   "tier": "extended",
+   "category": "bread",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    4,
+    0,
+    14
+   ]
+  },
+  {
+   "id": "margoog",
+   "name": "Margoog",
+   "native": "مرقوق",
+   "roman": "marqūq",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    15,
+    16
+   ]
+  },
+  {
+   "id": "matazeez",
+   "name": "Matazeez",
+   "native": "مطازيز",
+   "roman": "maṭāzīz",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    17
+   ]
+  },
+  {
+   "id": "qursan",
+   "name": "Qursan",
+   "native": "قرصان",
+   "roman": "qurṣān",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    1,
+    17
+   ]
+  },
+  {
+   "id": "masoub",
+   "name": "Masoub",
+   "native": "معصوب",
+   "roman": "maʿṣūb",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    6,
+    3,
+    7
+   ]
+  },
+  {
+   "id": "lahuh",
+   "name": "Lahuh",
+   "native": "لحوح",
+   "roman": "laḥūḥ",
+   "tier": "extended",
+   "category": "bread",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    6,
+    3,
+    7,
+    12
+   ]
+  },
+  {
+   "id": "muhammar",
+   "name": "Muhammar",
+   "native": "محمر",
+   "roman": "muḥammar",
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    3,
+    13,
+    11
+   ]
+  },
+  {
+   "id": "omani_halwa",
+   "name": "Omani halwa",
+   "native": "حلوى عمانية",
+   "roman": "ḥalwā ʿumāniyya",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    4,
+    5,
+    13
+   ]
+  },
+  {
+   "id": "madrouba",
+   "name": "Madrouba",
+   "native": "مضروبة",
+   "roman": "maḍrūba",
+   "tier": "extended",
+   "category": "other",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    18
+   ]
+  }
+ ],
+ "pantry": [
+  {
+   "id": "cardamom",
+   "name": "Cardamom",
+   "native": "هيل",
+   "type": "spice",
+   "src": [
+    4,
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "saffron",
+   "name": "Saffron",
+   "native": "زعفران",
+   "type": "spice",
+   "src": [
+    4,
+    0,
+    3,
+    5
+   ]
+  },
+  {
+   "id": "dried_lime",
+   "name": "Dried lime (loomi)",
+   "native": "لومي",
+   "type": "citrus",
+   "src": [
+    0,
+    1,
+    2,
+    14
+   ]
+  },
+  {
+   "id": "cinnamon",
+   "name": "Cinnamon",
+   "native": "قرفة",
+   "type": "spice",
+   "src": [
+    0,
+    1,
+    2,
+    6
+   ]
+  },
+  {
+   "id": "clove",
+   "name": "Clove",
+   "native": "قرنفل",
+   "type": "spice",
+   "src": [
+    0,
+    2,
+    3,
+    5
+   ]
+  },
+  {
+   "id": "cumin",
+   "name": "Cumin",
+   "native": "كمون",
+   "type": "spice",
+   "src": [
+    4,
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "coriander_seed",
+   "name": "Coriander seed",
+   "native": "كزبرة",
+   "type": "spice",
+   "src": [
+    0,
+    2,
+    6,
+    3
+   ]
+  },
+  {
+   "id": "black_pepper",
+   "name": "Black pepper",
+   "native": "فلفل أسود",
+   "type": "spice",
+   "src": [
+    2,
+    6,
+    3,
+    10
+   ]
+  },
+  {
+   "id": "turmeric",
+   "name": "Turmeric",
+   "native": "كركم",
+   "type": "spice",
+   "src": [
+    0,
+    2,
+    3,
+    11
+   ]
+  },
+  {
+   "id": "baharat",
+   "name": "Baharat (bezar)",
+   "native": "بهارات",
+   "type": "spice",
+   "src": [
+    0,
+    1,
+    5
+   ]
+  },
+  {
+   "id": "hawaij",
+   "name": "Hawaij",
+   "native": "حوايج",
+   "type": "spice",
+   "src": [
+    8,
+    17
+   ]
+  },
+  {
+   "id": "fenugreek_seed",
+   "name": "Fenugreek (hilbeh)",
+   "native": "حلبة",
+   "type": "spice",
+   "src": [
+    6,
+    3,
+    7,
+    12
+   ]
+  },
+  {
+   "id": "zhug",
+   "name": "Zhug (sahawiq)",
+   "native": "سحاوق",
+   "type": "sauce",
+   "src": [
+    6,
+    3,
+    7
+   ]
+  },
+  {
+   "id": "ghee",
+   "name": "Ghee (samn)",
+   "native": "سمن",
+   "type": "fat",
+   "src": [
+    4,
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "date_syrup",
+   "name": "Date syrup (dibs)",
+   "native": "دبس التمر",
+   "type": "sweetener",
+   "src": [
+    4,
+    0,
+    1,
+    14
+   ]
+  },
+  {
+   "id": "rosewater",
+   "name": "Rose water",
+   "native": "ماء الورد",
+   "type": "other",
+   "src": [
+    4,
+    0,
+    5,
+    13
+   ]
+  }
+ ],
+ "sources": [
+  "https://www.willflyforfood.net/emirati-food/",
+  "https://platinumlist.net/guide/saudi-arabian-food/",
+  "https://www.expatica.com/sa/lifestyle/food-drink/saudi-arabia-food-2173219",
+  "https://fifteen.net/dishes/yemeni",
+  "https://www.thenationalnews.com/lifestyle/food/a-guide-to-emirati-cuisine-the-history-the-classic-dishes-and-the-restaurants-to-try-1.1120337",
+  "https://www.intrepidtravel.com/adventures/traditional-omani-food/",
+  "https://www.chefspencil.com/most-popular-yemeni-foods/",
+  "https://marhaba.qa/marhaba-food-file-21-yemeni-cuisine/",
+  "https://www.fifteen.net/dishes/saudi",
+  "https://www.lacademie.com/saudi-arabian-food/",
+  "https://www.intrepidtravel.com/adventures/best-saudi-arabia-food/",
+  "https://www.thenationalnews.com/lifestyle/country-cooking-1.538647",
+  "https://gulfnews.com/food/a-taste-of-yemeni-tradition-1.721525",
+  "https://misti.mit.edu/bahrain-food",
+  "https://visitabudhabi.ae/en/things-to-do/culture/emirati-culture/food-and-coffee",
+  "https://theodehlicious.com/10-authentic-kuwaiti-food-recipes-to-try/",
+  "https://en.wikipedia.org/wiki/Kuwaiti_cuisine",
+  "https://en.wikipedia.org/wiki/Saudi_Arabian_cuisine",
+  "https://en.wikipedia.org/wiki/Qatari_cuisine"
+ ],
+ "matches": {},
+ "notes": [
+  "Scope: the list spans Saudi Arabia, the Gulf states, Oman and Yemen. Yemeni dishes (saltah, fahsa, zurbian, shafout, lahuh) are included because Yemen is part of the map territory.",
+  "Scope: mandi is kept because it is routinely made in a home pot with smoke, although restaurants use a pit oven; a reviewer who reads the rule on pit tandoor cooking strictly may drop it. Left out as pit, whole-animal or oven dishes: haneeth, shuwa, ouzi or khuzi, madfoon, bint al-sahn (baked layered bread), fatta (oven bread), kleija (baked cookie), khameer bread.",
+  "Scope: Arabic coffee (gahwa) and other drinks were removed. Samboosa had only one publisher, so it is a candidate.",
+  "Id: kabsa and machboos are split here because Gulf sources list machboos as its own dish; the earlier pass treated them as one. Both are core.",
+  "Id: aseeda is the Gulf and Yemeni wheat or flour porridge; the Sudanese and Somali versions may arrive in African parts under another id. sayadiyah (Yemeni fish and rice) is kept in the Levantine file as sayadieh to avoid a duplicate.",
+  "Uncertain: Saudi Arabia named jareesh its national dish in 2023 while most travel sources name kabsa; both are listed and kabsa is core.",
+  "Uncertain: the native spelling of chebab is not confirmed in the sources read (spellings vary between Gulf dialects).",
+  "Uncertain: native Arabic spellings and romanizations were written from general knowledge, not verified on each source page.",
+  "Uncertain: muhammar, madrouba and qursan have thin support (two publishers, often one of them Wikipedia or a travel site) and are marked legendary because they are festive or little known.",
+  "Candidate: mathbi or madhbi (stone-grilled chicken), areeka, jasheed, dango, sabaya, tamees, mashkoul and Gulf samboosa each had one publisher only. hummus and ful are shared with the Levantine and Egyptian files.",
+  "Candidate: hawaij and zhug are pantry items with two sources; Gulf bezar was folded into baharat."
+ ]
+}

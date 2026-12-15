@@ -1,0 +1,1422 @@
+{
+ "region": "southeast_asia",
+ "cuisine": "malaysian_singaporean",
+ "dishes": [
+  {
+   "id": "nasi_lemak",
+   "name": "Nasi lemak",
+   "native": "Nasi lemak",
+   "roman": null,
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "id": "hainanese_chicken_rice",
+   "name": "Hainanese chicken rice",
+   "native": "海南鸡饭 / nasi ayam Hainan",
+   "roman": "hǎinán jī fàn",
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    7,
+    9,
+    11,
+    13
+   ]
+  },
+  {
+   "id": "laksa",
+   "name": "Laksa",
+   "native": "Laksa",
+   "roman": null,
+   "tier": "core",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    4,
+    5,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "assam_laksa",
+   "name": "Assam laksa",
+   "native": "Laksa asam",
+   "roman": null,
+   "tier": "core",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    5,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "sarawak_laksa",
+   "name": "Sarawak laksa",
+   "native": "Laksa Sarawak",
+   "roman": null,
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    5,
+    8,
+    9,
+    11
+   ]
+  },
+  {
+   "id": "char_kway_teow",
+   "name": "Char kway teow",
+   "native": "炒粿条",
+   "roman": "chǎo guǒ tiáo",
+   "tier": "core",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    5,
+    6,
+    7,
+    9
+   ]
+  },
+  {
+   "id": "hokkien_mee",
+   "name": "Hokkien mee",
+   "native": "福建面",
+   "roman": "fújiàn miàn",
+   "tier": "core",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    5,
+    11,
+    13,
+    16
+   ]
+  },
+  {
+   "id": "roti_canai",
+   "name": "Roti canai (roti prata)",
+   "native": "Roti canai",
+   "roman": null,
+   "tier": "core",
+   "category": "bread",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    4,
+    5,
+    6,
+    9
+   ]
+  },
+  {
+   "id": "chilli_crab",
+   "name": "Chilli crab",
+   "native": "辣椒螃蟹 / ketam cili",
+   "roman": "làjiāo pángxiè",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    26,
+    27
+   ]
+  },
+  {
+   "id": "black_pepper_crab",
+   "name": "Black pepper crab",
+   "native": "黑胡椒螃蟹",
+   "roman": "hēi hújiāo pángxiè",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    26
+   ]
+  },
+  {
+   "id": "bak_kut_teh",
+   "name": "Bak kut teh",
+   "native": "肉骨茶",
+   "roman": "ròu gǔ chá",
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    5,
+    9,
+    11,
+    13
+   ]
+  },
+  {
+   "id": "cendol",
+   "name": "Cendol",
+   "native": "Cendol",
+   "roman": null,
+   "tier": "core",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    6,
+    9,
+    11,
+    13
+   ]
+  },
+  {
+   "id": "ais_kacang",
+   "name": "Ais kacang",
+   "native": "Ais kacang",
+   "roman": null,
+   "tier": "core",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    6,
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "id": "nasi_kandar",
+   "name": "Nasi kandar",
+   "native": "Nasi kandar",
+   "roman": null,
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    5,
+    8,
+    10,
+    12
+   ]
+  },
+  {
+   "id": "asam_pedas",
+   "name": "Asam pedas",
+   "native": "Asam pedas",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    5,
+    9,
+    10,
+    13
+   ]
+  },
+  {
+   "id": "fish_head_curry",
+   "name": "Fish head curry",
+   "native": "Kari kepala ikan",
+   "roman": null,
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    27,
+    28
+   ]
+  },
+  {
+   "id": "nyonya_kuih",
+   "name": "Nyonya kuih",
+   "native": "Kuih Nyonya",
+   "roman": null,
+   "tier": "core",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    6,
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "id": "kaya_toast",
+   "name": "Kaya toast",
+   "native": "Roti bakar kaya",
+   "roman": null,
+   "tier": "core",
+   "category": "snack",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    10,
+    26,
+    27
+   ]
+  },
+  {
+   "id": "mee_goreng_mamak",
+   "name": "Mee goreng mamak",
+   "native": "Mee goreng mamak",
+   "roman": null,
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    10,
+    11,
+    13
+   ]
+  },
+  {
+   "id": "curry_mee",
+   "name": "Curry mee",
+   "native": "咖喱面",
+   "roman": "gālí miàn",
+   "tier": "core",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    4,
+    5,
+    9,
+    11
+   ]
+  },
+  {
+   "id": "mee_rebus",
+   "name": "Mee rebus",
+   "native": "Mee rebus",
+   "roman": null,
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    5,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "pan_mee",
+   "name": "Pan mee",
+   "native": "板面",
+   "roman": "bǎn miàn",
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    9,
+    29
+   ]
+  },
+  {
+   "id": "wonton_mee",
+   "name": "Wonton mee",
+   "native": "云吞面",
+   "roman": "yúntūn miàn",
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    10
+   ]
+  },
+  {
+   "id": "bak_chor_mee",
+   "name": "Bak chor mee",
+   "native": "肉脞面",
+   "roman": "ròu cuò miàn",
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    7
+   ]
+  },
+  {
+   "id": "kolo_mee",
+   "name": "Kolo mee",
+   "native": "Kolo mee",
+   "roman": null,
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    5,
+    9,
+    31
+   ]
+  },
+  {
+   "id": "nasi_goreng_kampung",
+   "name": "Nasi goreng kampung",
+   "native": "Nasi goreng kampung",
+   "roman": null,
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    13,
+    14
+   ]
+  },
+  {
+   "id": "nasi_kerabu",
+   "name": "Nasi kerabu",
+   "native": "Nasi kerabu",
+   "roman": null,
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    5,
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "id": "nasi_dagang",
+   "name": "Nasi dagang",
+   "native": "Nasi dagang",
+   "roman": null,
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    8,
+    9,
+    13,
+    30
+   ]
+  },
+  {
+   "id": "nasi_ulam",
+   "name": "Nasi ulam",
+   "native": "Nasi ulam",
+   "roman": null,
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    16,
+    31
+   ]
+  },
+  {
+   "id": "nasi_briyani_malaysian",
+   "name": "Nasi briyani",
+   "native": "Nasi briyani",
+   "roman": null,
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    9,
+    31
+   ]
+  },
+  {
+   "id": "satay_malaysian",
+   "name": "Satay",
+   "native": "Sate",
+   "roman": null,
+   "tier": "core",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    4,
+    6,
+    7,
+    9
+   ]
+  },
+  {
+   "id": "satay_celup",
+   "name": "Satay celup",
+   "native": "Satay celup",
+   "roman": null,
+   "tier": "extended",
+   "category": "street",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    9,
+    29,
+    31
+   ]
+  },
+  {
+   "id": "ayam_percik",
+   "name": "Ayam percik",
+   "native": "Ayam percik",
+   "roman": null,
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    9,
+    10,
+    11,
+    31
+   ]
+  },
+  {
+   "id": "ikan_bakar_malaysian",
+   "name": "Ikan bakar",
+   "native": "Ikan bakar",
+   "roman": null,
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    9,
+    10,
+    12,
+    13
+   ]
+  },
+  {
+   "id": "otak_otak",
+   "name": "Otak-otak",
+   "native": "Otak-otak",
+   "roman": null,
+   "tier": "core",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    9,
+    10,
+    16,
+    19
+   ]
+  },
+  {
+   "id": "rendang_malaysian",
+   "name": "Rendang",
+   "native": "Rendang",
+   "roman": null,
+   "tier": "core",
+   "category": "braise",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    4,
+    5,
+    6,
+    8
+   ]
+  },
+  {
+   "id": "kari_ayam",
+   "name": "Kari ayam",
+   "native": "Kari ayam",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    5,
+    10,
+    12,
+    13
+   ]
+  },
+  {
+   "id": "ayam_goreng_berempah",
+   "name": "Ayam goreng berempah",
+   "native": "Ayam goreng berempah",
+   "roman": null,
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    13
+   ]
+  },
+  {
+   "id": "sambal_udang",
+   "name": "Sambal udang",
+   "native": "Sambal udang",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    10,
+    16
+   ]
+  },
+  {
+   "id": "sambal_stingray",
+   "name": "Sambal stingray",
+   "native": "Sambal stingray",
+   "roman": null,
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    10,
+    26,
+    27
+   ]
+  },
+  {
+   "id": "sambal_belacan_malaysian",
+   "name": "Sambal belacan",
+   "native": "Sambal belacan",
+   "roman": null,
+   "tier": "extended",
+   "category": "side",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    4,
+    11,
+    12,
+    16
+   ]
+  },
+  {
+   "id": "tempoyak_ikan_patin",
+   "name": "Tempoyak ikan patin",
+   "native": "Gulai tempoyak ikan patin",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    9,
+    30,
+    31
+   ]
+  },
+  {
+   "id": "ayam_pansuh",
+   "name": "Ayam pansuh",
+   "native": "Manok pansoh",
+   "roman": null,
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    8,
+    9,
+    30
+   ]
+  },
+  {
+   "id": "umai",
+   "name": "Umai",
+   "native": "Umai",
+   "roman": null,
+   "tier": "extended",
+   "category": "salad",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    9,
+    12
+   ]
+  },
+  {
+   "id": "hinava",
+   "name": "Hinava",
+   "native": "Hinava",
+   "roman": null,
+   "tier": "extended",
+   "category": "salad",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    9,
+    30
+   ]
+  },
+  {
+   "id": "ambuyat",
+   "name": "Ambuyat",
+   "native": "Ambuyat",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    30
+   ]
+  },
+  {
+   "id": "lemang",
+   "name": "Lemang",
+   "native": "Lemang",
+   "roman": null,
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    10
+   ]
+  },
+  {
+   "id": "ketupat",
+   "name": "Ketupat",
+   "native": "Ketupat",
+   "roman": null,
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    10,
+    13,
+    29
+   ]
+  },
+  {
+   "id": "lontong_malaysian",
+   "name": "Lontong",
+   "native": "Lontong",
+   "roman": null,
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    9,
+    17
+   ]
+  },
+  {
+   "id": "rojak_buah",
+   "name": "Rojak",
+   "native": "Rojak",
+   "roman": null,
+   "tier": "core",
+   "category": "salad",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    7,
+    9,
+    10,
+    12
+   ]
+  },
+  {
+   "id": "pasembur",
+   "name": "Pasembur",
+   "native": "Pasembur",
+   "roman": null,
+   "tier": "extended",
+   "category": "salad",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    29
+   ]
+  },
+  {
+   "id": "popiah",
+   "name": "Popiah",
+   "native": "薄饼",
+   "roman": "báobǐng",
+   "tier": "core",
+   "category": "snack",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    9,
+    19,
+    28
+   ]
+  },
+  {
+   "id": "chwee_kueh",
+   "name": "Chwee kueh",
+   "native": "水粿",
+   "roman": "shuǐ guǒ",
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    27
+   ]
+  },
+  {
+   "id": "fried_carrot_cake",
+   "name": "Fried carrot cake (chai tow kway)",
+   "native": "菜头粿",
+   "roman": "càitóu guǒ",
+   "tier": "extended",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    7,
+    10
+   ]
+  },
+  {
+   "id": "oyster_omelette_malaysian_singaporean",
+   "name": "Oyster omelette (orh luak)",
+   "native": "蚝煎",
+   "roman": "háo jiān",
+   "tier": "core",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    9,
+    27
+   ]
+  },
+  {
+   "id": "yong_tau_foo",
+   "name": "Yong tau foo",
+   "native": "酿豆腐",
+   "roman": "niàng dòufu",
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    29,
+    30
+   ]
+  },
+  {
+   "id": "murtabak",
+   "name": "Murtabak",
+   "native": "Murtabak",
+   "roman": null,
+   "tier": "core",
+   "category": "bread",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    7,
+    9,
+    10,
+    12
+   ]
+  },
+  {
+   "id": "roti_jala",
+   "name": "Roti jala",
+   "native": "Roti jala",
+   "roman": null,
+   "tier": "extended",
+   "category": "bread",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    10,
+    19
+   ]
+  },
+  {
+   "id": "roti_john",
+   "name": "Roti John",
+   "native": "Roti John",
+   "roman": null,
+   "tier": "extended",
+   "category": "street",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    10
+   ]
+  },
+  {
+   "id": "apam_balik",
+   "name": "Apam balik",
+   "native": "Apam balik",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    5,
+    10,
+    13,
+    29
+   ]
+  },
+  {
+   "id": "ondeh_ondeh",
+   "name": "Onde-onde",
+   "native": "Onde-onde",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    5,
+    6,
+    16
+   ]
+  },
+  {
+   "id": "kuih_lapis",
+   "name": "Kuih lapis",
+   "native": "Kuih lapis",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    6,
+    16,
+    19
+   ]
+  },
+  {
+   "id": "sago_gula_melaka",
+   "name": "Sago gula melaka",
+   "native": "Sago gula melaka",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    6,
+    10,
+    13,
+    15
+   ]
+  },
+  {
+   "id": "pisang_goreng_malaysian",
+   "name": "Pisang goreng",
+   "native": "Pisang goreng",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    10,
+    30
+   ]
+  },
+  {
+   "id": "ayam_buah_keluak",
+   "name": "Ayam buah keluak",
+   "native": "Ayam buah keluak",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    15,
+    16,
+    17,
+    18
+   ]
+  },
+  {
+   "id": "babi_pongteh",
+   "name": "Babi pongteh",
+   "native": "Babi pongteh",
+   "roman": null,
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    15,
+    16,
+    17,
+    18
+   ]
+  },
+  {
+   "id": "salted_egg_yolk_crab",
+   "name": "Salted egg yolk crab",
+   "native": "咸蛋蟹",
+   "roman": "xián dàn xiè",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    5,
+    9,
+    16,
+    29
+   ]
+  },
+  {
+   "id": "nasi_tomato",
+   "name": "Nasi tomato",
+   "native": "Nasi tomato",
+   "roman": null,
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    9
+   ]
+  },
+  {
+   "id": "prawn_mee_penang",
+   "name": "Penang prawn mee",
+   "native": "槟城虾面",
+   "roman": "bīnchéng xiā miàn",
+   "tier": "core",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    9,
+    16,
+    27
+   ]
+  }
+ ],
+ "pantry": [
+  {
+   "id": "terasi",
+   "name": "Shrimp paste (belacan)",
+   "native": "belacan",
+   "type": "paste",
+   "src": [
+    20,
+    22,
+    23,
+    24
+   ]
+  },
+  {
+   "id": "dried_shrimp",
+   "name": "Dried shrimp",
+   "native": "udang kering",
+   "type": "other",
+   "src": [
+    8,
+    10,
+    15,
+    20
+   ]
+  },
+  {
+   "id": "dried_anchovy",
+   "name": "Dried anchovies (ikan bilis)",
+   "native": "ikan bilis",
+   "type": "other",
+   "src": [
+    5,
+    8,
+    20,
+    23
+   ]
+  },
+  {
+   "id": "tamarind",
+   "name": "Tamarind",
+   "native": "asam jawa",
+   "type": "paste",
+   "src": [
+    20,
+    21,
+    22,
+    23
+   ]
+  },
+  {
+   "id": "palm_sugar",
+   "name": "Gula melaka (palm sugar)",
+   "native": "gula melaka",
+   "type": "sweetener",
+   "src": [
+    20,
+    21,
+    22,
+    23
+   ]
+  },
+  {
+   "id": "coconut_milk",
+   "name": "Coconut milk",
+   "native": "santan",
+   "type": "fat",
+   "src": [
+    21,
+    22,
+    23,
+    24
+   ]
+  },
+  {
+   "id": "pandan",
+   "name": "Pandan leaf",
+   "native": "daun pandan",
+   "type": "herb",
+   "src": [
+    20,
+    22,
+    24,
+    25
+   ]
+  },
+  {
+   "id": "lemongrass",
+   "name": "Lemongrass",
+   "native": "serai",
+   "type": "aromatic",
+   "src": [
+    20,
+    21,
+    22,
+    23
+   ]
+  },
+  {
+   "id": "candlenut",
+   "name": "Candlenut",
+   "native": "buah keras",
+   "type": "nut",
+   "src": [
+    5,
+    10,
+    15,
+    20
+   ]
+  },
+  {
+   "id": "turmeric",
+   "name": "Turmeric",
+   "native": "kunyit",
+   "type": "spice",
+   "src": [
+    4,
+    5,
+    9,
+    23
+   ]
+  },
+  {
+   "id": "galangal",
+   "name": "Galangal",
+   "native": "lengkuas",
+   "type": "aromatic",
+   "src": [
+    4,
+    5,
+    21,
+    23
+   ]
+  },
+  {
+   "id": "ginger",
+   "name": "Ginger",
+   "native": "halia",
+   "type": "aromatic",
+   "src": [
+    5,
+    22,
+    23,
+    25
+   ]
+  },
+  {
+   "id": "dark_soy",
+   "name": "Dark soy sauce",
+   "native": "kicap pekat",
+   "type": "sauce",
+   "src": [
+    5,
+    7,
+    20,
+    21
+   ]
+  },
+  {
+   "id": "kecap_manis",
+   "name": "Sweet soy sauce",
+   "native": "kicap manis",
+   "type": "sauce",
+   "src": [
+    11,
+    14,
+    21,
+    23
+   ]
+  },
+  {
+   "id": "birds_eye_chili",
+   "name": "Bird's eye chili",
+   "native": "cili padi",
+   "type": "spice",
+   "src": [
+    9,
+    12,
+    23,
+    24
+   ]
+  },
+  {
+   "id": "dried_chili",
+   "name": "Dried chilies",
+   "native": "cili kering",
+   "type": "spice",
+   "src": [
+    4,
+    5,
+    21,
+    23
+   ]
+  },
+  {
+   "id": "chinese_sausage",
+   "name": "Chinese sausage (lup cheong)",
+   "native": "lap cheong",
+   "type": "cured_meat",
+   "src": [
+    5,
+    7,
+    11,
+    20
+   ]
+  },
+  {
+   "id": "shallot",
+   "name": "Shallot",
+   "native": "bawang merah",
+   "type": "aromatic",
+   "src": [
+    4,
+    5,
+    11,
+    23
+   ]
+  },
+  {
+   "id": "kerisik",
+   "name": "Toasted coconut paste (kerisik)",
+   "native": "kerisik",
+   "type": "nut",
+   "src": [
+    25,
+    29,
+    31
+   ]
+  },
+  {
+   "id": "tempoyak",
+   "name": "Fermented durian (tempoyak)",
+   "native": "tempoyak",
+   "type": "other",
+   "src": [
+    9,
+    24,
+    25,
+    30
+   ]
+  },
+  {
+   "id": "budu",
+   "name": "Budu (fermented anchovy sauce)",
+   "native": "budu",
+   "type": "sauce",
+   "src": [
+    9,
+    10,
+    23,
+    25
+   ]
+  },
+  {
+   "id": "buah_keluak",
+   "name": "Buah keluak",
+   "native": "buah keluak",
+   "type": "nut",
+   "src": [
+    15,
+    16,
+    17,
+    25
+   ]
+  },
+  {
+   "id": "sambal",
+   "name": "Sambal",
+   "native": "sambal",
+   "type": "paste",
+   "src": [
+    20,
+    22,
+    23,
+    24
+   ]
+  },
+  {
+   "id": "star_anise",
+   "name": "Star anise",
+   "native": "bunga lawang",
+   "type": "spice",
+   "src": [
+    4,
+    11,
+    21,
+    31
+   ]
+  },
+  {
+   "id": "cumin",
+   "name": "Cumin",
+   "native": "jintan putih",
+   "type": "spice",
+   "src": [
+    4,
+    9,
+    19,
+    21
+   ]
+  },
+  {
+   "id": "peanuts",
+   "name": "Peanuts (satay sauce)",
+   "native": "kacang tanah",
+   "type": "nut",
+   "src": [
+    6,
+    7,
+    9,
+    23
+   ]
+  },
+  {
+   "id": "calamansi",
+   "name": "Calamansi (limau kasturi)",
+   "native": "limau kasturi",
+   "type": "citrus",
+   "src": [
+    15,
+    23
+   ]
+  }
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/List_of_Malaysian_dishes",
+  "https://en.wikipedia.org/wiki/List_of_Singaporean_dishes",
+  "https://en.wikipedia.org/wiki/Malaysian_cuisine",
+  "https://en.wikipedia.org/wiki/Singaporean_cuisine",
+  "https://greatbritishchefs.com/features/must-try-malaysian-food-dishes",
+  "https://www.chowhound.com/2086744/malaysian-dishes-everyone-should-try-once",
+  "https://goingplaces.malaysiaairlines.com/9-iconic-malaysian-street-foods-you-cant-miss/",
+  "https://www.cathaypacific.com/cx/en_SG/inspiration/dining/singapore-hawker-dishes.html",
+  "https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-malaysia",
+  "https://goingplaces.malaysiaairlines.com/?p=26960",
+  "https://amp.cnn.com/cnn/travel/article/malaysian-food",
+  "https://www.mashed.com/1519648/malaysian-dishes-you-should-try",
+  "https://www.frommers.com/destinations/malaysia/in-depth/food--drink/",
+  "https://www.remitly.com/blog/lifestyle-culture/traditional-malaysian-dishes/",
+  "https://www.worldtravelguide.net/guides/asia/malaysia/food-and-drink",
+  "https://amp.cnn.com/cnn/travel/article/peranakan-nyonya-food-intl-hnk",
+  "https://culturepaedia.singaporeccc.org.sg/popular-culture/peranakan-chinese-food-in-singapore/",
+  "https://www.roots.gov.sg/en/ich-landing/ich/peranakan-cuisine-in-singapore",
+  "https://silverkris.singaporeair.com/inspiration/food-drink/restaurants/peranakan-food-singapore/",
+  "https://biblioasia.nlb.gov.sg/vol-17/issue-2/jul-sep-2021/straitsborncuisine/",
+  "https://www.sbs.com.au/food/article/key-ingredients-malaysian/9e9j9tv64",
+  "https://www.greatbritishchefs.com/features/essential-malaysian-store-cupboard-ingredients",
+  "https://www.belmond.com/stories/kirthanaa-naidu-malaysian-ingredients",
+  "https://says.com/my/lifestyle/recipes-for-malaysian-condiments-we-can-t-live-without",
+  "https://www.salon.com/2021/03/10/the-seven-pantry-essentials-in-my-malaysian-kitchen_partner/",
+  "https://goingplaces.malaysiaairlines.com/malaysian-marvels/",
+  "https://www.cathaypacific.com/cx/en_SG/inspiration/dining/top-10-dishes-in-singapore.html",
+  "https://www.tastingtable.com/693795/best-food-restaurants-singapore",
+  "https://www.roughguides.com/singapore/eating-drinking/",
+  "https://www.therakyatpost.com/taste/2022/01/12/14-top-foods-to-try-in-each-every-malaysian-state-part-1/",
+  "https://www.therakyatpost.com/taste/2022/01/15/14-different-foods-that-you-should-taste-in-each-malaysian-state-part-2/",
+  "https://www.tripzilla.com/malaysia-best-dishes/16082"
+ ],
+ "matches": {
+  "hainanese_chicken_rice": "hainanese_chicken_rice"
+ },
+ "notes": [
+  "Id: Shared dishes follow the home-cuisine rule. Rendang is listed here as rendang_malaysian and satay as satay_malaysian because both are most at home in Indonesia. Ikan bakar is ikan_bakar_malaysian because the bare id is used by the Indonesian list; nasi goreng kampung and pisang goreng use their own ids for the same reason.",
+  "Id: oyster_omelette_malaysian_singaporean is suffixed because oyster_omelette and oyster_omelet already exist for Taiwanese or Fujian. Wonton mee is wonton_mee because wonton_noodle_soup is the Cantonese id and the Malaysian dish is a dry egg noodle plate.",
+  "Id: hainanese_chicken_rice is Malaysian/Singaporean as instructed. Laksa uses the bare id laksa (curry laksa) with assam_laksa and sarawak_laksa as separate dishes; the Thai and Vietnamese helpers should not take the bare id.",
+  "Uncertain: Kaya toast is kept as core although the bread is bought and baked elsewhere; the dish itself is grilled toast with kaya and soft eggs made at home. Remove if the baking rule should apply to the bread.",
+  "Uncertain: Roti John, murtabak and roti canai are griddle breads and kept; curry puff, tau sar piah and kuih bakar types were left out as baked or fried-pastry borderline cases with no second source anyway.",
+  "Uncertain: Hokkien mee covers both the dark-soy KL stir-fry and the Singapore prawn-stock version; Penang prawn mee is listed separately.",
+  "Uncertain: Nyonya kuih is one entry for a whole family of steamed sweets; kuih lapis and ondeh-ondeh are also listed individually. Baked kuih (such as kuih bingka) are excluded.",
+  "Scope: Excluded as drinks: teh tarik, kopi, sirap bandung. Excluded as showpieces: babi guling and whole-animal roasts. Ais kacang and cendol are kept as thick desserts.",
+  "Scope: Brunei is on the map territory but no Bruneian-specific dish (ambuyat is shared with Sabah and Sarawak) was added.",
+  "Scope: Several Peranakan dishes (ayam buah keluak, babi pongteh, itek tim) are legendary rarity because of difficult ingredients. Itek tim, bak kwa, mee siam, kway chap, sup kambing, sup ekor, yusheng, curry puff, ayam penyet, bubur lambuk were left out because only Wikipedia or one source supported them within this pass.",
+  "Candidate: mee siam, lor mee, kway chap, yusheng, bak kwa, sup ekor, sup kambing, itek tim, bubur cha cha, pulut hitam, claypot chicken rice, cereal prawns, Hainanese curry rice, fried bee hoon, kangkung belacan, sayur lodeh, ayam masak merah, kari kambing.",
+  "Uncertain: Many sources are travel and listicle pages rather than culinary encyclopedias; where Wikipedia is one of two sources the dish has only one non-Wikipedia page that names it.",
+  "Uncertain: Pantry sources include dish-list pages that mention an ingredient as part of a typical paste or dish, not only dedicated pantry articles. Spices of the rempah family (star anise, cumin) are kept with thin support."
+ ]
+}

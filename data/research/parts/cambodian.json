@@ -1,0 +1,731 @@
+{
+ "region": "southeast_asia",
+ "cuisine": "cambodian",
+ "dishes": [
+  {
+   "id": "amok_trei",
+   "name": "Fish amok",
+   "native": "អាម៉ុកត្រី",
+   "roman": "amok trei",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "num_banh_chok",
+   "name": "Num banh chok (Khmer noodles)",
+   "native": "នំបញ្ចុក",
+   "roman": "num banhchok",
+   "tier": "core",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    5,
+    4
+   ]
+  },
+  {
+   "id": "kuy_teav",
+   "name": "Kuy teav",
+   "native": "គុយទាវ",
+   "roman": "kuyteav",
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "lok_lak",
+   "name": "Beef lok lak",
+   "native": "ឡុកឡាក់",
+   "roman": "lok lak",
+   "tier": "core",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    4
+   ]
+  },
+  {
+   "id": "bai_sach_chrouk",
+   "name": "Bai sach chrouk (grilled pork and rice)",
+   "native": "បាយសាច់ជ្រូក",
+   "roman": "bay sach chrouk",
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    4
+   ]
+  },
+  {
+   "id": "samlor_machu_kroeung",
+   "name": "Samlor machu kroeung (sour soup)",
+   "native": "សម្លម្ជូរគ្រឿង",
+   "roman": "samlor machu kroeung",
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    4
+   ]
+  },
+  {
+   "id": "samlor_kari",
+   "name": "Samlor kari (Khmer chicken curry)",
+   "native": "សម្លការី",
+   "roman": "samlor kari",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    5,
+    4
+   ]
+  },
+  {
+   "id": "lort_cha",
+   "name": "Lort cha (stir-fried short noodles)",
+   "native": "លតឆា",
+   "roman": "lort cha",
+   "tier": "core",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    6,
+    4
+   ]
+  },
+  {
+   "id": "num_pang",
+   "name": "Num pang (Khmer baguette sandwich)",
+   "native": "នំបុ័ង",
+   "roman": "num pang",
+   "tier": "core",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    4
+   ]
+  },
+  {
+   "id": "nhoam_svay",
+   "name": "Nhoam svay (green mango salad)",
+   "native": "ញាំស្វាយ",
+   "roman": "nhoam svay",
+   "tier": "core",
+   "category": "salad",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    4
+   ]
+  },
+  {
+   "id": "sach_ko_ang",
+   "name": "Sach ko ang (grilled beef skewers)",
+   "native": "សាច់គោអាំង",
+   "roman": "sach ko ang",
+   "tier": "core",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    5,
+    4
+   ]
+  },
+  {
+   "id": "samlor_prahal",
+   "name": "Samlor prahal",
+   "native": "សម្លប្រហើរ",
+   "roman": "samlor prahal",
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    6,
+    3
+   ]
+  },
+  {
+   "id": "samlor_korko",
+   "name": "Samlor korko (Khmer mixed vegetable stew)",
+   "native": "សម្លកកូរ",
+   "roman": "samlor kakou",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "prahok_ktis",
+   "name": "Prahok ktis (pork and prahok dip)",
+   "native": "ប្រហុកខ្ទិះ",
+   "roman": "prahok ktis",
+   "tier": "extended",
+   "category": "side",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    5,
+    4
+   ]
+  },
+  {
+   "id": "kampot_pepper_crab",
+   "name": "Kampot pepper crab",
+   "native": "ក្តាមឆាម្រេចកំពត",
+   "roman": "kdam chha mrech Kampot",
+   "tier": "extended",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    5
+   ]
+  },
+  {
+   "id": "bai_chha",
+   "name": "Bai chha (Khmer fried rice)",
+   "native": "បាយឆា",
+   "roman": "bay chha",
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    4
+   ]
+  },
+  {
+   "id": "babor",
+   "name": "Babor (Khmer rice porridge)",
+   "native": "បបរ",
+   "roman": "bobor",
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "phlea_sach_ko",
+   "name": "Phlea sach ko (lime-cured beef salad)",
+   "native": "ភ្លាសាច់គោ",
+   "roman": "phlea sach ko",
+   "tier": "extended",
+   "category": "salad",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    4
+   ]
+  },
+  {
+   "id": "bok_lahong",
+   "name": "Bok l'hong (green papaya salad)",
+   "native": "បុកល្ហុង",
+   "roman": "bok lahong",
+   "tier": "extended",
+   "category": "salad",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "yao_hon",
+   "name": "Yao hon (Khmer hot pot)",
+   "native": "យ៉ៅហន",
+   "roman": "yao hon",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    4
+   ]
+  },
+  {
+   "id": "khor_sach_chrouk",
+   "name": "Khor sach chrouk (braised pork and eggs)",
+   "native": "ខសាច់ជ្រូក",
+   "roman": "kho sach chrouk",
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "chha_kreung_sach_ko",
+   "name": "Chha kroeung sach ko (lemongrass beef stir-fry)",
+   "native": "ឆាគ្រឿងសាច់គោ",
+   "roman": "chha kroeung sach ko",
+   "tier": "extended",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "mee_katang",
+   "name": "Mee katang",
+   "native": "មីកាតាំង",
+   "roman": "mi katang",
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "ngam_nguv",
+   "name": "Ngam nguv (pickled lime soup)",
+   "native": "ង៉ាំង៉ូវ",
+   "roman": "ngam ngov",
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "num_banh_chao",
+   "name": "Num banh chao (Khmer crepe)",
+   "native": "នំបាញ់ឆែវ",
+   "roman": "num banh chao",
+   "tier": "extended",
+   "category": "street",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "num_ansom",
+   "name": "Num ansom (banana-leaf sticky rice cake)",
+   "native": "នំអន្សម",
+   "roman": "num ansom",
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    4
+   ]
+  },
+  {
+   "id": "chek_chien",
+   "name": "Chek chien (fried banana)",
+   "native": "ចេកចៀន",
+   "roman": "chek chien",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    4
+   ]
+  },
+  {
+   "id": "kralan",
+   "name": "Kralan (sticky rice in bamboo)",
+   "native": "ក្រឡាន",
+   "roman": "kralan",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "sangkhya_lapov",
+   "name": "Sangkhya lapov (pumpkin custard)",
+   "native": "សង់ខ្យាល្ពៅ",
+   "roman": "sangkhya lapov",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    4
+   ]
+  }
+ ],
+ "pantry": [
+  {
+   "id": "prahok",
+   "name": "Prahok (fermented fish paste)",
+   "native": "ប្រហុក",
+   "type": "sauce",
+   "src": [
+    0,
+    1,
+    5,
+    4
+   ]
+  },
+  {
+   "id": "kroeung",
+   "name": "Kroeung (fresh herb paste)",
+   "native": "គ្រឿង",
+   "type": "paste",
+   "src": [
+    0,
+    1,
+    2,
+    6,
+    5
+   ]
+  },
+  {
+   "id": "fish_sauce",
+   "name": "Fish sauce",
+   "native": "ទឹកត្រី",
+   "type": "sauce",
+   "src": [
+    0,
+    1,
+    2,
+    6,
+    4
+   ]
+  },
+  {
+   "id": "terasi",
+   "name": "Shrimp paste (kapi)",
+   "native": "កាពិ",
+   "type": "paste",
+   "src": [
+    0,
+    5,
+    4
+   ]
+  },
+  {
+   "id": "soy_sauce",
+   "name": "Soy sauce",
+   "native": "ទឹកស៊ីអ៊ីវ",
+   "type": "sauce",
+   "src": [
+    0,
+    1,
+    6,
+    4
+   ]
+  },
+  {
+   "id": "oyster_sauce",
+   "name": "Oyster sauce",
+   "native": "ទឹកអ៊ីវអយស្ទ័រ",
+   "type": "sauce",
+   "src": [
+    0,
+    1,
+    2,
+    4
+   ]
+  },
+  {
+   "id": "palm_sugar",
+   "name": "Palm sugar",
+   "native": "ស្ករត្នោត",
+   "type": "sweetener",
+   "src": [
+    0,
+    1,
+    6,
+    4
+   ]
+  },
+  {
+   "id": "black_pepper",
+   "name": "Kampot pepper",
+   "native": "ម្រេចកំពត",
+   "type": "spice",
+   "src": [
+    0,
+    1,
+    6,
+    3,
+    5
+   ]
+  },
+  {
+   "id": "lemongrass",
+   "name": "Lemongrass",
+   "native": "ស្លឹកគ្រៃ",
+   "type": "aromatic",
+   "src": [
+    0,
+    1,
+    2,
+    6,
+    3
+   ]
+  },
+  {
+   "id": "galangal",
+   "name": "Galangal",
+   "native": "រំដេង",
+   "type": "aromatic",
+   "src": [
+    0,
+    1,
+    6,
+    3,
+    5
+   ]
+  },
+  {
+   "id": "turmeric",
+   "name": "Turmeric (fresh)",
+   "native": "រមៀត",
+   "type": "spice",
+   "src": [
+    0,
+    1,
+    6,
+    3,
+    5
+   ]
+  },
+  {
+   "id": "makrut_lime",
+   "name": "Makrut lime leaf",
+   "native": "ស្លឹកក្រូចសើច",
+   "type": "herb",
+   "src": [
+    0,
+    1,
+    2,
+    6,
+    5
+   ]
+  },
+  {
+   "id": "ginger",
+   "name": "Ginger",
+   "native": "ខ្ញី",
+   "type": "aromatic",
+   "src": [
+    0,
+    6,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "birds_eye_chili",
+   "name": "Fresh chili",
+   "native": "ម្ទេស",
+   "type": "spice",
+   "src": [
+    1,
+    2,
+    6
+   ]
+  },
+  {
+   "id": "coconut_milk",
+   "name": "Coconut milk",
+   "native": "ខ្ទិះដូង",
+   "type": "fat",
+   "src": [
+    0,
+    1,
+    3,
+    5
+   ]
+  },
+  {
+   "id": "tamarind",
+   "name": "Tamarind",
+   "native": "អម្ពិល",
+   "type": "paste",
+   "src": [
+    0,
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "lime",
+   "name": "Lime",
+   "native": "ក្រូចឆ្មារ",
+   "type": "citrus",
+   "src": [
+    0,
+    1,
+    2,
+    6
+   ]
+  },
+  {
+   "id": "holy_basil",
+   "name": "Holy basil",
+   "native": "ជីរនាងវង",
+   "type": "herb",
+   "src": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "mint",
+   "name": "Mint",
+   "native": "ជីរវៀតណាម",
+   "type": "herb",
+   "src": [
+    0,
+    1,
+    6,
+    4
+   ]
+  },
+  {
+   "id": "cilantro",
+   "name": "Cilantro",
+   "native": "ជីវ៉ាន់ស៊ី",
+   "type": "herb",
+   "src": [
+    0,
+    1,
+    2,
+    3,
+    5
+   ]
+  },
+  {
+   "id": "culantro",
+   "name": "Culantro (sawtooth coriander)",
+   "native": "ជីអង្កោម",
+   "type": "herb",
+   "src": [
+    2,
+    4
+   ]
+  },
+  {
+   "id": "rice_paddy_herb",
+   "name": "Rice paddy herb (slok ngor)",
+   "native": "ស្លឹកងៅ",
+   "type": "herb",
+   "src": [
+    0,
+    1
+   ]
+  }
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Cambodian_cuisine",
+  "https://www.chowhound.com/1941107/cambodian-dishes-everyone-should-try-once",
+  "https://www.intrepidtravel.com/mt/cambodia/things-to-eat-cambodia",
+  "https://www.olivemagazine.com/travel/asia/love-cambodian-cuisine/",
+  "https://helloangkor.com/traditional-dishes-of-cambodian-cuisine/",
+  "https://grantourismotravels.com/cambodian-curry-paste-kroeung/",
+  "https://www.nationalgeographic.com/travel/article/culinary-guide-cambodia-ancient-recipes-street-food"
+ ],
+ "matches": {},
+ "notes": [
+  "Id: all Cambodian ids are bare. kuy_teav, lok_lak and amok_trei stay here as the home cuisine; Vietnamese hu tieu Nam Vang is a descendant and is not listed under Cambodian. num_pang is the Khmer baguette sandwich; the Vietnamese banh mi uses its own id.",
+  "Scope: num_pang is a sandwich on bought bread, so it is kept as street food and no bread is listed. Baked items (num pang pate rolls beyond the sandwich, num pav buns) and drinks (iced coffee, sugarcane juice) were left out.",
+  "Uncertain: kampot_pepper_crab, samlor_korko, yao_hon and sangkhya_lapov are rated by researcher judgement (festive, regional or labour-heavy). samlor_korko is called one of the national dishes by helloangkor, but only two publishers (Wikipedia and helloangkor) list it, so it could be rare.",
+  "Uncertain: many Cambodian entries (bok_lahong, khor_sach_chrouk, chha_kreung_sach_ko, mee_katang, ngam_nguv, num_banh_chao, kralan, samlor_korko) rest on Wikipedia plus helloangkor.com only. Wikipedia's list items are names in a navbox or short list, which supports existence but not prominence.",
+  "Uncertain: Khmer script for kampot_pepper_crab, num_pang, nhoam_svay, sach_ko_ang, samlor_prahal, khor_sach_chrouk, chha_kreung_sach_ko, prahok_ktis and all pantry names except those that Wikipedia or helloangkor printed was written by the researcher and should be checked. Scripts that helloangkor printed were copied from it.",
+  "Uncertain: black_pepper is used for Kampot pepper (protected-origin black pepper); terasi is reused for kapi shrimp paste and prahok stays separate; the Khmer names for holy basil, mint, cilantro, culantro and rice paddy herb were not printed by the sources and are unverified.",
+  "Candidate: samlor chap chai, kuy teav kat, num sakoo, num chang, num pia, naem chao, chhai yor, banh hoy, mee kiev, phak lav, chha trob (eggplant), nhoam krauch thlong (pomelo salad), num krouch, num pang chen, num poum and fried insects had one or two thin sources and were not added.",
+  "Candidate: star anise, cinnamon, cardamom and dried fish were named in Wikipedia, grantourismo and helloangkor but mostly as curry variants, so they were left out of the pantry.",
+  "Scope: the earlier pass's num_ansom was a dessert; here it is a snack because helloangkor lists savory and sweet versions."
+ ]
+}

@@ -1,0 +1,564 @@
+{
+ "region": "southeast_asia",
+ "cuisine": "lao",
+ "dishes": [
+  {
+   "id": "larb_lao",
+   "name": "Larb (Lao minced meat salad)",
+   "native": "ລາບ",
+   "roman": "laap",
+   "tier": "core",
+   "category": "salad",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "som_tam_lao",
+   "name": "Tam mak hoong (Lao green papaya salad)",
+   "native": "ຕຳໝາກຫຸ່ງ",
+   "roman": "tam mak hung",
+   "tier": "core",
+   "category": "salad",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "khao_niao",
+   "name": "Khao niao (sticky rice)",
+   "native": "ເຂົ້າໜຽວ",
+   "roman": "khao niao",
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "khao_piak_sen",
+   "name": "Khao piak sen",
+   "native": "ເຂົ້າປຽກເສັ້ນ",
+   "roman": "khao piak sen",
+   "tier": "core",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "or_lam",
+   "name": "Or lam (Luang Prabang stew)",
+   "native": "ເອາະຫຼາມ",
+   "roman": "or lam",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    4,
+    6
+   ]
+  },
+  {
+   "id": "sai_oua_lao",
+   "name": "Sai oua (Lao herb sausage)",
+   "native": "ໄສ້ອົວ",
+   "roman": "sai oua",
+   "tier": "core",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    4,
+    5,
+    7,
+    6
+   ]
+  },
+  {
+   "id": "mok_pa",
+   "name": "Mok pa (steamed fish in banana leaf)",
+   "native": "ໝົກປາ",
+   "roman": "mok pa",
+   "tier": "core",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    4,
+    5,
+    7
+   ]
+  },
+  {
+   "id": "jaew_bong",
+   "name": "Jaew bong (chili and buffalo skin dip)",
+   "native": "ແຈ່ວບອງ",
+   "roman": "jaeo bong",
+   "tier": "core",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "ping_gai",
+   "name": "Ping gai (grilled chicken)",
+   "native": "ປີ້ງໄກ່",
+   "roman": "ping kai",
+   "tier": "core",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    4,
+    7
+   ]
+  },
+  {
+   "id": "khao_poon",
+   "name": "Khao poon (Lao rice noodle soup)",
+   "native": "ເຂົ້າປຸ້ນ",
+   "roman": "khao pun",
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    4,
+    7
+   ]
+  },
+  {
+   "id": "keng_no_mai",
+   "name": "Keng no mai (bamboo shoot soup)",
+   "native": "ແກງໜໍ່ໄມ້",
+   "roman": "kaeng no mai",
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    8,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "nam_khao",
+   "name": "Nam khao (crispy rice salad)",
+   "native": "ແໜມເຂົ້າ",
+   "roman": "nam khao",
+   "tier": "extended",
+   "category": "salad",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    4,
+    5,
+    7
+   ]
+  },
+  {
+   "id": "khao_soi_lao",
+   "name": "Lao khao soi",
+   "native": "ເຂົ້າຊອຍ",
+   "roman": "khao soi",
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "ping_pa",
+   "name": "Ping pa (grilled fish)",
+   "native": "ປີ້ງປາ",
+   "roman": "ping pa",
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    4,
+    7
+   ]
+  },
+  {
+   "id": "jaew_mak_len",
+   "name": "Jaew mak len (roasted tomato dip)",
+   "native": "ແຈ່ວໝາກເລັ່ນ",
+   "roman": "jaeo mak len",
+   "tier": "extended",
+   "category": "side",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "khao_jee_pate",
+   "name": "Khao jee pate (Lao baguette sandwich)",
+   "native": "ເຂົ້າຈີ່ປາເຕ້",
+   "roman": "khao chi pate",
+   "tier": "extended",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    7
+   ]
+  },
+  {
+   "id": "som_moo",
+   "name": "Som moo (Lao fermented pork)",
+   "native": "ສົ້ມໝູ",
+   "roman": "som mu",
+   "tier": "extended",
+   "category": "side",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    4,
+    7
+   ]
+  },
+  {
+   "id": "sien_savanh",
+   "name": "Sien savanh (Lao beef jerky)",
+   "native": "ຊີ້ນສະຫວັນ",
+   "roman": "sin savan",
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "kaipen",
+   "name": "Kaipen (fried Mekong river weed)",
+   "native": "ໄຄແຜ່ນ",
+   "roman": "khai phen",
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "khao_nom_kok",
+   "name": "Khao nom kok (coconut cream cakes)",
+   "native": "ເຂົ້າໜົມຄົກ",
+   "roman": "khao nom khok",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    4,
+    7
+   ]
+  },
+  {
+   "id": "khao_lam",
+   "name": "Khao lam (sticky rice in bamboo)",
+   "native": "ເຂົ້າຫລາມ",
+   "roman": "khao lam",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "khao_tom_lao",
+   "name": "Khao tom (banana-leaf sticky rice parcel)",
+   "native": "ເຂົ້າຕົ້ມ",
+   "roman": "khao tom",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    2
+   ]
+  }
+ ],
+ "pantry": [
+  {
+   "id": "padaek",
+   "name": "Padaek (fermented fish sauce)",
+   "native": "ປາແດກ",
+   "type": "sauce",
+   "src": [
+    0,
+    1,
+    8,
+    5
+   ]
+  },
+  {
+   "id": "fish_sauce",
+   "name": "Fish sauce",
+   "native": "ນ້ຳປາ",
+   "type": "sauce",
+   "src": [
+    0,
+    1,
+    8,
+    4
+   ]
+  },
+  {
+   "id": "toasted_rice_powder",
+   "name": "Toasted rice powder",
+   "native": "ເຂົ້າຄົ່ວ",
+   "type": "other",
+   "src": [
+    2,
+    4,
+    6
+   ]
+  },
+  {
+   "id": "dried_buffalo_skin",
+   "name": "Dried buffalo skin",
+   "native": "ໜັງເຄັມ",
+   "type": "cured_meat",
+   "src": [
+    0,
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "sakhan",
+   "name": "Sakhan (Lao chili wood)",
+   "native": "ສະຄ້ານ",
+   "type": "spice",
+   "src": [
+    0,
+    1,
+    4
+   ]
+  },
+  {
+   "id": "birds_eye_chili",
+   "name": "Lao chili pepper",
+   "native": "ໝາກເຜັດ",
+   "type": "spice",
+   "src": [
+    0,
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "dried_chili",
+   "name": "Dried chilies",
+   "native": "ໝາກເຜັດແຫ້ງ",
+   "type": "spice",
+   "src": [
+    0,
+    1,
+    4
+   ]
+  },
+  {
+   "id": "lemongrass",
+   "name": "Lemongrass",
+   "native": "ຫົວສິງໄຄ",
+   "type": "aromatic",
+   "src": [
+    0,
+    1,
+    8,
+    3
+   ]
+  },
+  {
+   "id": "galangal",
+   "name": "Galangal",
+   "native": "ຂ່າ",
+   "type": "aromatic",
+   "src": [
+    0,
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "makrut_lime",
+   "name": "Makrut lime leaf",
+   "native": "ໝາກຂີ້ຫູດ",
+   "type": "herb",
+   "src": [
+    0,
+    8,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "lime",
+   "name": "Lime",
+   "native": "ໝາກນາວ",
+   "type": "citrus",
+   "src": [
+    0,
+    1,
+    8,
+    3
+   ]
+  },
+  {
+   "id": "lemon_basil",
+   "name": "Lao basil",
+   "native": "ຜັກອີ່ຕູ່",
+   "type": "herb",
+   "src": [
+    0,
+    1,
+    8
+   ]
+  },
+  {
+   "id": "mint",
+   "name": "Mint",
+   "native": "ໃບຫອມລາບ",
+   "type": "herb",
+   "src": [
+    0,
+    1,
+    8,
+    3
+   ]
+  },
+  {
+   "id": "cilantro",
+   "name": "Cilantro",
+   "native": "ຜັກຫອມປ້ອມ",
+   "type": "herb",
+   "src": [
+    0,
+    1,
+    8
+   ]
+  },
+  {
+   "id": "dill",
+   "name": "Dill",
+   "native": "ຜັກຊີລາວ",
+   "type": "herb",
+   "src": [
+    0,
+    1,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "yanang_leaf",
+   "name": "Yanang leaf extract",
+   "native": "ໃບຢານາງ",
+   "type": "herb",
+   "src": [
+    0,
+    8,
+    4
+   ]
+  }
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Lao_cuisine",
+  "https://migrationology.com/best-laos-food",
+  "https://www.sbs.com.au/food/article/about-lao-food/tew8owdqu",
+  "https://www.nationalgeographic.com/travel/article/culinary-guide-laos",
+  "https://www.fifteen.net/dishes/lao",
+  "https://ling-app.com/blog/traditional-lao-meals/",
+  "https://www.indietraveller.co/street-food-in-laos/",
+  "https://www.lacademie.com/lao-food-guide/",
+  "https://www.sbs.com.au/food/article/key-ingredients-lao/qw6j82j8o"
+ ],
+ "matches": {},
+ "notes": [
+  "Scope: the map gives Isan (northeast Thailand) to Lao. Larb, green papaya salad and sticky rice are shared by Laos and Isan; Lao is arguably the home of larb (Lao national dish) and of khao niao.",
+  "Id: larb_lao and som_tam_lao carry the suffix because the Thai helper owns the bare larb and som_tam ids. Reviewers who see Lao as the home of larb may want to swap which cuisine holds the bare id.",
+  "Id: khao_niao is bare (Lao home), khao_piak_sen is bare, khao_soi_lao and sai_oua_lao and khao_tom_lao carry the suffix because Thai or northern Thai versions use the same names (khao soi, sai ua, khao tom rice soup). khao_niao may collide if the Thai file also uses it; the earlier pass already used it for Lao.",
+  "Scope: khao_jee_pate is a sandwich on a bought baguette, so it is kept as street food with no bread listed. Lao lao and Beerlao (drinks) were left out; khao jee as grilled sticky rice on a stick (fifteen.net) was not added.",
+  "Uncertain: legendary was given to khao_poon, som_moo, sien_savanh and kaipen as long-prep or fermented deep cuts. These rest mostly on Wikipedia and fifteen.net, which are weaker sources.",
+  "Uncertain: fifteen.net, ling-app.com, lacademie.com and indietraveller.co are general travel or content sites, not Lao food specialists. No Lao-specific cookbook author page loaded (TasteAtlas, Saveur and Culture Trip are blocked or failed), so every dish rests on Wikipedia plus these pages.",
+  "Uncertain: Lao script for ping_gai, ping_pa, khao_nom_kok, khao_lam, jaew_mak_len, sien_savanh, som_moo, khao_poon, dill and dried chilies was composed by the researcher from word parts seen in sources or from memory and should be checked. Others come from Wikipedia and ling-app.com.",
+  "Candidate: tom_jeud (fifteen.net only), sin_dad (Lao barbecue hot pot, indietraveller only), soop_pak (migrationology only), khao_piak (congee), tam_mak_kluay and tam khao poon had one source each.",
+  "Candidate: Vietnamese mint (SBS only, two SBS pages), shrimp paste (kapi), tamarind and shallot were seen in Lao sources but not clearly flavor-defining or only in one publisher.",
+  "Uncertain: toasted_rice_powder is typed other because the pantry types have no good fit; it is a seasoning in larb and nam khao, not a staple starch."
+ ]
+}

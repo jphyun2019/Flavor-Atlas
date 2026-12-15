@@ -1,0 +1,1413 @@
+{
+ "region": "southeast_asia",
+ "cuisine": "filipino",
+ "dishes": [
+  {
+   "id": "adobo",
+   "name": "Chicken and pork adobo",
+   "native": "Adobo",
+   "roman": null,
+   "tier": "core",
+   "category": "braise",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "sinigang",
+   "name": "Sinigang",
+   "native": "Sinigang",
+   "roman": null,
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    4,
+    5,
+    7
+   ]
+  },
+  {
+   "id": "kare_kare",
+   "name": "Kare-kare",
+   "native": "Kare-kare",
+   "roman": null,
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "sisig",
+   "name": "Sisig",
+   "native": "Sisig",
+   "roman": null,
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "lechon_kawali",
+   "name": "Lechon kawali",
+   "native": "Lechon kawali",
+   "roman": null,
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    4,
+    8
+   ]
+  },
+  {
+   "id": "crispy_pata",
+   "name": "Crispy pata",
+   "native": "Crispy pata",
+   "roman": null,
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    4,
+    7,
+    8,
+    11
+   ]
+  },
+  {
+   "id": "lumpiang_shanghai",
+   "name": "Lumpiang Shanghai",
+   "native": "Lumpiang Shanghai",
+   "roman": null,
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "lumpiang_sariwa",
+   "name": "Lumpiang sariwa",
+   "native": "Lumpiang sariwa",
+   "roman": null,
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    8
+   ]
+  },
+  {
+   "id": "pancit_canton",
+   "name": "Pancit canton",
+   "native": "Pancit canton",
+   "roman": null,
+   "tier": "core",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "pancit_bihon",
+   "name": "Pancit bihon",
+   "native": "Pancit bihon",
+   "roman": null,
+   "tier": "core",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    4,
+    9,
+    11
+   ]
+  },
+  {
+   "id": "pancit_palabok",
+   "name": "Pancit palabok",
+   "native": "Pancit palabok",
+   "roman": null,
+   "tier": "core",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    4,
+    5,
+    8
+   ]
+  },
+  {
+   "id": "pancit_malabon",
+   "name": "Pancit Malabon",
+   "native": "Pancit Malabon",
+   "roman": null,
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    3,
+    28
+   ]
+  },
+  {
+   "id": "pancit_habhab",
+   "name": "Pancit habhab",
+   "native": "Pancit habhab",
+   "roman": null,
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    8,
+    25,
+    28
+   ]
+  },
+  {
+   "id": "bicol_express",
+   "name": "Bicol express",
+   "native": "Bicol express",
+   "roman": null,
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    4,
+    8,
+    9
+   ]
+  },
+  {
+   "id": "laing",
+   "name": "Laing",
+   "native": "Laing",
+   "roman": null,
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    4,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "dinuguan",
+   "name": "Dinuguan",
+   "native": "Dinuguan",
+   "roman": null,
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  {
+   "id": "kinilaw",
+   "name": "Kinilaw",
+   "native": "Kinilaw",
+   "roman": null,
+   "tier": "core",
+   "category": "salad",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    4,
+    5,
+    8
+   ]
+  },
+  {
+   "id": "tinola",
+   "name": "Tinola",
+   "native": "Tinola",
+   "roman": null,
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    4,
+    8,
+    9
+   ]
+  },
+  {
+   "id": "nilaga",
+   "name": "Nilagang baka",
+   "native": "Nilaga",
+   "roman": null,
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "bulalo",
+   "name": "Bulalo",
+   "native": "Bulalo",
+   "roman": null,
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    7,
+    8,
+    9,
+    11
+   ]
+  },
+  {
+   "id": "pinakbet",
+   "name": "Pinakbet",
+   "native": "Pinakbet",
+   "roman": null,
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    4,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "ginataang_gulay",
+   "name": "Ginataang gulay",
+   "native": "Ginataang gulay",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    11,
+    16,
+    17
+   ]
+  },
+  {
+   "id": "kaldereta",
+   "name": "Kaldereta",
+   "native": "Kaldereta",
+   "roman": null,
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    9,
+    11,
+    12
+   ]
+  },
+  {
+   "id": "mechado",
+   "name": "Mechado",
+   "native": "Mechado",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "afritada",
+   "name": "Afritada",
+   "native": "Afritada",
+   "roman": null,
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "menudo_filipino",
+   "name": "Menudo",
+   "native": "Menudo",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    9,
+    27
+   ]
+  },
+  {
+   "id": "pochero",
+   "name": "Pochero",
+   "native": "Pochero",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    20
+   ]
+  },
+  {
+   "id": "embutido",
+   "name": "Embutido",
+   "native": "Embutido",
+   "roman": null,
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    25
+   ]
+  },
+  {
+   "id": "tapsilog",
+   "name": "Tapsilog",
+   "native": "Tapsilog",
+   "roman": null,
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    4,
+    8,
+    10,
+    11
+   ]
+  },
+  {
+   "id": "tocino",
+   "name": "Tocino",
+   "native": "Tocino",
+   "roman": null,
+   "tier": "core",
+   "category": "braise",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    13,
+    28
+   ]
+  },
+  {
+   "id": "longganisa",
+   "name": "Longganisa",
+   "native": "Longganisa",
+   "roman": null,
+   "tier": "core",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    4,
+    10,
+    11,
+    13
+   ]
+  },
+  {
+   "id": "daing_na_bangus",
+   "name": "Daing na bangus",
+   "native": "Daing na bangus",
+   "roman": null,
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    8,
+    11,
+    13
+   ]
+  },
+  {
+   "id": "humba",
+   "name": "Humba",
+   "native": "Humba",
+   "roman": null,
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    26,
+    27
+   ]
+  },
+  {
+   "id": "paksiw_na_isda",
+   "name": "Paksiw",
+   "native": "Paksiw",
+   "roman": null,
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    9
+   ]
+  },
+  {
+   "id": "arroz_caldo",
+   "name": "Arroz caldo",
+   "native": "Arroz caldo",
+   "roman": null,
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    4,
+    8,
+    11
+   ]
+  },
+  {
+   "id": "lugaw",
+   "name": "Lugaw",
+   "native": "Lugaw",
+   "roman": null,
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    4,
+    20
+   ]
+  },
+  {
+   "id": "goto",
+   "name": "Goto",
+   "native": "Goto",
+   "roman": null,
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    20,
+    28
+   ]
+  },
+  {
+   "id": "champorado",
+   "name": "Champorado",
+   "native": "Champorado",
+   "roman": null,
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    4,
+    8,
+    21
+   ]
+  },
+  {
+   "id": "sinangag",
+   "name": "Sinangag",
+   "native": "Sinangag",
+   "roman": null,
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    4,
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "id": "batchoy",
+   "name": "La Paz batchoy",
+   "native": "Batchoy",
+   "roman": null,
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    11,
+    12,
+    25,
+    27
+   ]
+  },
+  {
+   "id": "mami",
+   "name": "Mami",
+   "native": "Mami",
+   "roman": null,
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    20
+   ]
+  },
+  {
+   "id": "siopao",
+   "name": "Siopao",
+   "native": "Siopao",
+   "roman": null,
+   "tier": "core",
+   "category": "dumpling",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    4,
+    9
+   ]
+  },
+  {
+   "id": "tokwa_t_baboy",
+   "name": "Tokwa't baboy",
+   "native": "Tokwa't baboy",
+   "roman": null,
+   "tier": "extended",
+   "category": "side",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    4,
+    20
+   ]
+  },
+  {
+   "id": "tortang_talong",
+   "name": "Tortang talong",
+   "native": "Tortang talong",
+   "roman": null,
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    4,
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "id": "okoy",
+   "name": "Okoy",
+   "native": "Okoy",
+   "roman": null,
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    4,
+    10,
+    18,
+    20
+   ]
+  },
+  {
+   "id": "chicharon",
+   "name": "Chicharon",
+   "native": "Chicharon",
+   "roman": null,
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    8,
+    9,
+    11,
+    12
+   ]
+  },
+  {
+   "id": "bagnet",
+   "name": "Bagnet",
+   "native": "Bagnet",
+   "roman": null,
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    8,
+    28
+   ]
+  },
+  {
+   "id": "pinapaitan",
+   "name": "Pinapaitan",
+   "native": "Pinapaitan",
+   "roman": null,
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "chicken_inasal",
+   "name": "Chicken inasal",
+   "native": "Inasal na manok",
+   "roman": null,
+   "tier": "core",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    7,
+    8,
+    10
+   ]
+  },
+  {
+   "id": "isaw",
+   "name": "Isaw",
+   "native": "Isaw",
+   "roman": null,
+   "tier": "extended",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    5,
+    9,
+    17,
+    18
+   ]
+  },
+  {
+   "id": "kwek_kwek",
+   "name": "Kwek-kwek",
+   "native": "Kwek-kwek",
+   "roman": null,
+   "tier": "extended",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    17,
+    18,
+    19,
+    20
+   ]
+  },
+  {
+   "id": "fish_ball",
+   "name": "Fish balls",
+   "native": "Fish ball",
+   "roman": null,
+   "tier": "extended",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    9,
+    17,
+    18,
+    19
+   ]
+  },
+  {
+   "id": "balut",
+   "name": "Balut",
+   "native": "Balut",
+   "roman": null,
+   "tier": "extended",
+   "category": "street",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    4,
+    5,
+    6,
+    8
+   ]
+  },
+  {
+   "id": "banana_cue",
+   "name": "Banana cue",
+   "native": "Banana cue",
+   "roman": null,
+   "tier": "extended",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    9,
+    17,
+    18,
+    19
+   ]
+  },
+  {
+   "id": "turon",
+   "name": "Turon",
+   "native": "Turon",
+   "roman": null,
+   "tier": "core",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    4,
+    8,
+    13,
+    17
+   ]
+  },
+  {
+   "id": "halo_halo",
+   "name": "Halo-halo",
+   "native": "Halo-halo",
+   "roman": null,
+   "tier": "core",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    4,
+    5,
+    6,
+    8
+   ]
+  },
+  {
+   "id": "leche_flan",
+   "name": "Leche flan",
+   "native": "Leche flan",
+   "roman": null,
+   "tier": "core",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    5,
+    8,
+    9
+   ]
+  },
+  {
+   "id": "puto",
+   "name": "Puto",
+   "native": "Puto",
+   "roman": null,
+   "tier": "core",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    7,
+    8,
+    11,
+    12
+   ]
+  },
+  {
+   "id": "kutsinta",
+   "name": "Kutsinta",
+   "native": "Kutsinta",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    11,
+    17,
+    22
+   ]
+  },
+  {
+   "id": "biko",
+   "name": "Biko",
+   "native": "Biko",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    4,
+    21,
+    22,
+    23
+   ]
+  },
+  {
+   "id": "suman",
+   "name": "Suman",
+   "native": "Suman",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    8,
+    22,
+    23,
+    25
+   ]
+  },
+  {
+   "id": "sapin_sapin",
+   "name": "Sapin-sapin",
+   "native": "Sapin-sapin",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    22,
+    23,
+    24,
+    28
+   ]
+  },
+  {
+   "id": "pichi_pichi",
+   "name": "Pichi-pichi",
+   "native": "Pichi-pichi",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    22,
+    24
+   ]
+  },
+  {
+   "id": "ube_halaya",
+   "name": "Ube halaya",
+   "native": "Ube halaya",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    4,
+    9,
+    12,
+    21
+   ]
+  },
+  {
+   "id": "maja_blanca",
+   "name": "Maja blanca",
+   "native": "Maja blanca",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    23,
+    24
+   ]
+  },
+  {
+   "id": "ginataang_bilo_bilo",
+   "name": "Ginataang bilo-bilo",
+   "native": "Ginataang bilo-bilo",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    16,
+    21,
+    22
+   ]
+  },
+  {
+   "id": "taho",
+   "name": "Taho",
+   "native": "Taho",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    8,
+    10,
+    16,
+    17
+   ]
+  },
+  {
+   "id": "mais_con_yelo",
+   "name": "Mais con yelo",
+   "native": "Mais con yelo",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    23
+   ]
+  },
+  {
+   "id": "buko_salad",
+   "name": "Buko salad",
+   "native": "Buko salad",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    22,
+    24
+   ]
+  },
+  {
+   "id": "maruya",
+   "name": "Maruya",
+   "native": "Maruya",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    20
+   ]
+  },
+  {
+   "id": "pinangat_na_isda",
+   "name": "Pinangat",
+   "native": "Pinangat",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "kansi",
+   "name": "Kansi",
+   "native": "Kansi",
+   "roman": null,
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    25,
+    27,
+    28
+   ]
+  },
+  {
+   "id": "lomi",
+   "name": "Lomi",
+   "native": "Lomi",
+   "roman": null,
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    25
+   ]
+  },
+  {
+   "id": "spaghetti_filipino",
+   "name": "Filipino spaghetti",
+   "native": "Filipino spaghetti",
+   "roman": null,
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    4,
+    9,
+    20
+   ]
+  },
+  {
+   "id": "arroz_a_la_cubana",
+   "name": "Arroz a la cubana",
+   "native": "Arroz a la cubana",
+   "roman": null,
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    20
+   ]
+  },
+  {
+   "id": "ginisang_munggo",
+   "name": "Ginisang munggo",
+   "native": "Ginisang munggo",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    9
+   ]
+  }
+ ],
+ "pantry": [
+  {
+   "id": "patis",
+   "name": "Fish sauce (patis)",
+   "native": "patis",
+   "type": "sauce",
+   "src": [
+    29,
+    30,
+    31,
+    32
+   ]
+  },
+  {
+   "id": "bagoong",
+   "name": "Shrimp paste (bagoong)",
+   "native": "bagoong",
+   "type": "paste",
+   "src": [
+    29,
+    30,
+    31,
+    32
+   ]
+  },
+  {
+   "id": "cane_vinegar",
+   "name": "Cane vinegar (sukang maasim)",
+   "native": "sukang tubo",
+   "type": "sauce",
+   "src": [
+    29,
+    30,
+    31,
+    32
+   ]
+  },
+  {
+   "id": "coconut_vinegar",
+   "name": "Coconut vinegar (sukang tuba)",
+   "native": "sukang tuba",
+   "type": "sauce",
+   "src": [
+    29,
+    31,
+    32,
+    35
+   ]
+  },
+  {
+   "id": "soy_sauce",
+   "name": "Soy sauce (toyo)",
+   "native": "toyo",
+   "type": "sauce",
+   "src": [
+    29,
+    31,
+    32,
+    33
+   ]
+  },
+  {
+   "id": "calamansi",
+   "name": "Calamansi",
+   "native": "kalamansi",
+   "type": "citrus",
+   "src": [
+    29,
+    30,
+    31,
+    32
+   ]
+  },
+  {
+   "id": "banana_ketchup",
+   "name": "Banana ketchup",
+   "native": "banana ketchup",
+   "type": "sauce",
+   "src": [
+    29,
+    31,
+    32,
+    33
+   ]
+  },
+  {
+   "id": "tamarind",
+   "name": "Tamarind (sampalok)",
+   "native": "sampalok",
+   "type": "paste",
+   "src": [
+    3,
+    32,
+    33,
+    35
+   ]
+  },
+  {
+   "id": "annatto",
+   "name": "Annatto (atsuete)",
+   "native": "atsuete",
+   "type": "spice",
+   "src": [
+    29,
+    32,
+    34,
+    35
+   ]
+  },
+  {
+   "id": "coconut_milk",
+   "name": "Coconut milk (gata)",
+   "native": "gata",
+   "type": "fat",
+   "src": [
+    3,
+    29,
+    30,
+    35
+   ]
+  },
+  {
+   "id": "bay_leaf",
+   "name": "Bay leaf (laurel)",
+   "native": "laurel",
+   "type": "herb",
+   "src": [
+    3,
+    32,
+    35,
+    36
+   ]
+  },
+  {
+   "id": "black_pepper",
+   "name": "Black peppercorns (paminta)",
+   "native": "paminta",
+   "type": "spice",
+   "src": [
+    4,
+    34,
+    35,
+    36
+   ]
+  },
+  {
+   "id": "ginger",
+   "name": "Ginger (luya)",
+   "native": "luya",
+   "type": "aromatic",
+   "src": [
+    29,
+    30,
+    31,
+    32
+   ]
+  },
+  {
+   "id": "birds_eye_chili",
+   "name": "Bird's eye chili (siling labuyo)",
+   "native": "siling labuyo",
+   "type": "spice",
+   "src": [
+    4,
+    29,
+    32
+   ]
+  },
+  {
+   "id": "peanuts",
+   "name": "Peanuts",
+   "native": "mani",
+   "type": "nut",
+   "src": [
+    3,
+    4,
+    29,
+    35
+   ]
+  },
+  {
+   "id": "lechon_sauce",
+   "name": "Lechon sauce (liver sauce)",
+   "native": "sarsa ng lechon",
+   "type": "sauce",
+   "src": [
+    3,
+    4,
+    29,
+    31
+   ]
+  }
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/List_of_Philippine_dishes",
+  "https://en.wikipedia.org/wiki/Philippine_cuisine",
+  "https://en.wikipedia.org/wiki/List_of_Philippine_desserts",
+  "https://www.panlasangpinoy.com/filipino-food/",
+  "https://www.tastingtable.com/1282299/popular-filipino-foods-have-try-least-once",
+  "https://www.thetakeout.com/2150997/classic-filipino-dishes-to-try/",
+  "https://www.foodrepublic.com/2016/05/26/filipino-food-primer-11-essential-dishes-and-ingredients/kare-kare-with-oxtail-at-raffles-manila-photo-by-jenny-adams-1",
+  "https://www.tatlerasia.com/dining/digest/hk-11-classic-pinoy-dishes-everyone-needs-to-try",
+  "https://amp.cnn.com/cnn/travel/article/50-delicious-philippines-dishes",
+  "https://www.chefspencil.com/15-most-popular-filipino-dishes/",
+  "https://www.afar.com/magazine/heres-everything-you-need-to-know-about-filipino-food",
+  "https://usa.inquirer.net/99787/the-best-filipino-food-to-try",
+  "https://blog.remitly.com/lifestyle-culture/popular-filipino-foods",
+  "https://thecanadianencyclopedia.ca/en/article/popular-filipino-dishes-in-canada",
+  "https://www.thenationalnews.com/lifestyle/food/three-classic-filipino-dishes-to-look-out-for-1.780536",
+  "https://www.westernunion.com/blog/en/traditional-filipino-dishes/",
+  "https://www.panlasangpinoy.com/filipino-street-food/",
+  "https://migrationology.com/filipino-street-food-philippines",
+  "https://www.tatlerasia.com/dining/food/ph-filipino-street-food-to-know-about",
+  "https://www.tripzilla.com/street-food-philippines-guide/14754",
+  "https://www.willflyforfood.net/filipino-food-guide-discovering-philippine-street-food/",
+  "https://www.hungryhuy.com/best-filipino-desserts/",
+  "https://willflyforfood.net/filipino-desserts",
+  "https://www.tatlerasia.com/dining/food/ph-best-filipino-desserts-you-need-to-try",
+  "https://panlasangpinoy.com/10-well-loved-filipino-desserts/",
+  "https://www.tatlerasia.com/dining/food/must-try-dishes-in-ph-provinces",
+  "https://www.sbs.com.au/food/article/breaking-down-filipino-cuisine-by-region-is-harder-than-youd-think/qfw9kjfba",
+  "https://philstar.com/lifestyle/2023/05/02/2258863/let-your-tastebuds-travel-must-try-regional-dishes",
+  "https://www.tatlerasia.com/dining/journeys/notable-food-regions-in-the-philippines",
+  "https://www.tastingtable.com/1385473/essential-filipino-ingredients-explained",
+  "https://www.splendidtable.org/story/chef-chad-valencia-s-filipino-pantry-essentials",
+  "https://www.tatlerasia.com/dining/digest/filipino-condiments-to-try",
+  "https://www.sbs.com.au/food/article/opening-the-door-on-my-filipino-pantry/sxu4w8fbc",
+  "https://altonbrown.com/the-filipino-pantry/",
+  "https://www.yahoo.com/entertainment/stock-filipino-pantry-154955614.html",
+  "https://blog.remitly.com/food/filipino-ingredient-swaps",
+  "https://www.thedailymeal.com/1331297/filipino-vinegar-you-need-pantry"
+ ],
+ "matches": {
+  "lugaw": "lugaw"
+ },
+ "notes": [
+  "Id: menudo_filipino is suffixed because menudo (the Mexican tripe soup) already exists. Escabeche, adobo and tapa dishes use Filipino-specific ids; adobo is bare because the Filipino dish is its home, with adobo_arequipeno already used by Peruvian.",
+  "Id: lechon_kawali, crispy_pata and bagnet are included as pan-fried or deep-fried pork cuts, not whole-pig lechon. Whole lechon, lechon manok on a spit and pit roasts were left out as showpieces.",
+  "Scope: Left out as baked: pandesal, ensaymada, bibingka (baked in clay oven), buko pie, cassava cake, puto bumbong is kept only under puto. Left out as drinks: sago at gulaman, buko juice, tuba, tapuy. Halo-halo, taho, champorado and mais con yelo are kept as thick desserts or porridge.",
+  "Uncertain: Leche flan is steamed in a llanera in many homes but baked in a water bath in others; kept as a custard dessert. Remove if the baking rule should exclude it.",
+  "Uncertain: Kakanin, pancit and ginataan are broad families; they are listed through common representatives (puto, kutsinta, biko, suman, sapin-sapin, pancit canton, bihon, palabok, Malabon, habhab, ginataang gulay) so each can be cooked as a distinct dish.",
+  "Uncertain: Siopao and siomai are Chinese-Filipino dishes now treated as Filipino street and snack food; siopao has two sources, siomai only Wikipedia.",
+  "Candidate: dinengdeng, bistek Tagalog, escabeche, beef pares, siomai, ensaladang talong, igado, palitaw, camote cue, adobong pusit, sinampalukang manok, salpicao, lechon paksiw had only Wikipedia or fewer than two sources in this pass.",
+  "Uncertain: Filipino sources used are mostly travel and food-media listicles plus Wikipedia lists; Kawaling Pinoy was not readable. Panlasang Pinoy pages are used where they list dishes.",
+  "Uncertain: Pantry rests on seven pantry pages (Tasting Table, Splendid Table, Tatler Asia, SBS, Alton Brown, Yahoo, Remitly, Daily Meal). Bagoong is kept as its own id rather than merged with terasi because a cook would not swap them in kare-kare or pinakbet."
+ ]
+}
