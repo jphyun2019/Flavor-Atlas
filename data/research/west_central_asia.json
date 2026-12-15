@@ -1,0 +1,3732 @@
+{
+ "region": "west_central_asia",
+ "cuisines": {
+  "turkish": {
+   "dishes": [
+    {
+     "id": "doner_kebab",
+     "name": "Döner kebab",
+     "native": "Döner kebap",
+     "roman": null,
+     "tier": "core",
+     "category": "street",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "iskender_kebab",
+     "name": "İskender kebab",
+     "native": "İskender kebap",
+     "roman": null,
+     "tier": "core",
+     "category": "grill",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      5
+     ]
+    },
+    {
+     "id": "adana_kebab",
+     "name": "Adana kebab",
+     "native": "Adana kebap",
+     "roman": null,
+     "tier": "core",
+     "category": "grill",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "kofte",
+     "name": "Köfte",
+     "native": "Köfte",
+     "roman": null,
+     "tier": "core",
+     "category": "grill",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "lahmacun",
+     "name": "Lahmacun",
+     "native": "Lahmacun",
+     "roman": null,
+     "tier": "core",
+     "category": "bread",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      2,
+      5
+     ]
+    },
+    {
+     "id": "mercimek_corbasi",
+     "name": "Mercimek çorbası (red lentil soup)",
+     "native": "Mercimek çorbası",
+     "roman": null,
+     "tier": "core",
+     "category": "soup",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      8
+     ]
+    },
+    {
+     "id": "dolma",
+     "name": "Dolma (yaprak sarma)",
+     "native": "Dolma / Yaprak sarması",
+     "roman": null,
+     "tier": "core",
+     "category": "other",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "baklava",
+     "name": "Baklava",
+     "native": "Baklava",
+     "roman": null,
+     "tier": "core",
+     "category": "dessert",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      5
+     ]
+    },
+    {
+     "id": "manti",
+     "name": "Mantı",
+     "native": "Mantı",
+     "roman": null,
+     "tier": "core",
+     "category": "dumpling",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      1,
+      2,
+      5
+     ]
+    },
+    {
+     "id": "pide",
+     "name": "Pide",
+     "native": "Pide",
+     "roman": null,
+     "tier": "extended",
+     "category": "bread",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      3,
+      5
+     ]
+    },
+    {
+     "id": "kunefe",
+     "name": "Künefe",
+     "native": "Künefe",
+     "roman": null,
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      5
+     ]
+    },
+    {
+     "id": "borek",
+     "name": "Börek",
+     "native": "Börek",
+     "roman": null,
+     "tier": "extended",
+     "category": "bread",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      2,
+      3,
+      5
+     ]
+    },
+    {
+     "id": "lokum",
+     "name": "Lokum (Turkish delight)",
+     "native": "Lokum",
+     "roman": null,
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      3,
+      5
+     ]
+    },
+    {
+     "id": "imam_bayildi",
+     "name": "İmam bayıldı",
+     "native": "İmam bayıldı",
+     "roman": null,
+     "tier": "extended",
+     "category": "braise",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "karniyarik",
+     "name": "Karnıyarık",
+     "native": "Karnıyarık",
+     "roman": null,
+     "tier": "extended",
+     "category": "braise",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "menemen",
+     "name": "Menemen",
+     "native": "Menemen",
+     "roman": null,
+     "tier": "extended",
+     "category": "other",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      1,
+      5
+     ]
+    },
+    {
+     "id": "sutlac",
+     "name": "Sütlaç (rice pudding)",
+     "native": "Sütlaç",
+     "roman": null,
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      3,
+      5
+     ]
+    },
+    {
+     "id": "ayran",
+     "name": "Ayran",
+     "native": "Ayran",
+     "roman": null,
+     "tier": "extended",
+     "category": "drink",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      3,
+      5,
+      7
+     ]
+    },
+    {
+     "id": "simit",
+     "name": "Simit",
+     "native": "Simit",
+     "roman": null,
+     "tier": "extended",
+     "category": "bread",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      1,
+      2,
+      3,
+      5
+     ]
+    },
+    {
+     "id": "hunkar_begendi",
+     "name": "Hünkâr beğendi",
+     "native": "Hünkâr beğendi",
+     "roman": null,
+     "tier": "extended",
+     "category": "stew",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      2,
+      6
+     ]
+    },
+    {
+     "id": "icli_kofte",
+     "name": "İçli köfte",
+     "native": "İçli köfte",
+     "roman": null,
+     "tier": "extended",
+     "category": "fried",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      2,
+      4
+     ]
+    },
+    {
+     "id": "cig_kofte",
+     "name": "Çiğ köfte",
+     "native": "Çiğ köfte",
+     "roman": null,
+     "tier": "extended",
+     "category": "snack",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      0,
+      1
+     ]
+    }
+   ],
+   "pantry": [
+    {
+     "id": "olive_oil",
+     "name": "Olive oil",
+     "native": "Zeytinyağı",
+     "type": "other",
+     "src": [
+      3,
+      8,
+      9,
+      4
+     ]
+    },
+    {
+     "id": "butter",
+     "name": "Butter",
+     "native": "Tereyağı",
+     "type": "dairy",
+     "src": [
+      4,
+      9
+     ]
+    },
+    {
+     "id": "yogurt",
+     "name": "Yogurt",
+     "native": "Yoğurt",
+     "type": "dairy",
+     "src": [
+      7,
+      3,
+      9,
+      4
+     ]
+    },
+    {
+     "id": "white_cheese",
+     "name": "Brined white cheese",
+     "native": "Beyaz peynir",
+     "type": "dairy",
+     "src": [
+      0,
+      4
+     ]
+    },
+    {
+     "id": "kaymak",
+     "name": "Kaymak (clotted cream)",
+     "native": "Kaymak",
+     "type": "dairy",
+     "src": [
+      3,
+      4
+     ]
+    },
+    {
+     "id": "bulgur",
+     "name": "Bulgur",
+     "native": "Bulgur",
+     "type": "grain",
+     "src": [
+      8,
+      9,
+      4
+     ]
+    },
+    {
+     "id": "red_lentil",
+     "name": "Red lentils",
+     "native": "Kırmızı mercimek",
+     "type": "grain",
+     "src": [
+      8,
+      9,
+      4
+     ]
+    },
+    {
+     "id": "medium_grain_rice",
+     "name": "Rice (baldo, osmancık)",
+     "native": "Pirinç",
+     "type": "grain",
+     "src": [
+      0,
+      4
+     ]
+    },
+    {
+     "id": "phyllo",
+     "name": "Yufka / phyllo",
+     "native": "Yufka",
+     "type": "grain",
+     "src": [
+      3,
+      4
+     ]
+    },
+    {
+     "id": "tomato_paste",
+     "name": "Tomato paste",
+     "native": "Domates salçası",
+     "type": "sauce",
+     "src": [
+      7,
+      8,
+      4
+     ]
+    },
+    {
+     "id": "red_pepper_paste",
+     "name": "Red pepper paste",
+     "native": "Biber salçası",
+     "type": "sauce",
+     "src": [
+      7,
+      8
+     ]
+    },
+    {
+     "id": "pomegranate_molasses",
+     "name": "Pomegranate molasses",
+     "native": "Nar ekşisi",
+     "type": "sauce",
+     "src": [
+      7,
+      8
+     ]
+    },
+    {
+     "id": "tahini",
+     "name": "Tahini",
+     "native": "Tahin",
+     "type": "sauce",
+     "src": [
+      8,
+      9,
+      4
+     ]
+    },
+    {
+     "id": "aleppo_pepper",
+     "name": "Pul biber (Aleppo-style pepper flakes)",
+     "native": "Pul biber",
+     "type": "spice",
+     "src": [
+      7,
+      8,
+      9,
+      4
+     ]
+    },
+    {
+     "id": "urfa_biber",
+     "name": "Urfa pepper (isot)",
+     "native": "Urfa biberi / İsot",
+     "type": "spice",
+     "src": [
+      9,
+      4
+     ]
+    },
+    {
+     "id": "sumac",
+     "name": "Sumac",
+     "native": "Sumak",
+     "type": "spice",
+     "src": [
+      7,
+      8,
+      9,
+      4
+     ]
+    },
+    {
+     "id": "cumin",
+     "name": "Cumin",
+     "native": "Kimyon",
+     "type": "spice",
+     "src": [
+      8,
+      9,
+      4
+     ]
+    },
+    {
+     "id": "black_pepper",
+     "name": "Black pepper",
+     "native": "Karabiber",
+     "type": "spice",
+     "src": [
+      9,
+      4
+     ]
+    },
+    {
+     "id": "paprika",
+     "name": "Sweet paprika",
+     "native": "Tatlı toz biber",
+     "type": "spice",
+     "src": [
+      9,
+      2
+     ]
+    },
+    {
+     "id": "allspice",
+     "name": "Allspice",
+     "native": "Yenibahar",
+     "type": "spice",
+     "src": [
+      9,
+      4
+     ]
+    },
+    {
+     "id": "cinnamon",
+     "name": "Cinnamon",
+     "native": "Tarçın",
+     "type": "spice",
+     "src": [
+      9,
+      4,
+      3
+     ]
+    },
+    {
+     "id": "nigella_seed",
+     "name": "Nigella seeds",
+     "native": "Çörek otu",
+     "type": "spice",
+     "src": [
+      7,
+      9,
+      4
+     ]
+    },
+    {
+     "id": "sesame_seed",
+     "name": "Sesame seeds",
+     "native": "Susam",
+     "type": "spice",
+     "src": [
+      3,
+      9,
+      4
+     ]
+    },
+    {
+     "id": "mint",
+     "name": "Dried mint",
+     "native": "Nane",
+     "type": "aromatic",
+     "src": [
+      8,
+      9,
+      4
+     ]
+    },
+    {
+     "id": "thyme",
+     "name": "Thyme (kekik)",
+     "native": "Kekik",
+     "type": "aromatic",
+     "src": [
+      9,
+      4
+     ]
+    },
+    {
+     "id": "parsley",
+     "name": "Flat-leaf parsley",
+     "native": "Maydanoz",
+     "type": "aromatic",
+     "src": [
+      9,
+      4
+     ]
+    },
+    {
+     "id": "dill",
+     "name": "Dill",
+     "native": "Dereotu",
+     "type": "aromatic",
+     "src": [
+      9,
+      4
+     ]
+    },
+    {
+     "id": "garlic",
+     "name": "Garlic",
+     "native": "Sarımsak",
+     "type": "aromatic",
+     "src": [
+      9,
+      4
+     ]
+    },
+    {
+     "id": "onion",
+     "name": "Onion",
+     "native": "Soğan",
+     "type": "produce",
+     "src": [
+      9,
+      4,
+      2
+     ]
+    },
+    {
+     "id": "tomato",
+     "name": "Tomato",
+     "native": "Domates",
+     "type": "produce",
+     "src": [
+      9,
+      4,
+      2
+     ]
+    },
+    {
+     "id": "eggplant",
+     "name": "Eggplant",
+     "native": "Patlıcan",
+     "type": "produce",
+     "src": [
+      9,
+      4,
+      0
+     ]
+    },
+    {
+     "id": "green_pepper",
+     "name": "Long green pepper (sivri biber)",
+     "native": "Sivri biber",
+     "type": "produce",
+     "src": [
+      4,
+      0
+     ]
+    },
+    {
+     "id": "chickpea",
+     "name": "Chickpeas",
+     "native": "Nohut",
+     "type": "grain",
+     "src": [
+      4,
+      0
+     ]
+    },
+    {
+     "id": "lemon",
+     "name": "Lemon",
+     "native": "Limon",
+     "type": "produce",
+     "src": [
+      9,
+      0
+     ]
+    },
+    {
+     "id": "lamb",
+     "name": "Lamb",
+     "native": "Kuzu eti",
+     "type": "protein",
+     "src": [
+      4,
+      9,
+      0
+     ]
+    },
+    {
+     "id": "beef",
+     "name": "Beef",
+     "native": "Dana eti",
+     "type": "protein",
+     "src": [
+      9,
+      0
+     ]
+    },
+    {
+     "id": "sucuk",
+     "name": "Sucuk",
+     "native": "Sucuk",
+     "type": "protein",
+     "src": [
+      7,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "pistachio",
+     "name": "Pistachio",
+     "native": "Antep fıstığı",
+     "type": "other",
+     "src": [
+      0,
+      4
+     ]
+    },
+    {
+     "id": "walnut",
+     "name": "Walnut",
+     "native": "Ceviz",
+     "type": "other",
+     "src": [
+      0,
+      4,
+      9
+     ]
+    },
+    {
+     "id": "black_tea",
+     "name": "Black tea",
+     "native": "Çay",
+     "type": "other",
+     "src": [
+      8,
+      3,
+      0
+     ]
+    }
+   ],
+   "sources": [
+    "https://www.roughguides.com/articles/an-a-z-of-turkish-cuisine/",
+    "https://www.chefspencil.com/top-12-most-popular-turkish-foods/",
+    "https://www.advantour.com/turkey/dishes.htm",
+    "https://goturkiye.com/gastronomy/turkish-cuisine",
+    "https://en.wikipedia.org/wiki/Turkish_cuisine",
+    "https://all.accor.com/a/en/limitless/thematics/food-drink/must-eat-turkish-food.html",
+    "https://www.roughguides.com/turkey/eating-drinking",
+    "https://www.sbs.com.au/food/article/key-ingredients-turkish/4p1nmkhyi",
+    "https://tggourmet.com/blogs/tg-gourmet/ultimate-turkish-pantry-staples",
+    "https://chasingthedonkey.com/turkish-spices-from-turkey/"
+   ],
+   "matches": {},
+   "notes": [
+    "Scope: Northern Cyprus is in the map territory but no Turkish Cypriot dishes were added; the list covers mainland Turkish cuisine.",
+    "Id: dolma is the home id for the stuffed vine leaf and vegetable family (yaprak sarması, biber dolması); other cuisines in this region suffix it.",
+    "Uncertain: mantı marked rare rather than common; it is core in Turkey but less known abroad than kebabs.",
+    "Uncertain: çiğ köfte marked legendary because the traditional raw meat version is laborious; the common street version today is meatless.",
+    "Candidate: kuru fasulye, balık ekmek, kokoreç, gözleme, şiş kebap, mücver, tarhana, cacık and Turkish coffee each had two or more sources but did not fit the 22.",
+    "Id: aleppo_pepper is used for pul biber (the same Aleppo-style flakes); red_pepper_paste for biber salçası; white_cheese for beyaz peynir (brined white cheese, not Greek feta); medium_grain_rice for baldo and osmancık pilaf rice.",
+    "Uncertain: sources 0 and 6 are both Rough Guides and are never used as the only pair for an entry."
+   ]
+  },
+  "georgian": {
+   "dishes": [
+    {
+     "id": "khachapuri",
+     "name": "Khachapuri",
+     "native": "ხაჭაპური",
+     "roman": "khachapuri",
+     "tier": "core",
+     "category": "bread",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "khinkali",
+     "name": "Khinkali",
+     "native": "ხინკალი",
+     "roman": "khinkali",
+     "tier": "core",
+     "category": "dumpling",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      3,
+      5
+     ]
+    },
+    {
+     "id": "pkhali",
+     "name": "Pkhali",
+     "native": "ფხალი",
+     "roman": "pkhali",
+     "tier": "core",
+     "category": "salad",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      3,
+      5
+     ]
+    },
+    {
+     "id": "lobio",
+     "name": "Lobio",
+     "native": "ლობიო",
+     "roman": "lobio",
+     "tier": "extended",
+     "category": "stew",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      3
+     ]
+    },
+    {
+     "id": "mtsvadi",
+     "name": "Mtsvadi",
+     "native": "მწვადი",
+     "roman": "mtsvadi",
+     "tier": "extended",
+     "category": "grill",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      3
+     ]
+    },
+    {
+     "id": "kharcho",
+     "name": "Kharcho",
+     "native": "ხარჩო",
+     "roman": "kharcho",
+     "tier": "extended",
+     "category": "soup",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      1,
+      3,
+      5
+     ]
+    },
+    {
+     "id": "churchkhela",
+     "name": "Churchkhela",
+     "native": "ჩურჩხელა",
+     "roman": "churchkhela",
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      1,
+      3
+     ]
+    },
+    {
+     "id": "satsivi",
+     "name": "Satsivi",
+     "native": "საცივი",
+     "roman": "satsivi",
+     "tier": "extended",
+     "category": "braise",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      0,
+      3,
+      4
+     ]
+    }
+   ],
+   "pantry": [
+    {
+     "id": "walnut",
+     "name": "Walnut",
+     "native": "ნიგოზი",
+     "type": "other",
+     "src": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "khmeli_suneli",
+     "name": "Khmeli suneli",
+     "native": "ხმელი სუნელი",
+     "type": "spice",
+     "src": [
+      1,
+      3
+     ]
+    },
+    {
+     "id": "blue_fenugreek",
+     "name": "Blue fenugreek (utskho suneli)",
+     "native": "უცხო სუნელი",
+     "type": "spice",
+     "src": [
+      2,
+      3,
+      5
+     ]
+    },
+    {
+     "id": "coriander_seed",
+     "name": "Coriander seed",
+     "native": "ქინძის თესლი",
+     "type": "spice",
+     "src": [
+      2,
+      3,
+      5
+     ]
+    },
+    {
+     "id": "marigold",
+     "name": "Dried marigold petals",
+     "native": "ყვითელი ყვავილი",
+     "type": "spice",
+     "src": [
+      2,
+      3,
+      5
+     ]
+    },
+    {
+     "id": "adjika",
+     "name": "Adjika",
+     "native": "აჯიკა",
+     "type": "sauce",
+     "src": [
+      1,
+      2,
+      3,
+      5
+     ]
+    },
+    {
+     "id": "tkemali",
+     "name": "Tkemali (sour plum sauce)",
+     "native": "ტყემალი",
+     "type": "sauce",
+     "src": [
+      1,
+      3
+     ]
+    },
+    {
+     "id": "garlic",
+     "name": "Garlic",
+     "native": "ნიორი",
+     "type": "aromatic",
+     "src": [
+      1,
+      2,
+      3,
+      5
+     ]
+    },
+    {
+     "id": "cilantro",
+     "name": "Cilantro",
+     "native": "ქინძი",
+     "type": "aromatic",
+     "src": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "tarragon",
+     "name": "Tarragon",
+     "native": "ტარხუნა",
+     "type": "aromatic",
+     "src": [
+      0,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "basil",
+     "name": "Basil (green and opal)",
+     "native": "რეჰანი",
+     "type": "aromatic",
+     "src": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": "parsley",
+     "name": "Parsley",
+     "native": "ოხრახუში",
+     "type": "aromatic",
+     "src": [
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "savory",
+     "name": "Summer savory",
+     "native": "ქონდარი",
+     "type": "aromatic",
+     "src": [
+      2,
+      4
+     ]
+    },
+    {
+     "id": "sulguni",
+     "name": "Georgian brined cheese (sulguni, imeruli)",
+     "native": "სულგუნი",
+     "type": "dairy",
+     "src": [
+      1,
+      3
+     ]
+    },
+    {
+     "id": "cornmeal",
+     "name": "Cornmeal",
+     "native": "სიმინდის ფქვილი",
+     "type": "grain",
+     "src": [
+      1,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "kidney_bean",
+     "name": "Red kidney beans",
+     "native": "ლობიო",
+     "type": "grain",
+     "src": [
+      0,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "pomegranate",
+     "name": "Pomegranate",
+     "native": "ბროწეული",
+     "type": "produce",
+     "src": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "eggplant",
+     "name": "Eggplant",
+     "native": "ბადრიჯანი",
+     "type": "produce",
+     "src": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "pork",
+     "name": "Pork",
+     "native": "ღორის ხორცი",
+     "type": "protein",
+     "src": [
+      1,
+      2,
+      4
+     ]
+    },
+    {
+     "id": "chicken",
+     "name": "Chicken",
+     "native": "ქათამი",
+     "type": "protein",
+     "src": [
+      0,
+      2,
+      4
+     ]
+    }
+   ],
+   "sources": [
+    "https://georgia.travel/top-eleven-georgian-food",
+    "https://www.thedailymeal.com/1199478/best-georgian-dishes-you-must-try",
+    "https://georgianrecipes.net/2013/07/28/spices-and-herbs-used-in-georgian-cuisine",
+    "https://en.wikipedia.org/wiki/Georgian_cuisine",
+    "https://georgia.travel/georgian-cuisine",
+    "https://www.nationalgeographic.com/travel/article/paid-content-six-must-try-dishes-georgia"
+   ],
+   "matches": {},
+   "notes": [
+    "Scope: Armenia is in the map territory but no Armenian dishes were added; candidates would be khorovats and harissa (Armenian porridge), not researched for sources.",
+    "Uncertain: satsivi marked legendary as a festive New Year dish with a laborious walnut sauce; it is widely known in Georgia.",
+    "Uncertain: no drink is listed; wine is the obvious Georgian drink but is not a cooked dish.",
+    "Candidate: chakapuli, shkmeruli, ajapsandali, mchadi, elarji, chikhirtma, kubdari and badrijani nigvzit all had two or more sources but did not fit 8.",
+    "Id: sulguni stands for Georgian brined cheeses in general (sulguni, imeruli). Sources 0 and 4 are both georgia.travel and are never the only pair.",
+    "Uncertain: the Daily Meal page describes the cheese only as salty Georgian cheese, so sulguni rests on Wikipedia for the specific name."
+   ]
+  },
+  "levantine": {
+   "dishes": [
+    {
+     "id": "hummus",
+     "name": "Hummus",
+     "native": "حمص",
+     "roman": "hummus",
+     "tier": "core",
+     "category": "side",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "falafel",
+     "name": "Falafel",
+     "native": "فلافل",
+     "roman": "falafel",
+     "tier": "core",
+     "category": "fried",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "tabbouleh",
+     "name": "Tabbouleh",
+     "native": "تبولة",
+     "roman": "tabbula",
+     "tier": "core",
+     "category": "salad",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      5
+     ]
+    },
+    {
+     "id": "shawarma",
+     "name": "Shawarma",
+     "native": "شاورما",
+     "roman": "shawarma",
+     "tier": "core",
+     "category": "street",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "kibbeh",
+     "name": "Kibbeh",
+     "native": "كبة",
+     "roman": "kubba",
+     "tier": "core",
+     "category": "fried",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      3,
+      5,
+      7
+     ]
+    },
+    {
+     "id": "fattoush",
+     "name": "Fattoush",
+     "native": "فتوش",
+     "roman": "fattush",
+     "tier": "core",
+     "category": "salad",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      7
+     ]
+    },
+    {
+     "id": "mansaf",
+     "name": "Mansaf",
+     "native": "منسف",
+     "roman": "mansaf",
+     "tier": "core",
+     "category": "rice",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "baba_ghanoush",
+     "name": "Baba ghanoush",
+     "native": "بابا غنوج",
+     "roman": "baba ghannuj",
+     "tier": "extended",
+     "category": "side",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      5
+     ]
+    },
+    {
+     "id": "manakish",
+     "name": "Manakish",
+     "native": "مناقيش",
+     "roman": "manaqish",
+     "tier": "extended",
+     "category": "bread",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      5
+     ]
+    },
+    {
+     "id": "knafeh_nabulsi",
+     "name": "Knafeh nabulsi",
+     "native": "كنافة نابلسية",
+     "roman": "kunafa nabulsiyya",
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      4,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "maqluba",
+     "name": "Maqluba",
+     "native": "مقلوبة",
+     "roman": "maqluba",
+     "tier": "extended",
+     "category": "rice",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "musakhan",
+     "name": "Musakhan",
+     "native": "مسخن",
+     "roman": "musakhkhan",
+     "tier": "extended",
+     "category": "bread",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      6
+     ]
+    },
+    {
+     "id": "muhammara",
+     "name": "Muhammara",
+     "native": "محمرة",
+     "roman": "muhammara",
+     "tier": "extended",
+     "category": "side",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      5,
+      7
+     ]
+    },
+    {
+     "id": "arak",
+     "name": "Arak",
+     "native": "عرق",
+     "roman": "araq",
+     "tier": "extended",
+     "category": "drink",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      7,
+      8
+     ]
+    },
+    {
+     "id": "masgouf",
+     "name": "Masgouf",
+     "native": "مسكوف",
+     "roman": "masguf",
+     "tier": "extended",
+     "category": "grill",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      4,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "maamoul",
+     "name": "Ma'amoul",
+     "native": "معمول",
+     "roman": "ma'mul",
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      0,
+      3
+     ]
+    }
+   ],
+   "pantry": [
+    {
+     "id": "olive_oil",
+     "name": "Olive oil",
+     "native": "زيت زيتون",
+     "type": "other",
+     "src": [
+      0,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "tahini",
+     "name": "Tahini",
+     "native": "طحينة",
+     "type": "sauce",
+     "src": [
+      0,
+      2,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "pomegranate_molasses",
+     "name": "Pomegranate molasses",
+     "native": "دبس رمان",
+     "type": "sauce",
+     "src": [
+      0,
+      3,
+      8
+     ]
+    },
+    {
+     "id": "za_atar",
+     "name": "Za'atar",
+     "native": "زعتر",
+     "type": "spice",
+     "src": [
+      0,
+      2,
+      3,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "sumac",
+     "name": "Sumac",
+     "native": "سماق",
+     "type": "spice",
+     "src": [
+      0,
+      2,
+      3,
+      8
+     ]
+    },
+    {
+     "id": "baharat",
+     "name": "Baharat (seven spice)",
+     "native": "بهارات",
+     "type": "spice",
+     "src": [
+      2,
+      3,
+      7
+     ]
+    },
+    {
+     "id": "allspice",
+     "name": "Allspice",
+     "native": "بهار حلو",
+     "type": "spice",
+     "src": [
+      0,
+      8
+     ]
+    },
+    {
+     "id": "cinnamon",
+     "name": "Cinnamon",
+     "native": "قرفة",
+     "type": "spice",
+     "src": [
+      0,
+      8
+     ]
+    },
+    {
+     "id": "cumin",
+     "name": "Cumin",
+     "native": "كمون",
+     "type": "spice",
+     "src": [
+      0,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "black_pepper",
+     "name": "Black pepper",
+     "native": "فلفل أسود",
+     "type": "spice",
+     "src": [
+      0,
+      8
+     ]
+    },
+    {
+     "id": "mint",
+     "name": "Mint (fresh and dried)",
+     "native": "نعناع",
+     "type": "aromatic",
+     "src": [
+      0,
+      8
+     ]
+    },
+    {
+     "id": "parsley",
+     "name": "Flat-leaf parsley",
+     "native": "بقدونس",
+     "type": "aromatic",
+     "src": [
+      0,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "garlic",
+     "name": "Garlic",
+     "native": "ثوم",
+     "type": "aromatic",
+     "src": [
+      0,
+      8
+     ]
+    },
+    {
+     "id": "lemon",
+     "name": "Lemon",
+     "native": "ليمون",
+     "type": "produce",
+     "src": [
+      0,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "eggplant",
+     "name": "Eggplant",
+     "native": "باذنجان",
+     "type": "produce",
+     "src": [
+      0,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "tomato",
+     "name": "Tomato",
+     "native": "بندورة",
+     "type": "produce",
+     "src": [
+      0,
+      7
+     ]
+    },
+    {
+     "id": "chickpea",
+     "name": "Chickpeas",
+     "native": "حمص حب",
+     "type": "grain",
+     "src": [
+      0,
+      2,
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "fava_bean",
+     "name": "Fava beans",
+     "native": "فول",
+     "type": "grain",
+     "src": [
+      0,
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "lentil",
+     "name": "Lentils",
+     "native": "عدس",
+     "type": "grain",
+     "src": [
+      0,
+      6,
+      8
+     ]
+    },
+    {
+     "id": "bulgur",
+     "name": "Bulgur",
+     "native": "برغل",
+     "type": "grain",
+     "src": [
+      0,
+      3,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "freekeh",
+     "name": "Freekeh",
+     "native": "فريكة",
+     "type": "grain",
+     "src": [
+      0,
+      3
+     ]
+    },
+    {
+     "id": "medium_grain_rice",
+     "name": "Rice",
+     "native": "رز",
+     "type": "grain",
+     "src": [
+      0,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "yogurt",
+     "name": "Yogurt",
+     "native": "لبن",
+     "type": "dairy",
+     "src": [
+      0,
+      2,
+      6
+     ]
+    },
+    {
+     "id": "labneh",
+     "name": "Labneh",
+     "native": "لبنة",
+     "type": "dairy",
+     "src": [
+      0,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "jameed",
+     "name": "Jameed (dried yogurt)",
+     "native": "جميد",
+     "type": "dairy",
+     "src": [
+      0,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "ghee",
+     "name": "Samneh (clarified butter)",
+     "native": "سمنة",
+     "type": "dairy",
+     "src": [
+      0,
+      6,
+      8
+     ]
+    },
+    {
+     "id": "lamb",
+     "name": "Lamb",
+     "native": "لحم غنم",
+     "type": "protein",
+     "src": [
+      0,
+      7
+     ]
+    },
+    {
+     "id": "pine_nut",
+     "name": "Pine nuts",
+     "native": "صنوبر",
+     "type": "other",
+     "src": [
+      2,
+      3,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "rosewater",
+     "name": "Rose water",
+     "native": "ماء ورد",
+     "type": "other",
+     "src": [
+      7,
+      8
+     ]
+    }
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Levantine_cuisine",
+    "https://gulfnews.com/food/mansaf-hummus-and-more-11-middle-east-dishes-we-love-to-eat-1.69301954",
+    "https://www.sbs.com.au/food/article/key-ingredients-lebanese/gmgucztxl",
+    "https://www.sbs.com.au/food/article/key-ingredients-syrian/xqprez9l3",
+    "https://en.wikivoyage.org/wiki/Middle_Eastern_cuisine",
+    "https://www.thetakeout.com/2100186/middle-eastern-foods-have-to-try-once/",
+    "https://edutravel.visitjordan.com/en/page/79/Food-and-Drinks",
+    "https://www.afar.com/magazine/best-food-and-drink-in-jordan",
+    "https://www.greenprophet.com/2013/10/60-must-have-pantry-items-for-a-middle-eastern-kitchen/",
+    "https://en.wikipedia.org/wiki/Iraqi_cuisine",
+    "https://www.middleeasteye.net/features/mad-masgouf-once-theyve-tried-it-they-cant-live-without-it"
+   ],
+   "matches": {},
+   "notes": [
+    "Scope: the list centres on Lebanon, Syria, Jordan and Palestine. Iraq is in the map territory; one Iraqi dish (masgouf, often called its national dish) was added. No Israel-specific dishes were added.",
+    "Id: knafeh_nabulsi is the Nablus cheese knafeh, kept separate from the Turkish kunefe entry; a reviewer may prefer to treat them as one dish.",
+    "Id: shawarma is listed here as its own dish; doner_kebab (Turkish) is its ancestor and is not duplicated.",
+    "Uncertain: mansaf is core (Jordan's national dish) but marked rare because it is little known outside the region.",
+    "Uncertain: arak is the only drink with two sources; it is an alcoholic anise spirit rather than a cooked dish.",
+    "Uncertain: rice grain type is not specified by sources; medium_grain_rice chosen because Levantine home cooks commonly use Egyptian or Calrose medium grain rice. A reviewer may prefer long_grain_rice.",
+    "Uncertain: masgouf sources 4 (Wikivoyage) and 9 (Wikipedia) are both Wikimedia projects; source 10 (Middle East Eye) supplies the independent second source.",
+    "Candidate: mujaddara, mulukhiyah, kousa mahshi, ful medames, labneh as a dish, kibbeh nayyeh, fatteh and sfiha were mentioned but not included. Aleppo pepper, akkawi cheese and khubz were pantry candidates with only one source.",
+    "Uncertain: sources 2 and 3 are both SBS and are never the only pair for an entry."
+   ]
+  },
+  "persian": {
+   "dishes": [
+    {
+     "id": "ghormeh_sabzi",
+     "name": "Ghormeh sabzi",
+     "native": "قورمه‌سبزی",
+     "roman": "ghormeh sabzi",
+     "tier": "core",
+     "category": "stew",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "fesenjan",
+     "name": "Fesenjan",
+     "native": "فسنجان",
+     "roman": "fesenjan",
+     "tier": "core",
+     "category": "stew",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "tahdig",
+     "name": "Tahdig",
+     "native": "ته‌دیگ",
+     "roman": "tahdig",
+     "tier": "core",
+     "category": "rice",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      6
+     ]
+    },
+    {
+     "id": "chelo_kabab",
+     "name": "Chelow kabab (koobideh)",
+     "native": "چلوکباب کوبیده",
+     "roman": "chelow kabab koobideh",
+     "tier": "core",
+     "category": "grill",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "zereshk_polo",
+     "name": "Zereshk polo",
+     "native": "زرشک‌پلو",
+     "roman": "zereshk polow",
+     "tier": "core",
+     "category": "rice",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "ash_reshteh",
+     "name": "Ash reshteh",
+     "native": "آش رشته",
+     "roman": "ash-e reshteh",
+     "tier": "core",
+     "category": "soup",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "khoresh_gheimeh",
+     "name": "Khoresh gheimeh",
+     "native": "خورش قیمه",
+     "roman": "khoresh-e gheymeh",
+     "tier": "extended",
+     "category": "stew",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "doogh",
+     "name": "Doogh",
+     "native": "دوغ",
+     "roman": "dugh",
+     "tier": "extended",
+     "category": "drink",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      4,
+      6
+     ]
+    },
+    {
+     "id": "baghali_polo",
+     "name": "Baghali polo",
+     "native": "باقالی‌پلو",
+     "roman": "baghali polow",
+     "tier": "extended",
+     "category": "rice",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "kuku_sabzi",
+     "name": "Kuku sabzi",
+     "native": "کوکو سبزی",
+     "roman": "kuku sabzi",
+     "tier": "extended",
+     "category": "other",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      1,
+      5
+     ]
+    },
+    {
+     "id": "tahchin",
+     "name": "Tahchin",
+     "native": "ته‌چین",
+     "roman": "tahchin",
+     "tier": "extended",
+     "category": "rice",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      1,
+      5
+     ]
+    },
+    {
+     "id": "abgoosht",
+     "name": "Abgoosht (dizi)",
+     "native": "آبگوشت",
+     "roman": "abgusht",
+     "tier": "extended",
+     "category": "stew",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      1,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "kashk_e_bademjan",
+     "name": "Kashk-e bademjan",
+     "native": "کشک بادمجان",
+     "roman": "kashk-e bademjan",
+     "tier": "extended",
+     "category": "side",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      1,
+      5
+     ]
+    },
+    {
+     "id": "faloodeh",
+     "name": "Faloodeh",
+     "native": "فالوده",
+     "roman": "faludeh",
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      4,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "halim",
+     "name": "Halim",
+     "native": "حلیم",
+     "roman": "halim",
+     "tier": "extended",
+     "category": "other",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      1,
+      6
+     ]
+    },
+    {
+     "id": "sholeh_zard",
+     "name": "Sholeh zard",
+     "native": "شله‌زرد",
+     "roman": "sholeh zard",
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      1,
+      6
+     ]
+    }
+   ],
+   "pantry": [
+    {
+     "id": "saffron",
+     "name": "Saffron",
+     "native": "زعفران",
+     "type": "spice",
+     "src": [
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "id": "dried_lime",
+     "name": "Dried lime (limu omani)",
+     "native": "لیمو عمانی",
+     "type": "spice",
+     "src": [
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "id": "advieh",
+     "name": "Advieh",
+     "native": "ادویه",
+     "type": "spice",
+     "src": [
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "turmeric",
+     "name": "Turmeric",
+     "native": "زردچوبه",
+     "type": "spice",
+     "src": [
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "sumac",
+     "name": "Sumac",
+     "native": "سماق",
+     "type": "spice",
+     "src": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": "golpar",
+     "name": "Golpar (Persian hogweed)",
+     "native": "گلپر",
+     "type": "spice",
+     "src": [
+      3,
+      4
+     ]
+    },
+    {
+     "id": "cinnamon",
+     "name": "Cinnamon",
+     "native": "دارچین",
+     "type": "spice",
+     "src": [
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "id": "cardamom",
+     "name": "Cardamom",
+     "native": "هل",
+     "type": "spice",
+     "src": [
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "id": "barberry",
+     "name": "Barberries",
+     "native": "زرشک",
+     "type": "produce",
+     "src": [
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "id": "pomegranate_molasses",
+     "name": "Pomegranate paste (rob-e anar)",
+     "native": "رب انار",
+     "type": "sauce",
+     "src": [
+      0,
+      3
+     ]
+    },
+    {
+     "id": "verjuice",
+     "name": "Verjuice",
+     "native": "آب غوره",
+     "type": "sauce",
+     "src": [
+      3,
+      4
+     ]
+    },
+    {
+     "id": "kashk",
+     "name": "Kashk",
+     "native": "کشک",
+     "type": "dairy",
+     "src": [
+      3,
+      4
+     ]
+    },
+    {
+     "id": "yogurt",
+     "name": "Yogurt",
+     "native": "ماست",
+     "type": "dairy",
+     "src": [
+      4,
+      6
+     ]
+    },
+    {
+     "id": "butter",
+     "name": "Butter",
+     "native": "کره",
+     "type": "dairy",
+     "src": [
+      4,
+      6
+     ]
+    },
+    {
+     "id": "rosewater",
+     "name": "Rose water",
+     "native": "گلاب",
+     "type": "other",
+     "src": [
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "id": "walnut",
+     "name": "Walnut",
+     "native": "گردو",
+     "type": "other",
+     "src": [
+      0,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "id": "pistachio",
+     "name": "Pistachio",
+     "native": "پسته",
+     "type": "other",
+     "src": [
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "id": "long_grain_rice",
+     "name": "Long grain rice",
+     "native": "برنج",
+     "type": "grain",
+     "src": [
+      1,
+      3,
+      6
+     ]
+    },
+    {
+     "id": "kidney_bean",
+     "name": "Red kidney beans",
+     "native": "لوبیا قرمز",
+     "type": "grain",
+     "src": [
+      3,
+      6
+     ]
+    },
+    {
+     "id": "fava_bean",
+     "name": "Fava beans",
+     "native": "باقالی",
+     "type": "grain",
+     "src": [
+      3,
+      6
+     ]
+    },
+    {
+     "id": "chickpea",
+     "name": "Chickpeas",
+     "native": "نخود",
+     "type": "grain",
+     "src": [
+      3,
+      6
+     ]
+    },
+    {
+     "id": "fenugreek_leaf",
+     "name": "Fenugreek leaves",
+     "native": "شنبلیله",
+     "type": "aromatic",
+     "src": [
+      0,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "parsley",
+     "name": "Parsley",
+     "native": "جعفری",
+     "type": "aromatic",
+     "src": [
+      3,
+      4
+     ]
+    },
+    {
+     "id": "cilantro",
+     "name": "Cilantro",
+     "native": "گشنیز",
+     "type": "aromatic",
+     "src": [
+      3,
+      4
+     ]
+    },
+    {
+     "id": "dill",
+     "name": "Dill",
+     "native": "شوید",
+     "type": "aromatic",
+     "src": [
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "id": "mint",
+     "name": "Mint (dried)",
+     "native": "نعناع",
+     "type": "aromatic",
+     "src": [
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "id": "chive",
+     "name": "Chives (tareh)",
+     "native": "تره",
+     "type": "aromatic",
+     "src": [
+      3,
+      4
+     ]
+    },
+    {
+     "id": "onion",
+     "name": "Onion",
+     "native": "پیاز",
+     "type": "produce",
+     "src": [
+      1,
+      6
+     ]
+    },
+    {
+     "id": "lamb",
+     "name": "Lamb",
+     "native": "گوشت گوسفند",
+     "type": "protein",
+     "src": [
+      0,
+      6
+     ]
+    }
+   ],
+   "sources": [
+    "https://www.foodrepublic.com/2014/10/29/persian-food-primer-10-essential-iranian-dishes/",
+    "https://www.chefspencil.com/most-popular-persian-foods/",
+    "https://www.ckbk.com/blog/najmiehs-persian-pantry",
+    "https://thecaspianchef.com/2022/07/the-persian-pantry/",
+    "https://en.wikipedia.org/wiki/Iranian_cuisine",
+    "https://surfiran.com/mag/cats/iranian-food",
+    "https://www.saigatours.com/details/middle-east/iran/food-and-drink",
+    "https://www.chefspencil.com/irresistible-persian-desserts-sweets/"
+   ],
+   "matches": {},
+   "notes": [
+    "Scope: Azerbaijan is in the map territory but no Azerbaijani dishes were added; candidates would be shah plov and dushbara, not researched.",
+    "Id: chelo_kabab names the plate of rice with kabab koobideh; other kabab cuts (barg, joojeh) are not listed separately.",
+    "Uncertain: halim and sholeh zard marked legendary as long-cooked dishes tied to festivals and vows (nazri).",
+    "Uncertain: sources 1 and 7 are both Chef's Pencil and are never the only pair for an entry.",
+    "Candidate: sabzi polo, mirza ghasemi, khoresh bademjan, kalleh pacheh, jeweled rice, salad shirazi, mast-o-khiar, bastani sonnati, zoolbia bamieh and Persian tea had support but did not fit 16.",
+    "Uncertain: long_grain_rice chosen for Persian rice (Iranian domsiah or basmati abroad); a reviewer may prefer basmati_rice.",
+    "Candidate: ghee (roghan heyvani), yellow split peas, lentils and Seville orange had only one source in what was read."
+   ]
+  },
+  "central_asian": {
+   "dishes": [
+    {
+     "id": "plov",
+     "name": "Plov",
+     "native": "Palov / Osh",
+     "roman": null,
+     "tier": "core",
+     "category": "rice",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "manty",
+     "name": "Manty",
+     "native": "Manti",
+     "roman": null,
+     "tier": "core",
+     "category": "dumpling",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      2,
+      3,
+      7
+     ]
+    },
+    {
+     "id": "laghman_central_asian",
+     "name": "Lagman",
+     "native": "Lag'mon",
+     "roman": null,
+     "tier": "core",
+     "category": "noodle",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      2,
+      3,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "samsa",
+     "name": "Samsa",
+     "native": "Somsa",
+     "roman": null,
+     "tier": "core",
+     "category": "bread",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      7
+     ]
+    },
+    {
+     "id": "beshbarmak",
+     "name": "Beshbarmak",
+     "native": "Бешбармақ",
+     "roman": "beshbarmaq",
+     "tier": "core",
+     "category": "noodle",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "shashlik",
+     "name": "Shashlik",
+     "native": "Shashlik",
+     "roman": null,
+     "tier": "extended",
+     "category": "grill",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      7
+     ]
+    },
+    {
+     "id": "shurpa",
+     "name": "Shurpa",
+     "native": "Sho'rva",
+     "roman": null,
+     "tier": "extended",
+     "category": "soup",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "non",
+     "name": "Non (tandyr flatbread)",
+     "native": "Non",
+     "roman": null,
+     "tier": "extended",
+     "category": "bread",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      2,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "baursak",
+     "name": "Baursak",
+     "native": "Бауырсақ",
+     "roman": "bauyrsaq",
+     "tier": "extended",
+     "category": "fried",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "chak_chak",
+     "name": "Chak-chak",
+     "native": "Чак-чак",
+     "roman": "chak-chak",
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      1,
+      6
+     ]
+    },
+    {
+     "id": "kazy",
+     "name": "Kazy (horse sausage)",
+     "native": "Қазы",
+     "roman": "qazy",
+     "tier": "extended",
+     "category": "other",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      1,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "kumys",
+     "name": "Kumys",
+     "native": "Қымыз",
+     "roman": "qymyz",
+     "tier": "extended",
+     "category": "drink",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      4,
+      5,
+      6
+     ]
+    }
+   ],
+   "pantry": [
+    {
+     "id": "lamb",
+     "name": "Lamb and mutton",
+     "native": "Qo'y go'shti",
+     "type": "protein",
+     "src": [
+      3,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "beef",
+     "name": "Beef",
+     "native": "Mol go'shti",
+     "type": "protein",
+     "src": [
+      2,
+      3,
+      7
+     ]
+    },
+    {
+     "id": "horse_meat",
+     "name": "Horse meat",
+     "native": "Жылқы еті",
+     "type": "protein",
+     "src": [
+      3,
+      6
+     ]
+    },
+    {
+     "id": "lamb_tail_fat",
+     "name": "Lamb tail fat (dumba)",
+     "native": "Dumba",
+     "type": "other",
+     "src": [
+      0,
+      3,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "medium_grain_rice",
+     "name": "Plov rice (devzira and similar)",
+     "native": "Guruch",
+     "type": "grain",
+     "src": [
+      0,
+      3,
+      6
+     ]
+    },
+    {
+     "id": "wheat_flour",
+     "name": "Wheat flour",
+     "native": "Un",
+     "type": "grain",
+     "src": [
+      3,
+      6
+     ]
+    },
+    {
+     "id": "chickpea",
+     "name": "Chickpeas",
+     "native": "No'xat",
+     "type": "grain",
+     "src": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": "carrot",
+     "name": "Carrot (yellow and orange)",
+     "native": "Sabzi",
+     "type": "produce",
+     "src": [
+      0,
+      2,
+      3,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "onion",
+     "name": "Onion",
+     "native": "Piyoz",
+     "type": "produce",
+     "src": [
+      0,
+      2,
+      3,
+      7
+     ]
+    },
+    {
+     "id": "garlic",
+     "name": "Garlic",
+     "native": "Sarimsoq",
+     "type": "aromatic",
+     "src": [
+      2,
+      3,
+      7
+     ]
+    },
+    {
+     "id": "tomato",
+     "name": "Tomato",
+     "native": "Pomidor",
+     "type": "produce",
+     "src": [
+      0,
+      3,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "bell_pepper",
+     "name": "Bell pepper",
+     "native": "Bulg'or qalampiri",
+     "type": "produce",
+     "src": [
+      0,
+      3,
+      7
+     ]
+    },
+    {
+     "id": "pumpkin",
+     "name": "Pumpkin",
+     "native": "Qovoq",
+     "type": "produce",
+     "src": [
+      0,
+      2,
+      3,
+      7
+     ]
+    },
+    {
+     "id": "potato",
+     "name": "Potato",
+     "native": "Kartoshka",
+     "type": "produce",
+     "src": [
+      0,
+      2,
+      3,
+      7
+     ]
+    },
+    {
+     "id": "raisin",
+     "name": "Raisins",
+     "native": "Mayiz",
+     "type": "produce",
+     "src": [
+      3,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "cumin",
+     "name": "Cumin (zira)",
+     "native": "Zira",
+     "type": "spice",
+     "src": [
+      0,
+      2,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "black_pepper",
+     "name": "Black pepper",
+     "native": "Qora murch",
+     "type": "spice",
+     "src": [
+      0,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "sesame_seed",
+     "name": "Sesame seeds",
+     "native": "Kunjut",
+     "type": "spice",
+     "src": [
+      2,
+      3,
+      6
+     ]
+    },
+    {
+     "id": "cilantro",
+     "name": "Cilantro",
+     "native": "Kashnich",
+     "type": "aromatic",
+     "src": [
+      6,
+      7
+     ]
+    },
+    {
+     "id": "dill",
+     "name": "Dill",
+     "native": "Ukrop",
+     "type": "aromatic",
+     "src": [
+      6,
+      7
+     ]
+    },
+    {
+     "id": "qurut",
+     "name": "Qurut (dried salted yogurt balls)",
+     "native": "Құрт",
+     "type": "dairy",
+     "src": [
+      1,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "kaymak",
+     "name": "Kaymak (clotted cream)",
+     "native": "Qaymoq",
+     "type": "dairy",
+     "src": [
+      0,
+      3,
+      5
+     ]
+    },
+    {
+     "id": "sour_cream",
+     "name": "Sour cream",
+     "native": "Smetana",
+     "type": "dairy",
+     "src": [
+      2,
+      7
+     ]
+    }
+   ],
+   "sources": [
+    "https://gov.uz/en/pages/national_foods",
+    "https://www.chefspencil.com/central-asian-foods/",
+    "https://olivemagazine.com/travel/asia/cook-like-a-local-central-asia",
+    "https://www.advantour.com/us/uzbekistan/dishes.htm",
+    "https://www.advantour.com/kazakhstan/dishes.htm",
+    "https://nomadparadise.com/kazakh-food",
+    "https://en.wikipedia.org/wiki/Central_Asian_cuisine",
+    "https://www.willflyforfood.net/uzbek-food/"
+   ],
+   "matches": {},
+   "notes": [
+    "Id: plov is the home id for the pilaf family; other cuisines use their own local names.",
+    "Id: laghman_central_asian follows the brief (home is Xinjiang).",
+    "Id: manty is the large steamed Central Asian dumpling, kept apart from Turkish manti (tiny boiled dumplings with yogurt). A reviewer may decide which one owns the bare id.",
+    "Scope: native names use Uzbek Latin for Uzbek-centred dishes and Kazakh Cyrillic for Kazakh dishes; the list spans Uzbekistan and Kazakhstan most, with Kyrgyz, Tajik and Turkmen versions of the same dishes.",
+    "Uncertain: chak-chak is originally Tatar and Bashkir; Chef's Pencil calls it a signature dessert of the region and Wikipedia lists it, so it is included as the dessert.",
+    "Uncertain: kazy and kumys marked legendary (horse sausage and fermented mare's milk are hard to make outside the steppe).",
+    "Uncertain: sources 3 and 4 are both Advantour and are never the only pair for an entry.",
+    "Candidate: chuchvara, naryn, mastava, kuurdak, dimlama, kazan kabob, sumalak, halva and green tea had support but did not fit 12.",
+    "Uncertain: medium_grain_rice is used for plov rice (devzira is a medium grain variety); sources only say rice."
+   ]
+  },
+  "afghan": {
+   "dishes": [
+    {
+     "id": "kabuli_pulao",
+     "name": "Kabuli pulao",
+     "native": "کابلی پلو",
+     "roman": "kabuli palaw",
+     "tier": "core",
+     "category": "rice",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "mantu",
+     "name": "Mantu",
+     "native": "منتو",
+     "roman": "mantu",
+     "tier": "core",
+     "category": "dumpling",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "aushak",
+     "name": "Aushak",
+     "native": "آشک",
+     "roman": "aushak",
+     "tier": "core",
+     "category": "dumpling",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "qormah",
+     "name": "Qorma",
+     "native": "قورمه",
+     "roman": "qorma",
+     "tier": "core",
+     "category": "stew",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "bolani",
+     "name": "Bolani",
+     "native": "بولانی",
+     "roman": "bolani",
+     "tier": "core",
+     "category": "bread",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": "afghan_kabab",
+     "name": "Afghan lamb kabab",
+     "native": "کباب",
+     "roman": "kabab",
+     "tier": "extended",
+     "category": "grill",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "aush",
+     "name": "Aush",
+     "native": "آش",
+     "roman": "aush",
+     "tier": "extended",
+     "category": "noodle",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": "shomleh",
+     "name": "Shomleh (doogh)",
+     "native": "شلومبه / دوغ",
+     "roman": "shlombeh / dugh",
+     "tier": "extended",
+     "category": "drink",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "sheer_khurma",
+     "name": "Sheer khurma",
+     "native": "شیر خرما",
+     "roman": "shir khurma",
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": "gosh_e_fil",
+     "name": "Gosh-e fil",
+     "native": "گوش فیل",
+     "roman": "gosh-e fil",
+     "tier": "extended",
+     "category": "fried",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": "haft_mewa",
+     "name": "Haft mewa",
+     "native": "هفت میوه",
+     "roman": "haft mewa",
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "sheer_chai",
+     "name": "Sheer chai",
+     "native": "شیر چای",
+     "roman": "shir chay",
+     "tier": "extended",
+     "category": "drink",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      0,
+      3
+     ]
+    }
+   ],
+   "pantry": [
+    {
+     "id": "basmati_rice",
+     "name": "Basmati rice (sella and aged)",
+     "native": "برنج",
+     "type": "grain",
+     "src": [
+      1,
+      4
+     ]
+    },
+    {
+     "id": "yogurt",
+     "name": "Yogurt (mast) and strained yogurt (chakah)",
+     "native": "ماست",
+     "type": "dairy",
+     "src": [
+      0,
+      1,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "qurut",
+     "name": "Qurut (dried yogurt)",
+     "native": "قروت",
+     "type": "dairy",
+     "src": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "lamb",
+     "name": "Lamb and mutton",
+     "native": "گوشت گوسفند",
+     "type": "protein",
+     "src": [
+      0,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "lamb_tail_fat",
+     "name": "Mutton fat",
+     "native": "چربی دنبه",
+     "type": "other",
+     "src": [
+      0,
+      2
+     ]
+    },
+    {
+     "id": "raisin",
+     "name": "Raisins",
+     "native": "کشمش",
+     "type": "produce",
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "carrot",
+     "name": "Carrot",
+     "native": "زردک",
+     "type": "produce",
+     "src": [
+      0,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "onion",
+     "name": "Onion",
+     "native": "پیاز",
+     "type": "produce",
+     "src": [
+      0,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "tomato",
+     "name": "Tomato",
+     "native": "بادنجان رومی",
+     "type": "produce",
+     "src": [
+      0,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "garlic",
+     "name": "Garlic",
+     "native": "سیر",
+     "type": "aromatic",
+     "src": [
+      0,
+      2,
+      4
+     ]
+    },
+    {
+     "id": "cilantro",
+     "name": "Cilantro (Afghan parsley)",
+     "native": "گشنیز",
+     "type": "aromatic",
+     "src": [
+      0,
+      1,
+      2,
+      4
+     ]
+    },
+    {
+     "id": "mint",
+     "name": "Dried mint",
+     "native": "نعناع",
+     "type": "aromatic",
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "chive",
+     "name": "Gandana (leek-like chive)",
+     "native": "گندنه",
+     "type": "aromatic",
+     "src": [
+      0,
+      1,
+      3
+     ]
+    },
+    {
+     "id": "cardamom",
+     "name": "Cardamom",
+     "native": "هیل",
+     "type": "spice",
+     "src": [
+      0,
+      3
+     ]
+    },
+    {
+     "id": "black_pepper",
+     "name": "Black pepper",
+     "native": "مرچ سیاه",
+     "type": "spice",
+     "src": [
+      0,
+      3
+     ]
+    },
+    {
+     "id": "saffron",
+     "name": "Saffron",
+     "native": "زعفران",
+     "type": "spice",
+     "src": [
+      0,
+      3
+     ]
+    },
+    {
+     "id": "chili_powder",
+     "name": "Red chili powder",
+     "native": "مرچ سرخ",
+     "type": "spice",
+     "src": [
+      0,
+      2
+     ]
+    },
+    {
+     "id": "chickpea",
+     "name": "Chickpeas",
+     "native": "نخود",
+     "type": "grain",
+     "src": [
+      0,
+      2
+     ]
+    },
+    {
+     "id": "kidney_bean",
+     "name": "Red kidney beans",
+     "native": "لوبیا",
+     "type": "grain",
+     "src": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": "pistachio",
+     "name": "Pistachio",
+     "native": "پسته",
+     "type": "other",
+     "src": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "almond",
+     "name": "Almond",
+     "native": "بادام",
+     "type": "other",
+     "src": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "walnut",
+     "name": "Walnut",
+     "native": "چارمغز",
+     "type": "other",
+     "src": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "rosewater",
+     "name": "Rose water",
+     "native": "گلاب",
+     "type": "other",
+     "src": [
+      0,
+      4
+     ]
+    }
+   ],
+   "sources": [
+    "https://www.sbs.com.au/food/article/about-afghan-food/4wyesgpcw",
+    "https://www.sbs.com.au/food/article/key-ingredients-afghan/et3nhxv2h",
+    "https://www.chefspencil.com/most-popular-afghani-dishes/",
+    "https://en.wikipedia.org/wiki/Afghan_cuisine",
+    "https://worldtravelguide.net/guides/asia/afghanistan/food-and-drink"
+   ],
+   "matches": {},
+   "notes": [
+    "Id: kabuli_pulao uses the local name for the pilaf family (home id plov is Central Asian).",
+    "Id: qormah is the Afghan onion and tomato stew family, kept apart from South Asian korma; afghan_kabab is the generic Afghan lamb kabab.",
+    "Id: shomleh is the Afghan yogurt drink, the same family as Persian doogh (id doogh); a reviewer may merge them.",
+    "Id: chive is used for gandana, the same leek-like allium the Persian list calls tareh.",
+    "Uncertain: sheer chai marked legendary because the milk tea needs long aeration and is served on special occasions; haft mewa legendary as a Nowruz dish.",
+    "Uncertain: sources 0 and 1 are both SBS and are never the only pair for an entry. Basmati rice rests on SBS (which names basmati) and World Travel Guide (which only says rice).",
+    "Candidate: chapli kebab (home is arguably Peshawar, Pakistan), shir berenj, firni, borani banjan, mastawa, kofta and naan had support but did not fit 12."
+   ]
+  },
+  "arabian": {
+   "dishes": [
+    {
+     "id": "kabsa",
+     "name": "Kabsa (machboos)",
+     "native": "كبسة / مجبوس",
+     "roman": "kabsa / majbus",
+     "tier": "core",
+     "category": "rice",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      3,
+      4,
+      8
+     ]
+    },
+    {
+     "id": "mandi",
+     "name": "Mandi",
+     "native": "مندي",
+     "roman": "mandi",
+     "tier": "core",
+     "category": "rice",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      4,
+      5,
+      7
+     ]
+    },
+    {
+     "id": "harees",
+     "name": "Harees",
+     "native": "هريس",
+     "roman": "harees",
+     "tier": "core",
+     "category": "other",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      3,
+      5,
+      7
+     ]
+    },
+    {
+     "id": "luqaimat",
+     "name": "Luqaimat",
+     "native": "لقيمات",
+     "roman": "luqaymat",
+     "tier": "core",
+     "category": "dessert",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      3
+     ]
+    },
+    {
+     "id": "gahwa",
+     "name": "Arabic coffee (gahwa)",
+     "native": "قهوة عربية",
+     "roman": "qahwa arabiyya",
+     "tier": "core",
+     "category": "drink",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      2,
+      6
+     ]
+    },
+    {
+     "id": "mutabbaq",
+     "name": "Mutabbaq",
+     "native": "مطبق",
+     "roman": "mutabbaq",
+     "tier": "extended",
+     "category": "street",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "saltah",
+     "name": "Saltah",
+     "native": "سلتة",
+     "roman": "saltah",
+     "tier": "extended",
+     "category": "stew",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      5,
+      9
+     ]
+    },
+    {
+     "id": "jareesh",
+     "name": "Jareesh",
+     "native": "جريش",
+     "roman": "jarish",
+     "tier": "extended",
+     "category": "other",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      4,
+      6
+     ]
+    },
+    {
+     "id": "balaleet",
+     "name": "Balaleet",
+     "native": "بلاليط",
+     "roman": "balalit",
+     "tier": "extended",
+     "category": "other",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      7
+     ]
+    },
+    {
+     "id": "thareed",
+     "name": "Thareed",
+     "native": "ثريد",
+     "roman": "tharid",
+     "tier": "extended",
+     "category": "stew",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      3,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "haneeth",
+     "name": "Haneeth",
+     "native": "حنيذ",
+     "roman": "hanith",
+     "tier": "extended",
+     "category": "grill",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      4,
+      5,
+      9
+     ]
+    },
+    {
+     "id": "bint_al_sahn",
+     "name": "Bint al-sahn",
+     "native": "بنت الصحن",
+     "roman": "bint al-sahn",
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      5,
+      9
+     ]
+    }
+   ],
+   "pantry": [
+    {
+     "id": "basmati_rice",
+     "name": "Basmati rice",
+     "native": "رز بسمتي",
+     "type": "grain",
+     "src": [
+      3,
+      4
+     ]
+    },
+    {
+     "id": "cracked_wheat",
+     "name": "Cracked wheat (for harees and jareesh)",
+     "native": "جريش",
+     "type": "grain",
+     "src": [
+      1,
+      3,
+      6
+     ]
+    },
+    {
+     "id": "cardamom",
+     "name": "Cardamom",
+     "native": "هيل",
+     "type": "spice",
+     "src": [
+      0,
+      1,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "id": "saffron",
+     "name": "Saffron",
+     "native": "زعفران",
+     "type": "spice",
+     "src": [
+      0,
+      1,
+      4,
+      6
+     ]
+    },
+    {
+     "id": "dried_lime",
+     "name": "Dried lime (loomi)",
+     "native": "لومي",
+     "type": "spice",
+     "src": [
+      0,
+      1,
+      3,
+      6
+     ]
+    },
+    {
+     "id": "cinnamon",
+     "name": "Cinnamon",
+     "native": "دارسين",
+     "type": "spice",
+     "src": [
+      1,
+      3,
+      6
+     ]
+    },
+    {
+     "id": "clove",
+     "name": "Cloves",
+     "native": "قرنفل",
+     "type": "spice",
+     "src": [
+      3,
+      6
+     ]
+    },
+    {
+     "id": "cumin",
+     "name": "Cumin",
+     "native": "كمون",
+     "type": "spice",
+     "src": [
+      0,
+      3,
+      6
+     ]
+    },
+    {
+     "id": "black_pepper",
+     "name": "Black pepper",
+     "native": "فلفل أسود",
+     "type": "spice",
+     "src": [
+      4,
+      6
+     ]
+    },
+    {
+     "id": "turmeric",
+     "name": "Turmeric",
+     "native": "كركم",
+     "type": "spice",
+     "src": [
+      3,
+      9
+     ]
+    },
+    {
+     "id": "fenugreek_seed",
+     "name": "Fenugreek (hilbeh)",
+     "native": "حلبة",
+     "type": "spice",
+     "src": [
+      5,
+      9
+     ]
+    },
+    {
+     "id": "zhug",
+     "name": "Sahawiq (zhug)",
+     "native": "سحاوق",
+     "type": "sauce",
+     "src": [
+      5,
+      9
+     ]
+    },
+    {
+     "id": "ghee",
+     "name": "Ghee (samneh)",
+     "native": "سمن",
+     "type": "dairy",
+     "src": [
+      0,
+      3,
+      5,
+      6,
+      9
+     ]
+    },
+    {
+     "id": "yogurt",
+     "name": "Yogurt and laban",
+     "native": "لبن",
+     "type": "dairy",
+     "src": [
+      2,
+      4,
+      6
+     ]
+    },
+    {
+     "id": "date",
+     "name": "Dates",
+     "native": "تمر",
+     "type": "produce",
+     "src": [
+      1,
+      2,
+      6
+     ]
+    },
+    {
+     "id": "date_syrup",
+     "name": "Date syrup (dibs)",
+     "native": "دبس التمر",
+     "type": "sweetener",
+     "src": [
+      0,
+      1,
+      3
+     ]
+    },
+    {
+     "id": "honey",
+     "name": "Honey",
+     "native": "عسل",
+     "type": "sweetener",
+     "src": [
+      3,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "rosewater",
+     "name": "Rose water",
+     "native": "ماء ورد",
+     "type": "other",
+     "src": [
+      0,
+      3
+     ]
+    },
+    {
+     "id": "onion",
+     "name": "Onion",
+     "native": "بصل",
+     "type": "produce",
+     "src": [
+      2,
+      4,
+      6
+     ]
+    },
+    {
+     "id": "tomato",
+     "name": "Tomato",
+     "native": "طماطم",
+     "type": "produce",
+     "src": [
+      4,
+      6
+     ]
+    },
+    {
+     "id": "raisin",
+     "name": "Raisins",
+     "native": "زبيب",
+     "type": "produce",
+     "src": [
+      3,
+      4
+     ]
+    },
+    {
+     "id": "almond",
+     "name": "Almond",
+     "native": "لوز",
+     "type": "other",
+     "src": [
+      3,
+      6
+     ]
+    },
+    {
+     "id": "lamb",
+     "name": "Lamb and goat",
+     "native": "لحم غنم",
+     "type": "protein",
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "chicken",
+     "name": "Chicken",
+     "native": "دجاج",
+     "type": "protein",
+     "src": [
+      0,
+      1,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "fish",
+     "name": "Fish (kingfish)",
+     "native": "سمك",
+     "type": "protein",
+     "src": [
+      0,
+      1,
+      3
+     ]
+    }
+   ],
+   "sources": [
+    "https://www.thenationalnews.com/lifestyle/food/a-guide-to-emirati-cuisine-the-history-the-classic-dishes-and-the-restaurants-to-try-1.1120337",
+    "https://visitabudhabi.ae/en/things-to-do/culture/emirati-culture/food-and-coffee",
+    "https://en.wikipedia.org/wiki/Eastern_Arabian_cuisine",
+    "https://traveler.marriott.com/oman/top-omani-cuisine/",
+    "https://www.intrepidtravel.com/adventures/best-saudi-arabia-food/",
+    "https://www.chefspencil.com/most-popular-yemeni-foods/",
+    "https://en.wikipedia.org/wiki/Saudi_Arabian_cuisine",
+    "https://en.wikivoyage.org/wiki/Middle_Eastern_cuisine",
+    "https://gulfnews.com/food/mansaf-hummus-and-more-11-middle-east-dishes-we-love-to-eat-1.69301954",
+    "https://en.wikipedia.org/wiki/Yemeni_cuisine"
+   ],
+   "matches": {},
+   "notes": [
+    "Id: kabsa and machboos are treated as one dish (sources call them the same rice dish); a reviewer may split Saudi kabsa from Gulf machboos.",
+    "Scope: the list spans Saudi Arabia, the Gulf states, Oman and Yemen. Yemeni dishes (saltah, bint al-sahn, haneeth, mandi) are included because Yemen is fully part of this cuisine's map territory.",
+    "Uncertain: Saudi Arabia named jareesh its national dish in 2023, while most travel sources name kabsa. Both are listed; kabsa is core.",
+    "Uncertain: Arabic coffee is marked core because sources treat it as the centre of Gulf hospitality, though it is a drink.",
+    "Uncertain: sources 2, 6, 9 (Wikipedia) and 7 (Wikivoyage) are all Wikimedia and are never the only pair for an entry.",
+    "Candidate: shuwa (Omani underground lamb) had only one source read; saleeg, chebab, madhbi, fahsa, zurbian, aseeda, kleija and sayadiah had support but did not fit 12.",
+    "Candidate: Gulf baharat (bezar) and hawaij spice blends are likely staples but no page read named them clearly with two sources."
+   ]
+  }
+ }
+}

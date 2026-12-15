@@ -1,0 +1,1963 @@
+{
+ "region": "east_asia",
+ "cuisines": {
+  "korean": {
+   "dishes": [
+    {
+     "id": "kimchi",
+     "name": "Kimchi",
+     "native": "김치",
+     "roman": "gimchi",
+     "tier": "core",
+     "category": "side",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "bibimbap",
+     "name": "Bibimbap",
+     "native": "비빔밥",
+     "roman": "bibimbap",
+     "tier": "core",
+     "category": "rice",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "bulgogi",
+     "name": "Bulgogi",
+     "native": "불고기",
+     "roman": "bulgogi",
+     "tier": "core",
+     "category": "grill",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "kimchi_jjigae",
+     "name": "Kimchi jjigae",
+     "native": "김치찌개",
+     "roman": "gimchi-jjigae",
+     "tier": "core",
+     "category": "stew",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      2,
+      4
+     ]
+    },
+    {
+     "id": "doenjang_jjigae",
+     "name": "Doenjang jjigae",
+     "native": "된장찌개",
+     "roman": "doenjang-jjigae",
+     "tier": "core",
+     "category": "stew",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      2,
+      4
+     ]
+    },
+    {
+     "id": "japchae",
+     "name": "Japchae",
+     "native": "잡채",
+     "roman": "japchae",
+     "tier": "core",
+     "category": "noodle",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "tteokbokki",
+     "name": "Tteokbokki",
+     "native": "떡볶이",
+     "roman": "tteokbokki",
+     "tier": "core",
+     "category": "street",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "gimbap",
+     "name": "Gimbap",
+     "native": "김밥",
+     "roman": "gimbap",
+     "tier": "extended",
+     "category": "rice",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      4
+     ]
+    },
+    {
+     "id": "samgyeopsal",
+     "name": "Samgyeopsal",
+     "native": "삼겹살",
+     "roman": "samgyeopsal",
+     "tier": "extended",
+     "category": "grill",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      2,
+      4
+     ]
+    },
+    {
+     "id": "naengmyeon",
+     "name": "Naengmyeon",
+     "native": "냉면",
+     "roman": "naengmyeon",
+     "tier": "extended",
+     "category": "noodle",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "samgyetang",
+     "name": "Samgyetang",
+     "native": "삼계탕",
+     "roman": "samgyetang",
+     "tier": "extended",
+     "category": "soup",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "pajeon",
+     "name": "Pajeon",
+     "native": "파전",
+     "roman": "pajeon",
+     "tier": "extended",
+     "category": "fried",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "hotteok",
+     "name": "Hotteok",
+     "native": "호떡",
+     "roman": "hotteok",
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "sikhye",
+     "name": "Sikhye",
+     "native": "식혜",
+     "roman": "sikhye",
+     "tier": "extended",
+     "category": "drink",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "tteokguk",
+     "name": "Tteokguk",
+     "native": "떡국",
+     "roman": "tteokguk",
+     "tier": "extended",
+     "category": "soup",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "galbijjim",
+     "name": "Galbi-jjim",
+     "native": "갈비찜",
+     "roman": "galbi-jjim",
+     "tier": "extended",
+     "category": "braise",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      1,
+      4
+     ]
+    }
+   ],
+   "pantry": [
+    {
+     "id": "soy_sauce",
+     "name": "Soy sauce",
+     "native": "간장",
+     "type": "sauce",
+     "src": [
+      2,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "gochujang",
+     "name": "Gochujang",
+     "native": "고추장",
+     "type": "sauce",
+     "src": [
+      2,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "gochugaru",
+     "name": "Gochugaru",
+     "native": "고춧가루",
+     "type": "spice",
+     "src": [
+      2,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "doenjang",
+     "name": "Doenjang",
+     "native": "된장",
+     "type": "sauce",
+     "src": [
+      2,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "sesame_oil",
+     "name": "Toasted sesame oil",
+     "native": "참기름",
+     "type": "other",
+     "src": [
+      2,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "sesame_seed",
+     "name": "Toasted sesame seeds",
+     "native": "볶은 참깨",
+     "type": "spice",
+     "src": [
+      5,
+      6
+     ]
+    },
+    {
+     "id": "rice_vinegar",
+     "name": "Rice vinegar",
+     "native": "식초",
+     "type": "sauce",
+     "src": [
+      5,
+      6
+     ]
+    },
+    {
+     "id": "saeujeot",
+     "name": "Salted shrimp",
+     "native": "새우젓",
+     "type": "sauce",
+     "src": [
+      5,
+      6
+     ]
+    },
+    {
+     "id": "mirin",
+     "name": "Cooking rice wine (mirim)",
+     "native": "미림",
+     "type": "sauce",
+     "src": [
+      5,
+      6
+     ]
+    },
+    {
+     "id": "garlic",
+     "name": "Garlic",
+     "native": "마늘",
+     "type": "aromatic",
+     "src": [
+      2,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "ginger",
+     "name": "Ginger",
+     "native": "생강",
+     "type": "aromatic",
+     "src": [
+      2,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "scallion",
+     "name": "Scallion",
+     "native": "파",
+     "type": "aromatic",
+     "src": [
+      2,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "black_pepper",
+     "name": "Black pepper",
+     "native": "후추",
+     "type": "spice",
+     "src": [
+      2,
+      6
+     ]
+    },
+    {
+     "id": "short_grain_rice",
+     "name": "Short-grain rice",
+     "native": "쌀",
+     "type": "grain",
+     "src": [
+      5,
+      6
+     ]
+    },
+    {
+     "id": "sweet_potato_noodles",
+     "name": "Sweet potato glass noodles (dangmyeon)",
+     "native": "당면",
+     "type": "grain",
+     "src": [
+      5,
+      6
+     ]
+    },
+    {
+     "id": "nori",
+     "name": "Roasted laver (gim)",
+     "native": "김",
+     "type": "other",
+     "src": [
+      5,
+      6
+     ]
+    },
+    {
+     "id": "kombu",
+     "name": "Dried kelp (dashima)",
+     "native": "다시마",
+     "type": "other",
+     "src": [
+      5,
+      6
+     ]
+    },
+    {
+     "id": "dried_anchovy",
+     "name": "Dried anchovies",
+     "native": "멸치",
+     "type": "protein",
+     "src": [
+      5,
+      6
+     ]
+    },
+    {
+     "id": "tofu",
+     "name": "Tofu",
+     "native": "두부",
+     "type": "protein",
+     "src": [
+      5,
+      6
+     ]
+    },
+    {
+     "id": "napa_cabbage",
+     "name": "Napa cabbage",
+     "native": "배추",
+     "type": "produce",
+     "src": [
+      5,
+      6
+     ]
+    },
+    {
+     "id": "daikon",
+     "name": "Korean radish",
+     "native": "무",
+     "type": "produce",
+     "src": [
+      5,
+      6
+     ]
+    },
+    {
+     "id": "perilla_leaf",
+     "name": "Perilla leaves",
+     "native": "깻잎",
+     "type": "aromatic",
+     "src": [
+      5,
+      6
+     ]
+    }
+   ],
+   "sources": [
+    "https://www.tastingtable.com/1175587/korean-dishes-everyone-need-to-try-once/",
+    "https://www.chefspencil.com/top-25-korean-foods/",
+    "https://en.wikipedia.org/wiki/Korean_cuisine",
+    "https://roughguides.com/south-korea/best-food",
+    "https://www.beyondkimchee.com/best-korean-recipes/",
+    "https://kimchimari.com/basic-korean-pantry-list-of-essentials/",
+    "https://www.tastingtable.com/692505/korean-cooking-essential-ingredients"
+   ],
+   "matches": {
+    "sundubu_jjigae": null,
+    "jjajangmyeon": null,
+    "budae_jjigae": null,
+    "galbitang": null,
+    "gyeran_jjim": null,
+    "doenjang_jjigae": "doenjang_jjigae",
+    "pajeon": "pajeon",
+    "bulgogi": "bulgogi",
+    "miyeokguk": null,
+    "tteokguk": "tteokguk"
+   },
+   "notes": [
+    "Candidate: sundubu jjigae (sources 0,1,2,4), budae jjigae (1,2,4), mandu (0,2,4), Korean fried chicken (0,1,4), kalguksu (0,2,3), bossam (0,1,4) and bingsu (0,1,2) all have two or more sources; they lost out on the 16 slots to keep stews from dominating and to fit a drink and a festive braise. Sundubu jjigae or mandu could replace galbi-jjim.",
+    "Candidate: galbitang, miyeokguk and gyeran-jjim (player dishes) appear only in Beyond Kimchee's recipe roundup among the pages read; jjajangmyeon appears only in Tasting Table. They stay off-list.",
+    "Uncertain: doenjang jjigae is core but rated rare because it is little known outside Korea compared with kimchi jjigae; it keeps the common count at 8.",
+    "Uncertain: tteokguk is rated legendary as the Lunar New Year dish (festive) rather than for difficulty.",
+    "Uncertain: pajeon entry covers haemul pajeon (seafood pancake), which is what sources 1 and 4 name.",
+    "Uncertain: gim mapped to the id nori and dashima to kombu because they are the same products; Korean radish (mu) mapped to daikon although mu is a shorter, denser cultivar. Mirim mapped to mirin.",
+    "Uncertain: saeujeot is supported by Kimchimari by name and by Tasting Table only as jeot (salted seafood) in general.",
+    "Candidate: guk ganjang (soup soy sauce), dried shiitake, chunjang and miyeok each appeared in only one pantry source read, so they are left out of the pantry. Maangchi's ingredient pages returned 403.",
+    "Scope: North Korea is in the map territory; naengmyeon (Pyongyang style origin) is the North Korean signature included."
+   ]
+  },
+  "japanese": {
+   "dishes": [
+    {
+     "id": "sushi",
+     "name": "Sushi",
+     "native": "寿司",
+     "roman": "sushi",
+     "tier": "core",
+     "category": "rice",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "sashimi",
+     "name": "Sashimi",
+     "native": "刺身",
+     "roman": "sashimi",
+     "tier": "core",
+     "category": "other",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      2,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "ramen",
+     "name": "Ramen",
+     "native": "ラーメン",
+     "roman": "ramen",
+     "tier": "core",
+     "category": "noodle",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "tempura",
+     "name": "Tempura",
+     "native": "天ぷら",
+     "roman": "tenpura",
+     "tier": "core",
+     "category": "fried",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "udon",
+     "name": "Udon",
+     "native": "うどん",
+     "roman": "udon",
+     "tier": "core",
+     "category": "noodle",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "soba",
+     "name": "Soba",
+     "native": "蕎麦",
+     "roman": "soba",
+     "tier": "core",
+     "category": "noodle",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "miso_soup",
+     "name": "Miso soup",
+     "native": "味噌汁",
+     "roman": "misoshiru",
+     "tier": "core",
+     "category": "soup",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      2,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "yakitori",
+     "name": "Yakitori",
+     "native": "焼き鳥",
+     "roman": "yakitori",
+     "tier": "core",
+     "category": "grill",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "tonkatsu",
+     "name": "Tonkatsu",
+     "native": "とんかつ",
+     "roman": "tonkatsu",
+     "tier": "core",
+     "category": "fried",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "onigiri",
+     "name": "Onigiri",
+     "native": "おにぎり",
+     "roman": "onigiri",
+     "tier": "extended",
+     "category": "rice",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "curry_rice",
+     "name": "Japanese curry rice",
+     "native": "カレーライス",
+     "roman": "kare raisu",
+     "tier": "extended",
+     "category": "rice",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      2,
+      5
+     ]
+    },
+    {
+     "id": "gyoza",
+     "name": "Gyoza",
+     "native": "餃子",
+     "roman": "gyoza",
+     "tier": "extended",
+     "category": "dumpling",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "okonomiyaki",
+     "name": "Okonomiyaki",
+     "native": "お好み焼き",
+     "roman": "okonomiyaki",
+     "tier": "extended",
+     "category": "street",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "takoyaki",
+     "name": "Takoyaki",
+     "native": "たこ焼き",
+     "roman": "takoyaki",
+     "tier": "extended",
+     "category": "street",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      5
+     ]
+    },
+    {
+     "id": "sukiyaki",
+     "name": "Sukiyaki",
+     "native": "すき焼き",
+     "roman": "sukiyaki",
+     "tier": "extended",
+     "category": "stew",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      6
+     ]
+    },
+    {
+     "id": "oden",
+     "name": "Oden",
+     "native": "おでん",
+     "roman": "oden",
+     "tier": "extended",
+     "category": "stew",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      1,
+      2,
+      4,
+      6
+     ]
+    },
+    {
+     "id": "yakisoba",
+     "name": "Yakisoba",
+     "native": "焼きそば",
+     "roman": "yakisoba",
+     "tier": "extended",
+     "category": "noodle",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      1,
+      2,
+      4
+     ]
+    },
+    {
+     "id": "karaage",
+     "name": "Karaage",
+     "native": "唐揚げ",
+     "roman": "karaage",
+     "tier": "extended",
+     "category": "fried",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      4,
+      6
+     ]
+    },
+    {
+     "id": "matcha",
+     "name": "Matcha",
+     "native": "抹茶",
+     "roman": "matcha",
+     "tier": "extended",
+     "category": "drink",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      5,
+      6
+     ]
+    },
+    {
+     "id": "chawanmushi",
+     "name": "Chawanmushi",
+     "native": "茶碗蒸し",
+     "roman": "chawanmushi",
+     "tier": "extended",
+     "category": "side",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      1,
+      2,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "unagi_kabayaki",
+     "name": "Unagi kabayaki",
+     "native": "鰻の蒲焼",
+     "roman": "unagi no kabayaki",
+     "tier": "extended",
+     "category": "grill",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      1,
+      2,
+      5
+     ]
+    },
+    {
+     "id": "mochi",
+     "name": "Mochi",
+     "native": "餅",
+     "roman": "mochi",
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      5,
+      6
+     ]
+    }
+   ],
+   "pantry": [
+    {
+     "id": "soy_sauce",
+     "name": "Soy sauce",
+     "native": "醤油",
+     "type": "sauce",
+     "src": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ]
+    },
+    {
+     "id": "miso",
+     "name": "Miso",
+     "native": "味噌",
+     "type": "sauce",
+     "src": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ]
+    },
+    {
+     "id": "dashi",
+     "name": "Dashi",
+     "native": "出汁",
+     "type": "sauce",
+     "src": [
+      6,
+      7,
+      8,
+      10,
+      11
+     ]
+    },
+    {
+     "id": "mirin",
+     "name": "Mirin",
+     "native": "みりん",
+     "type": "sauce",
+     "src": [
+      6,
+      8,
+      9,
+      10,
+      11
+     ]
+    },
+    {
+     "id": "sake",
+     "name": "Cooking sake",
+     "native": "料理酒",
+     "type": "sauce",
+     "src": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ]
+    },
+    {
+     "id": "rice_vinegar",
+     "name": "Rice vinegar",
+     "native": "米酢",
+     "type": "sauce",
+     "src": [
+      7,
+      8,
+      9,
+      10,
+      11
+     ]
+    },
+    {
+     "id": "ponzu",
+     "name": "Ponzu",
+     "native": "ポン酢",
+     "type": "sauce",
+     "src": [
+      10,
+      11
+     ]
+    },
+    {
+     "id": "tonkatsu_sauce",
+     "name": "Tonkatsu sauce",
+     "native": "とんかつソース",
+     "type": "sauce",
+     "src": [
+      7,
+      9
+     ]
+    },
+    {
+     "id": "japanese_mayonnaise",
+     "name": "Japanese mayonnaise",
+     "native": "マヨネーズ",
+     "type": "sauce",
+     "src": [
+      9,
+      10,
+      11
+     ]
+    },
+    {
+     "id": "curry_roux",
+     "name": "Japanese curry roux",
+     "native": "カレールー",
+     "type": "sauce",
+     "src": [
+      10,
+      11
+     ]
+    },
+    {
+     "id": "short_grain_rice",
+     "name": "Japanese short-grain rice",
+     "native": "米",
+     "type": "grain",
+     "src": [
+      7,
+      8,
+      11
+     ]
+    },
+    {
+     "id": "soba_noodles",
+     "name": "Dried soba noodles",
+     "native": "乾麺 そば",
+     "type": "grain",
+     "src": [
+      8,
+      11
+     ]
+    },
+    {
+     "id": "panko",
+     "name": "Panko",
+     "native": "パン粉",
+     "type": "grain",
+     "src": [
+      9,
+      10
+     ]
+    },
+    {
+     "id": "potato_starch",
+     "name": "Potato starch (katakuriko)",
+     "native": "片栗粉",
+     "type": "grain",
+     "src": [
+      9,
+      10
+     ]
+    },
+    {
+     "id": "katsuobushi",
+     "name": "Katsuobushi (bonito flakes)",
+     "native": "鰹節",
+     "type": "other",
+     "src": [
+      6,
+      7,
+      8,
+      9,
+      11
+     ]
+    },
+    {
+     "id": "kombu",
+     "name": "Kombu",
+     "native": "昆布",
+     "type": "other",
+     "src": [
+      7,
+      8,
+      9,
+      11
+     ]
+    },
+    {
+     "id": "nori",
+     "name": "Nori",
+     "native": "海苔",
+     "type": "other",
+     "src": [
+      6,
+      8,
+      9,
+      11
+     ]
+    },
+    {
+     "id": "wakame",
+     "name": "Wakame",
+     "native": "若布",
+     "type": "other",
+     "src": [
+      6,
+      8
+     ]
+    },
+    {
+     "id": "sesame_oil",
+     "name": "Sesame oil",
+     "native": "ごま油",
+     "type": "other",
+     "src": [
+      7,
+      9,
+      11
+     ]
+    },
+    {
+     "id": "sesame_seed",
+     "name": "Sesame seeds",
+     "native": "ごま",
+     "type": "spice",
+     "src": [
+      6,
+      8,
+      9
+     ]
+    },
+    {
+     "id": "shichimi_togarashi",
+     "name": "Shichimi togarashi",
+     "native": "七味唐辛子",
+     "type": "spice",
+     "src": [
+      8,
+      9,
+      11
+     ]
+    },
+    {
+     "id": "furikake",
+     "name": "Furikake",
+     "native": "ふりかけ",
+     "type": "spice",
+     "src": [
+      8,
+      9,
+      10,
+      11
+     ]
+    },
+    {
+     "id": "wasabi",
+     "name": "Wasabi",
+     "native": "山葵",
+     "type": "aromatic",
+     "src": [
+      6,
+      8
+     ]
+    },
+    {
+     "id": "umeboshi",
+     "name": "Umeboshi",
+     "native": "梅干し",
+     "type": "other",
+     "src": [
+      6,
+      8,
+      10,
+      11
+     ]
+    },
+    {
+     "id": "gari",
+     "name": "Pickled sushi ginger (gari)",
+     "native": "ガリ",
+     "type": "other",
+     "src": [
+      8,
+      10
+     ]
+    },
+    {
+     "id": "yuzu",
+     "name": "Yuzu",
+     "native": "柚子",
+     "type": "produce",
+     "src": [
+      6,
+      8,
+      11
+     ]
+    },
+    {
+     "id": "daikon",
+     "name": "Daikon",
+     "native": "大根",
+     "type": "produce",
+     "src": [
+      6,
+      8
+     ]
+    },
+    {
+     "id": "scallion",
+     "name": "Negi (scallion)",
+     "native": "ねぎ",
+     "type": "aromatic",
+     "src": [
+      6,
+      8
+     ]
+    },
+    {
+     "id": "tofu",
+     "name": "Tofu",
+     "native": "豆腐",
+     "type": "protein",
+     "src": [
+      6,
+      8
+     ]
+    },
+    {
+     "id": "aburaage",
+     "name": "Aburaage (fried tofu pouches)",
+     "native": "油揚げ",
+     "type": "protein",
+     "src": [
+      6,
+      8,
+      10
+     ]
+    }
+   ],
+   "sources": [
+    "https://www.chefspencil.com/top-25-japanese-foods/",
+    "https://www.japan-guide.com/e/e2035.html",
+    "https://www.tastingtable.com/757923/japanese-dishes-you-need-to-try-at-least-once/",
+    "https://www.japan.travel/en/au/experience/cuisine/10-dishes-you-shouldnt-leave-japan-without-trying/",
+    "https://livejapan.com/en/article-a0002670",
+    "https://www.2foodtrippers.com/japanese-food-favorites/",
+    "https://en.wikipedia.org/wiki/Japanese_cuisine",
+    "https://japan.recipetineats.com/pantry-essentials-for-japanese-home-cooking-part-2/",
+    "https://publish.illinois.edu/japanesefood/home/pantry-html",
+    "https://www.tasteofhome.com/collection/japanese-ingredients-you-need-in-your-kitchen/",
+    "https://www.chopstickchronicles.com/pantry/",
+    "https://japanesetaste.com/blogs/japanese-taste-blog/15-must-have-japanese-pantry-staples-for-everyday-cooking"
+   ],
+   "matches": {
+    "ramen": "ramen",
+    "udon": "udon",
+    "miso_soup": "miso_soup",
+    "curry_udon": null,
+    "yakisoba": "yakisoba",
+    "miso_salmon": null
+   },
+   "notes": [
+    "Candidate: nikujaga (1,2,6), shabu-shabu (1,2,5), natto (1,2,4,6), oyakodon (0,1,6), gyudon (1,4,6), katsudon (1,4), yakiniku (0,1,2,3,4,5), teppanyaki (1,2,4), kushikatsu (0,4,5), tamagoyaki (2,6), taiyaki and dorayaki (5,6) and sake (5,6) all have two sources and were left out for space. Yakiniku is arguably Korean-derived, so it was dropped in favour of distinctly Japanese dishes.",
+    "Candidate: saikyo-yaki (miso-marinated grilled fish) was not named by any list page read; yakizakana (grilled fish) has sources 1 and 4 and could stand in, but miso-glazed salmon is not the same dish, so miso_salmon stays off-list.",
+    "Uncertain: gyoza is rated rare only to keep the rarity split; it is widely known. Gyoza is Chinese in origin but all sources treat it as a Japanese staple.",
+    "Uncertain: mochi is rated legendary as a festive dish (pounded at New Year), unagi kabayaki and chawanmushi as harder, more refined dishes.",
+    "Uncertain: tonkatsu sauce is supported by Taste of Home and by RecipeTin Japan's 'sosu' (Japanese Worcestershire-style sauce family), which is a looser match.",
+    "Id: gari (sweet pickled sushi ginger) is kept separate from the existing beni_shoga (red pickled ginger), which only one pantry source named.",
+    "Uncertain: curry_rice is a separate entry from Jonny's curry_udon; per the brief Curry udon does not match Japanese curry."
+   ]
+  },
+  "northern_chinese": {
+   "dishes": [
+    {
+     "id": "peking_duck",
+     "name": "Peking duck",
+     "native": "北京烤鸭",
+     "roman": "Beijing kaoya",
+     "tier": "core",
+     "category": "grill",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      8,
+      10,
+      11
+     ]
+    },
+    {
+     "id": "pork_chive_dumplings",
+     "name": "Jiaozi (pork and chive dumplings)",
+     "native": "饺子",
+     "roman": "jiaozi",
+     "tier": "core",
+     "category": "dumpling",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      3,
+      8,
+      10
+     ]
+    },
+    {
+     "id": "zhajiangmian",
+     "name": "Zhajiangmian",
+     "native": "炸酱面",
+     "roman": "zhajiangmian",
+     "tier": "core",
+     "category": "noodle",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      8,
+      11
+     ]
+    },
+    {
+     "id": "jianbing",
+     "name": "Jianbing guozi",
+     "native": "煎饼果子",
+     "roman": "jianbing guozi",
+     "tier": "core",
+     "category": "street",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "roujiamo",
+     "name": "Roujiamo",
+     "native": "肉夹馍",
+     "roman": "roujiamo",
+     "tier": "core",
+     "category": "street",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      6,
+      9
+     ]
+    },
+    {
+     "id": "lanzhou_beef_noodles",
+     "name": "Lanzhou beef noodles",
+     "native": "兰州牛肉面",
+     "roman": "Lanzhou niurou mian",
+     "tier": "core",
+     "category": "noodle",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      10
+     ]
+    },
+    {
+     "id": "biangbiang_noodles",
+     "name": "Biangbiang noodles",
+     "native": "𰻞𰻞面",
+     "roman": "biangbiang mian",
+     "tier": "core",
+     "category": "noodle",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      6,
+      9
+     ]
+    },
+    {
+     "id": "guobaorou",
+     "name": "Guobaorou",
+     "native": "锅包肉",
+     "roman": "guobaorou",
+     "tier": "core",
+     "category": "fried",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      3
+     ]
+    },
+    {
+     "id": "shuan_yangrou",
+     "name": "Beijing mutton hot pot",
+     "native": "涮羊肉",
+     "roman": "shuan yangrou",
+     "tier": "core",
+     "category": "stew",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      10,
+      11
+     ]
+    },
+    {
+     "id": "liangpi",
+     "name": "Liangpi",
+     "native": "凉皮",
+     "roman": "liangpi",
+     "tier": "extended",
+     "category": "noodle",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      6,
+      9
+     ]
+    },
+    {
+     "id": "moo_shu_pork",
+     "name": "Moo shu pork",
+     "native": "木须肉",
+     "roman": "muxu rou",
+     "tier": "extended",
+     "category": "other",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      2,
+      9,
+      12
+     ]
+    },
+    {
+     "id": "daoxiaomian",
+     "name": "Shanxi knife-cut noodles",
+     "native": "刀削面",
+     "roman": "daoxiaomian",
+     "tier": "extended",
+     "category": "noodle",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "huimian",
+     "name": "Henan huimian",
+     "native": "烩面",
+     "roman": "huimian",
+     "tier": "extended",
+     "category": "noodle",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "di_san_xian",
+     "name": "Di san xian",
+     "native": "地三鲜",
+     "roman": "di san xian",
+     "tier": "extended",
+     "category": "side",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      1,
+      3,
+      7
+     ]
+    },
+    {
+     "id": "tangcu_liyu",
+     "name": "Sweet and sour carp",
+     "native": "糖醋鲤鱼",
+     "roman": "tangcu liyu",
+     "tier": "extended",
+     "category": "fried",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      1,
+      4,
+      5,
+      12
+     ]
+    },
+    {
+     "id": "dezhou_paji",
+     "name": "Dezhou braised chicken",
+     "native": "德州扒鸡",
+     "roman": "Dezhou paji",
+     "tier": "extended",
+     "category": "braise",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      1,
+      4,
+      5,
+      12
+     ]
+    },
+    {
+     "id": "hulatang",
+     "name": "Hulatang",
+     "native": "胡辣汤",
+     "roman": "hulatang",
+     "tier": "extended",
+     "category": "soup",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      1,
+      6
+     ]
+    },
+    {
+     "id": "tanghulu",
+     "name": "Tanghulu",
+     "native": "糖葫芦",
+     "roman": "tanghulu",
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      2,
+      7,
+      11
+     ]
+    },
+    {
+     "id": "douzhi",
+     "name": "Douzhi",
+     "native": "豆汁",
+     "roman": "douzhi",
+     "tier": "extended",
+     "category": "drink",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      2,
+      11
+     ]
+    },
+    {
+     "id": "jiuzhuan_dachang",
+     "name": "Nine-turn intestines",
+     "native": "九转大肠",
+     "roman": "jiuzhuan dachang",
+     "tier": "extended",
+     "category": "braise",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      1,
+      4,
+      5,
+      12
+     ]
+    },
+    {
+     "id": "cong_shao_haishen",
+     "name": "Scallion-braised sea cucumber",
+     "native": "葱烧海参",
+     "roman": "congshao haishen",
+     "tier": "extended",
+     "category": "braise",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      1,
+      4,
+      9,
+      12
+     ]
+    },
+    {
+     "id": "sixi_wanzi",
+     "name": "Four joy meatballs",
+     "native": "四喜丸子",
+     "roman": "sixi wanzi",
+     "tier": "extended",
+     "category": "braise",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      1,
+      4,
+      5
+     ]
+    }
+   ],
+   "pantry": [
+    {
+     "id": "wheat_flour",
+     "name": "Wheat flour",
+     "native": "面粉",
+     "type": "grain",
+     "src": [
+      0,
+      3,
+      6
+     ]
+    },
+    {
+     "id": "wheat_noodles",
+     "name": "Wheat noodles",
+     "native": "面条",
+     "type": "grain",
+     "src": [
+      0,
+      9,
+      11
+     ]
+    },
+    {
+     "id": "glass_noodles",
+     "name": "Glass noodles (fensi)",
+     "native": "粉丝",
+     "type": "grain",
+     "src": [
+      0,
+      3,
+      6
+     ]
+    },
+    {
+     "id": "cornmeal",
+     "name": "Cornmeal",
+     "native": "玉米面",
+     "type": "grain",
+     "src": [
+      0,
+      3,
+      7
+     ]
+    },
+    {
+     "id": "napa_cabbage",
+     "name": "Napa cabbage",
+     "native": "大白菜",
+     "type": "produce",
+     "src": [
+      0,
+      3
+     ]
+    },
+    {
+     "id": "suancai",
+     "name": "Suancai (pickled napa cabbage)",
+     "native": "酸菜",
+     "type": "other",
+     "src": [
+      0,
+      3,
+      7
+     ]
+    },
+    {
+     "id": "potato",
+     "name": "Potato",
+     "native": "土豆",
+     "type": "produce",
+     "src": [
+      3,
+      7,
+      12
+     ]
+    },
+    {
+     "id": "cucumber",
+     "name": "Cucumber",
+     "native": "黄瓜",
+     "type": "produce",
+     "src": [
+      0,
+      6,
+      9,
+      11
+     ]
+    },
+    {
+     "id": "tomato",
+     "name": "Tomato",
+     "native": "西红柿",
+     "type": "produce",
+     "src": [
+      0,
+      12
+     ]
+    },
+    {
+     "id": "wood_ear",
+     "name": "Wood ear mushroom",
+     "native": "木耳",
+     "type": "produce",
+     "src": [
+      3,
+      6
+     ]
+    },
+    {
+     "id": "cilantro",
+     "name": "Cilantro",
+     "native": "香菜",
+     "type": "aromatic",
+     "src": [
+      0,
+      9
+     ]
+    },
+    {
+     "id": "scallion",
+     "name": "Scallion (Beijing leek)",
+     "native": "大葱",
+     "type": "aromatic",
+     "src": [
+      0,
+      2,
+      4,
+      5,
+      9,
+      11
+     ]
+    },
+    {
+     "id": "garlic",
+     "name": "Garlic",
+     "native": "大蒜",
+     "type": "aromatic",
+     "src": [
+      0,
+      4,
+      5,
+      6,
+      9,
+      11
+     ]
+    },
+    {
+     "id": "ginger",
+     "name": "Ginger",
+     "native": "姜",
+     "type": "aromatic",
+     "src": [
+      4,
+      5,
+      11
+     ]
+    },
+    {
+     "id": "pork",
+     "name": "Pork",
+     "native": "猪肉",
+     "type": "protein",
+     "src": [
+      0,
+      3,
+      5,
+      11
+     ]
+    },
+    {
+     "id": "lamb",
+     "name": "Lamb and mutton",
+     "native": "羊肉",
+     "type": "protein",
+     "src": [
+      0,
+      2,
+      3,
+      6,
+      9,
+      11
+     ]
+    },
+    {
+     "id": "beef",
+     "name": "Beef",
+     "native": "牛肉",
+     "type": "protein",
+     "src": [
+      0,
+      2,
+      11
+     ]
+    },
+    {
+     "id": "sea_cucumber",
+     "name": "Sea cucumber",
+     "native": "海参",
+     "type": "protein",
+     "src": [
+      4,
+      12
+     ]
+    },
+    {
+     "id": "egg",
+     "name": "Egg",
+     "native": "鸡蛋",
+     "type": "protein",
+     "src": [
+      0,
+      11
+     ]
+    },
+    {
+     "id": "tofu",
+     "name": "Tofu",
+     "native": "豆腐",
+     "type": "protein",
+     "src": [
+      0,
+      11
+     ]
+    },
+    {
+     "id": "soy_sauce",
+     "name": "Soy sauce",
+     "native": "酱油",
+     "type": "sauce",
+     "src": [
+      4,
+      5,
+      6,
+      9
+     ]
+    },
+    {
+     "id": "black_vinegar",
+     "name": "Aged black vinegar (Shanxi mature vinegar)",
+     "native": "陈醋",
+     "type": "sauce",
+     "src": [
+      5,
+      6,
+      9,
+      11
+     ]
+    },
+    {
+     "id": "tianmianjiang",
+     "name": "Sweet bean sauce",
+     "native": "甜面酱",
+     "type": "sauce",
+     "src": [
+      11,
+      13
+     ]
+    },
+    {
+     "id": "yellow_soybean_paste",
+     "name": "Yellow soybean paste",
+     "native": "黄酱",
+     "type": "sauce",
+     "src": [
+      0,
+      11
+     ]
+    },
+    {
+     "id": "sesame_paste",
+     "name": "Chinese sesame paste",
+     "native": "芝麻酱",
+     "type": "sauce",
+     "src": [
+      0,
+      2,
+      6,
+      11
+     ]
+    },
+    {
+     "id": "chili_oil",
+     "name": "Chili oil",
+     "native": "辣椒油",
+     "type": "other",
+     "src": [
+      0,
+      6
+     ]
+    },
+    {
+     "id": "cumin",
+     "name": "Cumin",
+     "native": "孜然",
+     "type": "spice",
+     "src": [
+      0,
+      3,
+      6
+     ]
+    },
+    {
+     "id": "chili_powder",
+     "name": "Chili powder and flakes",
+     "native": "辣椒面",
+     "type": "spice",
+     "src": [
+      0,
+      6,
+      9
+     ]
+    },
+    {
+     "id": "cornstarch",
+     "name": "Starch (cornstarch)",
+     "native": "淀粉",
+     "type": "grain",
+     "src": [
+      4,
+      12
+     ]
+    }
+   ],
+   "sources": [
+    "https://www.chinaxiantour.com/travel-guide/north-china-food",
+    "https://chinesecookingdemystified.substack.com/p/63-chinese-cuisines-the-complete",
+    "https://en.wikipedia.org/wiki/Beijing_cuisine",
+    "https://en.wikipedia.org/wiki/Northeastern_Chinese_cuisine",
+    "https://www.travelchinaguide.com/shandong-cuisine.htm",
+    "https://www.chinahighlights.com/travelguide/chinese-food/lu-cuisine.htm",
+    "https://www.trip.com/blog/xian-famous-foods-to-try-culinary-guide",
+    "https://www.laweekly.com/10-great-dongbei-style-chinese-dishes-plus-where-to-eat-them/",
+    "https://www.chinahighlights.com/travelguide/chinese-food/eight-chinese-dishes.htm",
+    "https://tastingtable.com/1121996/regional-chinese-food-explained",
+    "https://www.chefspencil.com/most-popular-chinese-foods/",
+    "https://www.chinahighlights.com/beijing/food-restaurant.htm",
+    "https://en.wikipedia.org/wiki/Shandong_cuisine",
+    "https://thewoksoflife.com/chinese-ingredients-glossary/chinese-sauces-vinegars-oils/"
+   ],
+   "matches": {
+    "pork_chive_dumplings": "pork_chive_dumplings"
+   },
+   "notes": [
+    "Scope: Northern Chinese is treated as an umbrella over Shandong (Lu), Beijing and Tianjin, Dongbei (Liaoning, Jilin, Heilongjiang), Shaanxi, Gansu, Shanxi, Henan and Hebei, all inside the map territory. Henan gets two dishes (huimian, hulatang) and Gansu one (Lanzhou beef noodles).",
+    "Id: the jiaozi entry uses the player's id pork_chive_dumplings, since pork and chive is the classic northern filling (Wikipedia Northeastern Chinese cuisine names pork-and-chive jiaozi); its name reads 'Jiaozi (pork and chive dumplings)'. Rename to jiaozi if the reviewer prefers a generic id and map the player dish to it.",
+    "Id: lanzhou_beef_noodles is kept distinct from Taiwanese beef noodle soup, which gets its own id in the Taiwanese list.",
+    "Uncertain: moo shu pork is claimed by both Shandong and Beijing pages; it is also known abroad from American Chinese menus, but the sources here describe it as a northern dish, so abroad is false.",
+    "Uncertain: Shanxi aged vinegar uses the shared id black_vinegar (existing id named Chinkiang). Shanxi laochencu is a different product from Zhenjiang vinegar; a separate id shanxi_vinegar may be better.",
+    "Uncertain: yellow_soybean_paste (huangjiang, used in zhajiangmian) is supported by China Highlights ('salty soybean paste') and Chinaxiantour ('noodles with soybean paste'), which is loose. Doenjang is a related but different product.",
+    "Candidate: yangrou paomo (only Trip.com among pages read; CNN's Xi'an list returned a redirect and was not read), baozi (Chinese Cooking Demystified only), luzhu huoshao and lüdagun (China Highlights and Wikipedia Beijing; left out for space), tieguodun iron pot stew (0,1), braised prawns (4,12) and basi digua candied sweet potato (3,4,7,12) were candidates.",
+    "Candidate: sesame oil, fermented tofu, star anise, white pepper, millet and Chinese chives each had only one pantry source.",
+    "Uncertain: Inner Mongolia is mapped to Mongolian, so Inner Mongolian lamb dishes named by Chinaxiantour were not used here. Lamb skewers are left to Xinjiang."
+   ]
+  }
+ }
+}

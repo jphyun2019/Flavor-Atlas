@@ -1,0 +1,496 @@
+{
+ "region": "east_asia",
+ "cuisine": "sichuan",
+ "dishes": [
+  {
+   "id": "mapo_tofu",
+   "name": "Mapo tofu",
+   "native": "麻婆豆腐",
+   "roman": "mápó dòufu",
+   "tier": "core",
+   "category": "braise",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "dan_dan",
+   "name": "Dan dan noodles",
+   "native": "担担面",
+   "roman": "dàndàn miàn",
+   "tier": "core",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "shuizhu_yu",
+   "name": "Shuizhu yu (boiled fish in chili oil)",
+   "native": "水煮鱼",
+   "roman": "shuǐzhǔ yú",
+   "tier": "core",
+   "category": "braise",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    3,
+    8
+   ]
+  },
+  {
+   "id": "shuizhu_rou",
+   "name": "Shuizhu rou (boiled sliced pork in chili oil)",
+   "native": "水煮肉片",
+   "roman": "shuǐzhǔ ròupiàn",
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "chongqing_xiaomian",
+   "name": "Chongqing xiaomian",
+   "native": "重庆小面",
+   "roman": "Chóngqìng xiǎomiàn",
+   "tier": "core",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "kaoyu",
+   "name": "Wanzhou kaoyu (grilled fish in chili broth)",
+   "native": "万州烤鱼",
+   "roman": "Wànzhōu kǎoyú",
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    7,
+    9
+   ]
+  },
+  {
+   "id": "hui_guo_rou",
+   "name": "Twice-cooked pork",
+   "native": "回锅肉",
+   "roman": "huíguō ròu",
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "yuxiang_qiezi",
+   "name": "Fish-fragrant eggplant",
+   "native": "鱼香茄子",
+   "roman": "yúxiāng qiézi",
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "yuxiang_rousi",
+   "name": "Fish-fragrant shredded pork",
+   "native": "鱼香肉丝",
+   "roman": "yúxiāng ròusī",
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "kung_pao_chicken",
+   "name": "Kung pao chicken",
+   "native": "宫保鸡丁",
+   "roman": "gōngbǎo jīdīng",
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    4
+   ]
+  },
+  {
+   "id": "dry_fried_green_beans",
+   "name": "Dry-fried green beans",
+   "native": "干煸四季豆",
+   "roman": "gānbiān sìjìdòu",
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    4
+   ]
+  },
+  {
+   "id": "la_zi_ji",
+   "name": "La zi ji (dry chili chicken)",
+   "native": "辣子鸡",
+   "roman": "làzǐ jī",
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    8
+   ]
+  },
+  {
+   "id": "sichuan_hot_pot",
+   "name": "Sichuan hot pot",
+   "native": "四川火锅",
+   "roman": "Sìchuān huǒguō",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "mao_xue_wang",
+   "name": "Mao xue wang (spicy duck blood stew)",
+   "native": "毛血旺",
+   "roman": "máoxuèwàng",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    7
+   ]
+  },
+  {
+   "id": "fuqi_feipian",
+   "name": "Fuqi feipian (couple's beef and offal slices)",
+   "native": "夫妻肺片",
+   "roman": "fūqī fèipiàn",
+   "tier": "extended",
+   "category": "salad",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    4
+   ]
+  },
+  {
+   "id": "kou_shui_ji",
+   "name": "Kou shui ji (mouthwatering chicken)",
+   "native": "口水鸡",
+   "roman": "kǒushuǐ jī",
+   "tier": "core",
+   "category": "salad",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "bobo_ji",
+   "name": "Bobo ji (chicken in chili oil)",
+   "native": "钵钵鸡",
+   "roman": "bōbō jī",
+   "tier": "extended",
+   "category": "salad",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "suan_cai_yu",
+   "name": "Suan cai yu (fish with pickled mustard greens)",
+   "native": "酸菜鱼",
+   "roman": "suāncài yú",
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    8
+   ]
+  },
+  {
+   "id": "suan_la_fen",
+   "name": "Suan la fen (hot and sour noodle soup)",
+   "native": "酸辣粉",
+   "roman": "suānlà fěn",
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "hongyou_chaoshou",
+   "name": "Hongyou chaoshou (wontons in chili oil)",
+   "native": "红油抄手",
+   "roman": "hóngyóu chāoshǒu",
+   "tier": "core",
+   "category": "dumpling",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    4,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "zhong_shui_jiao",
+   "name": "Zhong dumplings in spicy sauce",
+   "native": "钟水饺",
+   "roman": "Zhōng shuǐjiǎo",
+   "tier": "extended",
+   "category": "dumpling",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": "guokui",
+   "name": "Guokui (Sichuan flatbread)",
+   "native": "锅盔",
+   "roman": "guōkuī",
+   "tier": "extended",
+   "category": "bread",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    4
+   ]
+  },
+  {
+   "id": "zhangcha_ya",
+   "name": "Camphor-tea smoked duck",
+   "native": "樟茶鸭",
+   "roman": "zhāngchá yā",
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    5
+   ]
+  },
+  {
+   "id": "liangmian",
+   "name": "Sichuan cold noodles",
+   "native": "鸡丝凉面",
+   "roman": "jīsī liángmiàn",
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    4
+   ]
+  }
+ ],
+ "pantry": [
+  {
+   "id": "huajiao",
+   "name": "Sichuan peppercorn",
+   "native": "花椒",
+   "type": "spice",
+   "src": [
+    0,
+    4,
+    6
+   ]
+  },
+  {
+   "id": "dried_chili",
+   "name": "Dried red chilies",
+   "native": "干辣椒",
+   "type": "spice",
+   "src": [
+    0,
+    4,
+    6
+   ]
+  },
+  {
+   "id": "doubanjiang",
+   "name": "Pixian chili bean paste",
+   "native": "豆瓣酱",
+   "type": "paste",
+   "src": [
+    0,
+    4,
+    6
+   ]
+  },
+  {
+   "id": "chili_oil",
+   "name": "Chili oil",
+   "native": "红油",
+   "type": "fat",
+   "src": [
+    4,
+    6
+   ]
+  },
+  {
+   "id": "black_vinegar",
+   "name": "Chinkiang black vinegar",
+   "native": "镇江香醋",
+   "type": "sauce",
+   "src": [
+    4,
+    6
+   ]
+  },
+  {
+   "id": "douchi",
+   "name": "Fermented black beans",
+   "native": "豆豉",
+   "type": "paste",
+   "src": [
+    4,
+    6
+   ]
+  },
+  {
+   "id": "sesame_paste",
+   "name": "Chinese sesame paste",
+   "native": "芝麻酱",
+   "type": "paste",
+   "src": [
+    4,
+    6
+   ]
+  },
+  {
+   "id": "soy_sauce",
+   "name": "Soy sauce",
+   "native": "酱油",
+   "type": "sauce",
+   "src": [
+    4,
+    6
+   ]
+  },
+  {
+   "id": "ginger",
+   "name": "Ginger",
+   "native": "姜",
+   "type": "aromatic",
+   "src": [
+    0,
+    4
+   ]
+  }
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Sichuan_cuisine",
+  "https://omnivorescookbook.com/top-sichuan-recipes/",
+  "https://www.travelchinaguide.com/sichuan-food.htm",
+  "https://amp.cnn.com/cnn/travel/article/sichuan-cuisine-best-dishes",
+  "https://us.trip.com/blog/sichuan-cuisine/",
+  "https://www.scmp.com/magazines/post-magazine/food-drink/article/3085072/classic-sichuan-dishes-even-english-speakers-can",
+  "https://www.yahoo.com/lifestyle/fuchsia-dunlop-sichuan-cookings-essential-130048082.html",
+  "https://us.trip.com/blog/chongqing-food/",
+  "https://www.fodors.com/world/asia/china/sichuan-and-chongqing/experiences/news/12-foods-to-eat-in-chongqing-that-arent-hot-pot",
+  "https://blog.themalamarket.com/chongqing-kaoyu-grilled-fish/"
+ ],
+ "matches": {
+  "shuizhu_yu": "shuizhu_yu",
+  "mapo_tofu": "mapo_tofu",
+  "dan_dan": "dan_dan",
+  "chongqing_xiaomian": "chongqing_xiaomian",
+  "kaoyu": "kaoyu"
+ },
+ "notes": [
+  "Uncertain: Kaoyu has only two sources (a Chongqing food guide and one cooking blog); both are different publishers but neither is a major authority. Kept because the player cooked it.",
+  "Uncertain: Kung pao chicken is Sichuan in origin but is also heavily Americanized; abroad left false because it is also a staple in Sichuan itself.",
+  "Uncertain: Pantry is thin (9) because the web-fetch budget ran out; only items with two read sources are listed.",
+  "Scope: Sichuan and Chongqing are treated as one cuisine per the game territory; Guizhou dishes (for example suan tang yu) were not researched.",
+  "Id: Sichuan hot pot uses sichuan_hot_pot so a Chongqing or other hot pot id can coexist; check with other helpers.",
+  "Candidate: Mala xiang guo (one source), mapo eggplant (one), ants climbing a tree (one), bang bang chicken (one), tian shao bai (one), Leshan douhua (one), leng chi tu (one), smashed cucumber (one), sweet water noodles (one), rabbit head (one), bingfen (one), long chao shou (one), three-pepper chicken (one), kung pao beef tendon (one), tianmianjiang and beef tallow and yacai and chenpi and five-spice (one source each)."
+ ]
+}

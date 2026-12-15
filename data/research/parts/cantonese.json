@@ -1,0 +1,500 @@
+{
+ "region": "east_asia",
+ "cuisine": "cantonese",
+ "dishes": [
+  {
+   "id": "char_siu",
+   "name": "Char siu",
+   "native": "叉燒",
+   "roman": "caa1 siu1",
+   "tier": "core",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "siu_yuk",
+   "name": "Siu yuk (roast pork belly)",
+   "native": "燒肉",
+   "roman": "siu1 juk6",
+   "tier": "core",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "soy_sauce_chicken",
+   "name": "Soy sauce chicken",
+   "native": "豉油雞",
+   "roman": "si6 jau4 gai1",
+   "tier": "core",
+   "category": "braise",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "white_cut_chicken",
+   "name": "White cut chicken",
+   "native": "白切雞",
+   "roman": "baak6 cit3 gai1",
+   "tier": "core",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "sweet_and_sour_pork",
+   "name": "Sweet and sour pork",
+   "native": "咕嚕肉",
+   "roman": "gu1 lou1 juk6",
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": true,
+   "src": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "wonton_noodle_soup",
+   "name": "Wonton noodle soup",
+   "native": "雲吞麵",
+   "roman": "wan4 tan1 min6",
+   "tier": "core",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "beef_chow_fun",
+   "name": "Beef chow fun",
+   "native": "乾炒牛河",
+   "roman": "gon1 caau2 ngau4 ho2",
+   "tier": "core",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "lo_mein",
+   "name": "Lo mein",
+   "native": "撈麵",
+   "roman": "lou1 min6",
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": true,
+   "src": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "cheung_fun",
+   "name": "Rice noodle rolls (cheung fun)",
+   "native": "腸粉",
+   "roman": "coeng4 fan2",
+   "tier": "core",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "clay_pot_rice",
+   "name": "Clay pot rice",
+   "native": "煲仔飯",
+   "roman": "bou1 zai2 faan6",
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "cantonese_fried_rice",
+   "name": "Cantonese-style fried rice",
+   "native": "廣式炒飯",
+   "roman": "gwong2 sik1 caau2 faan6",
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "century_egg_pork_congee",
+   "name": "Century egg and lean pork congee",
+   "native": "皮蛋瘦肉粥",
+   "roman": "pei4 daan2 sau3 juk6 zuk1",
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "choy_sum_oyster_sauce",
+   "name": "Choy sum in oyster sauce",
+   "native": "蠔油菜心",
+   "roman": "hou4 jau4 coi3 sam1",
+   "tier": "extended",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "steamed_egg",
+   "name": "Steamed egg custard (zing seoi daan)",
+   "native": "蒸水蛋",
+   "roman": "zing1 seoi2 daan2",
+   "tier": "extended",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "steamed_pork_patty_salted_egg",
+   "name": "Steamed pork patty with salted egg",
+   "native": "鹹蛋蒸肉餅",
+   "roman": "haam4 daan2 zing1 juk6 beng2",
+   "tier": "extended",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "fermented_tofu_water_spinach",
+   "name": "Stir-fried water spinach with fermented tofu",
+   "native": "椒絲腐乳通菜",
+   "roman": "ziu1 si1 fu6 jyu5 tung1 coi3",
+   "tier": "extended",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "chu_hou_beef_brisket",
+   "name": "Chu hou braised beef brisket",
+   "native": "柱侯牛腩",
+   "roman": "cyu5 hau4 ngau4 naam5",
+   "tier": "core",
+   "category": "braise",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "cantonese_steamed_fish",
+   "name": "Cantonese steamed fish",
+   "native": "蒸魚",
+   "roman": "zing1 jyu2",
+   "tier": "core",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "old_fire_soup",
+   "name": "Old fire soup (lou fo tong)",
+   "native": "老火湯",
+   "roman": "lou5 fo2 tong1",
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "winter_melon_soup",
+   "name": "Winter melon soup",
+   "native": "冬瓜湯",
+   "roman": "dung1 gwaa1 tong1",
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    2
+   ]
+  }
+ ],
+ "pantry": [
+  {
+   "id": "oyster_sauce",
+   "name": "Oyster sauce",
+   "native": "蠔油",
+   "type": "sauce",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "hoisin_sauce",
+   "name": "Hoisin sauce",
+   "native": "海鮮醬",
+   "type": "sauce",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "plum_sauce",
+   "name": "Plum sauce",
+   "native": "蘇梅醬",
+   "type": "sauce",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "chu_hou_paste",
+   "name": "Chu hou paste",
+   "native": "柱侯醬",
+   "type": "paste",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "douchi",
+   "name": "Fermented black beans",
+   "native": "豆豉",
+   "type": "paste",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "fermented_tofu",
+   "name": "Fermented tofu",
+   "native": "腐乳",
+   "type": "paste",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "shrimp_paste",
+   "name": "Chinese shrimp paste",
+   "native": "蝦醬",
+   "type": "paste",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "dried_shrimp",
+   "name": "Dried shrimp",
+   "native": "蝦乾",
+   "type": "other",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "dried_scallop",
+   "name": "Dried scallop",
+   "native": "江珧柱",
+   "type": "other",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "salted_fish",
+   "name": "Salted fish",
+   "native": "鹹魚",
+   "type": "other",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "preserved_radish",
+   "name": "Preserved radish",
+   "native": "菜脯",
+   "type": "pickle",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "mei_cai",
+   "name": "Preserved mustard greens (mui choi)",
+   "native": "梅菜",
+   "type": "pickle",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "lap_cheong",
+   "name": "Chinese sausage",
+   "native": "臘腸",
+   "type": "cured_meat",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "jinhua_ham",
+   "name": "Jinhua ham",
+   "native": "金華火腿",
+   "type": "cured_meat",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "soy_sauce",
+   "name": "Soy sauce",
+   "native": "豉油",
+   "type": "sauce",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "shaoxing",
+   "name": "Rice wine",
+   "native": "米酒",
+   "type": "sauce",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "sesame_oil",
+   "name": "Sesame oil",
+   "native": "麻油",
+   "type": "fat",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "black_pepper",
+   "name": "Black pepper",
+   "native": "胡椒",
+   "type": "spice",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "ginger",
+   "name": "Ginger",
+   "native": "薑",
+   "type": "aromatic",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "five_spice",
+   "name": "Five-spice powder",
+   "native": "五香粉",
+   "type": "spice",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "star_anise",
+   "name": "Star anise",
+   "native": "八角",
+   "type": "spice",
+   "src": [
+    0
+   ]
+  }
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Cantonese_cuisine",
+  "https://guide.michelin.com/hk/en/article/dining-out/classic-cantonese-dishes-hong-kong",
+  "https://www.travelchinaguide.com/cantonese-food.htm",
+  "https://ling-app.com/blog/traditional-cantonese-meals/"
+ ],
+ "matches": {
+  "wonton_noodle_soup": "wonton_noodle_soup"
+ },
+ "notes": [
+  "Scope: web-fetch budget ran out mid-task, so only 4 sources were opened. Many pantry items rest on one source (Wikipedia) and need a second source before use.",
+  "Uncertain: dim sum (har gow, cha siu bao, siu mai), tong sui desserts, crispy fried chicken, salt and pepper dishes, dace fish balls, braised offal, youtiao, sampan congee, ginger scallion lobster were each found in only one source, so left out.",
+  "Candidate: har gow, siu mai, cheung fun variants, tong sui desserts (red bean, sesame, mung bean, double skin milk), crispy skin chicken, lou mei, salt and pepper squid, tang yuan.",
+  "Scope: egg tart and cha siu bao are baked and excluded. Chaozhou lou shui and Wenchang chicken appear on Cantonese lists but belong to other cuisines.",
+  "Id: shrimp_paste is a new id for Chinese shrimp paste, kept separate from terasi; shaoxing reused for generic Chinese rice wine; soy_sauce reused for Cantonese soy."
+ ]
+}

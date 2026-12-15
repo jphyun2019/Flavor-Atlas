@@ -1,0 +1,193 @@
+{
+ "region": "east_asia",
+ "cuisine": "fujian",
+ "dishes": [
+  {
+   "id": "oyster_omelette",
+   "name": "Oyster omelette",
+   "native": "蚵仔煎 / 海蛎煎",
+   "roman": "ke zai jian / hai li jian",
+   "tier": "core",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "fuzhou_fish_balls",
+   "name": "Fuzhou fish balls",
+   "native": "福州鱼丸",
+   "roman": "fu zhou yu wan",
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "rouyan_soup",
+   "name": "Rouyan (pork swallow) soup",
+   "native": "肉燕",
+   "roman": "rou yan",
+   "tier": "core",
+   "category": "dumpling",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "sea_worm_jelly",
+   "name": "Sea worm jelly",
+   "native": "土笋冻",
+   "roman": "tu sun dong",
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "lychee_pork",
+   "name": "Lychee pork",
+   "native": "荔枝肉",
+   "roman": "li zhi rou",
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "satay_noodles",
+   "name": "Satay noodles",
+   "native": "沙茶面",
+   "roman": "sha cha mian",
+   "tier": "core",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "mee_sua_soup",
+   "name": "Mee sua soup (miàn xiàn hú)",
+   "native": "面线糊",
+   "roman": "mian xian hu",
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    1
+   ]
+  }
+ ],
+ "pantry": [
+  {
+   "id": "shacha_sauce",
+   "name": "Shacha (satay) sauce",
+   "native": "沙茶酱",
+   "type": "paste",
+   "src": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "wine_lees",
+   "name": "Wine lees",
+   "native": "酒糟",
+   "type": "other",
+   "src": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "red_yeast_rice",
+   "name": "Red yeast rice (hong zao)",
+   "native": "红糟",
+   "type": "paste",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "shrimp_oil",
+   "name": "Fermented fish sauce (shrimp oil)",
+   "native": "虾油",
+   "type": "sauce",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "shrimp_paste",
+   "name": "Chinese shrimp paste",
+   "native": "虾酱",
+   "type": "paste",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "five_spice",
+   "name": "Five-spice powder",
+   "native": "五香粉",
+   "type": "spice",
+   "src": [
+    0
+   ]
+  },
+  {
+   "id": "shaoxing",
+   "name": "Rice wine",
+   "native": "米酒",
+   "type": "sauce",
+   "src": [
+    0
+   ]
+  }
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Fujian_cuisine",
+  "https://www.travelchinaguide.com/fujian-food.htm",
+  "https://fj.gov.cn/english/cultureandtravel/dining/202510/t20251030_7028068.htm",
+  "https://www.chinadaily.com.cn/a/202510/30/WS6902c36fa310f735438b7bbe.html"
+ ],
+ "matches": {},
+ "notes": [
+  "Scope: web-fetch budget ran out, so only 4 sources were opened. Several pantry entries have a single source.",
+  "Uncertain: Chinese characters and romanization for some dishes were filled from general knowledge where pages gave only pinyin (fj.gov.cn, China Daily); characters for lychee pork, satay noodles, sea worm jelly should be checked.",
+  "Candidate: popiah, red wine chicken (hong zao ji), ginger mother duck, braised meat zongzi, Jian'ou pressed duck, drunken ribs, satay beef, sliced whelk in wine sauce, braised sea clam in chicken soup, ngo hiang, gua bao (each one source).",
+  "Id: shrimp_paste and five_spice shared with Cantonese; shacha_sauce is a new id (no existing equivalent).",
+  "Uncertain: native fields were converted to simplified by hand from pages that gave simplified or pinyin only; characters for lychee pork, satay noodles, sea worm jelly, Hele crab should be checked."
+ ]
+}

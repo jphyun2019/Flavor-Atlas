@@ -1,0 +1,300 @@
+{
+ "region": "east_asia",
+ "cuisine": "mongolian",
+ "dishes": [
+  {
+   "id": "buuz",
+   "name": "Buuz",
+   "native": "бууз",
+   "roman": "buuz",
+   "tier": "core",
+   "category": "dumpling",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "khuushuur",
+   "name": "Khuushuur",
+   "native": "хуушуур",
+   "roman": "khuushuur",
+   "tier": "core",
+   "category": "dumpling",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "tsuivan",
+   "name": "Tsuivan",
+   "native": "цуйван",
+   "roman": "tsuivan",
+   "tier": "core",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "khorkhog",
+   "name": "Khorkhog",
+   "native": "хорхог",
+   "roman": "khorkhog",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "guriltai_shul",
+   "name": "Guriltai shul",
+   "native": "гурилтай шөл",
+   "roman": "guriltai shöl",
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    3,
+    5
+   ]
+  },
+  {
+   "id": "budaatai_khuurga",
+   "name": "Budaatai khuurga",
+   "native": "будаатай хуураг",
+   "roman": "budaatai khuurag",
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "boortsog",
+   "name": "Boortsog",
+   "native": "боорцог",
+   "roman": "boortsog",
+   "tier": "core",
+   "category": "snack",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "bansh",
+   "name": "Bansh",
+   "native": "банш",
+   "roman": "bansh",
+   "tier": "extended",
+   "category": "dumpling",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "bantan",
+   "name": "Bantan",
+   "native": "бантан",
+   "roman": "bantan",
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "chanasan_makh",
+   "name": "Chanasan makh",
+   "native": "чанасан мах",
+   "roman": "chanasan makh",
+   "tier": "extended",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "borts",
+   "name": "Borts",
+   "native": "борц",
+   "roman": "borts",
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    4
+   ]
+  },
+  {
+   "id": "aaruul",
+   "name": "Aaruul",
+   "native": "ааруул",
+   "roman": "aaruul",
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    5
+   ]
+  },
+  {
+   "id": "eezgii",
+   "name": "Eezgii",
+   "native": "ээзгий",
+   "roman": "eezgii",
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "tarag",
+   "name": "Tarag",
+   "native": "тараг",
+   "roman": "tarag",
+   "tier": "extended",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    5
+   ]
+  },
+  {
+   "id": "urum",
+   "name": "Urum (clotted cream)",
+   "native": "өрөм",
+   "roman": "örööm",
+   "tier": "extended",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    4
+   ]
+  }
+ ],
+ "pantry": [
+  {
+   "id": "lamb_tail_fat",
+   "name": "Sheep tail fat",
+   "native": "сүүлний өөх",
+   "type": "fat",
+   "src": [
+    2,
+    5
+   ]
+  },
+  {
+   "id": "butter",
+   "name": "Butter",
+   "native": "цөцгийн тос",
+   "type": "fat",
+   "src": [
+    2,
+    5
+   ]
+  },
+  {
+   "id": "kaymak",
+   "name": "Clotted cream (urum)",
+   "native": "өрөм",
+   "type": "dairy",
+   "src": [
+    2,
+    4
+   ]
+  },
+  {
+   "id": "yogurt",
+   "name": "Yogurt (tarag)",
+   "native": "тараг",
+   "type": "dairy",
+   "src": [
+    1,
+    2,
+    5
+   ]
+  }
+ ],
+ "sources": [
+  "https://www.tasteatlas.com/best-rated-dishes-in-mongolia",
+  "https://www.chefspencil.com/most-popular-foods-in-mongolia/",
+  "https://en.wikipedia.org/wiki/Mongolian_cuisine",
+  "https://insanelygoodrecipes.com/mongolian-foods/",
+  "https://amp.cnn.com/cnn/travel/best-mongolia-foods-cmd",
+  "https://meanwhileinmongolia.com/traditional-mongolian-food/"
+ ],
+ "matches": {},
+ "notes": [
+  "Scope: Mongolian seasoning is minimal (Wikipedia says spices are limited), so the pantry is short: fats and cultured dairy only.",
+  "Scope: left out Mongolian beef and Mongolian barbecue (American Chinese and Taiwanese-origin inventions), suutei tsai, airag, shimiin arkhi, banshtai tsai (drinks), and ul boov (baked).",
+  "Id: urum reuses the shared id kaymak in the pantry; the dish id is urum.",
+  "Uncertain: eezgii is rare and legendary per sources only at two to three mentions; chanasan_makh (plain boiled mutton) and urum are lightly sourced (two publishers each). Boodog is marked infeasible, khorkhog is not (hot stones in a pot are possible at home).",
+  "Candidate: gambir (fried flatbread, cooking method not confirmed), khailmag, jimbii, uuts, sulen hot pot, zookhii, bituu shul, tsotsgii each had one usable source only.",
+  "Uncertain: Web fetch budget ran out mid-task, so no further Mongolian sources were read."
+ ]
+}

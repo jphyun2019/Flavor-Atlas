@@ -1,0 +1,122 @@
+{
+ "region": "africa",
+ "regionName": "Africa",
+ "cuisines": [
+  {
+   "id": "moroccan",
+   "name": "Moroccan",
+   "native": "",
+   "size": 2,
+   "mapTerritory": [
+    "Algeria",
+    "Libya",
+    "Mauritania",
+    "Morocco",
+    "Tunisia",
+    "W. Sahara"
+   ]
+  },
+  {
+   "id": "egyptian",
+   "name": "Egyptian",
+   "native": "",
+   "size": 2,
+   "mapTerritory": [
+    "Egypt",
+    "Sudan"
+   ]
+  },
+  {
+   "id": "west_african",
+   "name": "West African",
+   "native": "",
+   "size": 3,
+   "mapTerritory": [
+    "Benin",
+    "Burkina Faso",
+    "Cabo Verde",
+    "Cameroon",
+    "Central African Rep.",
+    "Chad",
+    "Congo",
+    "Côte d'Ivoire",
+    "Dem. Rep. Congo",
+    "Eq. Guinea",
+    "Gabon",
+    "Gambia",
+    "Ghana",
+    "Guinea",
+    "Guinea-Bissau",
+    "Liberia",
+    "Mali",
+    "Niger",
+    "Senegal",
+    "Sierra Leone",
+    "São Tomé and Principe",
+    "Togo"
+   ]
+  },
+  {
+   "id": "nigerian",
+   "name": "Nigerian",
+   "native": "",
+   "size": 3,
+   "mapTerritory": [
+    "Nigeria"
+   ]
+  },
+  {
+   "id": "ethiopian",
+   "name": "Ethiopian & Eritrean",
+   "native": "",
+   "size": 2,
+   "mapTerritory": [
+    "Djibouti",
+    "Eritrea",
+    "Ethiopia",
+    "Somalia",
+    "Somaliland"
+   ]
+  },
+  {
+   "id": "east_african",
+   "name": "East African (Swahili coast)",
+   "native": "",
+   "size": 2,
+   "mapTerritory": [
+    "Burundi",
+    "Comoros",
+    "Kenya",
+    "Madagascar",
+    "Mauritius",
+    "Rwanda",
+    "S. Sudan",
+    "Seychelles",
+    "Tanzania",
+    "Uganda",
+    "DR Congo: east",
+    "Reunion, Mayotte"
+   ]
+  },
+  {
+   "id": "south_african",
+   "name": "South African",
+   "native": "",
+   "size": 2,
+   "mapTerritory": [
+    "Angola",
+    "Botswana",
+    "Lesotho",
+    "Malawi",
+    "Mozambique",
+    "Namibia",
+    "South Africa",
+    "Zambia",
+    "Zimbabwe",
+    "eSwatini",
+    "DR Congo: Katanga"
+   ]
+  }
+ ],
+ "jonnyDishes": []
+}

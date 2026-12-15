@@ -1,0 +1,342 @@
+[
+{
+"id": "soy_sauce",
+"name": "Soy sauce",
+"type": "sauce"
+},
+{
+"id": "guk_ganjang",
+"name": "Soup soy sauce",
+"type": "sauce"
+},
+{
+"id": "sesame_oil",
+"name": "Toasted sesame oil",
+"type": "fat"
+},
+{
+"id": "gochugaru",
+"name": "Korean chili flakes",
+"type": "spice"
+},
+{
+"id": "gochujang",
+"name": "Fermented chili paste",
+"type": "paste"
+},
+{
+"id": "doenjang",
+"name": "Fermented soybean paste",
+"type": "paste"
+},
+{
+"id": "chunjang",
+"name": "Black bean paste (jjajang)",
+"type": "paste"
+},
+{
+"id": "anchovy_stock",
+"name": "Anchovy-kelp stock",
+"type": "stock"
+},
+{
+"id": "saeujeot",
+"name": "Salted shrimp",
+"type": "sauce"
+},
+{
+"id": "rice_vinegar",
+"name": "Rice vinegar",
+"type": "sauce"
+},
+{
+"id": "black_pepper",
+"name": "Black pepper",
+"type": "spice"
+},
+{
+"id": "huajiao",
+"name": "Sichuan peppercorn",
+"type": "spice"
+},
+{
+"id": "dried_chili",
+"name": "Dried red chilies",
+"type": "spice"
+},
+{
+"id": "doubanjiang",
+"name": "Pixian chili bean paste",
+"type": "paste"
+},
+{
+"id": "shaoxing",
+"name": "Shaoxing rice wine",
+"type": "sauce"
+},
+{
+"id": "oyster_sauce",
+"name": "Oyster sauce",
+"type": "sauce"
+},
+{
+"id": "chili_oil",
+"name": "Chili oil",
+"type": "fat"
+},
+{
+"id": "black_vinegar",
+"name": "Chinkiang black vinegar",
+"type": "sauce"
+},
+{
+"id": "douchi",
+"name": "Fermented black beans",
+"type": "paste"
+},
+{
+"id": "yacai",
+"name": "Preserved mustard greens",
+"type": "pickle"
+},
+{
+"id": "sesame_paste",
+"name": "Chinese sesame paste",
+"type": "paste"
+},
+{
+"id": "cumin",
+"name": "Cumin",
+"type": "spice"
+},
+{
+"id": "white_pepper",
+"name": "White pepper",
+"type": "spice"
+},
+{
+"id": "ginger",
+"name": "Ginger",
+"type": "aromatic"
+},
+{
+"id": "dark_soy",
+"name": "Dark soy sauce",
+"type": "sauce"
+},
+{
+"id": "mirin",
+"name": "Mirin",
+"type": "sauce"
+},
+{
+"id": "dashi",
+"name": "Dashi (kombu, katsuobushi)",
+"type": "stock"
+},
+{
+"id": "miso",
+"name": "Miso",
+"type": "paste"
+},
+{
+"id": "sake",
+"name": "Cooking sake",
+"type": "sauce"
+},
+{
+"id": "curry_roux",
+"name": "Japanese curry roux",
+"type": "paste"
+},
+{
+"id": "yakisoba_sauce",
+"name": "Yakisoba sauce",
+"type": "sauce"
+},
+{
+"id": "aonori",
+"name": "Green laver flakes",
+"type": "garnish"
+},
+{
+"id": "beni_shoga",
+"name": "Pickled red ginger",
+"type": "pickle"
+},
+{
+"id": "fish_sauce",
+"name": "Fish sauce",
+"type": "sauce"
+},
+{
+"id": "birds_eye_chili",
+"name": "Bird's eye chili",
+"type": "spice"
+},
+{
+"id": "nuoc_mau",
+"name": "Caramel sauce",
+"type": "sauce"
+},
+{
+"id": "lime",
+"name": "Lime",
+"type": "citrus"
+},
+{
+"id": "calamansi",
+"name": "Calamansi",
+"type": "citrus"
+},
+{
+"id": "pandan",
+"name": "Pandan leaf",
+"type": "herb"
+},
+{
+"id": "makrut_lime",
+"name": "Makrut lime leaf",
+"type": "herb"
+},
+{
+"id": "red_curry_paste",
+"name": "Red curry paste",
+"type": "paste"
+},
+{
+"id": "yellow_curry_paste",
+"name": "Yellow curry paste",
+"type": "paste"
+},
+{
+"id": "coconut_milk",
+"name": "Coconut milk",
+"type": "fat"
+},
+{
+"id": "palm_sugar",
+"name": "Palm sugar",
+"type": "sweetener"
+},
+{
+"id": "thai_basil",
+"name": "Thai basil",
+"type": "herb"
+},
+{
+"id": "galangal",
+"name": "Galangal",
+"type": "aromatic"
+},
+{
+"id": "kecap_manis",
+"name": "Sweet soy sauce",
+"type": "sauce"
+},
+{
+"id": "lemongrass",
+"name": "Lemongrass",
+"type": "aromatic"
+},
+{
+"id": "turmeric",
+"name": "Turmeric",
+"type": "spice"
+},
+{
+"id": "terasi",
+"name": "Shrimp paste",
+"type": "paste"
+},
+{
+"id": "candlenut",
+"name": "Candlenut",
+"type": "nut"
+},
+{
+"id": "sambal",
+"name": "Sambal",
+"type": "paste"
+},
+{
+"id": "olive_oil",
+"name": "Olive oil",
+"type": "fat"
+},
+{
+"id": "peperoncino",
+"name": "Red pepper flakes",
+"type": "spice"
+},
+{
+"id": "oregano",
+"name": "Oregano",
+"type": "herb"
+},
+{
+"id": "basil",
+"name": "Basil",
+"type": "herb"
+},
+{
+"id": "white_wine",
+"name": "Dry white wine",
+"type": "sauce"
+},
+{
+"id": "guanciale",
+"name": "Cured pork jowl",
+"type": "cured meat"
+},
+{
+"id": "pecorino",
+"name": "Pecorino Romano",
+"type": "cheese"
+},
+{
+"id": "parmigiano",
+"name": "Parmigiano Reggiano",
+"type": "cheese"
+},
+{
+"id": "butter",
+"name": "Butter",
+"type": "fat"
+},
+{
+"id": "lemon",
+"name": "Lemon",
+"type": "citrus"
+},
+{
+"id": "parsley",
+"name": "Flat-leaf parsley",
+"type": "herb"
+},
+{
+"id": "shallot",
+"name": "Shallot",
+"type": "aromatic"
+},
+{
+"id": "chicken_stock",
+"name": "Chicken stock",
+"type": "stock"
+},
+{
+"id": "rau_thom",
+"name": "Vietnamese herb plate (mint, perilla, cilantro)",
+"type": "herb"
+},
+{
+"id": "coriander_seed",
+"name": "Coriander seed",
+"type": "spice"
+},
+{
+"id": "thyme",
+"name": "Thyme",
+"type": "herb"
+}
+]

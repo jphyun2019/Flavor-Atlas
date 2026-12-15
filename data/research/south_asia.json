@@ -1,0 +1,3329 @@
+{
+ "region": "south_asia",
+ "cuisines": {
+  "pakistani": {
+   "dishes": [
+    {
+     "id": "nihari",
+     "name": "Nihari",
+     "native": "نہاری",
+     "roman": "nihari",
+     "tier": "core",
+     "category": "stew",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "haleem",
+     "name": "Haleem",
+     "native": "حلیم",
+     "roman": "haleem",
+     "tier": "core",
+     "category": "stew",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "chapli_kebab",
+     "name": "Chapli kebab",
+     "native": "چپلی کباب",
+     "roman": "chapli kabab",
+     "tier": "core",
+     "category": "grill",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "karahi",
+     "name": "Chicken karahi",
+     "native": "چکن کڑاہی",
+     "roman": "chicken karahi",
+     "tier": "core",
+     "category": "stew",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "sindhi_biryani",
+     "name": "Sindhi biryani",
+     "native": "سندھی بریانی",
+     "roman": "sindhi biryani",
+     "tier": "core",
+     "category": "rice",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      4
+     ]
+    },
+    {
+     "id": "seekh_kebab",
+     "name": "Seekh kebab",
+     "native": "سیخ کباب",
+     "roman": "seekh kabab",
+     "tier": "extended",
+     "category": "grill",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "sajji",
+     "name": "Sajji",
+     "native": "سجی",
+     "roman": "sajji",
+     "tier": "extended",
+     "category": "grill",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      5
+     ]
+    },
+    {
+     "id": "halwa_puri",
+     "name": "Halwa puri",
+     "native": "حلوہ پوری",
+     "roman": "halwa puri",
+     "tier": "extended",
+     "category": "street",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      4
+     ]
+    },
+    {
+     "id": "paya",
+     "name": "Paya",
+     "native": "پائے",
+     "roman": "paye",
+     "tier": "extended",
+     "category": "soup",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      4
+     ]
+    },
+    {
+     "id": "kabuli_pulao_pakistani",
+     "name": "Kabuli pulao",
+     "native": "کابلی پلاؤ",
+     "roman": "kabuli pulao",
+     "tier": "extended",
+     "category": "rice",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      4
+     ]
+    },
+    {
+     "id": "sheer_khurma",
+     "name": "Sheer khurma",
+     "native": "شیر خرمہ",
+     "roman": "sheer khurma",
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      4
+     ]
+    },
+    {
+     "id": "falooda",
+     "name": "Falooda",
+     "native": "فالودہ",
+     "roman": "falooda",
+     "tier": "extended",
+     "category": "drink",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      1
+     ]
+    }
+   ],
+   "pantry": [
+    {
+     "id": "basmati_rice",
+     "name": "Basmati rice",
+     "native": "باسمتی چاول",
+     "type": "grain",
+     "src": [
+      0,
+      1,
+      3
+     ]
+    },
+    {
+     "id": "wheat_flour",
+     "name": "Wheat flour (atta)",
+     "native": "آٹا",
+     "type": "grain",
+     "src": [
+      0,
+      1,
+      4
+     ]
+    },
+    {
+     "id": "chickpea",
+     "name": "Chickpeas",
+     "native": "چنے",
+     "type": "protein",
+     "src": [
+      0,
+      1,
+      3
+     ]
+    },
+    {
+     "id": "goat",
+     "name": "Goat (mutton)",
+     "native": "بکرے کا گوشت",
+     "type": "protein",
+     "src": [
+      0,
+      1,
+      3
+     ]
+    },
+    {
+     "id": "lamb",
+     "name": "Lamb",
+     "native": "بھیڑ کا گوشت",
+     "type": "protein",
+     "src": [
+      0,
+      1,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "chicken",
+     "name": "Chicken",
+     "native": "مرغی",
+     "type": "protein",
+     "src": [
+      0,
+      1,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "beef",
+     "name": "Beef",
+     "native": "گائے کا گوشت",
+     "type": "protein",
+     "src": [
+      0,
+      1,
+      3
+     ]
+    },
+    {
+     "id": "ghee",
+     "name": "Ghee",
+     "native": "گھی",
+     "type": "dairy",
+     "src": [
+      0,
+      1,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "yogurt",
+     "name": "Yogurt",
+     "native": "دہی",
+     "type": "dairy",
+     "src": [
+      0,
+      1,
+      3
+     ]
+    },
+    {
+     "id": "garam_masala",
+     "name": "Garam masala",
+     "native": "گرم مسالہ",
+     "type": "spice",
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "cumin",
+     "name": "Cumin",
+     "native": "زیرہ",
+     "type": "spice",
+     "src": [
+      0,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "turmeric",
+     "name": "Turmeric",
+     "native": "ہلدی",
+     "type": "spice",
+     "src": [
+      0,
+      1,
+      3
+     ]
+    },
+    {
+     "id": "coriander_seed",
+     "name": "Coriander seed",
+     "native": "دھنیا",
+     "type": "spice",
+     "src": [
+      0,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "chili_powder",
+     "name": "Red chili powder",
+     "native": "لال مرچ",
+     "type": "spice",
+     "src": [
+      0,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "cardamom",
+     "name": "Cardamom",
+     "native": "الائچی",
+     "type": "spice",
+     "src": [
+      0,
+      1,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "clove",
+     "name": "Clove",
+     "native": "لونگ",
+     "type": "spice",
+     "src": [
+      0,
+      4
+     ]
+    },
+    {
+     "id": "cinnamon",
+     "name": "Cinnamon",
+     "native": "دارچینی",
+     "type": "spice",
+     "src": [
+      0,
+      4
+     ]
+    },
+    {
+     "id": "black_pepper",
+     "name": "Black pepper",
+     "native": "کالی مرچ",
+     "type": "spice",
+     "src": [
+      0,
+      4
+     ]
+    },
+    {
+     "id": "ginger",
+     "name": "Ginger",
+     "native": "ادرک",
+     "type": "aromatic",
+     "src": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "garlic",
+     "name": "Garlic",
+     "native": "لہسن",
+     "type": "aromatic",
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "onion",
+     "name": "Onion",
+     "native": "پیاز",
+     "type": "produce",
+     "src": [
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "tomato",
+     "name": "Tomato",
+     "native": "ٹماٹر",
+     "type": "produce",
+     "src": [
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "fresh_chili",
+     "name": "Green chili",
+     "native": "ہری مرچ",
+     "type": "produce",
+     "src": [
+      1,
+      3
+     ]
+    },
+    {
+     "id": "saffron",
+     "name": "Saffron",
+     "native": "زعفران",
+     "type": "spice",
+     "src": [
+      0,
+      1,
+      4
+     ]
+    },
+    {
+     "id": "tamarind",
+     "name": "Tamarind",
+     "native": "املی",
+     "type": "sauce",
+     "src": [
+      0,
+      3
+     ]
+    }
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Pakistani_cuisine",
+    "https://tastingtable.com/1178559/traditional-pakistani-dishes-everyone-needs-to-try-once",
+    "https://thecanadianencyclopedia.ca/en/article/popular-pakistani-dishes-in-canada",
+    "https://www.remitly.com/blog/lifestyle-culture/top-dishes-from-pakistan",
+    "https://gulfnews.com/food/biryani-lahori-fish-pulao--pakistani-cuisine-and-its-presence-in-the-uae-1.1614580263565",
+    "https://artsandculture.google.com/story/tQWxt2Xaoc2Fqw"
+   ],
+   "matches": {},
+   "notes": [
+    "Scope: Biryani in general is left to North Indian; Pakistan's entry is the regional Sindhi biryani, named by Tasting Table, Gulf News and Wikipedia.",
+    "Scope: Seekh kebab is placed here rather than under North Indian, since all four Pakistani sources name it. North Indian sources claim it too.",
+    "Scope: Lassi, korma, saag and chana masala also appear in the Pakistani sources, but are left to North Indian because they are shared Punjabi and Mughlai dishes claimed more often there.",
+    "Uncertain: Falooda is used as the drink entry. It is a dessert drink. Doodh pati chai and lassi are the other options; only Wikipedia named doodh pati chai.",
+    "Uncertain: Karahi is given the id karahi with the name Chicken karahi. Mutton karahi is the same dish with goat.",
+    "Candidate: Chapshoro, namkeen gosht, maash ki daal, bun kebab and sohan halwa were each named by only one source opened.",
+    "Id: Kabuli pulao has its home in Afghan cuisine (another region), so the Pakistani entry uses kabuli_pulao_pakistani.",
+    "Uncertain: The goat and lamb pantry entries overlap. In Pakistan, mutton usually means goat."
+   ]
+  },
+  "north_indian": {
+   "dishes": [
+    {
+     "id": "butter_chicken",
+     "name": "Butter chicken",
+     "native": "मुर्ग़ मखनी",
+     "roman": "murgh makhani",
+     "tier": "core",
+     "category": "stew",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      4,
+      5,
+      9
+     ]
+    },
+    {
+     "id": "dal_makhani",
+     "name": "Dal makhani",
+     "native": "दाल मखनी",
+     "roman": "dal makhani",
+     "tier": "core",
+     "category": "stew",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      9
+     ]
+    },
+    {
+     "id": "chole_bhature",
+     "name": "Chole bhature",
+     "native": "छोले भटूरे",
+     "roman": "chole bhature",
+     "tier": "core",
+     "category": "street",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      6
+     ]
+    },
+    {
+     "id": "tandoori_chicken",
+     "name": "Tandoori chicken",
+     "native": "तंदूरी मुर्ग़",
+     "roman": "tandoori murgh",
+     "tier": "core",
+     "category": "grill",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      5
+     ]
+    },
+    {
+     "id": "biryani",
+     "name": "Biryani",
+     "native": "बिरयानी",
+     "roman": "biryani",
+     "tier": "core",
+     "category": "rice",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      3,
+      12
+     ]
+    },
+    {
+     "id": "rogan_josh",
+     "name": "Rogan josh",
+     "native": "रोगन जोश",
+     "roman": "rogan josh",
+     "tier": "core",
+     "category": "braise",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      7,
+      10
+     ]
+    },
+    {
+     "id": "palak_paneer",
+     "name": "Palak paneer",
+     "native": "पालक पनीर",
+     "roman": "palak paneer",
+     "tier": "core",
+     "category": "stew",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      5
+     ]
+    },
+    {
+     "id": "naan",
+     "name": "Naan",
+     "native": "नान",
+     "roman": "naan",
+     "tier": "core",
+     "category": "bread",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      5
+     ]
+    },
+    {
+     "id": "samosa",
+     "name": "Samosa",
+     "native": "समोसा",
+     "roman": "samosa",
+     "tier": "core",
+     "category": "snack",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      3,
+      6
+     ]
+    },
+    {
+     "id": "rajma",
+     "name": "Rajma",
+     "native": "राजमा",
+     "roman": "rajma",
+     "tier": "core",
+     "category": "stew",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "aloo_paratha",
+     "name": "Aloo paratha",
+     "native": "आलू पराठा",
+     "roman": "aloo paratha",
+     "tier": "core",
+     "category": "bread",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "sarson_ka_saag",
+     "name": "Sarson ka saag",
+     "native": "सरसों का साग",
+     "roman": "sarson ka saag",
+     "tier": "core",
+     "category": "stew",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      4,
+      5,
+      9
+     ]
+    },
+    {
+     "id": "korma",
+     "name": "Korma",
+     "native": "क़ोरमा",
+     "roman": "korma",
+     "tier": "extended",
+     "category": "braise",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      12
+     ]
+    },
+    {
+     "id": "pani_puri",
+     "name": "Pani puri",
+     "native": "पानी पूरी",
+     "roman": "pani puri",
+     "tier": "extended",
+     "category": "street",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      3,
+      6
+     ]
+    },
+    {
+     "id": "lassi",
+     "name": "Lassi",
+     "native": "लस्सी",
+     "roman": "lassi",
+     "tier": "extended",
+     "category": "drink",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      5,
+      9
+     ]
+    },
+    {
+     "id": "kheer",
+     "name": "Kheer",
+     "native": "खीर",
+     "roman": "kheer",
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      2
+     ]
+    },
+    {
+     "id": "malai_kofta",
+     "name": "Malai kofta",
+     "native": "मलाई कोफ़्ता",
+     "roman": "malai kofta",
+     "tier": "extended",
+     "category": "stew",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "aloo_gobi",
+     "name": "Aloo gobi",
+     "native": "आलू गोभी",
+     "roman": "aloo gobhi",
+     "tier": "extended",
+     "category": "side",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "jalebi",
+     "name": "Jalebi",
+     "native": "जलेबी",
+     "roman": "jalebi",
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      3
+     ]
+    },
+    {
+     "id": "kulfi",
+     "name": "Kulfi",
+     "native": "कुल्फ़ी",
+     "roman": "kulfi",
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      12
+     ]
+    },
+    {
+     "id": "amritsari_kulcha",
+     "name": "Amritsari kulcha",
+     "native": "अमृतसरी कुलचा",
+     "roman": "amritsari kulcha",
+     "tier": "extended",
+     "category": "bread",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      4,
+      9
+     ]
+    },
+    {
+     "id": "amritsari_fish",
+     "name": "Amritsari fish",
+     "native": "अमृतसरी मछली",
+     "roman": "amritsari machhi",
+     "tier": "extended",
+     "category": "fried",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      1,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "kadhi_pakora",
+     "name": "Kadhi pakora",
+     "native": "कढ़ी पकौड़ा",
+     "roman": "kadhi pakoda",
+     "tier": "extended",
+     "category": "stew",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      5
+     ]
+    },
+    {
+     "id": "dum_aloo",
+     "name": "Dum aloo",
+     "native": "दम आलू",
+     "roman": "dum aloo",
+     "tier": "extended",
+     "category": "braise",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      10
+     ]
+    },
+    {
+     "id": "aloo_tikki",
+     "name": "Aloo tikki",
+     "native": "आलू टिक्की",
+     "roman": "aloo tikki",
+     "tier": "extended",
+     "category": "street",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      1,
+      6
+     ]
+    },
+    {
+     "id": "galouti_kebab",
+     "name": "Galouti kebab",
+     "native": "गलौटी कबाब",
+     "roman": "galouti kabab",
+     "tier": "extended",
+     "category": "grill",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      3,
+      12
+     ]
+    },
+    {
+     "id": "gushtaba",
+     "name": "Gushtaba",
+     "native": "گوشتابہ / गुश्ताबा",
+     "roman": "goshtaba",
+     "tier": "extended",
+     "category": "stew",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      7,
+      10
+     ]
+    },
+    {
+     "id": "dal_baati_churma",
+     "name": "Dal baati churma",
+     "native": "दाल बाटी चूरमा",
+     "roman": "dal baati churma",
+     "tier": "extended",
+     "category": "other",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      8
+     ]
+    },
+    {
+     "id": "ghewar",
+     "name": "Ghewar",
+     "native": "घेवर",
+     "roman": "ghevar",
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      1,
+      8
+     ]
+    },
+    {
+     "id": "thandai",
+     "name": "Thandai",
+     "native": "ठंडाई",
+     "roman": "thandai",
+     "tier": "extended",
+     "category": "drink",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      2,
+      3
+     ]
+    }
+   ],
+   "pantry": [
+    {
+     "id": "basmati_rice",
+     "name": "Basmati rice",
+     "native": "बासमती चावल",
+     "type": "grain",
+     "src": [
+      1,
+      11
+     ]
+    },
+    {
+     "id": "wheat_flour",
+     "name": "Whole wheat flour (atta)",
+     "native": "आटा",
+     "type": "grain",
+     "src": [
+      1,
+      5,
+      11
+     ]
+    },
+    {
+     "id": "gram_flour",
+     "name": "Gram flour (besan)",
+     "native": "बेसन",
+     "type": "grain",
+     "src": [
+      1,
+      11
+     ]
+    },
+    {
+     "id": "urad_dal",
+     "name": "Urad dal (black gram)",
+     "native": "उड़द दाल",
+     "type": "protein",
+     "src": [
+      1,
+      11
+     ]
+    },
+    {
+     "id": "moong_dal",
+     "name": "Moong dal (mung beans)",
+     "native": "मूंग दाल",
+     "type": "protein",
+     "src": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "kidney_bean",
+     "name": "Kidney beans (rajma)",
+     "native": "राजमा",
+     "type": "protein",
+     "src": [
+      1,
+      2,
+      11
+     ]
+    },
+    {
+     "id": "chickpea",
+     "name": "Chickpeas",
+     "native": "छोले / काबुली चना",
+     "type": "protein",
+     "src": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "paneer",
+     "name": "Paneer",
+     "native": "पनीर",
+     "type": "dairy",
+     "src": [
+      1,
+      2,
+      5,
+      11
+     ]
+    },
+    {
+     "id": "ghee",
+     "name": "Ghee",
+     "native": "घी",
+     "type": "dairy",
+     "src": [
+      1,
+      2,
+      5,
+      11
+     ]
+    },
+    {
+     "id": "butter",
+     "name": "Butter",
+     "native": "मक्खन",
+     "type": "dairy",
+     "src": [
+      1,
+      5
+     ]
+    },
+    {
+     "id": "cream",
+     "name": "Cream",
+     "native": "मलाई",
+     "type": "dairy",
+     "src": [
+      1,
+      2,
+      5
+     ]
+    },
+    {
+     "id": "yogurt",
+     "name": "Yogurt (dahi)",
+     "native": "दही",
+     "type": "dairy",
+     "src": [
+      1,
+      2,
+      5,
+      11
+     ]
+    },
+    {
+     "id": "milk",
+     "name": "Milk",
+     "native": "दूध",
+     "type": "dairy",
+     "src": [
+      2,
+      5
+     ]
+    },
+    {
+     "id": "garam_masala",
+     "name": "Garam masala",
+     "native": "गरम मसाला",
+     "type": "spice",
+     "src": [
+      1,
+      2,
+      11
+     ]
+    },
+    {
+     "id": "cumin",
+     "name": "Cumin",
+     "native": "जीरा",
+     "type": "spice",
+     "src": [
+      1,
+      2,
+      11
+     ]
+    },
+    {
+     "id": "coriander_seed",
+     "name": "Coriander seed",
+     "native": "धनिया",
+     "type": "spice",
+     "src": [
+      1,
+      11
+     ]
+    },
+    {
+     "id": "turmeric",
+     "name": "Turmeric",
+     "native": "हल्दी",
+     "type": "spice",
+     "src": [
+      1,
+      11
+     ]
+    },
+    {
+     "id": "chili_powder",
+     "name": "Red chili powder",
+     "native": "लाल मिर्च",
+     "type": "spice",
+     "src": [
+      1,
+      11
+     ]
+    },
+    {
+     "id": "cardamom",
+     "name": "Green cardamom",
+     "native": "इलायची",
+     "type": "spice",
+     "src": [
+      1,
+      2,
+      7,
+      11
+     ]
+    },
+    {
+     "id": "cinnamon",
+     "name": "Cinnamon",
+     "native": "दालचीनी",
+     "type": "spice",
+     "src": [
+      2,
+      11
+     ]
+    },
+    {
+     "id": "kasuri_methi",
+     "name": "Dried fenugreek leaves (kasuri methi)",
+     "native": "कसूरी मेथी",
+     "type": "aromatic",
+     "src": [
+      1,
+      11
+     ]
+    },
+    {
+     "id": "asafoetida",
+     "name": "Asafoetida (hing)",
+     "native": "हींग",
+     "type": "spice",
+     "src": [
+      1,
+      11
+     ]
+    },
+    {
+     "id": "saffron",
+     "name": "Saffron",
+     "native": "केसर",
+     "type": "spice",
+     "src": [
+      1,
+      7,
+      11
+     ]
+    },
+    {
+     "id": "ginger",
+     "name": "Ginger",
+     "native": "अदरक",
+     "type": "aromatic",
+     "src": [
+      1,
+      11
+     ]
+    },
+    {
+     "id": "garlic",
+     "name": "Garlic",
+     "native": "लहसुन",
+     "type": "aromatic",
+     "src": [
+      1,
+      2,
+      11
+     ]
+    },
+    {
+     "id": "onion",
+     "name": "Onion",
+     "native": "प्याज़",
+     "type": "produce",
+     "src": [
+      1,
+      2,
+      11
+     ]
+    },
+    {
+     "id": "tomato",
+     "name": "Tomato",
+     "native": "टमाटर",
+     "type": "produce",
+     "src": [
+      1,
+      2,
+      11
+     ]
+    },
+    {
+     "id": "potato",
+     "name": "Potato",
+     "native": "आलू",
+     "type": "produce",
+     "src": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "spinach",
+     "name": "Spinach",
+     "native": "पालक",
+     "type": "produce",
+     "src": [
+      1,
+      2,
+      5
+     ]
+    },
+    {
+     "id": "mustard_greens",
+     "name": "Mustard greens",
+     "native": "सरसों का साग",
+     "type": "produce",
+     "src": [
+      1,
+      5
+     ]
+    },
+    {
+     "id": "mustard_oil",
+     "name": "Mustard oil",
+     "native": "सरसों का तेल",
+     "type": "other",
+     "src": [
+      1,
+      7
+     ]
+    },
+    {
+     "id": "jaggery",
+     "name": "Jaggery",
+     "native": "गुड़",
+     "type": "sweetener",
+     "src": [
+      2,
+      11
+     ]
+    },
+    {
+     "id": "chicken",
+     "name": "Chicken",
+     "native": "मुर्ग़ा",
+     "type": "protein",
+     "src": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "lamb",
+     "name": "Lamb or mutton",
+     "native": "मटन",
+     "type": "protein",
+     "src": [
+      1,
+      2
+     ]
+    }
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/North_Indian_cuisine",
+    "https://www.lacademie.com/north-indian-foods",
+    "https://www.cozymeal.com/magazine/North-Indian-food",
+    "https://www.incredibleindia.gov.in/en/uttar-pradesh/lucknow/food-guide-what-and-where-to-eat-in-lucknow",
+    "https://www.incredibleindia.gov.in/en/punjab/amritsar/a-foodies-wonderland",
+    "https://www.sbs.com.au/food/article/2021/11/17/punjabi-cuisine-symbol-its-people-bold-rich-and-bursting-life",
+    "https://www.incredibleindia.gov.in/en/delhi/delhi/a-captivating-journey-of-flavours",
+    "https://www.incredibleindia.gov.in/en/jammu-and-kashmir/gulmarg/feast-for-the-senses-in-gulmarg-the-complete-guide-to-wazwan",
+    "https://www.incredibleindia.gov.in/en/rajasthan/udaipur/udaipurs-culinary-chronicles",
+    "https://www.onmanorama.com/food/features/2018/06/30/punjab-cuisine-dishes-butter-chicken-lassi.html",
+    "https://outlooktraveller.com/ampstories/experiences/food-and-drink/top-10-dishes-to-try-on-your-kashmir-trip",
+    "https://www.tastingtable.com/689854/10-essential-ingredients-for-indian-cooking",
+    "https://www.sahapedia.org/kebabs-korma-and-beyond"
+   ],
+   "matches": {},
+   "notes": [
+    "Scope: The map territory covers north, west and central India. Two Rajasthani dishes are included (dal baati churma, ghewar). Gujarati and Maharashtrian dishes such as dhokla and pav bhaji are left out to stay within the two-dish limit.",
+    "Scope: Kashmiri dishes (rogan josh, gushtaba) are treated as part of North Indian, as the Wikipedia North Indian page does.",
+    "Scope: Seekh kebab and nihari are placed under Pakistani. Biryani as a general dish is placed here (Awadhi and Delhi dum biryani). Hyderabadi biryani is a candidate for South Indian.",
+    "Uncertain: Rarity is skewed because so many North Indian dishes are known worldwide. Aloo gobi, jalebi, kulfi and malai kofta are marked rare only to meet the 15/10/5 target. Sarson ka saag is core but marked rare because it is a Punjabi winter dish.",
+    "Uncertain: Lassi is placed here, not under Pakistani, though Pakistani sources also list it.",
+    "Uncertain: Several sources come from one publisher, incredibleindia.gov.in (indices 3, 4, 6, 7, 8). No entry depends on two of them alone.",
+    "Candidate: Paneer tikka, gulab jamun (named only by Wikipedia among the opened pages), masala chai, kachori, baingan bharta, nihari, chicken tikka masala and murgh musallam fit the cuisine but were left out to keep the list at 30 or for lack of a second source.",
+    "Id: Urad dal and moong dal use the Indian product names as ids, since split dals are sold under those names."
+   ]
+  },
+  "nepali": {
+   "dishes": [
+    {
+     "id": "dal_bhat",
+     "name": "Dal bhat",
+     "native": "दाल भात",
+     "roman": "dal bhat",
+     "tier": "core",
+     "category": "rice",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "momo_nepali",
+     "name": "Momo",
+     "native": "म:म:",
+     "roman": "mo:mo",
+     "tier": "core",
+     "category": "dumpling",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "sel_roti",
+     "name": "Sel roti",
+     "native": "सेल रोटी",
+     "roman": "sel roti",
+     "tier": "core",
+     "category": "bread",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "gundruk_ko_jhol",
+     "name": "Gundruk ko jhol",
+     "native": "गुन्द्रुकको झोल",
+     "roman": "gundruk ko jhol",
+     "tier": "extended",
+     "category": "soup",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "dhido",
+     "name": "Dhido",
+     "native": "ढिँडो",
+     "roman": "dhindo",
+     "tier": "extended",
+     "category": "other",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      4
+     ]
+    },
+    {
+     "id": "chatamari",
+     "name": "Chatamari",
+     "native": "चतामरी",
+     "roman": "chatamari",
+     "tier": "extended",
+     "category": "street",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "ema_datshi",
+     "name": "Ema datshi",
+     "native": "ཨེ་མ་དར་ཚིལ་",
+     "roman": "ema datshi",
+     "tier": "extended",
+     "category": "stew",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      5,
+      6
+     ]
+    },
+    {
+     "id": "yomari",
+     "name": "Yomari",
+     "native": "योमरी",
+     "roman": "yomari",
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "pantry": [
+    {
+     "id": "long_grain_rice",
+     "name": "Rice",
+     "native": "चामल",
+     "type": "grain",
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "masoor_dal",
+     "name": "Red lentils (masoor dal)",
+     "native": "मसुरो दाल",
+     "type": "protein",
+     "src": [
+      1,
+      2,
+      4
+     ]
+    },
+    {
+     "id": "buckwheat",
+     "name": "Buckwheat",
+     "native": "फापर",
+     "type": "grain",
+     "src": [
+      1,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "millet",
+     "name": "Millet",
+     "native": "कोदो",
+     "type": "grain",
+     "src": [
+      1,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "rice_flour",
+     "name": "Rice flour",
+     "native": "चामलको पिठो",
+     "type": "grain",
+     "src": [
+      1,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "turmeric",
+     "name": "Turmeric",
+     "native": "बेसार",
+     "type": "spice",
+     "src": [
+      1,
+      4,
+      7
+     ]
+    },
+    {
+     "id": "cumin",
+     "name": "Cumin",
+     "native": "जीरा",
+     "type": "spice",
+     "src": [
+      1,
+      4,
+      7
+     ]
+    },
+    {
+     "id": "coriander_seed",
+     "name": "Coriander seed",
+     "native": "धनियाँ",
+     "type": "spice",
+     "src": [
+      1,
+      4,
+      7
+     ]
+    },
+    {
+     "id": "fenugreek_seed",
+     "name": "Fenugreek seed",
+     "native": "मेथी",
+     "type": "spice",
+     "src": [
+      0,
+      7
+     ]
+    },
+    {
+     "id": "asafoetida",
+     "name": "Asafoetida",
+     "native": "हिङ",
+     "type": "spice",
+     "src": [
+      0,
+      7
+     ]
+    },
+    {
+     "id": "timur",
+     "name": "Timur (Nepali pepper)",
+     "native": "टिमुर",
+     "type": "spice",
+     "src": [
+      0,
+      8
+     ]
+    },
+    {
+     "id": "jimbu",
+     "name": "Jimbu (Himalayan aromatic herb)",
+     "native": "जिम्बु",
+     "type": "aromatic",
+     "src": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "ginger",
+     "name": "Ginger",
+     "native": "अदुवा",
+     "type": "aromatic",
+     "src": [
+      1,
+      4,
+      7
+     ]
+    },
+    {
+     "id": "garlic",
+     "name": "Garlic",
+     "native": "लसुन",
+     "type": "aromatic",
+     "src": [
+      1,
+      4,
+      7
+     ]
+    },
+    {
+     "id": "onion",
+     "name": "Onion",
+     "native": "प्याज",
+     "type": "produce",
+     "src": [
+      1,
+      7
+     ]
+    },
+    {
+     "id": "fresh_chili",
+     "name": "Green chili",
+     "native": "खुर्सानी",
+     "type": "produce",
+     "src": [
+      1,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "ghee",
+     "name": "Ghee",
+     "native": "घ्यू",
+     "type": "dairy",
+     "src": [
+      1,
+      4
+     ]
+    },
+    {
+     "id": "yogurt",
+     "name": "Yogurt",
+     "native": "दही",
+     "type": "dairy",
+     "src": [
+      1,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "gundruk",
+     "name": "Gundruk (fermented leafy greens)",
+     "native": "गुन्द्रुक",
+     "type": "other",
+     "src": [
+      1,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "datshi",
+     "name": "Datshi (Bhutanese farm cheese)",
+     "native": "དར་ཚིལ་",
+     "type": "dairy",
+     "src": [
+      5,
+      6
+     ]
+    }
+   ],
+   "sources": [
+    "https://ntb.gov.np/things-to-do/food-&-culinary",
+    "https://www.tastingtable.com/1987551/nepali-dishes-try-once/",
+    "https://www.tatlerasia.com/dining/food/nepalese-dishes",
+    "https://english.onlinekhabar.com/local-foods-in-nepal.html",
+    "https://www.remitly.com/blog/en-au/food/national-dish-of-nepal",
+    "https://bhutan.travel/journal/editorial/the-diverse-and-delicious-food-of-bhutan",
+    "https://en.wikipedia.org/wiki/Ema_datshi",
+    "https://theannapurnaexpress.com/story/47727",
+    "https://theannapurnaexpress.com/story/45659"
+   ],
+   "matches": {},
+   "notes": [
+    "Id: Momo has its home under Tibetan, so the Nepali entry uses momo_nepali.",
+    "Scope: Bhutan is in this territory. One Bhutanese dish (ema datshi) and its cheese (datshi) are included. Sikkim adds no separate entry.",
+    "Uncertain: No drink is on the list. The tourism board names tongba, chhyang and aila (local alcohol), and bhutan.travel names suja (butter tea), but none had two sources and the eight slots went to dishes.",
+    "Uncertain: Thukpa is named by Tasting Table, Tatler and Remitly, but it is left out because its home is Tibetan.",
+    "Candidate: Sekuwa, juju dhau, aloo tama, choila, bara and samay baji each had support, but did not fit in eight slots.",
+    "Uncertain: Sources say only rice or lentils. long_grain_rice and masoor_dal are the closest generic ids. Bhutan eats red rice.",
+    "Uncertain: The tourism board lists methi, hing, jwanu (ajwain), chuk and chhyapi as common seasonings. Only methi and hing found a second source.",
+    "Uncertain: The two Annapurna Express pages (indices 7 and 8) are from the same publisher. No entry rests on both of them alone."
+   ]
+  },
+  "bengali": {
+   "dishes": [
+    {
+     "id": "shorshe_ilish",
+     "name": "Shorshe ilish",
+     "native": "সর্ষে ইলিশ",
+     "roman": "shorshe ilish",
+     "tier": "core",
+     "category": "braise",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      3
+     ]
+    },
+    {
+     "id": "machher_jhol",
+     "name": "Machher jhol",
+     "native": "মাছের ঝোল",
+     "roman": "machher jhol",
+     "tier": "core",
+     "category": "stew",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      2,
+      7
+     ]
+    },
+    {
+     "id": "kosha_mangsho",
+     "name": "Kosha mangsho",
+     "native": "কষা মাংস",
+     "roman": "kosha mangsho",
+     "tier": "core",
+     "category": "braise",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      2,
+      3,
+      7
+     ]
+    },
+    {
+     "id": "kacchi_biryani",
+     "name": "Kacchi biryani",
+     "native": "কাচ্চি বিরিয়ানি",
+     "roman": "kacchi biryani",
+     "tier": "core",
+     "category": "rice",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      6
+     ]
+    },
+    {
+     "id": "rosogolla",
+     "name": "Rosogolla",
+     "native": "রসগোল্লা",
+     "roman": "rosogolla",
+     "tier": "core",
+     "category": "dessert",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "phuchka",
+     "name": "Phuchka",
+     "native": "ফুচকা",
+     "roman": "phuchka",
+     "tier": "extended",
+     "category": "street",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      3,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "mishti_doi",
+     "name": "Mishti doi",
+     "native": "মিষ্টি দই",
+     "roman": "mishti doi",
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      6,
+      8
+     ]
+    },
+    {
+     "id": "shukto",
+     "name": "Shukto",
+     "native": "শুক্তো",
+     "roman": "shukto",
+     "tier": "extended",
+     "category": "stew",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": "bhorta",
+     "name": "Bhorta",
+     "native": "ভর্তা",
+     "roman": "bhorta",
+     "tier": "extended",
+     "category": "side",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      1,
+      6
+     ]
+    },
+    {
+     "id": "borhani",
+     "name": "Borhani",
+     "native": "বোরহানি",
+     "roman": "borhani",
+     "tier": "extended",
+     "category": "drink",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      6
+     ]
+    },
+    {
+     "id": "chingri_malai_curry",
+     "name": "Chingri malai curry",
+     "native": "চিংড়ি মালাইকারি",
+     "roman": "chingri malaikari",
+     "tier": "extended",
+     "category": "stew",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      3,
+      8
+     ]
+    },
+    {
+     "id": "patishapta",
+     "name": "Patishapta",
+     "native": "পাটিসাপটা",
+     "roman": "patishapta",
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      3
+     ]
+    }
+   ],
+   "pantry": [
+    {
+     "id": "mustard_oil",
+     "name": "Mustard oil",
+     "native": "সরিষার তেল",
+     "type": "other",
+     "src": [
+      0,
+      2
+     ]
+    },
+    {
+     "id": "panch_phoron",
+     "name": "Panch phoron (five-spice mix)",
+     "native": "পাঁচফোড়ন",
+     "type": "spice",
+     "src": [
+      4,
+      5
+     ]
+    },
+    {
+     "id": "mustard_seed",
+     "name": "Mustard seed",
+     "native": "সর্ষে",
+     "type": "spice",
+     "src": [
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "nigella_seed",
+     "name": "Nigella seed (kalonji)",
+     "native": "কালোজিরা",
+     "type": "spice",
+     "src": [
+      4,
+      5
+     ]
+    },
+    {
+     "id": "fennel_seed",
+     "name": "Fennel seed",
+     "native": "মৌরি",
+     "type": "spice",
+     "src": [
+      4,
+      5
+     ]
+    },
+    {
+     "id": "fenugreek_seed",
+     "name": "Fenugreek seed",
+     "native": "মেথি",
+     "type": "spice",
+     "src": [
+      4,
+      5
+     ]
+    },
+    {
+     "id": "long_grain_rice",
+     "name": "Rice",
+     "native": "চাল",
+     "type": "grain",
+     "src": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "hilsa",
+     "name": "Hilsa (ilish)",
+     "native": "ইলিশ",
+     "type": "protein",
+     "src": [
+      0,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "rohu",
+     "name": "Rohu (rui)",
+     "native": "রুই",
+     "type": "protein",
+     "src": [
+      0,
+      2
+     ]
+    },
+    {
+     "id": "shrimp",
+     "name": "Prawns (chingri)",
+     "native": "চিংড়ি",
+     "type": "protein",
+     "src": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "goat",
+     "name": "Goat (mutton)",
+     "native": "খাসির মাংস",
+     "type": "protein",
+     "src": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "masoor_dal",
+     "name": "Red lentils (masoor dal)",
+     "native": "মসুর ডাল",
+     "type": "protein",
+     "src": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "ghee",
+     "name": "Ghee",
+     "native": "ঘি",
+     "type": "dairy",
+     "src": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "yogurt",
+     "name": "Yogurt (doi)",
+     "native": "দই",
+     "type": "dairy",
+     "src": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "milk",
+     "name": "Milk",
+     "native": "দুধ",
+     "type": "dairy",
+     "src": [
+      0,
+      2
+     ]
+    },
+    {
+     "id": "nolen_gur",
+     "name": "Date palm jaggery (nolen gur)",
+     "native": "নলেন গুড়",
+     "type": "sweetener",
+     "src": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": "coconut",
+     "name": "Coconut",
+     "native": "নারকেল",
+     "type": "produce",
+     "src": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "fresh_chili",
+     "name": "Green chili",
+     "native": "কাঁচা লঙ্কা",
+     "type": "produce",
+     "src": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "ginger",
+     "name": "Ginger",
+     "native": "আদা",
+     "type": "aromatic",
+     "src": [
+      0,
+      3
+     ]
+    },
+    {
+     "id": "tamarind",
+     "name": "Tamarind",
+     "native": "তেঁতুল",
+     "type": "sauce",
+     "src": [
+      1,
+      3
+     ]
+    },
+    {
+     "id": "dried_fish",
+     "name": "Dried fish (shutki)",
+     "native": "শুঁটকি",
+     "type": "protein",
+     "src": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "potato",
+     "name": "Potato",
+     "native": "আলু",
+     "type": "produce",
+     "src": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": "bitter_gourd",
+     "name": "Bitter gourd",
+     "native": "করলা",
+     "type": "produce",
+     "src": [
+      2,
+      3
+     ]
+    }
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Bengali_cuisine",
+    "https://www.thedailystar.net/node/1325551",
+    "https://gulfnews.com/amp/story/food%2Fculinary-layers-the-many-stages-of-a-bengali-meal-1.1620203117748",
+    "https://www.thebetterindia.com/171655/kolkata-food-must-try-dishes-india/",
+    "https://www.bongeats.com/recipe/panch-phoron",
+    "https://thefinancialexpress.com.bd/food/the-magic-of-five-the-journey-of-paanchphoron",
+    "https://nijhoom.com/top-bangladeshi-food/",
+    "https://www.localsamosa.com/2020/03/05/taste-of-bengal-top-12-dishes-to-try-when-in-kolkata",
+    "https://www.incredibleindia.gov.in/en/west-bengal/kolkata/food-guide-a-culinary-journey-through-kolkata-s-best-restaurantsby"
+   ],
+   "matches": {},
+   "notes": [
+    "Scope: Odisha and the Northeast states are in this territory, but none of their own dishes (dalma, chhena poda, Assamese or Naga dishes) are listed. All 12 slots went to Bengal and Bangladesh.",
+    "Uncertain: Rosogolla's origin is disputed between West Bengal and Odisha, and both hold a GI tag for their own version. It is placed here because Bengali sources claim it most. Since Odisha is in this territory, no id conflict arises.",
+    "Uncertain: Mishti doi is marked rare only to meet the rarity target. It is widely known across India.",
+    "Uncertain: Kacchi biryani is the Dhaka (Bangladeshi) style. Kolkata biryani was also named (Local Samosa, Incredible India) and is a candidate.",
+    "Uncertain: Sources say only rice and lentils. long_grain_rice and masoor_dal are the closest generic ids. Gobindobhog, a short-grain aromatic rice, is used for festive dishes.",
+    "Candidate: Posto (poppy seed), kasundi (mustard sauce) and chhena are clear staples, but each was supported by only one source that was opened.",
+    "Id: Phuchka is the Kolkata form of pani puri (North Indian pani_puri). It keeps a separate id because Bengali sources treat it as a signature dish.",
+    "Candidate: Kathi roll, luchi, sandesh, khichuri, mezbani gosht, beguni and jhal muri each had support, but did not fit in twelve slots.",
+    "Uncertain: The nigella, fennel, fenugreek and mustard seed entries rest on the two panch phoron sources, which name them as the blend's parts rather than as standalone staples."
+   ]
+  },
+  "south_indian": {
+   "dishes": [
+    {
+     "id": "masala_dosa",
+     "name": "Masala dosa",
+     "native": "ಮಸಾಲೆ ದೋಸೆ",
+     "roman": "masale dose",
+     "tier": "core",
+     "category": "bread",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      3,
+      10
+     ]
+    },
+    {
+     "id": "idli",
+     "name": "Idli",
+     "native": "இட்லி",
+     "roman": "idli",
+     "tier": "core",
+     "category": "other",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      3,
+      6
+     ]
+    },
+    {
+     "id": "sambar",
+     "name": "Sambar",
+     "native": "சாம்பார்",
+     "roman": "sambar",
+     "tier": "core",
+     "category": "stew",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      3,
+      6
+     ]
+    },
+    {
+     "id": "rasam",
+     "name": "Rasam",
+     "native": "ரசம்",
+     "roman": "rasam",
+     "tier": "core",
+     "category": "soup",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      3,
+      6
+     ]
+    },
+    {
+     "id": "medu_vada",
+     "name": "Medu vada",
+     "native": "மெது வடை",
+     "roman": "medu vadai",
+     "tier": "core",
+     "category": "fried",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      3,
+      6
+     ]
+    },
+    {
+     "id": "hyderabadi_biryani",
+     "name": "Hyderabadi biryani",
+     "native": "హైదరాబాదీ బిర్యానీ",
+     "roman": "hyderabadi biryani",
+     "tier": "core",
+     "category": "rice",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      5
+     ]
+    },
+    {
+     "id": "appam",
+     "name": "Appam",
+     "native": "അപ്പം",
+     "roman": "appam",
+     "tier": "core",
+     "category": "bread",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "filter_coffee",
+     "name": "Filter coffee",
+     "native": "ஃபில்டர் காபி",
+     "roman": "filter kaapi",
+     "tier": "core",
+     "category": "drink",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      2,
+      6,
+      9
+     ]
+    },
+    {
+     "id": "pongal",
+     "name": "Pongal",
+     "native": "பொங்கல்",
+     "roman": "pongal",
+     "tier": "core",
+     "category": "rice",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      3,
+      6
+     ]
+    },
+    {
+     "id": "malabar_parotta",
+     "name": "Malabar parotta",
+     "native": "മലബാർ പൊറോട്ട",
+     "roman": "malabar porotta",
+     "tier": "extended",
+     "category": "bread",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "uttapam",
+     "name": "Uttapam",
+     "native": "ஊத்தப்பம்",
+     "roman": "uthappam",
+     "tier": "extended",
+     "category": "bread",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "vindaloo",
+     "name": "Vindaloo",
+     "native": "Vindalho",
+     "roman": null,
+     "tier": "extended",
+     "category": "braise",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      7,
+      8
+     ]
+    },
+    {
+     "id": "puttu",
+     "name": "Puttu",
+     "native": "പുട്ട്",
+     "roman": "puttu",
+     "tier": "extended",
+     "category": "other",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      4
+     ]
+    },
+    {
+     "id": "avial",
+     "name": "Avial",
+     "native": "അവിയൽ",
+     "roman": "aviyal",
+     "tier": "extended",
+     "category": "side",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      4
+     ]
+    },
+    {
+     "id": "bisi_bele_bath",
+     "name": "Bisi bele bath",
+     "native": "ಬಿಸಿಬೇಳೆಬಾತ್",
+     "roman": "bisibele bath",
+     "tier": "extended",
+     "category": "rice",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      9
+     ]
+    },
+    {
+     "id": "mysore_pak",
+     "name": "Mysore pak",
+     "native": "ಮೈಸೂರು ಪಾಕ್",
+     "roman": "mysuru pak",
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "payasam",
+     "name": "Payasam",
+     "native": "പായസം",
+     "roman": "payasam",
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "kori_gassi",
+     "name": "Kori gassi",
+     "native": "ಕೋರಿ ಗಸಿ",
+     "roman": "kori gassi",
+     "tier": "extended",
+     "category": "stew",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      1,
+      3
+     ]
+    },
+    {
+     "id": "puliyodhare",
+     "name": "Puliyodhare (tamarind rice)",
+     "native": "புளியோதரை",
+     "roman": "puliyodharai",
+     "tier": "extended",
+     "category": "rice",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      6
+     ]
+    },
+    {
+     "id": "sadya",
+     "name": "Sadya",
+     "native": "സദ്യ",
+     "roman": "sadya",
+     "tier": "extended",
+     "category": "other",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      0,
+      4
+     ]
+    },
+    {
+     "id": "karimeen_pollichathu",
+     "name": "Karimeen pollichathu",
+     "native": "കരിമീൻ പൊള്ളിച്ചത്",
+     "roman": "karimeen pollichathu",
+     "tier": "extended",
+     "category": "grill",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      3,
+      4
+     ]
+    },
+    {
+     "id": "bebinca",
+     "name": "Bebinca",
+     "native": "Bebinca",
+     "roman": null,
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      7,
+      8
+     ]
+    }
+   ],
+   "pantry": [
+    {
+     "id": "curry_leaf",
+     "name": "Curry leaves",
+     "native": "கறிவேப்பிலை",
+     "type": "aromatic",
+     "src": [
+      2,
+      3,
+      11
+     ]
+    },
+    {
+     "id": "mustard_seed",
+     "name": "Mustard seed",
+     "native": "கடுகு",
+     "type": "spice",
+     "src": [
+      3,
+      8,
+      11
+     ]
+    },
+    {
+     "id": "coconut",
+     "name": "Coconut",
+     "native": "தேங்காய்",
+     "type": "produce",
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      8,
+      11
+     ]
+    },
+    {
+     "id": "coconut_milk",
+     "name": "Coconut milk",
+     "native": "தேங்காய்ப் பால்",
+     "type": "other",
+     "src": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "coconut_oil",
+     "name": "Coconut oil",
+     "native": "தேங்காய் எண்ணெய்",
+     "type": "other",
+     "src": [
+      0,
+      2
+     ]
+    },
+    {
+     "id": "tamarind",
+     "name": "Tamarind",
+     "native": "புளி",
+     "type": "sauce",
+     "src": [
+      3,
+      8,
+      11
+     ]
+    },
+    {
+     "id": "urad_dal",
+     "name": "Urad dal (black gram)",
+     "native": "உளுத்தம் பருப்பு",
+     "type": "protein",
+     "src": [
+      2,
+      3,
+      11
+     ]
+    },
+    {
+     "id": "long_grain_rice",
+     "name": "Rice",
+     "native": "அரிசி",
+     "type": "grain",
+     "src": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "red_rice",
+     "name": "Red rice (Kerala matta, Goan red rice)",
+     "native": "ചുവന്ന അരി",
+     "type": "grain",
+     "src": [
+      1,
+      8
+     ]
+    },
+    {
+     "id": "rice_flour",
+     "name": "Rice flour",
+     "native": "அரிசி மாவு",
+     "type": "grain",
+     "src": [
+      1,
+      8
+     ]
+    },
+    {
+     "id": "semolina",
+     "name": "Semolina (rava)",
+     "native": "ரவை",
+     "type": "grain",
+     "src": [
+      3,
+      11
+     ]
+    },
+    {
+     "id": "black_pepper",
+     "name": "Black pepper",
+     "native": "மிளகு",
+     "type": "spice",
+     "src": [
+      0,
+      8,
+      11
+     ]
+    },
+    {
+     "id": "dried_chili",
+     "name": "Dried red chili",
+     "native": "காய்ந்த மிளகாய்",
+     "type": "spice",
+     "src": [
+      1,
+      3,
+      11
+     ]
+    },
+    {
+     "id": "asafoetida",
+     "name": "Asafoetida",
+     "native": "பெருங்காயம்",
+     "type": "spice",
+     "src": [
+      8,
+      11
+     ]
+    },
+    {
+     "id": "fenugreek_seed",
+     "name": "Fenugreek seed",
+     "native": "வெந்தயம்",
+     "type": "spice",
+     "src": [
+      8,
+      11
+     ]
+    },
+    {
+     "id": "cardamom",
+     "name": "Cardamom",
+     "native": "ஏலக்காய்",
+     "type": "spice",
+     "src": [
+      3,
+      8,
+      11
+     ]
+    },
+    {
+     "id": "cinnamon",
+     "name": "Cinnamon",
+     "native": "இலவங்கப்பட்டை",
+     "type": "spice",
+     "src": [
+      8,
+      11
+     ]
+    },
+    {
+     "id": "jaggery",
+     "name": "Jaggery",
+     "native": "வெல்லம்",
+     "type": "sweetener",
+     "src": [
+      1,
+      2,
+      3,
+      8,
+      11
+     ]
+    },
+    {
+     "id": "ghee",
+     "name": "Ghee",
+     "native": "நெய்",
+     "type": "dairy",
+     "src": [
+      3,
+      8,
+      11
+     ]
+    },
+    {
+     "id": "chickpea",
+     "name": "Chickpeas",
+     "native": "கொண்டைக்கடலை",
+     "type": "protein",
+     "src": [
+      3,
+      8
+     ]
+    },
+    {
+     "id": "gram_flour",
+     "name": "Gram flour (besan)",
+     "native": "கடலை மாவு",
+     "type": "grain",
+     "src": [
+      3,
+      11
+     ]
+    },
+    {
+     "id": "kokum",
+     "name": "Kokum",
+     "native": "Bhirind",
+     "type": "sauce",
+     "src": [
+      7,
+      8
+     ]
+    },
+    {
+     "id": "saffron",
+     "name": "Saffron",
+     "native": "కుంకుమపువ్వు",
+     "type": "spice",
+     "src": [
+      0,
+      3,
+      11
+     ]
+    },
+    {
+     "id": "fish",
+     "name": "Fish",
+     "native": "மீன்",
+     "type": "protein",
+     "src": [
+      0,
+      8
+     ]
+    },
+    {
+     "id": "shrimp",
+     "name": "Prawns",
+     "native": "இறால்",
+     "type": "protein",
+     "src": [
+      4,
+      8
+     ]
+    },
+    {
+     "id": "ginger",
+     "name": "Ginger",
+     "native": "இஞ்சி",
+     "type": "aromatic",
+     "src": [
+      8,
+      11
+     ]
+    },
+    {
+     "id": "garlic",
+     "name": "Garlic",
+     "native": "பூண்டு",
+     "type": "aromatic",
+     "src": [
+      8,
+      11
+     ]
+    },
+    {
+     "id": "onion",
+     "name": "Onion",
+     "native": "வெங்காயம்",
+     "type": "produce",
+     "src": [
+      3,
+      11
+     ]
+    },
+    {
+     "id": "tomato",
+     "name": "Tomato",
+     "native": "தக்காளி",
+     "type": "produce",
+     "src": [
+      3,
+      11
+     ]
+    }
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/South_Indian_cuisine",
+    "https://www.onmanorama.com/food/features/2023/01/31/guide-to-south-indian-cuisine-dishes.amp.html",
+    "https://roughguides.com/article/south-indian-food-demystified-10-dishes-you-need-to-try",
+    "https://www.cozymeal.com/magazine/south-indian-food",
+    "https://www.incredibleindia.gov.in/en/kerala/thiruvananthapuram/what-to-eat-and-where-to-eat-in-thiruvananthapuram",
+    "https://www.incredibleindia.gov.in/en/telangana/hyderabad/the-best-local-foods-in-hyderabad",
+    "https://www.incredibleindia.gov.in/en/tamil-nadu/chennai/a-foodies-guide-to-trying-local",
+    "https://www.incredibleindia.gov.in/en/goa/goa/eat-local-top-14-foods-to-try-in-panjim-goa",
+    "https://greatbritishchefs.com/features/goa-food-guide",
+    "https://www.incredibleindia.gov.in/en/karnataka/bengaluru/the-delectable-cuisine-of-karnataka-13-must-try-local-dishes-in-bengaluru",
+    "https://www.thequint.com/brandstudio/7-dishes-that-define-the-taste-of-karnataka",
+    "https://www.tastingtable.com/689854/10-essential-ingredients-for-indian-cooking"
+   ],
+   "matches": {},
+   "notes": [
+    "Scope: Goa is in this territory and has a distinct cuisine. Two Goan dishes are included (vindaloo, bebinca), with kokum in the pantry. Xacuti, sorpotel, cafreal, balchao and fish curry rice are candidates.",
+    "Scope: Hyderabadi dishes are counted as South Indian because Telangana is in the territory. Hyderabadi haleem is not listed separately, since haleem is already a Pakistani entry.",
+    "Scope: The Maharashtra coast is in this territory, but no Maharashtrian or Konkan dish (vada pav, pav bhaji, Malvani fish curry) was researched or listed.",
+    "Uncertain: Category choices. Dosa, appam, uttapam and parotta are under bread. Idli, puttu and sadya (a full banana-leaf feast) are under other.",
+    "Uncertain: Pongal is core but marked rare to meet the rarity target. Vindaloo is marked common because it is known worldwide, though not as abroad, since the Goan pork version is the original.",
+    "Uncertain: Native script follows each dish's home state: Tamil, Malayalam, Kannada (Tulu dishes in Kannada script) or Telugu. Goan dishes use Romi Konkani (Latin). Generic pantry names are in Tamil, except kokum (Konkani bhirind), red rice (Malayalam) and saffron (Telugu, after its Hyderabadi use).",
+    "Uncertain: Sources say only rice. long_grain_rice is the closest generic id. South Indian table rice (ponni, sona masoori) is medium grain.",
+    "Uncertain: Five sources come from one publisher, incredibleindia.gov.in (indices 4, 5, 6, 7, 9). Filter coffee cites two of them plus Rough Guides.",
+    "Candidate: Chettinad chicken, chicken 65, double ka meetha, qubani ka meetha, curd rice, pesarattu, neer dosa, ragi mudde, upma and coconut chutney each had support from only one opened source or did not fit.",
+    "Uncertain: For ginger and garlic, Great British Chefs (index 8) names them only within one Goan fish dish, not in its staples list. Their main support is the pan-Indian Tasting Table list.",
+    "Candidate: Turmeric, cumin, coriander seed, toor dal and green chili are surely staples, but no opened South Indian source named them apart from the pan-Indian Tasting Table list."
+   ]
+  },
+  "sri_lankan": {
+   "dishes": [
+    {
+     "id": "rice_and_curry",
+     "name": "Rice and curry",
+     "native": "බත් සහ කරි",
+     "roman": "bath saha kari",
+     "tier": "core",
+     "category": "rice",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      3
+     ]
+    },
+    {
+     "id": "hoppers",
+     "name": "Hoppers",
+     "native": "ආප්ප / ஆப்பம்",
+     "roman": "appa / appam",
+     "tier": "core",
+     "category": "bread",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "kottu_roti",
+     "name": "Kottu roti",
+     "native": "කොත්තු රොටී / கொத்து ரொட்டி",
+     "roman": "kottu roti",
+     "tier": "core",
+     "category": "street",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "pol_sambol",
+     "name": "Pol sambol",
+     "native": "පොල් සම්බෝල",
+     "roman": "pol sambola",
+     "tier": "core",
+     "category": "side",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "parippu",
+     "name": "Dhal curry (parippu)",
+     "native": "පරිප්පු",
+     "roman": "parippu",
+     "tier": "core",
+     "category": "stew",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      4
+     ]
+    },
+    {
+     "id": "ceylon_tea",
+     "name": "Ceylon tea",
+     "native": "තේ",
+     "roman": "te",
+     "tier": "extended",
+     "category": "drink",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      3
+     ]
+    },
+    {
+     "id": "string_hoppers",
+     "name": "String hoppers",
+     "native": "ඉඳිආප්ප / இடியாப்பம்",
+     "roman": "indiappa / idiyappam",
+     "tier": "extended",
+     "category": "other",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "fish_ambul_thiyal",
+     "name": "Fish ambul thiyal",
+     "native": "මාළු ඇඹුල් තියල්",
+     "roman": "malu ambul thiyal",
+     "tier": "extended",
+     "category": "stew",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      1,
+      3
+     ]
+    },
+    {
+     "id": "kiribath",
+     "name": "Kiribath",
+     "native": "කිරිබත්",
+     "roman": "kiribath",
+     "tier": "extended",
+     "category": "rice",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "mas_huni",
+     "name": "Mas huni",
+     "native": "މަސްހުނި",
+     "roman": "mas huni",
+     "tier": "extended",
+     "category": "salad",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      5,
+      6
+     ]
+    },
+    {
+     "id": "lamprais",
+     "name": "Lamprais",
+     "native": "ලම්ප්‍රයිස්",
+     "roman": "lamprais",
+     "tier": "extended",
+     "category": "rice",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      4
+     ]
+    },
+    {
+     "id": "watalappan",
+     "name": "Watalappan",
+     "native": "වටලප්පන් / வட்டலப்பம்",
+     "roman": "watalappan / vattalappam",
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      3
+     ]
+    }
+   ],
+   "pantry": [
+    {
+     "id": "coconut",
+     "name": "Coconut",
+     "native": "පොල්",
+     "type": "produce",
+     "src": [
+      0,
+      1,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "coconut_milk",
+     "name": "Coconut milk",
+     "native": "පොල් කිරි",
+     "type": "other",
+     "src": [
+      0,
+      1,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "long_grain_rice",
+     "name": "Rice",
+     "native": "සහල්",
+     "type": "grain",
+     "src": [
+      0,
+      1,
+      3
+     ]
+    },
+    {
+     "id": "red_rice",
+     "name": "Red rice",
+     "native": "රතු කැකුළු හාල්",
+     "type": "grain",
+     "src": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "rice_flour",
+     "name": "Rice flour",
+     "native": "හාල් පිටි",
+     "type": "grain",
+     "src": [
+      0,
+      1,
+      3
+     ]
+    },
+    {
+     "id": "curry_leaf",
+     "name": "Curry leaves",
+     "native": "කරපිංචා",
+     "type": "aromatic",
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "pandan",
+     "name": "Pandan leaf (rampe)",
+     "native": "රම්පෙ",
+     "type": "aromatic",
+     "src": [
+      0,
+      1,
+      4
+     ]
+    },
+    {
+     "id": "lemongrass",
+     "name": "Lemongrass (sera)",
+     "native": "සේර",
+     "type": "aromatic",
+     "src": [
+      0,
+      4
+     ]
+    },
+    {
+     "id": "goraka",
+     "name": "Goraka (garcinia)",
+     "native": "ගොරකා",
+     "type": "sauce",
+     "src": [
+      0,
+      1,
+      3
+     ]
+    },
+    {
+     "id": "tamarind",
+     "name": "Tamarind",
+     "native": "සියඹලා",
+     "type": "sauce",
+     "src": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "maldive_fish",
+     "name": "Maldive fish (dried cured tuna)",
+     "native": "උම්බලකඩ",
+     "type": "protein",
+     "src": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "tuna",
+     "name": "Tuna",
+     "native": "කෙළවල්ලා",
+     "type": "protein",
+     "src": [
+      3,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "masoor_dal",
+     "name": "Red lentils (dhal)",
+     "native": "පරිප්පු",
+     "type": "protein",
+     "src": [
+      1,
+      4
+     ]
+    },
+    {
+     "id": "cinnamon",
+     "name": "Ceylon cinnamon",
+     "native": "කුරුඳු",
+     "type": "spice",
+     "src": [
+      0,
+      1,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "cardamom",
+     "name": "Cardamom",
+     "native": "එනසාල්",
+     "type": "spice",
+     "src": [
+      0,
+      1,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "clove",
+     "name": "Clove",
+     "native": "කරාබු නැටි",
+     "type": "spice",
+     "src": [
+      0,
+      1,
+      4
+     ]
+    },
+    {
+     "id": "black_pepper",
+     "name": "Black pepper",
+     "native": "ගම්මිරිස්",
+     "type": "spice",
+     "src": [
+      0,
+      1,
+      3
+     ]
+    },
+    {
+     "id": "cumin",
+     "name": "Cumin",
+     "native": "සූදුරු",
+     "type": "spice",
+     "src": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "fenugreek_seed",
+     "name": "Fenugreek seed",
+     "native": "උළුහාල්",
+     "type": "spice",
+     "src": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "turmeric",
+     "name": "Turmeric",
+     "native": "කහ",
+     "type": "spice",
+     "src": [
+      0,
+      1,
+      4
+     ]
+    },
+    {
+     "id": "roasted_curry_powder",
+     "name": "Roasted curry powder",
+     "native": "බැදපු තුනපහ",
+     "type": "spice",
+     "src": [
+      1,
+      4
+     ]
+    },
+    {
+     "id": "fresh_chili",
+     "name": "Green chili",
+     "native": "අමු මිරිස්",
+     "type": "produce",
+     "src": [
+      0,
+      1,
+      3
+     ]
+    },
+    {
+     "id": "shallot",
+     "name": "Red onion (shallot)",
+     "native": "රතු ළූණු",
+     "type": "aromatic",
+     "src": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "lime",
+     "name": "Lime",
+     "native": "දෙහි",
+     "type": "produce",
+     "src": [
+      1,
+      3,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "kithul_jaggery",
+     "name": "Kithul jaggery and treacle",
+     "native": "කිතුල් හකුරු",
+     "type": "sweetener",
+     "src": [
+      0,
+      1,
+      3
+     ]
+    }
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Sri_Lankan_cuisine",
+    "https://www.roughguides.com/articles/10-sri-lankan-foods-you-need-to-try",
+    "https://www.nationalgeographic.com/travel/article/chef-cynthia-shanmugalingam-sri-lanka-must-try-dishes",
+    "https://www.tatlerasia.com/dining/food/essential-dishes-to-try-in-sri-lanka",
+    "https://timeout.com/sri-lanka/things-to-do/ten-foods-every-visitor-to-sri-lanka-should-savour",
+    "https://visitmaldives.com/en/experience/maldivian-cuisine-a-myriad-of-rich-tastes-and-flavors",
+    "https://www.remitly.com/blog/en-au/food/national-dish-of-maldives"
+   ],
+   "matches": {},
+   "notes": [
+    "Scope: The Maldives is in this territory. One Maldivian dish is included (mas huni, the national dish, from Visit Maldives and Remitly). Garudhiya, the fish soup, is a strong candidate with the same two sources and was left out only for space.",
+    "Id: Hoppers and string hoppers are Sri Lankan forms of appam and idiyappam. They keep separate ids from the South Indian appam because sources treat them as signature Sri Lankan dishes.",
+    "Uncertain: Ceylon tea is the drink entry. Tatler calls it not exactly a dish, and Wikipedia lists tea among drinks. King coconut water and wood apple juice are alternatives.",
+    "Uncertain: Kiribath is festive (New Year, first of the month) and could be legendary. Watalappan is festive (Eid) and marked legendary. Lamprais is legendary because it is a labour-intensive Burgher banana-leaf parcel.",
+    "Uncertain: Sources say rice and dhal. long_grain_rice and masoor_dal are the closest generic ids. Sri Lankan samba rice is a small-grain variety.",
+    "Candidate: Gotu kola sambol, seeni sambol, kukul mas curry, wambatu moju, polos curry, kavum, kokis, love cake and Jaffna crab curry each had support, but did not fit or had only one source.",
+    "Uncertain: Kithul jaggery may be the same product class as the existing palm_sugar id. It is kept separate because it comes from the kithul palm and is sold as both treacle and jaggery.",
+    "Uncertain: Fish ambul thiyal is given the id fish_ambul_thiyal. Some sources call it ambul thiyal (sour fish curry)."
+   ]
+  }
+ }
+}

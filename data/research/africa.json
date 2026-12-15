@@ -1,0 +1,3377 @@
+{
+ "region": "africa",
+ "cuisines": {
+  "moroccan": {
+   "dishes": [
+    {
+     "id": "couscous",
+     "name": "Couscous",
+     "native": "كسكس",
+     "roman": "kuskus",
+     "tier": "core",
+     "category": "other",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "tagine",
+     "name": "Tagine",
+     "native": "طاجين",
+     "roman": "tajin",
+     "tier": "core",
+     "category": "stew",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "pastilla",
+     "name": "Pastilla",
+     "native": "بسطيلة",
+     "roman": "bastila",
+     "tier": "core",
+     "category": "other",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "harira",
+     "name": "Harira",
+     "native": "حريرة",
+     "roman": "harira",
+     "tier": "core",
+     "category": "soup",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "moroccan_mint_tea",
+     "name": "Moroccan mint tea",
+     "native": "أتاي",
+     "roman": "atay",
+     "tier": "core",
+     "category": "drink",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "msemen",
+     "name": "Msemen",
+     "native": "مسمن",
+     "roman": "msemen",
+     "tier": "extended",
+     "category": "bread",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "zaalouk",
+     "name": "Zaalouk",
+     "native": "زعلوك",
+     "roman": "zaalouk",
+     "tier": "extended",
+     "category": "salad",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "mechoui",
+     "name": "Mechoui",
+     "native": "مشوي",
+     "roman": "mechoui",
+     "tier": "extended",
+     "category": "grill",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "chebakia",
+     "name": "Chebakia",
+     "native": "شباكية",
+     "roman": "chebakia",
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      1,
+      2,
+      5
+     ]
+    },
+    {
+     "id": "maakouda",
+     "name": "Maakouda",
+     "native": "معقودة",
+     "roman": "maakouda",
+     "tier": "extended",
+     "category": "street",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      5
+     ]
+    },
+    {
+     "id": "tanjia",
+     "name": "Tanjia",
+     "native": "طنجية",
+     "roman": "tanjia",
+     "tier": "extended",
+     "category": "braise",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "rfissa",
+     "name": "Rfissa",
+     "native": "رفيسة",
+     "roman": "rfissa",
+     "tier": "extended",
+     "category": "stew",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      1,
+      2
+     ]
+    }
+   ],
+   "pantry": [
+    {
+     "id": "ras_el_hanout",
+     "name": "Ras el hanout",
+     "native": "رأس الحانوت",
+     "type": "spice",
+     "src": [
+      2,
+      3,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "preserved_lemon",
+     "name": "Preserved lemon",
+     "native": "حامض مصير",
+     "type": "other",
+     "src": [
+      2,
+      3,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "smen",
+     "name": "Smen (aged butter)",
+     "native": "سمن",
+     "type": "dairy",
+     "src": [
+      2,
+      7
+     ]
+    },
+    {
+     "id": "harissa",
+     "name": "Harissa",
+     "native": "هريسة",
+     "type": "sauce",
+     "src": [
+      3,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "cumin",
+     "name": "Cumin",
+     "native": "كمون",
+     "type": "spice",
+     "src": [
+      2,
+      3,
+      6
+     ]
+    },
+    {
+     "id": "ginger",
+     "name": "Ground ginger",
+     "native": "سكينجبير",
+     "type": "aromatic",
+     "src": [
+      2,
+      3,
+      6
+     ]
+    },
+    {
+     "id": "paprika",
+     "name": "Paprika",
+     "native": "تحميرة",
+     "type": "spice",
+     "src": [
+      2,
+      3,
+      6
+     ]
+    },
+    {
+     "id": "cinnamon",
+     "name": "Cinnamon",
+     "native": "قرفة",
+     "type": "spice",
+     "src": [
+      2,
+      3,
+      6
+     ]
+    },
+    {
+     "id": "saffron",
+     "name": "Saffron",
+     "native": "زعفران",
+     "type": "spice",
+     "src": [
+      2,
+      3,
+      6
+     ]
+    },
+    {
+     "id": "turmeric",
+     "name": "Turmeric",
+     "native": "خرقوم",
+     "type": "spice",
+     "src": [
+      2,
+      3,
+      6
+     ]
+    },
+    {
+     "id": "cilantro",
+     "name": "Cilantro",
+     "native": "قزبر",
+     "type": "aromatic",
+     "src": [
+      2,
+      6
+     ]
+    },
+    {
+     "id": "parsley",
+     "name": "Parsley",
+     "native": "معدنوس",
+     "type": "aromatic",
+     "src": [
+      2,
+      3,
+      6
+     ]
+    },
+    {
+     "id": "mint",
+     "name": "Mint",
+     "native": "نعناع",
+     "type": "aromatic",
+     "src": [
+      2,
+      3,
+      6
+     ]
+    },
+    {
+     "id": "olive",
+     "name": "Olives",
+     "native": "زيتون",
+     "type": "produce",
+     "src": [
+      2,
+      3,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "olive_oil",
+     "name": "Olive oil",
+     "native": "زيت الزيتون",
+     "type": "other",
+     "src": [
+      2,
+      3,
+      6
+     ]
+    },
+    {
+     "id": "argan_oil",
+     "name": "Argan oil",
+     "native": "زيت أركان",
+     "type": "other",
+     "src": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": "couscous",
+     "name": "Couscous grains",
+     "native": "كسكس",
+     "type": "grain",
+     "src": [
+      6,
+      7
+     ]
+    },
+    {
+     "id": "semolina",
+     "name": "Semolina",
+     "native": "سميدة",
+     "type": "grain",
+     "src": [
+      2,
+      3,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "chickpea",
+     "name": "Chickpeas",
+     "native": "حمص",
+     "type": "produce",
+     "src": [
+      3,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "almond",
+     "name": "Almonds",
+     "native": "لوز",
+     "type": "produce",
+     "src": [
+      2,
+      3,
+      7
+     ]
+    },
+    {
+     "id": "honey",
+     "name": "Honey",
+     "native": "عسل",
+     "type": "sweetener",
+     "src": [
+      2,
+      3,
+      7
+     ]
+    },
+    {
+     "id": "date",
+     "name": "Dates",
+     "native": "تمر",
+     "type": "produce",
+     "src": [
+      2,
+      3,
+      6
+     ]
+    },
+    {
+     "id": "tomato",
+     "name": "Tomato",
+     "native": "طماطم",
+     "type": "produce",
+     "src": [
+      2,
+      3,
+      6
+     ]
+    },
+    {
+     "id": "garlic",
+     "name": "Garlic",
+     "native": "ثوم",
+     "type": "aromatic",
+     "src": [
+      2,
+      3,
+      6
+     ]
+    },
+    {
+     "id": "lamb",
+     "name": "Lamb",
+     "native": "لحم الغنمي",
+     "type": "protein",
+     "src": [
+      2,
+      3
+     ]
+    }
+   ],
+   "sources": [
+    "https://www.tastingtable.com/1622722/traditional-moroccan-dishes-to-try",
+    "https://www.chefspencil.com/top-25-most-popular-foods-in-morocco/",
+    "https://en.wikipedia.org/wiki/Moroccan_cuisine",
+    "https://www.frommers.com/destinations/morocco/in-depth/food--drink/",
+    "https://www.civitatis.com/blog/en/morrocan-food/",
+    "https://www.originaltravel.co.uk/travel-blog/traditional-food-in-morocco",
+    "https://marocmama.com/moroccan-spices-and-pantry-items-to-have-on-hand/",
+    "https://www.tastingtable.com/1449521/essential-ingredients-moroccan-cooking"
+   ],
+   "matches": {},
+   "notes": [
+    "Scope: the map territory also covers Algeria, Tunisia, Libya and Mauritania; no dishes from those cuisines were added. Candidates if wanted: Tunisian brik and shakshouka, Algerian chakhchoukha.",
+    "Uncertain: couscous and tagine are used as generic ids for the whole family (seven-vegetable couscous, chicken tagine with preserved lemon and olives, kefta tagine).",
+    "Uncertain: category for couscous and pastilla set to other (grain dish and savoury-sweet pie do not fit the fixed categories well).",
+    "Uncertain: rfissa has only two sources (Chef's Pencil and Wikipedia).",
+    "Candidate: baghrir, bissara, briouats, fish in chermoula, kefta tagine, sfenj and seffa all appear on several lists and were left out only for length.",
+    "Candidate: orange blossom water and onion have only one supporting pantry source among those read.",
+    "Uncertain: Moroccan Arabic (Darija) spellings are given in native; romanizations follow common French-influenced spellings."
+   ]
+  },
+  "egyptian": {
+   "dishes": [
+    {
+     "id": "koshari",
+     "name": "Koshari",
+     "native": "كشري",
+     "roman": "koshari",
+     "tier": "core",
+     "category": "rice",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "ful_medames",
+     "name": "Ful medames",
+     "native": "فول مدمس",
+     "roman": "ful medammes",
+     "tier": "core",
+     "category": "stew",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "molokhia",
+     "name": "Molokhia",
+     "native": "ملوخية",
+     "roman": "molokhiya",
+     "tier": "core",
+     "category": "soup",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "taameya",
+     "name": "Taameya",
+     "native": "طعمية",
+     "roman": "taameya",
+     "tier": "core",
+     "category": "fried",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "mahshi_egyptian",
+     "name": "Mahshi",
+     "native": "محشي",
+     "roman": "mahshi",
+     "tier": "core",
+     "category": "other",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "basbousa",
+     "name": "Basbousa",
+     "native": "بسبوسة",
+     "roman": "basbousa",
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "hawawshi",
+     "name": "Hawawshi",
+     "native": "حواوشي",
+     "roman": "hawawshi",
+     "tier": "extended",
+     "category": "street",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "om_ali",
+     "name": "Om Ali",
+     "native": "أم علي",
+     "roman": "om ali",
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "feteer_meshaltet",
+     "name": "Feteer meshaltet",
+     "native": "فطير مشلتت",
+     "roman": "feteer meshaltet",
+     "tier": "extended",
+     "category": "bread",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      5
+     ]
+    },
+    {
+     "id": "karkade",
+     "name": "Karkade",
+     "native": "كركديه",
+     "roman": "karkadeh",
+     "tier": "extended",
+     "category": "drink",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      2,
+      5
+     ]
+    },
+    {
+     "id": "fattah",
+     "name": "Fattah",
+     "native": "فتة",
+     "roman": "fatta",
+     "tier": "extended",
+     "category": "rice",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": "hamam_mahshi",
+     "name": "Hamam mahshi",
+     "native": "حمام محشي",
+     "roman": "hamam mahshi",
+     "tier": "extended",
+     "category": "other",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      1,
+      2,
+      4
+     ]
+    }
+   ],
+   "pantry": [
+    {
+     "id": "fava_bean",
+     "name": "Dried fava beans",
+     "native": "فول",
+     "type": "produce",
+     "src": [
+      1,
+      2,
+      5
+     ]
+    },
+    {
+     "id": "lentil",
+     "name": "Lentils",
+     "native": "عدس",
+     "type": "produce",
+     "src": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "chickpea",
+     "name": "Chickpeas",
+     "native": "حمص",
+     "type": "produce",
+     "src": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "short_grain_rice",
+     "name": "Egyptian rice",
+     "native": "رز",
+     "type": "grain",
+     "src": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "tahini",
+     "name": "Tahini",
+     "native": "طحينة",
+     "type": "sauce",
+     "src": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "garlic",
+     "name": "Garlic",
+     "native": "ثوم",
+     "type": "aromatic",
+     "src": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "cumin",
+     "name": "Cumin",
+     "native": "كمون",
+     "type": "spice",
+     "src": [
+      1,
+      2,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "coriander_seed",
+     "name": "Ground coriander",
+     "native": "كزبرة ناشفة",
+     "type": "spice",
+     "src": [
+      2,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "dukkah",
+     "name": "Dukkah",
+     "native": "دقة",
+     "type": "spice",
+     "src": [
+      2,
+      5
+     ]
+    },
+    {
+     "id": "ghee",
+     "name": "Samna (ghee)",
+     "native": "سمنة",
+     "type": "dairy",
+     "src": [
+      1,
+      2,
+      5
+     ]
+    },
+    {
+     "id": "black_pepper",
+     "name": "Black pepper",
+     "native": "فلفل أسود",
+     "type": "spice",
+     "src": [
+      2,
+      6
+     ]
+    },
+    {
+     "id": "chili_powder",
+     "name": "Chili powder",
+     "native": "شطة",
+     "type": "spice",
+     "src": [
+      2,
+      6
+     ]
+    },
+    {
+     "id": "mint",
+     "name": "Mint",
+     "native": "نعناع",
+     "type": "aromatic",
+     "src": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "jute_mallow",
+     "name": "Molokhia leaves (jute mallow)",
+     "native": "ملوخية",
+     "type": "produce",
+     "src": [
+      2,
+      5
+     ]
+    },
+    {
+     "id": "okra",
+     "name": "Okra",
+     "native": "بامية",
+     "type": "produce",
+     "src": [
+      2,
+      5
+     ]
+    },
+    {
+     "id": "olive_oil",
+     "name": "Olive oil",
+     "native": "زيت زيتون",
+     "type": "other",
+     "src": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "aish_baladi",
+     "name": "Aish baladi bread",
+     "native": "عيش بلدي",
+     "type": "grain",
+     "src": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "black_tea",
+     "name": "Black tea",
+     "native": "شاي",
+     "type": "other",
+     "src": [
+      1,
+      2
+     ]
+    }
+   ],
+   "sources": [
+    "https://www.tastingtable.com/1513590/egyptian-dishes-you-need-to-try",
+    "https://thematbakh.com/traditional-egyptian-food-dishes/",
+    "https://en.wikipedia.org/wiki/Egyptian_cuisine",
+    "https://egyptianstreets.com/2026/10/16/best-egyptian-food-classics-to-try-on-your-culinary-journey/",
+    "https://www.intrepidtravel.com/il/egypt/things-to-eat-egypt",
+    "https://www.sbs.com.au/food/article/key-ingredients-egyptian/4wl0mf286",
+    "https://egyptianstreets.com/2022/02/21/all-spice-and-everything-nice-egypts-famous-herbs-and-spices/"
+   ],
+   "matches": {},
+   "notes": [
+    "Scope: the map territory includes Sudan; no Sudanese dishes were added. Candidates: kisra, ful sudani style dishes, aseeda.",
+    "Id: tahini is kept separate from the existing sesame_paste id, which is Chinese toasted sesame paste, a different product.",
+    "Uncertain: Egyptian rice is a medium or short grain japonica type; mapped to short_grain_rice.",
+    "Uncertain: fattah is marked legendary as a festive Eid dish; it has only two sources (Wikipedia and Egyptian Streets).",
+    "Candidate: macarona bechamel, mesaqa'ah, bamia, kofta and kebab, roz bel laban, shai bil nana all appear on two or more lists and were left out only for length.",
+    "Candidate: baharat, bastirma, sha'riya vermicelli, onion, dill and parsley had only one Egypt-specific pantry source among the pages that loaded.",
+    "Uncertain: mahshi is categorised as other (stuffed vegetables and vine leaves).",
+    "Id: mahshi_egyptian is suffixed because the stuffed vegetable and vine leaf family (dolma) has its home id in Turkish."
+   ]
+  },
+  "west_african": {
+   "dishes": [
+    {
+     "id": "thieboudienne",
+     "name": "Thieboudienne",
+     "native": "Ceebu jën",
+     "roman": null,
+     "tier": "core",
+     "category": "rice",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "jollof_rice",
+     "name": "Jollof rice",
+     "native": "Jollof rice",
+     "roman": null,
+     "tier": "core",
+     "category": "rice",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "chicken_yassa",
+     "name": "Chicken yassa",
+     "native": "Yassa ginaar",
+     "roman": null,
+     "tier": "core",
+     "category": "braise",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "maafe",
+     "name": "Maafe",
+     "native": "Mafé",
+     "roman": null,
+     "tier": "core",
+     "category": "stew",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      4,
+      5,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "fufu",
+     "name": "Fufu",
+     "native": "Fufuo",
+     "roman": null,
+     "tier": "core",
+     "category": "side",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "waakye",
+     "name": "Waakye",
+     "native": "Waakye",
+     "roman": null,
+     "tier": "core",
+     "category": "rice",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      3,
+      6
+     ]
+    },
+    {
+     "id": "kelewele",
+     "name": "Kelewele",
+     "native": "Kelewele",
+     "roman": null,
+     "tier": "extended",
+     "category": "snack",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "puff_puff",
+     "name": "Puff-puff",
+     "native": "Puff-puff",
+     "roman": null,
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "bissap",
+     "name": "Bissap",
+     "native": "Bissap",
+     "roman": null,
+     "tier": "extended",
+     "category": "drink",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      5,
+      8,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "attieke",
+     "name": "Attiéké",
+     "native": "Attiéké",
+     "roman": null,
+     "tier": "extended",
+     "category": "side",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      7,
+      8
+     ]
+    },
+    {
+     "id": "red_red",
+     "name": "Red red",
+     "native": "Red red",
+     "roman": null,
+     "tier": "extended",
+     "category": "stew",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      4,
+      6
+     ]
+    },
+    {
+     "id": "kedjenou",
+     "name": "Kedjenou",
+     "native": "Kédjénou",
+     "roman": null,
+     "tier": "extended",
+     "category": "stew",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      2,
+      4,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "kenkey",
+     "name": "Kenkey",
+     "native": "Dokono / Komi",
+     "roman": null,
+     "tier": "extended",
+     "category": "side",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      4,
+      6
+     ]
+    },
+    {
+     "id": "alloco",
+     "name": "Alloco",
+     "native": "Alloco",
+     "roman": null,
+     "tier": "extended",
+     "category": "street",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      2,
+      4,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "ndole",
+     "name": "Ndolé",
+     "native": "Ndolé",
+     "roman": null,
+     "tier": "extended",
+     "category": "stew",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      2,
+      4
+     ]
+    },
+    {
+     "id": "cachupa",
+     "name": "Cachupa",
+     "native": "Cachupa",
+     "roman": null,
+     "tier": "extended",
+     "category": "stew",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      2,
+      4
+     ]
+    }
+   ],
+   "pantry": [
+    {
+     "id": "palm_oil",
+     "name": "Red palm oil",
+     "native": "Huile de palme / zomi",
+     "type": "other",
+     "src": [
+      0,
+      4,
+      5,
+      7
+     ]
+    },
+    {
+     "id": "scotch_bonnet",
+     "name": "Scotch bonnet chili",
+     "native": "Piment",
+     "type": "produce",
+     "src": [
+      0,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "tomato",
+     "name": "Tomato",
+     "native": "Tomate",
+     "type": "produce",
+     "src": [
+      0,
+      3,
+      4,
+      7
+     ]
+    },
+    {
+     "id": "onion",
+     "name": "Onion",
+     "native": "Oignon",
+     "type": "aromatic",
+     "src": [
+      0,
+      3,
+      4,
+      7
+     ]
+    },
+    {
+     "id": "garlic",
+     "name": "Garlic",
+     "native": "Ail",
+     "type": "aromatic",
+     "src": [
+      0,
+      3,
+      4,
+      7
+     ]
+    },
+    {
+     "id": "ginger",
+     "name": "Ginger",
+     "native": "Gingembre",
+     "type": "aromatic",
+     "src": [
+      0,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "peanut",
+     "name": "Peanuts (groundnuts)",
+     "native": "Arachide / gerte",
+     "type": "produce",
+     "src": [
+      0,
+      3,
+      4,
+      5,
+      9
+     ]
+    },
+    {
+     "id": "black_eyed_pea",
+     "name": "Black-eyed peas",
+     "native": "Niébé",
+     "type": "produce",
+     "src": [
+      0,
+      3,
+      4,
+      5,
+      9
+     ]
+    },
+    {
+     "id": "cassava",
+     "name": "Cassava",
+     "native": "Manioc",
+     "type": "produce",
+     "src": [
+      0,
+      3,
+      4,
+      5,
+      7,
+      9
+     ]
+    },
+    {
+     "id": "yam",
+     "name": "Yam",
+     "native": "Igname",
+     "type": "produce",
+     "src": [
+      0,
+      3,
+      4,
+      5,
+      7
+     ]
+    },
+    {
+     "id": "plantain",
+     "name": "Plantain",
+     "native": "Banane plantain",
+     "type": "produce",
+     "src": [
+      0,
+      3,
+      4,
+      5,
+      7
+     ]
+    },
+    {
+     "id": "gari",
+     "name": "Gari",
+     "native": "Gari",
+     "type": "grain",
+     "src": [
+      0,
+      5
+     ]
+    },
+    {
+     "id": "long_grain_rice",
+     "name": "Rice",
+     "native": "Riz / ceeb",
+     "type": "grain",
+     "src": [
+      0,
+      3,
+      4,
+      5,
+      9
+     ]
+    },
+    {
+     "id": "okra",
+     "name": "Okra",
+     "native": "Gombo",
+     "type": "produce",
+     "src": [
+      3,
+      4,
+      7,
+      9
+     ]
+    },
+    {
+     "id": "locust_bean",
+     "name": "Fermented locust beans (soumbala, dawadawa)",
+     "native": "Soumbala / dawadawa",
+     "type": "sauce",
+     "src": [
+      0,
+      3,
+      4,
+      5,
+      9
+     ]
+    },
+    {
+     "id": "grains_of_paradise",
+     "name": "Grains of paradise",
+     "native": "Poivre de Guinée",
+     "type": "spice",
+     "src": [
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "grains_of_selim",
+     "name": "Grains of Selim",
+     "native": "Djar",
+     "type": "spice",
+     "src": [
+      3,
+      4
+     ]
+    },
+    {
+     "id": "dried_fish",
+     "name": "Smoked and dried fish",
+     "native": "Guedj / poisson fumé",
+     "type": "protein",
+     "src": [
+      0,
+      3,
+      5,
+      7
+     ]
+    },
+    {
+     "id": "bouillon_cube",
+     "name": "Bouillon cube",
+     "native": "Maggi",
+     "type": "other",
+     "src": [
+      3,
+      4,
+      7
+     ]
+    },
+    {
+     "id": "fonio",
+     "name": "Fonio",
+     "native": "Fonio",
+     "type": "grain",
+     "src": [
+      1,
+      4
+     ]
+    },
+    {
+     "id": "sweet_potato",
+     "name": "Sweet potato",
+     "native": "Patate douce",
+     "type": "produce",
+     "src": [
+      3,
+      4,
+      5,
+      9
+     ]
+    },
+    {
+     "id": "cassava_leaf",
+     "name": "Cassava leaves",
+     "native": "Feuilles de manioc",
+     "type": "produce",
+     "src": [
+      0,
+      3,
+      5
+     ]
+    },
+    {
+     "id": "egusi",
+     "name": "Egusi (melon seeds)",
+     "native": "Egusi",
+     "type": "produce",
+     "src": [
+      4,
+      5
+     ]
+    },
+    {
+     "id": "curry_powder",
+     "name": "Curry powder",
+     "native": "Curry",
+     "type": "spice",
+     "src": [
+      4,
+      5
+     ]
+    },
+    {
+     "id": "chicken",
+     "name": "Chicken",
+     "native": "Poulet / ginaar",
+     "type": "protein",
+     "src": [
+      3,
+      7,
+      9
+     ]
+    },
+    {
+     "id": "fish",
+     "name": "Fish",
+     "native": "Poisson / jën",
+     "type": "protein",
+     "src": [
+      3,
+      7,
+      9
+     ]
+    }
+   ],
+   "sources": [
+    "https://www.nationalgeographic.com/travel/article/essential-west-african-dishes-recipes",
+    "https://www.tastingtable.com/1216347/traditional-west-african-dishes-you-need-to-try-at-least-once/",
+    "https://www.chefspencil.com/20-must-try-west-african-foods/",
+    "https://greatbritishchefs.com/features/west-african-cooking-in-the-uk",
+    "https://en.wikipedia.org/wiki/West_African_cuisine",
+    "https://www.remitly.com/blog/en-ca/food/west-african-cuisine",
+    "https://www.gadventures.com/blog/ghanaian-food/",
+    "https://en.wikipedia.org/wiki/Ivorian_cuisine",
+    "https://www.chefspencil.com/top-24-foods-from-ivory-coast/",
+    "https://en.wikipedia.org/wiki/Senegalese_cuisine",
+    "https://www.finedininglovers.com/explore/articles/senegalese-food-10-traditional-dishes-try"
+   ],
+   "matches": {},
+   "notes": [
+    "Scope: the list covers Senegambia, Ghana, Cote d'Ivoire and neighbours. From map countries with distinct cuisines it includes two dishes only: ndole (Cameroon) and cachupa (Cabo Verde).",
+    "Id: jollof_rice uses the bare id here because sources trace it to the Jolof (Wolof) Empire of Senegambia; the Nigerian list uses jollof_rice_nigerian.",
+    "Id: puff_puff and fufu are given to West African as pan-regional dishes (fufu traced to Ghana); the Nigerian list uses its own swallows (pounded yam, eba) and does not repeat them.",
+    "Uncertain: waakye is marked core (Ghana's most popular street dish per G Adventures) but rare, since it is little known outside Ghana; it has two sources.",
+    "Uncertain: attieke, kenkey, ndole and cachupa have exactly two sources, one of them Wikipedia.",
+    "Candidate: millet had only Wikipedia pages among sources read.",
+    "Candidate: thiakry (Senegalese millet and yogurt dessert) appears only in Wikipedia among pages read; banku, light soup, palm nut soup, garba, caldou, foutou and suya-like dibi were left out for length.",
+    "Uncertain: native names are given in the most common local or French spelling (Wolof for Senegalese dishes, Twi or Ga for Ghanaian ones), all Latin script, so roman is null.",
+    "Id: locust_bean is the generic id for fermented locust bean seasoning (soumbala, dawadawa, iru) and is reused in the Nigerian pantry."
+   ]
+  },
+  "nigerian": {
+   "dishes": [
+    {
+     "id": "jollof_rice_nigerian",
+     "name": "Nigerian jollof rice",
+     "native": "Jollof",
+     "roman": null,
+     "tier": "core",
+     "category": "rice",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "egusi_soup",
+     "name": "Egusi soup",
+     "native": "Ofe egusi / Ọbẹ̀ ẹ̀gúsí",
+     "roman": null,
+     "tier": "core",
+     "category": "soup",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "pounded_yam",
+     "name": "Pounded yam",
+     "native": "Iyán",
+     "roman": null,
+     "tier": "core",
+     "category": "side",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "suya",
+     "name": "Suya",
+     "native": "Suya / Tsire",
+     "roman": null,
+     "tier": "core",
+     "category": "grill",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "akara",
+     "name": "Akara",
+     "native": "Àkàrà",
+     "roman": null,
+     "tier": "core",
+     "category": "fried",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "moi_moi",
+     "name": "Moi moi",
+     "native": "Mọ́ín-mọ́ín",
+     "roman": null,
+     "tier": "core",
+     "category": "other",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "pepper_soup",
+     "name": "Pepper soup",
+     "native": "Pepper soup",
+     "roman": null,
+     "tier": "core",
+     "category": "soup",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "chin_chin",
+     "name": "Chin chin",
+     "native": "Chin chin",
+     "roman": null,
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "efo_riro",
+     "name": "Efo riro",
+     "native": "Ẹ̀fọ́ rírò",
+     "roman": null,
+     "tier": "extended",
+     "category": "stew",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "ogbono_soup",
+     "name": "Ogbono soup",
+     "native": "Ofe ogbono",
+     "roman": null,
+     "tier": "extended",
+     "category": "soup",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "ewa_agoyin",
+     "name": "Ewa agoyin",
+     "native": "Ẹ̀wà agọ̀yìn",
+     "roman": null,
+     "tier": "extended",
+     "category": "stew",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "ofada_stew",
+     "name": "Ofada rice and ayamase",
+     "native": "Ọ̀fadà / Ayamase",
+     "roman": null,
+     "tier": "extended",
+     "category": "stew",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "abacha",
+     "name": "Abacha (African salad)",
+     "native": "Abacha na ugba",
+     "roman": null,
+     "tier": "extended",
+     "category": "salad",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "zobo",
+     "name": "Zobo",
+     "native": "Zobo",
+     "roman": null,
+     "tier": "extended",
+     "category": "drink",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "afang_soup",
+     "name": "Afang soup",
+     "native": "Afang",
+     "roman": null,
+     "tier": "extended",
+     "category": "soup",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "nkwobi",
+     "name": "Nkwobi",
+     "native": "Nkwobi",
+     "roman": null,
+     "tier": "extended",
+     "category": "braise",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "pantry": [
+    {
+     "id": "palm_oil",
+     "name": "Red palm oil",
+     "native": "Epo pupa / mmanu nri",
+     "type": "other",
+     "src": [
+      1,
+      2,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "scotch_bonnet",
+     "name": "Scotch bonnet chili",
+     "native": "Ata rodo",
+     "type": "produce",
+     "src": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "chili_powder",
+     "name": "Dry pepper (ground chili)",
+     "native": "Ata gigun",
+     "type": "spice",
+     "src": [
+      1,
+      4
+     ]
+    },
+    {
+     "id": "tomato",
+     "name": "Tomato",
+     "native": "Tòmátì",
+     "type": "produce",
+     "src": [
+      1,
+      2,
+      5
+     ]
+    },
+    {
+     "id": "onion",
+     "name": "Onion",
+     "native": "Àlùbọ́sà",
+     "type": "aromatic",
+     "src": [
+      1,
+      5
+     ]
+    },
+    {
+     "id": "crayfish",
+     "name": "Ground dried crayfish",
+     "native": "Ede / oporo",
+     "type": "protein",
+     "src": [
+      1,
+      2,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "dried_fish",
+     "name": "Smoked and dried fish",
+     "native": "Eja gbigbe / azu",
+     "type": "protein",
+     "src": [
+      1,
+      2,
+      5
+     ]
+    },
+    {
+     "id": "locust_bean",
+     "name": "Fermented locust beans (iru)",
+     "native": "Iru / dawadawa / ogiri okpei",
+     "type": "sauce",
+     "src": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "egusi",
+     "name": "Egusi (melon seeds)",
+     "native": "Ẹ̀gúsí",
+     "type": "produce",
+     "src": [
+      1,
+      2,
+      5
+     ]
+    },
+    {
+     "id": "ogbono",
+     "name": "Ogbono (wild mango seeds)",
+     "native": "Ogbono / apon",
+     "type": "produce",
+     "src": [
+      1,
+      2,
+      5
+     ]
+    },
+    {
+     "id": "yam",
+     "name": "Yam",
+     "native": "Iṣu / ji",
+     "type": "produce",
+     "src": [
+      1,
+      2,
+      5
+     ]
+    },
+    {
+     "id": "cassava",
+     "name": "Cassava",
+     "native": "Ẹ̀gẹ́ / akpu",
+     "type": "produce",
+     "src": [
+      1,
+      2,
+      4
+     ]
+    },
+    {
+     "id": "gari",
+     "name": "Gari",
+     "native": "Gaàrí",
+     "type": "grain",
+     "src": [
+      1,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "plantain",
+     "name": "Plantain",
+     "native": "Ọ̀gẹ̀dẹ̀ agbagba",
+     "type": "produce",
+     "src": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "black_eyed_pea",
+     "name": "Black-eyed peas (beans)",
+     "native": "Ẹ̀wà",
+     "type": "produce",
+     "src": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "okra",
+     "name": "Okra",
+     "native": "Ilá / okwuru",
+     "type": "produce",
+     "src": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "long_grain_rice",
+     "name": "Rice",
+     "native": "Ìrẹsì",
+     "type": "grain",
+     "src": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "bouillon_cube",
+     "name": "Bouillon cube",
+     "native": "Maggi / Knorr",
+     "type": "other",
+     "src": [
+      1,
+      5
+     ]
+    },
+    {
+     "id": "bitter_leaf",
+     "name": "Bitter leaf",
+     "native": "Ewúro / onugbu",
+     "type": "produce",
+     "src": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "fluted_pumpkin_leaf",
+     "name": "Fluted pumpkin leaf",
+     "native": "Ugu",
+     "type": "produce",
+     "src": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "cocoyam",
+     "name": "Cocoyam",
+     "native": "Ìkókò / ede",
+     "type": "produce",
+     "src": [
+      1,
+      5
+     ]
+    },
+    {
+     "id": "hibiscus",
+     "name": "Dried hibiscus (zobo leaves)",
+     "native": "Zobo / isapa",
+     "type": "other",
+     "src": [
+      2,
+      4
+     ]
+    }
+   ],
+   "sources": [
+    "https://www.chefspencil.com/top-20-nigerian-foods/",
+    "https://en.wikipedia.org/wiki/Nigerian_cuisine",
+    "https://www.remitly.com/blog/lifestyle-culture/nigerian-dishes/",
+    "https://willflyforfood.net/food-in-nigeria",
+    "https://www.salon.com/2021/03/09/the-seven-pantry-essentials-in-my-nigerian-kitchen_partner/",
+    "https://allnigerianfoods.com/21-nigerian-foodstuffs-and-ingredients"
+   ],
+   "matches": {},
+   "notes": [
+    "Id: Nigerian jollof uses jollof_rice_nigerian; the bare jollof_rice id sits with West African because sources trace the dish to the Jolof (Wolof) Empire.",
+    "Id: fufu, puff-puff and maafe are on the West African list and are not repeated here, though Nigerian sources also list them (fufu, eba and tuwo shinkafa are common Nigerian swallows).",
+    "Id: crayfish is a new id for Nigerian ground dried crayfish (small smoked shrimp), kept apart from dried_shrimp because the smoked ground product differs; reviewer should decide whether to merge.",
+    "Uncertain: pepper soup is given its English name as native because that is what Nigerians call it; Yoruba and Igbo names vary.",
+    "Uncertain: nkwobi and afang soup are marked legendary (deep regional cuts, labour intensive); ofada stew rare.",
+    "Uncertain: zobo has only two sources (Wikipedia and Remitly).",
+    "Candidate: eba, amala and ewedu, banga soup, edikang ikong, tuwo shinkafa, dodo, asun, okpa and kilishi appear on several lists and were left out for length.",
+    "Candidate: stockfish, uziza, scent leaf, ehuru (calabash nutmeg), potash and pepper soup spice blend had only one source among pages read.",
+    "Uncertain: native names use Yoruba (with tone marks), Igbo or Hausa depending on the dish's home; all Latin script so roman is null."
+   ]
+  },
+  "ethiopian": {
+   "dishes": [
+    {
+     "id": "injera",
+     "name": "Injera",
+     "native": "እንጀራ",
+     "roman": "injera",
+     "tier": "core",
+     "category": "bread",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      8
+     ]
+    },
+    {
+     "id": "doro_wat",
+     "name": "Doro wat",
+     "native": "ዶሮ ወጥ",
+     "roman": "doro wet",
+     "tier": "core",
+     "category": "stew",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      8
+     ]
+    },
+    {
+     "id": "kitfo",
+     "name": "Kitfo",
+     "native": "ክትፎ",
+     "roman": "kitfo",
+     "tier": "core",
+     "category": "other",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "tibs",
+     "name": "Tibs",
+     "native": "ጥብስ",
+     "roman": "tibs",
+     "tier": "core",
+     "category": "fried",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      8
+     ]
+    },
+    {
+     "id": "shiro",
+     "name": "Shiro",
+     "native": "ሽሮ ወጥ / ጸብሒ ሽሮ",
+     "roman": "shiro wet / tsebhi shiro",
+     "tier": "core",
+     "category": "stew",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      3,
+      6,
+      8
+     ]
+    },
+    {
+     "id": "misir_wat",
+     "name": "Misir wat",
+     "native": "ምስር ወጥ",
+     "roman": "misir wet",
+     "tier": "extended",
+     "category": "stew",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      3,
+      8
+     ]
+    },
+    {
+     "id": "xalwo",
+     "name": "Xalwo",
+     "native": "Xalwo",
+     "roman": null,
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      9,
+      10,
+      11
+     ]
+    },
+    {
+     "id": "chechebsa",
+     "name": "Chechebsa",
+     "native": "ጨጨብሳ",
+     "roman": "chechebsa",
+     "tier": "extended",
+     "category": "bread",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "genfo",
+     "name": "Genfo",
+     "native": "ገንፎ / ገዓት",
+     "roman": "genfo / gaat",
+     "tier": "extended",
+     "category": "other",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      2,
+      3,
+      6
+     ]
+    },
+    {
+     "id": "sambusa_ethiopian",
+     "name": "Sambusa",
+     "native": "ሳምቡሳ",
+     "roman": "sambusa",
+     "tier": "extended",
+     "category": "snack",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "buna",
+     "name": "Buna (coffee ceremony)",
+     "native": "ቡና",
+     "roman": "buna",
+     "tier": "extended",
+     "category": "drink",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      8
+     ]
+    },
+    {
+     "id": "tej",
+     "name": "Tej",
+     "native": "ጠጅ",
+     "roman": "tej",
+     "tier": "extended",
+     "category": "drink",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      2,
+      4,
+      8
+     ]
+    }
+   ],
+   "pantry": [
+    {
+     "id": "berbere",
+     "name": "Berbere",
+     "native": "በርበሬ",
+     "type": "spice",
+     "src": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "mitmita",
+     "name": "Mitmita",
+     "native": "ሚጥሚጣ",
+     "type": "spice",
+     "src": [
+      2,
+      5,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "niter_kibbeh",
+     "name": "Niter kibbeh (spiced butter)",
+     "native": "ንጥር ቅቤ",
+     "type": "dairy",
+     "src": [
+      1,
+      2,
+      4,
+      5,
+      7
+     ]
+    },
+    {
+     "id": "korarima",
+     "name": "Korarima (Ethiopian cardamom)",
+     "native": "ኮረሪማ",
+     "type": "spice",
+     "src": [
+      2,
+      5,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "fenugreek",
+     "name": "Fenugreek",
+     "native": "አብሽ",
+     "type": "spice",
+     "src": [
+      2,
+      4,
+      5,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "teff",
+     "name": "Teff",
+     "native": "ጤፍ",
+     "type": "grain",
+     "src": [
+      2,
+      4,
+      5,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "cardamom",
+     "name": "Cardamom",
+     "native": "ሄል",
+     "type": "spice",
+     "src": [
+      2,
+      4,
+      7
+     ]
+    },
+    {
+     "id": "ginger",
+     "name": "Ginger",
+     "native": "ዝንጅብል",
+     "type": "aromatic",
+     "src": [
+      2,
+      5,
+      7
+     ]
+    },
+    {
+     "id": "garlic",
+     "name": "Garlic",
+     "native": "ነጭ ሽንኩርት",
+     "type": "aromatic",
+     "src": [
+      5,
+      7
+     ]
+    },
+    {
+     "id": "lentil",
+     "name": "Red lentils",
+     "native": "ምስር",
+     "type": "produce",
+     "src": [
+      5,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "besobela",
+     "name": "Besobela (Ethiopian sacred basil)",
+     "native": "በሶብላ",
+     "type": "aromatic",
+     "src": [
+      5,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "koseret",
+     "name": "Koseret",
+     "native": "ኮሰረት",
+     "type": "aromatic",
+     "src": [
+      7,
+      8
+     ]
+    },
+    {
+     "id": "ajwain",
+     "name": "Ajwain",
+     "native": "ነጭ አዝሙድ",
+     "type": "spice",
+     "src": [
+      2,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "nigella_seed",
+     "name": "Nigella seed",
+     "native": "ጥቁር አዝሙድ",
+     "type": "spice",
+     "src": [
+      2,
+      8
+     ]
+    },
+    {
+     "id": "clove",
+     "name": "Clove",
+     "native": "ቅርንፉድ",
+     "type": "spice",
+     "src": [
+      2,
+      7
+     ]
+    },
+    {
+     "id": "nutmeg",
+     "name": "Nutmeg",
+     "native": "ገውዝ",
+     "type": "spice",
+     "src": [
+      2,
+      7
+     ]
+    },
+    {
+     "id": "coffee_bean",
+     "name": "Green coffee beans",
+     "native": "ቡና",
+     "type": "other",
+     "src": [
+      0,
+      1,
+      2,
+      8
+     ]
+    },
+    {
+     "id": "beef",
+     "name": "Beef",
+     "native": "ሥጋ",
+     "type": "protein",
+     "src": [
+      2,
+      8
+     ]
+    }
+   ],
+   "sources": [
+    "https://www.foodrepublic.com/1291144/ethiopian-food-primer-10-essential-dishes-and-drinks/",
+    "https://migrationology.com/ethiopian-food-guide",
+    "https://en.wikipedia.org/wiki/Ethiopian_cuisine",
+    "https://theplanetd.com/best-ethiopian-food/",
+    "https://www.sbs.com.au/food/article/key-ingredients-ethiopian/38j85tpoh",
+    "https://www.chowhound.com/1655580/must-have-ingredients-ethiopian-food",
+    "https://www.chefspencil.com/most-popular-foods-in-eritrea/",
+    "https://prod.177milkstreet.com/stories/03-2022-ethiopian-spices-and-sauces-101",
+    "https://teffco.com/introduction-to-ethiopian-cuisine",
+    "https://en.wikipedia.org/wiki/Somali_cuisine",
+    "https://www.worldfoodwine.com/food-in-somalia",
+    "https://www.lacademie.com/somali-foods"
+   ],
+   "matches": {},
+   "notes": [
+    "Scope: the list is Ethiopian-led with Eritrean names where the same dish exists (shiro as tsebhi shiro, genfo as ga'at). One Somali dish is included from the map territory: xalwo, the cuisine's sweet (Ethiopian and Eritrean cooking has almost no dessert course). Other Somali candidates: bariis iskukaris, canjeero (laxoox), sambuus.",
+    "Uncertain: xalwo was added to meet the dessert requirement and replaced beyaynetu (fasting platter), which is now a candidate. Ethiopian sweet candidates with too few sources: dabo kolo, halewa.",
+    "Id: sambusa_ethiopian is suffixed because the samosa family has its home id in South Asia. xalwo uses the Somali name because Somali xalwo is a distinct starch and ghee confection, not the tahini or semolina halva of other regions.",
+    "Uncertain: beef in the pantry rests on Teffco (sega) and Wikipedia naming beef dishes (siga wot, kitfo, tibs) rather than listing beef as a staple.",
+    "Uncertain: buna (the coffee ceremony) and tej are marked legendary because of the ritual roasting and the weeks-long home fermentation; both are very well known, so rare would also be defensible.",
+    "Uncertain: misir wat is marked extended but common; kitfo is categorised as other (raw or lightly warmed minced beef).",
+    "Candidate: key wat (zigni, qeyh tsebhi), gomen, kik alicha, firfir, ful, dulet, fatira and azifa were left out for length; key wat was the closest call.",
+    "Candidate: onion, tomato, shiro powder, timiz long pepper and gesho had only one source among pages read.",
+    "Uncertain: ajwain is given as nech azmud and nigella as tikur azmud; native names should be checked by a speaker.",
+    "Id: besobela and koseret use their Amharic names because they are distinct Ethiopian herbs without a standard English name (besobela is not the same as Thai basil)."
+   ]
+  },
+  "east_african": {
+   "dishes": [
+    {
+     "id": "ugali",
+     "name": "Ugali",
+     "native": "Ugali",
+     "roman": null,
+     "tier": "core",
+     "category": "side",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      2,
+      3,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "nyama_choma",
+     "name": "Nyama choma",
+     "native": "Nyama choma",
+     "roman": null,
+     "tier": "core",
+     "category": "grill",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      2,
+      3,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "pilau_swahili",
+     "name": "Pilau",
+     "native": "Pilau",
+     "roman": null,
+     "tier": "core",
+     "category": "rice",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      4,
+      5,
+      7
+     ]
+    },
+    {
+     "id": "sukuma_wiki",
+     "name": "Sukuma wiki",
+     "native": "Sukuma wiki",
+     "roman": null,
+     "tier": "core",
+     "category": "side",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      3,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "mandazi",
+     "name": "Mandazi",
+     "native": "Maandazi",
+     "roman": null,
+     "tier": "core",
+     "category": "dessert",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "chapati_east_african",
+     "name": "Chapati",
+     "native": "Chapati",
+     "roman": null,
+     "tier": "extended",
+     "category": "bread",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "chai_ya_viungo",
+     "name": "Spiced chai",
+     "native": "Chai ya viungo",
+     "roman": null,
+     "tier": "extended",
+     "category": "drink",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      1,
+      2,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "kachumbari",
+     "name": "Kachumbari",
+     "native": "Kachumbari",
+     "roman": null,
+     "tier": "extended",
+     "category": "salad",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      1,
+      2,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "matoke",
+     "name": "Matoke",
+     "native": "Matoke",
+     "roman": null,
+     "tier": "extended",
+     "category": "stew",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "mishkaki",
+     "name": "Mishkaki",
+     "native": "Mishkaki",
+     "roman": null,
+     "tier": "extended",
+     "category": "grill",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      5
+     ]
+    },
+    {
+     "id": "urojo",
+     "name": "Urojo (Zanzibar mix)",
+     "native": "Urojo",
+     "roman": null,
+     "tier": "extended",
+     "category": "soup",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      2,
+      5
+     ]
+    },
+    {
+     "id": "biryani_swahili",
+     "name": "Swahili biryani",
+     "native": "Biriani",
+     "roman": null,
+     "tier": "extended",
+     "category": "rice",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      4,
+      5
+     ]
+    }
+   ],
+   "pantry": [
+    {
+     "id": "coconut_milk",
+     "name": "Coconut milk",
+     "native": "Tui la nazi",
+     "type": "other",
+     "src": [
+      0,
+      2,
+      5,
+      7
+     ]
+    },
+    {
+     "id": "coconut",
+     "name": "Grated coconut",
+     "native": "Nazi",
+     "type": "produce",
+     "src": [
+      0,
+      4,
+      7
+     ]
+    },
+    {
+     "id": "cardamom",
+     "name": "Cardamom",
+     "native": "Iliki",
+     "type": "spice",
+     "src": [
+      0,
+      2,
+      5,
+      7
+     ]
+    },
+    {
+     "id": "clove",
+     "name": "Clove",
+     "native": "Karafuu",
+     "type": "spice",
+     "src": [
+      0,
+      2,
+      5,
+      7
+     ]
+    },
+    {
+     "id": "cinnamon",
+     "name": "Cinnamon",
+     "native": "Mdalasini",
+     "type": "spice",
+     "src": [
+      0,
+      2,
+      5,
+      7
+     ]
+    },
+    {
+     "id": "black_pepper",
+     "name": "Black pepper",
+     "native": "Pilipili manga",
+     "type": "spice",
+     "src": [
+      0,
+      2,
+      5
+     ]
+    },
+    {
+     "id": "cumin",
+     "name": "Cumin",
+     "native": "Jira / bizari nzima",
+     "type": "spice",
+     "src": [
+      0,
+      7
+     ]
+    },
+    {
+     "id": "garlic",
+     "name": "Garlic",
+     "native": "Kitunguu saumu",
+     "type": "aromatic",
+     "src": [
+      0,
+      2,
+      7
+     ]
+    },
+    {
+     "id": "ginger",
+     "name": "Ginger",
+     "native": "Tangawizi",
+     "type": "aromatic",
+     "src": [
+      2,
+      7
+     ]
+    },
+    {
+     "id": "cilantro",
+     "name": "Cilantro",
+     "native": "Dania",
+     "type": "aromatic",
+     "src": [
+      0,
+      2,
+      7
+     ]
+    },
+    {
+     "id": "tamarind",
+     "name": "Tamarind",
+     "native": "Ukwaju",
+     "type": "sauce",
+     "src": [
+      0,
+      5
+     ]
+    },
+    {
+     "id": "onion",
+     "name": "Onion",
+     "native": "Kitunguu",
+     "type": "aromatic",
+     "src": [
+      2,
+      7
+     ]
+    },
+    {
+     "id": "tomato",
+     "name": "Tomato",
+     "native": "Nyanya",
+     "type": "produce",
+     "src": [
+      2,
+      7
+     ]
+    },
+    {
+     "id": "fresh_chili",
+     "name": "Fresh chili",
+     "native": "Pilipili hoho / pilipili",
+     "type": "produce",
+     "src": [
+      2,
+      5,
+      7
+     ]
+    },
+    {
+     "id": "lime",
+     "name": "Lime",
+     "native": "Ndimu",
+     "type": "produce",
+     "src": [
+      2,
+      7
+     ]
+    },
+    {
+     "id": "cornmeal",
+     "name": "Maize flour",
+     "native": "Unga wa mahindi",
+     "type": "grain",
+     "src": [
+      2,
+      4,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "basmati_rice",
+     "name": "Basmati rice",
+     "native": "Mchele",
+     "type": "grain",
+     "src": [
+      2,
+      4
+     ]
+    },
+    {
+     "id": "wheat_flour",
+     "name": "Wheat flour",
+     "native": "Unga wa ngano",
+     "type": "grain",
+     "src": [
+      2,
+      5
+     ]
+    },
+    {
+     "id": "cassava",
+     "name": "Cassava",
+     "native": "Muhogo",
+     "type": "produce",
+     "src": [
+      2,
+      4,
+      6
+     ]
+    },
+    {
+     "id": "sweet_potato",
+     "name": "Sweet potato",
+     "native": "Viazi vitamu",
+     "type": "produce",
+     "src": [
+      2,
+      4,
+      6
+     ]
+    },
+    {
+     "id": "plantain",
+     "name": "Cooking banana (matoke)",
+     "native": "Ndizi / matoke",
+     "type": "produce",
+     "src": [
+      2,
+      4
+     ]
+    },
+    {
+     "id": "kidney_bean",
+     "name": "Beans",
+     "native": "Maharagwe",
+     "type": "produce",
+     "src": [
+      4,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "collard_greens",
+     "name": "Collard greens (sukuma)",
+     "native": "Sukuma",
+     "type": "produce",
+     "src": [
+      6,
+      7
+     ]
+    },
+    {
+     "id": "fish",
+     "name": "Fish",
+     "native": "Samaki",
+     "type": "protein",
+     "src": [
+      2,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "goat",
+     "name": "Goat",
+     "native": "Mbuzi",
+     "type": "protein",
+     "src": [
+      6,
+      7
+     ]
+    }
+   ],
+   "sources": [
+    "https://matadornetwork.com/read/essential-kenya-dishes-swahili-coast",
+    "https://www.migrationology.com/kenyan-food/",
+    "https://explorepartsunknown.com/tanzania/your-guide-to-tanzanian-cuisine/",
+    "https://intrepidtravel.com/adventures/food-in-kenya",
+    "https://en.wikipedia.org/wiki/Zanzibari_cuisine",
+    "https://www.theelephant.info/analysis/2022/09/20/food-culture-at-the-kenyan-coast/",
+    "https://en.wikipedia.org/wiki/Kenyan_cuisine",
+    "https://www.remitly.com/blog/food/kenyan-cuisine"
+   ],
+   "matches": {},
+   "notes": [
+    "Scope: the list centres on Kenya, Tanzania and Zanzibar, with matoke for Uganda. No dishes from Madagascar, Mauritius, Reunion or the Seychelles were added; candidates are romazava (Madagascar) and dholl puri (Mauritius).",
+    "Id: pilau_swahili, biryani_swahili and chapati_east_african carry suffixes because pilaf, biryani and chapati have their home ids in other regions; chai_ya_viungo uses the local name for the same reason.",
+    "Uncertain: mishkaki and urojo have only two sources each; urojo is marked legendary as a Zanzibar-only street dish.",
+    "Uncertain: sukuma wiki and ugali share the side category; mandazi is categorised as dessert (lightly sweet fried bread eaten with tea).",
+    "Candidate: githeri, mbaazi wa nazi, kuku paka, wali wa nazi, mutura, chips mayai, bhajia and vitumbua appear on one or two lists and were left out for length.",
+    "Uncertain: basmati_rice is supported by Parts Unknown (basmati) and Wikipedia (rice); pilau rice is usually basmati or a local aromatic rice such as pishori.",
+    "Uncertain: matoke bananas are mapped to plantain; East African highland bananas are a related but distinct cooking banana.",
+    "Candidate: pilau masala, turmeric and amaranth leaves (mchicha) had one or two sources but were cut to keep the pantry at 25."
+   ]
+  },
+  "south_african": {
+   "dishes": [
+    {
+     "id": "bobotie",
+     "name": "Bobotie",
+     "native": "Bobotie",
+     "roman": null,
+     "tier": "core",
+     "category": "other",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "boerewors",
+     "name": "Boerewors",
+     "native": "Boerewors",
+     "roman": null,
+     "tier": "core",
+     "category": "grill",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      4,
+      6
+     ]
+    },
+    {
+     "id": "bunny_chow",
+     "name": "Bunny chow",
+     "native": "Bunny chow",
+     "roman": null,
+     "tier": "core",
+     "category": "street",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "biltong",
+     "name": "Biltong",
+     "native": "Biltong",
+     "roman": null,
+     "tier": "core",
+     "category": "snack",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      3,
+      4,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "pap",
+     "name": "Pap",
+     "native": "Mieliepap / uphuthu",
+     "roman": null,
+     "tier": "core",
+     "category": "side",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "malva_pudding",
+     "name": "Malva pudding",
+     "native": "Malvapoeding",
+     "roman": null,
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "potjiekos",
+     "name": "Potjiekos",
+     "native": "Potjiekos",
+     "roman": null,
+     "tier": "extended",
+     "category": "stew",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "chakalaka",
+     "name": "Chakalaka",
+     "native": "Chakalaka",
+     "roman": null,
+     "tier": "extended",
+     "category": "side",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "koeksisters",
+     "name": "Koeksisters",
+     "native": "Koeksisters",
+     "roman": null,
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "id": "rooibos",
+     "name": "Rooibos tea",
+     "native": "Rooibostee",
+     "roman": null,
+     "tier": "extended",
+     "category": "drink",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      4,
+      7
+     ]
+    },
+    {
+     "id": "umngqusho",
+     "name": "Umngqusho (samp and beans)",
+     "native": "Umngqusho",
+     "roman": null,
+     "tier": "extended",
+     "category": "stew",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      4
+     ]
+    },
+    {
+     "id": "waterblommetjie_bredie",
+     "name": "Waterblommetjie bredie",
+     "native": "Waterblommetjiebredie",
+     "roman": null,
+     "tier": "extended",
+     "category": "stew",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      2,
+      4
+     ]
+    }
+   ],
+   "pantry": [
+    {
+     "id": "cornmeal",
+     "name": "Maize meal (mielie-meal)",
+     "native": "Mieliemeel / impuphu",
+     "type": "grain",
+     "src": [
+      0,
+      1,
+      4,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "samp",
+     "name": "Samp",
+     "native": "Stampmielies / umngqusho",
+     "type": "grain",
+     "src": [
+      1,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "sugar_bean",
+     "name": "Sugar beans",
+     "native": "Suikerbone",
+     "type": "produce",
+     "src": [
+      0,
+      4
+     ]
+    },
+    {
+     "id": "fruit_chutney",
+     "name": "Fruit chutney (Mrs H.S. Ball's)",
+     "native": "Blatjang",
+     "type": "sauce",
+     "src": [
+      0,
+      2,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "peri_peri_sauce",
+     "name": "Peri-peri sauce",
+     "native": "Peri-peri",
+     "type": "sauce",
+     "src": [
+      7,
+      8
+     ]
+    },
+    {
+     "id": "birds_eye_chili",
+     "name": "Bird's eye chili",
+     "native": "Piri-piri",
+     "type": "produce",
+     "src": [
+      0,
+      4
+     ]
+    },
+    {
+     "id": "atchar",
+     "name": "Atchar",
+     "native": "Atjar",
+     "type": "sauce",
+     "src": [
+      1,
+      4,
+      8
+     ]
+    },
+    {
+     "id": "amasi",
+     "name": "Amasi (fermented milk)",
+     "native": "Amasi / maas",
+     "type": "dairy",
+     "src": [
+      4,
+      8
+     ]
+    },
+    {
+     "id": "curry_powder",
+     "name": "Curry powder",
+     "native": "Kerriepoeier",
+     "type": "spice",
+     "src": [
+      4,
+      8
+     ]
+    },
+    {
+     "id": "garam_masala",
+     "name": "Garam masala",
+     "native": "Masala",
+     "type": "spice",
+     "src": [
+      1,
+      4
+     ]
+    },
+    {
+     "id": "coriander_seed",
+     "name": "Coriander seed",
+     "native": "Koljander",
+     "type": "spice",
+     "src": [
+      1,
+      2,
+      4
+     ]
+    },
+    {
+     "id": "cumin",
+     "name": "Cumin",
+     "native": "Komyn",
+     "type": "spice",
+     "src": [
+      1,
+      4
+     ]
+    },
+    {
+     "id": "turmeric",
+     "name": "Turmeric",
+     "native": "Borrie",
+     "type": "spice",
+     "src": [
+      1,
+      4
+     ]
+    },
+    {
+     "id": "allspice",
+     "name": "Allspice",
+     "native": "Wonderpeper",
+     "type": "spice",
+     "src": [
+      1,
+      4
+     ]
+    },
+    {
+     "id": "fennel_seed",
+     "name": "Fennel seed",
+     "native": "Vinkelsaad",
+     "type": "spice",
+     "src": [
+      1,
+      4
+     ]
+    },
+    {
+     "id": "ginger",
+     "name": "Ginger",
+     "native": "Gemmer",
+     "type": "aromatic",
+     "src": [
+      1,
+      4
+     ]
+    },
+    {
+     "id": "cinnamon",
+     "name": "Cinnamon",
+     "native": "Kaneel",
+     "type": "spice",
+     "src": [
+      2,
+      4
+     ]
+    },
+    {
+     "id": "pumpkin",
+     "name": "Pumpkin",
+     "native": "Pampoen",
+     "type": "produce",
+     "src": [
+      0,
+      2,
+      4
+     ]
+    },
+    {
+     "id": "rooibos_leaf",
+     "name": "Rooibos tea leaves",
+     "native": "Rooibos",
+     "type": "other",
+     "src": [
+      4,
+      7
+     ]
+    },
+    {
+     "id": "fish",
+     "name": "Fish (snoek, hake)",
+     "native": "Vis",
+     "type": "protein",
+     "src": [
+      0,
+      2
+     ]
+    }
+   ],
+   "sources": [
+    "https://www.tastingtable.com/1449152/essential-ingredients-south-african-cooking",
+    "https://www.sbs.com.au/food/article/key-ingredients-south-african/30pg0abbw",
+    "https://www.frommers.com/destinations/south-africa/in-depth/cuisine/",
+    "https://www.remitly.com/blog/lifestyle-culture/traditional-south-african-dishes/",
+    "https://en.wikipedia.org/wiki/South_African_cuisine",
+    "https://expatica.com/za/lifestyle/food-drink/top-south-african-foods-with-recipes-504435",
+    "https://www.scottdunn.com/us/blog/traditional-food-south-africa",
+    "https://www.bona.co.za/lifestyle/inside-the-south-african-pantry-the-everyday-essentials-we-cant-live-without",
+    "https://taste.co.za/?p=143683"
+   ],
+   "matches": {},
+   "notes": [
+    "Scope: no dishes from Angola, Mozambique, Zimbabwe, Zambia, Malawi or Namibia were added. Candidates: Mozambican peri-peri chicken (named in Tasting Table), Zimbabwean sadza (same family as pap), Angolan muamba de galinha.",
+    "Uncertain: boerewors stands in for the braai as a whole; braai itself is a cooking occasion, not a single dish.",
+    "Uncertain: rooibos tea has two sources (Wikipedia and Bona); waterblommetjie bredie has two (Frommers and Wikipedia) and is marked legendary as a Cape seasonal dish.",
+    "Uncertain: umngqusho is marked legendary (long-soaked samp and beans, Xhosa home cooking) although it is everyday food in the Eastern Cape.",
+    "Candidate: vetkoek, tomato bredie, melktert, sosaties, Cape Malay curry, kota (spatlo), mala mogodu and gatsby appear on several lists and were left out for length.",
+    "Id: rooibos_leaf (pantry) is kept distinct from the dish id rooibos; cornmeal is used for white maize meal for pap.",
+    "Candidate: tamarind, curry leaves, apricot jam, peanut butter and canned pilchards had only one source among pages read.",
+    "Uncertain: native names are Afrikaans for Cape and Afrikaner dishes and Zulu or Xhosa where the dish comes from those cuisines; all Latin script so roman is null."
+   ]
+  }
+ }
+}

@@ -11,7 +11,8 @@ Last updated 2026-12-09. Work top to bottom; stop after each step for Jonny's re
 | Yes | Art: leaf-clump trees with variants, cliffs and beaches at water level, sea life, birds, butterflies |
 | Yes | UI: region focus with eased flights, draggable dishes that drift to an even spread, centred banners, regions dropdown |
 | Yes | Port from the single-file Claude artifact to Vite + TypeScript (`web/`); renders and behaves the same |
-| Next | Phase 0 deploy (needs Jonny's accounts), then Phase 1 research |
+| Yes | Phase 0: deployed on Vercel from GitHub main (https://flavor-atlas-taupe.vercel.app); real-phone check still open |
+| Next | Phase 1 research (in progress), then review region by region |
 
 ## Decisions already made
 
@@ -49,8 +50,8 @@ billed per use, which matters once other players exist.
 
 For each of the 67 cuisines, two lists, stored as names only in `data/signatures.json`.
 
-**Signature dishes**, sized by cuisine `size`: 1 -> 8, 2 -> 12, 3 -> 16, 4 -> 22, 5 -> 30 (about
-1,000 to 1,100 in total). Each entry:
+**Signature dishes**: no fixed number. Every genuine staple or common dish of the cuisine that two
+sources support goes on the list; region sizes get adjusted afterwards from what was found. Each entry:
 
 ```json
 { "id": "kimchi_jjigae", "name": "Kimchi jjigae", "native": "김치찌개", "roman": "gimchi-jjigae",
@@ -64,17 +65,33 @@ For each of the 67 cuisines, two lists, stored as names only in `data/signatures
 - `rarity`: `common` (core and widely known), `rare` (regional or less known outside the cuisine),
   `legendary` (deep cut, festive, or hard to make). About 50 / 35 / 15 percent.
 - `abroad`: true when the dish is mainly known from restaurants outside its home region.
+- Feasible at home: leave out only what a home kitchen cannot realistically do (whole animal
+  roasts, pit or earth-oven feasts, tandoor, vertical spit). No home or restaurant quota.
+- No baking: no oven-baked breads, cakes, cookies, pastries, pies or tarts. Stovetop breads and
+  oven dishes that are not baked goods (lasagna, roasts) are fine.
+- No drinks, except thick, food-like ones (lassi, atole, champurrado, salep).
+- Lists are by cuisine, not by country: a dish belongs if it is generally considered part of the
+  cuisine, wherever it originated, and no country in the territory needs a dish.
 
-**Typical pantry**, 15 to 40 ingredients per cuisine:
+**Typical pantry**: the flavor-defining ingredients only (spices, sauces, pastes, herbs, aromatics,
+fats, stocks, pickles, souring agents, seasoning cheeses and cured meats), never basics: no garlic,
+scallion or onion, main proteins, staple starches, ordinary vegetables, plain milk or cream.
+Usually 8 to 30, as many as genuinely define the cuisine.
 
 ```json
 { "id": "gochugaru", "name": "Gochugaru", "native": "고춧가루", "type": "spice" }
 ```
 
-- `type`: one of `spice`, `sauce`, `aromatic`, `produce`, `grain`, `protein`, `dairy`, `sweetener`, `other`.
-- Ingredient ids are shared across cuisines (one `soy_sauce`), so the merged list will be about 400 to 600.
+- `type`: one of `spice`, `sauce`, `paste`, `fat`, `stock`, `herb`, `aromatic`, `citrus`, `pickle`,
+  `sweetener`, `nut`, `cheese`, `dairy`, `cured_meat`, `garnish`, `other` (close to the types in
+  `data/cuisine_data.json`).
+- Ingredient ids are shared across cuisines (one `soy_sauce`), and near-duplicates merge into one id
+  (coconut cream into `coconut_milk`, light soy into `soy_sauce`).
+- Each entry also carries `src` (indices into the cuisine's `sources`, at least two publishers);
+  an entry that could not get two is marked `weak` and flagged in notes.
 
-**Method.** One helper per world region (8 regions), run in parallel. A dish or ingredient goes on a
+**Method.** One helper per world region (8 regions), run in parallel on Sonnet, following
+`data/research/_brief/BRIEF.md`. A dish or ingredient goes on a
 list only when at least two independent sources agree it is central: cookbook authors and food
 writers from the cuisine, national culinary or tourism bodies, culinary encyclopedias, TasteAtlas.
 Lists must span categories. Record sources per cuisine (`sources`: URLs). Match Jonny's 35 existing

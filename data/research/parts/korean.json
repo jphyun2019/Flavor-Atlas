@@ -1,0 +1,618 @@
+{
+ "region": "east_asia",
+ "cuisine": "korean",
+ "dishes": [
+  {
+   "id": "kimchi",
+   "name": "Kimchi",
+   "native": "김치",
+   "roman": "gimchi",
+   "tier": "core",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    3,
+    4,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "bibimbap",
+   "name": "Bibimbap",
+   "native": "비빔밥",
+   "roman": "bibimbap",
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "bulgogi",
+   "name": "Bulgogi",
+   "native": "불고기",
+   "roman": "bulgogi",
+   "tier": "core",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "kimchi_jjigae",
+   "name": "Kimchi jjigae",
+   "native": "김치찌개",
+   "roman": "gimchi-jjigae",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    4,
+    7,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "japchae",
+   "name": "Japchae",
+   "native": "잡채",
+   "roman": "japchae",
+   "tier": "core",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "tteokbokki",
+   "name": "Tteokbokki",
+   "native": "떡볶이",
+   "roman": "tteokbokki",
+   "tier": "core",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "gimbap",
+   "name": "Gimbap",
+   "native": "김밥",
+   "roman": "gimbap",
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    4,
+    7,
+    10
+   ]
+  },
+  {
+   "id": "samgyeopsal",
+   "name": "Samgyeopsal",
+   "native": "삼겹살",
+   "roman": "samgyeopsal",
+   "tier": "core",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    4,
+    7
+   ]
+  },
+  {
+   "id": "mandu",
+   "name": "Mandu",
+   "native": "만두",
+   "roman": "mandu",
+   "tier": "core",
+   "category": "dumpling",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    4,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "doenjang_jjigae",
+   "name": "Doenjang jjigae",
+   "native": "된장찌개",
+   "roman": "doenjang-jjigae",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    4,
+    8
+   ]
+  },
+  {
+   "id": "sundubu_jjigae",
+   "name": "Sundubu jjigae",
+   "native": "순두부찌개",
+   "roman": "sundubu-jjigae",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    4,
+    7,
+    8,
+    10
+   ]
+  },
+  {
+   "id": "korean_fried_chicken",
+   "name": "Korean fried chicken",
+   "native": "양념치킨",
+   "roman": "yangnyeom chikin",
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    4,
+    8,
+    9
+   ]
+  },
+  {
+   "id": "galbi",
+   "name": "Galbi",
+   "native": "갈비",
+   "roman": "galbi",
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    8,
+    10
+   ]
+  },
+  {
+   "id": "naengmyeon",
+   "name": "Naengmyeon",
+   "native": "냉면",
+   "roman": "naengmyeon",
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    7,
+    9
+   ]
+  },
+  {
+   "id": "pajeon",
+   "name": "Pajeon",
+   "native": "파전",
+   "roman": "pajeon",
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    3,
+    4,
+    7,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "hotteok",
+   "name": "Hotteok",
+   "native": "호떡",
+   "roman": "hotteok",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    3,
+    4,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "budae_jjigae",
+   "name": "Budae jjigae",
+   "native": "부대찌개",
+   "roman": "budae-jjigae",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    4,
+    7
+   ]
+  },
+  {
+   "id": "kalguksu",
+   "name": "Kalguksu",
+   "native": "칼국수",
+   "roman": "kalguksu",
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    3,
+    7
+   ]
+  },
+  {
+   "id": "gyeran_jjim",
+   "name": "Gyeran jjim",
+   "native": "계란찜",
+   "roman": "gyeran-jjim",
+   "tier": "extended",
+   "category": "side",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    4,
+    7
+   ]
+  },
+  {
+   "id": "jjajangmyeon",
+   "name": "Jjajangmyeon",
+   "native": "짜장면",
+   "roman": "jjajangmyeon",
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    7
+   ]
+  },
+  {
+   "id": "bingsu",
+   "name": "Bingsu",
+   "native": "빙수",
+   "roman": "bingsu",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    7
+   ]
+  },
+  {
+   "id": "tteokguk",
+   "name": "Tteokguk",
+   "native": "떡국",
+   "roman": "tteokguk",
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    7
+   ]
+  },
+  {
+   "id": "galbijjim",
+   "name": "Galbi-jjim",
+   "native": "갈비찜",
+   "roman": "galbi-jjim",
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    1,
+    4,
+    7,
+    9
+   ]
+  },
+  {
+   "id": "bossam",
+   "name": "Bossam",
+   "native": "보쌈",
+   "roman": "bossam",
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    4,
+    7,
+    10
+   ]
+  },
+  {
+   "id": "samgyetang",
+   "name": "Samgyetang",
+   "native": "삼계탕",
+   "roman": "samgyetang",
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    3,
+    7
+   ]
+  }
+ ],
+ "pantry": [
+  {
+   "id": "soy_sauce",
+   "name": "Soy sauce",
+   "native": "간장",
+   "type": "sauce",
+   "src": [
+    2,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "gochujang",
+   "name": "Gochujang",
+   "native": "고추장",
+   "type": "paste",
+   "src": [
+    2,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "gochugaru",
+   "name": "Gochugaru",
+   "native": "고춧가루",
+   "type": "spice",
+   "src": [
+    2,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "doenjang",
+   "name": "Doenjang",
+   "native": "된장",
+   "type": "paste",
+   "src": [
+    2,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "sesame_oil",
+   "name": "Toasted sesame oil",
+   "native": "참기름",
+   "type": "fat",
+   "src": [
+    2,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "sesame_seed",
+   "name": "Sesame seeds",
+   "native": "깨",
+   "type": "nut",
+   "src": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "rice_vinegar",
+   "name": "Rice vinegar",
+   "native": "식초",
+   "type": "sauce",
+   "src": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "saeujeot",
+   "name": "Salted shrimp",
+   "native": "새우젓",
+   "type": "sauce",
+   "src": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "mirin",
+   "name": "Mirin",
+   "native": "미림",
+   "type": "sauce",
+   "src": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "ginger",
+   "name": "Ginger",
+   "native": "생강",
+   "type": "aromatic",
+   "src": [
+    2,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "nori",
+   "name": "Gim (laver)",
+   "native": "김",
+   "type": "garnish",
+   "src": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "kombu",
+   "name": "Dashima (kelp)",
+   "native": "다시마",
+   "type": "other",
+   "src": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "anchovy_stock",
+   "name": "Dried anchovy (stock base)",
+   "native": "멸치",
+   "type": "stock",
+   "src": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "perilla_leaf",
+   "name": "Perilla leaf (kkaennip)",
+   "native": "깻잎",
+   "type": "herb",
+   "src": [
+    5,
+    6
+   ]
+  }
+ ],
+ "sources": [
+  "https://www.tastingtable.com/1175587/korean-dishes-everyone-need-to-try-once/",
+  "https://www.chefspencil.com/top-25-korean-foods/",
+  "https://en.wikipedia.org/wiki/Korean_cuisine",
+  "https://roughguides.com/south-korea/best-food",
+  "https://www.beyondkimchee.com/best-korean-recipes/",
+  "https://kimchimari.com/basic-korean-pantry-list-of-essentials/",
+  "https://www.tastingtable.com/692505/korean-cooking-essential-ingredients",
+  "https://joyofkorean.com/korean-foods/",
+  "https://www.masterclass.com/articles/korean-dishes",
+  "https://www.cathaypacific.com/cx/en_IE/inspiration/dining/11-must-try-korean-dishes.html",
+  "https://www.eatthis.com/popular-korean-dishes/"
+ ],
+ "matches": {
+  "sundubu_jjigae": "sundubu_jjigae",
+  "jjajangmyeon": "jjajangmyeon",
+  "budae_jjigae": "budae_jjigae",
+  "galbitang": null,
+  "gyeran_jjim": "gyeran_jjim",
+  "doenjang_jjigae": "doenjang_jjigae",
+  "pajeon": "pajeon",
+  "bulgogi": "bulgogi",
+  "miyeokguk": null,
+  "tteokguk": "tteokguk"
+ },
+ "notes": [
+  "Uncertain: jjajangmyeon is Chinese-Korean but in two sources as a Korean dish; sources 0 and 7 only, so it is borderline.",
+  "Uncertain: pajeon covers haemul pajeon; masterclass lists generic jeon. Anchovy stock id is used for dried anchovy, and mirin for Korean mirim, although sources only name the raw products.",
+  "Uncertain: gyeran jjim has only two sources (4, 7); sikhye was dropped as a drink.",
+  "Candidate: galbitang, miyeokguk, gamjatang, seolleongtang, gyeran mari, bindaetteok, soondae, gopchang, jjambbong, hobakjuk, kongguksu, songpyeon, injeolmi, nakji bokkeum, jaeyook bokkeum, gamja jorim, dubu jorim, agujjim, ganjang gejang each had only one source read (Joy of Korean, Beyond Kimchee or Cathay Pacific).",
+  "Scope: web-fetch budget ran out mid-task, so the list is shorter than the cuisine supports; Maangchi, Korean Bapsang and TasteAtlas could not be read. A second pass should add common stews, soups and banchan.",
+  "Scope: guk ganjang, chunjang, dried shiitake and garlic/scallion were left out of the pantry (single source or universal). North Korea: naengmyeon is the northern signature included."
+ ]
+}

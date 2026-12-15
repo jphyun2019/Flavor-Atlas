@@ -1,0 +1,140 @@
+{
+ "region": "southeast_asia",
+ "regionName": "Southeast Asia",
+ "cuisines": [
+  {
+   "id": "vietnamese",
+   "name": "Vietnamese",
+   "native": "Ẩm thực Việt",
+   "size": 3,
+   "mapTerritory": [
+    "Vietnam"
+   ]
+  },
+  {
+   "id": "thai",
+   "name": "Thai",
+   "native": "อาหารไทย",
+   "size": 4,
+   "mapTerritory": [
+    "Thailand (except Isan)"
+   ]
+  },
+  {
+   "id": "lao",
+   "name": "Lao",
+   "native": "",
+   "size": 1,
+   "mapTerritory": [
+    "Laos",
+    "Thailand: Isan"
+   ]
+  },
+  {
+   "id": "cambodian",
+   "name": "Cambodian (Khmer)",
+   "native": "",
+   "size": 1,
+   "mapTerritory": [
+    "Cambodia"
+   ]
+  },
+  {
+   "id": "burmese",
+   "name": "Burmese",
+   "native": "",
+   "size": 2,
+   "mapTerritory": [
+    "Myanmar"
+   ]
+  },
+  {
+   "id": "malaysian_singaporean",
+   "name": "Malaysian & Singaporean",
+   "native": "",
+   "size": 3,
+   "mapTerritory": [
+    "Brunei",
+    "Malaysia",
+    "Singapore"
+   ]
+  },
+  {
+   "id": "indonesian",
+   "name": "Indonesian",
+   "native": "Masakan Indonesia",
+   "size": 3,
+   "mapTerritory": [
+    "Indonesia",
+    "Timor-Leste"
+   ]
+  },
+  {
+   "id": "filipino",
+   "name": "Filipino",
+   "native": "Lutuing Pilipino",
+   "size": 2,
+   "mapTerritory": [
+    "Philippines"
+   ]
+  }
+ ],
+ "jonnyDishes": [
+  {
+   "id": "bun_cha",
+   "name": "Bún chả",
+   "native": "Bún chả",
+   "english": "Hanoi grilled pork with noodles",
+   "cuisine": "vietnamese"
+  },
+  {
+   "id": "bo_luc_lac",
+   "name": "Bò lúc lắc",
+   "native": "Bò lúc lắc",
+   "english": "Shaking beef",
+   "cuisine": "vietnamese"
+  },
+  {
+   "id": "lugaw",
+   "name": "Lugaw",
+   "native": "Lugaw",
+   "english": "Rice porridge",
+   "cuisine": "filipino"
+  },
+  {
+   "id": "hainanese_chicken_rice",
+   "name": "Hainanese chicken rice",
+   "native": "海南鸡饭 / nasi ayam Hainan",
+   "english": "Hainanese chicken rice",
+   "cuisine": "malaysian_singaporean"
+  },
+  {
+   "id": "gaeng_phet",
+   "name": "Gaeng phet",
+   "native": "แกงเผ็ด",
+   "english": "Red curry",
+   "cuisine": "thai"
+  },
+  {
+   "id": "gaeng_kari",
+   "name": "Gaeng kari",
+   "native": "แกงกะหรี่",
+   "english": "Yellow curry",
+   "cuisine": "thai"
+  },
+  {
+   "id": "nasi_goreng",
+   "name": "Nasi goreng",
+   "native": "Nasi goreng",
+   "english": "Fried rice",
+   "cuisine": "indonesian"
+  },
+  {
+   "id": "soto_ayam",
+   "name": "Soto ayam",
+   "native": "Soto ayam",
+   "english": "Turmeric chicken soup",
+   "cuisine": "indonesian"
+  }
+ ]
+}

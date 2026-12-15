@@ -1,0 +1,50 @@
+{
+ "region": "oceania",
+ "regionName": "Oceania",
+ "cuisines": [
+  {
+   "id": "hawaiian_polynesian",
+   "name": "Pacific Islander",
+   "native": "",
+   "size": 1,
+   "mapTerritory": [
+    "American Samoa",
+    "Cook Is.",
+    "Fiji",
+    "Fr. Polynesia",
+    "Guam",
+    "Kiribati",
+    "Marshall Is.",
+    "Micronesia",
+    "N. Mariana Is.",
+    "Nauru",
+    "New Caledonia",
+    "Niue",
+    "Palau",
+    "Papua New Guinea",
+    "Pitcairn Is.",
+    "Samoa",
+    "Solomon Is.",
+    "Tonga",
+    "Vanuatu",
+    "Wallis and Futuna Is.",
+    "US: Hawaii",
+    "Chile: Easter Island"
+   ]
+  },
+  {
+   "id": "australian",
+   "name": "Australian",
+   "native": "",
+   "size": 2,
+   "mapTerritory": [
+    "Ashmore and Cartier Is.",
+    "Australia",
+    "Indian Ocean Ter.",
+    "New Zealand",
+    "Norfolk Island"
+   ]
+  }
+ ],
+ "jonnyDishes": []
+}

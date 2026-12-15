@@ -1,0 +1,1083 @@
+{
+ "region": "americas",
+ "cuisine": "mexican",
+ "dishes": [
+  {
+   "id": "tacos_al_pastor",
+   "name": "Tacos al pastor",
+   "native": "Tacos al pastor",
+   "roman": null,
+   "tier": "core",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    3,
+    15,
+    16,
+    18
+   ]
+  },
+  {
+   "id": "mole_poblano",
+   "name": "Mole poblano",
+   "native": "Mole poblano",
+   "roman": null,
+   "tier": "core",
+   "category": "braise",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    4,
+    15,
+    16,
+    18
+   ]
+  },
+  {
+   "id": "tamales",
+   "name": "Tamales",
+   "native": "Tamales",
+   "roman": null,
+   "tier": "core",
+   "category": "dumpling",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    15,
+    16,
+    18,
+    7
+   ]
+  },
+  {
+   "id": "pozole",
+   "name": "Pozole",
+   "native": "Pozole",
+   "roman": null,
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    3,
+    15,
+    16,
+    17,
+    18
+   ]
+  },
+  {
+   "id": "enchiladas",
+   "name": "Enchiladas",
+   "native": "Enchiladas",
+   "roman": null,
+   "tier": "core",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    4,
+    17,
+    18,
+    15
+   ]
+  },
+  {
+   "id": "cochinita_pibil",
+   "name": "Cochinita pibil",
+   "native": "Cochinita pibil",
+   "roman": null,
+   "tier": "core",
+   "category": "braise",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    15,
+    16,
+    18
+   ]
+  },
+  {
+   "id": "chilaquiles",
+   "name": "Chilaquiles",
+   "native": "Chilaquiles",
+   "roman": null,
+   "tier": "core",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    15,
+    16,
+    17
+   ]
+  },
+  {
+   "id": "carnitas",
+   "name": "Carnitas",
+   "native": "Carnitas",
+   "roman": null,
+   "tier": "core",
+   "category": "braise",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    15,
+    16,
+    18
+   ]
+  },
+  {
+   "id": "guacamole",
+   "name": "Guacamole",
+   "native": "Guacamole",
+   "roman": null,
+   "tier": "core",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    5,
+    15,
+    18
+   ]
+  },
+  {
+   "id": "quesadillas",
+   "name": "Quesadillas",
+   "native": "Quesadillas",
+   "roman": null,
+   "tier": "core",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    5,
+    8,
+    17,
+    18
+   ]
+  },
+  {
+   "id": "chiles_en_nogada",
+   "name": "Chiles en nogada",
+   "native": "Chiles en nogada",
+   "roman": null,
+   "tier": "core",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    16,
+    17
+   ]
+  },
+  {
+   "id": "chiles_rellenos",
+   "name": "Chiles rellenos",
+   "native": "Chiles rellenos",
+   "roman": null,
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    5,
+    18
+   ]
+  },
+  {
+   "id": "elote",
+   "name": "Elote and esquites",
+   "native": "Elote / Esquites",
+   "roman": null,
+   "tier": "core",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    15,
+    16,
+    17
+   ]
+  },
+  {
+   "id": "birria",
+   "name": "Birria",
+   "native": "Birria",
+   "roman": null,
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    15,
+    16,
+    18
+   ]
+  },
+  {
+   "id": "huevos_rancheros",
+   "name": "Huevos rancheros",
+   "native": "Huevos rancheros",
+   "roman": null,
+   "tier": "core",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    15,
+    18,
+    5
+   ]
+  },
+  {
+   "id": "frijoles_refritos",
+   "name": "Frijoles refritos",
+   "native": "Frijoles refritos",
+   "roman": null,
+   "tier": "core",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    15,
+    18
+   ]
+  },
+  {
+   "id": "salsa_verde",
+   "name": "Salsa verde",
+   "native": "Salsa verde",
+   "roman": null,
+   "tier": "core",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    14,
+    15,
+    18
+   ]
+  },
+  {
+   "id": "sopes",
+   "name": "Sopes",
+   "native": "Sopes",
+   "roman": null,
+   "tier": "core",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    17,
+    18
+   ]
+  },
+  {
+   "id": "tlayuda",
+   "name": "Tlayuda",
+   "native": "Tlayuda",
+   "roman": null,
+   "tier": "core",
+   "category": "street",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    4,
+    16,
+    17
+   ]
+  },
+  {
+   "id": "sopa_de_tortilla",
+   "name": "Sopa de tortilla",
+   "native": "Sopa de tortilla / Sopa azteca",
+   "roman": null,
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    14,
+    15,
+    18
+   ]
+  },
+  {
+   "id": "arroz_rojo",
+   "name": "Mexican red rice",
+   "native": "Arroz rojo / Arroz a la mexicana",
+   "roman": null,
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    14,
+    15,
+    18
+   ]
+  },
+  {
+   "id": "menudo",
+   "name": "Menudo",
+   "native": "Menudo",
+   "roman": null,
+   "tier": "core",
+   "category": "soup",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    5,
+    16,
+    18
+   ]
+  },
+  {
+   "id": "flautas",
+   "name": "Flautas",
+   "native": "Flautas / Taquitos",
+   "roman": null,
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    14,
+    15,
+    18
+   ]
+  },
+  {
+   "id": "tostadas",
+   "name": "Tostadas",
+   "native": "Tostadas",
+   "roman": null,
+   "tier": "core",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    14,
+    18
+   ]
+  },
+  {
+   "id": "pico_de_gallo",
+   "name": "Pico de gallo",
+   "native": "Pico de gallo",
+   "roman": null,
+   "tier": "extended",
+   "category": "salad",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    14,
+    15,
+    18
+   ]
+  },
+  {
+   "id": "carne_asada",
+   "name": "Carne asada",
+   "native": "Carne asada",
+   "roman": null,
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    14,
+    15
+   ]
+  },
+  {
+   "id": "frijoles_charros",
+   "name": "Charro beans",
+   "native": "Frijoles charros",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    15,
+    18
+   ]
+  },
+  {
+   "id": "huevos_a_la_mexicana",
+   "name": "Huevos a la mexicana",
+   "native": "Huevos a la mexicana",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    15,
+    18
+   ]
+  },
+  {
+   "id": "molletes",
+   "name": "Molletes",
+   "native": "Molletes",
+   "roman": null,
+   "tier": "extended",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    15,
+    18
+   ]
+  },
+  {
+   "id": "sopa_de_lima",
+   "name": "Sopa de lima",
+   "native": "Sopa de lima",
+   "roman": null,
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    14,
+    18
+   ]
+  },
+  {
+   "id": "albondigas_soup",
+   "name": "Sopa de albondigas",
+   "native": "Sopa de albóndigas",
+   "roman": null,
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    14,
+    15
+   ]
+  },
+  {
+   "id": "torta_ahogada",
+   "name": "Torta ahogada",
+   "native": "Torta ahogada",
+   "roman": null,
+   "tier": "extended",
+   "category": "street",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    5,
+    16,
+    18
+   ]
+  },
+  {
+   "id": "cemita_poblana",
+   "name": "Cemita poblana",
+   "native": "Cemita poblana",
+   "roman": null,
+   "tier": "extended",
+   "category": "street",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    15,
+    16,
+    18
+   ]
+  },
+  {
+   "id": "pambazo",
+   "name": "Pambazo",
+   "native": "Pambazo",
+   "roman": null,
+   "tier": "extended",
+   "category": "street",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    14,
+    16,
+    18
+   ]
+  },
+  {
+   "id": "gorditas",
+   "name": "Gorditas",
+   "native": "Gorditas",
+   "roman": null,
+   "tier": "extended",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    14,
+    17
+   ]
+  },
+  {
+   "id": "huaraches",
+   "name": "Huaraches",
+   "native": "Huaraches",
+   "roman": null,
+   "tier": "extended",
+   "category": "street",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    14,
+    18
+   ]
+  },
+  {
+   "id": "tlacoyos",
+   "name": "Tlacoyos",
+   "native": "Tlacoyos",
+   "roman": null,
+   "tier": "extended",
+   "category": "street",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    14,
+    18
+   ]
+  },
+  {
+   "id": "mole_verde",
+   "name": "Mole verde",
+   "native": "Mole verde",
+   "roman": null,
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    14,
+    18
+   ]
+  },
+  {
+   "id": "aguachile",
+   "name": "Aguachile",
+   "native": "Aguachile",
+   "roman": null,
+   "tier": "extended",
+   "category": "salad",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    5,
+    14
+   ]
+  },
+  {
+   "id": "machaca",
+   "name": "Machaca",
+   "native": "Machaca",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    5,
+    14
+   ]
+  },
+  {
+   "id": "chapulines",
+   "name": "Chapulines",
+   "native": "Chapulines",
+   "roman": null,
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    4,
+    5,
+    16,
+    14
+   ]
+  },
+  {
+   "id": "tikin_xic",
+   "name": "Tikin xic",
+   "native": "Pescado tikin xic",
+   "roman": null,
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    2,
+    4
+   ]
+  },
+  {
+   "id": "enmoladas",
+   "name": "Enmoladas",
+   "native": "Enmoladas",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    18,
+    14
+   ]
+  },
+  {
+   "id": "pupusas",
+   "name": "Pupusas",
+   "native": "Pupusas",
+   "roman": null,
+   "tier": "extended",
+   "category": "street",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    7,
+    8
+   ]
+  },
+  {
+   "id": "churros_mexican",
+   "name": "Churros",
+   "native": "Churros",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    5,
+    15,
+    18
+   ]
+  },
+  {
+   "id": "arroz_con_leche",
+   "name": "Arroz con leche",
+   "native": "Arroz con leche",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    14,
+    15,
+    18
+   ]
+  },
+  {
+   "id": "flan",
+   "name": "Flan",
+   "native": "Flan",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    14,
+    18
+   ]
+  },
+  {
+   "id": "buenuelos",
+   "name": "Buñuelos",
+   "native": "Buñuelos",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    14,
+    18
+   ]
+  },
+  {
+   "id": "cocadas",
+   "name": "Cocadas",
+   "native": "Cocadas",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    14,
+    18
+   ]
+  },
+  {
+   "id": "cajeta",
+   "name": "Cajeta",
+   "native": "Cajeta",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    14,
+    18
+   ]
+  },
+  {
+   "id": "champurrado",
+   "name": "Champurrado",
+   "native": "Champurrado",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    14,
+    18
+   ]
+  },
+  {
+   "id": "paletas",
+   "name": "Paletas",
+   "native": "Paletas",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    15,
+    16,
+    18
+   ]
+  }
+ ],
+ "pantry": [
+  {
+   "id": "cilantro",
+   "name": "Cilantro",
+   "native": "Cilantro",
+   "type": "herb",
+   "src": [
+    9,
+    11,
+    12
+   ]
+  },
+  {
+   "id": "epazote",
+   "name": "Epazote",
+   "native": "Epazote",
+   "type": "herb",
+   "src": [
+    9,
+    11,
+    12
+   ]
+  },
+  {
+   "id": "oregano",
+   "name": "Mexican oregano",
+   "native": "Orégano mexicano",
+   "type": "herb",
+   "src": [
+    9,
+    11
+   ]
+  },
+  {
+   "id": "bay_leaf",
+   "name": "Bay leaf",
+   "native": "Hoja de laurel",
+   "type": "herb",
+   "src": [
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "id": "thyme",
+   "name": "Thyme",
+   "native": "Tomillo",
+   "type": "herb",
+   "src": [
+    11,
+    12
+   ]
+  },
+  {
+   "id": "cinnamon",
+   "name": "Ceylon cinnamon",
+   "native": "Canela",
+   "type": "spice",
+   "src": [
+    9,
+    11,
+    12
+   ]
+  },
+  {
+   "id": "cumin",
+   "name": "Cumin",
+   "native": "Comino",
+   "type": "spice",
+   "src": [
+    11,
+    12
+   ]
+  },
+  {
+   "id": "achiote",
+   "name": "Achiote (annatto) paste",
+   "native": "Achiote / Recado rojo",
+   "type": "paste",
+   "src": [
+    9,
+    10,
+    11,
+    12,
+    1
+   ]
+  },
+  {
+   "id": "guajillo",
+   "name": "Guajillo chile",
+   "native": "Chile guajillo",
+   "type": "spice",
+   "src": [
+    9,
+    11,
+    12
+   ]
+  },
+  {
+   "id": "ancho",
+   "name": "Ancho chile",
+   "native": "Chile ancho",
+   "type": "spice",
+   "src": [
+    9,
+    11,
+    12
+   ]
+  },
+  {
+   "id": "chile_de_arbol",
+   "name": "Chile de árbol",
+   "native": "Chile de árbol",
+   "type": "spice",
+   "src": [
+    9,
+    11,
+    12
+   ]
+  },
+  {
+   "id": "chipotle_in_adobo",
+   "name": "Chipotles in adobo",
+   "native": "Chiles chipotles en adobo",
+   "type": "sauce",
+   "src": [
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "id": "jalapeno",
+   "name": "Jalapeño",
+   "native": "Chile jalapeño",
+   "type": "spice",
+   "src": [
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "id": "poblano",
+   "name": "Poblano chile",
+   "native": "Chile poblano",
+   "type": "spice",
+   "src": [
+    11,
+    12
+   ]
+  },
+  {
+   "id": "serrano",
+   "name": "Serrano chile",
+   "native": "Chile serrano",
+   "type": "spice",
+   "src": [
+    11,
+    12
+   ]
+  },
+  {
+   "id": "habanero",
+   "name": "Habanero chile",
+   "native": "Chile habanero",
+   "type": "spice",
+   "src": [
+    11,
+    12
+   ]
+  },
+  {
+   "id": "queso_fresco",
+   "name": "Queso fresco",
+   "native": "Queso fresco",
+   "type": "cheese",
+   "src": [
+    11,
+    1
+   ]
+  },
+  {
+   "id": "chorizo",
+   "name": "Chorizo",
+   "native": "Chorizo",
+   "type": "cured_meat",
+   "src": [
+    11,
+    1
+   ]
+  },
+  {
+   "id": "lard",
+   "name": "Pork lard",
+   "native": "Manteca de cerdo",
+   "type": "fat",
+   "src": [
+    10,
+    12
+   ]
+  },
+  {
+   "id": "pumpkin_seed",
+   "name": "Pumpkin seeds",
+   "native": "Pepitas",
+   "type": "nut",
+   "src": [
+    10,
+    11
+   ]
+  },
+  {
+   "id": "piloncillo",
+   "name": "Piloncillo",
+   "native": "Piloncillo",
+   "type": "sweetener",
+   "src": [
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "id": "mexican_chocolate",
+   "name": "Mexican chocolate",
+   "native": "Chocolate de mesa",
+   "type": "sweetener",
+   "src": [
+    10,
+    12,
+    1
+   ]
+  },
+  {
+   "id": "vanilla",
+   "name": "Vanilla",
+   "native": "Vainilla",
+   "type": "spice",
+   "src": [
+    11,
+    13
+   ]
+  },
+  {
+   "id": "hibiscus",
+   "name": "Dried hibiscus (jamaica)",
+   "native": "Flor de jamaica",
+   "type": "other",
+   "src": [
+    11,
+    1
+   ]
+  }
+ ],
+ "sources": [
+  "https://www.chowhound.com/2318965/classic-foods-from-mexico-try-once/",
+  "https://en.wikipedia.org/wiki/Mexican_cuisine",
+  "https://www.mexicodesconocido.com.mx/20-platillos-para-saborear-mexico.html",
+  "https://www.tastingtable.com/693833/traditional-mexican-dishes/",
+  "https://afar.com/magazine/9-mexican-foods-youve-never-heard-of-but-should-try-immediately",
+  "https://bucketlistjourney.net/mexican-food-of-mexico/",
+  "https://www.tastingtable.com/1706688/mexican-desserts-try-once/",
+  "https://www.remitly.com/blog/food/central-american-cuisine",
+  "https://www.gadventures.com/blog/best-food-central-america/",
+  "https://mexiconewsdaily.com/lifestyle/food/ingredients-to-stock-a-mexican-kitchen/",
+  "https://www.chowhound.com/2315233/mexican-ingredients-always-keep-kitchen-cabinets/",
+  "https://www.holajalapeno.com/inside-a-mexican-pantry-the-ultimate-guide/",
+  "https://mexiconewsdaily.com/lifestyle/food/not-just-chiles-very-mexican-ingredients-to-have-on-hand-for-cooking/",
+  "https://www.tastingtable.com/1949328/iconic-ingredients-native-north-america",
+  "https://en.wikipedia.org/wiki/List_of_Mexican_dishes",
+  "https://mamaslatinas.com/food-home/152314-traditional-mexican-dishes-you-have-to-know-how-to-make/birria_comes_from_jalisco_state",
+  "https://amp.cnn.com/cnn/travel/article/best-mexican-food-dishes",
+  "https://www.spanishdict.com/guide/10-mexican-dishes-that-arent-tacos",
+  "https://www.berlitz.com/blog/mexican-food-cuisine-dishes-desserts-appetizers"
+ ],
+ "matches": {},
+ "notes": [
+  "Scope: territory adds El Salvador, Guatemala, Honduras. Only pupusas (El Salvador) is included; candidates: baleadas (Honduras), pepian (Guatemala), each with only Remitly and G Adventures from the earlier pass.",
+  "Id: churros_mexican is suffixed because churros originate in Spanish cuisine. oregano and cumin, thyme and lime reuse existing ids (Mexican oregano merged into oregano).",
+  "Uncertain: baked items dropped from the earlier pass (tres leches cake, pan de muerto, conchas, polvorones, chocoflan) and drinks dropped (horchata, pulque, atole kept only as thick champurrado).",
+  "Uncertain: flan and arroz con leche are included as unbaked-style custard and pudding; flan is often cooked in a water bath in the oven.",
+  "Uncertain: web-fetch budget ran out mid-task, so pantry additions (cotija, crema, pasilla, allspice, clove, Mexican vinegar, chamoy) were not researched; they are candidates only. Pantry sources 9 to 13 are reused from the earlier pass and were not re-read.",
+  "Uncertain: sources 9 and 12 are the same publisher (Mexico News Daily), 3 and 6 are the same publisher (Tasting Table), 0 and 10 are Chowhound; src lists were checked to keep at least two publishers per entry where possible.",
+  "Candidate: caldo tlalpeno, sopa de fideo, mole de olla, tinga de pollo, queso fundido, rajas con crema, cecina, enfrijoladas, escamoles, huitlacoche, papadzules, pescado zarandeado, pipian, chongos zamoranos, capirotada, tacos de canasta, tacos dorados, fajitas (Tex-Mex), ceviche, chicharron, nopalitos, baleadas, pepian. Each has one source only.",
+  "Candidate: huevos divorciados, tacos gobernador, tacos de suadero (Berlitz only).",
+  "Candidate: lime (not cited this pass, no source read)."
+ ]
+}

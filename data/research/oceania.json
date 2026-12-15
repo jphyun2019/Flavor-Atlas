@@ -1,0 +1,666 @@
+{
+ "region": "oceania",
+ "cuisines": {
+  "hawaiian_polynesian": {
+   "dishes": [
+    {
+     "id": "kokoda",
+     "name": "Kokoda",
+     "native": "Kokoda",
+     "roman": null,
+     "tier": "core",
+     "category": "salad",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      5,
+      10,
+      2,
+      4
+     ],
+     "home": true
+    },
+    {
+     "id": "palusami",
+     "name": "Palusami",
+     "native": "Palusami",
+     "roman": null,
+     "tier": "core",
+     "category": "side",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      4,
+      5
+     ],
+     "home": true
+    },
+    {
+     "id": "kalua_pig",
+     "name": "Kalua pig",
+     "native": "Kālua puaʻa",
+     "roman": null,
+     "tier": "core",
+     "category": "other",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      6,
+      7,
+      11
+     ],
+     "home": false
+    },
+    {
+     "id": "poke",
+     "name": "Poke",
+     "native": "Poke",
+     "roman": null,
+     "tier": "extended",
+     "category": "salad",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      6,
+      7,
+      11
+     ],
+     "home": true
+    },
+    {
+     "id": "loco_moco",
+     "name": "Loco moco",
+     "native": "Loco moco",
+     "roman": null,
+     "tier": "extended",
+     "category": "rice",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      6,
+      7
+     ],
+     "home": true
+    },
+    {
+     "id": "haupia",
+     "name": "Haupia",
+     "native": "Haupia",
+     "roman": null,
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      1,
+      6,
+      11
+     ],
+     "home": true
+    },
+    {
+     "id": "poi",
+     "name": "Poi",
+     "native": "Poi",
+     "roman": null,
+     "tier": "extended",
+     "category": "side",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      3,
+      7,
+      11
+     ],
+     "home": false
+    },
+    {
+     "id": "laplap",
+     "name": "Laplap",
+     "native": "Laplap",
+     "roman": null,
+     "tier": "extended",
+     "category": "other",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      3,
+      8,
+      9
+     ],
+     "home": false
+    }
+   ],
+   "pantry": [
+    {
+     "id": "coconut_milk",
+     "name": "Coconut cream",
+     "native": null,
+     "type": "fat",
+     "src": [
+      0,
+      4,
+      5,
+      8,
+      10
+     ]
+    },
+    {
+     "id": "lime",
+     "name": "Lime",
+     "native": null,
+     "type": "citrus",
+     "src": [
+      0,
+      5
+     ]
+    },
+    {
+     "id": "soy_sauce",
+     "name": "Shoyu (soy sauce)",
+     "native": "Shoyu",
+     "type": "sauce",
+     "src": [
+      1,
+      6
+     ]
+    },
+    {
+     "id": "sesame_oil",
+     "name": "Sesame oil",
+     "native": null,
+     "type": "fat",
+     "src": [
+      1,
+      6
+     ]
+    },
+    {
+     "id": "hawaiian_salt",
+     "name": "Hawaiian sea salt (paʻakai, ʻalaea)",
+     "native": "Paʻakai",
+     "type": "spice",
+     "src": [
+      1,
+      6
+     ]
+    },
+    {
+     "id": "candlenut",
+     "name": "Inamona (roasted kukui nut)",
+     "native": "ʻInamona / Kukui",
+     "type": "nut",
+     "src": [
+      11,
+      12
+     ]
+    },
+    {
+     "id": "limu",
+     "name": "Limu (fresh seaweed, ogo)",
+     "native": "Limu",
+     "type": "garnish",
+     "src": [
+      1,
+      6,
+      12
+     ]
+    },
+    {
+     "id": "fresh_chili",
+     "name": "Fresh chili",
+     "native": null,
+     "type": "spice",
+     "src": [
+      5,
+      10
+     ]
+    },
+    {
+     "id": "ti_leaf",
+     "name": "Ti leaf",
+     "native": "Lau kī",
+     "type": "herb",
+     "src": [
+      1,
+      11
+     ]
+    },
+    {
+     "id": "banana_leaf",
+     "name": "Banana leaf",
+     "native": null,
+     "type": "herb",
+     "src": [
+      1,
+      5,
+      8
+     ]
+    }
+   ],
+   "sources": [
+    "https://www.remitly.com/blog/food/oceanic-cuisine",
+    "https://hawaii.com/blog/10-traditional-hawaiian-foods-you-must-try",
+    "https://www.sbs.com.au/food/article/how-to-cook-cook-islands/6ddf4aahq",
+    "https://en.wikipedia.org/wiki/Oceanic_cuisine",
+    "https://www.airnewzealand.com/en-nz/destination-samoa-food-and-cuisine",
+    "https://intrepidtravel.com/eu/fiji/what-to-eat-in-fiji",
+    "https://www.hawaiimagazine.com/32-gotta-eat-hawaii-grinds/",
+    "https://www.gohawaii.com/big-island/guidebook/topics/hawaii-regional-cuisine",
+    "https://www.vanuatu.travel/about-vanuatu/local-eats",
+    "https://www.sbs.com.au/food/article/2020/01/01/how-cook-vanuatu",
+    "https://tongapocketguide.com/5-unique-foods-in-tonga-you-have-to-try/",
+    "https://www.hawaiimagazine.com/content/whats-hawaiian-plate-anyway",
+    "https://www.polynesia.com/blog/limu-hawaiian-superfood-recipe"
+   ],
+   "matches": {},
+   "notes": [
+    "Scope: The cuisine covers Polynesia, Melanesia and Micronesia as one pan-Pacific list. Dishes that recur across island groups were preferred; Hawaii gets 4 of 8 (kalua pig, poke, haupia, poi) because the cuisine id is hawaiian_polynesian and Hawaii is the best documented. Laplap is the one Melanesian (Vanuatu) dish. No Micronesian or Chamorro dish made the list.",
+    "Id: kokoda stands for the whole raw fish in citrus and coconut family: kokoda (Fiji), ota ika (Tonga), oka (Samoa), ika mata (Cook Islands), poisson cru (Tahiti). Sources 10, 2 and 4 name the Tongan, Cook Islands and Samoan versions. A reviewer may prefer poisson_cru or ota_ika as the id.",
+    "Id: palusami includes Tongan lu pulu (source 10 describes lu with taro leaves, coconut cream and meat) as the same dish.",
+    "Uncertain: kalua_pig is filed under category other because it is cooked in an earth oven (imu), which fits no category cleanly.",
+    "Candidate: Umu or lovo (the earth oven feast) is named by sources 2, 3, 5, 10 but is a cooking method more than a dish; left out to avoid overlapping with hangi under australian and with kalua_pig.",
+    "Candidate: Laulau (sources 1, 6, 7, 11), lomi salmon (1, 6, 11), squid luau (1, 11), kulolo (1), spam musubi and loco moco (6, 7) are well supported Hawaii dishes left out to keep the list pan-Pacific. Spam musubi and loco moco are post-contact Hawaii local food.",
+    "Candidate: Rourou and fish suruwa (Fiji, source 5), faikakai and topai (Tonga, source 10), simboro and tuluk (Vanuatu, source 8) each have only one source opened.",
+    "Scope: Revised under the new rules. Kava was removed (no drinks) and replaced by loco moco, an adopted everyday Hawaii home dish (sources 6 and 7). Home dishes: kokoda, palusami, poke, haupia, loco moco (5 of 8).",
+    "Uncertain: kalua_pig marked home false because it is a luau and imu dish, though many Hawaii households make an oven or slow cooker version. Poi marked home false because it is mostly bought from poi mills today. Laplap marked home false as a labour-intensive earth oven dish, though it is village everyday food in Vanuatu.",
+    "Uncertain: laplap set to legendary because it is a labour-intensive grated root pudding cooked in an earth oven.",
+    "Candidate: Laulau (sources 1, 6, 7, 11) and spam musubi (6, 7) are well supported home dishes; laulau was the runner-up for the loco moco slot. Loco moco won because it adds the rice category.",
+    "Id: hawaiian_salt is a new id for Hawaiian sea salt including red alaea salt; it is kept because it is a named, defining seasoning (kalua pig, poke, inamona), not plain salt. Reviewer may fold it into a generic sea salt or drop it under the no-salt rule.",
+    "Id: candlenut reuses the existing id for kukui nut; the Hawaiian condiment form is inamona (roasted kukui with salt).",
+    "Id: limu is a new id for fresh edible seaweed (ogo, kala, nama); it is not the same product as nori.",
+    "Uncertain: ti_leaf and banana_leaf are cooking wrappers (laulau, kalua pig, laplap, lovo) that perfume the food; kept as herb. Drop them if wrappers do not count as flavor.",
+    "Scope: Pantry redone as flavor-defining only. Taro, breadfruit, cassava, yam, sweet potato, banana, fish, octopus, pork, corned beef, tomato, onion and coconut flesh were removed. Native names are Hawaiian where given; Fijian, Samoan and Tongan names differ."
+   ]
+  },
+  "australian": {
+   "dishes": [
+    {
+     "id": "meat_pie",
+     "name": "Meat pie",
+     "native": "Meat pie",
+     "roman": null,
+     "tier": "core",
+     "category": "street",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "home": false
+    },
+    {
+     "id": "pavlova",
+     "name": "Pavlova",
+     "native": "Pavlova",
+     "roman": null,
+     "tier": "core",
+     "category": "dessert",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      2,
+      3,
+      5
+     ],
+     "home": true
+    },
+    {
+     "id": "lamington",
+     "name": "Lamington",
+     "native": "Lamington",
+     "roman": null,
+     "tier": "core",
+     "category": "dessert",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "home": true
+    },
+    {
+     "id": "vegemite_toast",
+     "name": "Vegemite on toast",
+     "native": "Vegemite on toast",
+     "roman": null,
+     "tier": "core",
+     "category": "snack",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "home": true
+    },
+    {
+     "id": "roast_lamb",
+     "name": "Roast lamb",
+     "native": "Roast lamb",
+     "roman": null,
+     "tier": "core",
+     "category": "other",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      2,
+      5,
+      8
+     ],
+     "home": true
+    },
+    {
+     "id": "chicken_parma",
+     "name": "Chicken parma",
+     "native": "Chicken parmigiana",
+     "roman": null,
+     "tier": "extended",
+     "category": "fried",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      2,
+      3,
+      4
+     ],
+     "home": false
+    },
+    {
+     "id": "sausage_sizzle",
+     "name": "Sausage sizzle",
+     "native": "Sausage sizzle",
+     "roman": null,
+     "tier": "extended",
+     "category": "grill",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      1,
+      2,
+      3,
+      8
+     ],
+     "home": false
+    },
+    {
+     "id": "anzac_biscuit",
+     "name": "Anzac biscuits",
+     "native": "Anzac biscuits",
+     "roman": null,
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      1,
+      2,
+      3,
+      8
+     ],
+     "home": true
+    },
+    {
+     "id": "grilled_barramundi",
+     "name": "Grilled barramundi",
+     "native": "Barramundi",
+     "roman": null,
+     "tier": "extended",
+     "category": "grill",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      3,
+      4
+     ],
+     "home": true
+    },
+    {
+     "id": "damper",
+     "name": "Damper",
+     "native": "Damper",
+     "roman": null,
+     "tier": "extended",
+     "category": "bread",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      2,
+      3,
+      6
+     ],
+     "home": false
+    },
+    {
+     "id": "hangi",
+     "name": "Hangi",
+     "native": "Hāngī",
+     "roman": null,
+     "tier": "extended",
+     "category": "other",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      5,
+      8
+     ],
+     "home": false
+    },
+    {
+     "id": "whitebait_fritter",
+     "name": "Whitebait fritters",
+     "native": "Whitebait fritters",
+     "roman": null,
+     "tier": "extended",
+     "category": "fried",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      5,
+      8
+     ],
+     "home": true
+    }
+   ],
+   "pantry": [
+    {
+     "id": "vegemite",
+     "name": "Vegemite (yeast extract)",
+     "native": "Vegemite",
+     "type": "paste",
+     "src": [
+      1,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "golden_syrup",
+     "name": "Golden syrup",
+     "native": "Golden syrup",
+     "type": "sweetener",
+     "src": [
+      1,
+      3
+     ]
+    },
+    {
+     "id": "butter",
+     "name": "Butter",
+     "native": "Butter",
+     "type": "fat",
+     "src": [
+      1,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "ketchup",
+     "name": "Tomato sauce (ketchup)",
+     "native": "Tomato sauce",
+     "type": "sauce",
+     "src": [
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "gravy",
+     "name": "Gravy",
+     "native": "Gravy",
+     "type": "sauce",
+     "src": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "desiccated_coconut",
+     "name": "Desiccated coconut",
+     "native": "Desiccated coconut",
+     "type": "other",
+     "src": [
+      0,
+      1,
+      3
+     ]
+    },
+    {
+     "id": "macadamia",
+     "name": "Macadamia nut",
+     "native": "Macadamia",
+     "type": "nut",
+     "src": [
+      0,
+      2,
+      3,
+      6
+     ]
+    },
+    {
+     "id": "honey",
+     "name": "Honey",
+     "native": "Honey",
+     "type": "sweetener",
+     "src": [
+      0,
+      8
+     ]
+    },
+    {
+     "id": "lemon",
+     "name": "Lemon",
+     "native": "Lemon",
+     "type": "citrus",
+     "src": [
+      0,
+      8
+     ]
+    },
+    {
+     "id": "rosemary",
+     "name": "Rosemary",
+     "native": "Rosemary",
+     "type": "herb",
+     "src": [
+      5,
+      8
+     ]
+    },
+    {
+     "id": "lemon_myrtle",
+     "name": "Lemon myrtle",
+     "native": "Lemon myrtle",
+     "type": "herb",
+     "src": [
+      2,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "wattleseed",
+     "name": "Wattleseed",
+     "native": "Wattleseed",
+     "type": "spice",
+     "src": [
+      6,
+      7
+     ]
+    },
+    {
+     "id": "finger_lime",
+     "name": "Finger lime",
+     "native": "Finger lime",
+     "type": "citrus",
+     "src": [
+      2,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "saltbush",
+     "name": "Saltbush",
+     "native": "Saltbush",
+     "type": "herb",
+     "src": [
+      6,
+      7
+     ]
+    }
+   ],
+   "sources": [
+    "https://www.australia.com/en-us/things-to-do/food-and-drinks/typical-aussie-foods-to-try.html",
+    "https://www.australiangeographic.com.au/?p=16043",
+    "https://www.bhg.com.au/food/tips-how-to/austalias-top-10-national-dishes-what-is-traditional-aussie-food/",
+    "https://www.remitly.com/blog/lifestyle-culture/top-australian-dishes/",
+    "https://intrepidtravel.com/australia/things-to-eat-in-australia",
+    "https://www.airnewzealand.com/travel-inspiration-new-zealand-foods",
+    "https://www.australia.com/en-us/things-to-do/food-and-drinks/native-australian-ingredients.html",
+    "https://www.sbs.com.au/food/article/key-ingredients-native-australian/v6lyg0jr8",
+    "https://www.remitly.com/blog/en-nz/lifestyle-culture/new-zealand-food-and-cuisine/",
+    "https://en.wikipedia.org/wiki/Flat_white"
+   ],
+   "matches": {},
+   "notes": [
+    "Uncertain: pavlova origin is disputed between Australia and New Zealand (sources 1 and 3 say so). The id is bare because both countries sit in this one cuisine.",
+    "Id: meat_pie is a bare id. Source 1 notes the meat pie's origins lie in Britain, but no other region file lists a meat_pie id and the Australian meat pie is widely treated as a national icon. The europe file's british_irish list uses steak_and_kidney_pie and shepherds_pie, not meat_pie.",
+    "Id: hangi (Maori earth oven) is kept distinct from the Pacific earth oven (umu, lovo), which is not on the hawaiian_polynesian list.",
+    "Id: chicken_parma uses the Australian name; the dish descends from Italian American chicken parmigiana and eggplant parmigiana (sources 3 and 4).",
+    "Id: grilled_barramundi is the dish; barramundi is the pantry ingredient id.",
+    "Candidate: Fish and chips sources (2, 3, 4, 5, 8) are strong, but the dish belongs to british_irish in the europe file, so it is left off rather than suffixed.",
+    "Scope: Revised under the new rules. Flat white was removed (no drinks). Roast lamb (sources 2, 5, 8; BHG's number one national dish and a New Zealand favourite) was added as the archetypal home dinner; europe's british_irish has sunday_roast, which is a different, broader dish. Home dishes: pavlova, lamington, vegemite_toast, roast_lamb, anzac_biscuit, grilled_barramundi, whitebait_fritter (7 of 12).",
+    "Scope: New Zealand dishes are included where sources treat them as part of this cuisine: hangi and whitebait_fritter, plus shared pavlova, anzac_biscuit and roast_lamb.",
+    "Uncertain: Tier and rarity reshuffle. roast_lamb is core and common; chicken_parma moved to extended because it is mainly a pub dish with Italian American roots; sausage_sizzle moved to rare as it is little known outside Australia and New Zealand. anzac_biscuit and damper rare; hangi and whitebait_fritter legendary (a festive earth oven and a seasonal West Coast catch).",
+    "Uncertain: home flags. meat_pie, chicken_parma, sausage_sizzle, damper and hangi marked home false (bought, pub, fundraiser, campfire and festive food). grilled_barramundi and whitebait_fritter marked home true as everyday pan-fried fish and fritters.",
+    "Scope: Pantry redone as flavor-defining only. Removed lamb, beef, sausage, prawns, barramundi, kangaroo, egg, flour, oats, pastry, beetroot, avocado, passionfruit, cream and generic cheese. Added gravy, honey, lemon, rosemary and saltbush.",
+    "Id: gravy, rosemary, saltbush, wattleseed, lemon_myrtle, finger_lime, vegemite and golden_syrup are new ids; ketchup reuses the americas id for Australian tomato sauce. desiccated_coconut is kept as a flavor and texture coating (lamingtons, Anzac biscuits); drop it if it reads as a plain food.",
+    "Candidate: Pickled beetroot on burgers (sources 2, 3, 8) and mountain pepper or pepperberry (source 7 only) were considered for the pantry. Fairy bread (2, 3, 8) and spaghetti bolognese (2 only) were considered as home dishes."
+   ]
+  }
+ }
+}

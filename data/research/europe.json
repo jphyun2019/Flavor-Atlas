@@ -1,0 +1,4497 @@
+{
+ "region": "europe",
+ "cuisines": {
+  "british_irish": {
+   "dishes": [
+    {
+     "id": "fish_and_chips",
+     "name": "Fish and chips",
+     "native": "Fish and chips",
+     "roman": null,
+     "tier": "core",
+     "category": "fried",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      9
+     ]
+    },
+    {
+     "id": "sunday_roast",
+     "name": "Sunday roast with Yorkshire pudding",
+     "native": "Sunday roast",
+     "roman": null,
+     "tier": "core",
+     "category": "other",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      2,
+      3,
+      4,
+      9
+     ]
+    },
+    {
+     "id": "full_breakfast",
+     "name": "Full English / Full Irish breakfast",
+     "native": "Full English breakfast",
+     "roman": null,
+     "tier": "core",
+     "category": "fried",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      6,
+      8
+     ]
+    },
+    {
+     "id": "shepherds_pie",
+     "name": "Shepherd's pie",
+     "native": "Shepherd's pie",
+     "roman": null,
+     "tier": "core",
+     "category": "other",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      8
+     ]
+    },
+    {
+     "id": "irish_stew",
+     "name": "Irish stew",
+     "native": "Irish stew",
+     "roman": null,
+     "tier": "core",
+     "category": "stew",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      5,
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "cup_of_tea",
+     "name": "Cup of tea",
+     "native": "Cup of tea",
+     "roman": null,
+     "tier": "extended",
+     "category": "drink",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      3,
+      9
+     ]
+    },
+    {
+     "id": "sticky_toffee_pudding",
+     "name": "Sticky toffee pudding",
+     "native": "Sticky toffee pudding",
+     "roman": null,
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "cornish_pasty",
+     "name": "Cornish pasty",
+     "native": "Cornish pasty",
+     "roman": null,
+     "tier": "extended",
+     "category": "snack",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      2,
+      3,
+      9
+     ]
+    },
+    {
+     "id": "soda_bread",
+     "name": "Soda bread",
+     "native": "Soda bread",
+     "roman": null,
+     "tier": "extended",
+     "category": "bread",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      5,
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "colcannon",
+     "name": "Colcannon",
+     "native": "Colcannon",
+     "roman": null,
+     "tier": "extended",
+     "category": "side",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "haggis",
+     "name": "Haggis, neeps and tatties",
+     "native": "Haggis, neeps and tatties",
+     "roman": null,
+     "tier": "extended",
+     "category": "other",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "steak_and_kidney_pie",
+     "name": "Steak and kidney pie",
+     "native": "Steak and kidney pie",
+     "roman": null,
+     "tier": "extended",
+     "category": "other",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      2,
+      4
+     ]
+    }
+   ],
+   "pantry": [
+    {
+     "id": "potato",
+     "name": "Potato",
+     "native": "Potato",
+     "type": "produce",
+     "src": [
+      0,
+      4,
+      3,
+      6
+     ]
+    },
+    {
+     "id": "butter",
+     "name": "Butter",
+     "native": "Butter",
+     "type": "dairy",
+     "src": [
+      0,
+      3,
+      5
+     ]
+    },
+    {
+     "id": "beef",
+     "name": "Beef",
+     "native": "Beef",
+     "type": "protein",
+     "src": [
+      4,
+      3
+     ]
+    },
+    {
+     "id": "lamb",
+     "name": "Lamb",
+     "native": "Lamb",
+     "type": "protein",
+     "src": [
+      0,
+      3,
+      6
+     ]
+    },
+    {
+     "id": "mutton",
+     "name": "Mutton",
+     "native": "Mutton",
+     "type": "protein",
+     "src": [
+      3,
+      6
+     ]
+    },
+    {
+     "id": "pork",
+     "name": "Pork",
+     "native": "Pork",
+     "type": "protein",
+     "src": [
+      4,
+      3,
+      6
+     ]
+    },
+    {
+     "id": "sausage",
+     "name": "Pork sausage",
+     "native": "Sausage",
+     "type": "protein",
+     "src": [
+      0,
+      3
+     ]
+    },
+    {
+     "id": "bacon",
+     "name": "Bacon",
+     "native": "Bacon",
+     "type": "protein",
+     "src": [
+      0,
+      3,
+      5
+     ]
+    },
+    {
+     "id": "carrot",
+     "name": "Carrot",
+     "native": "Carrot",
+     "type": "produce",
+     "src": [
+      0,
+      4,
+      6
+     ]
+    },
+    {
+     "id": "cabbage",
+     "name": "Cabbage",
+     "native": "Cabbage",
+     "type": "produce",
+     "src": [
+      0,
+      4,
+      6
+     ]
+    },
+    {
+     "id": "oats",
+     "name": "Oats",
+     "native": "Oatmeal",
+     "type": "grain",
+     "src": [
+      0,
+      7
+     ]
+    },
+    {
+     "id": "suet",
+     "name": "Suet",
+     "native": "Suet",
+     "type": "other",
+     "src": [
+      0,
+      4
+     ]
+    },
+    {
+     "id": "smoked_haddock",
+     "name": "Smoked haddock",
+     "native": "Smoked haddock",
+     "type": "protein",
+     "src": [
+      0,
+      4,
+      3
+     ]
+    },
+    {
+     "id": "salmon",
+     "name": "Salmon",
+     "native": "Salmon",
+     "type": "protein",
+     "src": [
+      5,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "oyster",
+     "name": "Oyster",
+     "native": "Oyster",
+     "type": "protein",
+     "src": [
+      5,
+      3
+     ]
+    },
+    {
+     "id": "cream",
+     "name": "Cream",
+     "native": "Cream",
+     "type": "dairy",
+     "src": [
+      0,
+      3
+     ]
+    },
+    {
+     "id": "milk",
+     "name": "Milk",
+     "native": "Milk",
+     "type": "dairy",
+     "src": [
+      0,
+      7
+     ]
+    },
+    {
+     "id": "egg",
+     "name": "Egg",
+     "native": "Egg",
+     "type": "protein",
+     "src": [
+      0,
+      3
+     ]
+    },
+    {
+     "id": "cheddar",
+     "name": "Cheddar",
+     "native": "Cheddar",
+     "type": "dairy",
+     "src": [
+      4,
+      3
+     ]
+    },
+    {
+     "id": "tea",
+     "name": "Black tea",
+     "native": "Tea",
+     "type": "other",
+     "src": [
+      0,
+      3
+     ]
+    }
+   ],
+   "sources": [
+    "https://www.chefspencil.com/traditional-british-dishes/",
+    "https://www.insightvacations.com/blog/traditional-british-foods/",
+    "https://www.lovefood.com/gallerylist/576562/britains-greatestever-dishes-ranked",
+    "https://en.wikipedia.org/wiki/British_cuisine",
+    "https://www.sbs.com.au/food/article/key-ingredients-english/ajmt4tthy",
+    "https://www.ireland.com/en-us/magazine/food-and-drink/traditional-irish-food/",
+    "https://www.tastingtable.com/1156515/traditional-irish-dishes-everyone-needs-to-try-at-least-once/",
+    "https://en.wikipedia.org/wiki/Irish_cuisine",
+    "https://www.willflyforfood.net/irish-food/",
+    "https://www.lovefood.com/gallerylist/576661/the-uks-most-beloved-food-and-drink-ranked"
+   ],
+   "matches": {},
+   "notes": [
+    "Uncertain: haggis is rated legendary (deep cut outside Scotland, offal, hard to make); it could be rare.",
+    "Uncertain: category 'other' used for Sunday roast, shepherd's pie, haggis and steak and kidney pie (roasts and pies have no category of their own).",
+    "Uncertain: Full English and Full Irish breakfast are merged into one entry because sources treat them as the same fry-up with regional additions.",
+    "Candidate: chicken tikka masala is strongly sourced as a British national dish (insightvacations, lovefood, Wikipedia) but left out to avoid colliding with the South Asian list; if added it needs an Id suffix such as chicken_tikka_masala_british.",
+    "Candidate: bangers and mash, toad in the hole, Welsh rarebit, Lancashire hotpot, cullen skink, boxty, Scotch egg, Eton mess and Victoria sponge all have two sources and were close.",
+    "Candidate: English mustard (Wikipedia only), malt vinegar (SBS only), Worcestershire sauce, golden syrup and buttermilk lacked a second opened source for the pantry.",
+    "Uncertain: swede and turnip (Scottish neeps) were left out of the pantry; if added, use one id (swede) since Scottish neeps are swede.",
+    "Scope: Falklands, Saint Helena, Channel Islands and Isle of Man have no separate dishes on the list."
+   ]
+  },
+  "french": {
+   "dishes": [
+    {
+     "id": "coq_au_vin",
+     "name": "Coq au vin",
+     "native": "Coq au vin",
+     "roman": null,
+     "tier": "core",
+     "category": "braise",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "boeuf_bourguignon",
+     "name": "Boeuf bourguignon",
+     "native": "Bœuf bourguignon",
+     "roman": null,
+     "tier": "core",
+     "category": "stew",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "croissant",
+     "name": "Croissant",
+     "native": "Croissant",
+     "roman": null,
+     "tier": "core",
+     "category": "bread",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      3,
+      4
+     ]
+    },
+    {
+     "id": "baguette",
+     "name": "Baguette",
+     "native": "Baguette",
+     "roman": null,
+     "tier": "core",
+     "category": "bread",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "french_onion_soup",
+     "name": "French onion soup",
+     "native": "Soupe à l'oignon",
+     "roman": null,
+     "tier": "core",
+     "category": "soup",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      4
+     ]
+    },
+    {
+     "id": "ratatouille",
+     "name": "Ratatouille",
+     "native": "Ratatouille",
+     "roman": null,
+     "tier": "core",
+     "category": "stew",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "quiche_lorraine",
+     "name": "Quiche lorraine",
+     "native": "Quiche lorraine",
+     "roman": null,
+     "tier": "core",
+     "category": "other",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "crepe",
+     "name": "Crêpes",
+     "native": "Crêpes",
+     "roman": null,
+     "tier": "core",
+     "category": "street",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "cassoulet",
+     "name": "Cassoulet",
+     "native": "Cassoulet",
+     "roman": null,
+     "tier": "core",
+     "category": "stew",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      3,
+      5
+     ]
+    },
+    {
+     "id": "bouillabaisse",
+     "name": "Bouillabaisse",
+     "native": "Bouillabaisse",
+     "roman": null,
+     "tier": "core",
+     "category": "soup",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      4
+     ]
+    },
+    {
+     "id": "steak_frites",
+     "name": "Steak frites",
+     "native": "Steak-frites",
+     "roman": null,
+     "tier": "core",
+     "category": "grill",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "confit_de_canard",
+     "name": "Duck confit",
+     "native": "Confit de canard",
+     "roman": null,
+     "tier": "core",
+     "category": "other",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      5
+     ]
+    },
+    {
+     "id": "croque_monsieur",
+     "name": "Croque monsieur",
+     "native": "Croque-monsieur",
+     "roman": null,
+     "tier": "extended",
+     "category": "snack",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "souffle",
+     "name": "Soufflé",
+     "native": "Soufflé",
+     "roman": null,
+     "tier": "extended",
+     "category": "other",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "kir",
+     "name": "Kir",
+     "native": "Kir",
+     "roman": null,
+     "tier": "extended",
+     "category": "drink",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      4,
+      8
+     ]
+    },
+    {
+     "id": "pot_au_feu",
+     "name": "Pot-au-feu",
+     "native": "Pot-au-feu",
+     "roman": null,
+     "tier": "extended",
+     "category": "stew",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      3,
+      5
+     ]
+    },
+    {
+     "id": "blanquette_de_veau",
+     "name": "Blanquette de veau",
+     "native": "Blanquette de veau",
+     "roman": null,
+     "tier": "extended",
+     "category": "braise",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      5
+     ]
+    },
+    {
+     "id": "gratin_dauphinois",
+     "name": "Gratin dauphinois",
+     "native": "Gratin dauphinois",
+     "roman": null,
+     "tier": "extended",
+     "category": "side",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      5
+     ]
+    },
+    {
+     "id": "tartiflette",
+     "name": "Tartiflette",
+     "native": "Tartiflette",
+     "roman": null,
+     "tier": "extended",
+     "category": "other",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      2
+     ]
+    },
+    {
+     "id": "salade_nicoise",
+     "name": "Salade niçoise",
+     "native": "Salade niçoise",
+     "roman": null,
+     "tier": "extended",
+     "category": "salad",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      2
+     ]
+    },
+    {
+     "id": "sole_meuniere",
+     "name": "Sole meunière",
+     "native": "Sole meunière",
+     "roman": null,
+     "tier": "extended",
+     "category": "fried",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      2
+     ]
+    },
+    {
+     "id": "moules_marinieres",
+     "name": "Moules marinières",
+     "native": "Moules marinières",
+     "roman": null,
+     "tier": "extended",
+     "category": "other",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      2
+     ]
+    },
+    {
+     "id": "eclair",
+     "name": "Éclair",
+     "native": "Éclair",
+     "roman": null,
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      3,
+      5
+     ]
+    },
+    {
+     "id": "mille_feuille",
+     "name": "Mille-feuille",
+     "native": "Mille-feuille",
+     "roman": null,
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      3,
+      4
+     ]
+    },
+    {
+     "id": "macaron",
+     "name": "Macaron",
+     "native": "Macaron",
+     "roman": null,
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      3,
+      5
+     ]
+    },
+    {
+     "id": "foie_gras",
+     "name": "Foie gras",
+     "native": "Foie gras",
+     "roman": null,
+     "tier": "extended",
+     "category": "other",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      0,
+      5
+     ]
+    },
+    {
+     "id": "fondue_savoyarde",
+     "name": "Cheese fondue (fondue savoyarde)",
+     "native": "Fondue savoyarde",
+     "roman": null,
+     "tier": "extended",
+     "category": "other",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      0,
+      3
+     ]
+    },
+    {
+     "id": "steak_tartare",
+     "name": "Steak tartare",
+     "native": "Steak tartare",
+     "roman": null,
+     "tier": "extended",
+     "category": "other",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      0,
+      2
+     ]
+    },
+    {
+     "id": "escargots",
+     "name": "Escargots de Bourgogne",
+     "native": "Escargots",
+     "roman": null,
+     "tier": "extended",
+     "category": "other",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      3,
+      5
+     ]
+    },
+    {
+     "id": "choucroute_garnie",
+     "name": "Choucroute garnie",
+     "native": "Choucroute garnie",
+     "roman": null,
+     "tier": "extended",
+     "category": "braise",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      0,
+      5
+     ]
+    }
+   ],
+   "pantry": [
+    {
+     "id": "butter",
+     "name": "Butter",
+     "native": "Beurre",
+     "type": "dairy",
+     "src": [
+      1,
+      4,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "shallot",
+     "name": "Shallot",
+     "native": "Échalote",
+     "type": "aromatic",
+     "src": [
+      1,
+      4
+     ]
+    },
+    {
+     "id": "garlic",
+     "name": "Garlic",
+     "native": "Ail",
+     "type": "aromatic",
+     "src": [
+      1,
+      4,
+      5,
+      7
+     ]
+    },
+    {
+     "id": "onion",
+     "name": "Onion",
+     "native": "Oignon",
+     "type": "aromatic",
+     "src": [
+      1,
+      4,
+      7
+     ]
+    },
+    {
+     "id": "leek",
+     "name": "Leek",
+     "native": "Poireau",
+     "type": "produce",
+     "src": [
+      4,
+      7
+     ]
+    },
+    {
+     "id": "carrot",
+     "name": "Carrot",
+     "native": "Carotte",
+     "type": "produce",
+     "src": [
+      4,
+      7
+     ]
+    },
+    {
+     "id": "celery",
+     "name": "Celery",
+     "native": "Céleri",
+     "type": "produce",
+     "src": [
+      4,
+      7
+     ]
+    },
+    {
+     "id": "potato",
+     "name": "Potato",
+     "native": "Pomme de terre",
+     "type": "produce",
+     "src": [
+      4,
+      7
+     ]
+    },
+    {
+     "id": "button_mushroom",
+     "name": "Button mushroom",
+     "native": "Champignon de Paris",
+     "type": "produce",
+     "src": [
+      1,
+      4,
+      7
+     ]
+    },
+    {
+     "id": "thyme",
+     "name": "Thyme",
+     "native": "Thym",
+     "type": "aromatic",
+     "src": [
+      4,
+      7
+     ]
+    },
+    {
+     "id": "bay_leaf",
+     "name": "Bay leaf",
+     "native": "Laurier",
+     "type": "aromatic",
+     "src": [
+      4,
+      7
+     ]
+    },
+    {
+     "id": "nutmeg",
+     "name": "Nutmeg",
+     "native": "Noix de muscade",
+     "type": "spice",
+     "src": [
+      4,
+      7
+     ]
+    },
+    {
+     "id": "saffron",
+     "name": "Saffron",
+     "native": "Safran",
+     "type": "spice",
+     "src": [
+      4,
+      5
+     ]
+    },
+    {
+     "id": "dijon_mustard",
+     "name": "Dijon mustard",
+     "native": "Moutarde de Dijon",
+     "type": "sauce",
+     "src": [
+      1,
+      4,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "creme_fraiche",
+     "name": "Crème fraîche",
+     "native": "Crème fraîche",
+     "type": "dairy",
+     "src": [
+      4,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "cream",
+     "name": "Cream",
+     "native": "Crème",
+     "type": "dairy",
+     "src": [
+      4,
+      5
+     ]
+    },
+    {
+     "id": "gruyere",
+     "name": "Gruyère / Comté",
+     "native": "Gruyère",
+     "type": "dairy",
+     "src": [
+      4,
+      7
+     ]
+    },
+    {
+     "id": "camembert",
+     "name": "Camembert",
+     "native": "Camembert",
+     "type": "dairy",
+     "src": [
+      4,
+      5
+     ]
+    },
+    {
+     "id": "roquefort",
+     "name": "Roquefort",
+     "native": "Roquefort",
+     "type": "dairy",
+     "src": [
+      4,
+      5
+     ]
+    },
+    {
+     "id": "goat_cheese",
+     "name": "Goat cheese",
+     "native": "Fromage de chèvre",
+     "type": "dairy",
+     "src": [
+      0,
+      4,
+      7
+     ]
+    },
+    {
+     "id": "lardon",
+     "name": "Lardons",
+     "native": "Lardons",
+     "type": "protein",
+     "src": [
+      4,
+      7
+     ]
+    },
+    {
+     "id": "egg",
+     "name": "Egg",
+     "native": "Œuf",
+     "type": "protein",
+     "src": [
+      4,
+      7
+     ]
+    },
+    {
+     "id": "duck",
+     "name": "Duck",
+     "native": "Canard",
+     "type": "protein",
+     "src": [
+      0,
+      5
+     ]
+    },
+    {
+     "id": "mussel",
+     "name": "Mussel",
+     "native": "Moules",
+     "type": "protein",
+     "src": [
+      4,
+      5
+     ]
+    },
+    {
+     "id": "red_wine",
+     "name": "Red wine",
+     "native": "Vin rouge",
+     "type": "sauce",
+     "src": [
+      4,
+      5,
+      7
+     ]
+    },
+    {
+     "id": "white_wine",
+     "name": "White wine",
+     "native": "Vin blanc",
+     "type": "sauce",
+     "src": [
+      4,
+      5,
+      7
+     ]
+    },
+    {
+     "id": "wine_vinegar",
+     "name": "Wine vinegar",
+     "native": "Vinaigre de vin",
+     "type": "sauce",
+     "src": [
+      6,
+      7
+     ]
+    },
+    {
+     "id": "cognac",
+     "name": "Cognac",
+     "native": "Cognac",
+     "type": "other",
+     "src": [
+      4,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "olive_oil",
+     "name": "Olive oil",
+     "native": "Huile d'olive",
+     "type": "other",
+     "src": [
+      4,
+      7
+     ]
+    },
+    {
+     "id": "lentil",
+     "name": "Lentil",
+     "native": "Lentilles",
+     "type": "produce",
+     "src": [
+      0,
+      7
+     ]
+    },
+    {
+     "id": "bread",
+     "name": "Bread",
+     "native": "Pain",
+     "type": "grain",
+     "src": [
+      1,
+      4
+     ]
+    },
+    {
+     "id": "dark_chocolate",
+     "name": "Dark chocolate",
+     "native": "Chocolat noir",
+     "type": "sweetener",
+     "src": [
+      6,
+      7
+     ]
+    }
+   ],
+   "sources": [
+    "https://www.chefspencil.com/french-food-50-popular-french-dishes/",
+    "https://www.sbs.com.au/food/article/key-ingredients-french/vao4x0nlc",
+    "https://tastingtable.com/761628/french-dishes-you-need-to-try-at-least-once",
+    "https://www.familysearch.org/en/blog/31-french-foods-and-recipes",
+    "https://www.themanual.com/food-and-drink/french-cuisine-guide",
+    "https://en.wikipedia.org/wiki/French_cuisine",
+    "https://www.tastingtable.com/693994/french-pantry-staples",
+    "https://snippetsofparis.com/french-pantry/",
+    "https://travelfrancebucketlist.com/famous-french-drinks/"
+   ],
+   "matches": {},
+   "notes": [
+    "Scope: no Belgian or Swiss Romand dishes were added; fondue savoyarde is French Alpine but is also eaten in Romandy. Belgian moules-frites, waffles and carbonnade flamande are candidates if the reviewer wants Belgium represented (at most 2).",
+    "Uncertain: kir is the drink entry; champagne and cider (Wikipedia, travelfrancebucketlist, themanual) are better known but are products rather than something a cook makes. Café au lait and vin chaud had one source each.",
+    "Uncertain: crème brûlée, mousse au chocolat and tarte Tatin are famous French desserts but only familysearch named them among opened pages, so they were left out; reviewers may want crème brûlée swapped in for mille-feuille.",
+    "Uncertain: escargots and steak tartare are legendary for being deep cuts to a home cook; escargots are famous and could be rare.",
+    "Uncertain: croissant and baguette are core but are often bought rather than cooked; kept because every list names them.",
+    "Candidate: tarte flambée, galette bretonne, pissaladière, rillettes, raclette, hachis parmentier and gigot d'agneau had sources but were out of space.",
+    "Candidate: tarragon, herbes de Provence and parsley each had only one opened pantry source (themanual)."
+   ]
+  },
+  "german_austrian": {
+   "dishes": [
+    {
+     "id": "wiener_schnitzel",
+     "name": "Wiener Schnitzel",
+     "native": "Wiener Schnitzel",
+     "roman": null,
+     "tier": "core",
+     "category": "fried",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      2,
+      3,
+      6,
+      8
+     ]
+    },
+    {
+     "id": "bratwurst",
+     "name": "Bratwurst",
+     "native": "Bratwurst",
+     "roman": null,
+     "tier": "core",
+     "category": "grill",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      3,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "sauerbraten",
+     "name": "Sauerbraten",
+     "native": "Sauerbraten",
+     "roman": null,
+     "tier": "core",
+     "category": "braise",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      3,
+      8
+     ]
+    },
+    {
+     "id": "kasespatzle",
+     "name": "Käsespätzle",
+     "native": "Käsespätzle",
+     "roman": null,
+     "tier": "core",
+     "category": "noodle",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "sauerkraut",
+     "name": "Sauerkraut",
+     "native": "Sauerkraut",
+     "roman": null,
+     "tier": "core",
+     "category": "side",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      3,
+      4,
+      5,
+      7
+     ]
+    },
+    {
+     "id": "apfelstrudel",
+     "name": "Apfelstrudel",
+     "native": "Apfelstrudel",
+     "roman": null,
+     "tier": "core",
+     "category": "dessert",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      2,
+      3,
+      6,
+      8
+     ]
+    },
+    {
+     "id": "knodel",
+     "name": "Knödel (potato or bread dumplings)",
+     "native": "Knödel",
+     "roman": null,
+     "tier": "core",
+     "category": "dumpling",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      6,
+      8
+     ]
+    },
+    {
+     "id": "brezel",
+     "name": "Pretzel",
+     "native": "Brezel",
+     "roman": null,
+     "tier": "extended",
+     "category": "bread",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "currywurst",
+     "name": "Currywurst",
+     "native": "Currywurst",
+     "roman": null,
+     "tier": "extended",
+     "category": "street",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      3
+     ]
+    },
+    {
+     "id": "rouladen",
+     "name": "Rinderrouladen",
+     "native": "Rinderrouladen",
+     "roman": null,
+     "tier": "extended",
+     "category": "braise",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "schweinshaxe",
+     "name": "Schweinshaxe",
+     "native": "Schweinshaxe",
+     "roman": null,
+     "tier": "extended",
+     "category": "grill",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      1,
+      8
+     ]
+    },
+    {
+     "id": "kaiserschmarrn",
+     "name": "Kaiserschmarrn",
+     "native": "Kaiserschmarrn",
+     "roman": null,
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      2,
+      6,
+      8
+     ]
+    },
+    {
+     "id": "tafelspitz",
+     "name": "Tafelspitz",
+     "native": "Tafelspitz",
+     "roman": null,
+     "tier": "extended",
+     "category": "other",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      2,
+      6
+     ]
+    },
+    {
+     "id": "wiener_melange",
+     "name": "Wiener Melange",
+     "native": "Wiener Melange",
+     "roman": null,
+     "tier": "extended",
+     "category": "drink",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      2,
+      6
+     ]
+    },
+    {
+     "id": "sachertorte",
+     "name": "Sachertorte",
+     "native": "Sachertorte",
+     "roman": null,
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      2,
+      6
+     ]
+    },
+    {
+     "id": "schwarzwalder_kirschtorte",
+     "name": "Black Forest cake",
+     "native": "Schwarzwälder Kirschtorte",
+     "roman": null,
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      1,
+      3,
+      7
+     ]
+    }
+   ],
+   "pantry": [
+    {
+     "id": "mustard",
+     "name": "German mustard",
+     "native": "Senf",
+     "type": "sauce",
+     "src": [
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "quark",
+     "name": "Quark",
+     "native": "Quark",
+     "type": "dairy",
+     "src": [
+      4,
+      5,
+      9,
+      11
+     ]
+    },
+    {
+     "id": "sausage",
+     "name": "Sausage (Wurst)",
+     "native": "Wurst",
+     "type": "protein",
+     "src": [
+      4,
+      5,
+      9
+     ]
+    },
+    {
+     "id": "pork",
+     "name": "Pork",
+     "native": "Schweinefleisch",
+     "type": "protein",
+     "src": [
+      3,
+      9
+     ]
+    },
+    {
+     "id": "beef",
+     "name": "Beef",
+     "native": "Rindfleisch",
+     "type": "protein",
+     "src": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": "venison",
+     "name": "Venison and game",
+     "native": "Wild",
+     "type": "protein",
+     "src": [
+      3,
+      4
+     ]
+    },
+    {
+     "id": "herring",
+     "name": "Herring",
+     "native": "Hering",
+     "type": "protein",
+     "src": [
+      3,
+      9
+     ]
+    },
+    {
+     "id": "potato",
+     "name": "Potato",
+     "native": "Kartoffel",
+     "type": "produce",
+     "src": [
+      3,
+      11
+     ]
+    },
+    {
+     "id": "cabbage",
+     "name": "Cabbage",
+     "native": "Kohl",
+     "type": "produce",
+     "src": [
+      3,
+      4
+     ]
+    },
+    {
+     "id": "spinach",
+     "name": "Spinach",
+     "native": "Spinat",
+     "type": "produce",
+     "src": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": "asparagus",
+     "name": "White asparagus",
+     "native": "Spargel",
+     "type": "produce",
+     "src": [
+      1,
+      3
+     ]
+    },
+    {
+     "id": "apple",
+     "name": "Apple",
+     "native": "Apfel",
+     "type": "produce",
+     "src": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": "onion",
+     "name": "Onion",
+     "native": "Zwiebel",
+     "type": "aromatic",
+     "src": [
+      3,
+      11
+     ]
+    },
+    {
+     "id": "horseradish",
+     "name": "Horseradish",
+     "native": "Meerrettich",
+     "type": "sauce",
+     "src": [
+      3,
+      11
+     ]
+    },
+    {
+     "id": "rye_flour",
+     "name": "Rye flour",
+     "native": "Roggenmehl",
+     "type": "grain",
+     "src": [
+      3,
+      11
+     ]
+    },
+    {
+     "id": "caraway",
+     "name": "Caraway seed",
+     "native": "Kümmel",
+     "type": "spice",
+     "src": [
+      3,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "juniper_berry",
+     "name": "Juniper berry",
+     "native": "Wacholderbeeren",
+     "type": "spice",
+     "src": [
+      3,
+      4,
+      9
+     ]
+    },
+    {
+     "id": "marjoram",
+     "name": "Marjoram",
+     "native": "Majoran",
+     "type": "aromatic",
+     "src": [
+      3,
+      10
+     ]
+    },
+    {
+     "id": "bay_leaf",
+     "name": "Bay leaf",
+     "native": "Lorbeerblatt",
+     "type": "aromatic",
+     "src": [
+      3,
+      10
+     ]
+    },
+    {
+     "id": "dill",
+     "name": "Dill",
+     "native": "Dill",
+     "type": "aromatic",
+     "src": [
+      3,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "parsley",
+     "name": "Parsley",
+     "native": "Petersilie",
+     "type": "aromatic",
+     "src": [
+      3,
+      10
+     ]
+    },
+    {
+     "id": "beer",
+     "name": "Beer",
+     "native": "Bier",
+     "type": "other",
+     "src": [
+      5,
+      6,
+      7
+     ]
+    }
+   ],
+   "sources": [
+    "https://www.tastingtable.com/1929819/classic-german-dishes-to-try/",
+    "https://www.lingoda.com/blog/en/top-german-dishes/",
+    "https://www.austria.info/en/service-and-facts/travellers-tips/cuisine",
+    "https://en.wikipedia.org/wiki/German_cuisine",
+    "https://www.sbs.com.au/food/article/key-ingredients-german/3i3pxw2qi",
+    "https://yummybazaar.com/blogs/blog/german-grocery-store-essentials",
+    "https://www.worldtravelguide.net/guides/europe/austria/food-and-drink",
+    "https://www.worldtravelguide.net/guides/europe/germany/food-and-drink",
+    "https://www.celebritycruises.com/blog/german-food",
+    "https://sallybernstein.com/food/cuisines/germany/b.htm",
+    "https://ling-app.com/blog/german-herbs-and-spices/",
+    "https://download.militaryonesource.mil/12038/MyDoD/GermanKitchenGuide.pdf"
+   ],
+   "matches": {},
+   "notes": [
+    "Scope: no Czech, Dutch, Slovak or Swiss German dishes were included (svíčková, stroopwafel, bryndzové halušky and rösti are candidates, at most 2). Rösti appeared only in lingoda.",
+    "Id: kasespatzle is the cheese spätzle dish; plain spätzle noodles are folded into it.",
+    "Uncertain: wiener_melange stands in as the drink; Glühwein and Apfelschorle each had one or two thinner mentions (Wikipedia, lingoda). Beer is a pantry item, not a dish.",
+    "Uncertain: onion and horseradish rest on Wikipedia plus the US military German kitchen guide (militaryonesource PDF), which names them in its ingredient glossary and recipes rather than as declared staples.",
+    "Uncertain: tafelspitz uses category other (boiled beef served with its broth).",
+    "Candidate: Kartoffelsalat, Maultaschen, Lebkuchen, Stollen, Eisbein, Schweinebraten, Kartoffelpuffer and Weisswurst all had two sources and were close.",
+    "Candidate: nutmeg, thyme, egg, butter and vinegar lacked a second pantry source."
+   ]
+  },
+  "hungarian": {
+   "dishes": [
+    {
+     "id": "goulash",
+     "name": "Goulash",
+     "native": "Gulyásleves",
+     "roman": null,
+     "tier": "core",
+     "category": "soup",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "chicken_paprikash",
+     "name": "Chicken paprikash",
+     "native": "Paprikás csirke",
+     "roman": null,
+     "tier": "core",
+     "category": "braise",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "langos",
+     "name": "Lángos",
+     "native": "Lángos",
+     "roman": null,
+     "tier": "core",
+     "category": "street",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "kurtoskalacs",
+     "name": "Chimney cake",
+     "native": "Kürtőskalács",
+     "roman": null,
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      2
+     ]
+    },
+    {
+     "id": "halaszle",
+     "name": "Fisherman's soup",
+     "native": "Halászlé",
+     "roman": null,
+     "tier": "extended",
+     "category": "soup",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "toltott_kaposzta",
+     "name": "Stuffed cabbage",
+     "native": "Töltött káposzta",
+     "roman": null,
+     "tier": "extended",
+     "category": "other",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "lecso",
+     "name": "Lecsó",
+     "native": "Lecsó",
+     "roman": null,
+     "tier": "extended",
+     "category": "stew",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "dobos_torta",
+     "name": "Dobos torte",
+     "native": "Dobos torta",
+     "roman": null,
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      2,
+      3
+     ]
+    }
+   ],
+   "pantry": [
+    {
+     "id": "paprika",
+     "name": "Hungarian paprika",
+     "native": "Pirospaprika",
+     "type": "spice",
+     "src": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "onion",
+     "name": "Onion",
+     "native": "Hagyma",
+     "type": "aromatic",
+     "src": [
+      0,
+      1,
+      3
+     ]
+    },
+    {
+     "id": "garlic",
+     "name": "Garlic",
+     "native": "Fokhagyma",
+     "type": "aromatic",
+     "src": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "caraway",
+     "name": "Caraway seed",
+     "native": "Kömény",
+     "type": "spice",
+     "src": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "marjoram",
+     "name": "Marjoram",
+     "native": "Majoránna",
+     "type": "aromatic",
+     "src": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": "dill",
+     "name": "Dill",
+     "native": "Kapor",
+     "type": "aromatic",
+     "src": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "bay_leaf",
+     "name": "Bay leaf",
+     "native": "Babérlevél",
+     "type": "aromatic",
+     "src": [
+      1,
+      3
+     ]
+    },
+    {
+     "id": "sour_cream",
+     "name": "Sour cream",
+     "native": "Tejföl",
+     "type": "dairy",
+     "src": [
+      0,
+      1,
+      3
+     ]
+    },
+    {
+     "id": "quark",
+     "name": "Túró (quark)",
+     "native": "Túró",
+     "type": "dairy",
+     "src": [
+      0,
+      3
+     ]
+    },
+    {
+     "id": "pork",
+     "name": "Pork",
+     "native": "Sertéshús",
+     "type": "protein",
+     "src": [
+      0,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "beef",
+     "name": "Beef",
+     "native": "Marhahús",
+     "type": "protein",
+     "src": [
+      0,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "chicken",
+     "name": "Chicken",
+     "native": "Csirke",
+     "type": "protein",
+     "src": [
+      0,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "sausage",
+     "name": "Kolbász sausage",
+     "native": "Kolbász",
+     "type": "protein",
+     "src": [
+      0,
+      1,
+      3
+     ]
+    },
+    {
+     "id": "bacon",
+     "name": "Smoked bacon",
+     "native": "Szalonna",
+     "type": "protein",
+     "src": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "lard",
+     "name": "Lard",
+     "native": "Zsír",
+     "type": "other",
+     "src": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "potato",
+     "name": "Potato",
+     "native": "Burgonya",
+     "type": "produce",
+     "src": [
+      0,
+      1,
+      3
+     ]
+    },
+    {
+     "id": "cabbage",
+     "name": "Cabbage and sauerkraut",
+     "native": "Káposzta",
+     "type": "produce",
+     "src": [
+      0,
+      1,
+      3
+     ]
+    },
+    {
+     "id": "tomato",
+     "name": "Tomato",
+     "native": "Paradicsom",
+     "type": "produce",
+     "src": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "bell_pepper",
+     "name": "Hungarian wax or sweet pepper",
+     "native": "Paprika (zöldség)",
+     "type": "produce",
+     "src": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "egg_noodles",
+     "name": "Egg noodles and nokedli",
+     "native": "Tészta",
+     "type": "grain",
+     "src": [
+      0,
+      1
+     ]
+    }
+   ],
+   "sources": [
+    "https://www.insightvacations.com/blog/traditional-hungarian-dishes/",
+    "https://www.tastingtable.com/1473472/hungarian-dishes-try-at-least-once",
+    "https://www.willflyforfood.net/hungarian-food/",
+    "https://en.wikipedia.org/wiki/Hungarian_cuisine"
+   ],
+   "matches": {},
+   "notes": [
+    "Uncertain: no drink is on the list. Pálinka (Wikipedia only) is the obvious candidate but had a single opened source.",
+    "Uncertain: goulash uses the bare id as the home cuisine; other cuisines listing it should suffix.",
+    "Candidate: pörkölt, nokedli, túrós csusza, hortobágyi palacsinta, somlói galuska, főzelék and meggyleves all had two or more sources; pörkölt is the strongest omission.",
+    "Uncertain: chimney cake is extended but common; it could be rare."
+   ]
+  },
+  "spanish": {
+   "dishes": [
+    {
+     "id": "paella",
+     "name": "Paella valenciana",
+     "native": "Paella valenciana",
+     "roman": null,
+     "tier": "core",
+     "category": "rice",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "tortilla_espanola",
+     "name": "Tortilla española (Spanish omelette)",
+     "native": "Tortilla de patatas",
+     "roman": null,
+     "tier": "core",
+     "category": "other",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      5
+     ]
+    },
+    {
+     "id": "gazpacho",
+     "name": "Gazpacho",
+     "native": "Gazpacho",
+     "roman": null,
+     "tier": "core",
+     "category": "soup",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "jamon",
+     "name": "Jamón ibérico",
+     "native": "Jamón ibérico",
+     "roman": null,
+     "tier": "core",
+     "category": "snack",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      2,
+      3,
+      5
+     ]
+    },
+    {
+     "id": "croquetas",
+     "name": "Croquetas",
+     "native": "Croquetas de jamón",
+     "roman": null,
+     "tier": "core",
+     "category": "fried",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "churros",
+     "name": "Churros con chocolate",
+     "native": "Churros con chocolate",
+     "roman": null,
+     "tier": "core",
+     "category": "dessert",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      3,
+      5
+     ]
+    },
+    {
+     "id": "pulpo_a_la_gallega",
+     "name": "Pulpo a la gallega",
+     "native": "Pulpo á feira",
+     "roman": null,
+     "tier": "core",
+     "category": "other",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "fabada_asturiana",
+     "name": "Fabada asturiana",
+     "native": "Fabada asturiana",
+     "roman": null,
+     "tier": "core",
+     "category": "stew",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "sangria",
+     "name": "Sangria",
+     "native": "Sangría",
+     "roman": null,
+     "tier": "core",
+     "category": "drink",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      7,
+      8
+     ]
+    },
+    {
+     "id": "patatas_bravas",
+     "name": "Patatas bravas",
+     "native": "Patatas bravas",
+     "roman": null,
+     "tier": "extended",
+     "category": "fried",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "gambas_al_ajillo",
+     "name": "Gambas al ajillo",
+     "native": "Gambas al ajillo",
+     "roman": null,
+     "tier": "extended",
+     "category": "other",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "pan_con_tomate",
+     "name": "Pan con tomate",
+     "native": "Pa amb tomàquet",
+     "roman": null,
+     "tier": "extended",
+     "category": "bread",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "pimientos_de_padron",
+     "name": "Pimientos de Padrón",
+     "native": "Pimientos de Padrón",
+     "roman": null,
+     "tier": "extended",
+     "category": "side",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "tarta_de_santiago",
+     "name": "Tarta de Santiago",
+     "native": "Tarta de Santiago",
+     "roman": null,
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      3
+     ]
+    },
+    {
+     "id": "basque_cheesecake",
+     "name": "Basque burnt cheesecake",
+     "native": "Tarta de queso de La Viña",
+     "roman": null,
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "pisto",
+     "name": "Pisto manchego",
+     "native": "Pisto manchego",
+     "roman": null,
+     "tier": "extended",
+     "category": "stew",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      1,
+      3
+     ]
+    },
+    {
+     "id": "bacalao_al_pil_pil",
+     "name": "Bacalao al pil-pil",
+     "native": "Bacalao al pil-pil",
+     "roman": null,
+     "tier": "extended",
+     "category": "other",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "horchata",
+     "name": "Horchata de chufa",
+     "native": "Horchata de chufa",
+     "roman": null,
+     "tier": "extended",
+     "category": "drink",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      3,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "cocido_madrileno",
+     "name": "Cocido madrileño",
+     "native": "Cocido madrileño",
+     "roman": null,
+     "tier": "extended",
+     "category": "stew",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      2
+     ]
+    },
+    {
+     "id": "calcots",
+     "name": "Calçots with romesco",
+     "native": "Calçotada",
+     "roman": null,
+     "tier": "extended",
+     "category": "grill",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      1,
+      3
+     ]
+    },
+    {
+     "id": "morcilla",
+     "name": "Morcilla",
+     "native": "Morcilla",
+     "roman": null,
+     "tier": "extended",
+     "category": "other",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "migas",
+     "name": "Migas",
+     "native": "Migas",
+     "roman": null,
+     "tier": "extended",
+     "category": "side",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      1,
+      3
+     ]
+    }
+   ],
+   "pantry": [
+    {
+     "id": "olive_oil",
+     "name": "Olive oil",
+     "native": "Aceite de oliva",
+     "type": "other",
+     "src": [
+      3,
+      4,
+      6,
+      9,
+      10,
+      11
+     ]
+    },
+    {
+     "id": "garlic",
+     "name": "Garlic",
+     "native": "Ajo",
+     "type": "aromatic",
+     "src": [
+      3,
+      4,
+      9
+     ]
+    },
+    {
+     "id": "saffron",
+     "name": "Saffron",
+     "native": "Azafrán",
+     "type": "spice",
+     "src": [
+      3,
+      4,
+      6,
+      9,
+      10,
+      11
+     ]
+    },
+    {
+     "id": "paprika",
+     "name": "Pimentón (sweet and smoked paprika)",
+     "native": "Pimentón",
+     "type": "spice",
+     "src": [
+      4,
+      6,
+      9,
+      10,
+      11
+     ]
+    },
+    {
+     "id": "nora_pepper",
+     "name": "Ñora pepper",
+     "native": "Ñora",
+     "type": "spice",
+     "src": [
+      9,
+      11
+     ]
+    },
+    {
+     "id": "piquillo_pepper",
+     "name": "Piquillo pepper",
+     "native": "Pimiento del piquillo",
+     "type": "produce",
+     "src": [
+      6,
+      9
+     ]
+    },
+    {
+     "id": "short_grain_rice",
+     "name": "Bomba / Calasparra rice",
+     "native": "Arroz bomba",
+     "type": "grain",
+     "src": [
+      3,
+      4,
+      6,
+      9,
+      11
+     ]
+    },
+    {
+     "id": "jamon",
+     "name": "Jamón (serrano, ibérico)",
+     "native": "Jamón",
+     "type": "protein",
+     "src": [
+      3,
+      4,
+      6,
+      9
+     ]
+    },
+    {
+     "id": "chorizo",
+     "name": "Chorizo",
+     "native": "Chorizo",
+     "type": "protein",
+     "src": [
+      6,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "pork",
+     "name": "Pork",
+     "native": "Cerdo",
+     "type": "protein",
+     "src": [
+      3,
+      10
+     ]
+    },
+    {
+     "id": "rabbit",
+     "name": "Rabbit",
+     "native": "Conejo",
+     "type": "protein",
+     "src": [
+      3,
+      11
+     ]
+    },
+    {
+     "id": "salt_cod",
+     "name": "Salt cod",
+     "native": "Bacalao",
+     "type": "protein",
+     "src": [
+      3,
+      6
+     ]
+    },
+    {
+     "id": "anchovy",
+     "name": "Anchovy",
+     "native": "Anchoas / boquerones",
+     "type": "protein",
+     "src": [
+      9,
+      10
+     ]
+    },
+    {
+     "id": "shrimp",
+     "name": "Prawns",
+     "native": "Gambas",
+     "type": "protein",
+     "src": [
+      3,
+      9
+     ]
+    },
+    {
+     "id": "egg",
+     "name": "Egg",
+     "native": "Huevo",
+     "type": "protein",
+     "src": [
+      5,
+      9
+     ]
+    },
+    {
+     "id": "manchego",
+     "name": "Manchego",
+     "native": "Queso manchego",
+     "type": "dairy",
+     "src": [
+      3,
+      5,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "sherry_vinegar",
+     "name": "Sherry vinegar",
+     "native": "Vinagre de Jerez",
+     "type": "sauce",
+     "src": [
+      6,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "sherry",
+     "name": "Sherry",
+     "native": "Jerez",
+     "type": "sauce",
+     "src": [
+      5,
+      10
+     ]
+    },
+    {
+     "id": "tomato",
+     "name": "Tomato",
+     "native": "Tomate",
+     "type": "produce",
+     "src": [
+      3,
+      9
+     ]
+    },
+    {
+     "id": "potato",
+     "name": "Potato",
+     "native": "Patata",
+     "type": "produce",
+     "src": [
+      3,
+      5,
+      9
+     ]
+    },
+    {
+     "id": "olive",
+     "name": "Olive",
+     "native": "Aceituna",
+     "type": "produce",
+     "src": [
+      3,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "chickpea",
+     "name": "Chickpea",
+     "native": "Garbanzo",
+     "type": "produce",
+     "src": [
+      9,
+      10
+     ]
+    },
+    {
+     "id": "almond",
+     "name": "Almond",
+     "native": "Almendra",
+     "type": "produce",
+     "src": [
+      6,
+      9
+     ]
+    },
+    {
+     "id": "parsley",
+     "name": "Parsley",
+     "native": "Perejil",
+     "type": "aromatic",
+     "src": [
+      3,
+      10
+     ]
+    },
+    {
+     "id": "oregano",
+     "name": "Oregano",
+     "native": "Orégano",
+     "type": "aromatic",
+     "src": [
+      3,
+      10
+     ]
+    },
+    {
+     "id": "bay_leaf",
+     "name": "Bay leaf",
+     "native": "Laurel",
+     "type": "aromatic",
+     "src": [
+      3,
+      10
+     ]
+    },
+    {
+     "id": "bread",
+     "name": "Bread",
+     "native": "Pan",
+     "type": "grain",
+     "src": [
+      3,
+      4,
+      9
+     ]
+    },
+    {
+     "id": "quince_paste",
+     "name": "Quince paste",
+     "native": "Membrillo",
+     "type": "sweetener",
+     "src": [
+      4,
+      9
+     ]
+    }
+   ],
+   "sources": [
+    "https://spain.info/en/top/most-famous-spanish-food-recipes",
+    "https://www.tastingtable.com/773256/20-authentic-spanish-dishes-you-need-to-try-at-least-once/",
+    "https://www.afar.com/magazine/iconic-spanish-foods-and-where-to-try-them",
+    "https://en.wikipedia.org/wiki/Spanish_cuisine",
+    "https://www.sbs.com.au/food/article/key-ingredients-spanish/5luwfk9xe",
+    "https://www.sbs.com.au/food/article/the-lowdown-spanish-cuisine/jkgo23lqf",
+    "https://www.greatbritishchefs.com/features/essential-spanish-ingredients",
+    "https://www.insightvacations.com/blog/traditional-spanish-drinks/",
+    "https://www.chefspencil.com/top-12-most-popular-spanish-drinks/",
+    "https://www.foodnetwork.com/recipes/packages/global-flavors/shopping-and-tips/the-spanish-pantry",
+    "https://www.cookist.com/love-spanish-cooking-10-ingredients-you-must-have-in-your-pantry",
+    "https://www.foodswinesfromspain.com/en/food/articles/2026/September/spotlight-on-paella-ingredients"
+   ],
+   "matches": {},
+   "notes": [
+    "Uncertain: jamón ibérico is listed as a dish (snack) because every source names it among Spain's defining foods, though it is a cured product rather than something cooked at home.",
+    "Uncertain: pulpo a la gallega is core on the strength of four sources; cocido madrileño could equally be core.",
+    "Uncertain: paprika is used for pimentón (sweet and smoked); if the game wants smoked paprika as its own product, a smoked_paprika id would be needed.",
+    "Uncertain: morcilla and migas are rated legendary as deep cuts; neither is especially hard to make.",
+    "Candidate: salmorejo, crema catalana, cochinillo asado, leche frita, arroz negro and empanada gallega had only Wikipedia; fideuà, callos a la madrileña and boquerones en vinagre only tastingtable.",
+    "Candidate: onion, lentils, mussels, squid, white beans and red wine lacked a second opened pantry source.",
+    "Scope: no Andorran dishes were added."
+   ]
+  },
+  "portuguese": {
+   "dishes": [
+    {
+     "id": "bacalhau_a_bras",
+     "name": "Bacalhau à Brás",
+     "native": "Bacalhau à Brás",
+     "roman": null,
+     "tier": "core",
+     "category": "other",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      3,
+      6
+     ]
+    },
+    {
+     "id": "pastel_de_nata",
+     "name": "Pastel de nata",
+     "native": "Pastel de nata",
+     "roman": null,
+     "tier": "core",
+     "category": "dessert",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      6
+     ]
+    },
+    {
+     "id": "caldo_verde",
+     "name": "Caldo verde",
+     "native": "Caldo verde",
+     "roman": null,
+     "tier": "core",
+     "category": "soup",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      2,
+      3,
+      6
+     ]
+    },
+    {
+     "id": "sardinhas_assadas",
+     "name": "Grilled sardines",
+     "native": "Sardinhas assadas",
+     "roman": null,
+     "tier": "core",
+     "category": "grill",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      6
+     ]
+    },
+    {
+     "id": "francesinha",
+     "name": "Francesinha",
+     "native": "Francesinha",
+     "roman": null,
+     "tier": "core",
+     "category": "street",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      6
+     ]
+    },
+    {
+     "id": "bifana",
+     "name": "Bifana",
+     "native": "Bifana",
+     "roman": null,
+     "tier": "extended",
+     "category": "street",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      2,
+      3,
+      6
+     ]
+    },
+    {
+     "id": "arroz_de_pato",
+     "name": "Duck rice",
+     "native": "Arroz de pato",
+     "roman": null,
+     "tier": "extended",
+     "category": "rice",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "polvo_a_lagareiro",
+     "name": "Polvo à lagareiro",
+     "native": "Polvo à lagareiro",
+     "roman": null,
+     "tier": "extended",
+     "category": "other",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      3
+     ]
+    },
+    {
+     "id": "carne_de_porco_a_alentejana",
+     "name": "Pork with clams",
+     "native": "Carne de porco à alentejana",
+     "roman": null,
+     "tier": "extended",
+     "category": "braise",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      2,
+      3,
+      6
+     ]
+    },
+    {
+     "id": "ginjinha",
+     "name": "Ginjinha",
+     "native": "Ginjinha",
+     "roman": null,
+     "tier": "extended",
+     "category": "drink",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      2,
+      3,
+      6
+     ]
+    },
+    {
+     "id": "leitao_assado",
+     "name": "Roast suckling pig",
+     "native": "Leitão assado à Bairrada",
+     "roman": null,
+     "tier": "extended",
+     "category": "grill",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      6
+     ]
+    },
+    {
+     "id": "cataplana_de_marisco",
+     "name": "Cataplana de marisco",
+     "native": "Cataplana de marisco",
+     "roman": null,
+     "tier": "extended",
+     "category": "stew",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      0,
+      3
+     ]
+    }
+   ],
+   "pantry": [
+    {
+     "id": "olive_oil",
+     "name": "Olive oil",
+     "native": "Azeite",
+     "type": "other",
+     "src": [
+      2,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "garlic",
+     "name": "Garlic",
+     "native": "Alho",
+     "type": "aromatic",
+     "src": [
+      2,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "onion",
+     "name": "Onion",
+     "native": "Cebola",
+     "type": "aromatic",
+     "src": [
+      2,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "bay_leaf",
+     "name": "Bay leaf",
+     "native": "Louro",
+     "type": "aromatic",
+     "src": [
+      2,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "paprika",
+     "name": "Paprika",
+     "native": "Colorau",
+     "type": "spice",
+     "src": [
+      2,
+      4,
+      6
+     ]
+    },
+    {
+     "id": "piri_piri",
+     "name": "Piri-piri chili and sauce",
+     "native": "Piri-piri",
+     "type": "spice",
+     "src": [
+      2,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "cinnamon",
+     "name": "Cinnamon",
+     "native": "Canela",
+     "type": "spice",
+     "src": [
+      2,
+      5
+     ]
+    },
+    {
+     "id": "salt_cod",
+     "name": "Salt cod",
+     "native": "Bacalhau",
+     "type": "protein",
+     "src": [
+      2,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "sardine",
+     "name": "Sardine",
+     "native": "Sardinha",
+     "type": "protein",
+     "src": [
+      2,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "chorizo",
+     "name": "Chouriço",
+     "native": "Chouriço",
+     "type": "protein",
+     "src": [
+      2,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "pork",
+     "name": "Pork",
+     "native": "Porco",
+     "type": "protein",
+     "src": [
+      2,
+      6
+     ]
+    },
+    {
+     "id": "egg",
+     "name": "Egg",
+     "native": "Ovo",
+     "type": "protein",
+     "src": [
+      5,
+      6
+     ]
+    },
+    {
+     "id": "potato",
+     "name": "Potato",
+     "native": "Batata",
+     "type": "produce",
+     "src": [
+      2,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "kale",
+     "name": "Portuguese kale (couve-galega)",
+     "native": "Couve-galega",
+     "type": "produce",
+     "src": [
+      2,
+      6
+     ]
+    },
+    {
+     "id": "olive",
+     "name": "Olive",
+     "native": "Azeitona",
+     "type": "produce",
+     "src": [
+      5,
+      6
+     ]
+    },
+    {
+     "id": "wine_vinegar",
+     "name": "Wine vinegar",
+     "native": "Vinagre de vinho",
+     "type": "sauce",
+     "src": [
+      2,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "bread",
+     "name": "Bread",
+     "native": "Pão",
+     "type": "grain",
+     "src": [
+      2,
+      5
+     ]
+    },
+    {
+     "id": "quince_paste",
+     "name": "Quince paste",
+     "native": "Marmelada",
+     "type": "sweetener",
+     "src": [
+      4,
+      5
+     ]
+    }
+   ],
+   "sources": [
+    "https://www.afar.com/magazine/iconic-portuguese-dishes-and-where-to-try-them",
+    "https://www.portugal.com/food-drink/10-best-portuguese-foods-and-dishes/",
+    "https://en.wikipedia.org/wiki/Portuguese_cuisine",
+    "https://theplanetd.com/traditional-portuguese-food/",
+    "https://www.sbs.com.au/food/article/key-ingredients-portuguese/gp0tsxfw9",
+    "https://www.tasteoflisboa.com/blog/what-portuguese-people-usually-have-in-their-pantry/",
+    "https://en.wikivoyage.org/wiki/Portuguese_cuisine"
+   ],
+   "matches": {},
+   "notes": [
+    "Candidate: frango piri-piri (Wikipedia, theplanetd, Wikivoyage as frango de churrasco) was left out because the bifana, sardines and francesinha were stronger. It is famous, but much of that fame comes from restaurants abroad.",
+    "Candidate: cozido à portuguesa, arroz de marisco, feijoada, pastéis de bacalhau and tripas à moda do Porto all had two sources.",
+    "Id: chorizo is reused for Portuguese chouriço (a smoked cousin of Spanish chorizo); split it if the game wants them as separate products.",
+    "Id: piri_piri is a new id for the chili and its sauce; it is botanically close to birds_eye_chili, so a reviewer may merge it.",
+    "Uncertain: Wikivoyage is treated as a separate publisher from Wikipedia; no entry relies on those two alone.",
+    "Candidate: massa de pimentão (red pepper paste), cilantro and parsley each had only one opened pantry source."
+   ]
+  },
+  "italian": {
+   "dishes": [
+    {
+     "id": "pizza_napoletana",
+     "name": "Pizza napoletana (Margherita)",
+     "native": "Pizza napoletana",
+     "roman": null,
+     "tier": "core",
+     "category": "bread",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      3,
+      4,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "carbonara",
+     "name": "Spaghetti alla carbonara",
+     "native": "Spaghetti alla carbonara",
+     "roman": null,
+     "tier": "core",
+     "category": "noodle",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      3,
+      4,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "lasagne",
+     "name": "Lasagne alla bolognese",
+     "native": "Lasagne alla bolognese",
+     "roman": null,
+     "tier": "core",
+     "category": "noodle",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      3,
+      4,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "tagliatelle_al_ragu",
+     "name": "Tagliatelle al ragù (Bolognese)",
+     "native": "Tagliatelle al ragù",
+     "roman": null,
+     "tier": "core",
+     "category": "noodle",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "id": "risotto",
+     "name": "Risotto",
+     "native": "Risotto",
+     "roman": null,
+     "tier": "core",
+     "category": "rice",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      3,
+      4,
+      7
+     ]
+    },
+    {
+     "id": "tiramisu",
+     "name": "Tiramisu",
+     "native": "Tiramisù",
+     "roman": null,
+     "tier": "core",
+     "category": "dessert",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      3,
+      4,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "gelato",
+     "name": "Gelato",
+     "native": "Gelato",
+     "roman": null,
+     "tier": "core",
+     "category": "dessert",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      4,
+      5,
+      7
+     ]
+    },
+    {
+     "id": "espresso",
+     "name": "Espresso",
+     "native": "Caffè espresso",
+     "roman": null,
+     "tier": "core",
+     "category": "drink",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      5,
+      7
+     ]
+    },
+    {
+     "id": "pesto_genovese",
+     "name": "Pasta al pesto genovese",
+     "native": "Trofie al pesto",
+     "roman": null,
+     "tier": "core",
+     "category": "noodle",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      4,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "cacio_e_pepe",
+     "name": "Cacio e pepe",
+     "native": "Cacio e pepe",
+     "roman": null,
+     "tier": "core",
+     "category": "noodle",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      4,
+      6
+     ]
+    },
+    {
+     "id": "gnocchi",
+     "name": "Gnocchi",
+     "native": "Gnocchi",
+     "roman": null,
+     "tier": "core",
+     "category": "dumpling",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      3,
+      4,
+      5,
+      7
+     ]
+    },
+    {
+     "id": "parmigiana_di_melanzane",
+     "name": "Eggplant parmigiana",
+     "native": "Parmigiana di melanzane",
+     "roman": null,
+     "tier": "core",
+     "category": "other",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      3,
+      7
+     ]
+    },
+    {
+     "id": "amatriciana",
+     "name": "Pasta all'amatriciana",
+     "native": "Bucatini all'amatriciana",
+     "roman": null,
+     "tier": "extended",
+     "category": "noodle",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      6,
+      7
+     ]
+    },
+    {
+     "id": "arancini",
+     "name": "Arancini",
+     "native": "Arancini",
+     "roman": null,
+     "tier": "extended",
+     "category": "snack",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "id": "ossobuco",
+     "name": "Ossobuco alla milanese",
+     "native": "Ossobuco alla milanese",
+     "roman": null,
+     "tier": "extended",
+     "category": "braise",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      3,
+      6
+     ]
+    },
+    {
+     "id": "focaccia",
+     "name": "Focaccia",
+     "native": "Focaccia genovese",
+     "roman": null,
+     "tier": "extended",
+     "category": "bread",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      4,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "polenta",
+     "name": "Polenta",
+     "native": "Polenta",
+     "roman": null,
+     "tier": "extended",
+     "category": "side",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "minestrone",
+     "name": "Minestrone",
+     "native": "Minestrone di verdure",
+     "roman": null,
+     "tier": "extended",
+     "category": "soup",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      3,
+      4,
+      7
+     ]
+    },
+    {
+     "id": "ribollita",
+     "name": "Ribollita",
+     "native": "Ribollita",
+     "roman": null,
+     "tier": "extended",
+     "category": "soup",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "cotoletta_alla_milanese",
+     "name": "Cotoletta alla milanese",
+     "native": "Cotoletta alla milanese",
+     "roman": null,
+     "tier": "extended",
+     "category": "fried",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      3,
+      6
+     ]
+    },
+    {
+     "id": "vitello_tonnato",
+     "name": "Vitello tonnato",
+     "native": "Vitello tonnato",
+     "roman": null,
+     "tier": "extended",
+     "category": "other",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      3,
+      6
+     ]
+    },
+    {
+     "id": "bistecca_alla_fiorentina",
+     "name": "Bistecca alla fiorentina",
+     "native": "Bistecca alla fiorentina",
+     "roman": null,
+     "tier": "extended",
+     "category": "grill",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      4,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "cannoli",
+     "name": "Cannoli",
+     "native": "Cannoli siciliani",
+     "roman": null,
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "pasta_alla_norma",
+     "name": "Pasta alla Norma",
+     "native": "Pasta alla Norma",
+     "roman": null,
+     "tier": "extended",
+     "category": "noodle",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      6
+     ]
+    },
+    {
+     "id": "caponata",
+     "name": "Caponata",
+     "native": "Caponata",
+     "roman": null,
+     "tier": "extended",
+     "category": "side",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      6,
+      9
+     ]
+    },
+    {
+     "id": "cassata",
+     "name": "Cassata siciliana",
+     "native": "Cassata siciliana",
+     "roman": null,
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      6,
+      7
+     ]
+    },
+    {
+     "id": "bagna_cauda",
+     "name": "Bagna cauda",
+     "native": "Bagna càuda",
+     "roman": null,
+     "tier": "extended",
+     "category": "other",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      4,
+      6
+     ]
+    },
+    {
+     "id": "agnolotti_del_plin",
+     "name": "Agnolotti del plin",
+     "native": "Agnolotti del plin",
+     "roman": null,
+     "tier": "extended",
+     "category": "dumpling",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      4,
+      6
+     ]
+    },
+    {
+     "id": "sarde_in_saor",
+     "name": "Sarde in saor",
+     "native": "Sarde in saor",
+     "roman": null,
+     "tier": "extended",
+     "category": "other",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      4,
+      6
+     ]
+    },
+    {
+     "id": "baccala_alla_vicentina",
+     "name": "Baccalà alla vicentina",
+     "native": "Baccalà alla vicentina",
+     "roman": null,
+     "tier": "extended",
+     "category": "braise",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      5,
+      6
+     ]
+    }
+   ],
+   "pantry": [
+    {
+     "id": "olive_oil",
+     "name": "Extra virgin olive oil",
+     "native": "Olio extravergine d'oliva",
+     "type": "other",
+     "src": [
+      1,
+      2,
+      7,
+      8,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "tomato",
+     "name": "Tomato (fresh and canned)",
+     "native": "Pomodoro",
+     "type": "produce",
+     "src": [
+      1,
+      7,
+      8,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "passata",
+     "name": "Passata",
+     "native": "Passata di pomodoro",
+     "type": "sauce",
+     "src": [
+      1,
+      2,
+      9
+     ]
+    },
+    {
+     "id": "garlic",
+     "name": "Garlic",
+     "native": "Aglio",
+     "type": "aromatic",
+     "src": [
+      4,
+      7,
+      8,
+      10
+     ]
+    },
+    {
+     "id": "onion",
+     "name": "Onion",
+     "native": "Cipolla",
+     "type": "aromatic",
+     "src": [
+      4,
+      8
+     ]
+    },
+    {
+     "id": "basil",
+     "name": "Basil",
+     "native": "Basilico",
+     "type": "aromatic",
+     "src": [
+      1,
+      4,
+      7,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "oregano",
+     "name": "Oregano",
+     "native": "Origano",
+     "type": "aromatic",
+     "src": [
+      8,
+      10
+     ]
+    },
+    {
+     "id": "peperoncino",
+     "name": "Peperoncino",
+     "native": "Peperoncino",
+     "type": "spice",
+     "src": [
+      8,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "parmigiano",
+     "name": "Parmigiano Reggiano",
+     "native": "Parmigiano Reggiano",
+     "type": "dairy",
+     "src": [
+      1,
+      4,
+      7,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "pecorino",
+     "name": "Pecorino",
+     "native": "Pecorino",
+     "type": "dairy",
+     "src": [
+      4,
+      7
+     ]
+    },
+    {
+     "id": "mozzarella",
+     "name": "Mozzarella",
+     "native": "Mozzarella",
+     "type": "dairy",
+     "src": [
+      1,
+      4,
+      7
+     ]
+    },
+    {
+     "id": "ricotta",
+     "name": "Ricotta",
+     "native": "Ricotta",
+     "type": "dairy",
+     "src": [
+      1,
+      2,
+      7
+     ]
+    },
+    {
+     "id": "mascarpone",
+     "name": "Mascarpone",
+     "native": "Mascarpone",
+     "type": "dairy",
+     "src": [
+      2,
+      4,
+      9
+     ]
+    },
+    {
+     "id": "gorgonzola",
+     "name": "Gorgonzola",
+     "native": "Gorgonzola",
+     "type": "dairy",
+     "src": [
+      1,
+      4
+     ]
+    },
+    {
+     "id": "butter",
+     "name": "Butter",
+     "native": "Burro",
+     "type": "dairy",
+     "src": [
+      4,
+      7,
+      9
+     ]
+    },
+    {
+     "id": "prosciutto",
+     "name": "Prosciutto",
+     "native": "Prosciutto di Parma",
+     "type": "protein",
+     "src": [
+      4,
+      5,
+      7
+     ]
+    },
+    {
+     "id": "salami",
+     "name": "Salami",
+     "native": "Salame",
+     "type": "protein",
+     "src": [
+      4,
+      7,
+      9
+     ]
+    },
+    {
+     "id": "sausage",
+     "name": "Pork sausage",
+     "native": "Salsiccia",
+     "type": "protein",
+     "src": [
+      2,
+      4,
+      9
+     ]
+    },
+    {
+     "id": "beef",
+     "name": "Beef",
+     "native": "Manzo",
+     "type": "protein",
+     "src": [
+      4,
+      7
+     ]
+    },
+    {
+     "id": "pork",
+     "name": "Pork",
+     "native": "Maiale",
+     "type": "protein",
+     "src": [
+      4,
+      7
+     ]
+    },
+    {
+     "id": "anchovy",
+     "name": "Anchovy",
+     "native": "Acciughe",
+     "type": "protein",
+     "src": [
+      2,
+      7,
+      8,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "dried_pasta",
+     "name": "Dried pasta",
+     "native": "Pasta secca",
+     "type": "grain",
+     "src": [
+      2,
+      7,
+      8,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "risotto_rice",
+     "name": "Risotto rice (Arborio, Carnaroli)",
+     "native": "Riso Carnaroli",
+     "type": "grain",
+     "src": [
+      4,
+      8,
+      9
+     ]
+    },
+    {
+     "id": "cornmeal",
+     "name": "Polenta cornmeal",
+     "native": "Farina di mais",
+     "type": "grain",
+     "src": [
+      2,
+      4,
+      8
+     ]
+    },
+    {
+     "id": "wheat_flour",
+     "name": "Wheat flour",
+     "native": "Farina",
+     "type": "grain",
+     "src": [
+      2,
+      4,
+      8
+     ]
+    },
+    {
+     "id": "semolina",
+     "name": "Durum wheat semolina",
+     "native": "Semola di grano duro",
+     "type": "grain",
+     "src": [
+      2,
+      7
+     ]
+    },
+    {
+     "id": "bread",
+     "name": "Bread",
+     "native": "Pane",
+     "type": "grain",
+     "src": [
+      1,
+      2,
+      7
+     ]
+    },
+    {
+     "id": "caper",
+     "name": "Caper",
+     "native": "Capperi",
+     "type": "produce",
+     "src": [
+      2,
+      7,
+      8,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "olive",
+     "name": "Olive",
+     "native": "Olive",
+     "type": "produce",
+     "src": [
+      1,
+      2,
+      8,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "dried_porcini",
+     "name": "Dried porcini",
+     "native": "Porcini secchi",
+     "type": "produce",
+     "src": [
+      2,
+      8,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "chickpea",
+     "name": "Chickpea",
+     "native": "Ceci",
+     "type": "produce",
+     "src": [
+      2,
+      7,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "artichoke",
+     "name": "Artichoke",
+     "native": "Carciofo",
+     "type": "produce",
+     "src": [
+      5,
+      9
+     ]
+    },
+    {
+     "id": "truffle",
+     "name": "Truffle",
+     "native": "Tartufo",
+     "type": "produce",
+     "src": [
+      4,
+      5,
+      9
+     ]
+    },
+    {
+     "id": "balsamic_vinegar",
+     "name": "Balsamic vinegar",
+     "native": "Aceto balsamico",
+     "type": "sauce",
+     "src": [
+      1,
+      7,
+      9
+     ]
+    },
+    {
+     "id": "wine_vinegar",
+     "name": "Wine vinegar",
+     "native": "Aceto di vino",
+     "type": "sauce",
+     "src": [
+      8,
+      10
+     ]
+    },
+    {
+     "id": "coffee",
+     "name": "Coffee",
+     "native": "Caffè",
+     "type": "other",
+     "src": [
+      4,
+      5
+     ]
+    }
+   ],
+   "sources": [
+    "https://www.insightvacations.com/blog/traditional-italian-food/",
+    "https://www.sbs.com.au/food/article/key-ingredients-italian/vrcxhlj75",
+    "https://www.sbs.com.au/food/article/2020/01/07/shop-italian-pack-your-pantry-these-eight-essentials",
+    "https://www.finedininglovers.com/article/30-dishes-every-italian-should-know",
+    "https://chefspencil.com/top-25-most-popular-italian-foods-dishes/",
+    "https://www.nationalgeographic.com/travel/destinations/europe/italy/things-to-eat-best-food-regional-dishes.html",
+    "https://visititaly.eu/food-and-flavours/most-famous-italian-recipes",
+    "https://en.wikipedia.org/wiki/Italian_cuisine",
+    "https://madtasting.com/italian-cuisine/how-the-italian-pantry-is-organized-the-twenty-staples-that-cook-everything/",
+    "https://www.marksandspencer.com/food/content/essential-italian-ingredients",
+    "https://curiousappetitetravel.squarespace.com/travel-tips/2018/4/5/must-have-pantry-essentials-for-italian-cooking"
+   ],
+   "matches": {
+    "spaghetti_marinara": null,
+    "carbonara": "carbonara",
+    "shrimp_scampi": null,
+    "risotto": "risotto"
+   },
+   "notes": [
+    "Uncertain: spaghetti_marinara is mapped to null. Spaghetti al pomodoro (finedininglovers, insightvacations) is the closest Italian classic, but alla marinara in Italy is a tomato, garlic and oregano sauce with an Italian-American identity, so it was not treated as the same dish. A reviewer may prefer to add Spaghetti al pomodoro and map to it.",
+    "Uncertain: shrimp_scampi is mapped to null; it is an Italian-American dish and not on any Italian source list.",
+    "Uncertain: risotto is one generic entry (covering risotto ai funghi); risotto alla milanese (insightvacations, finedininglovers, visititaly) is folded into it rather than listed separately.",
+    "Uncertain: category noodle is used for pasta dishes and bread for pizza and focaccia.",
+    "Uncertain: espresso is core because it defines Italian daily eating, though dish-list sources rarely rank it.",
+    "Candidate: panna cotta, pastiera, porchetta, saltimbocca, tortellini, orecchiette, frittata, pasta e fagioli, spaghetti alla puttanesca and limoncello were left out (single source or space).",
+    "Candidate: guanciale (an existing game id) and egg are staples for carbonara and amatriciana but no opened pantry page named them; only a search summary did. Parsley and rosemary had a single source.",
+    "Scope: Malta and San Marino are in the territory; no Maltese dishes (pastizzi, ftira) were included."
+   ]
+  },
+  "greek": {
+   "dishes": [
+    {
+     "id": "moussaka",
+     "name": "Moussaka",
+     "native": "Μουσακάς",
+     "roman": "mousakas",
+     "tier": "core",
+     "category": "other",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      3,
+      6
+     ]
+    },
+    {
+     "id": "souvlaki",
+     "name": "Souvlaki",
+     "native": "Σουβλάκι",
+     "roman": "souvlaki",
+     "tier": "core",
+     "category": "grill",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      3,
+      6
+     ]
+    },
+    {
+     "id": "horiatiki",
+     "name": "Greek salad (horiatiki)",
+     "native": "Χωριάτικη σαλάτα",
+     "roman": "choriatiki salata",
+     "tier": "core",
+     "category": "salad",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "spanakopita",
+     "name": "Spanakopita",
+     "native": "Σπανακόπιτα",
+     "roman": "spanakopita",
+     "tier": "core",
+     "category": "snack",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      3,
+      6
+     ]
+    },
+    {
+     "id": "tzatziki",
+     "name": "Tzatziki",
+     "native": "Τζατζίκι",
+     "roman": "tzatziki",
+     "tier": "core",
+     "category": "side",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      3,
+      6
+     ]
+    },
+    {
+     "id": "gyros",
+     "name": "Gyros",
+     "native": "Γύρος",
+     "roman": "gyros",
+     "tier": "extended",
+     "category": "street",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      3
+     ]
+    },
+    {
+     "id": "dolmades_greek",
+     "name": "Dolmades",
+     "native": "Ντολμάδες",
+     "roman": "ntolmades",
+     "tier": "extended",
+     "category": "other",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      3,
+      6
+     ]
+    },
+    {
+     "id": "loukoumades",
+     "name": "Loukoumades",
+     "native": "Λουκουμάδες",
+     "roman": "loukoumades",
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "pastitsio",
+     "name": "Pastitsio",
+     "native": "Παστίτσιο",
+     "roman": "pastitsio",
+     "tier": "extended",
+     "category": "noodle",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      3
+     ]
+    },
+    {
+     "id": "greek_coffee",
+     "name": "Greek coffee",
+     "native": "Ελληνικός καφές",
+     "roman": "ellinikos kafes",
+     "tier": "extended",
+     "category": "drink",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      3
+     ]
+    },
+    {
+     "id": "kleftiko",
+     "name": "Kleftiko",
+     "native": "Κλέφτικο",
+     "roman": "kleftiko",
+     "tier": "extended",
+     "category": "braise",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "galaktoboureko",
+     "name": "Galaktoboureko",
+     "native": "Γαλακτομπούρεκο",
+     "roman": "galaktoboureko",
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      0,
+      3
+     ]
+    }
+   ],
+   "pantry": [
+    {
+     "id": "olive_oil",
+     "name": "Olive oil",
+     "native": "Ελαιόλαδο",
+     "type": "other",
+     "src": [
+      1,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "id": "oregano",
+     "name": "Greek oregano (rigani)",
+     "native": "Ρίγανη",
+     "type": "aromatic",
+     "src": [
+      1,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "lemon",
+     "name": "Lemon",
+     "native": "Λεμόνι",
+     "type": "produce",
+     "src": [
+      1,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "id": "tomato",
+     "name": "Tomato",
+     "native": "Ντομάτα",
+     "type": "produce",
+     "src": [
+      1,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "id": "olive",
+     "name": "Kalamata olive",
+     "native": "Ελιές",
+     "type": "produce",
+     "src": [
+      1,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "feta",
+     "name": "Feta",
+     "native": "Φέτα",
+     "type": "dairy",
+     "src": [
+      1,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "id": "kasseri",
+     "name": "Kasseri",
+     "native": "Κασέρι",
+     "type": "dairy",
+     "src": [
+      1,
+      3,
+      6
+     ]
+    },
+    {
+     "id": "kefalotyri",
+     "name": "Kefalotyri",
+     "native": "Κεφαλοτύρι",
+     "type": "dairy",
+     "src": [
+      1,
+      3,
+      6
+     ]
+    },
+    {
+     "id": "yogurt",
+     "name": "Greek yogurt",
+     "native": "Γιαούρτι",
+     "type": "dairy",
+     "src": [
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "id": "filo",
+     "name": "Filo pastry",
+     "native": "Φύλλο",
+     "type": "grain",
+     "src": [
+      1,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "id": "orzo",
+     "name": "Orzo (kritharaki)",
+     "native": "Κριθαράκι",
+     "type": "grain",
+     "src": [
+      0,
+      5
+     ]
+    },
+    {
+     "id": "giant_bean",
+     "name": "Giant beans (gigantes)",
+     "native": "Γίγαντες",
+     "type": "produce",
+     "src": [
+      3,
+      5
+     ]
+    },
+    {
+     "id": "honey",
+     "name": "Honey",
+     "native": "Μέλι",
+     "type": "sweetener",
+     "src": [
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "id": "mastic",
+     "name": "Mastic",
+     "native": "Μαστίχα",
+     "type": "spice",
+     "src": [
+      1,
+      3,
+      5
+     ]
+    },
+    {
+     "id": "sesame_seed",
+     "name": "Sesame seed",
+     "native": "Σουσάμι",
+     "type": "spice",
+     "src": [
+      3,
+      5
+     ]
+    },
+    {
+     "id": "dill",
+     "name": "Dill",
+     "native": "Άνηθος",
+     "type": "aromatic",
+     "src": [
+      3,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "mint",
+     "name": "Mint",
+     "native": "Δυόσμος",
+     "type": "aromatic",
+     "src": [
+      3,
+      6
+     ]
+    },
+    {
+     "id": "parsley",
+     "name": "Parsley",
+     "native": "Μαϊντανός",
+     "type": "aromatic",
+     "src": [
+      3,
+      6
+     ]
+    },
+    {
+     "id": "ouzo",
+     "name": "Ouzo",
+     "native": "Ούζο",
+     "type": "other",
+     "src": [
+      3,
+      5
+     ]
+    }
+   ],
+   "sources": [
+    "https://www.roughguides.com/articles/best-food-in-greece/",
+    "https://www.sbs.com.au/food/article/key-ingredients-greek/e30su7dhp",
+    "https://www.intrepidtravel.com/ie/greece/things-to-eat-greece",
+    "https://en.wikipedia.org/wiki/Greek_cuisine",
+    "https://www.greatbritishchefs.com/features/essential-greek-cooking-ingredients",
+    "https://www.chowhound.com/2333235/greek-staples-deserve-permanent-spot-in-your-kitchen-cabinet/",
+    "https://www.sbs.com.au/food/article/the-lowdown-greek-cuisine/qbd5qpujr"
+   ],
+   "matches": {},
+   "notes": [
+    "Id: dolmades_greek is suffixed because dolma's home id belongs to Turkish; baklava (roughguides, Wikipedia) was left off for the same reason and because it would need baklava_greek.",
+    "Uncertain: kleftiko is legendary (slow parchment-sealed lamb, festive); it could be rare.",
+    "Uncertain: Greek coffee is supported by Wikipedia and a passing mention in roughguides; frappé is the alternative drink.",
+    "Candidate: stifado, fasolada, gemista, keftedes, avgolemono, dakos and giouvetsi had two sources and were close.",
+    "Scope: Cyprus is in the territory; halloumi and Cypriot dishes such as souvla were not added.",
+    "Candidate: garlic, eggplant, lamb, cucumber and horta had only one opened pantry source."
+   ]
+  }
+ }
+}

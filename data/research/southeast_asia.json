@@ -1,0 +1,2932 @@
+{
+ "region": "southeast_asia",
+ "cuisines": {
+  "vietnamese": {
+   "dishes": [
+    {
+     "id": "pho",
+     "name": "Pho",
+     "native": "Phở",
+     "roman": null,
+     "tier": "core",
+     "category": "soup",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      5
+     ]
+    },
+    {
+     "id": "banh_mi",
+     "name": "Banh mi",
+     "native": "Bánh mì",
+     "roman": null,
+     "tier": "core",
+     "category": "bread",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      5
+     ]
+    },
+    {
+     "id": "bun_cha",
+     "name": "Bún chả",
+     "native": "Bún chả",
+     "roman": null,
+     "tier": "core",
+     "category": "grill",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      5
+     ]
+    },
+    {
+     "id": "goi_cuon",
+     "name": "Goi cuon (fresh spring rolls)",
+     "native": "Gỏi cuốn",
+     "roman": null,
+     "tier": "core",
+     "category": "snack",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      5
+     ]
+    },
+    {
+     "id": "com_tam",
+     "name": "Com tam (broken rice)",
+     "native": "Cơm tấm",
+     "roman": null,
+     "tier": "core",
+     "category": "rice",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "bun_bo_hue",
+     "name": "Bun bo Hue",
+     "native": "Bún bò Huế",
+     "roman": null,
+     "tier": "core",
+     "category": "noodle",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      5
+     ]
+    },
+    {
+     "id": "banh_xeo",
+     "name": "Banh xeo",
+     "native": "Bánh xèo",
+     "roman": null,
+     "tier": "core",
+     "category": "street",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      5
+     ]
+    },
+    {
+     "id": "cha_gio",
+     "name": "Cha gio (fried spring rolls)",
+     "native": "Chả giò / Nem rán",
+     "roman": null,
+     "tier": "extended",
+     "category": "fried",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "che",
+     "name": "Che",
+     "native": "Chè",
+     "roman": null,
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      5
+     ]
+    },
+    {
+     "id": "ca_kho_to",
+     "name": "Ca kho to (caramelized clay pot fish)",
+     "native": "Cá kho tộ",
+     "roman": null,
+     "tier": "extended",
+     "category": "braise",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      1,
+      4,
+      6
+     ]
+    },
+    {
+     "id": "bo_luc_lac",
+     "name": "Bò lúc lắc",
+     "native": "Bò lúc lắc",
+     "roman": null,
+     "tier": "extended",
+     "category": "other",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "banh_cuon",
+     "name": "Banh cuon",
+     "native": "Bánh cuốn",
+     "roman": null,
+     "tier": "extended",
+     "category": "dumpling",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      5
+     ]
+    },
+    {
+     "id": "cao_lau",
+     "name": "Cao lau",
+     "native": "Cao lầu",
+     "roman": null,
+     "tier": "extended",
+     "category": "noodle",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      5
+     ]
+    },
+    {
+     "id": "ca_phe_trung",
+     "name": "Egg coffee",
+     "native": "Cà phê trứng",
+     "roman": null,
+     "tier": "extended",
+     "category": "drink",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      2,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "cha_ca_la_vong",
+     "name": "Cha ca La Vong",
+     "native": "Chả cá Lã Vọng",
+     "roman": null,
+     "tier": "extended",
+     "category": "fried",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      3,
+      5
+     ]
+    },
+    {
+     "id": "banh_chung",
+     "name": "Banh chung",
+     "native": "Bánh chưng",
+     "roman": null,
+     "tier": "extended",
+     "category": "other",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      1,
+      4
+     ]
+    }
+   ],
+   "pantry": [
+    {
+     "id": "fish_sauce",
+     "name": "Fish sauce",
+     "native": "nước mắm",
+     "type": "sauce",
+     "src": [
+      4,
+      7,
+      8,
+      9
+     ]
+    },
+    {
+     "id": "mam_tom",
+     "name": "Fermented shrimp paste (mam tom)",
+     "native": "mắm tôm",
+     "type": "sauce",
+     "src": [
+      4,
+      8,
+      9
+     ]
+    },
+    {
+     "id": "hoisin_sauce",
+     "name": "Hoisin sauce",
+     "native": "tương đen",
+     "type": "sauce",
+     "src": [
+      4,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "soy_sauce",
+     "name": "Soy sauce",
+     "native": "xì dầu",
+     "type": "sauce",
+     "src": [
+      4,
+      8,
+      9
+     ]
+    },
+    {
+     "id": "oyster_sauce",
+     "name": "Oyster sauce",
+     "native": "dầu hào",
+     "type": "sauce",
+     "src": [
+      8,
+      9
+     ]
+    },
+    {
+     "id": "nuoc_mau",
+     "name": "Caramel sauce",
+     "native": "nước màu",
+     "type": "sauce",
+     "src": [
+      4,
+      11
+     ]
+    },
+    {
+     "id": "tamarind",
+     "name": "Tamarind",
+     "native": "me",
+     "type": "produce",
+     "src": [
+      4,
+      8,
+      9
+     ]
+    },
+    {
+     "id": "rice_paper",
+     "name": "Rice paper",
+     "native": "bánh tráng",
+     "type": "grain",
+     "src": [
+      4,
+      7,
+      9
+     ]
+    },
+    {
+     "id": "rice_noodles",
+     "name": "Rice noodles (bun vermicelli, pho noodles)",
+     "native": "bún / bánh phở",
+     "type": "grain",
+     "src": [
+      4,
+      7,
+      9
+     ]
+    },
+    {
+     "id": "baguette",
+     "name": "Baguette",
+     "native": "bánh mì",
+     "type": "grain",
+     "src": [
+      4,
+      11
+     ]
+    },
+    {
+     "id": "cinnamon",
+     "name": "Cinnamon (Saigon cassia)",
+     "native": "quế",
+     "type": "spice",
+     "src": [
+      4,
+      7
+     ]
+    },
+    {
+     "id": "lemongrass",
+     "name": "Lemongrass",
+     "native": "sả",
+     "type": "aromatic",
+     "src": [
+      4,
+      10,
+      11
+     ]
+    },
+    {
+     "id": "birds_eye_chili",
+     "name": "Bird's eye chili",
+     "native": "ớt hiểm",
+     "type": "spice",
+     "src": [
+      4,
+      9
+     ]
+    },
+    {
+     "id": "garlic",
+     "name": "Garlic",
+     "native": "tỏi",
+     "type": "aromatic",
+     "src": [
+      4,
+      9
+     ]
+    },
+    {
+     "id": "rau_thom",
+     "name": "Vietnamese herb plate",
+     "native": "rau thơm",
+     "type": "aromatic",
+     "src": [
+      4,
+      7,
+      10
+     ]
+    },
+    {
+     "id": "cilantro",
+     "name": "Cilantro",
+     "native": "ngò rí",
+     "type": "aromatic",
+     "src": [
+      4,
+      10,
+      11
+     ]
+    },
+    {
+     "id": "rau_ram",
+     "name": "Vietnamese coriander",
+     "native": "rau răm",
+     "type": "aromatic",
+     "src": [
+      4,
+      7,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "perilla",
+     "name": "Perilla",
+     "native": "tía tô",
+     "type": "aromatic",
+     "src": [
+      4,
+      7,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "culantro",
+     "name": "Culantro (sawtooth coriander)",
+     "native": "ngò gai",
+     "type": "aromatic",
+     "src": [
+      4,
+      7,
+      10
+     ]
+    },
+    {
+     "id": "thai_basil",
+     "name": "Thai basil",
+     "native": "húng quế",
+     "type": "aromatic",
+     "src": [
+      4,
+      7,
+      10
+     ]
+    },
+    {
+     "id": "garlic_chives",
+     "name": "Garlic chives",
+     "native": "hẹ",
+     "type": "aromatic",
+     "src": [
+      4,
+      7,
+      10
+     ]
+    },
+    {
+     "id": "bean_sprout",
+     "name": "Bean sprouts",
+     "native": "giá đỗ",
+     "type": "produce",
+     "src": [
+      4,
+      10,
+      11
+     ]
+    },
+    {
+     "id": "water_spinach",
+     "name": "Water spinach",
+     "native": "rau muống",
+     "type": "produce",
+     "src": [
+      4,
+      7,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "banana_blossom",
+     "name": "Banana blossom",
+     "native": "hoa chuối",
+     "type": "produce",
+     "src": [
+      4,
+      7,
+      9
+     ]
+    },
+    {
+     "id": "coconut_water",
+     "name": "Coconut water",
+     "native": "nước dừa",
+     "type": "other",
+     "src": [
+      4,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "tofu",
+     "name": "Tofu",
+     "native": "đậu phụ",
+     "type": "protein",
+     "src": [
+      4,
+      7,
+      11
+     ]
+    },
+    {
+     "id": "pork",
+     "name": "Pork",
+     "native": "thịt heo",
+     "type": "protein",
+     "src": [
+      4,
+      11
+     ]
+    }
+   ],
+   "sources": [
+    "https://vietnam.travel/things-to-do/21-must-try-vietnamese-dishes",
+    "https://www.hungryhuy.com/vietnamese-food-guide/",
+    "https://roughguides.com/articles/best-vietnamese-food",
+    "https://www.tastingtable.com/1998626/vietnamese-dishes-to-try/",
+    "https://en.wikipedia.org/wiki/Vietnamese_cuisine",
+    "https://vietnamnet.vn/en/cnn-lists-40-delicious-vietnamese-foods-E207018.html",
+    "https://vietnamtravel.com/vietnamese-food-50-delicious-dishes-you-need-to-try",
+    "https://www.sbs.com.au/food/article/key-ingredients-vietnamese/uxfhes9m1",
+    "https://vickypham.com/blog/top-10-must-have-pantry-items-vietnamese-cooking/",
+    "https://www.tastingtable.com/1697346/best-ingredients-vietnamese-grocery-store",
+    "https://www.cooksmarts.com/articles/pantry-staples-of-vietnamese-food/",
+    "https://www.sbs.com.au/food/article/the-lowdown-vietnamese-cuisine/czqu2am6p"
+   ],
+   "matches": {
+    "bun_cha": "bun_cha",
+    "bo_luc_lac": "bo_luc_lac"
+   },
+   "notes": [
+    "Uncertain: rice_paper and baguette are listed as grain; nuoc_mau reuses the existing caramel sauce id.",
+    "Id: mam_tom (wet fermented shrimp paste) is kept separate from the existing terasi id (dried shrimp paste block), since the products differ. A reviewer may prefer to merge them.",
+    "Uncertain: rau_thom (the herb plate) overlaps with the single herbs listed beside it (cilantro, perilla, rau_ram, thai_basil). Kept because the game already uses rau_thom.",
+    "Uncertain: bo_luc_lac is rated rare and extended; it is famous abroad but secondary to pho and banh mi at home. Category other because it is a wok sear, not grill or fried.",
+    "Uncertain: che is rated common even though that puts commons at 9 instead of 8; it is a ubiquitous dessert.",
+    "Uncertain: banh_cuon is placed in dumpling as the closest category (a steamed filled rice sheet).",
+    "Candidate: star anise (only one publisher read, SBS), mint, shallot, lime, galangal, turmeric, peanuts and jasmine rice lacked a second publisher among pages read.",
+    "Candidate: mi_quang, bun_rieu, nom_hoa_chuoi, bun_thit_nuong, xoi, bo_kho and canh_chua all had support but did not fit 16."
+   ]
+  },
+  "thai": {
+   "dishes": [
+    {
+     "id": "pad_thai",
+     "name": "Pad thai",
+     "native": "ผัดไทย",
+     "roman": "phat thai",
+     "tier": "core",
+     "category": "noodle",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "tom_yum_goong",
+     "name": "Tom yum goong",
+     "native": "ต้มยำกุ้ง",
+     "roman": "tom yam kung",
+     "tier": "core",
+     "category": "soup",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "gaeng_keow_wan",
+     "name": "Green curry",
+     "native": "แกงเขียวหวาน",
+     "roman": "kaeng khiao wan",
+     "tier": "core",
+     "category": "stew",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "gaeng_phet",
+     "name": "Gaeng phet (red curry)",
+     "native": "แกงเผ็ด",
+     "roman": "kaeng phet",
+     "tier": "core",
+     "category": "stew",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "pad_kra_pao",
+     "name": "Pad kra pao",
+     "native": "ผัดกะเพรา",
+     "roman": "phat kaphrao",
+     "tier": "core",
+     "category": "other",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "tom_kha_gai",
+     "name": "Tom kha gai",
+     "native": "ต้มข่าไก่",
+     "roman": "tom kha kai",
+     "tier": "core",
+     "category": "soup",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      4
+     ]
+    },
+    {
+     "id": "gaeng_massaman",
+     "name": "Massaman curry",
+     "native": "แกงมัสมั่น",
+     "roman": "kaeng matsaman",
+     "tier": "core",
+     "category": "stew",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      2,
+      3,
+      5
+     ]
+    },
+    {
+     "id": "khao_soi",
+     "name": "Khao soi",
+     "native": "ข้าวซอย",
+     "roman": "khao soi",
+     "tier": "core",
+     "category": "noodle",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      1,
+      2,
+      5
+     ]
+    },
+    {
+     "id": "khao_niao_mamuang",
+     "name": "Mango sticky rice",
+     "native": "ข้าวเหนียวมะม่วง",
+     "roman": "khao niao mamuang",
+     "tier": "core",
+     "category": "dessert",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "gaeng_panang",
+     "name": "Panang curry",
+     "native": "แกงพะแนง",
+     "roman": "kaeng phanaeng",
+     "tier": "extended",
+     "category": "stew",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "pad_see_ew",
+     "name": "Pad see ew",
+     "native": "ผัดซีอิ๊ว",
+     "roman": "phat si-io",
+     "tier": "extended",
+     "category": "noodle",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      2,
+      5
+     ]
+    },
+    {
+     "id": "cha_yen",
+     "name": "Thai iced tea",
+     "native": "ชาเย็น",
+     "roman": "cha yen",
+     "tier": "extended",
+     "category": "drink",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      2,
+      6
+     ]
+    },
+    {
+     "id": "khao_man_gai",
+     "name": "Khao man gai",
+     "native": "ข้าวมันไก่",
+     "roman": "khao man kai",
+     "tier": "extended",
+     "category": "rice",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "kai_jeow",
+     "name": "Kai jeow (Thai omelette)",
+     "native": "ไข่เจียว",
+     "roman": "khai chiao",
+     "tier": "extended",
+     "category": "fried",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      1,
+      2,
+      5
+     ]
+    },
+    {
+     "id": "tod_mun_pla",
+     "name": "Tod mun pla (fish cakes)",
+     "native": "ทอดมันปลา",
+     "roman": "thot man pla",
+     "tier": "extended",
+     "category": "fried",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "khao_pad",
+     "name": "Khao pad (Thai fried rice)",
+     "native": "ข้าวผัด",
+     "roman": "khao phat",
+     "tier": "extended",
+     "category": "rice",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      1,
+      2,
+      5
+     ]
+    },
+    {
+     "id": "khanom_krok",
+     "name": "Khanom krok",
+     "native": "ขนมครก",
+     "roman": "khanom khrok",
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      4
+     ]
+    },
+    {
+     "id": "gai_pad_med_mamuang",
+     "name": "Cashew chicken",
+     "native": "ไก่ผัดเม็ดมะม่วงหิมพานต์",
+     "roman": "kai phat met mamuang himmaphan",
+     "tier": "extended",
+     "category": "other",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": "yam_nua",
+     "name": "Yam nua (beef salad)",
+     "native": "ยำเนื้อ",
+     "roman": "yam nuea",
+     "tier": "extended",
+     "category": "salad",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": "yam_som_o",
+     "name": "Pomelo salad",
+     "native": "ยำส้มโอ",
+     "roman": "yam som-o",
+     "tier": "extended",
+     "category": "salad",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      2,
+      4
+     ]
+    },
+    {
+     "id": "kaeng_tai_pla",
+     "name": "Kaeng tai pla",
+     "native": "แกงไตปลา",
+     "roman": "kaeng tai pla",
+     "tier": "extended",
+     "category": "stew",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      2,
+      4
+     ]
+    },
+    {
+     "id": "kaeng_pa",
+     "name": "Jungle curry",
+     "native": "แกงป่า",
+     "roman": "kaeng pa",
+     "tier": "extended",
+     "category": "stew",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      2,
+      4
+     ]
+    }
+   ],
+   "pantry": [
+    {
+     "id": "fish_sauce",
+     "name": "Fish sauce",
+     "native": "น้ำปลา",
+     "type": "sauce",
+     "src": [
+      2,
+      7,
+      8,
+      9,
+      10,
+      11
+     ]
+    },
+    {
+     "id": "terasi",
+     "name": "Shrimp paste (kapi)",
+     "native": "กะปิ",
+     "type": "sauce",
+     "src": [
+      2,
+      8,
+      9,
+      13
+     ]
+    },
+    {
+     "id": "soy_sauce",
+     "name": "Light soy sauce",
+     "native": "ซีอิ๊วขาว",
+     "type": "sauce",
+     "src": [
+      2,
+      7,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "dark_soy",
+     "name": "Dark soy sauce",
+     "native": "ซีอิ๊วดำ",
+     "type": "sauce",
+     "src": [
+      2,
+      7,
+      9
+     ]
+    },
+    {
+     "id": "oyster_sauce",
+     "name": "Oyster sauce",
+     "native": "น้ำมันหอย",
+     "type": "sauce",
+     "src": [
+      2,
+      9,
+      13
+     ]
+    },
+    {
+     "id": "nam_prik_pao",
+     "name": "Roasted chili paste",
+     "native": "น้ำพริกเผา",
+     "type": "sauce",
+     "src": [
+      2,
+      9,
+      11
+     ]
+    },
+    {
+     "id": "red_curry_paste",
+     "name": "Red curry paste",
+     "native": "พริกแกงเผ็ด",
+     "type": "sauce",
+     "src": [
+      2,
+      9,
+      10,
+      13
+     ]
+    },
+    {
+     "id": "green_curry_paste",
+     "name": "Green curry paste",
+     "native": "พริกแกงเขียวหวาน",
+     "type": "sauce",
+     "src": [
+      2,
+      11
+     ]
+    },
+    {
+     "id": "tamarind",
+     "name": "Tamarind",
+     "native": "มะขามเปียก",
+     "type": "produce",
+     "src": [
+      2,
+      9,
+      10,
+      14
+     ]
+    },
+    {
+     "id": "palm_sugar",
+     "name": "Palm sugar",
+     "native": "น้ำตาลปี๊บ",
+     "type": "sweetener",
+     "src": [
+      2,
+      8,
+      9,
+      10,
+      13,
+      14
+     ]
+    },
+    {
+     "id": "coconut_milk",
+     "name": "Coconut milk",
+     "native": "กะทิ",
+     "type": "other",
+     "src": [
+      2,
+      8,
+      9,
+      10,
+      11,
+      14
+     ]
+    },
+    {
+     "id": "lime",
+     "name": "Lime",
+     "native": "มะนาว",
+     "type": "produce",
+     "src": [
+      2,
+      8,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "lemongrass",
+     "name": "Lemongrass",
+     "native": "ตะไคร้",
+     "type": "aromatic",
+     "src": [
+      2,
+      7,
+      8,
+      10,
+      11
+     ]
+    },
+    {
+     "id": "galangal",
+     "name": "Galangal",
+     "native": "ข่า",
+     "type": "aromatic",
+     "src": [
+      2,
+      8,
+      10,
+      14
+     ]
+    },
+    {
+     "id": "makrut_lime",
+     "name": "Makrut lime leaf",
+     "native": "ใบมะกรูด",
+     "type": "aromatic",
+     "src": [
+      2,
+      5,
+      10,
+      11,
+      14
+     ]
+    },
+    {
+     "id": "thai_basil",
+     "name": "Thai basil",
+     "native": "โหระพา",
+     "type": "aromatic",
+     "src": [
+      2,
+      7,
+      8,
+      11,
+      14
+     ]
+    },
+    {
+     "id": "holy_basil",
+     "name": "Holy basil",
+     "native": "กะเพรา",
+     "type": "aromatic",
+     "src": [
+      2,
+      5
+     ]
+    },
+    {
+     "id": "cilantro",
+     "name": "Cilantro (leaves and root)",
+     "native": "ผักชี",
+     "type": "aromatic",
+     "src": [
+      2,
+      5,
+      7
+     ]
+    },
+    {
+     "id": "scallion",
+     "name": "Scallion",
+     "native": "ต้นหอม",
+     "type": "aromatic",
+     "src": [
+      2,
+      7
+     ]
+    },
+    {
+     "id": "garlic",
+     "name": "Garlic",
+     "native": "กระเทียม",
+     "type": "aromatic",
+     "src": [
+      2,
+      10,
+      12
+     ]
+    },
+    {
+     "id": "shallot",
+     "name": "Shallot",
+     "native": "หอมแดง",
+     "type": "aromatic",
+     "src": [
+      2,
+      10
+     ]
+    },
+    {
+     "id": "birds_eye_chili",
+     "name": "Bird's eye chili",
+     "native": "พริกขี้หนู",
+     "type": "spice",
+     "src": [
+      2,
+      8,
+      10,
+      14
+     ]
+    },
+    {
+     "id": "dried_shrimp",
+     "name": "Dried shrimp",
+     "native": "กุ้งแห้ง",
+     "type": "protein",
+     "src": [
+      2,
+      11
+     ]
+    },
+    {
+     "id": "peanut",
+     "name": "Roasted peanuts",
+     "native": "ถั่วลิสงคั่ว",
+     "type": "other",
+     "src": [
+      2,
+      12
+     ]
+    },
+    {
+     "id": "jasmine_rice",
+     "name": "Jasmine rice",
+     "native": "ข้าวหอมมะลิ",
+     "type": "grain",
+     "src": [
+      2,
+      5,
+      8,
+      13,
+      14
+     ]
+    },
+    {
+     "id": "glutinous_rice",
+     "name": "Glutinous rice",
+     "native": "ข้าวเหนียว",
+     "type": "grain",
+     "src": [
+      2,
+      12
+     ]
+    },
+    {
+     "id": "rice_noodles",
+     "name": "Rice noodles",
+     "native": "ก๋วยเตี๋ยว",
+     "type": "grain",
+     "src": [
+      2,
+      7
+     ]
+    },
+    {
+     "id": "glass_noodles",
+     "name": "Glass noodles",
+     "native": "วุ้นเส้น",
+     "type": "grain",
+     "src": [
+      2,
+      11
+     ]
+    },
+    {
+     "id": "eggplant",
+     "name": "Thai eggplant",
+     "native": "มะเขือ",
+     "type": "produce",
+     "src": [
+      2,
+      7
+     ]
+    },
+    {
+     "id": "bean_sprout",
+     "name": "Bean sprouts",
+     "native": "ถั่วงอก",
+     "type": "produce",
+     "src": [
+      2,
+      7
+     ]
+    }
+   ],
+   "sources": [
+    "https://www.nationthailand.com/life/food/40048737",
+    "https://www.gadventures.com/blog/thai-dishes/",
+    "https://en.wikipedia.org/wiki/Thai_cuisine",
+    "https://www.responsibletravel.com/holidays/thailand/travel-guide/top-10-thai-dishes",
+    "https://guide.michelin.com/th/en/article/features/what-thai-chefs-really-want-you-to-eat-michelin-guide-thailand",
+    "https://www.expatica.com/th/about/culture/thai-food-2172846/",
+    "https://guide.michelin.com/th/en/article/features/iconic-dishes-thai-milk-tea-explained",
+    "https://www.cooksmarts.com/articles/essential-pantry-items-thai-cooking/",
+    "https://www.tatlerasia.com/dining/food/essential-thai-ingredients",
+    "https://hungryinthailand.com/essential-thai-pantry-staples/",
+    "https://www.sugarsaltmagic.com/15-essential-thai-ingredients/",
+    "https://sunset.com/food-wine/flavors-of-the-west/well-stocked-thai-pantry",
+    "https://rachelcooksthai.com/category/essential-ingredients/",
+    "https://www.slurrp.com/article/fish-sauce-to-palm-sugar-a-concise-guide-to-essential-thai-ingredients-1684676677358",
+    "https://www.theweek.in/webworld/features/lifestyle/Pantry-essentials-for-a-Thai-kitchen.html"
+   ],
+   "matches": {
+    "gaeng_phet": "gaeng_phet",
+    "gaeng_kari": null
+   },
+   "notes": [
+    "Scope: Isan is mapped to Lao, so som tam, larb, gai yang and nam tok are listed under Lao (som_tam and larb ids live there), not Thai.",
+    "Candidate: gaeng kari (yellow curry, the player's dish) was not named as a signature dish on any page read; Wikipedia mentions only curry powder. The gadventures 'kaeng lueang' is the southern sour curry, a different dish, so the player's gaeng_kari stays off-list.",
+    "Id: khao_man_gai is the Thai adaptation of Hainanese chicken rice; kept under its Thai name, separate from hainanese_chicken_rice (Malaysian and Singaporean) and wenchang_chicken (Hainanese).",
+    "Uncertain: red_curry_paste and green_curry_paste are supported partly by pages that say only 'curry paste'.",
+    "Uncertain: terasi is reused for Thai kapi, since it is the same dried fermented shrimp paste.",
+    "Uncertain: legendary picks (pomelo salad, kaeng tai pla, jungle curry) are deep cuts named by Michelin chefs; khao soi is core but rated rare as a northern regional dish.",
+    "Uncertain: pad kra pao and cashew chicken are stir-fries, filed under other.",
+    "Candidate: boat noodles, hor mok pla, khanom chin nam ngiao, sai ua, miang kham, moo ping and pineapple fried rice had only one source among pages read."
+   ]
+  },
+  "lao": {
+   "dishes": [
+    {
+     "id": "larb",
+     "name": "Larb",
+     "native": "ລາບ",
+     "roman": "laap",
+     "tier": "core",
+     "category": "salad",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "khao_niao",
+     "name": "Sticky rice",
+     "native": "ເຂົ້າໜຽວ",
+     "roman": "khao niao",
+     "tier": "core",
+     "category": "rice",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "som_tam",
+     "name": "Green papaya salad (tam mak hoong, som tam)",
+     "native": "ຕຳໝາກຫຸ່ງ / ส้มตำ",
+     "roman": "tam mak hung / som tam",
+     "tier": "core",
+     "category": "salad",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "khao_piak_sen",
+     "name": "Khao piak sen",
+     "native": "ເຂົ້າປຽກເສັ້ນ",
+     "roman": "khao piak sen",
+     "tier": "extended",
+     "category": "noodle",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      3
+     ]
+    },
+    {
+     "id": "or_lam",
+     "name": "Or lam",
+     "native": "ເອາະຫຼາມ",
+     "roman": "or lam",
+     "tier": "extended",
+     "category": "stew",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      4
+     ]
+    },
+    {
+     "id": "sai_oua",
+     "name": "Sai oua (Lao herb sausage)",
+     "native": "ໄສ້ອົ່ວ",
+     "roman": "sai oua",
+     "tier": "extended",
+     "category": "grill",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      4
+     ]
+    },
+    {
+     "id": "khao_tom",
+     "name": "Khao tom (banana-leaf sticky rice parcel)",
+     "native": "ເຂົ້າຕົ້ມ",
+     "roman": "khao tom",
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      3
+     ]
+    },
+    {
+     "id": "lao_lao",
+     "name": "Lao lao (rice spirit)",
+     "native": "ເຫຼົ້າລາວ",
+     "roman": "lao lao",
+     "tier": "extended",
+     "category": "drink",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      0,
+      4
+     ]
+    }
+   ],
+   "pantry": [
+    {
+     "id": "padaek",
+     "name": "Padaek (fermented fish sauce)",
+     "native": "ປາແດກ",
+     "type": "sauce",
+     "src": [
+      0,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "fish_sauce",
+     "name": "Fish sauce",
+     "native": "ນ້ຳປາ",
+     "type": "sauce",
+     "src": [
+      0,
+      3
+     ]
+    },
+    {
+     "id": "glutinous_rice",
+     "name": "Glutinous rice",
+     "native": "ເຂົ້າໜຽວ",
+     "type": "grain",
+     "src": [
+      0,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "toasted_rice_powder",
+     "name": "Toasted rice powder",
+     "native": "ເຂົ້າຄົ່ວ",
+     "type": "grain",
+     "src": [
+      2,
+      4
+     ]
+    },
+    {
+     "id": "lemongrass",
+     "name": "Lemongrass",
+     "native": "ຫົວສິງໄຄ",
+     "type": "aromatic",
+     "src": [
+      0,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "galangal",
+     "name": "Galangal",
+     "native": "ຂ່າ",
+     "type": "aromatic",
+     "src": [
+      0,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "makrut_lime",
+     "name": "Makrut lime leaf",
+     "native": "ໃບໝາກຂີ້ຫູດ",
+     "type": "aromatic",
+     "src": [
+      0,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "lemon_basil",
+     "name": "Lemon basil",
+     "native": "ຜັກອີ່ຕູ່",
+     "type": "aromatic",
+     "src": [
+      0,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "cilantro",
+     "name": "Cilantro",
+     "native": "ຜັກຫອມປ້ອມ",
+     "type": "aromatic",
+     "src": [
+      0,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "mint",
+     "name": "Mint",
+     "native": "ໃບຫອມລາບ",
+     "type": "aromatic",
+     "src": [
+      0,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "scallion",
+     "name": "Scallion",
+     "native": "ຜັກບົ່ວ",
+     "type": "aromatic",
+     "src": [
+      3,
+      4
+     ]
+    },
+    {
+     "id": "garlic",
+     "name": "Garlic",
+     "native": "ກະທຽມ",
+     "type": "aromatic",
+     "src": [
+      0,
+      4
+     ]
+    },
+    {
+     "id": "shallot",
+     "name": "Shallot",
+     "native": "ບົ່ວແດງ",
+     "type": "aromatic",
+     "src": [
+      0,
+      4
+     ]
+    },
+    {
+     "id": "fresh_chili",
+     "name": "Fresh chili",
+     "native": "ໝາກເຜັດ",
+     "type": "spice",
+     "src": [
+      0,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "lime",
+     "name": "Lime",
+     "native": "ໝາກນາວ",
+     "type": "produce",
+     "src": [
+      0,
+      3
+     ]
+    },
+    {
+     "id": "green_papaya",
+     "name": "Green papaya",
+     "native": "ໝາກຫຸ່ງ",
+     "type": "produce",
+     "src": [
+      0,
+      2
+     ]
+    },
+    {
+     "id": "bamboo_shoot",
+     "name": "Bamboo shoot",
+     "native": "ໜໍ່ໄມ້",
+     "type": "produce",
+     "src": [
+      0,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "water_buffalo",
+     "name": "Water buffalo meat",
+     "native": "ຊີ້ນຄວາຍ",
+     "type": "protein",
+     "src": [
+      3,
+      4
+     ]
+    },
+    {
+     "id": "kaipen",
+     "name": "Kaipen (dried Mekong river weed)",
+     "native": "ໄຄແຜ່ນ",
+     "type": "produce",
+     "src": [
+      0,
+      4
+     ]
+    }
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Lao_cuisine",
+    "https://migrationology.com/best-laos-food",
+    "https://www.sbs.com.au/food/article/key-ingredients-lao/qw6j82j8o",
+    "https://www.sbs.com.au/food/article/about-lao-food/tew8owdqu",
+    "https://www.nationalgeographic.com/travel/article/culinary-guide-laos"
+   ],
+   "matches": {},
+   "notes": [
+    "Scope: the map gives Isan (northeast Thailand) to Lao. Larb and green papaya salad are shared by Laos and Isan and are listed here, so the Thai list leaves them out. Isan-specific dishes such as gai yang (ping gai) and nam tok were candidates but did not fit 8.",
+    "Id: som_tam is used as the shared Lao and Isan id, with the Lao name tam mak hoong; native gives Lao and Thai.",
+    "Id: khao_tom here is the Lao sweet sticky rice parcel, not the Thai rice soup of the same romanization.",
+    "Uncertain: lao_lao (rice spirit) is listed as the drink and rated legendary as a home-distilled spirit; Beerlao is the better-known drink but is a brand.",
+    "Uncertain: no Culture Trip or Fodor's page loaded, so the list rests on Wikipedia, Migrationology, SBS and National Geographic.",
+    "Candidate: jaew (dipping sauce), mok pa, keng no mai, khao poon and khao jee pate had support but did not fit 8; jaew in particular is defining and could replace lao_lao.",
+    "Candidate: dill, Vietnamese mint (phak phaew) and yanang leaf are typical Lao herbs but were found only on SBS pages (one publisher).",
+    "Uncertain: Lao script for dish and pantry names that Wikipedia did not show (or lam, sai oua, khao tom, lao lao, khao khua, scallion, buffalo) was written by the researcher and should be checked."
+   ]
+  },
+  "cambodian": {
+   "dishes": [
+    {
+     "id": "amok_trei",
+     "name": "Fish amok",
+     "native": "អាម៉ុកត្រី",
+     "roman": "amok trei",
+     "tier": "core",
+     "category": "stew",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "num_banh_chok",
+     "name": "Num banh chok (Khmer noodles)",
+     "native": "នំបញ្ចុក",
+     "roman": "num banhchok",
+     "tier": "core",
+     "category": "noodle",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      5
+     ]
+    },
+    {
+     "id": "kuy_teav",
+     "name": "Kuy teav",
+     "native": "គុយទាវ",
+     "roman": "kuyteav",
+     "tier": "core",
+     "category": "soup",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      4
+     ]
+    },
+    {
+     "id": "lok_lak",
+     "name": "Beef lok lak",
+     "native": "ឡុកឡាក់",
+     "roman": "lok lak",
+     "tier": "extended",
+     "category": "other",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      2
+     ]
+    },
+    {
+     "id": "bai_sach_chrouk",
+     "name": "Bai sach chrouk (pork and rice)",
+     "native": "បាយសាច់ជ្រូក",
+     "roman": "bay sach chrouk",
+     "tier": "extended",
+     "category": "rice",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "samlor_machu_kroeung",
+     "name": "Samlor machu kroeung (sour soup)",
+     "native": "សម្លម្ជូរគ្រឿង",
+     "roman": "samlor machu kroeung",
+     "tier": "extended",
+     "category": "soup",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      5
+     ]
+    },
+    {
+     "id": "num_ansom",
+     "name": "Num ansom (banana-leaf sticky rice cake)",
+     "native": "នំអន្សម",
+     "roman": "num ansom",
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      2
+     ]
+    },
+    {
+     "id": "prahok_ktis",
+     "name": "Prahok ktis",
+     "native": "ប្រហុកខ្ទិះ",
+     "roman": "prahok ktis",
+     "tier": "extended",
+     "category": "side",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      5
+     ]
+    }
+   ],
+   "pantry": [
+    {
+     "id": "prahok",
+     "name": "Prahok (fermented fish paste)",
+     "native": "ប្រហុក",
+     "type": "sauce",
+     "src": [
+      2,
+      5
+     ]
+    },
+    {
+     "id": "kroeung",
+     "name": "Kroeung (fresh herb paste)",
+     "native": "គ្រឿង",
+     "type": "sauce",
+     "src": [
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "fish_sauce",
+     "name": "Fish sauce",
+     "native": "ទឹកត្រី",
+     "type": "sauce",
+     "src": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": "terasi",
+     "name": "Shrimp paste (kapi)",
+     "native": "កាពិ",
+     "type": "sauce",
+     "src": [
+      2,
+      5
+     ]
+    },
+    {
+     "id": "soy_sauce",
+     "name": "Soy sauce",
+     "native": "ទឹកស៊ីអ៊ីវ",
+     "type": "sauce",
+     "src": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": "palm_sugar",
+     "name": "Palm sugar",
+     "native": "ស្ករត្នោត",
+     "type": "sweetener",
+     "src": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": "black_pepper",
+     "name": "Kampot pepper",
+     "native": "ម្រេចកំពត",
+     "type": "spice",
+     "src": [
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "lemongrass",
+     "name": "Lemongrass",
+     "native": "ស្លឹកគ្រៃ",
+     "type": "aromatic",
+     "src": [
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "galangal",
+     "name": "Galangal",
+     "native": "រំដេង",
+     "type": "aromatic",
+     "src": [
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "turmeric",
+     "name": "Turmeric (fresh)",
+     "native": "រមៀត",
+     "type": "spice",
+     "src": [
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "makrut_lime",
+     "name": "Makrut lime leaf",
+     "native": "ស្លឹកក្រូចសើច",
+     "type": "aromatic",
+     "src": [
+      2,
+      5
+     ]
+    },
+    {
+     "id": "garlic",
+     "name": "Garlic",
+     "native": "ខ្ទឹមស",
+     "type": "aromatic",
+     "src": [
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "shallot",
+     "name": "Shallot",
+     "native": "ខ្ទឹមក្រហម",
+     "type": "aromatic",
+     "src": [
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "ginger",
+     "name": "Ginger",
+     "native": "ខ្ញី",
+     "type": "aromatic",
+     "src": [
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "fresh_chili",
+     "name": "Fresh chili",
+     "native": "ម្ទេស",
+     "type": "spice",
+     "src": [
+      3,
+      4
+     ]
+    },
+    {
+     "id": "coconut_milk",
+     "name": "Coconut milk",
+     "native": "ខ្ទិះដូង",
+     "type": "other",
+     "src": [
+      2,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "tamarind",
+     "name": "Tamarind",
+     "native": "អម្ពិល",
+     "type": "produce",
+     "src": [
+      2,
+      4
+     ]
+    },
+    {
+     "id": "lime",
+     "name": "Lime",
+     "native": "ក្រូចឆ្មារ",
+     "type": "produce",
+     "src": [
+      2,
+      4
+     ]
+    }
+   ],
+   "sources": [
+    "https://www.chowhound.com/1941107/cambodian-dishes-everyone-should-try-once",
+    "https://www.intrepidtravel.com/mt/cambodia/things-to-eat-cambodia",
+    "https://en.wikipedia.org/wiki/Cambodian_cuisine",
+    "https://www.nationalgeographic.com/travel/article/culinary-guide-cambodia-ancient-recipes-street-food",
+    "https://www.olivemagazine.com/travel/asia/love-cambodian-cuisine/",
+    "https://grantourismotravels.com/cambodian-curry-paste-kroeung/"
+   ],
+   "matches": {},
+   "notes": [
+    "Uncertain: kuy_teav is a Cambodian Chinese noodle soup; Vietnam's hu tieu Nam Vang derives from it, so it is listed here rather than under Vietnamese.",
+    "Uncertain: black_pepper is used for Kampot pepper, a protected-origin black pepper, rather than a separate id.",
+    "Uncertain: terasi is reused for Khmer kapi (shrimp paste); prahok is a separate fish paste id.",
+    "Uncertain: fish amok is filed under stew (a steamed coconut curry custard); lok lak under other (a stir-fry).",
+    "Candidate: Kampot pepper crab, lort cha, nom pang, samlor kari sach moan, nhoam svay and sankya lapov had support but did not fit 8. Iced coffee was named by Wikipedia and Olive but was left out as not distinctive enough, so the list has no drink.",
+    "Uncertain: Khmer script for most dish names was not shown on the pages read and was written by the researcher; it should be checked."
+   ]
+  },
+  "burmese": {
+   "dishes": [
+    {
+     "id": "mohinga",
+     "name": "Mohinga",
+     "native": "မုန့်ဟင်းခါး",
+     "roman": "mohinga",
+     "tier": "core",
+     "category": "soup",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      6,
+      8
+     ]
+    },
+    {
+     "id": "laphet_thoke",
+     "name": "Laphet thoke (tea leaf salad)",
+     "native": "လက်ဖက်သုပ်",
+     "roman": "lahpet thoke",
+     "tier": "core",
+     "category": "salad",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      6,
+      8
+     ]
+    },
+    {
+     "id": "shan_khao_swe",
+     "name": "Shan noodles",
+     "native": "ရှမ်းခေါက်ဆွဲ",
+     "roman": "shan khauk swe",
+     "tier": "core",
+     "category": "noodle",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      4
+     ]
+    },
+    {
+     "id": "ohn_no_khao_swe",
+     "name": "Ohn no khao swe (coconut chicken noodles)",
+     "native": "အုန်းနို့ခေါက်ဆွဲ",
+     "roman": "ohn no khauk swe",
+     "tier": "core",
+     "category": "noodle",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "wet_tha_hin",
+     "name": "Burmese pork curry",
+     "native": "ဝက်သားဟင်း",
+     "roman": "wet tha hin",
+     "tier": "core",
+     "category": "stew",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      8
+     ]
+    },
+    {
+     "id": "laphet_yay",
+     "name": "Burmese milk tea",
+     "native": "လက်ဖက်ရည်",
+     "roman": "lahpet yay",
+     "tier": "extended",
+     "category": "drink",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "nan_gyi_thoke",
+     "name": "Nan gyi thoke (Mandalay mont di)",
+     "native": "နန်းကြီးသုပ်",
+     "roman": "nan gyi thoke",
+     "tier": "extended",
+     "category": "noodle",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      4,
+      8
+     ]
+    },
+    {
+     "id": "gyin_thoke",
+     "name": "Gyin thoke (ginger salad)",
+     "native": "ချင်းသုပ်",
+     "roman": "gyin thoke",
+     "tier": "extended",
+     "category": "salad",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      4
+     ]
+    },
+    {
+     "id": "mont_lin_ma_yar",
+     "name": "Mont lin ma yar",
+     "native": "မုန့်လင်မယား",
+     "roman": "mont lin ma yar",
+     "tier": "extended",
+     "category": "snack",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      4
+     ]
+    },
+    {
+     "id": "ngapyaw_baung",
+     "name": "Ngapyaw baung (banana coconut pudding)",
+     "native": "ငှက်ပျောပေါင်း",
+     "roman": "nga pyaw baung",
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      2
+     ]
+    },
+    {
+     "id": "shan_tofu",
+     "name": "Shan tofu (to hpu)",
+     "native": "ရှမ်းတို့ဟူး",
+     "roman": "shan to hpu",
+     "tier": "extended",
+     "category": "other",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      2,
+      4,
+      8
+     ]
+    },
+    {
+     "id": "htamane",
+     "name": "Htamane (festival sticky rice)",
+     "native": "ထမနဲ",
+     "roman": "htamane",
+     "tier": "extended",
+     "category": "snack",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      2,
+      4
+     ]
+    }
+   ],
+   "pantry": [
+    {
+     "id": "ngapi",
+     "name": "Ngapi (fermented fish paste)",
+     "native": "ငါးပိ",
+     "type": "sauce",
+     "src": [
+      2,
+      3,
+      6,
+      8
+     ]
+    },
+    {
+     "id": "fish_sauce",
+     "name": "Fish sauce",
+     "native": "ငံပြာရည်",
+     "type": "sauce",
+     "src": [
+      5,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "soy_sauce",
+     "name": "Soy sauce",
+     "native": "ပဲငံပြာရည်",
+     "type": "sauce",
+     "src": [
+      5,
+      7
+     ]
+    },
+    {
+     "id": "pon_ye_gyi",
+     "name": "Pon ye gyi (fermented bean paste)",
+     "native": "ပုန်းရည်ကြီး",
+     "type": "sauce",
+     "src": [
+      2,
+      8
+     ]
+    },
+    {
+     "id": "turmeric",
+     "name": "Turmeric",
+     "native": "နနွင်း",
+     "type": "spice",
+     "src": [
+      1,
+      3,
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "dried_chili",
+     "name": "Dried red chilies",
+     "native": "ငရုတ်သီးခြောက်",
+     "type": "spice",
+     "src": [
+      1,
+      3,
+      7
+     ]
+    },
+    {
+     "id": "chickpea_flour",
+     "name": "Toasted chickpea flour",
+     "native": "ပဲမှုန့်",
+     "type": "grain",
+     "src": [
+      3,
+      5,
+      7
+     ]
+    },
+    {
+     "id": "dried_shrimp",
+     "name": "Dried shrimp",
+     "native": "ပုစွန်ခြောက်",
+     "type": "protein",
+     "src": [
+      3,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "garlic",
+     "name": "Garlic",
+     "native": "ကြက်သွန်ဖြူ",
+     "type": "aromatic",
+     "src": [
+      1,
+      5,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "shallot",
+     "name": "Shallot",
+     "native": "ကြက်သွန်နီ",
+     "type": "aromatic",
+     "src": [
+      1,
+      7
+     ]
+    },
+    {
+     "id": "onion",
+     "name": "Onion",
+     "native": "ကြက်သွန်နီ",
+     "type": "aromatic",
+     "src": [
+      5,
+      6,
+      8
+     ]
+    },
+    {
+     "id": "ginger",
+     "name": "Ginger",
+     "native": "ချင်း",
+     "type": "aromatic",
+     "src": [
+      5,
+      7
+     ]
+    },
+    {
+     "id": "lemongrass",
+     "name": "Lemongrass",
+     "native": "စပါးလင်",
+     "type": "aromatic",
+     "src": [
+      5,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "cilantro",
+     "name": "Cilantro",
+     "native": "နံနံပင်",
+     "type": "aromatic",
+     "src": [
+      5,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "tomato",
+     "name": "Tomato",
+     "native": "ခရမ်းချဉ်သီး",
+     "type": "produce",
+     "src": [
+      7,
+      8
+     ]
+    },
+    {
+     "id": "tamarind",
+     "name": "Tamarind",
+     "native": "မန်ကျည်း",
+     "type": "produce",
+     "src": [
+      1,
+      7
+     ]
+    },
+    {
+     "id": "lime",
+     "name": "Lime",
+     "native": "သံပုရာ",
+     "type": "produce",
+     "src": [
+      1,
+      8
+     ]
+    },
+    {
+     "id": "lahpet",
+     "name": "Pickled tea leaves",
+     "native": "လက်ဖက်",
+     "type": "other",
+     "src": [
+      1,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "peanut_oil",
+     "name": "Peanut oil",
+     "native": "ပဲဆီ",
+     "type": "other",
+     "src": [
+      5,
+      7
+     ]
+    },
+    {
+     "id": "rice_noodles",
+     "name": "Rice noodles",
+     "native": "ဆန်ခေါက်ဆွဲ",
+     "type": "grain",
+     "src": [
+      7,
+      8
+     ]
+    },
+    {
+     "id": "glutinous_rice",
+     "name": "Glutinous rice",
+     "native": "ကောက်ညှင်း",
+     "type": "grain",
+     "src": [
+      5,
+      7
+     ]
+    }
+   ],
+   "sources": [
+    "https://www.foodrepublic.com/2017/02/22/burmese-food-primer/",
+    "https://explorepartsunknown.com/myanmar/myanmar-in-five-dishes/",
+    "https://en.wikipedia.org/wiki/Burmese_cuisine",
+    "https://www.sbs.com.au/food/article/in-the-kitchen-burmese/vb0dvyn8m",
+    "https://www.chefspencil.com/top-burmese-foods/",
+    "https://en.wikipedia.org/wiki/List_of_ingredients_in_Burmese_cuisine",
+    "https://www.souschef.co.uk/blogs/the-bureau-of-taste/everything-you-need-to-know-about-burmese-food-with-mimi-aye",
+    "https://theburmalicious.com/ingredients",
+    "https://greatbritishchefs.com/features/burmese-food-cuisine-introduction"
+   ],
+   "matches": {},
+   "notes": [
+    "Id: ngapi is kept separate from terasi because Burmese ngapi is mainly a fermented fish paste (MiMi Aye: made mainly from small fry fish), though shrimp versions exist.",
+    "Uncertain: shan_tofu is rated legendary as a chickpea or split-pea tofu that is set by hand; it could be rare instead.",
+    "Uncertain: wet_tha_hin stands for the Burmese pork curry (sibyan style) named by Food Republic, Wikipedia and Great British Chefs; a reviewer may prefer a chicken curry or the general sibyan.",
+    "Uncertain: shallot and onion share the Burmese word kyet-thun-ni; native for shallot may need a diminutive form.",
+    "Candidate: kyarzan chat (glass noodle soup), let thoke sone, htamin gyaw, falooda (hpaluda), shwe yin aye, sanwin makin, balachaung and samosa salad had one source each or did not fit 12.",
+    "Uncertain: rice_noodles native is a researcher-written generic term (mont phat is also used)."
+   ]
+  },
+  "malaysian_singaporean": {
+   "dishes": [
+    {
+     "id": "nasi_lemak",
+     "name": "Nasi lemak",
+     "native": "Nasi lemak",
+     "roman": null,
+     "tier": "core",
+     "category": "rice",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "hainanese_chicken_rice",
+     "name": "Hainanese chicken rice",
+     "native": "海南鸡饭 / nasi ayam Hainan",
+     "roman": "hainan jifan",
+     "tier": "core",
+     "category": "rice",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "laksa",
+     "name": "Laksa",
+     "native": "Laksa",
+     "roman": null,
+     "tier": "core",
+     "category": "noodle",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "char_kway_teow",
+     "name": "Char kway teow",
+     "native": "炒粿条",
+     "roman": "char kway teow (Teochew)",
+     "tier": "core",
+     "category": "noodle",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      2,
+      4
+     ]
+    },
+    {
+     "id": "roti_canai",
+     "name": "Roti canai (roti prata)",
+     "native": "Roti canai",
+     "roman": null,
+     "tier": "core",
+     "category": "bread",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      5
+     ]
+    },
+    {
+     "id": "chilli_crab",
+     "name": "Chilli crab",
+     "native": "辣椒螃蟹 / ketam cili",
+     "roman": "lajiao pangxie",
+     "tier": "core",
+     "category": "other",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      4,
+      5
+     ]
+    },
+    {
+     "id": "bak_kut_teh",
+     "name": "Bak kut teh",
+     "native": "肉骨茶",
+     "roman": "bak kut teh (Hokkien)",
+     "tier": "extended",
+     "category": "soup",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "teh_tarik",
+     "name": "Teh tarik",
+     "native": "Teh tarik",
+     "roman": null,
+     "tier": "extended",
+     "category": "drink",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "cendol",
+     "name": "Cendol",
+     "native": "Cendol",
+     "roman": null,
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      2,
+      4
+     ]
+    },
+    {
+     "id": "kaya_toast",
+     "name": "Kaya toast",
+     "native": "Roti bakar kaya",
+     "roman": null,
+     "tier": "extended",
+     "category": "snack",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      2,
+      4
+     ]
+    },
+    {
+     "id": "hokkien_mee",
+     "name": "Hokkien mee",
+     "native": "福建面",
+     "roman": "hokkien mee (Hokkien)",
+     "tier": "extended",
+     "category": "noodle",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      1,
+      4,
+      6
+     ]
+    },
+    {
+     "id": "nasi_kandar",
+     "name": "Nasi kandar",
+     "native": "Nasi kandar",
+     "roman": null,
+     "tier": "extended",
+     "category": "rice",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      1,
+      3
+     ]
+    },
+    {
+     "id": "asam_pedas",
+     "name": "Asam pedas",
+     "native": "Asam pedas",
+     "roman": null,
+     "tier": "extended",
+     "category": "stew",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      1,
+      3
+     ]
+    },
+    {
+     "id": "ais_kacang",
+     "name": "Ais kacang",
+     "native": "Ais kacang",
+     "roman": null,
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      2,
+      4
+     ]
+    },
+    {
+     "id": "fish_head_curry",
+     "name": "Fish head curry",
+     "native": "Kari kepala ikan",
+     "roman": null,
+     "tier": "extended",
+     "category": "stew",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      4,
+      5
+     ]
+    },
+    {
+     "id": "nyonya_kuih",
+     "name": "Nyonya kuih",
+     "native": "Kuih Nyonya",
+     "roman": null,
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      2,
+      3
+     ]
+    }
+   ],
+   "pantry": [
+    {
+     "id": "terasi",
+     "name": "Shrimp paste (belacan)",
+     "native": "belacan",
+     "type": "sauce",
+     "src": [
+      3,
+      7,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "kecap_manis",
+     "name": "Sweet soy sauce",
+     "native": "kicap manis",
+     "type": "sauce",
+     "src": [
+      3,
+      8
+     ]
+    },
+    {
+     "id": "soy_sauce",
+     "name": "Light soy sauce",
+     "native": "kicap cair",
+     "type": "sauce",
+     "src": [
+      3,
+      10
+     ]
+    },
+    {
+     "id": "dark_soy",
+     "name": "Thick dark soy (caramel sauce)",
+     "native": "kicap pekat",
+     "type": "sauce",
+     "src": [
+      3,
+      7,
+      10
+     ]
+    },
+    {
+     "id": "tamarind",
+     "name": "Tamarind",
+     "native": "asam jawa",
+     "type": "produce",
+     "src": [
+      3,
+      7,
+      8,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "palm_sugar",
+     "name": "Palm sugar (gula melaka)",
+     "native": "gula melaka",
+     "type": "sweetener",
+     "src": [
+      3,
+      7,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "coconut_milk",
+     "name": "Coconut milk",
+     "native": "santan",
+     "type": "other",
+     "src": [
+      3,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "coconut_oil",
+     "name": "Coconut oil",
+     "native": "minyak kelapa",
+     "type": "other",
+     "src": [
+      3,
+      8
+     ]
+    },
+    {
+     "id": "candlenut",
+     "name": "Candlenut",
+     "native": "buah keras",
+     "type": "other",
+     "src": [
+      3,
+      7
+     ]
+    },
+    {
+     "id": "pandan",
+     "name": "Pandan leaf",
+     "native": "daun pandan",
+     "type": "aromatic",
+     "src": [
+      3,
+      7,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "lemongrass",
+     "name": "Lemongrass",
+     "native": "serai",
+     "type": "aromatic",
+     "src": [
+      3,
+      7,
+      8,
+      10
+     ]
+    },
+    {
+     "id": "turmeric",
+     "name": "Turmeric",
+     "native": "kunyit",
+     "type": "spice",
+     "src": [
+      3,
+      10
+     ]
+    },
+    {
+     "id": "garlic",
+     "name": "Garlic",
+     "native": "bawang putih",
+     "type": "aromatic",
+     "src": [
+      3,
+      10
+     ]
+    },
+    {
+     "id": "ginger",
+     "name": "Ginger",
+     "native": "halia",
+     "type": "aromatic",
+     "src": [
+      3,
+      10
+     ]
+    },
+    {
+     "id": "birds_eye_chili",
+     "name": "Bird's eye chili",
+     "native": "cili padi",
+     "type": "spice",
+     "src": [
+      3,
+      10
+     ]
+    },
+    {
+     "id": "dried_chili",
+     "name": "Dried chilies",
+     "native": "cili kering",
+     "type": "spice",
+     "src": [
+      3,
+      8
+     ]
+    },
+    {
+     "id": "dried_anchovy",
+     "name": "Dried anchovies (ikan bilis)",
+     "native": "ikan bilis",
+     "type": "protein",
+     "src": [
+      3,
+      7,
+      10
+     ]
+    },
+    {
+     "id": "dried_shrimp",
+     "name": "Dried shrimp",
+     "native": "udang kering",
+     "type": "protein",
+     "src": [
+      7,
+      10
+     ]
+    },
+    {
+     "id": "chinese_sausage",
+     "name": "Chinese sausage (lup cheong)",
+     "native": "腊肠 / lap cheong",
+     "type": "protein",
+     "src": [
+      3,
+      7
+     ]
+    },
+    {
+     "id": "jasmine_rice",
+     "name": "Jasmine rice",
+     "native": "beras wangi",
+     "type": "grain",
+     "src": [
+      8,
+      10
+     ]
+    },
+    {
+     "id": "glutinous_rice",
+     "name": "Glutinous rice",
+     "native": "beras pulut",
+     "type": "grain",
+     "src": [
+      3,
+      10
+     ]
+    },
+    {
+     "id": "rice_noodles",
+     "name": "Rice noodles (bihun, kway teow)",
+     "native": "bihun / kuey teow",
+     "type": "grain",
+     "src": [
+      8,
+      10
+     ]
+    }
+   ],
+   "sources": [
+    "https://greatbritishchefs.com/features/must-try-malaysian-food-dishes",
+    "https://www.chowhound.com/2086744/malaysian-dishes-everyone-should-try-once",
+    "https://goingplaces.malaysiaairlines.com/9-iconic-malaysian-street-foods-you-cant-miss/",
+    "https://en.wikipedia.org/wiki/Malaysian_cuisine",
+    "https://en.wikipedia.org/wiki/Singaporean_cuisine",
+    "https://guide.michelin.com/sg/en/article/dining-out/8-national-dishes-to-celebrate-all-things-singapore",
+    "https://guide.michelin.com/en/article/travel/must-try-hawker-food-in-singapore",
+    "https://www.sbs.com.au/food/article/key-ingredients-malaysian/9e9j9tv64",
+    "https://www.greatbritishchefs.com/features/essential-malaysian-store-cupboard-ingredients",
+    "https://www.belmond.com/stories/kirthanaa-naidu-malaysian-ingredients",
+    "https://jackiem.com.au/2015/10/27/the-beginners-malaysian-pantry/"
+   ],
+   "matches": {
+    "hainanese_chicken_rice": "hainanese_chicken_rice"
+   },
+   "notes": [
+    "Scope: rendang and satay are claimed by both Malaysia and Indonesia; both originate in Indonesia (Minangkabau rendang, Javanese sate), so they are listed under Indonesian, not here.",
+    "Scope: the list mixes Malaysian and Singaporean signatures (chilli crab, fish head curry and kaya toast lean Singaporean). No Bruneian dish is included; ambuyat was named by Wikipedia only.",
+    "Uncertain: cendol is also eaten in Indonesia (dawet); kept here because Malaysian and Singaporean sources claim it.",
+    "Uncertain: rarity is 9 common, 5 rare, 2 legendary; chilli crab could be rare. Nyonya kuih is a family of cakes rather than one dish and is rated legendary for the labour involved.",
+    "Uncertain: Visit Singapore pages did not load usable lists, so Singapore dishes rest on Wikipedia and two Michelin Guide articles (one publisher).",
+    "Candidate: popiah, chwee kueh, fried carrot cake, prawn mee, wantan mee, nasi kerabu, kari kapitan, mee rebus, apam balik, banana leaf rice and kueh salat had only one source or did not fit 16.",
+    "Candidate: sambal, kerisik, galangal, laksa leaf (rau_ram), curry leaf and oyster sauce lacked a second publisher among pages read.",
+    "Id: dried_anchovy (ikan bilis) and chinese_sausage (lup cheong) are new generic ids.",
+    "Uncertain: Chinese native names use simplified characters as used in Malaysia and Singapore; roman gives the dialect name in common use."
+   ]
+  }
+ }
+}

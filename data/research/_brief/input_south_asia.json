@@ -1,0 +1,65 @@
+{
+ "region": "south_asia",
+ "regionName": "South Asia",
+ "cuisines": [
+  {
+   "id": "pakistani",
+   "name": "Pakistani",
+   "native": "",
+   "size": 2,
+   "mapTerritory": [
+    "Pakistan"
+   ]
+  },
+  {
+   "id": "north_indian",
+   "name": "North Indian",
+   "native": "",
+   "size": 5,
+   "mapTerritory": [
+    "India (north, west and central)"
+   ]
+  },
+  {
+   "id": "nepali",
+   "name": "Nepali",
+   "native": "",
+   "size": 1,
+   "mapTerritory": [
+    "Bhutan",
+    "Nepal",
+    "India: Sikkim"
+   ]
+  },
+  {
+   "id": "bengali",
+   "name": "Bengali",
+   "native": "",
+   "size": 2,
+   "mapTerritory": [
+    "Bangladesh",
+    "India: West Bengal, Odisha, Northeast states"
+   ]
+  },
+  {
+   "id": "south_indian",
+   "name": "South Indian",
+   "native": "",
+   "size": 4,
+   "mapTerritory": [
+    "India: the south (Maharashtra coast south, Telangana, Andhra, Karnataka, Kerala, Tamil Nadu, Goa)"
+   ]
+  },
+  {
+   "id": "sri_lankan",
+   "name": "Sri Lankan",
+   "native": "",
+   "size": 2,
+   "mapTerritory": [
+    "Maldives",
+    "Sri Lanka"
+   ]
+  }
+ ],
+ "jonnyDishes": []
+}

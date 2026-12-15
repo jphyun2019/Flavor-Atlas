@@ -1,0 +1,228 @@
+{
+ "region": "east_asia",
+ "cuisine": "hainanese",
+ "dishes": [
+  {
+   "id": "wenchang_chicken",
+   "name": "Wenchang chicken",
+   "native": "文昌鸡",
+   "roman": "wen chang ji",
+   "tier": "core",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "jiaji_duck",
+   "name": "Jiaji duck",
+   "native": "嘉积鸭",
+   "roman": "jia ji ya",
+   "tier": "core",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "hele_crab",
+   "name": "Hele crab",
+   "native": "和乐蟹",
+   "roman": "he le xie",
+   "tier": "core",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "dongshan_goat",
+   "name": "Dongshan goat",
+   "native": "东山羊",
+   "roman": "dong shan yang",
+   "tier": "core",
+   "category": "braise",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "hainan_rice_noodles",
+   "name": "Hainan rice noodles",
+   "native": "海南粉",
+   "roman": "hai nan fen",
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "lingshui_sour_noodles",
+   "name": "Lingshui sour noodles",
+   "native": "陵水酸粉",
+   "roman": "ling shui suan fen",
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "qingbuliang",
+   "name": "Qingbuliang",
+   "native": "清补凉",
+   "roman": "qing bu liang",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "yibua",
+   "name": "Yibua (glutinous rice dumpling)",
+   "native": "薏粑",
+   "roman": "yi ba",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    1
+   ]
+  }
+ ],
+ "pantry": [
+  {
+   "id": "coconut_milk",
+   "name": "Coconut milk",
+   "native": "椰汁",
+   "type": "fat",
+   "src": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "ginger",
+   "name": "Ginger",
+   "native": "姜",
+   "type": "aromatic",
+   "src": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "calamansi",
+   "name": "Calamansi",
+   "native": "小青桔",
+   "type": "citrus",
+   "src": [
+    1
+   ]
+  },
+  {
+   "id": "lime",
+   "name": "Lime",
+   "native": "青柠",
+   "type": "citrus",
+   "src": [
+    1
+   ]
+  },
+  {
+   "id": "black_pepper",
+   "name": "Black pepper (Dapo pepper)",
+   "native": "胡椒",
+   "type": "spice",
+   "src": [
+    1
+   ]
+  },
+  {
+   "id": "shrimp_paste",
+   "name": "Shrimp paste",
+   "native": "虾酱",
+   "type": "paste",
+   "src": [
+    1
+   ]
+  },
+  {
+   "id": "dried_shrimp",
+   "name": "Dried shrimp",
+   "native": "虾干",
+   "type": "other",
+   "src": [
+    1
+   ]
+  },
+  {
+   "id": "salted_fish",
+   "name": "Salted fish",
+   "native": "咸鱼",
+   "type": "other",
+   "src": [
+    1
+   ]
+  },
+  {
+   "id": "lees_vinegar",
+   "name": "Distiller's lees vinegar",
+   "native": "糟粕醋",
+   "type": "sauce",
+   "src": [
+    1
+   ]
+  },
+  {
+   "id": "palm_sugar",
+   "name": "Palm sugar",
+   "native": "棕榈糖",
+   "type": "sweetener",
+   "src": [
+    0
+   ]
+  }
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Hainan_cuisine",
+  "https://chinesefoodwiki.org/Hainan_Food",
+  "https://cits.net/china-travel-guide/four-most-famous-dishes-in-hainan-cuisine-hainan-food.html"
+ ],
+ "matches": {},
+ "notes": [
+  "Scope: web-fetch budget ran out, so only 3 sources were opened; the list is short and several pantry entries have one source.",
+  "Id: Wenchang chicken uses wenchang_chicken as instructed; Hainanese chicken rice is left to Malaysian/Singaporean.",
+  "Candidate: coconut chicken hot pot, Hainan hot pot, Wenquan goose, Huangliu old duck, Zaopocu seafood hot pot, Li bamboo-tube rice, Danzhou mi lan, Baoluo rice noodles, fish tea, Tunchang black pork, chaobing (single source each).",
+  "Uncertain: native fields were converted to simplified by hand from pages that gave simplified or pinyin only; characters for lychee pork, satay noodles, sea worm jelly, Hele crab should be checked."
+ ]
+}

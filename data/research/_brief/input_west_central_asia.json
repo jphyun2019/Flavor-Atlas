@@ -1,0 +1,88 @@
+{
+ "region": "west_central_asia",
+ "regionName": "West & Central Asia",
+ "cuisines": [
+  {
+   "id": "turkish",
+   "name": "Turkish",
+   "native": "",
+   "size": 4,
+   "mapTerritory": [
+    "N. Cyprus",
+    "Turkey"
+   ]
+  },
+  {
+   "id": "georgian",
+   "name": "Georgian",
+   "native": "",
+   "size": 1,
+   "mapTerritory": [
+    "Armenia",
+    "Georgia"
+   ]
+  },
+  {
+   "id": "levantine",
+   "name": "Levantine",
+   "native": "",
+   "size": 3,
+   "mapTerritory": [
+    "Iraq",
+    "Israel",
+    "Jordan",
+    "Lebanon",
+    "Palestine",
+    "Syria"
+   ]
+  },
+  {
+   "id": "persian",
+   "name": "Persian",
+   "native": "",
+   "size": 3,
+   "mapTerritory": [
+    "Azerbaijan",
+    "Iran"
+   ]
+  },
+  {
+   "id": "central_asian",
+   "name": "Central Asian",
+   "native": "",
+   "size": 2,
+   "mapTerritory": [
+    "Kazakhstan",
+    "Kyrgyzstan",
+    "Tajikistan",
+    "Turkmenistan",
+    "Uzbekistan"
+   ]
+  },
+  {
+   "id": "afghan",
+   "name": "Afghan",
+   "native": "افغانی",
+   "size": 2,
+   "mapTerritory": [
+    "Afghanistan"
+   ]
+  },
+  {
+   "id": "arabian",
+   "name": "Arabian",
+   "native": "عربي",
+   "size": 2,
+   "mapTerritory": [
+    "Bahrain",
+    "Kuwait",
+    "Oman",
+    "Qatar",
+    "Saudi Arabia",
+    "United Arab Emirates",
+    "Yemen"
+   ]
+  }
+ ],
+ "jonnyDishes": []
+}

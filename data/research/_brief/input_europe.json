@@ -1,0 +1,186 @@
+{
+ "region": "europe",
+ "regionName": "Europe",
+ "cuisines": [
+  {
+   "id": "british_irish",
+   "name": "British & Irish",
+   "native": "",
+   "size": 2,
+   "mapTerritory": [
+    "Falkland Is.",
+    "Guernsey",
+    "Ireland",
+    "Isle of Man",
+    "Jersey",
+    "Saint Helena",
+    "United Kingdom"
+   ]
+  },
+  {
+   "id": "nordic",
+   "name": "Nordic",
+   "native": "",
+   "size": 2,
+   "mapTerritory": [
+    "Denmark",
+    "Faeroe Is.",
+    "Finland",
+    "Iceland",
+    "Norway",
+    "Sweden",
+    "Åland"
+   ]
+  },
+  {
+   "id": "french",
+   "name": "French",
+   "native": "Cuisine française",
+   "size": 5,
+   "mapTerritory": [
+    "Belgium",
+    "France",
+    "Luxembourg",
+    "Monaco",
+    "Switzerland: Romandy"
+   ]
+  },
+  {
+   "id": "german_austrian",
+   "name": "German & Austrian",
+   "native": "",
+   "size": 3,
+   "mapTerritory": [
+    "Austria",
+    "Czechia",
+    "Germany",
+    "Liechtenstein",
+    "Netherlands",
+    "Slovakia",
+    "Switzerland"
+   ]
+  },
+  {
+   "id": "eastern_european",
+   "name": "Eastern European",
+   "native": "",
+   "size": 3,
+   "mapTerritory": [
+    "Belarus",
+    "Estonia",
+    "Latvia",
+    "Lithuania",
+    "Poland",
+    "Ukraine"
+   ]
+  },
+  {
+   "id": "russian",
+   "name": "Russian",
+   "native": "Русская кухня",
+   "size": 3,
+   "mapTerritory": [
+    "Russia"
+   ]
+  },
+  {
+   "id": "hungarian",
+   "name": "Hungarian",
+   "native": "Magyar konyha",
+   "size": 1,
+   "mapTerritory": [
+    "Hungary"
+   ]
+  },
+  {
+   "id": "spanish",
+   "name": "Spanish",
+   "native": "",
+   "size": 4,
+   "mapTerritory": [
+    "Andorra",
+    "Spain"
+   ]
+  },
+  {
+   "id": "portuguese",
+   "name": "Portuguese",
+   "native": "",
+   "size": 2,
+   "mapTerritory": [
+    "Portugal"
+   ]
+  },
+  {
+   "id": "italian",
+   "name": "Italian",
+   "native": "Cucina italiana",
+   "size": 5,
+   "mapTerritory": [
+    "Italy",
+    "Malta",
+    "San Marino",
+    "Vatican"
+   ]
+  },
+  {
+   "id": "balkan",
+   "name": "Balkan",
+   "native": "",
+   "size": 2,
+   "mapTerritory": [
+    "Albania",
+    "Bosnia and Herz.",
+    "Bulgaria",
+    "Croatia",
+    "Kosovo",
+    "Macedonia",
+    "Moldova",
+    "Montenegro",
+    "Romania",
+    "Serbia",
+    "Slovenia"
+   ]
+  },
+  {
+   "id": "greek",
+   "name": "Greek",
+   "native": "",
+   "size": 2,
+   "mapTerritory": [
+    "Cyprus",
+    "Greece"
+   ]
+  }
+ ],
+ "jonnyDishes": [
+  {
+   "id": "spaghetti_marinara",
+   "name": "Spaghetti alla marinara",
+   "native": "Spaghetti alla marinara",
+   "english": "Spaghetti with tomato-garlic sauce",
+   "cuisine": "italian"
+  },
+  {
+   "id": "carbonara",
+   "name": "Spaghetti alla carbonara",
+   "native": "Spaghetti alla carbonara",
+   "english": "Carbonara",
+   "cuisine": "italian"
+  },
+  {
+   "id": "shrimp_scampi",
+   "name": "Shrimp scampi",
+   "native": "Shrimp scampi",
+   "english": "Garlic butter shrimp pasta",
+   "cuisine": "italian"
+  },
+  {
+   "id": "risotto",
+   "name": "Risotto ai funghi",
+   "native": "Risotto ai funghi",
+   "english": "Mushroom risotto",
+   "cuisine": "italian"
+  }
+ ]
+}

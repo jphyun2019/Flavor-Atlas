@@ -1,0 +1,2541 @@
+{
+ "region": "americas",
+ "cuisines": {
+  "american": {
+   "dishes": [
+    {
+     "id": "hamburger",
+     "name": "Hamburger",
+     "native": "Hamburger",
+     "roman": null,
+     "tier": "core",
+     "category": "grill",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      3
+     ]
+    },
+    {
+     "id": "hot_dog",
+     "name": "Hot dog",
+     "native": "Hot dog",
+     "roman": null,
+     "tier": "core",
+     "category": "street",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "apple_pie",
+     "name": "Apple pie",
+     "native": "Apple pie",
+     "roman": null,
+     "tier": "core",
+     "category": "dessert",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      3
+     ]
+    },
+    {
+     "id": "clam_chowder",
+     "name": "New England clam chowder",
+     "native": "New England clam chowder",
+     "roman": null,
+     "tier": "core",
+     "category": "soup",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "buffalo_wings",
+     "name": "Buffalo wings",
+     "native": "Buffalo wings",
+     "roman": null,
+     "tier": "core",
+     "category": "fried",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "philly_cheesesteak",
+     "name": "Philly cheesesteak",
+     "native": "Philly cheesesteak",
+     "roman": null,
+     "tier": "core",
+     "category": "street",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "new_york_pizza",
+     "name": "New York-style pizza",
+     "native": "New York-style pizza",
+     "roman": null,
+     "tier": "core",
+     "category": "bread",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "chili_con_carne",
+     "name": "Chili con carne",
+     "native": "Chili con carne",
+     "roman": null,
+     "tier": "core",
+     "category": "stew",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "texas_brisket",
+     "name": "Texas barbecue brisket",
+     "native": "Texas barbecue brisket",
+     "roman": null,
+     "tier": "core",
+     "category": "grill",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      2,
+      1,
+      3
+     ]
+    },
+    {
+     "id": "lobster_roll",
+     "name": "Lobster roll",
+     "native": "Lobster roll",
+     "roman": null,
+     "tier": "extended",
+     "category": "street",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "pancakes",
+     "name": "Pancakes",
+     "native": "Pancakes",
+     "roman": null,
+     "tier": "extended",
+     "category": "bread",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      4
+     ]
+    },
+    {
+     "id": "chocolate_chip_cookie",
+     "name": "Chocolate chip cookie",
+     "native": "Chocolate chip cookie",
+     "roman": null,
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "bagel_and_lox",
+     "name": "Bagel and lox",
+     "native": "Bagel and lox",
+     "roman": null,
+     "tier": "extended",
+     "category": "bread",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "pastrami_on_rye",
+     "name": "Pastrami on rye",
+     "native": "Pastrami on rye",
+     "roman": null,
+     "tier": "extended",
+     "category": "street",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      1,
+      2,
+      4
+     ]
+    },
+    {
+     "id": "reuben",
+     "name": "Reuben sandwich",
+     "native": "Reuben sandwich",
+     "roman": null,
+     "tier": "extended",
+     "category": "street",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      3
+     ]
+    },
+    {
+     "id": "cobb_salad",
+     "name": "Cobb salad",
+     "native": "Cobb salad",
+     "roman": null,
+     "tier": "extended",
+     "category": "salad",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "crab_cakes",
+     "name": "Maryland crab cakes",
+     "native": "Maryland crab cakes",
+     "roman": null,
+     "tier": "extended",
+     "category": "fried",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      1,
+      2,
+      4
+     ]
+    },
+    {
+     "id": "new_york_cheesecake",
+     "name": "New York cheesecake",
+     "native": "New York cheesecake",
+     "roman": null,
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      1,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "fried_cheese_curds",
+     "name": "Fried cheese curds",
+     "native": "Fried cheese curds",
+     "roman": null,
+     "tier": "extended",
+     "category": "snack",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": "roast_turkey",
+     "name": "Thanksgiving roast turkey",
+     "native": "Thanksgiving roast turkey",
+     "roman": null,
+     "tier": "extended",
+     "category": "other",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      3,
+      4
+     ]
+    },
+    {
+     "id": "ice_cream_soda",
+     "name": "Ice cream soda",
+     "native": "Ice cream soda",
+     "roman": null,
+     "tier": "extended",
+     "category": "drink",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      1,
+      4
+     ]
+    },
+    {
+     "id": "chicken_fried_steak",
+     "name": "Chicken-fried steak",
+     "native": "Chicken-fried steak",
+     "roman": null,
+     "tier": "extended",
+     "category": "fried",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      0,
+      3
+     ]
+    }
+   ],
+   "pantry": [
+    {
+     "id": "beef",
+     "name": "Beef",
+     "native": "Beef",
+     "type": "protein",
+     "src": [
+      5,
+      4
+     ]
+    },
+    {
+     "id": "pork",
+     "name": "Pork (ribs, shoulder)",
+     "native": "Pork",
+     "type": "protein",
+     "src": [
+      5,
+      4
+     ]
+    },
+    {
+     "id": "bacon",
+     "name": "Bacon",
+     "native": "Bacon",
+     "type": "protein",
+     "src": [
+      7,
+      4
+     ]
+    },
+    {
+     "id": "turkey",
+     "name": "Turkey",
+     "native": "Turkey",
+     "type": "protein",
+     "src": [
+      5,
+      6,
+      4
+     ]
+    },
+    {
+     "id": "chicken",
+     "name": "Chicken",
+     "native": "Chicken",
+     "type": "protein",
+     "src": [
+      7,
+      4
+     ]
+    },
+    {
+     "id": "bison",
+     "name": "Bison",
+     "native": "Bison",
+     "type": "protein",
+     "src": [
+      6,
+      4
+     ]
+    },
+    {
+     "id": "clam",
+     "name": "Clams",
+     "native": "Clams",
+     "type": "protein",
+     "src": [
+      5,
+      4
+     ]
+    },
+    {
+     "id": "crab",
+     "name": "Blue crab",
+     "native": "Blue crab",
+     "type": "protein",
+     "src": [
+      5,
+      6,
+      4
+     ]
+    },
+    {
+     "id": "lobster",
+     "name": "American lobster",
+     "native": "Lobster",
+     "type": "protein",
+     "src": [
+      6,
+      4
+     ]
+    },
+    {
+     "id": "egg",
+     "name": "Eggs",
+     "native": "Eggs",
+     "type": "protein",
+     "src": [
+      7,
+      4
+     ]
+    },
+    {
+     "id": "cheddar",
+     "name": "Cheddar",
+     "native": "Cheddar",
+     "type": "dairy",
+     "src": [
+      7,
+      4
+     ]
+    },
+    {
+     "id": "corn",
+     "name": "Corn",
+     "native": "Corn",
+     "type": "produce",
+     "src": [
+      5,
+      6,
+      4
+     ]
+    },
+    {
+     "id": "potato",
+     "name": "Potato",
+     "native": "Potato",
+     "type": "produce",
+     "src": [
+      7,
+      4
+     ]
+    },
+    {
+     "id": "tomato",
+     "name": "Tomato",
+     "native": "Tomato",
+     "type": "produce",
+     "src": [
+      5,
+      7
+     ]
+    },
+    {
+     "id": "pumpkin",
+     "name": "Pumpkin and winter squash",
+     "native": "Pumpkin",
+     "type": "produce",
+     "src": [
+      5,
+      6,
+      4
+     ]
+    },
+    {
+     "id": "apple",
+     "name": "Apple",
+     "native": "Apple",
+     "type": "produce",
+     "src": [
+      7,
+      4
+     ]
+    },
+    {
+     "id": "blueberry",
+     "name": "Blueberry",
+     "native": "Blueberry",
+     "type": "produce",
+     "src": [
+      6,
+      4
+     ]
+    },
+    {
+     "id": "cranberry",
+     "name": "Cranberry",
+     "native": "Cranberry",
+     "type": "produce",
+     "src": [
+      6,
+      8,
+      4
+     ]
+    },
+    {
+     "id": "avocado",
+     "name": "Avocado",
+     "native": "Avocado",
+     "type": "produce",
+     "src": [
+      6,
+      7
+     ]
+    },
+    {
+     "id": "pecan",
+     "name": "Pecan",
+     "native": "Pecan",
+     "type": "produce",
+     "src": [
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "wild_rice",
+     "name": "Wild rice",
+     "native": "Wild rice",
+     "type": "grain",
+     "src": [
+      6,
+      4
+     ]
+    },
+    {
+     "id": "maple_syrup",
+     "name": "Maple syrup",
+     "native": "Maple syrup",
+     "type": "sweetener",
+     "src": [
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "honey",
+     "name": "Honey",
+     "native": "Honey",
+     "type": "sweetener",
+     "src": [
+      7,
+      9
+     ]
+    },
+    {
+     "id": "vanilla",
+     "name": "Vanilla",
+     "native": "Vanilla",
+     "type": "spice",
+     "src": [
+      6,
+      7
+     ]
+    },
+    {
+     "id": "ketchup",
+     "name": "Ketchup",
+     "native": "Ketchup",
+     "type": "sauce",
+     "src": [
+      7,
+      9
+     ]
+    },
+    {
+     "id": "yellow_mustard",
+     "name": "Yellow mustard",
+     "native": "Mustard",
+     "type": "sauce",
+     "src": [
+      7,
+      9
+     ]
+    },
+    {
+     "id": "mayonnaise",
+     "name": "Mayonnaise",
+     "native": "Mayonnaise",
+     "type": "sauce",
+     "src": [
+      7,
+      8,
+      9,
+      4
+     ]
+    },
+    {
+     "id": "bbq_sauce",
+     "name": "Barbecue sauce",
+     "native": "Barbecue sauce",
+     "type": "sauce",
+     "src": [
+      9,
+      4
+     ]
+    },
+    {
+     "id": "apple_cider_vinegar",
+     "name": "Apple cider vinegar",
+     "native": "Apple cider vinegar",
+     "type": "sauce",
+     "src": [
+      7,
+      4
+     ]
+    },
+    {
+     "id": "peanut_butter",
+     "name": "Peanut butter",
+     "native": "Peanut butter",
+     "type": "other",
+     "src": [
+      7,
+      9
+     ]
+    }
+   ],
+   "sources": [
+    "https://www.finedininglovers.com/index%2Ephp/explore/articles/top-iconic-american-foods-try",
+    "https://www.2foodtrippers.com/american-food-favorites/",
+    "https://guide.michelin.com/en/article/dining-out/16-iconic-u.s.-dishes-to-try-for-the-nation-s-250th-birthday",
+    "https://www.lovefood.com/gallerylist/111974/americas-top-50-foods-of-all-time",
+    "https://en.wikipedia.org/wiki/American_cuisine",
+    "https://www.sbs.com.au/food/article/key-ingredients-american/wsqna6f1l",
+    "https://www.tastingtable.com/1949328/iconic-ingredients-native-north-america",
+    "https://www.foodnetwork.com/recipes/packages/cooking-from-the-pantry/pantry-essentials-checklist",
+    "https://www.cheapism.com/best-regional-condiments-america",
+    "https://www.chowhound.com/2217452/condiment-americans-love-the-most-peanut-butter/"
+   ],
+   "matches": {},
+   "notes": [
+    "Scope: The territory excludes the Southern states, Louisiana and Hawaii, so fried chicken, biscuits, mac and cheese, Key lime pie and the Cuban sandwich (Florida) go to Southern & Soul, gumbo and jambalaya to Cajun & Creole, and poke is left out. Texas and Maryland are in this territory, so chili, brisket, chicken-fried steak and crab cakes are here.",
+    "Uncertain: texas_brisket rests on Michelin (Texas barbecue brisket) plus 2foodtrippers and lovefood, which name barbecue in general. It is core but marked rare as a regional specialty.",
+    "Uncertain: crab_cakes src 2 is Michelin's 'Maryland Crab' entry, which covers Chesapeake crab more broadly.",
+    "Uncertain: chicken_fried_steak, roast_turkey and ice_cream_soda are legendary to meet the rarity split; ice cream soda was chosen as the drink (soda fountain classic named by 2foodtrippers and Wikipedia).",
+    "Candidate: Chicago deep-dish pizza (only Fine Dining Lovers among pages read), fajitas and nachos (Tex-Mex), spaghetti and meatballs, brownies, s'mores, eggs Benedict and meatloaf. California roll was named by Michelin and lovefood but is left to Japanese as an abroad dish.",
+    "Uncertain: the pantry for a cuisine this broad relies partly on a generic US home pantry checklist (Food Network) and a condiment poll (Chowhound); entries were kept only where a second source ties them to American cooking.",
+    "Uncertain: native equals the English name for every entry, since the cuisine's language is English."
+   ]
+  },
+  "southern_soul": {
+   "dishes": [
+    {
+     "id": "fried_chicken",
+     "name": "Southern fried chicken",
+     "native": "Southern fried chicken",
+     "roman": null,
+     "tier": "core",
+     "category": "fried",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      2,
+      3,
+      5,
+      8,
+      9,
+      4
+     ]
+    },
+    {
+     "id": "biscuits_and_gravy",
+     "name": "Biscuits and gravy",
+     "native": "Biscuits and gravy",
+     "roman": null,
+     "tier": "core",
+     "category": "bread",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      2,
+      3,
+      6
+     ]
+    },
+    {
+     "id": "cornbread",
+     "name": "Cornbread",
+     "native": "Cornbread",
+     "roman": null,
+     "tier": "core",
+     "category": "bread",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      7,
+      8,
+      9,
+      4
+     ]
+    },
+    {
+     "id": "mac_and_cheese",
+     "name": "Macaroni and cheese",
+     "native": "Macaroni and cheese",
+     "roman": null,
+     "tier": "core",
+     "category": "side",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      3,
+      9
+     ]
+    },
+    {
+     "id": "collard_greens",
+     "name": "Collard greens",
+     "native": "Collard greens",
+     "roman": null,
+     "tier": "core",
+     "category": "side",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      8,
+      9,
+      7,
+      4
+     ]
+    },
+    {
+     "id": "shrimp_and_grits",
+     "name": "Shrimp and grits",
+     "native": "Shrimp and grits",
+     "roman": null,
+     "tier": "core",
+     "category": "other",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      1,
+      3,
+      6,
+      8,
+      4
+     ]
+    },
+    {
+     "id": "pulled_pork",
+     "name": "Pulled pork barbecue",
+     "native": "Pulled pork barbecue",
+     "roman": null,
+     "tier": "core",
+     "category": "grill",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      8,
+      3
+     ]
+    },
+    {
+     "id": "pecan_pie",
+     "name": "Pecan pie",
+     "native": "Pecan pie",
+     "roman": null,
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      8,
+      4
+     ]
+    },
+    {
+     "id": "banana_pudding",
+     "name": "Banana pudding",
+     "native": "Banana pudding",
+     "roman": null,
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      5,
+      6,
+      8,
+      4
+     ]
+    },
+    {
+     "id": "sweet_tea",
+     "name": "Sweet tea",
+     "native": "Sweet tea",
+     "roman": null,
+     "tier": "extended",
+     "category": "drink",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      5,
+      8
+     ]
+    },
+    {
+     "id": "hush_puppies",
+     "name": "Hush puppies",
+     "native": "Hush puppies",
+     "roman": null,
+     "tier": "extended",
+     "category": "side",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      5,
+      6,
+      4
+     ]
+    },
+    {
+     "id": "fried_green_tomatoes",
+     "name": "Fried green tomatoes",
+     "native": "Fried green tomatoes",
+     "roman": null,
+     "tier": "extended",
+     "category": "snack",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      5,
+      6,
+      8
+     ]
+    },
+    {
+     "id": "fried_catfish",
+     "name": "Fried catfish",
+     "native": "Fried catfish",
+     "roman": null,
+     "tier": "extended",
+     "category": "fried",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      6,
+      8,
+      9,
+      4
+     ]
+    },
+    {
+     "id": "key_lime_pie",
+     "name": "Key lime pie",
+     "native": "Key lime pie",
+     "roman": null,
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      2
+     ]
+    },
+    {
+     "id": "chitlins",
+     "name": "Chitlins",
+     "native": "Chitterlings",
+     "roman": null,
+     "tier": "extended",
+     "category": "other",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      9,
+      4
+     ]
+    },
+    {
+     "id": "mint_julep",
+     "name": "Mint julep",
+     "native": "Mint julep",
+     "roman": null,
+     "tier": "extended",
+     "category": "drink",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      5,
+      8
+     ]
+    }
+   ],
+   "pantry": [
+    {
+     "id": "cornmeal",
+     "name": "Cornmeal",
+     "native": "Cornmeal",
+     "type": "grain",
+     "src": [
+      11,
+      12,
+      9,
+      10,
+      4
+     ]
+    },
+    {
+     "id": "grits",
+     "name": "Grits",
+     "native": "Grits",
+     "type": "grain",
+     "src": [
+      10,
+      7,
+      4
+     ]
+    },
+    {
+     "id": "long_grain_rice",
+     "name": "Carolina long-grain rice",
+     "native": "Rice",
+     "type": "grain",
+     "src": [
+      12,
+      7,
+      4
+     ]
+    },
+    {
+     "id": "wheat_flour",
+     "name": "Soft wheat flour",
+     "native": "Flour",
+     "type": "grain",
+     "src": [
+      11,
+      12
+     ]
+    },
+    {
+     "id": "buttermilk",
+     "name": "Buttermilk",
+     "native": "Buttermilk",
+     "type": "dairy",
+     "src": [
+      11,
+      5
+     ]
+    },
+    {
+     "id": "collard_greens",
+     "name": "Collard greens",
+     "native": "Collards",
+     "type": "produce",
+     "src": [
+      9,
+      10,
+      7,
+      4
+     ]
+    },
+    {
+     "id": "mustard_greens",
+     "name": "Mustard greens",
+     "native": "Mustard greens",
+     "type": "produce",
+     "src": [
+      9,
+      7,
+      4
+     ]
+    },
+    {
+     "id": "turnip_greens",
+     "name": "Turnip greens",
+     "native": "Turnip greens",
+     "type": "produce",
+     "src": [
+      9,
+      7,
+      4
+     ]
+    },
+    {
+     "id": "okra",
+     "name": "Okra",
+     "native": "Okra",
+     "type": "produce",
+     "src": [
+      11,
+      9,
+      4
+     ]
+    },
+    {
+     "id": "black_eyed_pea",
+     "name": "Black-eyed peas",
+     "native": "Black-eyed peas",
+     "type": "produce",
+     "src": [
+      9,
+      4
+     ]
+    },
+    {
+     "id": "sweet_potato",
+     "name": "Sweet potato",
+     "native": "Sweet potato",
+     "type": "produce",
+     "src": [
+      9,
+      4
+     ]
+    },
+    {
+     "id": "tomato",
+     "name": "Tomato",
+     "native": "Tomato",
+     "type": "produce",
+     "src": [
+      12,
+      10,
+      4
+     ]
+    },
+    {
+     "id": "corn",
+     "name": "Corn",
+     "native": "Corn",
+     "type": "produce",
+     "src": [
+      10,
+      7,
+      4
+     ]
+    },
+    {
+     "id": "onion",
+     "name": "Onion",
+     "native": "Onion",
+     "type": "aromatic",
+     "src": [
+      11,
+      4
+     ]
+    },
+    {
+     "id": "pecan",
+     "name": "Pecan",
+     "native": "Pecan",
+     "type": "produce",
+     "src": [
+      11,
+      10,
+      4
+     ]
+    },
+    {
+     "id": "sesame_seed",
+     "name": "Benne (sesame) seed",
+     "native": "Benne",
+     "type": "spice",
+     "src": [
+      12,
+      4
+     ]
+    },
+    {
+     "id": "ham_hock",
+     "name": "Smoked ham hock",
+     "native": "Ham hock",
+     "type": "protein",
+     "src": [
+      11,
+      9,
+      4
+     ]
+    },
+    {
+     "id": "fatback",
+     "name": "Fatback",
+     "native": "Fatback",
+     "type": "protein",
+     "src": [
+      9,
+      4
+     ]
+    },
+    {
+     "id": "pork",
+     "name": "Pork",
+     "native": "Pork",
+     "type": "protein",
+     "src": [
+      7,
+      4
+     ]
+    },
+    {
+     "id": "catfish",
+     "name": "Catfish",
+     "native": "Catfish",
+     "type": "protein",
+     "src": [
+      9,
+      6,
+      4
+     ]
+    },
+    {
+     "id": "crab",
+     "name": "Blue crab",
+     "native": "Crab",
+     "type": "protein",
+     "src": [
+      10,
+      4
+     ]
+    },
+    {
+     "id": "sorghum_syrup",
+     "name": "Sorghum syrup",
+     "native": "Sorghum",
+     "type": "sweetener",
+     "src": [
+      11,
+      9,
+      7,
+      4
+     ]
+    },
+    {
+     "id": "apple_cider_vinegar",
+     "name": "Apple cider vinegar",
+     "native": "Vinegar",
+     "type": "sauce",
+     "src": [
+      11,
+      7
+     ]
+    },
+    {
+     "id": "mayonnaise",
+     "name": "Mayonnaise (Duke's)",
+     "native": "Duke's mayonnaise",
+     "type": "sauce",
+     "src": [
+      11,
+      13
+     ]
+    }
+   ],
+   "sources": [
+    "https://www.finedininglovers.com/index%2Ephp/explore/articles/top-iconic-american-foods-try",
+    "https://guide.michelin.com/en/article/dining-out/16-iconic-u.s.-dishes-to-try-for-the-nation-s-250th-birthday",
+    "https://www.lovefood.com/gallerylist/111974/americas-top-50-foods-of-all-time",
+    "https://www.2foodtrippers.com/american-food-favorites/",
+    "https://en.wikipedia.org/wiki/List_of_soul_foods_and_dishes",
+    "https://www.tasteofhome.com/collection/southern-food/",
+    "https://www.nationalgeographic.com/travel/article/best-iconic-dishes-southern-states-louisiana-tennessee",
+    "https://bittersoutherner.com/the-seven-essential-southern-dishes",
+    "https://www.thedailymeal.com/24-iconic-southern-dishes-you-need-to-know-how-to-make",
+    "https://dornsife.usc.edu/scribe/2025/09/12/the-origins-and-cultural-significance-of-soul-food/",
+    "https://www.sbs.com.au/food/article/key-ingredients-american/wsqna6f1l",
+    "https://www.chowhound.com/2318509/staple-ingredients-in-southern-kitchens/",
+    "https://www.salon.com/2022/01/28/the-southern-and-low-country-pantry-ingredients-one-cook-cant-live-without_partner/",
+    "https://www.cheapism.com/best-regional-condiments-america"
+   ],
+   "matches": {},
+   "notes": [
+    "Scope: Territory is the Southeast from Virginia and Kentucky to Florida, without Louisiana and Texas. Gumbo, étouffée, po' boys and beignets go to Cajun & Creole; chicken-fried steak and brisket go to American; Key lime pie (Florida) is here.",
+    "Uncertain: fried_chicken, mac_and_cheese and biscuits_and_gravy are also on every national American list; they are placed here because the sources tie them to the South and to soul food.",
+    "Uncertain: shrimp_and_grits and pulled_pork are core but marked rare as Lowcountry and Carolina regional styles; pulled_pork rests on Fine Dining Lovers (North Carolina pulled pork) plus two lists naming Southern barbecue in general.",
+    "Uncertain: chitlins and mint_julep are legendary; mint julep is a Kentucky Derby cocktail, sweet tea is the everyday drink.",
+    "Candidate: Hoppin' John and sweet potato pie (only Wikipedia among pages read), pimento cheese (lovefood, Daily Meal, Cheapism), chicken and waffles (Fine Dining Lovers, Wikipedia), Brunswick stew, burgoo, chicken and dumplings, peach cobbler and the Cuban sandwich (Fine Dining Lovers only).",
+    "Uncertain: buttermilk src 5 (Taste of Home) supports it only through recipe names such as buttermilk biscuits.",
+    "Id: pulled_pork is used instead of a generic barbecue id so other cuisines' barbecue dishes do not collide."
+   ]
+  },
+  "cajun_creole": {
+   "dishes": [
+    {
+     "id": "gumbo",
+     "name": "Gumbo",
+     "native": "Gumbo",
+     "roman": null,
+     "tier": "core",
+     "category": "soup",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      4,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "jambalaya",
+     "name": "Jambalaya",
+     "native": "Jambalaya",
+     "roman": null,
+     "tier": "core",
+     "category": "rice",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "crawfish_etouffee",
+     "name": "Crawfish étouffée",
+     "native": "Étouffée d'écrevisses",
+     "roman": null,
+     "tier": "core",
+     "category": "stew",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      5,
+      3
+     ]
+    },
+    {
+     "id": "red_beans_and_rice",
+     "name": "Red beans and rice",
+     "native": "Red beans and rice",
+     "roman": null,
+     "tier": "core",
+     "category": "rice",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      4,
+      3
+     ]
+    },
+    {
+     "id": "po_boy",
+     "name": "Po' boy",
+     "native": "Po' boy",
+     "roman": null,
+     "tier": "core",
+     "category": "street",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      4,
+      5,
+      6,
+      2
+     ]
+    },
+    {
+     "id": "beignets",
+     "name": "Beignets",
+     "native": "Beignets",
+     "roman": null,
+     "tier": "extended",
+     "category": "fried",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      4,
+      5,
+      6,
+      3
+     ]
+    },
+    {
+     "id": "boudin",
+     "name": "Boudin",
+     "native": "Boudin",
+     "roman": null,
+     "tier": "extended",
+     "category": "other",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      5,
+      2
+     ]
+    },
+    {
+     "id": "muffuletta",
+     "name": "Muffuletta",
+     "native": "Muffuletta",
+     "roman": null,
+     "tier": "extended",
+     "category": "street",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "shrimp_creole",
+     "name": "Shrimp Creole",
+     "native": "Shrimp Creole",
+     "roman": null,
+     "tier": "extended",
+     "category": "stew",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      1,
+      5,
+      3
+     ]
+    },
+    {
+     "id": "pralines",
+     "name": "Pralines",
+     "native": "Pralines",
+     "roman": null,
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      4,
+      5,
+      3
+     ]
+    },
+    {
+     "id": "bananas_foster",
+     "name": "Bananas Foster",
+     "native": "Bananas Foster",
+     "roman": null,
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      4,
+      5,
+      3
+     ]
+    },
+    {
+     "id": "sazerac",
+     "name": "Sazerac",
+     "native": "Sazerac",
+     "roman": null,
+     "tier": "extended",
+     "category": "drink",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      5,
+      3
+     ]
+    }
+   ],
+   "pantry": [
+    {
+     "id": "onion",
+     "name": "Onion",
+     "native": "Onion",
+     "type": "aromatic",
+     "src": [
+      5,
+      8,
+      2
+     ]
+    },
+    {
+     "id": "bell_pepper",
+     "name": "Green bell pepper",
+     "native": "Piment doux",
+     "type": "produce",
+     "src": [
+      5,
+      8,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "celery",
+     "name": "Celery",
+     "native": "Celery",
+     "type": "produce",
+     "src": [
+      5,
+      8,
+      2
+     ]
+    },
+    {
+     "id": "garlic",
+     "name": "Garlic",
+     "native": "Garlic",
+     "type": "aromatic",
+     "src": [
+      8,
+      2
+     ]
+    },
+    {
+     "id": "scallion",
+     "name": "Green onion",
+     "native": "Green onion",
+     "type": "aromatic",
+     "src": [
+      0,
+      8,
+      2
+     ]
+    },
+    {
+     "id": "parsley",
+     "name": "Parsley",
+     "native": "Parsley",
+     "type": "aromatic",
+     "src": [
+      8,
+      2
+     ]
+    },
+    {
+     "id": "thyme",
+     "name": "Thyme",
+     "native": "Thyme",
+     "type": "aromatic",
+     "src": [
+      8,
+      2
+     ]
+    },
+    {
+     "id": "bay_leaf",
+     "name": "Bay leaf",
+     "native": "Bay leaf",
+     "type": "aromatic",
+     "src": [
+      8,
+      2
+     ]
+    },
+    {
+     "id": "cayenne",
+     "name": "Cayenne pepper",
+     "native": "Cayenne",
+     "type": "spice",
+     "src": [
+      8,
+      2
+     ]
+    },
+    {
+     "id": "black_pepper",
+     "name": "Black pepper",
+     "native": "Black pepper",
+     "type": "spice",
+     "src": [
+      8,
+      2
+     ]
+    },
+    {
+     "id": "cajun_seasoning",
+     "name": "Cajun or Creole seasoning",
+     "native": "Cajun seasoning",
+     "type": "spice",
+     "src": [
+      1,
+      8,
+      2
+     ]
+    },
+    {
+     "id": "file_powder",
+     "name": "Filé powder",
+     "native": "Filé",
+     "type": "spice",
+     "src": [
+      0,
+      5,
+      8,
+      2
+     ]
+    },
+    {
+     "id": "hot_sauce",
+     "name": "Louisiana hot sauce",
+     "native": "Hot sauce",
+     "type": "sauce",
+     "src": [
+      8,
+      2
+     ]
+    },
+    {
+     "id": "wheat_flour",
+     "name": "Flour (for roux)",
+     "native": "Flour",
+     "type": "grain",
+     "src": [
+      5,
+      8,
+      2
+     ]
+    },
+    {
+     "id": "long_grain_rice",
+     "name": "Long-grain rice",
+     "native": "Rice",
+     "type": "grain",
+     "src": [
+      0,
+      1,
+      5,
+      2
+     ]
+    },
+    {
+     "id": "okra",
+     "name": "Okra",
+     "native": "Gombo",
+     "type": "produce",
+     "src": [
+      0,
+      5,
+      2
+     ]
+    },
+    {
+     "id": "tomato",
+     "name": "Tomato",
+     "native": "Tomato",
+     "type": "produce",
+     "src": [
+      0,
+      3,
+      1
+     ]
+    },
+    {
+     "id": "andouille",
+     "name": "Andouille sausage",
+     "native": "Andouille",
+     "type": "protein",
+     "src": [
+      5,
+      8,
+      2
+     ]
+    },
+    {
+     "id": "tasso",
+     "name": "Tasso ham",
+     "native": "Tasso",
+     "type": "protein",
+     "src": [
+      0,
+      8,
+      2
+     ]
+    },
+    {
+     "id": "crawfish",
+     "name": "Crawfish",
+     "native": "Écrevisse",
+     "type": "protein",
+     "src": [
+      0,
+      4,
+      5,
+      2
+     ]
+    },
+    {
+     "id": "shrimp",
+     "name": "Shrimp",
+     "native": "Shrimp",
+     "type": "protein",
+     "src": [
+      0,
+      1,
+      5,
+      2
+     ]
+    },
+    {
+     "id": "oyster",
+     "name": "Gulf oysters",
+     "native": "Oysters",
+     "type": "protein",
+     "src": [
+      4,
+      5,
+      3
+     ]
+    },
+    {
+     "id": "pecan",
+     "name": "Pecans",
+     "native": "Pecans",
+     "type": "produce",
+     "src": [
+      5,
+      3
+     ]
+    }
+   ],
+   "sources": [
+    "https://guide.michelin.com/en/article/dining-out/9-iconic-louisiana-dishes-that-define-the-state-s-rich-culinary-heritage",
+    "https://www.tastingtable.com/1629845/cajun-and-creole-dishes-need-to-try",
+    "https://en.wikipedia.org/wiki/Cajun_cuisine",
+    "https://en.wikipedia.org/wiki/Louisiana_Creole_cuisine",
+    "https://www.neworleans.com/blog/post/foods-that-are-worth-the-hype/",
+    "https://www.frommers.com/destinations/new-orleans/in-depth/food--drink",
+    "https://www.2foodtrippers.com/american-food-favorites/",
+    "https://www.finedininglovers.com/index%2Ephp/explore/articles/top-iconic-american-foods-try",
+    "https://cookinglouisiana.com/Cooking/Seasonings.htm"
+   ],
+   "matches": {},
+   "notes": [
+    "Scope: The territory is Louisiana only. Shrimp and grits stays with Southern & Soul; gumbo, jambalaya and po' boy are assigned here even though national lists also name them as American.",
+    "Uncertain: tomato src 1 (Tasting Table) supports it only through shrimp Creole; the Michelin page names tomatoes for Creole gumbo and red jambalaya.",
+    "Uncertain: Sazerac is a cocktail; chosen as the drink entry because Frommer's calls it the official New Orleans cocktail. Café au lait with chicory is an alternative non-alcoholic drink (neworleans.com and Wikipedia).",
+    "Candidate: King cake (neworleans.com and Wikipedia), crawfish boil, dirty rice, maque choux, turtle soup and barbecue shrimp were all supported but left off for list length.",
+    "Uncertain: Cajun seasoning and Creole seasoning are kept as one id, cajun_seasoning.",
+    "Uncertain: native names are English or Louisiana French spellings as used locally; native for crawfish étouffée uses the French form."
+   ]
+  },
+  "mexican": {
+   "dishes": [
+    {
+     "id": "tacos_al_pastor",
+     "name": "Tacos al pastor",
+     "native": "Tacos al pastor",
+     "roman": null,
+     "tier": "core",
+     "category": "street",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      5,
+      8,
+      1
+     ]
+    },
+    {
+     "id": "mole_poblano",
+     "name": "Mole poblano",
+     "native": "Mole poblano",
+     "roman": null,
+     "tier": "core",
+     "category": "braise",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      4,
+      5,
+      8,
+      1
+     ]
+    },
+    {
+     "id": "tamales",
+     "name": "Tamales",
+     "native": "Tamales",
+     "roman": null,
+     "tier": "core",
+     "category": "dumpling",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      5,
+      7,
+      1
+     ]
+    },
+    {
+     "id": "pozole",
+     "name": "Pozole",
+     "native": "Pozole",
+     "roman": null,
+     "tier": "core",
+     "category": "soup",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      3,
+      5,
+      1
+     ]
+    },
+    {
+     "id": "enchiladas",
+     "name": "Enchiladas",
+     "native": "Enchiladas",
+     "roman": null,
+     "tier": "core",
+     "category": "other",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      4,
+      5,
+      1
+     ]
+    },
+    {
+     "id": "cochinita_pibil",
+     "name": "Cochinita pibil",
+     "native": "Cochinita pibil",
+     "roman": null,
+     "tier": "core",
+     "category": "braise",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      5,
+      8,
+      1
+     ]
+    },
+    {
+     "id": "chilaquiles",
+     "name": "Chilaquiles",
+     "native": "Chilaquiles",
+     "roman": null,
+     "tier": "core",
+     "category": "other",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      5,
+      1
+     ]
+    },
+    {
+     "id": "carnitas",
+     "name": "Carnitas",
+     "native": "Carnitas",
+     "roman": null,
+     "tier": "core",
+     "category": "braise",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      5,
+      1
+     ]
+    },
+    {
+     "id": "guacamole",
+     "name": "Guacamole",
+     "native": "Guacamole",
+     "roman": null,
+     "tier": "core",
+     "category": "side",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      5,
+      1
+     ]
+    },
+    {
+     "id": "quesadillas",
+     "name": "Quesadillas",
+     "native": "Quesadillas",
+     "roman": null,
+     "tier": "core",
+     "category": "street",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      5,
+      8,
+      1
+     ]
+    },
+    {
+     "id": "barbacoa",
+     "name": "Barbacoa",
+     "native": "Barbacoa",
+     "roman": null,
+     "tier": "core",
+     "category": "grill",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      2,
+      1
+     ]
+    },
+    {
+     "id": "chiles_en_nogada",
+     "name": "Chiles en nogada",
+     "native": "Chiles en nogada",
+     "roman": null,
+     "tier": "core",
+     "category": "other",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      2,
+      3,
+      5,
+      1
+     ]
+    },
+    {
+     "id": "chiles_rellenos",
+     "name": "Chiles rellenos",
+     "native": "Chiles rellenos",
+     "roman": null,
+     "tier": "extended",
+     "category": "fried",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      5,
+      1
+     ]
+    },
+    {
+     "id": "elote",
+     "name": "Elote and esquites",
+     "native": "Elote / Esquites",
+     "roman": null,
+     "tier": "extended",
+     "category": "street",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      5,
+      1
+     ]
+    },
+    {
+     "id": "churros_mexican",
+     "name": "Churros",
+     "native": "Churros",
+     "roman": null,
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      5,
+      1
+     ]
+    },
+    {
+     "id": "horchata",
+     "name": "Horchata",
+     "native": "Agua de horchata",
+     "roman": null,
+     "tier": "extended",
+     "category": "drink",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      5,
+      8,
+      1
+     ]
+    },
+    {
+     "id": "birria",
+     "name": "Birria",
+     "native": "Birria",
+     "roman": null,
+     "tier": "extended",
+     "category": "stew",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      5,
+      1
+     ]
+    },
+    {
+     "id": "sopes",
+     "name": "Sopes",
+     "native": "Sopes",
+     "roman": null,
+     "tier": "extended",
+     "category": "street",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      5,
+      1
+     ]
+    },
+    {
+     "id": "tlayuda",
+     "name": "Tlayuda",
+     "native": "Tlayuda",
+     "roman": null,
+     "tier": "extended",
+     "category": "street",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      4,
+      5,
+      8,
+      1
+     ]
+    },
+    {
+     "id": "menudo",
+     "name": "Menudo",
+     "native": "Menudo",
+     "roman": null,
+     "tier": "extended",
+     "category": "soup",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      5,
+      1
+     ]
+    },
+    {
+     "id": "torta_ahogada",
+     "name": "Torta ahogada",
+     "native": "Torta ahogada",
+     "roman": null,
+     "tier": "extended",
+     "category": "street",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      5,
+      1
+     ]
+    },
+    {
+     "id": "aguachile",
+     "name": "Aguachile",
+     "native": "Aguachile",
+     "roman": null,
+     "tier": "extended",
+     "category": "salad",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      2,
+      5
+     ]
+    },
+    {
+     "id": "machaca",
+     "name": "Machaca",
+     "native": "Machaca",
+     "roman": null,
+     "tier": "extended",
+     "category": "other",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      2,
+      5,
+      1
+     ]
+    },
+    {
+     "id": "tres_leches",
+     "name": "Tres leches cake",
+     "native": "Pastel de tres leches",
+     "roman": null,
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      6,
+      7,
+      5,
+      1
+     ]
+    },
+    {
+     "id": "pupusas",
+     "name": "Pupusas",
+     "native": "Pupusas",
+     "roman": null,
+     "tier": "extended",
+     "category": "street",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      7,
+      8
+     ]
+    },
+    {
+     "id": "cabrito",
+     "name": "Cabrito",
+     "native": "Cabrito",
+     "roman": null,
+     "tier": "extended",
+     "category": "grill",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "tikin_xic",
+     "name": "Tikin xic",
+     "native": "Pescado tikin xic",
+     "roman": null,
+     "tier": "extended",
+     "category": "grill",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      2,
+      4
+     ]
+    },
+    {
+     "id": "chapulines",
+     "name": "Chapulines",
+     "native": "Chapulines",
+     "roman": null,
+     "tier": "extended",
+     "category": "snack",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      4,
+      5,
+      1
+     ]
+    },
+    {
+     "id": "pan_de_muerto",
+     "name": "Pan de muerto",
+     "native": "Pan de muerto",
+     "roman": null,
+     "tier": "extended",
+     "category": "bread",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      6,
+      1
+     ]
+    },
+    {
+     "id": "pulque",
+     "name": "Pulque",
+     "native": "Pulque",
+     "roman": null,
+     "tier": "extended",
+     "category": "drink",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      5,
+      8,
+      1
+     ]
+    }
+   ],
+   "pantry": [
+    {
+     "id": "masa_harina",
+     "name": "Masa harina",
+     "native": "Harina de maíz",
+     "type": "grain",
+     "src": [
+      11,
+      12,
+      1
+     ]
+    },
+    {
+     "id": "corn_tortilla",
+     "name": "Corn tortillas",
+     "native": "Tortillas de maíz",
+     "type": "grain",
+     "src": [
+      10,
+      11
+     ]
+    },
+    {
+     "id": "hominy",
+     "name": "Hominy",
+     "native": "Maíz pozolero",
+     "type": "grain",
+     "src": [
+      10,
+      11,
+      12
+     ]
+    },
+    {
+     "id": "corn_husk",
+     "name": "Corn husks",
+     "native": "Hojas de maíz",
+     "type": "other",
+     "src": [
+      11,
+      12
+     ]
+    },
+    {
+     "id": "long_grain_rice",
+     "name": "White rice",
+     "native": "Arroz",
+     "type": "grain",
+     "src": [
+      10,
+      1
+     ]
+    },
+    {
+     "id": "black_bean",
+     "name": "Black beans",
+     "native": "Frijoles negros",
+     "type": "produce",
+     "src": [
+      10,
+      11,
+      12
+     ]
+    },
+    {
+     "id": "pinto_bean",
+     "name": "Pinto beans",
+     "native": "Frijoles pintos",
+     "type": "produce",
+     "src": [
+      10,
+      11,
+      12
+     ]
+    },
+    {
+     "id": "tomato",
+     "name": "Tomato",
+     "native": "Jitomate",
+     "type": "produce",
+     "src": [
+      10,
+      1
+     ]
+    },
+    {
+     "id": "tomatillo",
+     "name": "Tomatillo",
+     "native": "Tomate verde",
+     "type": "produce",
+     "src": [
+      11,
+      13
+     ]
+    },
+    {
+     "id": "onion",
+     "name": "White onion",
+     "native": "Cebolla blanca",
+     "type": "aromatic",
+     "src": [
+      10,
+      11
+     ]
+    },
+    {
+     "id": "avocado",
+     "name": "Avocado",
+     "native": "Aguacate",
+     "type": "produce",
+     "src": [
+      11,
+      13
+     ]
+    },
+    {
+     "id": "cilantro",
+     "name": "Cilantro",
+     "native": "Cilantro",
+     "type": "aromatic",
+     "src": [
+      9,
+      11,
+      12
+     ]
+    },
+    {
+     "id": "epazote",
+     "name": "Epazote",
+     "native": "Epazote",
+     "type": "aromatic",
+     "src": [
+      9,
+      11,
+      12
+     ]
+    },
+    {
+     "id": "oregano",
+     "name": "Mexican oregano",
+     "native": "Orégano mexicano",
+     "type": "aromatic",
+     "src": [
+      9,
+      11
+     ]
+    },
+    {
+     "id": "bay_leaf",
+     "name": "Bay leaf",
+     "native": "Hoja de laurel",
+     "type": "aromatic",
+     "src": [
+      9,
+      10,
+      11,
+      12
+     ]
+    },
+    {
+     "id": "thyme",
+     "name": "Thyme",
+     "native": "Tomillo",
+     "type": "aromatic",
+     "src": [
+      11,
+      12
+     ]
+    },
+    {
+     "id": "cinnamon",
+     "name": "Ceylon cinnamon",
+     "native": "Canela",
+     "type": "spice",
+     "src": [
+      9,
+      11,
+      12
+     ]
+    },
+    {
+     "id": "cumin",
+     "name": "Cumin",
+     "native": "Comino",
+     "type": "spice",
+     "src": [
+      11,
+      12
+     ]
+    },
+    {
+     "id": "achiote",
+     "name": "Achiote (annatto) paste",
+     "native": "Achiote / Recado rojo",
+     "type": "sauce",
+     "src": [
+      9,
+      10,
+      11,
+      12,
+      1
+     ]
+    },
+    {
+     "id": "guajillo",
+     "name": "Guajillo chile",
+     "native": "Chile guajillo",
+     "type": "spice",
+     "src": [
+      9,
+      11,
+      12
+     ]
+    },
+    {
+     "id": "ancho",
+     "name": "Ancho chile",
+     "native": "Chile ancho",
+     "type": "spice",
+     "src": [
+      9,
+      11,
+      12
+     ]
+    },
+    {
+     "id": "chile_de_arbol",
+     "name": "Chile de árbol",
+     "native": "Chile de árbol",
+     "type": "spice",
+     "src": [
+      9,
+      11,
+      12
+     ]
+    },
+    {
+     "id": "chipotle_in_adobo",
+     "name": "Chipotles in adobo",
+     "native": "Chiles chipotles en adobo",
+     "type": "sauce",
+     "src": [
+      9,
+      10,
+      11
+     ]
+    },
+    {
+     "id": "jalapeno",
+     "name": "Jalapeño",
+     "native": "Chile jalapeño",
+     "type": "produce",
+     "src": [
+      9,
+      10,
+      11,
+      12
+     ]
+    },
+    {
+     "id": "poblano",
+     "name": "Poblano chile",
+     "native": "Chile poblano",
+     "type": "produce",
+     "src": [
+      11,
+      12
+     ]
+    },
+    {
+     "id": "serrano",
+     "name": "Serrano chile",
+     "native": "Chile serrano",
+     "type": "produce",
+     "src": [
+      11,
+      12
+     ]
+    },
+    {
+     "id": "habanero",
+     "name": "Habanero chile",
+     "native": "Chile habanero",
+     "type": "produce",
+     "src": [
+      11,
+      12
+     ]
+    },
+    {
+     "id": "queso_fresco",
+     "name": "Queso fresco",
+     "native": "Queso fresco",
+     "type": "dairy",
+     "src": [
+      11,
+      1
+     ]
+    },
+    {
+     "id": "chorizo",
+     "name": "Chorizo",
+     "native": "Chorizo",
+     "type": "protein",
+     "src": [
+      11,
+      1
+     ]
+    },
+    {
+     "id": "lard",
+     "name": "Pork lard",
+     "native": "Manteca de cerdo",
+     "type": "other",
+     "src": [
+      10,
+      12
+     ]
+    },
+    {
+     "id": "pumpkin_seed",
+     "name": "Pumpkin seeds",
+     "native": "Pepitas",
+     "type": "other",
+     "src": [
+      10,
+      11
+     ]
+    },
+    {
+     "id": "piloncillo",
+     "name": "Piloncillo",
+     "native": "Piloncillo",
+     "type": "sweetener",
+     "src": [
+      10,
+      11,
+      12
+     ]
+    },
+    {
+     "id": "mexican_chocolate",
+     "name": "Mexican chocolate",
+     "native": "Chocolate de mesa",
+     "type": "sweetener",
+     "src": [
+      10,
+      12,
+      1
+     ]
+    },
+    {
+     "id": "vanilla",
+     "name": "Vanilla",
+     "native": "Vainilla",
+     "type": "spice",
+     "src": [
+      11,
+      13
+     ]
+    },
+    {
+     "id": "hibiscus",
+     "name": "Dried hibiscus (jamaica)",
+     "native": "Flor de jamaica",
+     "type": "other",
+     "src": [
+      11,
+      1
+     ]
+    }
+   ],
+   "sources": [
+    "https://www.chowhound.com/2318965/classic-foods-from-mexico-try-once/",
+    "https://en.wikipedia.org/wiki/Mexican_cuisine",
+    "https://www.mexicodesconocido.com.mx/20-platillos-para-saborear-mexico.html",
+    "https://www.tastingtable.com/693833/traditional-mexican-dishes/",
+    "https://afar.com/magazine/9-mexican-foods-youve-never-heard-of-but-should-try-immediately",
+    "https://bucketlistjourney.net/mexican-food-of-mexico/",
+    "https://www.tastingtable.com/1706688/mexican-desserts-try-once/",
+    "https://www.remitly.com/blog/food/central-american-cuisine",
+    "https://www.gadventures.com/blog/best-food-central-america/",
+    "https://mexiconewsdaily.com/lifestyle/food/ingredients-to-stock-a-mexican-kitchen/",
+    "https://www.chowhound.com/2315233/mexican-ingredients-always-keep-kitchen-cabinets/",
+    "https://www.holajalapeno.com/inside-a-mexican-pantry-the-ultimate-guide/",
+    "https://mexiconewsdaily.com/lifestyle/food/not-just-chiles-very-mexican-ingredients-to-have-on-hand-for-cooking/",
+    "https://www.tastingtable.com/1949328/iconic-ingredients-native-north-america"
+   ],
+   "matches": {},
+   "notes": [
+    "Scope: The territory adds El Salvador, Guatemala and Honduras. Only pupusas (El Salvador) is included from them. Baleadas (Honduras) and pepián (Guatemala) are candidates, supported by Remitly and G Adventures.",
+    "Id: churros_mexican is suffixed because churros originate in Spanish cuisine (another region).",
+    "Uncertain: tres_leches has a disputed origin (Remitly and others mention Nicaragua, which the map assigns to Caribbean). It is kept here because Mexican dessert lists claim it most.",
+    "Uncertain: barbacoa is core on México Desconocido and Wikipedia only; it could be swapped for huevos rancheros (Bucket List Journey and Wikipedia).",
+    "Uncertain: chiles_en_nogada is core but marked rare because it is seasonal (August and September) and Pueblan.",
+    "Uncertain: Bucket List Journey is a travel blog; it is never the only non-Wikipedia source except for guacamole, churros and the tres leches entry, where a second publisher also names the dish.",
+    "Candidate: Huevos rancheros, flan, arroz con leche, conchas and pan dulce, atole and champurrado, sopa de lima, cemita poblana, tacos árabes, Baja fish tacos, gorditas, pambazo, mezcal and tequila.",
+    "Uncertain: tomatillo and avocado use Tasting Table's native North American ingredients page as the second source; vanilla and hibiscus use HolaJalapeno plus a single second publisher."
+   ]
+  }
+ }
+}

@@ -1,0 +1,319 @@
+{
+ "region": "east_asia",
+ "regionName": "East Asia",
+ "cuisines": [
+  {
+   "id": "korean",
+   "name": "Korean",
+   "native": "한식",
+   "size": 3,
+   "mapTerritory": [
+    "North Korea",
+    "South Korea"
+   ]
+  },
+  {
+   "id": "japanese",
+   "name": "Japanese",
+   "native": "和食",
+   "size": 4,
+   "mapTerritory": [
+    "Japan"
+   ]
+  },
+  {
+   "id": "northern_chinese",
+   "name": "Northern Chinese",
+   "native": "北方菜",
+   "size": 4,
+   "mapTerritory": [
+    "China: Hebei",
+    "China: Shanxi",
+    "China: Liaoning",
+    "China: Jilin",
+    "China: Heilongjiang",
+    "China: Shandong",
+    "China: Henan",
+    "China: Shaanxi",
+    "China: Gansu",
+    "China: Ningxia",
+    "China: Beijing",
+    "China: Tianjin"
+   ]
+  },
+  {
+   "id": "sichuan",
+   "name": "Sichuan & Chongqing",
+   "native": "川渝菜",
+   "size": 4,
+   "mapTerritory": [
+    "China: Sichuan",
+    "China: Guizhou",
+    "China: Chongqing"
+   ]
+  },
+  {
+   "id": "cantonese",
+   "name": "Cantonese",
+   "native": "粤菜",
+   "size": 4,
+   "mapTerritory": [
+    "Hong Kong",
+    "Macao",
+    "China: Guangdong",
+    "China: Guangxi"
+   ]
+  },
+  {
+   "id": "jiangnan",
+   "name": "Jiangnan (Shanghai, Zhejiang)",
+   "native": "江浙菜",
+   "size": 3,
+   "mapTerritory": [
+    "China: Jiangsu",
+    "China: Zhejiang",
+    "China: Anhui",
+    "China: Shanghai"
+   ]
+  },
+  {
+   "id": "hunan",
+   "name": "Hunan",
+   "native": "湘菜",
+   "size": 3,
+   "mapTerritory": [
+    "China: Jiangxi",
+    "China: Hubei",
+    "China: Hunan"
+   ]
+  },
+  {
+   "id": "fujian",
+   "name": "Fujian",
+   "native": "闽菜",
+   "size": 2,
+   "mapTerritory": [
+    "China: Fujian"
+   ]
+  },
+  {
+   "id": "yunnan",
+   "name": "Yunnan",
+   "native": "滇菜",
+   "size": 3,
+   "mapTerritory": [
+    "China: Yunnan"
+   ]
+  },
+  {
+   "id": "hainanese",
+   "name": "Hainanese",
+   "native": "琼菜",
+   "size": 1,
+   "mapTerritory": [
+    "China: Hainan"
+   ]
+  },
+  {
+   "id": "taiwanese",
+   "name": "Taiwanese",
+   "native": "台菜",
+   "size": 2,
+   "mapTerritory": [
+    "Taiwan"
+   ]
+  },
+  {
+   "id": "xinjiang",
+   "name": "Xinjiang (Uyghur)",
+   "native": "",
+   "size": 2,
+   "mapTerritory": [
+    "China: Xinjiang"
+   ]
+  },
+  {
+   "id": "tibetan",
+   "name": "Tibetan",
+   "native": "",
+   "size": 1,
+   "mapTerritory": [
+    "China: Tibet",
+    "China: Qinghai"
+   ]
+  },
+  {
+   "id": "mongolian",
+   "name": "Mongolian",
+   "native": "",
+   "size": 1,
+   "mapTerritory": [
+    "Mongolia",
+    "China: Inner Mongolia"
+   ]
+  }
+ ],
+ "jonnyDishes": [
+  {
+   "id": "sundubu_jjigae",
+   "name": "Sundubu-jjigae",
+   "native": "순두부찌개",
+   "english": "Soft tofu stew",
+   "cuisine": "korean"
+  },
+  {
+   "id": "jjajangmyeon",
+   "name": "Jjajangmyeon",
+   "native": "짜장면",
+   "english": "Black bean noodles",
+   "cuisine": "korean"
+  },
+  {
+   "id": "budae_jjigae",
+   "name": "Budae-jjigae",
+   "native": "부대찌개",
+   "english": "Army base stew",
+   "cuisine": "korean"
+  },
+  {
+   "id": "galbitang",
+   "name": "Galbitang",
+   "native": "갈비탕",
+   "english": "Short rib soup",
+   "cuisine": "korean"
+  },
+  {
+   "id": "gyeran_jjim",
+   "name": "Gyeran-jjim",
+   "native": "계란찜",
+   "english": "Steamed egg",
+   "cuisine": "korean"
+  },
+  {
+   "id": "doenjang_jjigae",
+   "name": "Doenjang-jjigae",
+   "native": "된장찌개",
+   "english": "Soybean paste stew",
+   "cuisine": "korean"
+  },
+  {
+   "id": "pajeon",
+   "name": "Pajeon",
+   "native": "파전",
+   "english": "Scallion pancake",
+   "cuisine": "korean"
+  },
+  {
+   "id": "bulgogi",
+   "name": "Bulgogi",
+   "native": "불고기",
+   "english": "Marinated grilled beef",
+   "cuisine": "korean"
+  },
+  {
+   "id": "miyeokguk",
+   "name": "Miyeokguk",
+   "native": "미역국",
+   "english": "Seaweed soup",
+   "cuisine": "korean"
+  },
+  {
+   "id": "tteokguk",
+   "name": "Tteokguk",
+   "native": "떡국",
+   "english": "Rice cake soup",
+   "cuisine": "korean"
+  },
+  {
+   "id": "shuizhu_yu",
+   "name": "Shuizhu yu",
+   "native": "水煮鱼",
+   "english": "Sichuan boiled fish",
+   "cuisine": "sichuan"
+  },
+  {
+   "id": "mapo_tofu",
+   "name": "Mapo tofu",
+   "native": "麻婆豆腐",
+   "english": "Mapo tofu",
+   "cuisine": "sichuan"
+  },
+  {
+   "id": "dan_dan",
+   "name": "Dan dan noodles",
+   "native": "担担面",
+   "english": "Dan dan noodles",
+   "cuisine": "sichuan"
+  },
+  {
+   "id": "chongqing_xiaomian",
+   "name": "Chongqing xiaomian",
+   "native": "重庆小面",
+   "english": "Chongqing street noodles",
+   "cuisine": "sichuan"
+  },
+  {
+   "id": "kaoyu",
+   "name": "Kaoyu",
+   "native": "烤鱼",
+   "english": "Grilled fish in chili broth (Wanzhou style)",
+   "cuisine": "sichuan"
+  },
+  {
+   "id": "pork_chive_dumplings",
+   "name": "Pork and chive dumplings",
+   "native": "猪肉韭菜饺子",
+   "english": "Pork and chive dumplings",
+   "cuisine": "northern_chinese"
+  },
+  {
+   "id": "wonton_noodle_soup",
+   "name": "Wonton noodle soup",
+   "native": "雲吞麵",
+   "english": "Wonton noodle soup",
+   "cuisine": "cantonese"
+  },
+  {
+   "id": "ramen",
+   "name": "Ramen",
+   "native": "ラーメン",
+   "english": "Ramen",
+   "cuisine": "japanese"
+  },
+  {
+   "id": "udon",
+   "name": "Udon",
+   "native": "うどん",
+   "english": "Kake udon (hot broth)",
+   "cuisine": "japanese"
+  },
+  {
+   "id": "miso_soup",
+   "name": "Miso soup",
+   "native": "味噌汁",
+   "english": "Miso soup",
+   "cuisine": "japanese"
+  },
+  {
+   "id": "curry_udon",
+   "name": "Curry udon",
+   "native": "カレーうどん",
+   "english": "Curry udon",
+   "cuisine": "japanese"
+  },
+  {
+   "id": "yakisoba",
+   "name": "Yakisoba",
+   "native": "焼きそば",
+   "english": "Stir-fried noodles",
+   "cuisine": "japanese"
+  },
+  {
+   "id": "miso_salmon",
+   "name": "Miso-glazed salmon",
+   "native": "鮭の味噌焼き",
+   "english": "Miso-glazed salmon",
+   "cuisine": "japanese"
+  }
+ ]
+}

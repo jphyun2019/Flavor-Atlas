@@ -1,0 +1,1018 @@
+{
+ "region": "east_asia",
+ "cuisine": "japanese",
+ "dishes": [
+  {
+   "id": "sushi",
+   "name": "Sushi",
+   "native": "寿司",
+   "roman": "sushi",
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "id": "sashimi",
+   "name": "Sashimi",
+   "native": "刺身",
+   "roman": "sashimi",
+   "tier": "core",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "id": "ramen",
+   "name": "Ramen",
+   "native": "ラーメン",
+   "roman": "raamen",
+   "tier": "core",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "id": "tempura",
+   "name": "Tempura",
+   "native": "天ぷら",
+   "roman": "tenpura",
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    9
+   ]
+  },
+  {
+   "id": "udon",
+   "name": "Udon",
+   "native": "うどん",
+   "roman": "udon",
+   "tier": "core",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "id": "soba",
+   "name": "Soba",
+   "native": "そば",
+   "roman": "soba",
+   "tier": "core",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "id": "miso_soup",
+   "name": "Miso soup",
+   "native": "味噌汁",
+   "roman": "misoshiru",
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "yakitori",
+   "name": "Yakitori",
+   "native": "焼き鳥",
+   "roman": "yakitori",
+   "tier": "core",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "id": "tonkatsu",
+   "name": "Tonkatsu",
+   "native": "とんかつ",
+   "roman": "tonkatsu",
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "id": "onigiri",
+   "name": "Onigiri",
+   "native": "おにぎり",
+   "roman": "onigiri",
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    7,
+    9
+   ]
+  },
+  {
+   "id": "curry_rice",
+   "name": "Japanese curry rice",
+   "native": "カレーライス",
+   "roman": "karee raisu",
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    5,
+    7
+   ]
+  },
+  {
+   "id": "gyoza",
+   "name": "Gyoza",
+   "native": "餃子",
+   "roman": "gyouza",
+   "tier": "core",
+   "category": "dumpling",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    9
+   ]
+  },
+  {
+   "id": "okonomiyaki",
+   "name": "Okonomiyaki",
+   "native": "お好み焼き",
+   "roman": "okonomiyaki",
+   "tier": "core",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "id": "nikujaga",
+   "name": "Nikujaga",
+   "native": "肉じゃが",
+   "roman": "nikujaga",
+   "tier": "core",
+   "category": "braise",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    6,
+    7,
+    8,
+    10
+   ]
+  },
+  {
+   "id": "tamagoyaki",
+   "name": "Tamagoyaki",
+   "native": "玉子焼き",
+   "roman": "tamagoyaki",
+   "tier": "core",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "id": "sukiyaki",
+   "name": "Sukiyaki",
+   "native": "すき焼き",
+   "roman": "sukiyaki",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "gyudon",
+   "name": "Gyudon",
+   "native": "牛丼",
+   "roman": "gyuudon",
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    4,
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "takoyaki",
+   "name": "Takoyaki",
+   "native": "たこ焼き",
+   "roman": "takoyaki",
+   "tier": "extended",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    5,
+    7
+   ]
+  },
+  {
+   "id": "karaage",
+   "name": "Karaage",
+   "native": "唐揚げ",
+   "roman": "karaage",
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    4,
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "yakisoba",
+   "name": "Yakisoba",
+   "native": "焼きそば",
+   "roman": "yakisoba",
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    4,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "oyakodon",
+   "name": "Oyakodon",
+   "native": "親子丼",
+   "roman": "oyakodon",
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "id": "omurice",
+   "name": "Omurice",
+   "native": "オムライス",
+   "roman": "omuraisu",
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    7,
+    9
+   ]
+  },
+  {
+   "id": "oden",
+   "name": "Oden",
+   "native": "おでん",
+   "roman": "oden",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    4,
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "shabu_shabu",
+   "name": "Shabu-shabu",
+   "native": "しゃぶしゃぶ",
+   "roman": "shabushabu",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    5,
+    7
+   ]
+  },
+  {
+   "id": "natto",
+   "name": "Natto",
+   "native": "納豆",
+   "roman": "nattou",
+   "tier": "extended",
+   "category": "side",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    4,
+    6,
+    9
+   ]
+  },
+  {
+   "id": "katsudon",
+   "name": "Katsudon",
+   "native": "カツ丼",
+   "roman": "katsudon",
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    4
+   ]
+  },
+  {
+   "id": "yakiniku",
+   "name": "Yakiniku",
+   "native": "焼肉",
+   "roman": "yakiniku",
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    7
+   ]
+  },
+  {
+   "id": "teppanyaki",
+   "name": "Teppanyaki",
+   "native": "鉄板焼き",
+   "roman": "teppanyaki",
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "rare",
+   "abroad": true,
+   "src": [
+    1,
+    2,
+    4
+   ]
+  },
+  {
+   "id": "kushikatsu",
+   "name": "Kushikatsu",
+   "native": "串カツ",
+   "roman": "kushikatsu",
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    4,
+    5,
+    1,
+    7
+   ]
+  },
+  {
+   "id": "somen",
+   "name": "Somen",
+   "native": "そうめん",
+   "roman": "soumen",
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    7
+   ]
+  },
+  {
+   "id": "agedashi_tofu",
+   "name": "Agedashi tofu",
+   "native": "揚げ出し豆腐",
+   "roman": "agedashi doufu",
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "hambagu",
+   "name": "Hambagu (Japanese hamburger steak)",
+   "native": "ハンバーグ",
+   "roman": "hanbaagu",
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "shogayaki",
+   "name": "Buta shogayaki (ginger pork)",
+   "native": "豚の生姜焼き",
+   "roman": "buta no shougayaki",
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    7,
+    8,
+    10
+   ]
+  },
+  {
+   "id": "tsukune",
+   "name": "Tsukune",
+   "native": "つくね",
+   "roman": "tsukune",
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    7,
+    9
+   ]
+  },
+  {
+   "id": "yakizakana",
+   "name": "Yakizakana (grilled fish)",
+   "native": "焼き魚",
+   "roman": "yakizakana",
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    4,
+    8
+   ]
+  },
+  {
+   "id": "inarizushi",
+   "name": "Inarizushi",
+   "native": "稲荷寿司",
+   "roman": "inarizushi",
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    7,
+    9
+   ]
+  },
+  {
+   "id": "dorayaki",
+   "name": "Dorayaki",
+   "native": "どら焼き",
+   "roman": "dorayaki",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "chirashizushi",
+   "name": "Chirashizushi",
+   "native": "ちらし寿司",
+   "roman": "chirashizushi",
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    7,
+    8
+   ]
+  },
+  {
+   "id": "takikomi_gohan",
+   "name": "Takikomi gohan",
+   "native": "炊き込みご飯",
+   "roman": "takikomi gohan",
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    8,
+    10
+   ]
+  },
+  {
+   "id": "chawanmushi",
+   "name": "Chawanmushi",
+   "native": "茶碗蒸し",
+   "roman": "chawanmushi",
+   "tier": "extended",
+   "category": "side",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    5,
+    6,
+    9
+   ]
+  },
+  {
+   "id": "unagi_kabayaki",
+   "name": "Unagi kabayaki",
+   "native": "鰻の蒲焼き",
+   "roman": "unagi no kabayaki",
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    5,
+    8
+   ]
+  },
+  {
+   "id": "mochi",
+   "name": "Mochi",
+   "native": "餅",
+   "roman": "mochi",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "chanko_nabe",
+   "name": "Chanko nabe",
+   "native": "ちゃんこ鍋",
+   "roman": "chanko nabe",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    1,
+    7
+   ]
+  }
+ ],
+ "pantry": [
+  {
+   "id": "soy_sauce",
+   "name": "Soy sauce",
+   "native": "醤油",
+   "type": "sauce",
+   "src": [
+    6,
+    11,
+    12,
+    13,
+    14,
+    15
+   ]
+  },
+  {
+   "id": "miso",
+   "name": "Miso",
+   "native": "味噌",
+   "type": "paste",
+   "src": [
+    6,
+    11,
+    12,
+    13,
+    14,
+    15
+   ]
+  },
+  {
+   "id": "dashi",
+   "name": "Dashi",
+   "native": "出汁",
+   "type": "stock",
+   "src": [
+    6,
+    11,
+    12,
+    14,
+    15
+   ]
+  },
+  {
+   "id": "mirin",
+   "name": "Mirin",
+   "native": "みりん",
+   "type": "sauce",
+   "src": [
+    6,
+    12,
+    13,
+    14,
+    15
+   ]
+  },
+  {
+   "id": "sake",
+   "name": "Cooking sake",
+   "native": "酒",
+   "type": "sauce",
+   "src": [
+    6,
+    11,
+    12,
+    13,
+    14,
+    15
+   ]
+  },
+  {
+   "id": "rice_vinegar",
+   "name": "Rice vinegar",
+   "native": "米酢",
+   "type": "sauce",
+   "src": [
+    11,
+    12,
+    13,
+    14,
+    15
+   ]
+  },
+  {
+   "id": "ponzu",
+   "name": "Ponzu",
+   "native": "ポン酢",
+   "type": "sauce",
+   "src": [
+    14,
+    15
+   ]
+  },
+  {
+   "id": "tonkatsu_sauce",
+   "name": "Tonkatsu sauce",
+   "native": "とんかつソース",
+   "type": "sauce",
+   "src": [
+    11,
+    13
+   ]
+  },
+  {
+   "id": "japanese_mayonnaise",
+   "name": "Japanese mayonnaise",
+   "native": "マヨネーズ",
+   "type": "sauce",
+   "src": [
+    13,
+    14,
+    15
+   ]
+  },
+  {
+   "id": "curry_roux",
+   "name": "Japanese curry roux",
+   "native": "カレールウ",
+   "type": "paste",
+   "src": [
+    14,
+    15
+   ]
+  },
+  {
+   "id": "katsuobushi",
+   "name": "Katsuobushi",
+   "native": "鰹節",
+   "type": "other",
+   "src": [
+    6,
+    11,
+    12,
+    13,
+    15
+   ]
+  },
+  {
+   "id": "kombu",
+   "name": "Kombu",
+   "native": "昆布",
+   "type": "other",
+   "src": [
+    11,
+    12,
+    13,
+    15
+   ]
+  },
+  {
+   "id": "nori",
+   "name": "Nori",
+   "native": "海苔",
+   "type": "garnish",
+   "src": [
+    6,
+    12,
+    13,
+    15
+   ]
+  },
+  {
+   "id": "sesame_oil",
+   "name": "Toasted sesame oil",
+   "native": "ごま油",
+   "type": "fat",
+   "src": [
+    11,
+    13,
+    15
+   ]
+  },
+  {
+   "id": "sesame_seed",
+   "name": "Sesame seeds",
+   "native": "ごま",
+   "type": "nut",
+   "src": [
+    6,
+    12,
+    13
+   ]
+  },
+  {
+   "id": "shichimi_togarashi",
+   "name": "Shichimi togarashi",
+   "native": "七味唐辛子",
+   "type": "spice",
+   "src": [
+    12,
+    13,
+    15
+   ]
+  },
+  {
+   "id": "furikake",
+   "name": "Furikake",
+   "native": "ふりかけ",
+   "type": "garnish",
+   "src": [
+    12,
+    13,
+    14,
+    15
+   ]
+  },
+  {
+   "id": "wasabi",
+   "name": "Wasabi",
+   "native": "わさび",
+   "type": "aromatic",
+   "src": [
+    6,
+    12
+   ]
+  },
+  {
+   "id": "umeboshi",
+   "name": "Umeboshi",
+   "native": "梅干し",
+   "type": "pickle",
+   "src": [
+    6,
+    12,
+    14,
+    15
+   ]
+  },
+  {
+   "id": "gari",
+   "name": "Pickled sushi ginger (gari)",
+   "native": "ガリ",
+   "type": "pickle",
+   "src": [
+    12,
+    14
+   ]
+  },
+  {
+   "id": "yuzu",
+   "name": "Yuzu",
+   "native": "柚子",
+   "type": "citrus",
+   "src": [
+    6,
+    12,
+    15
+   ]
+  }
+ ],
+ "sources": [
+  "https://www.chefspencil.com/top-25-japanese-foods/",
+  "https://www.japan-guide.com/e/e2035.html",
+  "https://www.tastingtable.com/757923/japanese-dishes-you-need-to-try-at-least-once/",
+  "https://www.japan.travel/en/au/experience/cuisine/10-dishes-you-shouldnt-leave-japan-without-trying/",
+  "https://livejapan.com/en/article-a0002670",
+  "https://www.2foodtrippers.com/japanese-food-favorites/",
+  "https://en.wikipedia.org/wiki/Japanese_cuisine",
+  "https://japanesetaste.com/blogs/japanese-taste-blog/a-list-of-popular-foods-in-japan-50-must-try-dishes-from-traditional-to-modern",
+  "https://sudachirecipes.com/traditional-japanese-recipes/",
+  "https://www.saveur.com/best-japanese-recipes",
+  "https://www.tsunagujapan.com/en/8-dishes-that-taste-like-home/",
+  "https://japan.recipetineats.com/pantry-essentials-for-japanese-home-cooking-part-2/",
+  "https://publish.illinois.edu/japanesefood/home/pantry-html",
+  "https://www.tasteofhome.com/collection/japanese-ingredients-you-need-in-your-kitchen/",
+  "https://www.chopstickchronicles.com/pantry/",
+  "https://japanesetaste.com/blogs/japanese-taste-blog/15-must-have-japanese-pantry-staples-for-everyday-cooking"
+ ],
+ "matches": {
+  "ramen": "ramen",
+  "udon": "udon",
+  "miso_soup": "miso_soup",
+  "curry_udon": null,
+  "yakisoba": "yakisoba",
+  "miso_salmon": null
+ },
+ "notes": [
+  "Uncertain: yakiniku is included although it is Korean-derived; sources 0 to 5 and 7 name it as a Japanese dish. Gyoza is likewise Chinese-derived but listed by all sources as a Japanese staple.",
+  "Uncertain: natto sources 1, 2, 4, 6 and 9 come from the earlier pass (1, 2, 4, 6) plus Saveur's natto gohan; the japan-guide page re-read this pass did not name natto itself.",
+  "Uncertain: dorayaki is a griddled pancake sandwich and kept as not baked; taiyaki (mould-cooked, close to baking) was left out. Matcha was dropped from the earlier list as a drink.",
+  "Candidate: tsukemen, chicken nanban, menchi katsu, korokke, hayashi rice, hiyayakko, yudofu, tendon, chazuke, kitsune udon, tonjiru, buta kakuni, saba shioyaki, saba misoni, kinpira gobo, Japanese potato salad, goya champuru, nikuman, fugu, katsuo no tataki, doria, taco rice each had only one source read this pass.",
+  "Candidate: saikyo-yaki (miso-marinated fish) appears in Sudachi only; miso-glazed salmon (miso_salmon) stays off-list, and curry udon does not match curry_rice.",
+  "Scope: web-fetch budget ran out mid-task, so lists rest on japan-guide, Japanese Taste, Sudachi, Saveur, Tsunagu Japan and the earlier pass's pages; TasteAtlas and Just One Cookbook would not load.",
+  "Id: pantry items from the earlier pass that are not flavor-defining (rice, soba noodles, panko, potato starch, daikon, tofu, aburaage, scallion, wakame) were dropped; aonori and beni_shoga had no source this pass and are not listed."
+ ]
+}
