@@ -207,6 +207,10 @@
     2,
     6,
     7
+   ],
+   "aliases": [
+    "Pitir manta",
+    "Thin-skin bun"
    ]
   },
   {
@@ -235,6 +239,103 @@
    "src": [
     0,
     4
+   ]
+  },
+  {
+   "id": "gangzirou",
+   "name": "Gangzirou (lamb stewed in a jar)",
+   "native": "缸子肉",
+   "roman": "gangzirou",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    4,
+    11,
+    16
+   ]
+  },
+  {
+   "id": "chuchura",
+   "name": "Chuchura (Uyghur dumplings in broth)",
+   "native": "چۆچۈرە",
+   "roman": "chuchura",
+   "tier": "extended",
+   "category": "dumpling",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    11,
+    12,
+    13
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "central_asian",
+     "dish": "chuchvara",
+     "note": "Distinct regional versions of small meat dumplings served in broth.",
+     "src": []
+    }
+   ]
+  },
+  {
+   "id": "dingding_chaomian",
+   "name": "Dingding chaomian (diced noodle stir-fry)",
+   "native": "丁丁炒面",
+   "roman": "dingding chaomian",
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    17,
+    18
+   ]
+  },
+  {
+   "id": "jiaoma_ji",
+   "name": "Jiaoma chicken (Sichuan pepper shredded chicken)",
+   "native": "椒麻鸡",
+   "roman": "jiaomaji",
+   "tier": "extended",
+   "category": "salad",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    11,
+    15,
+    19
+   ]
+  },
+  {
+   "id": "chao_mifen_xinjiang",
+   "name": "Xinjiang fried rice noodles",
+   "native": "炒米粉",
+   "roman": "chao mifen",
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    11,
+    15,
+    19
+   ]
+  },
+  {
+   "id": "sangza",
+   "name": "Sangza (fried dough ropes)",
+   "native": "馓子 / ساڭزا",
+   "roman": "sanzi / sangza",
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    20
    ]
   }
  ],
@@ -346,6 +447,27 @@
     2,
     3
    ]
+  },
+  {
+   "id": "lamb_tail_fat",
+   "name": "Lamb tail fat",
+   "native": "دنبه / 羊尾油",
+   "type": "fat",
+   "src": [
+    20,
+    14
+   ]
+  },
+  {
+   "id": "walnut",
+   "name": "Walnut",
+   "native": "核桃 / ياڭاق",
+   "type": "nut",
+   "src": [
+    2,
+    11,
+    14
+   ]
   }
  ],
  "sources": [
@@ -359,19 +481,32 @@
   "https://dcist.com/story/17/01/26/uyghur-cuisine-explainer",
   "https://en.wikipedia.org/wiki/Pilaf",
   "https://en.wikipedia.org/wiki/Laghman_%28food%29",
-  "https://en.wikipedia.org/wiki/Dapanji"
+  "https://en.wikipedia.org/wiki/Dapanji",
+  "https://www.chinadragontravel.com/xinjiang-food-guide-20-must-try-dishes-you-cant-miss-in-xinjiang/",
+  "https://justchinatours.com/10-essential-xinjiang-foods/",
+  "https://chinavisitguide.com/food/uyghur",
+  "https://www.trip.com/blog/xinjiang-food-guide/",
+  "https://www.xinjiangtravel.org/blog/characteristic-xinjiang-cuisine",
+  "https://www.asiaodysseytravel.com/xinjiang/food.html",
+  "https://www.sohu.com/a/543624444_121265844",
+  "https://lookxj.com/news/article-99.html",
+  "https://finance.sina.cn/2023-06-07/detail-imywmqym3797275.d.html",
+  "https://halalkitchenatlas.com/cuisines/uyghur/"
  ],
  "matches": {},
  "notes": [
   "Scope: oven-baked items are excluded: samsa (kao baozi, baked in a tunur), nang and girde bread, tunur kawap, bakkali-style cookies and pies.",
   "Id: laghman lives here (laghman_central_asian is the Central Asian version); polo_xinjiang is the Xinjiang version of plov.",
-  "Id: kawap, naren, yutaza, gosh_nan and matang are local names with no clash found in the existing parts files.",
-  "Uncertain: kawap (lamb skewers) is grilled over charcoal and is feasible at home; kao_quan_yang is marked infeasible. Dapanji is of Han and Hui origin in Xinjiang but all six sources call it a Xinjiang staple.",
+  "Id: kawap, naren, yutaza, gosh_nan, matang, gangzirou, chuchura, dingding_chaomian, jiaoma_ji, chao_mifen_xinjiang and sangza are local names with no clash found in the existing parts files. Pitir manta (thin-skinned steamed dumplings) is kept as an alias of manta because Wikipedia lists it as a variety of manta.",
+  "Uncertain: kawap (lamb skewers) is grilled over charcoal and is feasible at home. Dapanji is of Han and Hui origin in Xinjiang but most sources call it a Xinjiang staple.",
   "Uncertain: chili_flakes merges chili powder and flakes; Xinjiang sources list both.",
-  "Candidate: shorpa and suykash (Wikipedia only), suoman, nokot and serik ash (Uncornered Market only), chuchura and sangza and sambusa and maxar (Wikipedia only), yangza tang, naren-style stir-fried rice noodles and kaogeda (Travel of China only), piyaz baozi (Cathay Pacific only), gangzirou (China Xian Tour only) each had one usable publisher; the web search budget ran out before a second source could be found.",
-  "Candidate: vinegar (named for naren and as a table sauce by two sources but no single product id) and lamb tail fat or animal fat (Wikipedia, China Xian Tour) were left out of the pantry as too generic.",
-  "Scope: samsa, nang, girde nan, tunur kawap, baklava and napoleon cake are baked and left out; whole roast lamb (listed by China Xian Tour) is a showpiece and left out; suannai (thick yogurt) is covered by the yogurt pantry item, not a dish.",
-  "Uncertain: stuffed lamb intestine has only an English name in both sources; the Chinese name 米肠子 is from general knowledge and should be checked. Xinjiang ice cream native muzqaymaq is likewise unverified in the sources.",
+  "Uncertain: chuchura is described as small lamb dumplings in broth by two sources but as an offal soup with hand-rolled pasta by one; it is kept as a dumpling dish with a version link to chuchvara.",
+  "Uncertain: lamb_tail_fat is supported by one source naming fat-tail sheep fat and one naming rendered lamb fat in polo.",
+  "Candidate: suykash (Wikipedia only), suoman, nokot and serik ash (Uncornered Market only), sambusa and maxar (Wikipedia only), yangza tang and kaogeda (Travel of China only), piyaz baozi (Cathay Pacific only), red willow lamb skewers and spicy lamb trotters (China Dragon Travel only) each have one usable publisher.",
+  "Candidate: shorpa (lamb soup) has two sources but the same dish already lives in central_asian as shurpa, so it is not repeated here.",
+  "Candidate: vinegar as a laghman table condiment (Halal Kitchen Atlas only), cilantro (Halal Kitchen Atlas only) and paprika (China Visit Guide only) each have one source and are left out of the pantry.",
+  "Scope: samsa, nang, girde nan, tunur kawap, baklava and napoleon cake are baked and left out; whole roast lamb and tandoor pit lamb are showpieces and left out; suannai (thick yogurt) is covered by the yogurt pantry item, not a dish.",
+  "Uncertain: stuffed lamb intestine has only an English name in two sources; the Chinese name 米肠子 is from general knowledge and should be checked. Xinjiang ice cream native muzqaymaq is likewise unverified in the sources.",
   "Uncertain: source 5 (thebeijinger.com) did not respond on a later check, so goshnan (sources 2 and 5) could not be re-verified; Wikipedia does list goshnan.",
   "Id: manta has no clash in existing parts files (central_asian uses chuchvara and no bare manta); if Central Asian or Turkish lists add manta, theirs should be suffixed."
  ]

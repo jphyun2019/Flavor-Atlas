@@ -811,6 +811,245 @@
     16,
     18
    ]
+  },
+  {
+   "id": "queso_fundido",
+   "name": "Queso fundido",
+   "native": "Queso fundido / Queso flameado",
+   "roman": null,
+   "tier": "extended",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    18,
+    24
+   ]
+  },
+  {
+   "id": "rajas_con_crema",
+   "name": "Rajas con crema",
+   "native": "Rajas con crema",
+   "roman": null,
+   "tier": "extended",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    18,
+    25
+   ]
+  },
+  {
+   "id": "enfrijoladas",
+   "name": "Enfrijoladas",
+   "native": "Enfrijoladas",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    21,
+    26
+   ]
+  },
+  {
+   "id": "tacos_de_canasta",
+   "name": "Tacos de canasta",
+   "native": "Tacos de canasta",
+   "roman": null,
+   "tier": "extended",
+   "category": "street",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    18,
+    21
+   ]
+  },
+  {
+   "id": "pipian",
+   "name": "Pipián",
+   "native": "Pipián",
+   "roman": null,
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    18,
+    21
+   ]
+  },
+  {
+   "id": "escamoles",
+   "name": "Escamoles",
+   "native": "Escamoles",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    5,
+    21
+   ]
+  },
+  {
+   "id": "sopa_de_fideo",
+   "name": "Sopa de fideo",
+   "native": "Sopa de fideo",
+   "roman": null,
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    22,
+    23
+   ]
+  },
+  {
+   "id": "tinga_de_pollo",
+   "name": "Tinga de pollo",
+   "native": "Tinga de pollo",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    21,
+    23
+   ]
+  },
+  {
+   "id": "nopalitos",
+   "name": "Nopalitos",
+   "native": "Ensalada de nopalitos",
+   "roman": null,
+   "tier": "extended",
+   "category": "salad",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    18,
+    27
+   ]
+  },
+  {
+   "id": "memelas",
+   "name": "Memelas",
+   "native": "Memelas",
+   "roman": null,
+   "tier": "extended",
+   "category": "street",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    4,
+    21,
+    28
+   ]
+  },
+  {
+   "id": "panuchos",
+   "name": "Panuchos",
+   "native": "Panuchos",
+   "roman": null,
+   "tier": "extended",
+   "category": "street",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    29,
+    30
+   ]
+  },
+  {
+   "id": "salbutes",
+   "name": "Salbutes",
+   "native": "Salbutes",
+   "roman": null,
+   "tier": "extended",
+   "category": "street",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    29,
+    31
+   ]
+  },
+  {
+   "id": "papadzules",
+   "name": "Papadzules",
+   "native": "Papadzules",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    5,
+    29
+   ]
+  },
+  {
+   "id": "relleno_negro",
+   "name": "Relleno negro",
+   "native": "Relleno negro",
+   "roman": null,
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    29,
+    30
+   ]
+  },
+  {
+   "id": "huevos_motulenos",
+   "name": "Huevos motuleños",
+   "native": "Huevos motuleños",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    5,
+    29
+   ]
+  },
+  {
+   "id": "poc_chuc",
+   "name": "Poc chuc",
+   "native": "Poc chuc",
+   "roman": null,
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    29,
+    31
+   ]
+  },
+  {
+   "id": "queso_relleno",
+   "name": "Queso relleno",
+   "native": "Queso relleno",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    30,
+    31
+   ]
   }
  ],
  "pantry": [
@@ -1069,6 +1308,36 @@
     11,
     1
    ]
+  },
+  {
+   "id": "cotija",
+   "name": "Cotija cheese",
+   "native": "Queso cotija",
+   "type": "cheese",
+   "src": [
+    11,
+    23
+   ]
+  },
+  {
+   "id": "clove",
+   "name": "Clove",
+   "native": "Clavo",
+   "type": "spice",
+   "src": [
+    11,
+    10
+   ]
+  },
+  {
+   "id": "lime",
+   "name": "Lime",
+   "native": "Limón",
+   "type": "citrus",
+   "src": [
+    11,
+    23
+   ]
   }
  ],
  "sources": [
@@ -1092,18 +1361,28 @@
   "https://www.spanishdict.com/guide/10-mexican-dishes-that-arent-tacos",
   "https://www.berlitz.com/blog/mexican-food-cuisine-dishes-desserts-appetizers",
   "https://en.wikipedia.org/wiki/Tacos_al_pastor",
-  "https://en.wikipedia.org/wiki/Churro"
+  "https://en.wikipedia.org/wiki/Churro",
+  "https://www.willflyforfood.net/mexican-food",
+  "https://www.tastingtable.com/2318183/best-mexican-soups-must-try/",
+  "https://en.wikivoyage.org/wiki/Mexican_cuisine",
+  "https://en.wikipedia.org/wiki/Queso_flameado",
+  "https://en.wikipedia.org/wiki/Rajas_con_crema",
+  "https://en.wikipedia.org/wiki/Enfrijoladas",
+  "https://en.wikipedia.org/wiki/Nopalitos",
+  "https://en.wikipedia.org/wiki/Memela",
+  "https://yucatantoday.com/en/yucatecan-gastronomy",
+  "https://matadornetwork.com/read/traditional-dishes-yucatan-peninsula-mexico",
+  "https://www.willflyforfood.net/yucatan-food-mayan-cuisine/"
  ],
  "matches": {},
  "notes": [
   "Scope: territory adds El Salvador, Guatemala, Honduras. Only pupusas (El Salvador) is included; candidates: baleadas (Honduras), pepian (Guatemala), each with only Remitly and G Adventures.",
-  "Id: churros_mexican is suffixed because churros originate in Spanish cuisine. oregano and cumin, thyme and lime reuse existing ids (Mexican oregano merged into oregano).",
-  "Scope: left out as baked goods: tres leches cake, pan de muerto, conchas, polvorones, chocoflan. Left out as drinks: horchata and pulque; champurrado stays as a thick drink.",
-  "Uncertain: flan and arroz con leche are included as unbaked-style custard and pudding; flan is often cooked in a water bath in the oven.",
-  "Candidate pantry: cotija, crema, pasilla, allspice, clove, Mexican vinegar and chamoy were not researched because the web budget ran out. Pantry sources 9 to 13 were not re-read.",
-  "Uncertain: sources 9 and 12 are the same publisher (Mexico News Daily), 3 and 6 are the same publisher (Tasting Table), 0 and 10 are Chowhound; src lists were checked to keep at least two publishers per entry where possible.",
-  "Candidate: caldo tlalpeno, sopa de fideo, mole de olla, tinga de pollo, queso fundido, rajas con crema, cecina, enfrijoladas, escamoles, huitlacoche, papadzules, pescado zarandeado, pipian, chongos zamoranos, capirotada, tacos de canasta, tacos dorados, fajitas (Tex-Mex), ceviche, chicharron, nopalitos, baleadas, pepian. Each has one source only.",
-  "Candidate: huevos divorciados, tacos gobernador, tacos de suadero (Berlitz only).",
-  "Candidate pantry: lime (no source read)."
+  "Id: churros_mexican is suffixed because churros originate in Spanish cuisine. oregano and cumin, thyme, clove and lime reuse existing ids (Mexican oregano merged into oregano). pipian is the Mexican pumpkin seed sauce.",
+  "Scope: left out as baked goods: tres leches cake, pan de muerto, conchas, polvorones, chocoflan. Left out as drinks: horchata and pulque; champurrado stays as a thick drink. Left out as pit-cooked showpieces: barbacoa and mixiote.",
+  "Uncertain: flan and arroz con leche are included as unbaked-style custard and pudding; flan is often cooked in a water bath in the oven. Queso relleno is a hollowed cheese filled with pork and baked, kept as a main dish and not a baked good.",
+  "Uncertain: sources 9 and 12 are the same publisher (Mexico News Daily), 3, 6 and 22 are Tasting Table, 0 and 10 are Chowhound, 21 and 31 are Will Fly For Food, and Wikipedia and Wikivoyage count as one; src lists keep at least two publishers per entry where possible. Sources 9 and 12 returned HTTP 403 when re-checked.",
+  "Id: tacos dorados are covered by flautas. Ceviche lives in Peruvian cuisine and fajitas in American cuisine, so neither is listed here. Chicharron is not listed because its cuisine home is unclear.",
+  "Candidate: caldo tlalpeno, mole de olla, cecina, molotes, alambre, gringas, tacos de suadero, capirotada, chongos zamoranos, pescado zarandeado, huevos divorciados, tacos gobernador, baleadas, pepian (Guatemalan). Each has one publisher only.",
+  "Candidate pantry: crema, pasilla chile, allspice, Mexican vinegar, pickled jalapeno, chamoy and hoja santa each have only one publisher naming them as a pantry staple."
  ]
 }

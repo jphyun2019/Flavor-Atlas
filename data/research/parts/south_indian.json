@@ -1737,7 +1737,7 @@
  ],
  "matches": {},
  "notes": [
-  "Scope: Goa is in this territory but only vindaloo is listed (Wikipedia, Travelogy India and Chef's Pencil). Bebinca is baked and was dropped; xacuti, sorpotel, cafreal and balchao are candidates with no second source read. No Maharashtra coast dish is listed.",
+  "Scope: Goa is in this territory; vindaloo, sorpotel and chicken cafreal are listed. Bebinca is left out as baked; xacuti and balchao are candidates with no second source read. No Maharashtra coast dish is listed.",
   "Scope: Hyderabadi dishes are included because Telangana is in the territory. Lakshadweep dishes were not researched.",
   "Id: haleem_hyderabadi is suffixed because a bare haleem id already exists in another part file. hyderabadi_biryani keeps a bare id since Telangana is its home, and the generic biryani id already exists from north_indian.",
   "Id: idiyappam and appam are the South Indian forms; Sri Lankan string_hoppers and hoppers keep their own ids in the sri_lankan file.",
@@ -1750,8 +1750,6 @@
   "Scope: Drinks left out: filter coffee, Irani chai and jigarthanda. Baked items left out: Osmania biscuit, bebinca, khara biscuit style items.",
   "Candidate: Kothu parotta, pepper chicken fry, mutton chukka, nandu masala, kola urundai, kal dosa, ariselu, adhirasam, unniyappam, egg roast, vangi bath, goli baje, Mangalore buns, set dosa, kosambari, shahi tukda, shikampuri kebab, dum ka murgh, lukhmi, pathar ka gosht, pappu, uppudu pindi, ragi sangati with natu kodi pulusu; each had one publisher or only a passing mention.",
   "Uncertain: Pantry type for kokum is other (a souring agent with no listed type). gingelly_oil is kept apart from the toasted sesame_oil id because cold pressed nallennai is not swappable. Candidates left out of the pantry for one source: sambar powder, garam masala, poppy seed.",
-  "Uncertain: pantry native names are Tamil except kokum (Kannada), saffron, gongura and avakaya (Telugu). fresh_chili and north_indian's green_chili may be merged.",
-  "Scope: sorpotel added in the 2026-12-15 links review (fusion or descended dish).",
-  "Scope: chicken_cafreal added in the 2026-12-15 links review (fusion or descended dish)."
+  "Uncertain: pantry native names are Tamil except kokum (Kannada), saffron, gongura and avakaya (Telugu). fresh_chili and north_indian's green_chili may be merged."
  ]
 }

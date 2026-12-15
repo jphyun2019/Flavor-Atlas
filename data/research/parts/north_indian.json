@@ -1010,6 +1010,250 @@
      ]
     }
    ]
+  },
+  {
+   "id": "dal_baati_churma",
+   "name": "Dal baati churma",
+   "native": "दाल बाटी चूरमा",
+   "roman": "dal baati churma",
+   "tier": "core",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    18,
+    22,
+    23,
+    25
+   ]
+  },
+  {
+   "id": "laal_maas",
+   "name": "Laal maas",
+   "native": "लाल मास",
+   "roman": "laal maas",
+   "tier": "core",
+   "category": "braise",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    18,
+    22,
+    23,
+    24
+   ]
+  },
+  {
+   "id": "gatte_ki_sabzi",
+   "name": "Gatte ki sabzi",
+   "native": "गट्टे की सब्ज़ी",
+   "roman": "gatte ki sabzi",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    18,
+    22,
+    23,
+    24,
+    25
+   ]
+  },
+  {
+   "id": "ker_sangri",
+   "name": "Ker sangri",
+   "native": "केर सांगरी",
+   "roman": "ker sangri",
+   "tier": "extended",
+   "category": "side",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    18,
+    22,
+    23,
+    24,
+    25
+   ]
+  },
+  {
+   "id": "mawa_kachori",
+   "name": "Mawa kachori",
+   "native": "मावा कचौड़ी",
+   "roman": "mawa kachori",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    18,
+    22,
+    23,
+    24
+   ]
+  },
+  {
+   "id": "ghewar",
+   "name": "Ghewar",
+   "native": "घेवर",
+   "roman": "ghevar",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    18,
+    23
+   ]
+  },
+  {
+   "id": "mirchi_vada",
+   "name": "Mirchi vada",
+   "native": "मिर्ची वड़ा",
+   "roman": "mirchi vada",
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    23,
+    24
+   ]
+  },
+  {
+   "id": "galouti_kebab",
+   "name": "Galouti kebab",
+   "native": "गलौटी कबाब",
+   "roman": "galauti kabab",
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    19,
+    26,
+    28
+   ],
+   "aliases": [
+    "Galawati kebab",
+    "Tunday kebab"
+   ]
+  },
+  {
+   "id": "gushtaba",
+   "name": "Gushtaba",
+   "native": "गुश्ताबा",
+   "roman": "gushtaba",
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    21,
+    27
+   ]
+  },
+  {
+   "id": "rista",
+   "name": "Rista",
+   "native": "रिस्ता",
+   "roman": "rista",
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    21,
+    27
+   ]
+  },
+  {
+   "id": "tabak_maaz",
+   "name": "Tabak maaz",
+   "native": "तबक माज़",
+   "roman": "tabak maaz",
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    20,
+    27
+   ]
+  },
+  {
+   "id": "yakhni",
+   "name": "Yakhni",
+   "native": "यख़नी",
+   "roman": "yakhni",
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    20,
+    21
+   ]
+  },
+  {
+   "id": "haak_saag",
+   "name": "Haak saag",
+   "native": "हाक साग",
+   "roman": "haak saag",
+   "tier": "extended",
+   "category": "side",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    20,
+    21
+   ]
+  },
+  {
+   "id": "modur_pulav",
+   "name": "Modur pulav",
+   "native": "मोदुर पुलाव",
+   "roman": "modur pulav",
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    20,
+    21
+   ]
+  },
+  {
+   "id": "papdi_chaat",
+   "name": "Papdi chaat",
+   "native": "पापड़ी चाट",
+   "roman": "papdi chaat",
+   "tier": "core",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    28,
+    29,
+    30
+   ]
+  },
+  {
+   "id": "litti_chokha",
+   "name": "Litti chokha",
+   "native": "लिट्टी चोखा",
+   "roman": "litti chokha",
+   "tier": "extended",
+   "category": "street",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    28,
+    29,
+    30,
+    31
+   ]
   }
  ],
  "pantry": [
@@ -1235,6 +1479,88 @@
     0,
     1
    ]
+  },
+  {
+   "id": "asafoetida",
+   "name": "Asafoetida",
+   "native": "हींग",
+   "type": "spice",
+   "src": [
+    0,
+    34
+   ]
+  },
+  {
+   "id": "mustard_oil",
+   "name": "Mustard oil",
+   "native": "सरसों का तेल",
+   "type": "fat",
+   "src": [
+    0,
+    32
+   ]
+  },
+  {
+   "id": "chaat_masala",
+   "name": "Chaat masala",
+   "native": "चाट मसाला",
+   "type": "spice",
+   "src": [
+    0,
+    26
+   ]
+  },
+  {
+   "id": "khoya",
+   "name": "Khoya",
+   "native": "खोया",
+   "type": "dairy",
+   "src": [
+    0,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "bay_leaf",
+   "name": "Indian bay leaf",
+   "native": "तेज पत्ता",
+   "type": "herb",
+   "src": [
+    33,
+    34
+   ]
+  },
+  {
+   "id": "cinnamon",
+   "name": "Cinnamon",
+   "native": "दालचीनी",
+   "type": "spice",
+   "src": [
+    33,
+    34
+   ]
+  },
+  {
+   "id": "clove",
+   "name": "Clove",
+   "native": "लौंग",
+   "type": "spice",
+   "src": [
+    33,
+    34
+   ]
+  },
+  {
+   "id": "black_cardamom",
+   "name": "Black cardamom",
+   "native": "बड़ी इलायची",
+   "type": "spice",
+   "src": [
+    0,
+    33,
+    34
+   ]
   }
  ],
  "sources": [
@@ -1255,22 +1581,36 @@
   "https://www.sbs.com.au/food/article/get-on-board-with-railway-mutton-curry/5irqo0s39",
   "https://www.slurrp.com/article/railway-mutton-curry-tracing-history-of-the-golden-curry-from-the-british-indian-railways-1639204073896",
   "https://en.wikipedia.org/wiki/Biryani",
-  "https://en.wikipedia.org/wiki/Jalebi"
+  "https://en.wikipedia.org/wiki/Jalebi",
+  "https://traveltriangle.com/blog/food-of-rajasthan/",
+  "https://www.incredibleindia.gov.in/en/uttar-pradesh/lucknow/food-guide-what-and-where-to-eat-in-lucknow",
+  "https://outlooktraveller.com/ampstories/experiences/food-and-drink/top-10-dishes-to-try-on-your-kashmir-trip",
+  "https://www.pinkvilla.com/stories/lifestyle/10-famous-dishes-of-kashmir-1327100",
+  "https://www.yoyotripsindia.com/blog/famous-food-of-rajasthan/",
+  "https://www.thrillophilia.com/famous-dishes-of-rajasthan",
+  "https://experiencemyindia.com/10-famous-foods-in-rajasthan-that-you-must-try/",
+  "https://en.wikipedia.org/wiki/Rajasthani_cuisine",
+  "https://en.wikipedia.org/wiki/Awadhi_cuisine",
+  "https://en.wikipedia.org/wiki/Wazwan",
+  "https://holidify.com/pages/street-food-in-india-1549.html",
+  "https://www.thedailyjagran.com/trending/list-of-most-loved-street-food-in-india-and-why-it-is-popular-10251334",
+  "https://traveltriangle.com/blog/list-of-popular-indian-snacks-you-must-try/",
+  "https://www.outlooktraveller.com/ampstories/experiences/food-and-drink/10-lip-smacking-street-foods-from-different-indian-states",
+  "https://www.finedininglovers.com/explore/articles/5-essential-ingredients-punjabi-food",
+  "https://ministryofcurry.com/essential-indian-spices",
+  "https://www.tasteofhome.com/collection/indian-spices-and-herbs/"
  ],
  "matches": {},
  "notes": [
-  "Uncertain: only 8 pages were readable because the web budget ran out. Dal baati churma, ghewar, gushtaba, galouti kebab and thandai have only one publisher so far and are candidates.",
-  "Candidate: Dal baati churma, ghewar, gushtaba, galouti kebab, thandai, paneer tikka, chilli paneer, phirni, kulfi falooda, papdi chaat, chicken tikka masala, rumali roti, litti chokha, gatte ki sabzi, laal maas, nihari, haleem, shami kebab, boondi, bharwan karela; each had only one publisher in the pages read.",
-  "Scope: Rajasthani, Awadhi and Kashmiri dishes are thin because those regional pages could not be opened; the list leans Punjabi and Delhi. Nihari and falooda live under Pakistani.",
+  "Uncertain: Candidates still short of a second publisher: paneer tikka, chilli paneer, kulfi falooda, rumali roti, kakori kebab, aab gosht, nadru yakhni, bharwan karela, boondi.",
+  "Scope: Nihari, haleem and falooda live under Pakistani, phirni under South Indian, chicken tikka masala under British and Irish, and Awadhi shami kebab is not listed because shami_kebab_pakistani holds it. Thandai is left out as a drink.",
+  "Scope: Kashmiri, Rajasthani, Awadhi and Bihari dishes are included alongside the Punjabi and Delhi core. Rajasthani and Kashmiri dishes are covered by travel and food pages, so tier and rarity labels are my judgement.",
+  "Uncertain: Dal baati churma and litti chokha use baked or coal-roasted dough balls but are served as a dal and side meal, not as a baked good, so they are kept.",
   "Uncertain: Dal tadka is merged with dal fry; sources use both names for the same tempered dal.",
   "Uncertain: TasteAtlas pages (indices 2, 3, 4) count as one publisher; their rankings were only readable for the first 20 entries. Rarity and tier labels are my judgement, not from sources.",
   "Uncertain: Lassi is kept as a thick food-like drink; kulfi and pani puri are placed here though Pakistani sources also list them.",
-  "Scope: Pantry leaves out garlic, onion, tomato, cream, milk, besan and dals as non-flavor or staple items. Asafoetida, mustard oil, chaat masala, kewra and khoya were named by only one opened source and are left out.",
-  "Scope: chicken_manchurian added in the 2026-12-15 links review (fusion or descended dish).",
-  "Scope: gobi_manchurian added in the 2026-12-15 links review (fusion or descended dish).",
-  "Scope: chilli_chicken added in the 2026-12-15 links review (fusion or descended dish).",
-  "Scope: hakka_noodles added in the 2026-12-15 links review (fusion or descended dish).",
-  "Scope: chicken_lollipop added in the 2026-12-15 links review (fusion or descended dish).",
-  "Scope: railway_mutton_curry added in the 2026-12-15 links review (fusion or descended dish)."
+  "Id: Galouti kebab carries Tunday kebab as an alias because the cited pages describe it as the same minced meat kebab.",
+  "Scope: Pantry leaves out garlic, onion, tomato, cream, milk, besan and dals as non-flavor or staple items. Kewra water, ajwain and amchur were named by only one opened source for this cuisine and are left out. Bay leaf, cinnamon, clove and black cardamom are cited from general Indian spice guides.",
+  "Scope: Chicken Manchurian, gobi Manchurian, chilli chicken, hakka noodles and chicken lollipop are Indian Chinese dishes kept here as fusion or descended dishes. Railway mutton curry is kept as a descended dish from the British Indian railways."
  ]
 }

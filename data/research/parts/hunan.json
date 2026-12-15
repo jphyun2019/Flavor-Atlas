@@ -157,6 +157,78 @@
     0,
     2
    ]
+  },
+  {
+   "id": "xiaochao_huangniurou",
+   "name": "Hunan stir-fried yellow beef",
+   "native": "小炒黄牛肉",
+   "roman": "xiǎochǎo huángniúròu",
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "tangyou_baba",
+   "name": "Tangyou baba (sugar oil rice cakes)",
+   "native": "糖油粑粑",
+   "roman": "tángyóu bābā",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    8,
+    11,
+    12
+   ]
+  },
+  {
+   "id": "xueba_ya",
+   "name": "Xueba ya (blood cake duck)",
+   "native": "血粑鸭",
+   "roman": "xuèbā yā",
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    8,
+    11
+   ]
+  },
+  {
+   "id": "changde_niurou_fen",
+   "name": "Changde beef rice noodles",
+   "native": "常德牛肉粉",
+   "roman": "Chángdé niúròu fěn",
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    9
+   ]
+  },
+  {
+   "id": "jiangbanya",
+   "name": "Jiangbanya (spicy salted duck)",
+   "native": "酱板鸭",
+   "roman": "jiàngbǎnyā",
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    8
+   ]
   }
  ],
  "pantry": [
@@ -287,6 +359,36 @@
     3,
     5
    ]
+  },
+  {
+   "id": "yongfeng_chili_sauce",
+   "name": "Yongfeng chili sauce",
+   "native": "永丰辣酱",
+   "type": "paste",
+   "src": [
+    0,
+    8
+   ]
+  },
+  {
+   "id": "tea_seed_oil",
+   "name": "Tea seed oil",
+   "native": "茶油",
+   "type": "fat",
+   "src": [
+    8,
+    9
+   ]
+  },
+  {
+   "id": "lard",
+   "name": "Lard",
+   "native": "猪油",
+   "type": "fat",
+   "src": [
+    8,
+    9
+   ]
   }
  ],
  "sources": [
@@ -297,17 +399,22 @@
   "https://laist.com/news/food/hunan-food-is-hotter-than-sichuan-food",
   "https://www.chinatravel.com/chinese-food/hunan-cuisine",
   "https://thewoksoflife.com/general-tsos-chicken/",
-  "https://omnivorescookbook.com/general-tsos-chicken/"
+  "https://omnivorescookbook.com/general-tsos-chicken/",
+  "https://www.chinaxiantour.com/travel-guide/hunan-cuisine",
+  "https://www.chinesefoodatlas.com/regions/hunan/",
+  "https://gochinafreely.com/food-and-drink/hunan-cuisine-guide",
+  "https://www.silkroadtravel.com/hunan-travel-tips/cuisine",
+  "https://gochinafreely.com/food-and-drink/changsha-food-guide"
  ],
  "matches": {},
  "notes": [
   "Uncertain: Pantry id shaoxing is reused for generic Hunan cooking rice wine (liaojiu); sources say rice wine or cooking wine, not Shaoxing specifically.",
   "Uncertain: Xiangxi_larou is a general smoked-pork stir-fry (la rou with smoked tofu or leeks), not the Xiangxi regional product specifically.",
-  "Id: larou and fresh_chili reuse or create shared ids; fresh_chili already exists in other parts. Mao's braised pork has its own id (maos_braised_pork) because it differs from generic hong shao rou.",
-  "Candidate: Jiangbanya (one source), dry-wok chicken (one), home-style tofu (one), Changde beef rice noodles (one), bamboo-steamed ribs (one), sweet and sour ribs (one), smacked cucumber (one), duojiao fried cabbage (one), Gold fish playing lotus (one), frog dishes (one), Changsha shumai (one), General Tso's chicken (one; Hunan origin disputed), fermented tofu and rock sugar and oyster sauce (one source each).",
+  "Uncertain: Tea seed oil is named by Chinaxiantour (specialty seasoning, used in frying) and Chinese Food Atlas (Hengdong cooking), but neither calls it a staple of the whole cuisine.",
+  "Id: larou, fresh_chili, lard and chili_flakes are shared ids. Mao's braised pork has its own id (maos_braised_pork) because it differs from generic hong shao rou. Xueba_ya (duck cooked with a steamed duck blood and glutinous rice cake, western Hunan) is separate from xue_ya (Yongzhou duck stir-fried with blood).",
+  "Scope: General Tso's chicken is credited to a Hunanese chef in Taipei but lives in the American list (general_tsos_chicken), so it is not repeated here.",
   "Scope: Hunan territory also covers Jiangxi and Hubei; none of their dishes were researched.",
-  "Uncertain: General Tso's chicken is credited to a Hunanese chef (Peng Chang-kuei, in Taiwan) and is far more an American Chinese staple; it is listed with abroad true. The id carries the _hunan suffix because american.json already has general_tsos_chicken.",
-  "Id: general_tsos_chicken_hunan; chili_flakes is a shared id.",
-  "Candidate: sweet and sour spare ribs 糖醋排骨 (Dunlop via Yahoo only), steamed bacon with smoked tofu and la ba dou (Dunlop only), jiangbanya 酱板鸭 (travelchinaguide only), smacked cucumber (Dunlop only), duo jiao stir-fried cabbage (Dunlop only), Hunan beef and Hunan chicken (takeout style, Woks of Life and Omnivore's Cookbook, native name unclear), sanxiaguo 三下锅 (one), Tujia smoked pork with dried beans (one), Changsha tangyuan (one), fermented tofu (Dunlop only)."
+  "Candidate: Hunan dry-wok chicken (Wikipedia only), home-style tofu and pan-fried tofu (Wikipedia and Chinese Food Atlas list different tofu dishes), bamboo-steamed spare ribs (Wikipedia only), sweet and sour spare ribs (Dunlop via Yahoo only), steamed taro with chopped chili (Dunlop and LAist mention only), smacked cucumber (Dunlop only), duo jiao stir-fried cabbage (Dunlop only), Gold fish playing lotus (Travel China Guide only), frog dishes (LAist only), Changsha shumai (LAist only), double-cooked pork (Chinaxiantour only), chopped chili chicken (Chinaxiantour only), Xiangxi grandmother's vegetables (Chinaxiantour only), Xiangxi sour meat (Wikipedia and a Chinaxiantour caption), sour long beans with minced pork (Go China Freely only), rice tofu (Silkroad Travel only), Qifengdu fish noodles (Chinese Food Atlas only), Tujia smoked pork with dried beans (one), fermented tofu and rock sugar (one source each).",
+  "Candidate: Hunan hot and spicy chicken (la zi ji) is already in the Sichuan list as la_zi_ji, so it is not added here."
  ]
 }
