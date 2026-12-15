@@ -7,6 +7,12 @@ import { FB, FOAMB, LF, WSPR, boats, bugs, depthAtW, fish, flocks, glints, gulls
 import { AR, FH, FS, FW, HB, WW, dishes, hubs } from './world';
 import { T } from './physics';
 import { hover, sDish } from './input';
+import { BASE_X, BASE_Y, LH, LW, landmark, nameLabel, tierOf } from './landmark';
+import { outlinedText, UI_SCALE } from './pix';
+const dishLabels=new Map();
+function dishLabel(name){let cv=dishLabels.get(name);if(!cv){cv=outlinedText(name,'10px Galmuri9','#2c2116','#fffaef');dishLabels.set(name,cv)}return cv}
+function clearDishLabels(){dishLabels.clear()}
+document.fonts.ready.then(clearDishLabels);
 /* drawing */
 function label(c,txt,x,y,font,fill,stroke='rgba(255,250,238,.95)'){c.font=font;c.lineWidth=4;c.strokeStyle=stroke;c.lineJoin='round';c.strokeText(txt,x,y);c.fillStyle=fill;c.fillText(txt,x,y)}
 // 7 x 7 pixel star, drawn at 2 screen px per pixel under charted banners
@@ -77,6 +83,7 @@ function draw(){
   const[ax,ay]=P2(Tg.bx??Tg.x,Tg.by??Tg.y),[bx,by]=P2(o.x,o.y),mx=(ax+bx)/2,my=(ay+by)/2,dx=bx-ax,dy=by-ay;
   c.beginPath();c.moveTo(ax,ay);c.quadraticCurveTo(mx-dy*.18,my+dx*.18,bx,by);c.strokeStyle=on?hsl(o.H.h,60,30,.95):'rgba(70,45,20,.3)';c.lineWidth=on?2.5:1.5;c.stroke()}
  c.setLineDash([]);
+ const dl=[];
  const order=[...dishes].sort((a,b)=>(a.y-b.y)+((a===st.sel||a===hover)-(b===st.sel||b===hover))*1e5);
  for(const o of order){
   o.sc+=((o===st.sel?1.2:o===hover?1.14:1)-o.sc)*.2;
@@ -87,17 +94,27 @@ function draw(){
   if(o===st.sel)corners(c,x,y,s*1.08);
   let ly=y+s/2+4;
   if(s>=34){const pw=Math.max(5,s*.09),gap=2,w0=x-(3*pw+2*gap)/2;for(let i=0;i<3;i++){c.fillStyle=i<o.n?'#f2b632':'#fffaf0';c.fillRect(w0+i*(pw+gap),ly,pw,pw);c.strokeStyle='#4a2e15';c.lineWidth=1.5;c.strokeRect(w0+i*(pw+gap),ly,pw,pw)}ly+=pw+10}
-  if(s>=64||o===hover||(o.H===fH&&s>=40))label(c,o.d.name,x,ly,"800 13px Nunito,sans-serif",'#2c2116');
+  if(s>=64||o===hover||(o.H===fH&&s>=40)){const lb=dishLabel(o.d.name);dl.push({lb,x:Math.round(x-lb.width),y:Math.round(ly-8),a:base,pri:o===hover||o===st.sel})}
   c.globalAlpha=1}
  const placed=[],bord=[...hubs].sort((p,q)=>(q===st.sel||q===hover)-(p===st.sel||p===hover)||q.dishes.length-p.dishes.length||(q.c.size||0)-(p.c.size||0));
- const hitR=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];
+ const hitR=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1],k=UI_SCALE;
  hubs.forEach(H=>H.bb=null);
+ c.imageSmoothingEnabled=false;
  for(const H of bord){const rs=H.IR*V.S,force=H===st.sel||H===hover;if(V.S<BANNER_S&&!force)continue;
-  const[x,y]=P2(H.bx??H.x,H.by??H.y);c.font="700 15px 'Pixelify Sans',monospace";const hw=c.measureText(H.c.name).width/2+(H.disc?32:8),nat=H.disc&&H.c.native&&rs>=90,hb=H.disc?(nat?52:32):14;H.bpx=hw;
-  if(x<-hw||x>cw+hw||y<-60||y>ch+60)continue;
-  if(!force&&placed.some(q=>hitR([x-hw,y-14,x+hw,y+hb],q)))continue;
-  placed.push([x-hw,y-14,x+hw,y+hb]);banner(c,H,x,y);
-  if(H.disc)stars(c,H.cs.stars,x,y+16,H);
-  if(nat)label(c,H.c.native,x,y+(H.disc?40:22),"800 13px Nunito,sans-serif",hsl(H.h,40,25))}
+  const[ax,ay]=P2(H.bx??H.x,H.by??H.y),x=Math.round(ax),y=Math.round(ay);
+  const lm=landmark(H.h,tierOf(H.disc,H.cs.stars)),lb=nameLabel(H.c.name,H.h,H.disc),nat=H.disc&&H.c.native&&rs>=90?nameLabel(H.c.native,H.h,true,true):null;
+  const lk=V.S>=1.2?3:2,w=Math.max(LW*lk,lb.width*k),top=y-BASE_Y*lk,ly=y+(LH-BASE_Y)*lk-2,bottom=ly+lb.height*k+(nat?nat.height*k+2:0);
+  const box=[x-w/2,top,x+w/2,bottom];
+  if(x<-w||x>cw+w||bottom<-20||top>ch+20)continue;
+  if(!force&&placed.some(q=>hitR(box,q)))continue;
+  placed.push(box);H.bb=box;H.bpx=w/2+6;H.btp=y-top;H.bbp=bottom-y;
+  if(force){c.fillStyle='rgba(255,236,170,.35)';c.beginPath();c.ellipse(x,y,17*lk,7*lk,0,0,7);c.fill()}
+  c.drawImage(lm,x-BASE_X*lk,top,LW*lk,LH*lk);
+  c.drawImage(lb,Math.round(x-lb.width*k/2),ly,lb.width*k,lb.height*k);
+  if(nat)c.drawImage(nat,Math.round(x-nat.width*k/2),ly+lb.height*k+2,nat.width*k,nat.height*k)}
+ // dish names last, skipping any that would cover a landmark or another name
+ dl.sort((a,b)=>b.pri-a.pri);
+ for(const L of dl){const box=[L.x-2,L.y,L.x+L.lb.width*2+2,L.y+L.lb.height*2];if(!L.pri&&placed.some(q=>hitR(box,q)))continue;placed.push(box);
+  c.globalAlpha=L.a;c.drawImage(L.lb,L.x,L.y,L.lb.width*2,L.lb.height*2);c.globalAlpha=1}
 }
-export { label, banner, corners, draw };
+export { label, banner, corners, draw, clearDishLabels };

@@ -55,8 +55,5 @@ function zoomAt(x,y,k){const w=U(x,y);V.S=clampS(V.S*k);V.cx=w[0]-(x-cw/2)/V.S;V
 cv.addEventListener('wheel',e=>{e.preventDefault();st.anim=null;st.inert=null;const unit=e.deltaMode===1?33:e.deltaMode===2?ch:1;
  if(!e.ctrlKey&&Math.abs(e.deltaX)>Math.abs(e.deltaY)){V.cx+=e.deltaX*unit/V.S;return}
  let dy=Math.max(-160,Math.min(160,e.deltaY*unit));const k=Math.exp(-dy*(e.ctrlKey?.01:.0022));const base=st.zt?st.zt.S:V.S;st.zt={S:clampS(base*k),ax:e.offsetX,ay:e.offsetY}},{passive:false});
-$('#zin').onclick=()=>{st.anim=null;st.zt={S:clampS((st.zt?st.zt.S:V.S)*1.6),ax:cw/2,ay:ch/2}};
-$('#zout').onclick=()=>{st.anim=null;st.zt={S:clampS((st.zt?st.zt.S:V.S)/1.6),ax:cw/2,ay:ch/2}};
-$('#zfit').onclick=()=>fly(viewFor(boxOf(hubs,20)));
 
 export { hover, ptrs, pan, pinch, down, drag, sDish, hit, landAt, tip, showTip, endPtr, clampView, zoomAt };

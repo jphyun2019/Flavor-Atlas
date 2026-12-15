@@ -1,0 +1,266 @@
+// Pixel-art drawing helpers for the HUD and map landmarks. Everything is drawn at one art pixel
+// per canvas pixel and shown at 2x (the dish sprites' scale) with image-rendering: pixelated.
+// Light comes from the upper left; outlines use the darkest tone of the same material.
+
+export type Pal = Record<string, string>;
+export type Ctx = CanvasRenderingContext2D;
+
+/** Screen pixels per art pixel for everything in the HUD. */
+export const UI_SCALE = 2;
+
+export function canvas(w: number, h: number): { cv: HTMLCanvasElement; c: Ctx } {
+  const cv = document.createElement('canvas');
+  cv.width = w;
+  cv.height = h;
+  const c = cv.getContext('2d')!;
+  c.imageSmoothingEnabled = false;
+  return { cv, c };
+}
+
+/** Show a canvas at UI scale as a pixelated element. */
+export function asEl(cv: HTMLCanvasElement, cls = ''): HTMLCanvasElement {
+  cv.className = ('px ' + cls).trim();
+  cv.style.width = cv.width * UI_SCALE + 'px';
+  cv.style.height = cv.height * UI_SCALE + 'px';
+  return cv;
+}
+
+/** An <img> tag for HTML strings (a canvas loses its pixels when serialised). */
+const imgCache = new WeakMap<HTMLCanvasElement, string>();
+export function imgHtml(cv: HTMLCanvasElement, cls = ''): string {
+  let u = imgCache.get(cv);
+  if (!u) { u = cv.toDataURL(); imgCache.set(cv, u); }
+  return `<img class="${('px ' + cls).trim()}" src="${u}" width="${cv.width * UI_SCALE}" height="${cv.height * UI_SCALE}" alt="">`;
+}
+
+export function put(c: Ctx, x: number, y: number, col: string, w = 1, h = 1): void {
+  c.fillStyle = col;
+  c.fillRect(x, y, w, h);
+}
+
+/** Rows of characters, one per pixel; '.' and characters missing from the palette are clear. */
+export function sprite(c: Ctx, rows: string[], pal: Pal, x: number, y: number): void {
+  rows.forEach((r, j) => {
+    for (let i = 0; i < r.length; i++) {
+      const col = pal[r[i]];
+      if (col) put(c, x + i, y + j, col);
+    }
+  });
+}
+
+export interface Tones { k: string; d: string; m: string; l: string; h: string }
+
+/** Filled circle lit from the upper left: rim, shade, base, light, highlight. */
+export function disc(c: Ctx, cx: number, cy: number, r: number, P: Tones): void {
+  for (let y = -r; y < r; y++)
+    for (let x = -r; x < r; x++) {
+      const d = Math.hypot(x + 0.5, y + 0.5);
+      if (d > r) continue;
+      let col = P.m;
+      if (d > r - 1.2) col = P.k;
+      else {
+        const l = (x + y + 1) / (r * 1.4);
+        if (d < r - 2.2 && l < -0.55) col = P.h;
+        else if (l < -0.2) col = P.l;
+        else if (l > 0.5) col = P.d;
+      }
+      put(c, cx + x, cy + y, col);
+    }
+}
+
+/** Solid drop shadow of a circle, offset down and right. */
+export function discShadow(c: Ctx, cx: number, cy: number, r: number): void {
+  c.fillStyle = 'rgba(20,12,6,.32)';
+  for (let y = -r; y < r; y++)
+    for (let x = -r; x < r; x++) if (Math.hypot(x + 0.5, y + 0.5) <= r) c.fillRect(cx + x + 1, cy + y + 2, 1, 1);
+}
+
+/** Pixel text: draw with a pixel font at its native size, then snap alpha to fully on or off. */
+export function textMask(str: string, font: string, col: string): HTMLCanvasElement {
+  const probe = canvas(1, 1).c;
+  probe.font = font;
+  const w = Math.ceil(probe.measureText(str).width) + 4;
+  const { cv, c } = canvas(w, 18);
+  c.font = font;
+  c.textBaseline = 'top';
+  c.fillStyle = col;
+  c.fillText(str, 1, 2);
+  const d = c.getImageData(0, 0, w, 18);
+  for (let i = 3; i < d.data.length; i += 4) d.data[i] = d.data[i] > 110 ? 255 : 0;
+  c.putImageData(d, 0, 0);
+  return cv;
+}
+
+/** Text with an 8-way outline, as a canvas cropped to its pixels plus the outline. */
+export function outlinedText(str: string, font: string, col: string, outline: string): HTMLCanvasElement {
+  const m = textMask(str, font, col), o = textMask(str, font, outline);
+  const { cv, c } = canvas(m.width + 2, m.height + 2);
+  for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1], [1, 1], [-1, 1], [1, -1], [-1, -1]]) c.drawImage(o, 1 + dx, 1 + dy);
+  c.drawImage(m, 1, 1);
+  return crop(cv);
+}
+
+/** Trim fully clear rows and columns. */
+export function crop(cv: HTMLCanvasElement): HTMLCanvasElement {
+  const c = cv.getContext('2d')!;
+  const d = c.getImageData(0, 0, cv.width, cv.height).data;
+  let x0 = cv.width, y0 = cv.height, x1 = -1, y1 = -1;
+  for (let y = 0; y < cv.height; y++)
+    for (let x = 0; x < cv.width; x++)
+      if (d[(y * cv.width + x) * 4 + 3]) {
+        if (x < x0) x0 = x;
+        if (x > x1) x1 = x;
+        if (y < y0) y0 = y;
+        if (y > y1) y1 = y;
+      }
+  if (x1 < 0) return cv;
+  const out = canvas(x1 - x0 + 1, y1 - y0 + 1);
+  out.c.drawImage(cv, -x0, -y0);
+  return out.cv;
+}
+
+export const GOLD: Tones = { k: '#5a3d12', d: '#c98a1a', m: '#f2b632', l: '#ffd86a', h: '#fff4c0' };
+export const RED: Tones = { k: '#2a1a12', d: '#b8323c', m: '#d9534f', l: '#e9766e', h: '#f6a49a' };
+
+/* ---------- icons (each draws into a fresh canvas) ---------- */
+
+function icon(w: number, h: number, f: (c: Ctx) => void): HTMLCanvasElement {
+  const { cv, c } = canvas(w, h);
+  f(c);
+  return cv;
+}
+
+export const coin = (): HTMLCanvasElement => icon(17, 17, c => {
+  disc(c, 8, 8, 8, GOLD);
+  for (let a = 0; a < 360; a += 6) {
+    const t = (a * Math.PI) / 180;
+    put(c, Math.round(8 + Math.sin(t) * 4.6 - 0.5), Math.round(8 - Math.cos(t) * 4.6 - 0.5), Math.sin(t) - Math.cos(t) > 0 ? GOLD.d : GOLD.h);
+  }
+  put(c, 7, 5, GOLD.d, 2, 6);
+});
+
+const box = (c: Ctx, x: number, y: number, w: number, h: number, P: { k: string; m: string; l: string; d: string }): void => {
+  put(c, x, y, P.k, w, h);
+  put(c, x + 1, y + 1, P.m, w - 2, h - 2);
+  put(c, x + 1, y + 1, P.l, w - 2, 1);
+  put(c, x + 1, y + 1, P.l, 1, h - 2);
+  put(c, x + 1, y + h - 2, P.d, w - 2, 1);
+  put(c, x + w - 2, y + 1, P.d, 1, h - 2);
+};
+
+/** Steaming stock pot: the main action, logging a cook. */
+export const potIcon = (): HTMLCanvasElement => icon(22, 18, c => {
+  sprite(c, ['...w...w...w..', '..w...w...w...', '...w...w...w..'], { w: '#ffffff' }, 4, 0);
+  sprite(c, [
+    '........kkkkkk........',
+    '......kkLLLLLLkk......',
+    '...kkkkkkkkkkkkkkkk...',
+    'kkkkHHLLLLLLLLLLLMkkkk',
+    'k..kHLLLLLLLLLLLLMk..k',
+    'kkkkLLLLLLLLLLLLLMkkkk',
+    '...kLLLLLLLLLLLLLMk...',
+    '...kLLLLLLLLLLLLMMk...',
+    '...kMLLLLLLLLLLMMDk...',
+    '...kMMLLLLLLLLMMDDk...',
+    '....kkkkkkkkkkkkkk....',
+  ], { k: '#2e2a30', L: '#a2acb4', H: '#e6ecef', M: '#7d8a91', D: '#5a646a' }, 0, 6);
+});
+
+export const scrollIcon = (): HTMLCanvasElement => icon(18, 18, c => {
+  put(c, 2, 2, '#2a1a12', 14, 14);
+  put(c, 3, 3, '#fffaef', 12, 12);
+  for (let r = 0; r < 4; r++) put(c, 5, 5 + r * 3, '#9a8a76', r === 3 ? 5 : 8, 1);
+  const wood = { k: '#5a3a1a', m: '#c98a5a', l: '#e8b080', d: '#8a5a34' };
+  box(c, 0, 0, 18, 4, wood);
+  box(c, 0, 14, 18, 4, wood);
+});
+
+export const bookIcon = (): HTMLCanvasElement => icon(20, 18, c => {
+  box(c, 0, 0, 20, 18, { k: '#4a1a1a', m: '#b8323c', l: '#e9766e', d: '#8e1f2c' });
+  put(c, 16, 2, '#fffaef', 2, 14);
+  put(c, 16, 2, '#d9c39a', 1, 14);
+  put(c, 3, 1, '#8e1f2c', 1, 16);
+  put(c, 6, 5, '#5a3d12', 8, 6);
+  put(c, 7, 6, '#f2c14a', 6, 4);
+  put(c, 7, 6, '#fff0b8', 2, 1);
+});
+
+export const compassIcon = (): HTMLCanvasElement => icon(21, 21, c => {
+  disc(c, 10, 10, 10, { k: '#5a3d12', d: '#a37a2c', m: '#d2a04a', l: '#f2c14a', h: '#fff0b8' });
+  disc(c, 10, 10, 7, { k: '#5a3d12', d: '#e6dcc4', m: '#fbf3e0', l: '#fffaef', h: '#ffffff' });
+  sprite(c, ['..k..', '.kRk.', '.kRk.', 'kRRDk', 'kRDDk'], { k: '#5a2a2a', R: '#e2483a', D: '#a8323a' }, 7, 4);
+  sprite(c, ['kSSDk', 'kSDDk', '.kSk.', '.kSk.', '..k..'], { k: '#3e484e', S: '#a2acb4', D: '#66727a' }, 7, 10);
+  put(c, 9, 9, '#5a3d12', 2, 2);
+});
+
+export const cardIcon = (): HTMLCanvasElement => icon(22, 15, c => {
+  box(c, 0, 0, 22, 15, { k: '#8a7a5c', m: '#fffaef', l: '#ffffff', d: '#e6dcc4' });
+  put(c, 15, 2, '#2e4a7a', 5, 6);
+  put(c, 16, 3, '#4a7ac8', 3, 4);
+  put(c, 17, 4, '#f2c14a');
+  for (let r = 0; r < 3; r++) put(c, 3, 5 + r * 3, '#9fb7cf', r === 1 ? 9 : 7, 1);
+});
+
+export const basketIcon = (): HTMLCanvasElement => icon(22, 17, c => {
+  for (let i = 0; i < 14; i++) {
+    const t = (i / 13) * Math.PI;
+    put(c, Math.round(10.5 - Math.cos(t) * 7), Math.round(6 - Math.sin(t) * 6), '#5a3a1a', 2, 2);
+  }
+  sprite(c, ['.gg.', 'gGGg', '.gg.'], { g: '#3f7a2a', G: '#6fae4a' }, 5, 4);
+  sprite(c, ['.rr.', 'rRRr', '.rr.'], { r: '#8e1f2c', R: '#e2483a' }, 11, 4);
+  sprite(c, ['.yy.', 'yYYy', '.yy.'], { y: '#c98a1a', Y: '#ffd23a' }, 15, 5);
+  for (let j = 0; j < 9; j++) {
+    const ins = j > 5 ? j - 5 : 0;
+    for (let i = ins; i < 22 - ins; i++) {
+      let col = (i + j) % 4 < 2 ? '#e0b070' : '#b8864a';
+      if (j === 0 || j === 8 || i === ins || i === 21 - ins) col = '#5a3a1a';
+      else if (j === 1) col = '#f0c890';
+      put(c, i, 7 + j, col);
+    }
+  }
+});
+
+/** Small 9 x 9 star used in panels. */
+export function star(c: Ctx, x: number, y: number, on: boolean): void {
+  sprite(c, ['....k....', '...kYk...', '...kYk...', 'kkkkYYkkk', 'kYYYYYYMk', '.kYYYYMk.', '..kYMYk..', '.kYk.kMk.', '.kk...kk.'],
+    on ? { k: '#5a3d12', Y: '#ffd23a', M: '#d99a1e' } : { k: '#b8a888', Y: '#ece2cc', M: '#ddd0b4' }, x, y);
+}
+
+/* ---------- slanted dark counter, as a background image ---------- */
+
+const counterCache = new Map<string, string>();
+
+/** Dark bar with a thin brass edge and a slanted right end (a data URL for a CSS background). */
+export function counterBg(w: number, h: number, fill = 'rgba(24,18,22,.84)', edge = '#e8c06a'): string {
+  const key = `${w}x${h}${fill}${edge}`;
+  const hit = counterCache.get(key);
+  if (hit) return hit;
+  const { cv, c } = canvas(w + 2, h + 2);
+  const right = (j: number) => w - (h - 1 - j);
+  c.fillStyle = 'rgba(10,6,4,.35)';
+  for (let j = 0; j < h; j++) c.fillRect(2, j + 2, right(j), 1);
+  for (let j = 0; j < h; j++) {
+    c.clearRect(0, j, right(j), 1);
+    put(c, 0, j, fill, right(j), 1);
+    put(c, 0, j, edge);
+    put(c, right(j) - 1, j, edge);
+  }
+  put(c, 0, 0, edge, right(0), 1);
+  put(c, 0, h - 1, edge, w, 1);
+  const url = cv.toDataURL();
+  counterCache.set(key, url);
+  return url;
+}
+
+/** A ragged brush stroke behind a title, in the cuisine's colour. */
+export function brushBg(w: number, h: number, hue: number): string {
+  const { cv, c } = canvas(w, h);
+  const lead = [2, 1, 0, 0, 1, 0, 0, 1, 0, 2, 1, 3], tail = [3, 1, 4, 2, 0, 5, 2, 3, 1, 4, 2, 6, 1, 3];
+  const l = `hsl(${hue} 55% 58%)`, m = `hsl(${hue} 52% 44%)`, d = `hsl(${hue} 52% 32%)`;
+  for (let j = 0; j < h; j++) {
+    const x0 = lead[j % lead.length], x1 = w - 18 - tail[j % tail.length] * 2;
+    put(c, x0, j, j < 2 ? l : j > h - 3 ? d : m, x1 - x0, 1);
+    for (let k = 0; k < 3; k++) if ((j + k) % 3 === 0) put(c, x1 + 2 + k * 4 + ((j * 5 + k * 3) % 3), j, m, 2, 1);
+  }
+  return cv.toDataURL();
+}
