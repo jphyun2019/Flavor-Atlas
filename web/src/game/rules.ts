@@ -1,0 +1,118 @@
+// The rules module: derives every score from the cook log. Pure: no DOM, no clock, no UI imports,
+// so the same code can run on a server later. Spec: docs/superpowers/specs/2026-12-15-rules-module-design.md
+import {
+  BACKDATE_DAYS, DAILY_CAP, DUPLICATE_HOURS, REGION_POINTS, STAPLE_COOKS, STAR_POINTS, STAR_STAPLES,
+  levelFor, type Level,
+} from './tables';
+import type { Cook, Dish, Reach, RulesData, Size } from './types';
+
+export interface DishState {
+  /** Every cook logged, rewarded or not. */
+  cooks: number;
+  /** Cooks that passed the guards; only these count toward anything. */
+  rewarded: number;
+  staple: boolean;
+  /** Time of the first rewarded cook (null if none, or if it was imported). */
+  first: string | null;
+}
+
+export interface CuisineState {
+  points: number;
+  staples: number;
+  /** Distinct dishes with at least one rewarded cook. */
+  dishes: number;
+  stars: number;
+}
+
+export interface IngredientState {
+  score: number;
+  tier: Reach;
+  stars: number;
+}
+
+export type GameEvent =
+  | { kind: 'new_dish' | 'staple'; dishId: string; cook: number }
+  | { kind: 'new_cuisine'; cuisine: string; cook: number }
+  | { kind: 'region_star'; cuisine: string; stars: number; cook: number }
+  | { kind: 'ingredient_star'; ingredient: string; stars: number; cook: number }
+  | { kind: 'level_up'; level: number; rank: string; cook: number };
+
+export interface GameState {
+  xp: number;
+  level: Level;
+  dishes: Record<string, DishState>;
+  cuisines: Record<string, CuisineState>;
+  ingredients: Record<string, IngredientState>;
+  /** In replay order; `cook` is the index into the replay order of the log. */
+  events: GameEvent[];
+}
+
+const HOUR = 3600_000;
+const DAY = 24 * HOUR;
+
+/** Imported cooks first in input order, then dated cooks by time, ties by input order. */
+function replayOrder(cooks: Cook[]): Cook[] {
+  const idx = cooks.map((c, i) => ({ c, i, t: c.at === null ? -Infinity : Date.parse(c.at) }));
+  idx.sort((a, b) => (a.c.imported === b.c.imported ? a.t - b.t || a.i - b.i : a.c.imported ? -1 : 1));
+  return idx.map(x => x.c);
+}
+
+function starsFor(size: Size, points: number, staples: number): number {
+  let stars = 0;
+  while (stars < 5 && points >= STAR_POINTS[size][stars] && staples >= STAR_STAPLES[size][stars]) stars++;
+  return stars;
+}
+
+export function derive(dishes: Dish[], cooks: Cook[], data: RulesData): GameState {
+  const dishById = new Map(dishes.map(d => [d.id, d]));
+  const state: GameState = { xp: 0, level: levelFor(0), dishes: {}, cuisines: {}, ingredients: {}, events: [] };
+  for (const d of dishes) state.dishes[d.id] = { cooks: 0, rewarded: 0, staple: false, first: null };
+  for (const id of Object.keys(data.size)) state.cuisines[id] = { points: 0, staples: 0, dishes: 0, stars: 0 };
+
+  const perDay = new Map<string, number>();
+  const lastRewarded = new Map<string, number>();
+
+  replayOrder(cooks).forEach((c, n) => {
+    const d = dishById.get(c.dishId);
+    if (!d) return;
+    const ds = state.dishes[d.id];
+    ds.cooks++;
+
+    if (!c.imported) {
+      if (c.at === null) return;
+      const t = Date.parse(c.at);
+      const day = c.at.slice(0, 10);
+      if ((perDay.get(day) ?? 0) >= DAILY_CAP) return;
+      const last = lastRewarded.get(d.id);
+      if (last !== undefined && t - last < DUPLICATE_HOURS * HOUR) return;
+      if (c.loggedAt !== null && Date.parse(c.loggedAt) - t > BACKDATE_DAYS * DAY) return;
+      perDay.set(day, (perDay.get(day) ?? 0) + 1);
+      lastRewarded.set(d.id, t);
+    }
+
+    ds.rewarded++;
+    const nth = ds.rewarded;
+    if (nth === 1) {
+      ds.first = c.at;
+      state.events.push({ kind: 'new_dish', dishId: d.id, cook: n });
+    }
+    if (nth === STAPLE_COOKS) {
+      ds.staple = true;
+      state.events.push({ kind: 'staple', dishId: d.id, cook: n });
+    }
+
+    for (const cid of d.cuisines) {
+      const cs = state.cuisines[cid];
+      const size = data.size[cid];
+      if (!cs || !size) continue;
+      if (nth === 1) cs.dishes++;
+      if (nth <= STAPLE_COOKS) cs.points += REGION_POINTS[nth - 1];
+      if (nth === STAPLE_COOKS) cs.staples++;
+      const stars = starsFor(size, cs.points, cs.staples);
+      for (let k = cs.stars + 1; k <= stars; k++) state.events.push({ kind: 'region_star', cuisine: cid, stars: k, cook: n });
+      cs.stars = stars;
+    }
+  });
+
+  return state;
+}
