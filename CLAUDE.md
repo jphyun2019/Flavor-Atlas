@@ -33,6 +33,7 @@ new sprites, but it never controls points. See PLAN.md for the roadmap and curre
 npm install && npm --prefix web install      # once; also: pip install numpy scipy pillow; npx playwright install chromium
 npm run dev                                   # Vite dev server on http://localhost:5173
 npm run site                                  # typecheck + production build into web/dist
+npm test                                      # rules module unit tests (Vitest)
 npm run shots [url]                           # screenshots into build/shot_*.png (default url: dev server with ?debug)
 npm run sprites && npm run paint && npm run export   # after changing tree sprites or map painting
 npm run all                                   # full map rebuild: geo + sprites + paint + export + check (about 4 minutes)
