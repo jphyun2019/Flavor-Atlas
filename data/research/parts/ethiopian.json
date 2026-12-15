@@ -1,0 +1,854 @@
+{
+ "region": "africa",
+ "cuisine": "ethiopian",
+ "dishes": [
+  {
+   "id": "injera",
+   "name": "Injera",
+   "native": "እንጀራ",
+   "roman": "injera",
+   "tier": "core",
+   "category": "bread",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3,
+    7,
+    8,
+    9,
+    11
+   ]
+  },
+  {
+   "id": "doro_wat",
+   "name": "Doro wat (tsebhi derho)",
+   "native": "ዶሮ ወጥ",
+   "roman": "doro wet",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3,
+    8,
+    9,
+    11,
+    12,
+    17,
+    18
+   ]
+  },
+  {
+   "id": "key_wat",
+   "name": "Key wat (siga wat, zigni)",
+   "native": "ቀይ ወጥ / ዝግኒ",
+   "roman": "qey wet / zigni",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    3,
+    12,
+    17,
+    18
+   ]
+  },
+  {
+   "id": "kitfo",
+   "name": "Kitfo",
+   "native": "ክትፎ",
+   "roman": "kitfo",
+   "tier": "core",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3,
+    8,
+    9,
+    11
+   ]
+  },
+  {
+   "id": "tibs",
+   "name": "Tibs",
+   "native": "ጥብስ",
+   "roman": "tibs",
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3,
+    8,
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "id": "shiro",
+   "name": "Shiro",
+   "native": "ሽሮ ወጥ / ጸብሒ ሽሮ",
+   "roman": "shiro wet / tsebhi shiro",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    3,
+    5,
+    8,
+    9,
+    10,
+    11,
+    12,
+    17,
+    18
+   ]
+  },
+  {
+   "id": "misir_wat",
+   "name": "Misir wat",
+   "native": "ምስር ወጥ",
+   "roman": "misir wet",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    9,
+    10,
+    11
+   ],
+   "aliases": [
+    "Tsebhi birsen",
+    "Birsen"
+   ]
+  },
+  {
+   "id": "beyaynetu",
+   "name": "Beyaynetu",
+   "native": "በያይነቱ",
+   "roman": "beyaynetu",
+   "tier": "core",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    8,
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "id": "kik_alicha",
+   "name": "Kik alicha",
+   "native": "ክክ አልጫ",
+   "roman": "kik alicha",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "id": "gomen",
+   "name": "Gomen (collard greens, hamli)",
+   "native": "ጎመን",
+   "roman": "gomen",
+   "tier": "core",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    9,
+    10,
+    11,
+    17,
+    18
+   ]
+  },
+  {
+   "id": "chechebsa",
+   "name": "Chechebsa",
+   "native": "ጨጨብሳ",
+   "roman": "chechebsa",
+   "tier": "core",
+   "category": "bread",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    3,
+    10,
+    11
+   ]
+  },
+  {
+   "id": "firfir",
+   "name": "Firfir (fit-fit)",
+   "native": "ፍርፍር",
+   "roman": "firfir",
+   "tier": "core",
+   "category": "bread",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    9,
+    17,
+    18
+   ]
+  },
+  {
+   "id": "genfo",
+   "name": "Genfo (ga'at)",
+   "native": "ገንፎ / ገዓት",
+   "roman": "genfo / ga'at",
+   "tier": "core",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    9,
+    11,
+    12,
+    18
+   ]
+  },
+  {
+   "id": "tere_siga",
+   "name": "Tere siga (gored gored)",
+   "native": "ጥሬ ሥጋ",
+   "roman": "tire siga",
+   "tier": "core",
+   "category": "other",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    8,
+    9,
+    11
+   ]
+  },
+  {
+   "id": "sambusa_ethiopian",
+   "name": "Sambusa",
+   "native": "ሳምቡሳ",
+   "roman": "sambusa",
+   "tier": "core",
+   "category": "snack",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    3,
+    9
+   ],
+   "aliases": [
+    "Sambuus"
+   ]
+  },
+  {
+   "id": "azifa",
+   "name": "Azifa",
+   "native": "አዚፋ",
+   "roman": "azifa",
+   "tier": "extended",
+   "category": "salad",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "id": "enkulal_firfir",
+   "name": "Enkulal firfir",
+   "native": "እንቁላል ፍርፍር",
+   "roman": "enkulal firfir",
+   "tier": "extended",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    8,
+    11
+   ]
+  },
+  {
+   "id": "dulet",
+   "name": "Dulet",
+   "native": "ዱለት",
+   "roman": "dulet",
+   "tier": "extended",
+   "category": "other",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    8
+   ]
+  },
+  {
+   "id": "fatira",
+   "name": "Fatira",
+   "native": "ፈጢራ",
+   "roman": "fatira",
+   "tier": "extended",
+   "category": "bread",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    8,
+    9
+   ]
+  },
+  {
+   "id": "tihilo",
+   "name": "Ti'hilo",
+   "native": "ጥሕሎ",
+   "roman": "ti'hilo",
+   "tier": "extended",
+   "category": "other",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    8
+   ]
+  },
+  {
+   "id": "fata_eritrean",
+   "name": "Fata",
+   "native": "ፍታ",
+   "roman": "fata",
+   "tier": "extended",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    12,
+    17,
+    18
+   ]
+  },
+  {
+   "id": "ful_ethiopian",
+   "name": "Ful (fuul)",
+   "native": "ፉል",
+   "roman": "ful",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    12,
+    17,
+    18
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "egyptian",
+     "dish": "ful_medames",
+     "note": "Ful in Ethiopia and Eritrea is the Egyptian ful medames topped with oil and berbere and eaten with wheat bread, not injera.",
+     "src": [
+      24
+     ]
+    }
+   ],
+   "aliases": [
+    "Shahan ful"
+   ]
+  },
+  {
+   "id": "makleel",
+   "name": "Makleel",
+   "native": "መክለል",
+   "roman": "makleel",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    17,
+    18
+   ]
+  },
+  {
+   "id": "canjeero",
+   "name": "Canjeero (laxoox)",
+   "native": "Canjeero",
+   "roman": null,
+   "tier": "core",
+   "category": "bread",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    14,
+    15,
+    16
+   ]
+  },
+  {
+   "id": "sabaayad",
+   "name": "Sabaayad",
+   "native": "Sabaayad",
+   "roman": null,
+   "tier": "extended",
+   "category": "bread",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    14,
+    15,
+    16
+   ]
+  },
+  {
+   "id": "bariis_iskukaris",
+   "name": "Bariis iskukaris",
+   "native": "Bariis iskukaris",
+   "roman": null,
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    13,
+    14,
+    15,
+    16
+   ]
+  },
+  {
+   "id": "muqmad",
+   "name": "Muqmad (oodkac)",
+   "native": "Muqmad",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    14,
+    15,
+    16
+   ]
+  },
+  {
+   "id": "cambuulo",
+   "name": "Cambuulo",
+   "native": "Cambuulo",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    14,
+    15,
+    16
+   ]
+  },
+  {
+   "id": "xalwo",
+   "name": "Xalwo",
+   "native": "Xalwo",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    13,
+    14,
+    16
+   ]
+  },
+  {
+   "id": "maraq",
+   "name": "Maraq",
+   "native": "Maraq",
+   "roman": null,
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    14,
+    15,
+    16
+   ]
+  },
+  {
+   "id": "nafaqo",
+   "name": "Nafaqo",
+   "native": "Nafaqo",
+   "roman": null,
+   "tier": "extended",
+   "category": "street",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    14,
+    16
+   ]
+  },
+  {
+   "id": "kac_kac",
+   "name": "Kac kac",
+   "native": "Kac kac",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    14,
+    16
+   ]
+  },
+  {
+   "id": "malawah",
+   "name": "Malawah",
+   "native": "Malawah",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    13,
+    14,
+    16
+   ]
+  },
+  {
+   "id": "gashaato",
+   "name": "Gashaato",
+   "native": "Gashaato",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    13,
+    14,
+    16
+   ]
+  },
+  {
+   "id": "baasto_suugo",
+   "name": "Baasto iyo suugo",
+   "native": "Baasto iyo suugo",
+   "roman": null,
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    14,
+    15,
+    16
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "italian",
+     "dish": null,
+     "note": "Spaghetti or penne with a xawaash-spiced meat sauce and a banana, introduced during the Italian colonial period.",
+     "src": [
+      13,
+      19,
+      22
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lasagna_ethiopian",
+   "name": "Ethiopian and Eritrean lasagna",
+   "native": null,
+   "roman": null,
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    19,
+    20,
+    21
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "italian",
+     "dish": "lasagne",
+     "note": "Italian colonial-era lasagna, rebuilt with berbere beef sauce and served at Eritrean and Ethiopian gatherings beside native dishes.",
+     "src": [
+      21,
+      19
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pasta_al_sugo_berbere",
+   "name": "Pasta with berbere tomato sauce (pasta al sugo e berbere)",
+   "native": null,
+   "roman": null,
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    19,
+    21
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "italian",
+     "dish": null,
+     "note": "Italian spaghetti with sugo from the colonial period, with berbere in the sauce; in Ethiopian restaurants often served on injera.",
+     "src": [
+      21,
+      19
+     ]
+    }
+   ]
+  }
+ ],
+ "pantry": [
+  {
+   "id": "berbere",
+   "name": "Berbere",
+   "native": "በርበሬ",
+   "type": "spice",
+   "src": [
+    1,
+    3,
+    4,
+    5,
+    8,
+    9
+   ]
+  },
+  {
+   "id": "mitmita",
+   "name": "Mitmita",
+   "native": "ሚጥሚጣ",
+   "type": "spice",
+   "src": [
+    1,
+    5,
+    6,
+    8
+   ]
+  },
+  {
+   "id": "niter_kibbeh",
+   "name": "Niter kibbeh (spiced butter)",
+   "native": "ንጥር ቅቤ",
+   "type": "fat",
+   "src": [
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "korarima",
+   "name": "Korarima (Ethiopian cardamom)",
+   "native": "ኮረሪማ",
+   "type": "spice",
+   "src": [
+    2,
+    5,
+    7
+   ]
+  },
+  {
+   "id": "besobela",
+   "name": "Besobela (Ethiopian sacred basil)",
+   "native": "በሶብላ",
+   "type": "herb",
+   "src": [
+    5,
+    7
+   ]
+  },
+  {
+   "id": "koseret",
+   "name": "Koseret",
+   "native": "ኮሰረት",
+   "type": "herb",
+   "src": [
+    6,
+    7
+   ]
+  },
+  {
+   "id": "ajwain",
+   "name": "Ajwain (nech azmud)",
+   "native": "ነጭ አዝሙድ",
+   "type": "spice",
+   "src": [
+    2,
+    6,
+    7
+   ]
+  },
+  {
+   "id": "nigella_seed",
+   "name": "Nigella seed (tikur azmud)",
+   "native": "ጥቁር አዝሙድ",
+   "type": "spice",
+   "src": [
+    2,
+    7
+   ]
+  },
+  {
+   "id": "fenugreek",
+   "name": "Fenugreek (abish)",
+   "native": "አብሽ",
+   "type": "spice",
+   "src": [
+    1,
+    4,
+    5,
+    11
+   ]
+  },
+  {
+   "id": "cardamom",
+   "name": "Cardamom",
+   "native": "ሄል",
+   "type": "spice",
+   "src": [
+    4,
+    5,
+    6,
+    8
+   ]
+  },
+  {
+   "id": "awaze",
+   "name": "Awaze (chili and spice paste)",
+   "native": "አዋዜ",
+   "type": "paste",
+   "src": [
+    1,
+    9
+   ]
+  },
+  {
+   "id": "xawaash",
+   "name": "Xawaash (Somali spice blend)",
+   "native": "Xawaash",
+   "type": "spice",
+   "src": [
+    14,
+    15,
+    16
+   ]
+  },
+  {
+   "id": "ghee",
+   "name": "Subag (Somali ghee)",
+   "native": "Subag",
+   "type": "fat",
+   "src": [
+    13,
+    14,
+    16
+   ]
+  }
+ ],
+ "sources": [
+  "https://www.foodrepublic.com/1291144/ethiopian-food-primer-10-essential-dishes-and-drinks/",
+  "https://migrationology.com/ethiopian-food-guide",
+  "https://en.wikipedia.org/wiki/Ethiopian_cuisine",
+  "https://theplanetd.com/best-ethiopian-food/",
+  "https://www.sbs.com.au/food/article/key-ingredients-ethiopian/38j85tpoh",
+  "https://www.chowhound.com/1655580/must-have-ingredients-ethiopian-food",
+  "https://prod.177milkstreet.com/stories/03-2022-ethiopian-spices-and-sauces-101",
+  "https://teffco.com/introduction-to-ethiopian-cuisine",
+  "https://amp.cnn.com/cnn/travel/article/ethiopian-food-best-dishes-africa",
+  "https://fifteen.net/dishes/ethiopian",
+  "https://matadornetwork.com/read/vegan-vegetarian-ethiopian-dishes/",
+  "https://lacademie.com/ethiopian-foods",
+  "https://www.chefspencil.com/most-popular-foods-in-eritrea/",
+  "https://en.wikipedia.org/wiki/Somali_cuisine",
+  "https://www.lacademie.com/somali-foods",
+  "https://www.chefspencil.com/the-top-10-traditional-somali-foods/",
+  "https://www.fifteen.net/dishes/somali",
+  "https://www.lacademie.com/eritrean-foods",
+  "https://www.fifteen.net/dishes/eritrean",
+  "https://www.kqed.org/bayareabites/138982/how-colonialism-brought-a-new-evolution-of-pasta-to-east-africa",
+  "https://www.sbs.com.au/language/english/audio/what-is-east-african-lasagne",
+  "https://en.wikipedia.org/wiki/Italian_Eritrean_cuisine",
+  "https://www.sbs.com.au/food/article/pasta-in-other-cuisines/dt2rmbnfk",
+  "https://en.wikipedia.org/wiki/Samosa",
+  "https://en.wikipedia.org/wiki/Ful_medames"
+ ],
+ "matches": {},
+ "notes": [
+  "Scope: the territory covers Ethiopia, Eritrea, Somalia, Somaliland and Djibouti. Eritrean names are merged into the Ethiopian entry where the dish is the same (doro wat with tsebhi derho, key wat with zigni, genfo with ga'at, gomen with hamli). Thirteen Somali dishes are listed with their own Somali sources.",
+  "Scope: buna (coffee ceremony), tej, tella, mies and shaah were dropped as drinks; himbasha, dabo, muufo, basbousa, icun and kitcha-style baked breads were dropped as baked goods. Dabo kolo (fried or baked) is a candidate.",
+  "Uncertain: key wat, siga wat and zigni are merged into one entry (red beef stew); tsebhi derho into doro wat. Sources name them under different names but describe the same stews.",
+  "Uncertain: tere siga (raw beef cubes) is marked core and legendary because it is a well-known restaurant dish but hard to source safely at home; kitfo is categorised as other (raw or lightly warmed minced beef).",
+  "Uncertain: Somali dishes were added from three Somali food lists (L'Academie, Chef's Pencil, Fifteen.net) plus Wikipedia once; bariis iskukaris and canjeero are marked core, which may be too high given the cuisine's size.",
+  "Uncertain: Ge'ez spellings for fatira, ti'hilo, fata and makleel are my best transcriptions and were not confirmed on a page; Somali names are Latin script.",
+  "Id: sambusa_ethiopian is suffixed (samosa family home id is South Asian); sambuus (Somali) has its own id. ful_ethiopian is suffixed because ful_medames is the Egyptian id. ghee reuses the shared id; xawaash is new.",
+  "Id: xalwo uses the Somali name because Somali xalwo is a starch and ghee confection, not tahini or semolina halva.",
+  "Candidate: ayibe cheese, minchet abish, yataklete kilkil, fossolia, timatim, asa tibs, dabo kolo, atkilt wat, suqaar, soor and mushaari each had one source among the pages read.",
+  "Candidate: Eritrean tsebhi dinich, shlsi and qulwa came from one source (Chef's Pencil) only.",
+  "Uncertain: ajwain, nigella and fenugreek are spices that the pantry sources name as Ethiopian staples; cardamom is separate from korarima because both are named separately in sources.",
+  "Scope: lasagna_ethiopian added in the 2026-12-15 links review (fusion or descended dish).",
+  "Scope: pasta_al_sugo_berbere added in the 2026-12-15 links review (fusion or descended dish)."
+ ]
+}

@@ -1,0 +1,915 @@
+{
+ "region": "south_asia",
+ "cuisine": "pakistani",
+ "dishes": [
+  {
+   "id": "nihari",
+   "name": "Nihari",
+   "native": "نہاری",
+   "roman": "nihari",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  {
+   "id": "haleem",
+   "name": "Haleem",
+   "native": "حلیم",
+   "roman": "halīm",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "arabian",
+     "dish": "harees",
+     "note": "Haleem is generally considered to have evolved from the Arab dish harees (harisa).",
+     "src": [
+      8
+     ]
+    },
+    {
+     "type": "version",
+     "cuisine": "bengali",
+     "dish": "haleem_bengali",
+     "note": "Hyderabadi haleem is a distinct GI-tagged style; Bengali and Pakistani versions differ.",
+     "src": []
+    },
+    {
+     "type": "version",
+     "cuisine": "south_indian",
+     "dish": "haleem_hyderabadi",
+     "note": "Hyderabadi haleem is a distinct GI-tagged style; Bengali and Pakistani versions differ.",
+     "src": []
+    }
+   ]
+  },
+  {
+   "id": "chapli_kebab",
+   "name": "Chapli kebab",
+   "native": "چپلی کباب",
+   "roman": "chapli kabab",
+   "tier": "core",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "karahi",
+   "name": "Chicken karahi",
+   "native": "چکن کڑاہی",
+   "roman": "chicken karahi",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "sindhi_biryani",
+   "name": "Sindhi biryani",
+   "native": "سندھی بریانی",
+   "roman": "sindhi biryani",
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    5,
+    6
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "north_indian",
+     "dish": "biryani",
+     "note": "Regional Sindhi style of biryani.",
+     "src": []
+    }
+   ]
+  },
+  {
+   "id": "seekh_kebab",
+   "name": "Seekh kebab",
+   "native": "سیخ کباب",
+   "roman": "seekh kabab",
+   "tier": "core",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    4,
+    6
+   ]
+  },
+  {
+   "id": "halwa_puri",
+   "name": "Halwa puri",
+   "native": "حلوہ پوری",
+   "roman": "halwa puri",
+   "tier": "core",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    3,
+    6
+   ]
+  },
+  {
+   "id": "paya",
+   "name": "Paya",
+   "native": "پائے",
+   "roman": "paye",
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    3,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "dal_tadka",
+   "name": "Tarka daal",
+   "native": "ترکہ دال",
+   "roman": "tarka daal",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    4
+   ],
+   "shared": true
+  },
+  {
+   "id": "chana_chaat",
+   "name": "Chana chaat",
+   "native": "چنا چاٹ",
+   "roman": "chana chaat",
+   "tier": "core",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "paratha_pakistani",
+   "name": "Paratha",
+   "native": "پراٹھا",
+   "roman": "parāṭhā",
+   "tier": "core",
+   "category": "bread",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "zarda",
+   "name": "Zarda",
+   "native": "زردہ",
+   "roman": "zarda",
+   "tier": "core",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "chicken_tikka_pakistani",
+   "name": "Chicken tikka",
+   "native": "چکن تکہ",
+   "roman": "chicken tikka",
+   "tier": "core",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    3,
+    6
+   ]
+  },
+  {
+   "id": "sheer_khurma",
+   "name": "Sheer khurma",
+   "native": "شیر خرما",
+   "roman": "sheer khurma",
+   "tier": "core",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    5
+   ],
+   "shared": true
+  },
+  {
+   "id": "falooda",
+   "name": "Falooda",
+   "native": "فالودہ",
+   "roman": "falooda",
+   "tier": "core",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "persian",
+     "dish": "faloodeh",
+     "note": "Falooda has origins in the Persian dish faloodeh and became a Mughlai cold dessert.",
+     "src": [
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bun_kebab",
+   "name": "Bun kebab",
+   "native": "بن کباب",
+   "roman": "bun kabab",
+   "tier": "extended",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "shami_kebab_pakistani",
+   "name": "Shami kebab",
+   "native": "شامی کباب",
+   "roman": "shami kabab",
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    6
+   ]
+  },
+  {
+   "id": "pakora",
+   "name": "Pakora",
+   "native": "پکوڑے",
+   "roman": "pakore",
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    5
+   ],
+   "shared": true
+  },
+  {
+   "id": "aloo_gosht_pakistani",
+   "name": "Aloo gosht",
+   "native": "آلو گوشت",
+   "roman": "aloo gosht",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "chapshoro",
+   "name": "Chapshoro",
+   "native": "چاپ شورو",
+   "roman": "chap shuro",
+   "tier": "extended",
+   "category": "bread",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    3,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "bihari_kebab",
+   "name": "Bihari kebab",
+   "native": "بہاری کباب",
+   "roman": "bihari kabab",
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    6
+   ]
+  },
+  {
+   "id": "katakat",
+   "name": "Katakat",
+   "native": "کٹاکٹ",
+   "roman": "kata kat",
+   "tier": "extended",
+   "category": "street",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    6
+   ]
+  },
+  {
+   "id": "chargha",
+   "name": "Chargha",
+   "native": "چرغہ",
+   "roman": "chargha",
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "kofta_salan",
+   "name": "Kofta salan",
+   "native": "کوفتہ سالن",
+   "roman": "kofta salan",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    5
+   ]
+  },
+  {
+   "id": "maash_ki_daal",
+   "name": "Maash ki daal",
+   "native": "ماش کی دال",
+   "roman": "mash ki daal",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "chana_pulao",
+   "name": "Chana pulao",
+   "native": "چنا پلاؤ",
+   "roman": "chana pulao",
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    5
+   ]
+  },
+  {
+   "id": "sai_bhaji",
+   "name": "Sai bhaji",
+   "native": "سائیں بھاجی",
+   "roman": "sai bhaji",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "sindhi_kadhi",
+   "name": "Sindhi kadhi",
+   "native": "سندھی کڑھی",
+   "roman": "sindhi karhi",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "mamtu",
+   "name": "Mamtu",
+   "native": "ممتو",
+   "roman": "mamtu",
+   "tier": "extended",
+   "category": "dumpling",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "brain_masala",
+   "name": "Brain masala",
+   "native": "مغز مصالحہ",
+   "roman": "maghaz masala",
+   "tier": "extended",
+   "category": "street",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    6
+   ]
+  },
+  {
+   "id": "gajrela_pakistani",
+   "name": "Gajrela",
+   "native": "گاجریلا",
+   "roman": "gajrela",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    6
+   ]
+  },
+  {
+   "id": "yakhni_pulao_pakistani",
+   "name": "Yakhni pulao",
+   "native": "یخنی پلاؤ",
+   "roman": "yakhni pulao",
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "dampukht",
+   "name": "Dampukht",
+   "native": "دم پخت",
+   "roman": "dam pukht",
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "nargisi_kofta_pakistani",
+   "name": "Nargisi kofta",
+   "native": "نرگسی کوفتہ",
+   "roman": "nargisi kofta",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "sohan_halwa",
+   "name": "Sohan halwa",
+   "native": "سوہن حلوہ",
+   "roman": "sohan halwa",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "palla_fish",
+   "name": "Palla fish",
+   "native": "پلو مچھلی",
+   "roman": "pallo machhli",
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "bannu_pulao",
+   "name": "Bannu pulao",
+   "native": "بنوں پلاؤ",
+   "roman": "bannu pulao",
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    5,
+    6
+   ]
+  }
+ ],
+ "pantry": [
+  {
+   "id": "garam_masala",
+   "name": "Garam masala",
+   "native": "گرم مسالہ",
+   "type": "spice",
+   "src": [
+    0,
+    1,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "cumin",
+   "name": "Cumin",
+   "native": "زیرہ",
+   "type": "spice",
+   "src": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "coriander_seed",
+   "name": "Coriander seed",
+   "native": "دھنیا",
+   "type": "spice",
+   "src": [
+    1,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "chili_powder",
+   "name": "Red chili powder",
+   "native": "لال مرچ",
+   "type": "spice",
+   "src": [
+    1,
+    2,
+    4
+   ]
+  },
+  {
+   "id": "turmeric",
+   "name": "Turmeric",
+   "native": "ہلدی",
+   "type": "spice",
+   "src": [
+    2,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "cardamom",
+   "name": "Cardamom",
+   "native": "الائچی",
+   "type": "spice",
+   "src": [
+    1,
+    2,
+    3,
+    5
+   ]
+  },
+  {
+   "id": "black_pepper",
+   "name": "Black pepper",
+   "native": "کالی مرچ",
+   "type": "spice",
+   "src": [
+    0,
+    1,
+    3,
+    5
+   ]
+  },
+  {
+   "id": "mace",
+   "name": "Mace",
+   "native": "جاوتری",
+   "type": "spice",
+   "src": [
+    1,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "nutmeg",
+   "name": "Nutmeg",
+   "native": "جائفل",
+   "type": "spice",
+   "src": [
+    1,
+    3,
+    5
+   ]
+  },
+  {
+   "id": "chaat_masala",
+   "name": "Chaat masala",
+   "native": "چاٹ مسالہ",
+   "type": "spice",
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "anardana",
+   "name": "Dried pomegranate seeds (anardana)",
+   "native": "انار دانہ",
+   "type": "spice",
+   "src": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "saffron",
+   "name": "Saffron",
+   "native": "زعفران",
+   "type": "spice",
+   "src": [
+    0,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "fresh_chili",
+   "name": "Green chili",
+   "native": "ہری مرچ",
+   "type": "spice",
+   "src": [
+    0,
+    1,
+    2,
+    4
+   ]
+  },
+  {
+   "id": "ghee",
+   "name": "Ghee",
+   "native": "گھی",
+   "type": "fat",
+   "src": [
+    0,
+    1,
+    3,
+    5
+   ]
+  },
+  {
+   "id": "yogurt",
+   "name": "Yogurt",
+   "native": "دہی",
+   "type": "dairy",
+   "src": [
+    0,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "ginger",
+   "name": "Ginger",
+   "native": "ادرک",
+   "type": "aromatic",
+   "src": [
+    0,
+    1,
+    3,
+    6
+   ]
+  },
+  {
+   "id": "tamarind",
+   "name": "Tamarind",
+   "native": "املی",
+   "type": "paste",
+   "src": [
+    0,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "mint",
+   "name": "Mint",
+   "native": "پودینہ",
+   "type": "herb",
+   "src": [
+    2,
+    3,
+    6
+   ]
+  },
+  {
+   "id": "cilantro",
+   "name": "Cilantro",
+   "native": "ہرا دھنیا",
+   "type": "herb",
+   "src": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "lemon",
+   "name": "Lemon",
+   "native": "لیموں",
+   "type": "citrus",
+   "src": [
+    0,
+    1,
+    3,
+    5
+   ]
+  },
+  {
+   "id": "rosewater",
+   "name": "Rose water",
+   "native": "عرق گلاب",
+   "type": "other",
+   "src": [
+    0,
+    2,
+    6
+   ]
+  },
+  {
+   "id": "kewra_water",
+   "name": "Kewra water",
+   "native": "کیوڑہ",
+   "type": "other",
+   "src": [
+    1,
+    6
+   ]
+  },
+  {
+   "id": "dried_plum",
+   "name": "Dried plum (aloo bukhara)",
+   "native": "آلو بخارا",
+   "type": "other",
+   "src": [
+    0,
+    1,
+    6
+   ]
+  },
+  {
+   "id": "fried_onion",
+   "name": "Fried onion (birista)",
+   "native": "برشتہ",
+   "type": "garnish",
+   "src": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "achaar",
+   "name": "Achaar (spiced pickle)",
+   "native": "اچار",
+   "type": "pickle",
+   "src": [
+    0,
+    1,
+    5
+   ]
+  }
+ ],
+ "sources": [
+  "https://www.tastingtable.com/1178559/traditional-pakistani-dishes-everyone-needs-to-try-once",
+  "https://thecanadianencyclopedia.ca/en/article/popular-pakistani-dishes-in-canada",
+  "https://amp.cnn.com/cnn/travel/article/pakistan-best-food",
+  "https://migrationology.com/pakistani-food",
+  "https://blog.remitly.com/lifestyle-culture/top-dishes-from-pakistan",
+  "https://en.wikipedia.org/wiki/Pakistani_cuisine",
+  "https://www.jidlonacestach.cz/en/pakistan/",
+  "https://artsandculture.google.com/story/tQWxt2Xaoc2Fqw",
+  "https://en.wikipedia.org/wiki/Haleem",
+  "https://en.wikipedia.org/wiki/Falooda"
+ ],
+ "matches": {},
+ "notes": [
+  "Scope: Sajji (whole lamb or chicken roasted around a fire) and roghni or Peshawari naan (tandoor breads) are left out as showpieces or baked bread.",
+  "Scope: Biryani, korma, saag, lassi, kheer, jalebi, gulab jamun, samosa, pani puri (gol gappay), chana masala and kadhi pakora are shared with North Indian and are not repeated here. Pakistani versions of shared dishes use the suffix _pakistani.",
+  "Scope: Drinks such as doodh pati chai, kashmiri chai, ganne ka ras and Rooh Afza are left out. Falooda is kept as a thick dessert.",
+  "Id: karahi is the bare id for Chicken karahi (mutton karahi is the same dish). kadai_chicken exists under North Indian as a related dish.",
+  "Id: kabuli_pulao_pakistani, tarka_dal_pakistani (North Indian has dal_tadka), paratha_pakistani, chicken_tikka_pakistani, shami_kebab_pakistani, pakora_pakistani, aloo_gosht_pakistani, gajrela_pakistani (North Indian has gajar_ka_halwa), yakhni_pulao_pakistani, nargisi_kofta_pakistani and sheer_khurma_pakistani (Afghan list also uses sheer_khurma) are suffixed because the dishes are shared across the subcontinent.",
+  "Uncertain: Chicken tikka is traditionally cooked in a tandoor but is made on skewers over charcoal or under a grill at home, so it is kept. Tandoori chicken is North Indian.",
+  "Uncertain: Maash ki daal rests on The Canadian Encyclopedia naming maash daal as one of its daal types and on Tasting Table's full entry, so its support is thin.",
+  "Uncertain: Dampukht, nargisi kofta, yakhni pulao, sai bhaji, sindhi kadhi, palla fish and mamtu each rest on Wikipedia plus Food on the Move only.",
+  "Candidate: Namkeen gosht, fruit chaat, dowdo, gyal, murgh cholay, kunna gosht, daal pakwan, gola kebab and Karachi halwa were each named by only one source I could read.",
+  "Uncertain: Karachi halwa and Multani sohan halwa are listed as sweets of Pakistan only by Food on the Move; sohan halwa also appears on Wikipedia and is kept."
+ ]
+}

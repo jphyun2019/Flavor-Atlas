@@ -1,0 +1,1059 @@
+{
+ "region": "europe",
+ "cuisine": "german_austrian",
+ "dishes": [
+  {
+   "id": "wiener_schnitzel",
+   "name": "Wiener Schnitzel",
+   "native": "Wiener Schnitzel",
+   "roman": null,
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "italian",
+     "dish": "cotoletta_alla_milanese",
+     "note": "Breaded veal cutlet; the Milan cutlet is bone-in and fried in butter. The claim that one came from the other is disputed, so this is only a version link.",
+     "src": []
+    }
+   ]
+  },
+  {
+   "id": "bratwurst",
+   "name": "Bratwurst",
+   "native": "Bratwurst",
+   "roman": null,
+   "tier": "core",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    5,
+    6,
+    4
+   ]
+  },
+  {
+   "id": "sauerbraten",
+   "name": "Sauerbraten",
+   "native": "Sauerbraten",
+   "roman": null,
+   "tier": "core",
+   "category": "braise",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    5,
+    7,
+    4
+   ]
+  },
+  {
+   "id": "kasespatzle",
+   "name": "Käsespätzle",
+   "native": "Käsespätzle",
+   "roman": null,
+   "tier": "core",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    5,
+    8,
+    7,
+    9
+   ]
+  },
+  {
+   "id": "currywurst",
+   "name": "Currywurst",
+   "native": "Currywurst",
+   "roman": null,
+   "tier": "core",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    5,
+    6,
+    4
+   ],
+   "links": [
+    {
+     "type": "fusion",
+     "cuisine": "british_irish",
+     "dish": null,
+     "note": "Herta Heuwer made it in Berlin in 1949 from ketchup or Worcestershire sauce and curry powder obtained from British soldiers.",
+     "src": [
+      26
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rouladen",
+   "name": "Rinderrouladen",
+   "native": "Rinderrouladen",
+   "roman": null,
+   "tier": "core",
+   "category": "braise",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "id": "knodel",
+   "name": "Knödel (potato or bread dumplings)",
+   "native": "Knödel",
+   "roman": null,
+   "tier": "core",
+   "category": "dumpling",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    5,
+    4
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "italian",
+     "dish": "canederli",
+     "note": "Canederli are the South Tyrol bread dumplings, the same family as Austrian and Bavarian Knödel.",
+     "src": []
+    }
+   ]
+  },
+  {
+   "id": "kartoffelsalat",
+   "name": "Kartoffelsalat (potato salad)",
+   "native": "Kartoffelsalat",
+   "roman": null,
+   "tier": "core",
+   "category": "salad",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    5,
+    10,
+    9,
+    11
+   ]
+  },
+  {
+   "id": "tafelspitz",
+   "name": "Tafelspitz",
+   "native": "Tafelspitz",
+   "roman": null,
+   "tier": "core",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    8,
+    12,
+    13
+   ]
+  },
+  {
+   "id": "kaiserschmarrn",
+   "name": "Kaiserschmarrn",
+   "native": "Kaiserschmarrn",
+   "roman": null,
+   "tier": "core",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    8,
+    12,
+    13
+   ]
+  },
+  {
+   "id": "sauerkraut",
+   "name": "Sauerkraut",
+   "native": "Sauerkraut",
+   "roman": null,
+   "tier": "core",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    5,
+    8,
+    10,
+    4
+   ]
+  },
+  {
+   "id": "schweinshaxe",
+   "name": "Schweinshaxe (roast pork knuckle)",
+   "native": "Schweinshaxe",
+   "roman": null,
+   "tier": "core",
+   "category": "braise",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    5,
+    6,
+    14,
+    4
+   ]
+  },
+  {
+   "id": "maultaschen",
+   "name": "Maultaschen",
+   "native": "Maultaschen",
+   "roman": null,
+   "tier": "core",
+   "category": "dumpling",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    5,
+    6,
+    7,
+    4
+   ]
+  },
+  {
+   "id": "kartoffelpuffer",
+   "name": "Kartoffelpuffer (potato pancakes)",
+   "native": "Kartoffelpuffer",
+   "roman": null,
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    5,
+    7,
+    4
+   ]
+  },
+  {
+   "id": "rotkohl",
+   "name": "Rotkohl (braised red cabbage)",
+   "native": "Rotkohl",
+   "roman": null,
+   "tier": "core",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    9,
+    15
+   ]
+  },
+  {
+   "id": "bratkartoffeln",
+   "name": "Bratkartoffeln",
+   "native": "Bratkartoffeln",
+   "roman": null,
+   "tier": "extended",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    5,
+    11,
+    16,
+    4
+   ]
+  },
+  {
+   "id": "weisswurst",
+   "name": "Weißwurst",
+   "native": "Weißwurst",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    5,
+    6,
+    15,
+    4
+   ]
+  },
+  {
+   "id": "schweinebraten",
+   "name": "Schweinebraten",
+   "native": "Schweinebraten",
+   "roman": null,
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    6,
+    14
+   ]
+  },
+  {
+   "id": "eintopf",
+   "name": "Eintopf",
+   "native": "Eintopf",
+   "roman": null,
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    5,
+    14,
+    11,
+    15,
+    4
+   ]
+  },
+  {
+   "id": "labskaus",
+   "name": "Labskaus",
+   "native": "Labskaus",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    1,
+    5,
+    7,
+    15,
+    16
+   ]
+  },
+  {
+   "id": "konigsberger_klopse",
+   "name": "Königsberger Klopse",
+   "native": "Königsberger Klopse",
+   "roman": null,
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    7,
+    17,
+    9,
+    15,
+    4
+   ]
+  },
+  {
+   "id": "gruenkohl",
+   "name": "Grünkohl (kale stew with sausage)",
+   "native": "Grünkohl mit Pinkel",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    7,
+    9,
+    11,
+    15,
+    4
+   ]
+  },
+  {
+   "id": "himmel_und_aad",
+   "name": "Himmel und Ääd (blood sausage with apples and potatoes)",
+   "native": "Himmel un Ääd",
+   "roman": null,
+   "tier": "extended",
+   "category": "side",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    7,
+    11
+   ]
+  },
+  {
+   "id": "rosti",
+   "name": "Rösti",
+   "native": "Rösti",
+   "roman": null,
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    5,
+    9,
+    18
+   ]
+  },
+  {
+   "id": "spargel",
+   "name": "Spargel (white asparagus with hollandaise)",
+   "native": "Spargel",
+   "roman": null,
+   "tier": "extended",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    6,
+    7
+   ]
+  },
+  {
+   "id": "kohlrouladen",
+   "name": "Kohlrouladen",
+   "native": "Kohlrouladen",
+   "roman": null,
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    9,
+    14,
+    15
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "balkan",
+     "dish": "sarma",
+     "note": "Cabbage leaves rolled round minced meat; Balkan sarma uses fermented cabbage and rice.",
+     "src": []
+    }
+   ]
+  },
+  {
+   "id": "leberkase",
+   "name": "Leberkäse",
+   "native": "Leberkäse",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    3,
+    10,
+    17,
+    13
+   ]
+  },
+  {
+   "id": "jagerschnitzel",
+   "name": "Jägerschnitzel",
+   "native": "Jägerschnitzel",
+   "roman": null,
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    7,
+    16
+   ]
+  },
+  {
+   "id": "rollmops",
+   "name": "Rollmops",
+   "native": "Rollmops",
+   "roman": null,
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    7,
+    4
+   ]
+  },
+  {
+   "id": "saumagen",
+   "name": "Saumagen",
+   "native": "Saumagen",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    7,
+    11,
+    4
+   ]
+  },
+  {
+   "id": "rote_grutze",
+   "name": "Rote Grütze",
+   "native": "Rote Grütze",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    15,
+    4
+   ]
+  },
+  {
+   "id": "schupfnudeln",
+   "name": "Schupfnudeln",
+   "native": "Schupfnudeln",
+   "roman": null,
+   "tier": "extended",
+   "category": "dumpling",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    15,
+    4
+   ]
+  },
+  {
+   "id": "dampfnudel",
+   "name": "Dampfnudel",
+   "native": "Dampfnudel",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    5,
+    4
+   ]
+  },
+  {
+   "id": "frittatensuppe",
+   "name": "Frittatensuppe",
+   "native": "Frittatensuppe",
+   "roman": null,
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    10,
+    13
+   ]
+  },
+  {
+   "id": "griessnockerlsuppe",
+   "name": "Grießnockerlsuppe",
+   "native": "Grießnockerlsuppe",
+   "roman": null,
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    10,
+    13
+   ]
+  },
+  {
+   "id": "leberknodelsuppe",
+   "name": "Leberknödelsuppe",
+   "native": "Leberknödelsuppe",
+   "roman": null,
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    5,
+    13
+   ]
+  },
+  {
+   "id": "tiroler_grostl",
+   "name": "Tiroler Gröstl",
+   "native": "Tiroler Gröstl",
+   "roman": null,
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    8
+   ]
+  },
+  {
+   "id": "kaspressknodel",
+   "name": "Kaspressknödel",
+   "native": "Kaspressknödel",
+   "roman": null,
+   "tier": "extended",
+   "category": "dumpling",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    13
+   ]
+  },
+  {
+   "id": "marillenknodel",
+   "name": "Marillenknödel (apricot dumplings)",
+   "native": "Marillenknödel",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    3,
+    10,
+    14,
+    13
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "hungarian",
+     "dish": "szilvas_gomboc",
+     "note": "Fruit-filled potato or curd dough dumpling, apricot in Austria and plum in Hungary.",
+     "src": []
+    }
+   ]
+  },
+  {
+   "id": "germknodel",
+   "name": "Germknödel",
+   "native": "Germknödel",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    5,
+    13
+   ]
+  },
+  {
+   "id": "palatschinken",
+   "name": "Palatschinken",
+   "native": "Palatschinken",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    10,
+    13
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "hungarian",
+     "dish": "palacsinta",
+     "note": "Austrian name and form of the thin filled pancake; Hungarian palacsinta is the same pancake with Hungarian fillings.",
+     "src": []
+    }
+   ]
+  },
+  {
+   "id": "brettljause",
+   "name": "Brettljause",
+   "native": "Brettljause",
+   "roman": null,
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    8,
+    12,
+    10,
+    13
+   ]
+  },
+  {
+   "id": "kasekrainer",
+   "name": "Käsekrainer",
+   "native": "Käsekrainer",
+   "roman": null,
+   "tier": "extended",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    8,
+    12,
+    10,
+    13
+   ]
+  },
+  {
+   "id": "blutwurst",
+   "name": "Blutwurst",
+   "native": "Blutwurst",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    6,
+    4
+   ]
+  },
+  {
+   "id": "salzburger_nockerl",
+   "name": "Salzburger Nockerl",
+   "native": "Salzburger Nockerl",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    3,
+    12,
+    13
+   ]
+  },
+  {
+   "id": "soljanka",
+   "name": "Soljanka",
+   "native": "Soljanka",
+   "roman": null,
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    23,
+    24,
+    25
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "russian",
+     "dish": "solyanka",
+     "note": "East German form of Russian solyanka, one of the most available dishes in the GDR.",
+     "src": [
+      23
+     ]
+    }
+   ]
+  }
+ ],
+ "pantry": [
+  {
+   "id": "mustard",
+   "name": "Mustard (Senf)",
+   "native": "Senf",
+   "type": "sauce",
+   "src": [
+    19,
+    20,
+    6,
+    4
+   ]
+  },
+  {
+   "id": "horseradish",
+   "name": "Horseradish (Meerrettich)",
+   "native": "Meerrettich",
+   "type": "sauce",
+   "src": [
+    3,
+    8,
+    12,
+    4
+   ]
+  },
+  {
+   "id": "caraway",
+   "name": "Caraway seed (Kümmel)",
+   "native": "Kümmel",
+   "type": "spice",
+   "src": [
+    20,
+    21,
+    22,
+    4
+   ]
+  },
+  {
+   "id": "juniper_berry",
+   "name": "Juniper berry (Wacholderbeeren)",
+   "native": "Wacholderbeeren",
+   "type": "spice",
+   "src": [
+    19,
+    20,
+    22,
+    4
+   ]
+  },
+  {
+   "id": "marjoram",
+   "name": "Marjoram (Majoran)",
+   "native": "Majoran",
+   "type": "herb",
+   "src": [
+    20,
+    22,
+    1,
+    4
+   ]
+  },
+  {
+   "id": "bay_leaf",
+   "name": "Bay leaf (Lorbeerblatt)",
+   "native": "Lorbeerblatt",
+   "type": "herb",
+   "src": [
+    20,
+    22,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "allspice",
+   "name": "Allspice (Piment)",
+   "native": "Piment",
+   "type": "spice",
+   "src": [
+    20,
+    21,
+    5,
+    0
+   ]
+  },
+  {
+   "id": "clove",
+   "name": "Clove (Nelke)",
+   "native": "Gewürznelke",
+   "type": "spice",
+   "src": [
+    20,
+    21,
+    5,
+    0
+   ]
+  },
+  {
+   "id": "nutmeg",
+   "name": "Nutmeg (Muskat)",
+   "native": "Muskatnuss",
+   "type": "spice",
+   "src": [
+    20,
+    21,
+    5,
+    0
+   ]
+  },
+  {
+   "id": "dill",
+   "name": "Dill",
+   "native": "Dill",
+   "type": "herb",
+   "src": [
+    20,
+    22,
+    0,
+    4
+   ]
+  },
+  {
+   "id": "parsley",
+   "name": "Parsley (Petersilie)",
+   "native": "Petersilie",
+   "type": "herb",
+   "src": [
+    20,
+    21,
+    22,
+    4
+   ]
+  },
+  {
+   "id": "chive",
+   "name": "Chives (Schnittlauch)",
+   "native": "Schnittlauch",
+   "type": "herb",
+   "src": [
+    20,
+    5,
+    11,
+    4
+   ]
+  },
+  {
+   "id": "thyme",
+   "name": "Thyme (Thymian)",
+   "native": "Thymian",
+   "type": "herb",
+   "src": [
+    20,
+    21,
+    14
+   ]
+  },
+  {
+   "id": "quark",
+   "name": "Quark",
+   "native": "Quark",
+   "type": "dairy",
+   "src": [
+    19,
+    21,
+    1,
+    4
+   ]
+  },
+  {
+   "id": "dill_pickle",
+   "name": "Pickled gherkins (Essiggurken)",
+   "native": "Gewürzgurken",
+   "type": "pickle",
+   "src": [
+    22,
+    1,
+    5,
+    4
+   ]
+  },
+  {
+   "id": "bacon",
+   "name": "Bacon and Speck",
+   "native": "Speck",
+   "type": "cured_meat",
+   "src": [
+    1,
+    5,
+    8,
+    4
+   ]
+  },
+  {
+   "id": "lard",
+   "name": "Lard (Schmalz)",
+   "native": "Schmalz",
+   "type": "fat",
+   "src": [
+    3,
+    6,
+    11,
+    4
+   ]
+  },
+  {
+   "id": "pumpkin_seed_oil",
+   "name": "Pumpkin seed oil (Kürbiskernöl)",
+   "native": "Kürbiskernöl",
+   "type": "fat",
+   "src": [
+    2,
+    13
+   ]
+  }
+ ],
+ "sources": [
+  "https://www.tastingtable.com/1929819/classic-german-dishes-to-try/",
+  "https://www.lingoda.com/blog/en/top-german-dishes/",
+  "https://www.austria.info/en/service-and-facts/travellers-tips/cuisine",
+  "https://www.willflyforfood.net/austrian-food/",
+  "https://en.wikipedia.org/wiki/German_cuisine",
+  "https://www.willflyforfood.net/german-food/",
+  "https://travelfoodatlas.com/german-food",
+  "https://amp.cnn.com/cnn/travel/article/german-food",
+  "https://travelfoodatlas.com/austrian-food",
+  "https://www.berlitz.com/blog/traditional-german-food-dishes-austrian",
+  "https://www.chefspencil.com/most-popular-austrian-foods-desserts/",
+  "https://www.insightvacations.com/blog/best-food-in-germany/",
+  "https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-austria",
+  "https://en.wikipedia.org/wiki/Austrian_cuisine",
+  "https://www.thedailymeal.com/1403046/popular-german-dishes-need-to-try",
+  "https://www.discoverwalks.com/blog/germany/the-ultimate-guide-to-german-food-30-traditional-dishes-you-must-try/",
+  "https://www.iamexpat.nl/lifestyle/about-germany/german-food",
+  "https://uproxx.com/life/best-german-food",
+  "https://en.wikipedia.org/wiki/Swiss_cuisine",
+  "https://www.sbs.com.au/food/article/key-ingredients-german/3i3pxw2qi",
+  "https://ling-app.com/blog/german-herbs-and-spices/",
+  "https://yummybazaar.com/blogs/blog/german-grocery-store-essentials",
+  "https://sallybernstein.com/food/cuisines/germany/b.htm",
+  "https://en.wikipedia.org/wiki/Solyanka",
+  "https://www.familie.de/familienleben/von-soljanka-bis-broiler-24-ddr-gerichte-die-auch-heute-noch-kult-sind--01H2SZ276G871S3XAMC5FTZMD5",
+  "https://www.berliner-kurier.de/rezepte/nach-original-rezept-so-kochten-ddr-gastronomen-russische-soljanka-li.2293153",
+  "https://en.wikipedia.org/wiki/Currywurst"
+ ],
+ "matches": {},
+ "notes": [
+  "Scope: territory also covers Czechia, Slovakia, Switzerland and the Netherlands; only Swiss rösti was added (four sources). Svíčková, vepřo knedlo zelo, smažený sýr, stamppot, erwtensoep and bitterballen had a single Wikipedia page as the only source and are candidates.",
+  "Candidate: Kartoffelsuppe (one blog plus Wikipedia), Backhendl (Chef's Pencil only), Strammer Max and Mettbrötchen (Tasting Table only), Hackepeter and Presskopf (Travel Food Atlas only).",
+  "Scope: left out as baked goods: Apfelstrudel, pretzel, Lebkuchen, Stollen, Sachertorte, Black Forest cake, Flammkuchen, Bienenstich, Zwiebelkuchen. Salzburger Nockerl is in as an oven soufflé. Wiener Melange is left out as a thin drink.",
+  "Id: raclette and fondue (Swiss) are already ids in french.json (raclette, fondue_savoyarde), so no Swiss cheese dish is listed here. Choucroute garnie sits in French; plain sauerkraut here is the side dish. Nürnberger Rostbratwurst is folded into bratwurst; Austrian Erdäpfelsalat into kartoffelsalat; Reibekuchen into kartoffelpuffer; Semmelknödel and Kartoffelknödel into knodel.",
+  "Uncertain: Kaiserschmarrn is pan-fried and often finished in the oven, kept as an unbaked pancake dessert. Dampfnudel is a steamed yeast dumpling, kept because it is not oven baked. Leberkäse is an oven-baked meat loaf, kept because it is a meat dish and not a baked good.",
+  "Uncertain: tafelspitz, weisswurst, leberkase, saumagen and blutwurst use category other because no listed category fits (boiled beef, simmered sausage, loaf, stuffed stomach).",
+  "Uncertain: Goulash (Gulasch) is a common Austrian and German dish too, but its home is Hungary, so the bare id goulash is in hungarian.json and not repeated here.",
+  "Uncertain: pantry bacon and lard are listed because Speck and Schmalz recur across the dish pages; the evidence is dish text rather than a dedicated pantry page. Pumpkin seed oil has only austria.info, Chef's Pencil, Will Fly for Food or Wikipedia as support and is Styrian specific.",
+  "Scope: beer, rye flour, potato and cabbage are left out of the pantry as drink, staple starch and ordinary vegetables.",
+  "Scope: soljanka added in the 2026-12-15 links review (fusion or descended dish)."
+ ]
+}

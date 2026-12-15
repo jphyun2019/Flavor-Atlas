@@ -1,0 +1,1757 @@
+{
+ "region": "south_asia",
+ "cuisine": "south_indian",
+ "dishes": [
+  {
+   "id": "masala_dosa",
+   "name": "Masala dosa",
+   "native": "மசாலா தோசை",
+   "roman": "masala dosai",
+   "tier": "core",
+   "category": "bread",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "rava_dosa",
+   "name": "Rava dosa",
+   "native": "ரவா தோசை",
+   "roman": "rava dosai",
+   "tier": "core",
+   "category": "bread",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "neer_dosa",
+   "name": "Neer dosa",
+   "native": "ನೀರ್ ದೋಸೆ",
+   "roman": "neer dose",
+   "tier": "extended",
+   "category": "bread",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "benne_dosa",
+   "name": "Benne dosa",
+   "native": "ಬೆಣ್ಣೆ ದೋಸೆ",
+   "roman": "benne dose",
+   "tier": "extended",
+   "category": "bread",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    7
+   ]
+  },
+  {
+   "id": "pesarattu",
+   "name": "Pesarattu",
+   "native": "పెసరట్టు",
+   "roman": "pesarattu",
+   "tier": "core",
+   "category": "bread",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    8,
+    9
+   ]
+  },
+  {
+   "id": "uttapam",
+   "name": "Uttapam",
+   "native": "ஊத்தப்பம்",
+   "roman": "uthappam",
+   "tier": "core",
+   "category": "bread",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    3,
+    10
+   ]
+  },
+  {
+   "id": "paniyaram",
+   "name": "Paniyaram",
+   "native": "பணியாரம்",
+   "roman": "paniyaaram",
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    5,
+    11
+   ]
+  },
+  {
+   "id": "idli",
+   "name": "Idli",
+   "native": "இட்லி",
+   "roman": "idli",
+   "tier": "core",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    3,
+    10,
+    12
+   ]
+  },
+  {
+   "id": "thatte_idli",
+   "name": "Thatte idli",
+   "native": "ತಟ್ಟೆ ಇಡ್ಲಿ",
+   "roman": "thatte idli",
+   "tier": "extended",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    11
+   ]
+  },
+  {
+   "id": "medu_vada",
+   "name": "Medu vada",
+   "native": "மெது வடை",
+   "roman": "medu vadai",
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    4,
+    11,
+    13,
+    14
+   ]
+  },
+  {
+   "id": "maddur_vada",
+   "name": "Maddur vada",
+   "native": "ಮದ್ದೂರು ವಡೆ",
+   "roman": "maddur vade",
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    5,
+    6,
+    15
+   ]
+  },
+  {
+   "id": "bonda",
+   "name": "Bonda",
+   "native": "போண்டா",
+   "roman": "bonda",
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "coconut_chutney",
+   "name": "Coconut chutney",
+   "native": "தேங்காய் சட்னி",
+   "roman": "thengai chutney",
+   "tier": "core",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    4,
+    12
+   ]
+  },
+  {
+   "id": "sambar",
+   "name": "Sambar",
+   "native": "சாம்பார்",
+   "roman": "sambar",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    3,
+    10,
+    12
+   ]
+  },
+  {
+   "id": "rasam",
+   "name": "Rasam",
+   "native": "ரசம்",
+   "roman": "rasam",
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    8,
+    10,
+    16
+   ]
+  },
+  {
+   "id": "kuzhambu",
+   "name": "Kuzhambu",
+   "native": "குழம்பு",
+   "roman": "kuzhambu",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    16,
+    17
+   ]
+  },
+  {
+   "id": "kootu",
+   "name": "Kootu",
+   "native": "கூட்டு",
+   "roman": "kootu",
+   "tier": "extended",
+   "category": "side",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    17,
+    18
+   ]
+  },
+  {
+   "id": "poriyal",
+   "name": "Poriyal",
+   "native": "பொரியல்",
+   "roman": "poriyal",
+   "tier": "core",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    17,
+    19
+   ]
+  },
+  {
+   "id": "thoran",
+   "name": "Thoran",
+   "native": "തോരൻ",
+   "roman": "thoran",
+   "tier": "extended",
+   "category": "side",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    13,
+    17
+   ]
+  },
+  {
+   "id": "avial",
+   "name": "Avial",
+   "native": "അവിയൽ",
+   "roman": "aviyal",
+   "tier": "core",
+   "category": "side",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    13,
+    16
+   ]
+  },
+  {
+   "id": "olan",
+   "name": "Olan",
+   "native": "ഓലൻ",
+   "roman": "olan",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    20
+   ]
+  },
+  {
+   "id": "erissery",
+   "name": "Erissery",
+   "native": "എരിശ്ശേരി",
+   "roman": "erissery",
+   "tier": "extended",
+   "category": "side",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    21
+   ]
+  },
+  {
+   "id": "pongal",
+   "name": "Ven pongal",
+   "native": "வெண் பொங்கல்",
+   "roman": "ven pongal",
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    10,
+    12,
+    16
+   ]
+  },
+  {
+   "id": "upma",
+   "name": "Upma",
+   "native": "உப்புமா",
+   "roman": "uppuma",
+   "tier": "core",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    9,
+    17
+   ]
+  },
+  {
+   "id": "khara_bath",
+   "name": "Khara bath",
+   "native": "ಖಾರಾ ಬಾತ್",
+   "roman": "khara bath",
+   "tier": "extended",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    6,
+    11
+   ]
+  },
+  {
+   "id": "akki_rotti",
+   "name": "Akki rotti",
+   "native": "ಅಕ್ಕಿ ರೊಟ್ಟಿ",
+   "roman": "akki rotti",
+   "tier": "extended",
+   "category": "bread",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    7,
+    11
+   ]
+  },
+  {
+   "id": "jolada_rotti",
+   "name": "Jolada rotti",
+   "native": "ಜೋಳದ ರೊಟ್ಟಿ",
+   "roman": "jolada rotti",
+   "tier": "extended",
+   "category": "bread",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    3,
+    5,
+    7
+   ]
+  },
+  {
+   "id": "ragi_mudde",
+   "name": "Ragi mudde",
+   "native": "ರಾಗಿ ಮುದ್ದೆ",
+   "roman": "ragi mudde",
+   "tier": "core",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    6,
+    11
+   ]
+  },
+  {
+   "id": "curd_rice",
+   "name": "Curd rice",
+   "native": "தயிர் சாதம்",
+   "roman": "thayir sadam",
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": "lemon_rice",
+   "name": "Lemon rice",
+   "native": "எலுமிச்சை சாதம்",
+   "roman": "elumichai sadam",
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    4,
+    7,
+    22
+   ]
+  },
+  {
+   "id": "puliyodhare",
+   "name": "Puliyodhare (tamarind rice)",
+   "native": "புளியோதரை",
+   "roman": "puliyodharai",
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    16,
+    23
+   ]
+  },
+  {
+   "id": "coconut_rice",
+   "name": "Coconut rice",
+   "native": "தேங்காய் சாதம்",
+   "roman": "thengai sadam",
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    4,
+    10,
+    12,
+    19
+   ]
+  },
+  {
+   "id": "bisi_bele_bath",
+   "name": "Bisi bele bath",
+   "native": "ಬಿಸಿಬೇಳೆಬಾತ್",
+   "roman": "bisibele bath",
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "sadya",
+   "name": "Sadya",
+   "native": "സദ്യ",
+   "roman": "sadya",
+   "tier": "core",
+   "category": "other",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    3,
+    13,
+    21,
+    24
+   ]
+  },
+  {
+   "id": "kadala_curry",
+   "name": "Kadala curry",
+   "native": "കടല കറി",
+   "roman": "kadala curry",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    13,
+    21
+   ]
+  },
+  {
+   "id": "ishtu",
+   "name": "Ishtu (Kerala stew)",
+   "native": "ഇഷ്ടൂ",
+   "roman": "ishtu",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    4,
+    21
+   ]
+  },
+  {
+   "id": "appam",
+   "name": "Appam",
+   "native": "അപ്പം",
+   "roman": "appam",
+   "tier": "core",
+   "category": "bread",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    3,
+    10,
+    12
+   ]
+  },
+  {
+   "id": "idiyappam",
+   "name": "Idiyappam",
+   "native": "இடியாப்பம்",
+   "roman": "idiyappam",
+   "tier": "core",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    16,
+    20,
+    24
+   ]
+  },
+  {
+   "id": "puttu",
+   "name": "Puttu",
+   "native": "പുട്ട്",
+   "roman": "puttu",
+   "tier": "core",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    12,
+    21,
+    24
+   ]
+  },
+  {
+   "id": "malabar_parotta",
+   "name": "Malabar parotta",
+   "native": "മലബാർ പൊറോട്ട",
+   "roman": "malabar porotta",
+   "tier": "core",
+   "category": "bread",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    3,
+    10,
+    12
+   ]
+  },
+  {
+   "id": "kerala_fish_curry",
+   "name": "Kerala fish curry",
+   "native": "മീൻ കറി",
+   "roman": "meen curry",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    4,
+    20
+   ]
+  },
+  {
+   "id": "fish_moilee",
+   "name": "Fish moilee",
+   "native": "മീൻ മോളി",
+   "roman": "meen molee",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    14,
+    21,
+    25
+   ]
+  },
+  {
+   "id": "karimeen_pollichathu",
+   "name": "Karimeen pollichathu",
+   "native": "കരിമീൻ പൊള്ളിച്ചത്",
+   "roman": "karimeen pollichathu",
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    10,
+    13,
+    21
+   ]
+  },
+  {
+   "id": "beef_fry",
+   "name": "Kerala beef fry",
+   "native": "ബീഫ് ഫ്രൈ",
+   "roman": "beef fry",
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    3,
+    13,
+    24
+   ]
+  },
+  {
+   "id": "kerala_prawn_curry",
+   "name": "Kerala prawn curry",
+   "native": "ചെമ്മീൻ കറി",
+   "roman": "chemmeen curry",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    20,
+    21,
+    24
+   ]
+  },
+  {
+   "id": "pork_mappas",
+   "name": "Pork mappas",
+   "native": "പോർക്ക് മപ്പാസ്",
+   "roman": "pork mappas",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    2,
+    17
+   ]
+  },
+  {
+   "id": "kappa_curry",
+   "name": "Kappa with fish curry",
+   "native": "കപ്പയും മീൻ കറിയും",
+   "roman": "kappa meen curry",
+   "tier": "extended",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    11,
+    14
+   ]
+  },
+  {
+   "id": "thalassery_biryani",
+   "name": "Thalassery biryani",
+   "native": "തലശ്ശേരി ബിരിയാണി",
+   "roman": "thalassery biriyani",
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    3,
+    13,
+    21
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "north_indian",
+     "dish": "biryani",
+     "note": "Thalassery biryani uses kaima aromatic rice instead of basmati and shows Mughal influence.",
+     "src": [
+      39
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pazham_pori",
+   "name": "Pazham pori",
+   "native": "പഴം പൊരി",
+   "roman": "pazham pori",
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    13,
+    20,
+    21
+   ]
+  },
+  {
+   "id": "banana_chips",
+   "name": "Banana chips",
+   "native": "ഏത്തയ്ക്ക ഉപ്പേരി",
+   "roman": "etthakka upperi",
+   "tier": "core",
+   "category": "snack",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    13,
+    20
+   ]
+  },
+  {
+   "id": "kori_gassi",
+   "name": "Kori gassi",
+   "native": "ಕೋರಿ ಗಸಿ",
+   "roman": "kori gassi",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    10,
+    12,
+    19
+   ]
+  },
+  {
+   "id": "mangalore_fish_curry",
+   "name": "Mangalorean fish curry",
+   "native": "ಮೀನು ಗಸಿ",
+   "roman": "meenu gassi",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    5
+   ]
+  },
+  {
+   "id": "pandi_curry",
+   "name": "Pandi curry",
+   "native": "ಪಂದಿ ಕರಿ",
+   "roman": "pandi curry",
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    1,
+    6
+   ]
+  },
+  {
+   "id": "obbattu",
+   "name": "Obbattu (holige)",
+   "native": "ಒಬ್ಬಟ್ಟು",
+   "roman": "obbattu",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    5,
+    6,
+    10
+   ]
+  },
+  {
+   "id": "vindaloo",
+   "name": "Vindaloo",
+   "native": "Vindalho",
+   "roman": null,
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    17,
+    19
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "portuguese",
+     "dish": null,
+     "note": "Name and dish derive from Portuguese Goan carne de vinha d'alhos (pork in garlic wine or vinegar), adapted with palm vinegar and spices, later spread through Anglo-Indian cooking.",
+     "src": [
+      41
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chettinad_chicken",
+   "name": "Chettinad chicken",
+   "native": "செட்டிநாடு சிக்கன்",
+   "roman": "chettinad chicken",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    11,
+    18
+   ]
+  },
+  {
+   "id": "chicken_65",
+   "name": "Chicken 65",
+   "native": "சிக்கன் 65",
+   "roman": "chicken 65",
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    8,
+    11,
+    19
+   ]
+  },
+  {
+   "id": "murukku",
+   "name": "Murukku",
+   "native": "முறுக்கு",
+   "roman": "murukku",
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    12,
+    22
+   ]
+  },
+  {
+   "id": "sundal",
+   "name": "Sundal",
+   "native": "சுண்டல்",
+   "roman": "sundal",
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    4,
+    10,
+    16,
+    22
+   ]
+  },
+  {
+   "id": "kozhukattai",
+   "name": "Kozhukattai",
+   "native": "கொழுக்கட்டை",
+   "roman": "kozhukkattai",
+   "tier": "extended",
+   "category": "dumpling",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    4,
+    18
+   ]
+  },
+  {
+   "id": "ambur_biryani",
+   "name": "Ambur biryani",
+   "native": "ஆம்பூர் பிரியாணி",
+   "roman": "ambur biriyani",
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    4,
+    11
+   ]
+  },
+  {
+   "id": "meen_kuzhambu",
+   "name": "Meen kuzhambu",
+   "native": "மீன் குழம்பு",
+   "roman": "meen kuzhambu",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    4,
+    18
+   ]
+  },
+  {
+   "id": "payasam",
+   "name": "Payasam",
+   "native": "പായസം",
+   "roman": "payasam",
+   "tier": "core",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    3,
+    10,
+    13
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "north_indian",
+     "dish": "kheer",
+     "note": "Southern rice or vermicelli pudding made with jaggery and coconut milk.",
+     "src": []
+    }
+   ]
+  },
+  {
+   "id": "rava_kesari",
+   "name": "Rava kesari",
+   "native": "ரவா கேசரி",
+   "roman": "rava kesari",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    4,
+    10,
+    16
+   ]
+  },
+  {
+   "id": "mysore_pak",
+   "name": "Mysore pak",
+   "native": "ಮೈಸೂರು ಪಾಕ್",
+   "roman": "mysuru pak",
+   "tier": "core",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    3,
+    5
+   ]
+  },
+  {
+   "id": "ada_pradhaman",
+   "name": "Ada pradhaman",
+   "native": "അട പ്രഥമൻ",
+   "roman": "ada pradhaman",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    10,
+    19
+   ]
+  },
+  {
+   "id": "dharwad_peda",
+   "name": "Dharwad peda",
+   "native": "ಧಾರವಾಡ ಪೇಡಾ",
+   "roman": "dharwad peda",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    5,
+    10
+   ]
+  },
+  {
+   "id": "pootharekulu",
+   "name": "Pootharekulu",
+   "native": "పూతరేకులు",
+   "roman": "pootharekulu",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    3,
+    26,
+    27
+   ]
+  },
+  {
+   "id": "gutti_vankaya",
+   "name": "Gutti vankaya kura",
+   "native": "గుత్తి వంకాయ కూర",
+   "roman": "gutti vankaya koora",
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    23,
+    26
+   ]
+  },
+  {
+   "id": "pulusu",
+   "name": "Pulusu",
+   "native": "పులుసు",
+   "roman": "pulusu",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    23,
+    26,
+    28
+   ]
+  },
+  {
+   "id": "gongura_pachadi",
+   "name": "Gongura pachadi",
+   "native": "గోంగూర పచ్చడి",
+   "roman": "gongura pachadi",
+   "tier": "extended",
+   "category": "side",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    11,
+    26
+   ]
+  },
+  {
+   "id": "gongura_mutton",
+   "name": "Gongura mutton",
+   "native": "గోంగూర మటన్",
+   "roman": "gongura mamsam",
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    19,
+    23
+   ]
+  },
+  {
+   "id": "ulava_charu",
+   "name": "Ulava charu",
+   "native": "ఉలవచారు",
+   "roman": "ulavacharu",
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    3,
+    23,
+    26
+   ]
+  },
+  {
+   "id": "royyala_vepudu",
+   "name": "Royyala vepudu",
+   "native": "రొయ్యల వేపుడు",
+   "roman": "royyala vepudu",
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    26,
+    28
+   ]
+  },
+  {
+   "id": "hyderabadi_biryani",
+   "name": "Hyderabadi biryani",
+   "native": "హైదరాబాదీ బిర్యానీ",
+   "roman": "hyderabadi biryani",
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    3,
+    8,
+    9
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "north_indian",
+     "dish": "biryani",
+     "note": "Hyderabadi biryani was created in the kitchens of the Nizam of Hyderabad and combines Hyderabadi and Mughlai cooking.",
+     "src": [
+      38
+     ]
+    }
+   ]
+  },
+  {
+   "id": "haleem_hyderabadi",
+   "name": "Hyderabadi haleem",
+   "native": "హైదరాబాదీ హలీమ్",
+   "roman": "hyderabadi haleem",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    9,
+    12,
+    19
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "arabian",
+     "dish": "harees",
+     "note": "Hyderabadi haleem originated with the Chaush (Hyderabadi Arabs) from harees.",
+     "src": [
+      40
+     ]
+    },
+    {
+     "type": "version",
+     "cuisine": "bengali",
+     "dish": "haleem_bengali",
+     "note": "Hyderabadi haleem is a distinct GI-tagged style; Bengali and Pakistani versions differ.",
+     "src": []
+    },
+    {
+     "type": "version",
+     "cuisine": "pakistani",
+     "dish": "haleem",
+     "note": "Hyderabadi haleem is a distinct GI-tagged style; Bengali and Pakistani versions differ.",
+     "src": []
+    }
+   ]
+  },
+  {
+   "id": "mirchi_ka_salan",
+   "name": "Mirchi ka salan",
+   "native": "మిర్చి కా సాలన్",
+   "roman": "mirchi ka salan",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    8,
+    17
+   ]
+  },
+  {
+   "id": "bagara_baingan",
+   "name": "Bagara baingan",
+   "native": "బగారా బైంగన్",
+   "roman": "bagara baingan",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    17,
+    26
+   ]
+  },
+  {
+   "id": "double_ka_meetha",
+   "name": "Double ka meetha",
+   "native": "డబుల్ కా మీఠా",
+   "roman": "double ka meetha",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    3,
+    29,
+    30
+   ]
+  },
+  {
+   "id": "qubani_ka_meetha",
+   "name": "Qubani ka meetha",
+   "native": "ఖుబానీ కా మీఠా",
+   "roman": "khubani ka meetha",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    8,
+    9,
+    29,
+    31
+   ]
+  },
+  {
+   "id": "phirni",
+   "name": "Phirni",
+   "native": "ఫిర్నీ",
+   "roman": "phirni",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    8,
+    9,
+    30
+   ]
+  },
+  {
+   "id": "sorpotel",
+   "name": "Sorpotel",
+   "native": "सोरपोतेल",
+   "roman": "sorpotel",
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    33,
+    34
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "portuguese",
+     "dish": null,
+     "note": "Goan pork and offal dish in vinegar descending from Portuguese sarapatel of the Alentejo.",
+     "src": [
+      34,
+      33
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chicken_cafreal",
+   "name": "Chicken cafreal",
+   "native": "चिकन काफ्रियल",
+   "roman": "chikan kafriyal",
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    35,
+    36,
+    37
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "portuguese",
+     "dish": null,
+     "note": "Goan green-masala chicken that came with Portuguese colonial cooks from the African colonies (Mozambique), originally guinea fowl.",
+     "src": [
+      35,
+      36
+     ]
+    }
+   ]
+  }
+ ],
+ "pantry": [
+  {
+   "id": "curry_leaf",
+   "name": "Curry leaves",
+   "native": "கறிவேப்பிலை",
+   "type": "herb",
+   "src": [
+    0,
+    4,
+    10,
+    13
+   ]
+  },
+  {
+   "id": "mustard_seed",
+   "name": "Mustard seed",
+   "native": "கடுகு",
+   "type": "spice",
+   "src": [
+    2,
+    4,
+    10,
+    21
+   ]
+  },
+  {
+   "id": "tamarind",
+   "name": "Tamarind",
+   "native": "புளி",
+   "type": "paste",
+   "src": [
+    2,
+    4,
+    10,
+    16
+   ]
+  },
+  {
+   "id": "coconut",
+   "name": "Coconut",
+   "native": "தேங்காய்",
+   "type": "nut",
+   "src": [
+    0,
+    3,
+    10,
+    12
+   ]
+  },
+  {
+   "id": "coconut_milk",
+   "name": "Coconut milk",
+   "native": "தேங்காய்ப் பால்",
+   "type": "fat",
+   "src": [
+    0,
+    3,
+    10,
+    12
+   ]
+  },
+  {
+   "id": "coconut_oil",
+   "name": "Coconut oil",
+   "native": "தேங்காய் எண்ணெய்",
+   "type": "fat",
+   "src": [
+    0,
+    3,
+    13,
+    16
+   ]
+  },
+  {
+   "id": "gingelly_oil",
+   "name": "Gingelly (sesame) oil",
+   "native": "நல்லெண்ணெய்",
+   "type": "fat",
+   "src": [
+    4,
+    16
+   ]
+  },
+  {
+   "id": "asafoetida",
+   "name": "Asafoetida",
+   "native": "பெருங்காயம்",
+   "type": "spice",
+   "src": [
+    2,
+    4,
+    15,
+    19
+   ]
+  },
+  {
+   "id": "dried_chili",
+   "name": "Dried red chili",
+   "native": "காய்ந்த மிளகாய்",
+   "type": "spice",
+   "src": [
+    2,
+    4,
+    9,
+    17
+   ]
+  },
+  {
+   "id": "fresh_chili",
+   "name": "Green chili",
+   "native": "பச்சை மிளகாய்",
+   "type": "spice",
+   "src": [
+    2,
+    4,
+    8,
+    9
+   ]
+  },
+  {
+   "id": "black_pepper",
+   "name": "Black pepper",
+   "native": "மிளகு",
+   "type": "spice",
+   "src": [
+    0,
+    3,
+    16,
+    23
+   ]
+  },
+  {
+   "id": "fenugreek_seed",
+   "name": "Fenugreek seed",
+   "native": "வெந்தயம்",
+   "type": "spice",
+   "src": [
+    4,
+    15,
+    16,
+    19
+   ]
+  },
+  {
+   "id": "cardamom",
+   "name": "Cardamom",
+   "native": "ஏலக்காய்",
+   "type": "spice",
+   "src": [
+    0,
+    3,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "cinnamon",
+   "name": "Cinnamon",
+   "native": "இலவங்கப்பட்டை",
+   "type": "spice",
+   "src": [
+    0,
+    3,
+    10,
+    16
+   ]
+  },
+  {
+   "id": "clove",
+   "name": "Clove",
+   "native": "கிராம்பு",
+   "type": "spice",
+   "src": [
+    0,
+    2,
+    4,
+    16
+   ]
+  },
+  {
+   "id": "star_anise",
+   "name": "Star anise",
+   "native": "அன்னாசிப்பூ",
+   "type": "spice",
+   "src": [
+    16,
+    19,
+    26
+   ]
+  },
+  {
+   "id": "fennel_seed",
+   "name": "Fennel seed",
+   "native": "சோம்பு",
+   "type": "spice",
+   "src": [
+    6,
+    16,
+    32
+   ]
+  },
+  {
+   "id": "cumin",
+   "name": "Cumin",
+   "native": "சீரகம்",
+   "type": "spice",
+   "src": [
+    0,
+    2,
+    4,
+    9
+   ]
+  },
+  {
+   "id": "coriander_seed",
+   "name": "Coriander seed",
+   "native": "கொத்தமல்லி விதை",
+   "type": "spice",
+   "src": [
+    4,
+    6,
+    19
+   ]
+  },
+  {
+   "id": "turmeric",
+   "name": "Turmeric",
+   "native": "மஞ்சள்",
+   "type": "spice",
+   "src": [
+    0,
+    4,
+    16,
+    24
+   ]
+  },
+  {
+   "id": "ginger",
+   "name": "Ginger",
+   "native": "இஞ்சி",
+   "type": "aromatic",
+   "src": [
+    2,
+    4,
+    8,
+    9
+   ]
+  },
+  {
+   "id": "jaggery",
+   "name": "Jaggery",
+   "native": "வெல்லம்",
+   "type": "sweetener",
+   "src": [
+    0,
+    4,
+    10,
+    16
+   ]
+  },
+  {
+   "id": "ghee",
+   "name": "Ghee",
+   "native": "நெய்",
+   "type": "fat",
+   "src": [
+    4,
+    9,
+    10,
+    12
+   ]
+  },
+  {
+   "id": "yogurt",
+   "name": "Yogurt and buttermilk",
+   "native": "தயிர்",
+   "type": "dairy",
+   "src": [
+    2,
+    3,
+    8,
+    9
+   ]
+  },
+  {
+   "id": "kokum",
+   "name": "Kokum",
+   "native": "ಕೋಕಂ",
+   "type": "other",
+   "src": [
+    2,
+    7,
+    27
+   ]
+  },
+  {
+   "id": "saffron",
+   "name": "Saffron",
+   "native": "కుంకుమపువ్వు",
+   "type": "spice",
+   "src": [
+    1,
+    3,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "gongura",
+   "name": "Gongura (sorrel leaves)",
+   "native": "గోంగూర",
+   "type": "herb",
+   "src": [
+    2,
+    23,
+    26,
+    28
+   ]
+  },
+  {
+   "id": "mango_pickle",
+   "name": "Mango pickle (avakaya)",
+   "native": "ఆవకాయ",
+   "type": "pickle",
+   "src": [
+    4,
+    21,
+    27
+   ]
+  }
+ ],
+ "sources": [
+  "https://roughguides.com/article/south-indian-food-demystified-10-dishes-you-need-to-try",
+  "https://www.thequint.com/brandstudio/7-dishes-that-define-the-taste-of-karnataka",
+  "https://culturalindia.net/indian-food/south-indian.html",
+  "https://en.wikipedia.org/wiki/South_Indian_cuisine",
+  "https://www.wikipedia.org/wiki/Tamil_food",
+  "https://www.incredibleindia.gov.in/en/karnataka/bengaluru/the-delectable-cuisine-of-karnataka-13-must-try-local-dishes-in-bengaluru",
+  "https://traveltriangle.com/blog/karnataka-cuisine/",
+  "https://www.deccanherald.com/features/karnataka-on-a-platter-909319.html",
+  "https://www.onmanorama.com/food/features/2023/01/25/a-guide-to-hyderabad-street-food-cuisine.html",
+  "https://www.incredibleindia.gov.in/en/telangana/hyderabad/the-best-local-foods-in-hyderabad",
+  "https://www.cozymeal.com/magazine/south-indian-food",
+  "https://shilpaahuja.com/southern-indian-food",
+  "https://www.onmanorama.com/food/features/2023/01/31/guide-to-south-indian-cuisine-dishes.amp.html",
+  "https://www.onmanorama.com/food/features/2024/09/27/foods-you-must-have-while-visiting-kerala.html",
+  "https://www.thrillophilia.com/blog/must-try-kerala-dishes/",
+  "https://homegrown.co.in/homegrown-explore/8-of-karnatakas-unexplored-regional-cuisine",
+  "https://www.incredibleindia.gov.in/en/tamil-nadu/chennai/a-foodies-guide-to-trying-local",
+  "https://www.travelogyindia.com/south-india/famous-south-indian-foods-cuisines.html",
+  "https://thebetterindia.com/62917/chettinad-cuisine-tamil-nadu/amp",
+  "https://www.chefspencil.com/30-popular-south-indian-foods-and-desserts/",
+  "https://traveltriangle.com/blog/kerala-cuisine/",
+  "https://www.incredibleindia.gov.in/en/kerala/thiruvananthapuram/what-to-eat-and-where-to-eat-in-thiruvananthapuram",
+  "https://www.clubmahindra.com/blog/food/10-foods-to-make-tamil-nadu-tourism-a-delicious-affair",
+  "https://thefederal.com/amp/states/south/andhra-pradesh/10-must-eat-dishes-of-andhra-cuisine-every-foodie-should-check-out/",
+  "https://www.keralatourism.org/faq/what-are-some-popular-food-items-of-kerala",
+  "https://www.theleela.com/travel-diaries/traditional-foods-of-kerala",
+  "https://slurrp.com/article/10-dishes-of-andhra-pradesh-that-you-cannot-ignore-1674196346715",
+  "https://www.republicworld.com/lifestyle/food/andhra-pradeshs-must-try-delicacies-pulihora-pesarattu-chepa-pulusu-gutti-vankaya-kurra-pootharekulu-and-more",
+  "https://wikipedia.com/wiki/Andhra_cuisine",
+  "https://www.siasat.com/flavors-of-hyderabad-a-list-of-citys-signature-dishes-3071303",
+  "https://blog.swiggy.com/?p=16758",
+  "https://www.wikipedia.org/wiki/Hyderabadi_cuisine",
+  "https://www.cathaypacific.com/cx/en_GB/inspiration/dining/tamil-nadu-flavours.html",
+  "https://en.wikipedia.org/wiki/Goan_cuisine",
+  "https://www.thegoan.net/life-sunday/sorpotel-a-journey-from-survival-to-celebration/149361.html",
+  "https://en.wikipedia.org/wiki/Cafreal",
+  "https://www.slurrp.com/article/chicken-cafreal-the-story-if-a-dish-that-travelled-allthe-way-from-africa-to-goa-1650538335236",
+  "https://www.deccanherald.com/lifestyle/food-and-drink/when-maputo-meets-mapusa-3103088",
+  "https://en.wikipedia.org/wiki/Hyderabadi_biryani",
+  "https://en.wikipedia.org/wiki/Thalassery_biryani",
+  "https://en.wikipedia.org/wiki/Hyderabadi_haleem",
+  "https://en.wikipedia.org/wiki/Vindaloo"
+ ],
+ "matches": {},
+ "notes": [
+  "Scope: Goa is in this territory but only vindaloo is listed (Wikipedia, Travelogy India and Chef's Pencil). Bebinca is baked and was dropped; xacuti, sorpotel, cafreal and balchao are candidates with no second source read. No Maharashtra coast dish is listed.",
+  "Scope: Hyderabadi dishes are included because Telangana is in the territory. Lakshadweep dishes were not researched.",
+  "Id: haleem_hyderabadi is suffixed because a bare haleem id already exists in another part file. hyderabadi_biryani keeps a bare id since Telangana is its home, and the generic biryani id already exists from north_indian.",
+  "Id: idiyappam and appam are the South Indian forms; Sri Lankan string_hoppers and hoppers keep their own ids in the sri_lankan file.",
+  "Id: pongal is the savory ven pongal; sweet sakkarai pongal is the same family and was not listed separately. puliyodhare also covers Andhra pulihora and Karnataka puliyogare, since sources use the names interchangeably.",
+  "Uncertain: Wikipedia support for benne_dosa, erissery, rava_dosa and curd_rice rests on the dish template at the foot of the South Indian cuisine page or a one-line mention, so those entries are thinner than they look.",
+  "Uncertain: Several pages share a publisher and count as one: four incredibleindia.gov.in pages, two TravelTriangle pages. Cultural India and Travelogy India have near identical wording and may share an origin, which matters for dum ka murgh style entries such as mirchi_ka_salan, bagara_baingan and pork_mappas.",
+  "Uncertain: Tier and rarity are my judgement, not from the sources. About 42% core, roughly 46 / 41 / 14 for common, rare and legendary after hand adjustment.",
+  "Uncertain: Native names use Tamil, Malayalam, Kannada or Telugu by home state and were written from memory, not copied from the pages. Hyderabadi dishes use Telugu although Urdu is also common there. Please spot check the scripts.",
+  "Uncertain: kerala_fish_curry is the generic Kerala curry (Malabari or Kerala fish curry in sources). Tamil meen_kuzhambu is listed separately.",
+  "Scope: Drinks left out: filter coffee, Irani chai and jigarthanda. Baked items left out: Osmania biscuit, bebinca, khara biscuit style items.",
+  "Candidate: Kothu parotta, pepper chicken fry, mutton chukka, nandu masala, kola urundai, kal dosa, ariselu, adhirasam, unniyappam, egg roast, vangi bath, goli baje, Mangalore buns, set dosa, kosambari, shahi tukda, shikampuri kebab, dum ka murgh, lukhmi, pathar ka gosht, pappu, uppudu pindi, ragi sangati with natu kodi pulusu; each had one publisher or only a passing mention.",
+  "Uncertain: Pantry type for kokum is other (a souring agent with no listed type). gingelly_oil is kept apart from the toasted sesame_oil id because cold pressed nallennai is not swappable. Candidates left out of the pantry for one source: sambar powder, garam masala, poppy seed.",
+  "Uncertain: pantry native names are Tamil except kokum (Kannada), saffron, gongura and avakaya (Telugu). fresh_chili and north_indian's green_chili may be merged.",
+  "Scope: sorpotel added in the 2026-12-15 links review (fusion or descended dish).",
+  "Scope: chicken_cafreal added in the 2026-12-15 links review (fusion or descended dish)."
+ ]
+}

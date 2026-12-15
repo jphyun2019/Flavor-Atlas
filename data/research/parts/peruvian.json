@@ -1,0 +1,841 @@
+{
+ "region": "americas",
+ "cuisine": "peruvian",
+ "dishes": [
+  {
+   "id": "ceviche",
+   "name": "Ceviche",
+   "native": "Ceviche / Cebiche",
+   "roman": null,
+   "tier": "core",
+   "category": "salad",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "lomo_saltado",
+   "name": "Lomo saltado",
+   "native": "Lomo saltado",
+   "roman": null,
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2
+   ],
+   "links": [
+    {
+     "type": "fusion",
+     "cuisine": "cantonese",
+     "dish": null,
+     "note": "Chifa stir-fry made by Chinese Peruvians, combining a wok beef stir-fry with Peruvian onions, tomato, aji and fries.",
+     "src": [
+      20
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aji_de_gallina",
+   "name": "Aji de gallina",
+   "native": "Ají de gallina",
+   "roman": null,
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "causa_rellena",
+   "name": "Causa rellena",
+   "native": "Causa rellena",
+   "roman": null,
+   "tier": "core",
+   "category": "salad",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "anticuchos",
+   "name": "Anticuchos",
+   "native": "Anticuchos",
+   "roman": null,
+   "tier": "core",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "papa_a_la_huancaina",
+   "name": "Papa a la huancaina",
+   "native": "Papa a la huancaína",
+   "roman": null,
+   "tier": "core",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "pollo_a_la_brasa",
+   "name": "Pollo a la brasa",
+   "native": "Pollo a la brasa",
+   "roman": null,
+   "tier": "core",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "arroz_chaufa",
+   "name": "Arroz chaufa",
+   "native": "Arroz chaufa",
+   "roman": null,
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    4
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "cantonese",
+     "dish": "cantonese_fried_rice",
+     "note": "Localized Chinese fried rice (chaofan) from Chinese immigrants in the late 19th century.",
+     "src": [
+      21
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rocoto_relleno",
+   "name": "Rocoto relleno",
+   "native": "Rocoto relleno",
+   "roman": null,
+   "tier": "core",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "tacu_tacu",
+   "name": "Tacu tacu",
+   "native": "Tacu tacu",
+   "roman": null,
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    5
+   ]
+  },
+  {
+   "id": "seco_de_carne",
+   "name": "Seco de carne",
+   "native": "Seco de carne",
+   "roman": null,
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    4
+   ]
+  },
+  {
+   "id": "chupe_de_camarones",
+   "name": "Chupe de camarones",
+   "native": "Chupe de camarones",
+   "roman": null,
+   "tier": "core",
+   "category": "soup",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    3,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "tiradito",
+   "name": "Tiradito",
+   "native": "Tiradito",
+   "roman": null,
+   "tier": "core",
+   "category": "salad",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    3
+   ],
+   "links": [
+    {
+     "type": "fusion",
+     "cuisine": "japanese",
+     "dish": null,
+     "note": "Raw fish cut like sashimi in a Peruvian spicy sauce, reflecting Japanese immigrants.",
+     "src": [
+      22
+     ]
+    }
+   ]
+  },
+  {
+   "id": "carapulcra",
+   "name": "Carapulcra",
+   "native": "Carapulcra",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    7
+   ]
+  },
+  {
+   "id": "picarones",
+   "name": "Picarones",
+   "native": "Picarones",
+   "roman": null,
+   "tier": "core",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    3,
+    5
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "spanish",
+     "dish": null,
+     "note": "Created in colonial Lima as a cheaper replacement for Spanish buñuelos.",
+     "src": [
+      24
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mazamorra_morada",
+   "name": "Mazamorra morada",
+   "native": "Mazamorra morada",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    3,
+    6
+   ]
+  },
+  {
+   "id": "suspiro_a_la_limena",
+   "name": "Suspiro a la limena",
+   "native": "Suspiro a la limeña",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    6,
+    8,
+    9
+   ]
+  },
+  {
+   "id": "jalea",
+   "name": "Jalea",
+   "native": "Jalea",
+   "roman": null,
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    8,
+    10
+   ]
+  },
+  {
+   "id": "arroz_con_mariscos",
+   "name": "Arroz con mariscos",
+   "native": "Arroz con mariscos",
+   "roman": null,
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    8
+   ]
+  },
+  {
+   "id": "papa_rellena",
+   "name": "Papa rellena",
+   "native": "Papa rellena",
+   "roman": null,
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    8,
+    9
+   ]
+  },
+  {
+   "id": "pan_con_chicharron",
+   "name": "Pan con chicharron",
+   "native": "Pan con chicharrón",
+   "roman": null,
+   "tier": "extended",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    6
+   ]
+  },
+  {
+   "id": "butifarra",
+   "name": "Butifarra",
+   "native": "Butifarra",
+   "roman": null,
+   "tier": "extended",
+   "category": "street",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    11,
+    12,
+    13
+   ]
+  },
+  {
+   "id": "salchipapa",
+   "name": "Salchipapa",
+   "native": "Salchipapa",
+   "roman": null,
+   "tier": "extended",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    9
+   ]
+  },
+  {
+   "id": "choclo_con_queso",
+   "name": "Choclo con queso",
+   "native": "Choclo con queso",
+   "roman": null,
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    5,
+    8,
+    12
+   ]
+  },
+  {
+   "id": "adobo_arequipeno",
+   "name": "Adobo arequipeno",
+   "native": "Adobo arequipeño",
+   "roman": null,
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    5,
+    8
+   ]
+  },
+  {
+   "id": "juane",
+   "name": "Juane",
+   "native": "Juane",
+   "roman": null,
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    3,
+    8,
+    10
+   ]
+  },
+  {
+   "id": "arroz_con_pollo_peruvian",
+   "name": "Arroz con pollo",
+   "native": "Arroz con pollo",
+   "roman": null,
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    7,
+    8
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "caribbean",
+     "dish": "arroz_con_pollo_caribbean",
+     "note": "Same rice and chicken dish; the Peruvian version is the green cilantro one, the Caribbean one uses beer, annatto or sofrito.",
+     "src": [
+      25
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aguadito_de_pollo",
+   "name": "Aguadito de pollo",
+   "native": "Aguadito de pollo",
+   "roman": null,
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    8,
+    14
+   ]
+  },
+  {
+   "id": "parihuela",
+   "name": "Parihuela",
+   "native": "Parihuela",
+   "roman": null,
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    4,
+    14
+   ]
+  },
+  {
+   "id": "cau_cau",
+   "name": "Cau cau",
+   "native": "Cau cau",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    8,
+    13
+   ]
+  },
+  {
+   "id": "ocopa",
+   "name": "Ocopa",
+   "native": "Ocopa",
+   "roman": null,
+   "tier": "extended",
+   "category": "side",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    4,
+    8,
+    13
+   ]
+  },
+  {
+   "id": "solterito",
+   "name": "Solterito",
+   "native": "Solterito",
+   "roman": null,
+   "tier": "extended",
+   "category": "salad",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    10
+   ]
+  },
+  {
+   "id": "tacacho",
+   "name": "Tacacho con cecina",
+   "native": "Tacacho con cecina",
+   "roman": null,
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    7,
+    8,
+    14
+   ]
+  },
+  {
+   "id": "escabeche_de_pescado",
+   "name": "Escabeche de pescado",
+   "native": "Escabeche de pescado",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    9,
+    13
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "spanish",
+     "dish": null,
+     "note": "Peruvian version of the Iberian escabeche pickled fish.",
+     "src": [
+      23,
+      13
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cuy_chactado",
+   "name": "Cuy chactado",
+   "native": "Cuy chactado",
+   "roman": null,
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    3,
+    8
+   ]
+  },
+  {
+   "id": "tallarin_saltado",
+   "name": "Tallarín saltado",
+   "native": "Tallarín saltado",
+   "roman": null,
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    15,
+    16
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "cantonese",
+     "dish": null,
+     "note": "Chifa version of Cantonese stir-fried noodles (chow mein, lo mein) with Peruvian ingredients.",
+     "src": [
+      15,
+      16
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tallarines_verdes",
+   "name": "Tallarines verdes",
+   "native": "Tallarines verdes",
+   "roman": null,
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    17,
+    18,
+    19
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "italian",
+     "dish": "pesto_genovese",
+     "note": "Italian immigrants' pesto genovese became a local pasta with spinach and basil.",
+     "src": [
+      17
+     ]
+    }
+   ]
+  }
+ ],
+ "pantry": [
+  {
+   "id": "aji_amarillo",
+   "name": "Aji amarillo",
+   "native": "Ají amarillo",
+   "type": "spice",
+   "src": [
+    2,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "aji_panca",
+   "name": "Aji panca",
+   "native": "Ají panca",
+   "type": "spice",
+   "src": [
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "rocoto",
+   "name": "Rocoto",
+   "native": "Rocoto",
+   "type": "spice",
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "huacatay",
+   "name": "Huacatay (Peruvian black mint)",
+   "native": "Huacatay",
+   "type": "herb",
+   "src": [
+    2,
+    5,
+    8
+   ]
+  },
+  {
+   "id": "cilantro",
+   "name": "Cilantro",
+   "native": "Culantro / Cilantro",
+   "type": "herb",
+   "src": [
+    0,
+    2,
+    6
+   ]
+  },
+  {
+   "id": "lime",
+   "name": "Lime",
+   "native": "Limón",
+   "type": "citrus",
+   "src": [
+    0,
+    2,
+    6
+   ]
+  },
+  {
+   "id": "cumin",
+   "name": "Cumin",
+   "native": "Comino",
+   "type": "spice",
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "soy_sauce",
+   "name": "Soy sauce",
+   "native": "Sillao",
+   "type": "sauce",
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "queso_fresco",
+   "name": "Queso fresco",
+   "native": "Queso fresco",
+   "type": "cheese",
+   "src": [
+    2,
+    3,
+    8
+   ]
+  },
+  {
+   "id": "oregano",
+   "name": "Oregano",
+   "native": "Orégano",
+   "type": "herb",
+   "src": [
+    3,
+    5,
+    9
+   ]
+  },
+  {
+   "id": "wine_vinegar",
+   "name": "Wine vinegar",
+   "native": "Vinagre",
+   "type": "sauce",
+   "src": [
+    2,
+    3,
+    6
+   ]
+  },
+  {
+   "id": "piloncillo",
+   "name": "Chancaca (unrefined cane sugar)",
+   "native": "Chancaca",
+   "type": "sweetener",
+   "src": [
+    3,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "ginger",
+   "name": "Ginger",
+   "native": "Kion",
+   "type": "aromatic",
+   "src": [
+    2,
+    4,
+    6
+   ]
+  },
+  {
+   "id": "peanut",
+   "name": "Peanut",
+   "native": "Maní",
+   "type": "nut",
+   "src": [
+    2,
+    3,
+    8
+   ]
+  }
+ ],
+ "sources": [
+  "https://theplanetd.com/traditional-peruvian-food/",
+  "https://www.nationalgeographic.com/travel/article/best-food-peru",
+  "https://www.tastingtable.com/1599362/peruvian-foods-try-once/",
+  "https://willflyforfood.net/food-in-peru",
+  "https://uncorneredmarket.com/peruvian-food-more-than-just-ceviche/",
+  "https://matadornetwork.com/read/15-peruvian-foods-delicious-theyll-blow-mind/",
+  "https://spanish.academy/?p=12353",
+  "https://www.mic.com/articles/165573/12-peruvian-dishes-you-should-try-at-least-once",
+  "https://www.peruforless.com/blog/peruvian-food",
+  "https://travelfoodatlas.com/?p=45",
+  "https://www.trafalgar.com/real-word/peruvian-dishes/",
+  "https://www.intrepidtravel.com/de/peru/what-to-eat-in-peru",
+  "https://www.lacademie.com/?p=38588",
+  "https://en.wikipedia.org/wiki/Peruvian_cuisine",
+  "https://en.wikipedia.com/wiki/List_of_Peruvian_dishes",
+  "https://en.wikipedia.org/wiki/Tallar%C3%ADn_saltado",
+  "https://www.177milkstreet.com/2022/11/perus-saut%C3%A9ed-noodles-pack-big-flavor-into-a-simple-stir-fry?token=274",
+  "https://diariocorreo.pe/gastronomia/el-viaje-del-tallarin-verde-859359",
+  "https://prod.177milkstreet.com/stories/peruvian-pesto",
+  "https://www.americastestkitchen.com/articles/8611-tallarines-verdes-peruvian-pesto",
+  "https://en.wikipedia.org/wiki/Lomo_saltado",
+  "https://en.wikipedia.org/wiki/Arroz_chaufa",
+  "https://en.wikipedia.org/wiki/Tiradito",
+  "https://en.wikipedia.org/wiki/Escabeche",
+  "https://en.wikipedia.org/wiki/Picarones",
+  "https://en.wikipedia.org/wiki/Arroz_con_pollo"
+ ],
+ "matches": {},
+ "notes": [
+  "Uncertain: Pollo a la brasa is normally cooked on a rotisserie, but it is a core everyday dish and home cooks roast it in an oven or on a grill, so it is listed.",
+  "Uncertain: Cuy chactado (guinea pig pressed flat and fried) is kept as legendary because it is fried in parts at home scale, unlike a whole-animal roast. Pachamanca (earth oven) is left out by rule.",
+  "Scope: Picarones, mazamorra morada and suspiro a la limena are kept as unbaked sweets. Alfajores, tres leches and other baked sweets are left out.",
+  "Scope: Leche de tigre and chicha morada are thin drinks and are left out. Empanadas are left out as the common Peruvian version is baked.",
+  "Id: arroz_con_pollo_peruvian is suffixed because arroz con pollo is also a Spanish and Caribbean dish (green cilantro version here).",
+  "Candidate: Tequenos (wonton-wrapped cheese sticks), sopa a la criolla, tallarines verdes, olluquito con charqui, arroz zambito, chanfainita, tallarin saltado; each had fewer than two independent sources or is Venezuelan in origin.",
+  "Candidate: Humita (also eaten in the Andes) is listed once under the argentine cuisine with id humita; chicha de jora and pisco drinks are excluded as drinks.",
+  "Uncertain: Pantry types are judged from food-writer lists, not a single authoritative Peruvian source. Wikipedia and travel blogs name aji amarillo, panca, rocoto and huacatay consistently.",
+  "Scope: tallarin_saltado added in the 2026-12-15 links review (fusion or descended dish).",
+  "Scope: tallarines_verdes added in the 2026-12-15 links review (fusion or descended dish)."
+ ]
+}

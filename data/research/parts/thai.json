@@ -1,0 +1,1472 @@
+{
+ "region": "southeast_asia",
+ "cuisine": "thai",
+ "dishes": [
+  {
+   "id": "pad_thai",
+   "name": "Pad thai",
+   "native": "ผัดไทย",
+   "roman": "phat thai",
+   "tier": "core",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    9
+   ]
+  },
+  {
+   "id": "tom_yum_goong",
+   "name": "Tom yum goong",
+   "native": "ต้มยำกุ้ง",
+   "roman": "tom yam kung",
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    5,
+    6,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "tom_kha_gai",
+   "name": "Tom kha gai",
+   "native": "ต้มข่าไก่",
+   "roman": "tom kha kai",
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    6
+   ]
+  },
+  {
+   "id": "gaeng_keow_wan",
+   "name": "Green curry",
+   "native": "แกงเขียวหวาน",
+   "roman": "kaeng khiao wan",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    3,
+    6,
+    8
+   ]
+  },
+  {
+   "id": "gaeng_phet",
+   "name": "Red curry (gaeng phet)",
+   "native": "แกงเผ็ด",
+   "roman": "kaeng phet",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    3,
+    6
+   ]
+  },
+  {
+   "id": "gaeng_massaman",
+   "name": "Massaman curry",
+   "native": "แกงมัสมั่น",
+   "roman": "kaeng matsaman",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    3,
+    4,
+    6,
+    8,
+    13
+   ],
+   "links": [
+    {
+     "type": "fusion",
+     "cuisine": "persian",
+     "dish": null,
+     "note": "Combines Persian, Indian and Malay spices; the origin story names the 17th century Ayutthaya court and the Persian merchant Sheikh Ahmad Qomi.",
+     "src": [
+      31
+     ]
+    },
+    {
+     "type": "fusion",
+     "cuisine": "north_indian",
+     "dish": null,
+     "note": "Combines Persian, Indian and Malay spices; the origin story names the 17th century Ayutthaya court and the Persian merchant Sheikh Ahmad Qomi.",
+     "src": [
+      31
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gaeng_panang",
+   "name": "Panang curry",
+   "native": "แกงพะแนง",
+   "roman": "kaeng phanaeng",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "gaeng_kari",
+   "name": "Yellow curry (gaeng kari)",
+   "native": "แกงกะหรี่",
+   "roman": "kaeng kari",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    6,
+    13
+   ]
+  },
+  {
+   "id": "pad_kra_pao",
+   "name": "Pad kra pao",
+   "native": "ผัดกะเพรา",
+   "roman": "phat kaphrao",
+   "tier": "core",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    6,
+    10,
+    13
+   ]
+  },
+  {
+   "id": "khao_soi",
+   "name": "Khao soi",
+   "native": "ข้าวซอย",
+   "roman": "khao soi",
+   "tier": "core",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    13,
+    14,
+    17
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "lao",
+     "dish": "khao_soi_lao",
+     "note": "Lao khao soi is a pork and tomato noodle soup with no curry; a different dish.",
+     "src": []
+    }
+   ]
+  },
+  {
+   "id": "som_tam",
+   "name": "Som tam (green papaya salad)",
+   "native": "ส้มตำ",
+   "roman": "som tam",
+   "tier": "core",
+   "category": "salad",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    4,
+    6,
+    8,
+    10
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "lao",
+     "dish": "som_tam_lao",
+     "note": "Thai papaya salad is the Bangkok and Isan version of Lao tam mak hoong, which sources describe as created by the Lao.",
+     "src": [
+      34
+     ]
+    }
+   ]
+  },
+  {
+   "id": "larb",
+   "name": "Larb",
+   "native": "ลาบ",
+   "roman": "lap",
+   "tier": "core",
+   "category": "salad",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    6,
+    13,
+    14
+   ],
+   "shared": true
+  },
+  {
+   "id": "gai_yang",
+   "name": "Gai yang (grilled chicken)",
+   "native": "ไก่ย่าง",
+   "roman": "kai yang",
+   "tier": "core",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    4,
+    6,
+    8
+   ]
+  },
+  {
+   "id": "nam_tok",
+   "name": "Nam tok (grilled pork salad)",
+   "native": "น้ำตก",
+   "roman": "nam tok",
+   "tier": "extended",
+   "category": "salad",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    6,
+    14
+   ]
+  },
+  {
+   "id": "khao_pad",
+   "name": "Khao pad (Thai fried rice)",
+   "native": "ข้าวผัด",
+   "roman": "khao phat",
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    4,
+    6,
+    10
+   ]
+  },
+  {
+   "id": "pad_see_ew",
+   "name": "Pad see ew",
+   "native": "ผัดซีอิ๊ว",
+   "roman": "phat si-io",
+   "tier": "core",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    4,
+    6,
+    13,
+    17
+   ]
+  },
+  {
+   "id": "pad_kee_mao",
+   "name": "Pad kee mao (drunken noodles)",
+   "native": "ผัดขี้เมา",
+   "roman": "phat khi mao",
+   "tier": "core",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    6,
+    17
+   ]
+  },
+  {
+   "id": "pad_woon_sen",
+   "name": "Pad woon sen",
+   "native": "ผัดวุ้นเส้น",
+   "roman": "phat wun sen",
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    17
+   ]
+  },
+  {
+   "id": "rad_na",
+   "name": "Rad na",
+   "native": "ราดหน้า",
+   "roman": "rat na",
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    17
+   ]
+  },
+  {
+   "id": "kuay_teow_reua",
+   "name": "Boat noodles",
+   "native": "ก๋วยเตี๋ยวเรือ",
+   "roman": "kuai-tiao ruea",
+   "tier": "core",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    6,
+    9,
+    10,
+    17
+   ]
+  },
+  {
+   "id": "yen_ta_fo",
+   "name": "Yen ta fo",
+   "native": "เย็นตาโฟ",
+   "roman": "yen-ta-fo",
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    6
+   ]
+  },
+  {
+   "id": "yam_woon_sen",
+   "name": "Yam woon sen (glass noodle salad)",
+   "native": "ยำวุ้นเส้น",
+   "roman": "yam wun sen",
+   "tier": "extended",
+   "category": "salad",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    17
+   ]
+  },
+  {
+   "id": "khao_man_gai",
+   "name": "Khao man gai",
+   "native": "ข้าวมันไก่",
+   "roman": "khao man kai",
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    9,
+    10
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "hainanese",
+     "dish": "wenchang_chicken",
+     "note": "Thai version of Hainanese chicken rice, which is based on Wenchang chicken.",
+     "src": [
+      30
+     ]
+    }
+   ]
+  },
+  {
+   "id": "khao_ka_moo",
+   "name": "Khao kha moo (braised pork leg on rice)",
+   "native": "ข้าวขาหมู",
+   "roman": "khao kha mu",
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    6
+   ]
+  },
+  {
+   "id": "khao_mok_gai",
+   "name": "Khao mok gai (Thai chicken biryani)",
+   "native": "ข้าวหมกไก่",
+   "roman": "khao mok kai",
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    7,
+    11
+   ]
+  },
+  {
+   "id": "khao_yam",
+   "name": "Khao yam (southern rice salad)",
+   "native": "ข้าวยำ",
+   "roman": "khao yam",
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    11,
+    12
+   ]
+  },
+  {
+   "id": "kai_jeow",
+   "name": "Kai jeow (Thai omelette)",
+   "native": "ไข่เจียว",
+   "roman": "khai chiao",
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    4,
+    6,
+    9,
+    10,
+    13
+   ]
+  },
+  {
+   "id": "tod_mun_pla",
+   "name": "Tod mun pla (fish cakes)",
+   "native": "ทอดมันปลา",
+   "roman": "thot man pla",
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    6
+   ]
+  },
+  {
+   "id": "hoy_tod",
+   "name": "Hoy tod (crispy mussel omelette)",
+   "native": "หอยทอด",
+   "roman": "hoi thot",
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    6,
+    10
+   ]
+  },
+  {
+   "id": "pla_pao",
+   "name": "Pla pao (salt-crusted grilled fish)",
+   "native": "ปลาเผา",
+   "roman": "pla phao",
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    6,
+    9
+   ]
+  },
+  {
+   "id": "moo_hong",
+   "name": "Moo hong (Phuket braised pork belly)",
+   "native": "หมูฮ้อง",
+   "roman": "mu hong",
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    6,
+    11
+   ]
+  },
+  {
+   "id": "thai_satay",
+   "name": "Thai satay",
+   "native": "สะเต๊ะ",
+   "roman": "sate",
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    6,
+    7
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "indonesian",
+     "dish": "satay",
+     "note": "Thai satay descends from Javanese and Malay satay, which Wikipedia says reached Thailand through trade.",
+     "src": [
+      33
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sai_oua",
+   "name": "Sai oua (northern Thai sausage)",
+   "native": "ไส้อั่ว",
+   "roman": "sai ua",
+   "tier": "core",
+   "category": "grill",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    6,
+    7,
+    8,
+    13,
+    14
+   ],
+   "shared": true
+  },
+  {
+   "id": "moo_ping",
+   "name": "Moo ping (grilled pork skewers)",
+   "native": "หมูปิ้ง",
+   "roman": "mu ping",
+   "tier": "core",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    10
+   ]
+  },
+  {
+   "id": "naem",
+   "name": "Naem (fermented pork sausage)",
+   "native": "แหนม",
+   "roman": "naem",
+   "tier": "extended",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    6
+   ]
+  },
+  {
+   "id": "nam_prik_ong",
+   "name": "Nam prik ong",
+   "native": "น้ำพริกอ่อง",
+   "roman": "nam phrik ong",
+   "tier": "extended",
+   "category": "side",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    6,
+    8,
+    14
+   ]
+  },
+  {
+   "id": "nam_prik_num",
+   "name": "Nam prik num",
+   "native": "น้ำพริกหนุ่ม",
+   "roman": "nam phrik num",
+   "tier": "extended",
+   "category": "side",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    8,
+    14
+   ]
+  },
+  {
+   "id": "nam_prik_kapi",
+   "name": "Nam prik kapi",
+   "native": "น้ำพริกกะปิ",
+   "roman": "nam phrik kapi",
+   "tier": "extended",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    6,
+    8,
+    12
+   ]
+  },
+  {
+   "id": "gaeng_hang_le",
+   "name": "Gaeng hang le",
+   "native": "แกงฮังเล",
+   "roman": "kaeng hang le",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    7,
+    14
+   ]
+  },
+  {
+   "id": "khanom_jeen_nam_ngiao",
+   "name": "Khanom jeen nam ngiao",
+   "native": "ขนมจีนน้ำเงี้ยว",
+   "roman": "khanom chin nam ngiao",
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    6,
+    8,
+    14
+   ]
+  },
+  {
+   "id": "khanom_jeen_nam_ya",
+   "name": "Khanom jeen nam ya",
+   "native": "ขนมจีนน้ำยา",
+   "roman": "khanom chin nam ya",
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    12
+   ]
+  },
+  {
+   "id": "miang_kham",
+   "name": "Miang kham",
+   "native": "เมี่ยงคำ",
+   "roman": "miang kham",
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    14
+   ]
+  },
+  {
+   "id": "gaeng_khanun",
+   "name": "Gaeng khanun (young jackfruit curry)",
+   "native": "แกงขนุน",
+   "roman": "kaeng khanun",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    8,
+    14
+   ]
+  },
+  {
+   "id": "gaeng_khae",
+   "name": "Gaeng khae (northern vegetable curry)",
+   "native": "แกงแค",
+   "roman": "kaeng khae",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    14
+   ]
+  },
+  {
+   "id": "khao_kan_chin",
+   "name": "Khao kan chin",
+   "native": "ข้าวกั๊นจิ๊น",
+   "roman": "khao kan chin",
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    14
+   ]
+  },
+  {
+   "id": "gaeng_som",
+   "name": "Gaeng som (southern sour curry)",
+   "native": "แกงส้ม",
+   "roman": "kaeng som",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    7,
+    11,
+    12
+   ]
+  },
+  {
+   "id": "kua_kling",
+   "name": "Kua kling (southern dry curry)",
+   "native": "คั่วกลิ้ง",
+   "roman": "khua kling",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    7,
+    8,
+    11,
+    12
+   ]
+  },
+  {
+   "id": "gaeng_tai_pla",
+   "name": "Gaeng tai pla",
+   "native": "แกงไตปลา",
+   "roman": "kaeng tai pla",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    7,
+    8,
+    11,
+    12
+   ]
+  },
+  {
+   "id": "gai_pad_med_mamuang",
+   "name": "Cashew chicken",
+   "native": "ไก่ผัดเม็ดมะม่วงหิมพานต์",
+   "roman": "kai phat met mamuang himmaphan",
+   "tier": "extended",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "thai_suki",
+   "name": "Thai suki",
+   "native": "สุกี้",
+   "roman": "suki",
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    6
+   ]
+  },
+  {
+   "id": "pa_thong_ko",
+   "name": "Pa thong ko",
+   "native": "ปาท่องโก๋",
+   "roman": "pa-thong-ko",
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    6
+   ]
+  },
+  {
+   "id": "khao_niao_mamuang",
+   "name": "Mango sticky rice",
+   "native": "ข้าวเหนียวมะม่วง",
+   "roman": "khao niao mamuang",
+   "tier": "core",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    3,
+    6,
+    9,
+    10,
+    13,
+    15,
+    16
+   ]
+  },
+  {
+   "id": "tub_tim_grob",
+   "name": "Tub tim grob",
+   "native": "ทับทิมกรอบ",
+   "roman": "thapthim krop",
+   "tier": "core",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    6,
+    15
+   ]
+  },
+  {
+   "id": "bua_loy",
+   "name": "Bua loy",
+   "native": "บัวลอย",
+   "roman": "bua loi",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    15,
+    16,
+    18
+   ]
+  },
+  {
+   "id": "khanom_krok",
+   "name": "Khanom krok",
+   "native": "ขนมครก",
+   "roman": "khanom khrok",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    6,
+    15
+   ]
+  },
+  {
+   "id": "khao_niao_sangkhaya",
+   "name": "Sticky rice with coconut custard",
+   "native": "ข้าวเหนียวสังขยา",
+   "roman": "khao niao sangkhaya",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    6,
+    15,
+    16
+   ]
+  },
+  {
+   "id": "khanom_buang",
+   "name": "Khanom buang (Thai crispy pancakes)",
+   "native": "ขนมเบื้อง",
+   "roman": "khanom bueang",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    10,
+    15,
+    16,
+    18
+   ]
+  },
+  {
+   "id": "khanom_tako",
+   "name": "Khanom tako",
+   "native": "ขนมตะโก้",
+   "roman": "khanom tako",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    6,
+    15
+   ]
+  },
+  {
+   "id": "luk_chup",
+   "name": "Luk chup",
+   "native": "ลูกชุบ",
+   "roman": "luk chup",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    6
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "portuguese",
+     "dish": null,
+     "note": "Thai royal dessert derived from Portuguese massapao (marzipan), with mung beans in place of almonds.",
+     "src": [
+      32
+     ]
+    }
+   ]
+  },
+  {
+   "id": "oh_eaw",
+   "name": "Oh eaw (Phuket shaved ice with jelly)",
+   "native": "โอ้เอ๋ว",
+   "roman": "o-aeo",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    6
+   ]
+  },
+  {
+   "id": "roti_gluay",
+   "name": "Roti gluay (Thai banana roti)",
+   "native": "โรตีกล้วย",
+   "roman": "roti kluai",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    10,
+    15,
+    16
+   ]
+  },
+  {
+   "id": "coconut_ice_cream",
+   "name": "Thai coconut ice cream",
+   "native": "ไอศกรีมกะทิ",
+   "roman": "aisakhrim kati",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    15,
+    16
+   ]
+  },
+  {
+   "id": "khao_tom_mat",
+   "name": "Khao tom mat (banana leaf sticky rice)",
+   "native": "ข้าวต้มมัด",
+   "roman": "khao tom mat",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    15,
+    16
+   ]
+  },
+  {
+   "id": "thong_yod",
+   "name": "Thong yod",
+   "native": "ทองหยอด",
+   "roman": "thong yot",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    27,
+    28
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "portuguese",
+     "dish": "ovos_moles",
+     "note": "Adapted from Portuguese ovos moles by Maria Guyomar de Pinha in the Ayutthaya royal kitchen.",
+     "src": [
+      27
+     ]
+    }
+   ]
+  },
+  {
+   "id": "foi_thong",
+   "name": "Foi thong",
+   "native": "ฝอยทอง",
+   "roman": "foi thong",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    29,
+    28
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "portuguese",
+     "dish": null,
+     "note": "Egg yolk threads in syrup from Portuguese fios de ovos, popularized by Maria Guyomar de Pinha.",
+     "src": [
+      28
+     ]
+    }
+   ]
+  }
+ ],
+ "pantry": [
+  {
+   "id": "fish_sauce",
+   "name": "Fish sauce",
+   "native": "น้ำปลา",
+   "type": "sauce",
+   "src": [
+    19,
+    20,
+    21,
+    22,
+    23,
+    25
+   ]
+  },
+  {
+   "id": "terasi",
+   "name": "Shrimp paste (kapi)",
+   "native": "กะปิ",
+   "type": "paste",
+   "src": [
+    20,
+    21,
+    22,
+    25
+   ]
+  },
+  {
+   "id": "soy_sauce",
+   "name": "Light soy sauce",
+   "native": "ซีอิ๊วขาว",
+   "type": "sauce",
+   "src": [
+    19,
+    21,
+    22,
+    23
+   ]
+  },
+  {
+   "id": "dark_soy",
+   "name": "Dark soy sauce",
+   "native": "ซีอิ๊วดำ",
+   "type": "sauce",
+   "src": [
+    19,
+    21,
+    22
+   ]
+  },
+  {
+   "id": "oyster_sauce",
+   "name": "Oyster sauce",
+   "native": "น้ำมันหอย",
+   "type": "sauce",
+   "src": [
+    21,
+    22,
+    25
+   ]
+  },
+  {
+   "id": "nam_prik_pao",
+   "name": "Roasted chili paste (nam prik pao)",
+   "native": "น้ำพริกเผา",
+   "type": "paste",
+   "src": [
+    6,
+    21,
+    23
+   ]
+  },
+  {
+   "id": "red_curry_paste",
+   "name": "Red curry paste",
+   "native": "พริกแกงเผ็ด",
+   "type": "paste",
+   "src": [
+    2,
+    21,
+    22
+   ]
+  },
+  {
+   "id": "green_curry_paste",
+   "name": "Green curry paste",
+   "native": "พริกแกงเขียวหวาน",
+   "type": "paste",
+   "src": [
+    21,
+    22,
+    23
+   ]
+  },
+  {
+   "id": "yellow_curry_paste",
+   "name": "Yellow curry paste",
+   "native": "พริกแกงกะหรี่",
+   "type": "paste",
+   "src": [
+    2,
+    25
+   ]
+  },
+  {
+   "id": "massaman_curry_paste",
+   "name": "Massaman curry paste",
+   "native": "พริกแกงมัสมั่น",
+   "type": "paste",
+   "src": [
+    6,
+    21
+   ]
+  },
+  {
+   "id": "tamarind",
+   "name": "Tamarind",
+   "native": "มะขามเปียก",
+   "type": "paste",
+   "src": [
+    6,
+    21,
+    22
+   ]
+  },
+  {
+   "id": "palm_sugar",
+   "name": "Palm sugar",
+   "native": "น้ำตาลปี๊บ",
+   "type": "sweetener",
+   "src": [
+    20,
+    21,
+    22,
+    25
+   ]
+  },
+  {
+   "id": "coconut_milk",
+   "name": "Coconut milk",
+   "native": "กะทิ",
+   "type": "fat",
+   "src": [
+    20,
+    21,
+    22,
+    23,
+    25
+   ]
+  },
+  {
+   "id": "lime",
+   "name": "Lime",
+   "native": "มะนาว",
+   "type": "citrus",
+   "src": [
+    20,
+    21,
+    22,
+    23
+   ]
+  },
+  {
+   "id": "lemongrass",
+   "name": "Lemongrass",
+   "native": "ตะไคร้",
+   "type": "aromatic",
+   "src": [
+    19,
+    20,
+    21,
+    22
+   ]
+  },
+  {
+   "id": "galangal",
+   "name": "Galangal",
+   "native": "ข่า",
+   "type": "aromatic",
+   "src": [
+    20,
+    21,
+    22
+   ]
+  },
+  {
+   "id": "makrut_lime",
+   "name": "Makrut lime leaf",
+   "native": "ใบมะกรูด",
+   "type": "herb",
+   "src": [
+    21,
+    22,
+    23
+   ]
+  },
+  {
+   "id": "thai_basil",
+   "name": "Thai basil",
+   "native": "โหระพา",
+   "type": "herb",
+   "src": [
+    19,
+    20,
+    21,
+    22,
+    23
+   ]
+  },
+  {
+   "id": "holy_basil",
+   "name": "Holy basil",
+   "native": "กะเพรา",
+   "type": "herb",
+   "src": [
+    21,
+    22,
+    24
+   ]
+  },
+  {
+   "id": "cilantro",
+   "name": "Cilantro (leaves and root)",
+   "native": "ผักชี",
+   "type": "herb",
+   "src": [
+    19,
+    21,
+    22
+   ]
+  },
+  {
+   "id": "birds_eye_chili",
+   "name": "Bird's eye chili",
+   "native": "พริกขี้หนู",
+   "type": "spice",
+   "src": [
+    20,
+    21,
+    22
+   ]
+  },
+  {
+   "id": "dried_chili",
+   "name": "Dried red chilies",
+   "native": "พริกแห้ง",
+   "type": "spice",
+   "src": [
+    21,
+    26
+   ]
+  },
+  {
+   "id": "dried_shrimp",
+   "name": "Dried shrimp",
+   "native": "กุ้งแห้ง",
+   "type": "other",
+   "src": [
+    21,
+    22,
+    23
+   ]
+  },
+  {
+   "id": "peanut",
+   "name": "Roasted peanuts",
+   "native": "ถั่วลิสงคั่ว",
+   "type": "nut",
+   "src": [
+    6,
+    24
+   ]
+  },
+  {
+   "id": "shallot",
+   "name": "Shallot",
+   "native": "หอมแดง",
+   "type": "aromatic",
+   "src": [
+    2,
+    22
+   ]
+  },
+  {
+   "id": "ginger",
+   "name": "Ginger",
+   "native": "ขิง",
+   "type": "aromatic",
+   "src": [
+    20,
+    21,
+    22
+   ]
+  }
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/List_of_Thai_dishes",
+  "https://www.nationthailand.com/life/food/40048737",
+  "https://www.gadventures.com/blog/thai-dishes/",
+  "https://www.responsibletravel.com/holidays/thailand/travel-guide/top-10-thai-dishes",
+  "https://www.expatica.com/th/about/culture/thai-food-2172846/",
+  "https://www.bbcgoodfood.com/recipes/collection/thai-recipes",
+  "https://www.willflyforfood.net/thai-food-guide/",
+  "https://thethaiger.com/guides/unlock-thai-food-a-region-by-region-guide-to-thai-cuisine",
+  "https://www.tatnews.org/discover-thai-cuisine-famous-four-regions/",
+  "https://www.cathaypacific.com/cx/en_IE/inspiration/dining/8-must-try-bangkok-street-food-dishes.html",
+  "https://www.airasia.com/blog/thailand/bangkok/must-try-thai-street-foods-in-bangkok/",
+  "https://thethaiger.com/guides/best-of/the-best-southern-thai-food-you-have-to-try",
+  "https://edition-prod-cf.sitemirror.cnn.com/travel/article/bangkok-food-southern-thai-dishes/index.html",
+  "https://www.lonelyplanet.com/articles/top-10-must-try-northern-thai-dishes",
+  "https://thethaiger.com/guides/tasting-the-northern-thai-food-a-guide-to-regional-specialties-in-thai-cuisine",
+  "https://migrationology.com/thai-desserts-khanom-wan-thai-the-ultimate-thailand-sweets-guide/",
+  "https://www.chefspencil.com/most-popular-thai-desserts/",
+  "https://hungryinthailand.com/10-thai-noodle-dishes/",
+  "https://www.sbs.com.au/food/article/a-peek-into-the-endless-world-of-thai-sweets/gxndcb7m3",
+  "https://www.cooksmarts.com/articles/essential-pantry-items-thai-cooking/",
+  "https://www.tatlerasia.com/dining/food/essential-thai-ingredients",
+  "https://hungryinthailand.com/essential-thai-pantry-staples/",
+  "https://www.sugarsaltmagic.com/15-essential-thai-ingredients/",
+  "https://sunset.com/food-wine/flavors-of-the-west/well-stocked-thai-pantry",
+  "https://rachelcooksthai.com/category/essential-ingredients/",
+  "https://www.slurrp.com/article/fish-sauce-to-palm-sugar-a-concise-guide-to-essential-thai-ingredients-1684676677358",
+  "https://en.wikipedia.org/wiki/Thai_cuisine",
+  "https://en.wikipedia.org/wiki/Thong_yod",
+  "https://www.nationalgeographic.com/travel/article/best-portuguese-food-in-bangkok",
+  "https://en.wikipedia.org/wiki/Foi_thong",
+  "https://en.wikipedia.org/wiki/Hainanese_chicken_rice",
+  "https://en.wikipedia.org/wiki/Massaman_curry",
+  "https://en.wikipedia.org/wiki/Luk_chup",
+  "https://en.wikipedia.org/wiki/Satay",
+  "https://en.wikipedia.org/wiki/Papaya_salad",
+  "https://en.wikipedia.org/wiki/Larb"
+ ],
+ "matches": {
+  "gaeng_phet": "gaeng_phet",
+  "gaeng_kari": "gaeng_kari"
+ },
+ "notes": [
+  "Id: som_tam, khao_soi and gai_yang live here; larb and sai_oua are shared with Lao. nam_tok, naem and khao_yam are Isan or southern and kept under Thai.",
+  "Id: khao_man_gai is the Thai version of Hainanese chicken rice and stays separate from hainanese_chicken_rice (Malaysian and Singaporean) and wenchang_chicken (Hainanese). Burmese and Thai both use shared pantry ids (fish_sauce, terasi, tamarind, cilantro, dried_shrimp).",
+  "Scope: Isan dishes are mapped to Lao on the map, but som tam, larb, gai yang, nam tok and naem are everyday Thai food, so they are listed here. Other Isan-only dishes (goong ten, sai krok isan) are under Lao.",
+  "Scope: left out as outrageous or not home-cookable: live-shrimp goong ten, horseshoe crab roe salad, insect dishes. Baked items such as khanom mo kaeng were not listed; drinks like cha yen and oh liang are left out, and oh_eaw is listed only as a shaved ice dessert with jelly.",
+  "Uncertain: gaeng_kari (yellow curry, the player's dish) now has two sources (Will Fly for Food names kaeng kari; Lonely Planet names crab in yellow curry for Phuket). Wikipedia list has no entry, so it rests on two non-Wikipedia pages.",
+  "Uncertain: several dishes rest on Wikipedia plus one other page (khao_ka_moo, pa_thong_ko, luk_chup, oh_eaw, pad_woon_sen, rad_na, moo_ping, yen_ta_fo, thai_suki, naem); moo_hong, pla_pao, hoy_tod, tub_tim_grob and khanom_buang rest on two non-Wikipedia pages.",
+  "Uncertain: category for pad_kra_pao and cashew chicken is other (stir-fries served over rice); kua_kling filed as stew though it is a dry curry; khao_yam filed as rice though it is a salad.",
+  "Uncertain: tiers and rarity are my judgement; khao_soi is common and core, though a northern dish, because every list read names it.",
+  "Candidate: khao moo daeng, gaeng jued, gaeng liang, tom saep, kuay jab, mu kratha, chuchi pla, pad prik king, pad pong karee, goong ob woon sen, yam pla dook foo, pandan chicken, gai tod, por pia, khao khluk kapi, gaeng pa (jungle curry), hor mok, pla rad prik, pla neung manao, yam som o and mee krob had only one usable source or only a Wikipedia entry (Michelin pages could not be read).",
+  "Candidate: kai jeow poo (crab omelette) appears on one page only and is tied to a single restaurant.",
+  "Uncertain: pantry stock and a plain light soy sauce are shared ids; yellow_curry_paste and red_curry_paste reuse existing ids.",
+  "Uncertain: white pepper, coriander seed and cumin are used in Thai pastes but no pantry page read lists them as staples, so they are not in the pantry.",
+  "Scope: thong_yod added in the 2026-12-15 links review (fusion or descended dish).",
+  "Scope: foi_thong added in the 2026-12-15 links review (fusion or descended dish)."
+ ]
+}

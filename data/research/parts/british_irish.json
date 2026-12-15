@@ -1,0 +1,941 @@
+{
+ "region": "europe",
+ "cuisine": "british_irish",
+ "dishes": [
+  {
+   "id": "fish_and_chips",
+   "name": "Fish and chips",
+   "native": "Fish and chips",
+   "roman": null,
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "sunday_roast",
+   "name": "Sunday roast with Yorkshire pudding",
+   "native": "Sunday roast",
+   "roman": null,
+   "tier": "core",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "full_breakfast",
+   "name": "Full English / Full Irish breakfast",
+   "native": "Full English breakfast",
+   "roman": null,
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    5
+   ]
+  },
+  {
+   "id": "shepherds_pie",
+   "name": "Shepherd's pie",
+   "native": "Shepherd's pie",
+   "roman": null,
+   "tier": "core",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    3,
+    5
+   ]
+  },
+  {
+   "id": "cottage_pie",
+   "name": "Cottage pie",
+   "native": "Cottage pie",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    3,
+    5
+   ]
+  },
+  {
+   "id": "irish_stew",
+   "name": "Irish stew",
+   "native": "Irish stew",
+   "roman": null,
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "colcannon",
+   "name": "Colcannon",
+   "native": "Cál ceannann",
+   "roman": null,
+   "tier": "core",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    5,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "boxty",
+   "name": "Boxty",
+   "native": "Bacstaí",
+   "roman": null,
+   "tier": "core",
+   "category": "fried",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    5,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "haggis",
+   "name": "Haggis, neeps and tatties",
+   "native": "Haggis, neeps and tatties",
+   "roman": null,
+   "tier": "core",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "bangers_and_mash",
+   "name": "Bangers and mash",
+   "native": "Bangers and mash",
+   "roman": null,
+   "tier": "core",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "toad_in_the_hole",
+   "name": "Toad in the hole",
+   "native": "Toad in the hole",
+   "roman": null,
+   "tier": "core",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    4
+   ]
+  },
+  {
+   "id": "cullen_skink",
+   "name": "Cullen skink",
+   "native": "Cullen skink",
+   "roman": null,
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "scotch_egg",
+   "name": "Scotch egg",
+   "native": "Scotch egg",
+   "roman": null,
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    4
+   ]
+  },
+  {
+   "id": "chicken_tikka_masala",
+   "name": "Chicken tikka masala",
+   "native": "Chicken tikka masala",
+   "roman": null,
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    11
+   ],
+   "links": [
+    {
+     "type": "fusion",
+     "cuisine": "north_indian",
+     "dish": null,
+     "note": "Chicken tikka in a spiced tomato cream sauce, created in a British restaurant, possibly by Ali Ahmed Aslam in Glasgow.",
+     "src": [
+      28
+     ]
+    },
+    {
+     "type": "fusion",
+     "cuisine": "pakistani",
+     "dish": null,
+     "note": "Chicken tikka in a spiced tomato cream sauce, created in a British restaurant, possibly by Ali Ahmed Aslam in Glasgow.",
+     "src": [
+      28
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cawl",
+   "name": "Cawl",
+   "native": "Cawl",
+   "roman": null,
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    12,
+    13,
+    14
+   ]
+  },
+  {
+   "id": "welsh_rarebit",
+   "name": "Welsh rarebit",
+   "native": "Caws pobi",
+   "roman": null,
+   "tier": "core",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    12,
+    13,
+    14
+   ]
+  },
+  {
+   "id": "cranachan",
+   "name": "Cranachan",
+   "native": "Cranachan",
+   "roman": null,
+   "tier": "core",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    9,
+    10,
+    11,
+    15
+   ]
+  },
+  {
+   "id": "bubble_and_squeak",
+   "name": "Bubble and squeak",
+   "native": "Bubble and squeak",
+   "roman": null,
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    5
+   ]
+  },
+  {
+   "id": "laverbread",
+   "name": "Laverbread",
+   "native": "Bara lawr",
+   "roman": null,
+   "tier": "extended",
+   "category": "side",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    12,
+    13,
+    16
+   ]
+  },
+  {
+   "id": "bacon_butty",
+   "name": "Bacon butty",
+   "native": "Bacon butty",
+   "roman": null,
+   "tier": "extended",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    17
+   ]
+  },
+  {
+   "id": "chip_butty",
+   "name": "Chip butty",
+   "native": "Chip butty",
+   "roman": null,
+   "tier": "extended",
+   "category": "street",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "beans_on_toast",
+   "name": "Beans on toast",
+   "native": "Beans on toast",
+   "roman": null,
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    18
+   ]
+  },
+  {
+   "id": "kedgeree",
+   "name": "Kedgeree",
+   "native": "Kedgeree",
+   "roman": null,
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    11
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "north_indian",
+     "dish": "khichdi",
+     "note": "Anglo-Indian breakfast dish brought home by British colonials, adapted from khichri (rice and lentils) with smoked fish and egg.",
+     "src": [
+      29
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lancashire_hotpot",
+   "name": "Lancashire hotpot",
+   "native": "Lancashire hotpot",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    18
+   ]
+  },
+  {
+   "id": "scouse",
+   "name": "Scouse",
+   "native": "Scouse",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    18
+   ]
+  },
+  {
+   "id": "jellied_eels",
+   "name": "Jellied eels",
+   "native": "Jellied eels",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "champ",
+   "name": "Champ",
+   "native": "Brúitín",
+   "roman": null,
+   "tier": "extended",
+   "category": "side",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    5,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "dublin_coddle",
+   "name": "Dublin coddle",
+   "native": "Coddle",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    5,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "bacon_and_cabbage",
+   "name": "Boiled bacon and cabbage",
+   "native": "Boiled bacon and cabbage",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    5,
+    7,
+    19
+   ]
+  },
+  {
+   "id": "crubeens",
+   "name": "Crubeens",
+   "native": "Crúibíní",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    5,
+    19
+   ]
+  },
+  {
+   "id": "seafood_chowder",
+   "name": "Irish seafood chowder",
+   "native": "Seafood chowder",
+   "roman": null,
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    5,
+    6,
+    19
+   ]
+  },
+  {
+   "id": "stovies",
+   "name": "Stovies",
+   "native": "Stovies",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    9,
+    11,
+    15
+   ]
+  },
+  {
+   "id": "cock_a_leekie",
+   "name": "Cock-a-leekie soup",
+   "native": "Cock-a-leekie soup",
+   "roman": null,
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    9,
+    10,
+    11,
+    15
+   ]
+  },
+  {
+   "id": "scotch_broth",
+   "name": "Scotch broth",
+   "native": "Scotch broth",
+   "roman": null,
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    15,
+    18
+   ]
+  },
+  {
+   "id": "clootie_dumpling",
+   "name": "Clootie dumpling",
+   "native": "Clootie dumpling",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    9,
+    10,
+    11,
+    15
+   ]
+  },
+  {
+   "id": "spotted_dick",
+   "name": "Spotted dick",
+   "native": "Spotted dick",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    18
+   ]
+  },
+  {
+   "id": "jam_roly_poly",
+   "name": "Jam roly-poly",
+   "native": "Jam roly-poly",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    18
+   ]
+  },
+  {
+   "id": "trifle",
+   "name": "Trifle",
+   "native": "Trifle",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    9,
+    11
+   ]
+  },
+  {
+   "id": "scottish_tablet",
+   "name": "Scottish tablet",
+   "native": "Tablet",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    9,
+    11,
+    15
+   ]
+  },
+  {
+   "id": "arbroath_smokie",
+   "name": "Arbroath smokie",
+   "native": "Arbroath smokie",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    11,
+    15
+   ]
+  },
+  {
+   "id": "glamorgan_sausage",
+   "name": "Glamorgan sausage",
+   "native": "Selsig Morgannwg",
+   "roman": null,
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    12,
+    13,
+    16,
+    20
+   ]
+  },
+  {
+   "id": "welsh_cakes",
+   "name": "Welsh cakes",
+   "native": "Picau ar y maen",
+   "roman": null,
+   "tier": "extended",
+   "category": "bread",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    12,
+    13,
+    14
+   ]
+  },
+  {
+   "id": "soda_farl",
+   "name": "Soda farl",
+   "native": "Farl",
+   "roman": null,
+   "tier": "extended",
+   "category": "bread",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    5,
+    8,
+    18
+   ]
+  },
+  {
+   "id": "bread_and_butter_pudding",
+   "name": "Bread and butter pudding",
+   "native": "Bread and butter pudding",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    18
+   ]
+  },
+  {
+   "id": "chicken_balti",
+   "name": "Balti",
+   "native": "Balti",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    21,
+    22
+   ],
+   "links": [
+    {
+     "type": "fusion",
+     "cuisine": "pakistani",
+     "dish": null,
+     "note": "Stir-fried curry cooked and served in a steel bowl, developed in Birmingham in the 1970s from Pakistani and Kashmiri cooking.",
+     "src": [
+      21,
+      22
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mulligatawny",
+   "name": "Mulligatawny",
+   "native": "Mulligatawny",
+   "roman": null,
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    23,
+    24
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "south_indian",
+     "dish": null,
+     "note": "From the Tamil pepper water (milagu thanni) broth, transformed in Anglo-Indian kitchens during the colonial period.",
+     "src": [
+      23,
+      24
+     ]
+    }
+   ]
+  },
+  {
+   "id": "coronation_chicken",
+   "name": "Coronation chicken",
+   "native": "Coronation chicken",
+   "roman": null,
+   "tier": "extended",
+   "category": "salad",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    25,
+    26,
+    27
+   ]
+  }
+ ],
+ "pantry": [
+  {
+   "id": "worcestershire_sauce",
+   "name": "Worcestershire sauce",
+   "native": "Worcestershire sauce",
+   "type": "sauce",
+   "src": [
+    2,
+    5,
+    14,
+    20
+   ]
+  },
+  {
+   "id": "malt_vinegar",
+   "name": "Malt vinegar",
+   "native": "Malt vinegar",
+   "type": "sauce",
+   "src": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "mustard",
+   "name": "Mustard",
+   "native": "Mustard",
+   "type": "paste",
+   "src": [
+    2,
+    8,
+    12,
+    13
+   ]
+  },
+  {
+   "id": "brown_sauce",
+   "name": "Brown sauce (HP)",
+   "native": "Brown sauce",
+   "type": "sauce",
+   "src": [
+    0,
+    3,
+    17
+   ]
+  },
+  {
+   "id": "horseradish",
+   "name": "Horseradish",
+   "native": "Horseradish",
+   "type": "spice",
+   "src": [
+    3,
+    17,
+    18
+   ]
+  },
+  {
+   "id": "suet",
+   "name": "Suet",
+   "native": "Suet",
+   "type": "fat",
+   "src": [
+    0,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "cheddar",
+   "name": "Cheddar",
+   "native": "Cheddar",
+   "type": "cheese",
+   "src": [
+    2,
+    3,
+    13,
+    14
+   ]
+  },
+  {
+   "id": "stout",
+   "name": "Stout (Guinness)",
+   "native": "Stout",
+   "type": "sauce",
+   "src": [
+    5,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "whisky",
+   "name": "Whisky",
+   "native": "Whisky",
+   "type": "sauce",
+   "src": [
+    7,
+    10,
+    15
+   ]
+  },
+  {
+   "id": "laver",
+   "name": "Laver (seaweed)",
+   "native": "Laver",
+   "type": "other",
+   "src": [
+    0,
+    12,
+    13,
+    14
+   ]
+  }
+ ],
+ "sources": [
+  "https://www.chefspencil.com/traditional-british-dishes/",
+  "https://www.insightvacations.com/blog/traditional-british-foods/",
+  "https://www.lovefood.com/gallerylist/576562/britains-greatestever-dishes-ranked",
+  "https://www.sbs.com.au/food/article/key-ingredients-english/ajmt4tthy",
+  "https://www.bbcgoodfood.com/recipes/collection/british-recipes",
+  "https://www.tastingtable.com/1156515/traditional-irish-dishes-everyone-needs-to-try-at-least-once/",
+  "https://www.ireland.com/en-us/magazine/food-and-drink/traditional-irish-food/",
+  "https://www.willflyforfood.net/irish-food/",
+  "https://www.bbcgoodfood.com/recipes/collection/irish-recipes",
+  "https://www.bbcgoodfood.com/recipes/collection/scottish-recipes",
+  "https://www.tastingtable.com/1918432/popular-scottish-dishes-try/",
+  "https://matadornetwork.com/read/best-traditional-dishes-scotland",
+  "https://wales.com/visit/food-drink/essential-welsh-eats",
+  "https://www.tastingtable.com/1486034/welsh-foods-try-at-least-once/",
+  "https://www.marksandspencer.com/food/content/best-welsh-food",
+  "https://www.visitscotland.com/blog/food-drink/best-scottish-food",
+  "https://tfw.wales/places/things-to-do-in/welsh-food-guide",
+  "https://www.lovefood.com/gallerylist/576661/the-uks-most-beloved-food-and-drink-ranked",
+  "https://en.wikipedia.org/wiki/British_cuisine",
+  "https://en.wikipedia.org/wiki/Irish_cuisine",
+  "https://www.nationalgeographic.com/travel/article/paid-content-welsh-culinary-classics-to-try-laverbread-rarebit",
+  "https://en.wikipedia.org/wiki/Balti_(food)",
+  "https://www.nationalgeographic.com/travel/article/story-behind-balti-birmingham-uk",
+  "https://en.wikipedia.org/wiki/Mulligatawny",
+  "https://www.bbcgoodfood.com/recipes/mulligatawny-soup",
+  "https://en.wikipedia.org/wiki/Coronation_chicken",
+  "https://boroughmarket.org.uk/market-blog/crowning-glory/",
+  "https://www.cooksinfo.com/coronation-chicken",
+  "https://en.wikipedia.org/wiki/Chicken_tikka_masala",
+  "https://en.wikipedia.org/wiki/Kedgeree"
+ ],
+ "matches": {},
+ "notes": [
+  "Uncertain: haggis is rated common because it is a national dish known worldwide, although it is offal-based and hard to make well.",
+  "Uncertain: Welsh cakes (griddled on a bakestone) and soda farls (griddled) are kept as griddle breads, but a stricter reading of the no-baking rule could cut them.",
+  "Uncertain: sunday_roast, toad_in_the_hole and shepherds_pie are oven dishes rather than baked goods and are kept; Yorkshire pudding is folded into the Sunday roast entry and not listed alone because it is a baked batter.",
+  "Scope: left out as baked goods: pies (steak and kidney, pork, Scotch, Cornish pasty), sausage rolls, scones, soda bread, bara brith, barmbrack, shortbread, Victoria sponge, Eccles cakes, Dundee cake, beef Wellington, banoffee pie, Eton mess (baked meringue) and sticky toffee pudding (baked sponge). Bread and butter pudding is in as an oven pudding. Cup of tea is left out as a drink.",
+  "Id: chicken_tikka_masala lives here, with a fusion link to South Asian cooking; sources (Chefs Pencil, Insight Vacations, Lovefood) treat it as a British staple.",
+  "Id: scouse, cawl and boxty are bare ids; the Welsh and Irish names have no other region owner.",
+  "Candidate: potted shrimp, pease pudding, pigs in blankets, kippers, faggots, ploughman's lunch, coronation chicken, fish pie, mince and tatties, Cumberland sausage, summer pudding and Anglesey eggs each had only one readable source or only a Wikipedia mention, so they are left out.",
+  "Candidate: pantry items mint sauce, apple sauce, Marmite, piccalilli, pickled onions and Stilton each had only one readable source.",
+  "Candidate: black pudding is named in many sources but is treated as a breakfast component, not a separate dish.",
+  "Scope: Falklands, Saint Helena, Channel Islands and Isle of Man have no separate dishes on the list. Welsh, Scottish and Irish dishes sit in one cuisine by the game's map.",
+  "Scope: chicken_balti added in the 2026-12-15 links review (fusion or descended dish).",
+  "Scope: mulligatawny added in the 2026-12-15 links review (fusion or descended dish).",
+  "Scope: coronation_chicken added in the 2026-12-15 links review (fusion or descended dish)."
+ ]
+}

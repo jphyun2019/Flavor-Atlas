@@ -1,0 +1,750 @@
+{
+ "region": "west_central_asia",
+ "cuisine": "central_asian",
+ "dishes": [
+  {
+   "id": "plov",
+   "name": "Plov",
+   "native": "Palov",
+   "roman": null,
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "xinjiang",
+     "dish": "polo_xinjiang",
+     "note": "Distinct regional rice pilafs.",
+     "src": []
+    },
+    {
+     "type": "version",
+     "cuisine": "afghan",
+     "dish": "kabuli_pulao",
+     "note": "Distinct regional rice pilafs.",
+     "src": []
+    },
+    {
+     "type": "version",
+     "cuisine": "east_african",
+     "dish": "pilau_swahili",
+     "note": "Distinct regional rice pilafs.",
+     "src": []
+    }
+   ]
+  },
+  {
+   "id": "manty",
+   "name": "Manty",
+   "native": "Manti",
+   "roman": null,
+   "tier": "core",
+   "category": "dumpling",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    3,
+    4
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "turkish",
+     "dish": "manti",
+     "note": "Different sizes, sauces and folds.",
+     "src": []
+    },
+    {
+     "type": "version",
+     "cuisine": "afghan",
+     "dish": "mantu",
+     "note": "Different sizes, sauces and folds.",
+     "src": []
+    }
+   ]
+  },
+  {
+   "id": "laghman_central_asian",
+   "name": "Laghman",
+   "native": "Lag'mon",
+   "roman": null,
+   "tier": "core",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    3,
+    4
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "xinjiang",
+     "dish": "laghman",
+     "note": "Uzbek, Kyrgyz and Dungan laghman is a regional version of the Uyghur dish (soup or fried form, different vegetables).",
+     "src": []
+    }
+   ]
+  },
+  {
+   "id": "shurpa",
+   "name": "Shurpa",
+   "native": "Sho'rva",
+   "roman": null,
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    5,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "shashlik",
+   "name": "Shashlik",
+   "native": "Shashlik",
+   "roman": null,
+   "tier": "core",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    3,
+    4
+   ],
+   "shared": true
+  },
+  {
+   "id": "beshbarmak",
+   "name": "Beshbarmak",
+   "native": "Бешбармақ",
+   "roman": "beshbarmaq",
+   "tier": "core",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    6,
+    1,
+    3,
+    7
+   ],
+   "aliases": [
+    "Naryn"
+   ]
+  },
+  {
+   "id": "chuchvara",
+   "name": "Chuchvara",
+   "native": "Chuchvara",
+   "roman": null,
+   "tier": "core",
+   "category": "dumpling",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    8,
+    1,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "dimlama",
+   "name": "Dimlama",
+   "native": "Dimlama",
+   "roman": null,
+   "tier": "core",
+   "category": "braise",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    11,
+    1,
+    12,
+    13
+   ]
+  },
+  {
+   "id": "qovurma",
+   "name": "Qovurma",
+   "native": "Qovurma",
+   "roman": null,
+   "tier": "core",
+   "category": "braise",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    10,
+    14,
+    15
+   ]
+  },
+  {
+   "id": "kuyrdak",
+   "name": "Kuyrdak",
+   "native": "Қуырдақ",
+   "roman": "quyrdaq",
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    16,
+    17,
+    3,
+    7
+   ]
+  },
+  {
+   "id": "mastava",
+   "name": "Mastava",
+   "native": "Mastava",
+   "roman": null,
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    5,
+    1,
+    2,
+    18
+   ]
+  },
+  {
+   "id": "baursak",
+   "name": "Baursak",
+   "native": "Бауырсақ",
+   "roman": "bauyrsaq",
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    6,
+    19,
+    9,
+    7
+   ]
+  },
+  {
+   "id": "qurutob",
+   "name": "Qurutob",
+   "native": "Қурутоб",
+   "roman": "qurutob",
+   "tier": "core",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    20,
+    21,
+    22,
+    12
+   ]
+  },
+  {
+   "id": "achichuk",
+   "name": "Achichuk",
+   "native": "Achchiq-chuchuk",
+   "roman": null,
+   "tier": "extended",
+   "category": "salad",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    5,
+    10,
+    23,
+    15
+   ]
+  },
+  {
+   "id": "dolma_central_asian",
+   "name": "Dolma",
+   "native": "Dolma",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    14,
+    15
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "georgian",
+     "dish": "dolma_georgian",
+     "note": "Georgian tolma, Persian dolmeh and Iraqi dolma differ in filling and sauce; Turkish is the home.",
+     "src": []
+    },
+    {
+     "type": "version",
+     "cuisine": "levantine",
+     "dish": "dolma_iraqi",
+     "note": "Georgian tolma, Persian dolmeh and Iraqi dolma differ in filling and sauce; Turkish is the home.",
+     "src": []
+    },
+    {
+     "type": "version",
+     "cuisine": "persian",
+     "dish": "dolma_persian",
+     "note": "Georgian tolma, Persian dolmeh and Iraqi dolma differ in filling and sauce; Turkish is the home.",
+     "src": []
+    },
+    {
+     "type": "version",
+     "cuisine": "turkish",
+     "dish": "dolma",
+     "note": "Georgian tolma, Persian dolmeh and Iraqi dolma differ in filling and sauce; Turkish is the home.",
+     "src": []
+    }
+   ]
+  },
+  {
+   "id": "halva_central_asian",
+   "name": "Halva",
+   "native": "Halva",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    10,
+    22
+   ]
+  },
+  {
+   "id": "mashhurda",
+   "name": "Mashhurda",
+   "native": "Mashxo'rda",
+   "roman": null,
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    18
+   ]
+  },
+  {
+   "id": "hanum",
+   "name": "Hanum",
+   "native": "Xonim",
+   "roman": null,
+   "tier": "extended",
+   "category": "dumpling",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    18
+   ]
+  },
+  {
+   "id": "oromo",
+   "name": "Oromo",
+   "native": "Оромо",
+   "roman": "oromo",
+   "tier": "extended",
+   "category": "dumpling",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    25,
+    19,
+    3,
+    23
+   ]
+  },
+  {
+   "id": "ashlyan_fu",
+   "name": "Ashlyan-fu",
+   "native": "Ашлян-фу",
+   "roman": "ashlian-fu",
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    25,
+    19,
+    4,
+    26
+   ]
+  },
+  {
+   "id": "dograma",
+   "name": "Dograma",
+   "native": "Dograma",
+   "roman": null,
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    7,
+    14,
+    27
+   ]
+  },
+  {
+   "id": "gutap",
+   "name": "Gutap",
+   "native": "Gutap",
+   "roman": null,
+   "tier": "extended",
+   "category": "bread",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    28,
+    29,
+    14,
+    30
+   ]
+  },
+  {
+   "id": "qatlama",
+   "name": "Qatlama",
+   "native": "Qatlama",
+   "roman": null,
+   "tier": "extended",
+   "category": "bread",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    25,
+    19,
+    31
+   ]
+  },
+  {
+   "id": "shivit_oshi",
+   "name": "Shivit oshi",
+   "native": "Shivit oshi",
+   "roman": null,
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    5,
+    10,
+    15,
+    32
+   ]
+  },
+  {
+   "id": "kazan_kabob",
+   "name": "Kazan kabob",
+   "native": "Qozon kabob",
+   "roman": null,
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    10
+   ]
+  },
+  {
+   "id": "chak_chak",
+   "name": "Chak-chak",
+   "native": "Чак-чак",
+   "roman": "chak-chak",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    23,
+    18,
+    13
+   ]
+  },
+  {
+   "id": "kazy",
+   "name": "Kazy",
+   "native": "Қазы",
+   "roman": "qazy",
+   "tier": "extended",
+   "category": "other",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    3,
+    7
+   ]
+  },
+  {
+   "id": "sumalak",
+   "name": "Sumalak",
+   "native": "Sumalak",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    22,
+    15,
+    18,
+    31
+   ]
+  },
+  {
+   "id": "zhent",
+   "name": "Zhent",
+   "native": "Жент",
+   "roman": "zhent",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    6,
+    17,
+    23,
+    33
+   ]
+  },
+  {
+   "id": "morkovcha",
+   "name": "Morkovcha (Korean carrot salad)",
+   "native": "морковча",
+   "roman": "morkovcha",
+   "tier": "extended",
+   "category": "salad",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    34,
+    35
+   ],
+   "links": [
+    {
+     "type": "fusion",
+     "cuisine": "korean",
+     "dish": null,
+     "note": "Koryo-saram, deported to Central Asia in 1937, adapted Korean seasoned root banchan using carrots, oil and vinegar.",
+     "src": [
+      34,
+      35
+     ]
+    }
+   ]
+  }
+ ],
+ "pantry": [
+  {
+   "id": "cumin",
+   "name": "Cumin (zira)",
+   "native": "Zira",
+   "type": "spice",
+   "src": [
+    5,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "black_pepper",
+   "name": "Black pepper",
+   "native": "Qora murch",
+   "type": "spice",
+   "src": [
+    5,
+    17,
+    2
+   ]
+  },
+  {
+   "id": "barberry",
+   "name": "Barberry (zirk)",
+   "native": "Zirk",
+   "type": "other",
+   "src": [
+    20,
+    2,
+    22
+   ]
+  },
+  {
+   "id": "dill",
+   "name": "Dill",
+   "native": "Shivit",
+   "type": "herb",
+   "src": [
+    20,
+    3,
+    10
+   ]
+  },
+  {
+   "id": "cilantro",
+   "name": "Cilantro",
+   "native": "Kashnich",
+   "type": "herb",
+   "src": [
+    5,
+    21,
+    23
+   ]
+  },
+  {
+   "id": "chili_flakes",
+   "name": "Red pepper flakes",
+   "native": "Achchiq qalampir",
+   "type": "spice",
+   "src": [
+    25,
+    19,
+    2
+   ]
+  },
+  {
+   "id": "qurut",
+   "name": "Qurut (dried yogurt balls)",
+   "native": "Qurut",
+   "type": "dairy",
+   "src": [
+    20,
+    17,
+    3
+   ]
+  },
+  {
+   "id": "yogurt",
+   "name": "Yogurt (qatiq)",
+   "native": "Qatiq",
+   "type": "dairy",
+   "src": [
+    25,
+    1,
+    9
+   ]
+  },
+  {
+   "id": "sour_cream",
+   "name": "Sour cream (smetana, suzma)",
+   "native": "Smetana",
+   "type": "dairy",
+   "src": [
+    0,
+    17,
+    2
+   ]
+  },
+  {
+   "id": "kaymak",
+   "name": "Kaymak (clotted cream)",
+   "native": "Qaymoq",
+   "type": "dairy",
+   "src": [
+    0,
+    17,
+    9
+   ]
+  },
+  {
+   "id": "lamb_tail_fat",
+   "name": "Lamb tail fat",
+   "native": "Dumba yog'i",
+   "type": "fat",
+   "src": [
+    0,
+    2,
+    10
+   ]
+  }
+ ],
+ "sources": [
+  "https://www.advantour.com/us/uzbekistan/dishes.htm",
+  "https://eurasia.travel/uzbekistan/food/top-25/",
+  "https://gov.uz/en/pages/national_foods",
+  "https://www.chefspencil.com/central-asian-foods/",
+  "https://olivemagazine.com/travel/asia/cook-like-a-local-central-asia",
+  "https://www.advantour.com/us/uzbekistan/uzbek-food/must-eat-local-food.htm",
+  "https://www.advantour.com/kazakhstan/dishes.htm",
+  "https://www.willflyforfood.net/food-in-kazakhstan/",
+  "https://www.advantour.com/uzbekistan/dishes/floury-dishes.htm",
+  "https://www.chefspencil.com/top-foods-kyrgyzstan/",
+  "https://www.willflyforfood.net/uzbek-food/",
+  "https://www.advantour.com/uzbekistan/dishes/meat-dishes.htm",
+  "https://www.fifteen.net/dishes/tajik",
+  "https://trek.zone/en/uzbekistan/cuisine",
+  "https://central-asia.guide/turkmenistan/turkmen-culture/turkmen-food/",
+  "https://www.fifteen.net/dishes/uzbek",
+  "https://www.advantour.com/kazakhstan/dishes/meat-dishes.htm",
+  "https://eurasia.travel/kazakhstan/%d1%81uisine/",
+  "https://www.orexca.com/uzbekistan/cuisine.htm",
+  "https://eurasia.travel/kyrgyzstan/traditional-dishes/",
+  "https://www.advantour.com/tajikistan/dishes.htm",
+  "https://www.chefspencil.com/top-15-foods-of-tajikistan/",
+  "https://folkways.today/tajik-food-dictionary/",
+  "https://folkways.today/kyrgyz-food-dictionary/",
+  "https://too.kg/en/kyrgyz-national-dishes-and-drinks/",
+  "https://www.advantour.com/kyrgyzstan/dishes.htm",
+  "https://central-asia.guide/?p=5950",
+  "https://en.wikipedia.org/wiki/Turkmen_cuisine",
+  "https://advantour.com/turkmenistan/dishes.htm",
+  "https://www.chefspencil.com/top-20-most-popular-foods-in-turkmenistan/",
+  "https://www.orexca.com/turkmenistan/cuisine.htm",
+  "https://en.wikipedia.org/wiki/Central_Asian_cuisine",
+  "https://en.wikipedia.org/wiki/Uzbek_cuisine",
+  "https://trek.zone/en/kazakhstan/cuisine",
+  "https://en.wikipedia.org/wiki/Morkovcha",
+  "https://www.themoscowtimes.com/2020/06/27/taming-mokovcha-russias-beloved-korean-carrot-salad-a70717"
+ ],
+ "matches": {},
+ "notes": [
+  "Scope: the list spans Uzbek, Kazakh, Kyrgyz, Tajik and Turkmen dishes; native names use Uzbek Latin for Uzbek dishes, Kazakh or Kyrgyz Cyrillic for those, Tajik Cyrillic for qurutob and Turkmen Latin for Turkmen dishes.",
+  "Id: plov is the home id of the pilaf family; laghman_central_asian is the Central Asian version of Xinjiang laghman; manty is the large steamed Central Asian dumpling, kept apart from Turkish manti and Afghan mantu.",
+  "Id: dolma_central_asian and halva_central_asian are suffixed because dolma is home Turkish and halva is not Central Asian in origin.",
+  "Scope: samsa, non, tandir kabob and other tandir or oven items are left out (baked goods and tandir showpieces); kumys is left out as a thin drink; beshbarmak is kept as a pot dish.",
+  "Uncertain: chak-chak is originally Tatar and Bashkir; it is kept because several Central Asian lists name it.",
+  "Uncertain: kazy, sumalak and zhent are marked legendary (horse sausage, a long overnight wheat-sprout dish, a Kazakh festive sweet); sumalak and zhent are Navruz and festive foods.",
+  "Uncertain: gutap is a Turkmen griddle-fried stuffed flatbread; ichlekli and fitchi are left out because they are oven pies.",
+  "Uncertain: pantry is thin because most sources describe Central Asian food as lightly spiced; cumin, barberry, dill, qurut, sour cream and lamb tail fat are the flavor core, and 'chili_flakes' rests on mixed regional mentions.",
+  "Candidate: tukhum barak, hasip, kespe, syrne, koktal, irimshik, jarkop, kutabi, tushbera and sherbet had only one non-Wikipedia source; kuza shurpa was left out as a clay-pot dish.",
+  "Scope: the input file lists no jonnyDishes for this cuisine, so matches is empty.",
+  "Scope: morkovcha added in the 2026-12-15 links review (fusion or descended dish)."
+ ]
+}

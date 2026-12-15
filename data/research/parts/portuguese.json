@@ -1,0 +1,826 @@
+{
+ "region": "europe",
+ "cuisine": "portuguese",
+ "dishes": [
+  {
+   "id": "bacalhau_a_bras",
+   "name": "Bacalhau à Brás",
+   "native": "Bacalhau à Brás",
+   "roman": null,
+   "tier": "core",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "caldo_verde",
+   "name": "Caldo verde",
+   "native": "Caldo verde",
+   "roman": null,
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "sardinhas_assadas",
+   "name": "Grilled sardines",
+   "native": "Sardinhas assadas",
+   "roman": null,
+   "tier": "core",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    4,
+    7
+   ]
+  },
+  {
+   "id": "francesinha",
+   "name": "Francesinha",
+   "native": "Francesinha",
+   "roman": null,
+   "tier": "core",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "french",
+     "dish": "croque_monsieur",
+     "note": "Daniel da Silva returned to Porto from France and tried to adapt the croque monsieur to Portuguese tastes; first served in 1953.",
+     "src": [
+      16
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bifana",
+   "name": "Bifana",
+   "native": "Bifana",
+   "roman": null,
+   "tier": "core",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    4,
+    8,
+    12
+   ]
+  },
+  {
+   "id": "cozido_a_portuguesa",
+   "name": "Cozido à portuguesa",
+   "native": "Cozido à portuguesa",
+   "roman": null,
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "spanish",
+     "dish": "cocido_madrileno",
+     "note": "See Spanish cocido.",
+     "src": []
+    }
+   ]
+  },
+  {
+   "id": "arroz_de_pato",
+   "name": "Duck rice",
+   "native": "Arroz de pato",
+   "roman": null,
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "pasteis_de_bacalhau",
+   "name": "Pastéis de bacalhau (codfish cakes)",
+   "native": "Pastéis de bacalhau",
+   "roman": null,
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "brazilian",
+     "dish": "bolinho_de_bacalhau",
+     "note": "Salt cod fritters, shared across Portugal and Brazil.",
+     "src": []
+    }
+   ]
+  },
+  {
+   "id": "ameijoas_a_bulhao_pato",
+   "name": "Amêijoas à Bulhão Pato",
+   "native": "Amêijoas à Bulhão Pato",
+   "roman": null,
+   "tier": "core",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    4
+   ]
+  },
+  {
+   "id": "polvo_a_lagareiro",
+   "name": "Polvo à lagareiro",
+   "native": "Polvo à lagareiro",
+   "roman": null,
+   "tier": "core",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    4,
+    7
+   ]
+  },
+  {
+   "id": "carne_de_porco_a_alentejana",
+   "name": "Pork with clams",
+   "native": "Carne de porco à alentejana",
+   "roman": null,
+   "tier": "core",
+   "category": "braise",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    5,
+    8,
+    12,
+    15
+   ]
+  },
+  {
+   "id": "caldeirada",
+   "name": "Caldeirada",
+   "native": "Caldeirada",
+   "roman": null,
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    4
+   ]
+  },
+  {
+   "id": "arroz_de_marisco",
+   "name": "Arroz de marisco",
+   "native": "Arroz de marisco",
+   "roman": null,
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    5,
+    8,
+    9
+   ]
+  },
+  {
+   "id": "bacalhau_a_gomes_de_sa",
+   "name": "Bacalhau à Gomes de Sá",
+   "native": "Bacalhau à Gomes de Sá",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    3,
+    6,
+    15
+   ]
+  },
+  {
+   "id": "tripas_a_moda_do_porto",
+   "name": "Tripas à moda do Porto",
+   "native": "Tripas à moda do Porto",
+   "roman": null,
+   "tier": "core",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "alheira",
+   "name": "Alheira with fried egg",
+   "native": "Alheira de Mirandela",
+   "roman": null,
+   "tier": "core",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "feijoada_portuguese",
+   "name": "Feijoada à transmontana",
+   "native": "Feijoada à transmontana",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    6
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "brazilian",
+     "dish": "feijoada",
+     "note": "Bean and pork stew; the Brazilian feijoada uses black beans and the Portuguese ancestor uses white beans.",
+     "src": []
+    }
+   ]
+  },
+  {
+   "id": "cataplana_de_marisco",
+   "name": "Cataplana de marisco",
+   "native": "Cataplana de marisco",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    3,
+    4,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "frango_piri_piri",
+   "name": "Piri-piri chicken",
+   "native": "Frango piri-piri",
+   "roman": null,
+   "tier": "core",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    4,
+    8,
+    12
+   ]
+  },
+  {
+   "id": "acorda_alentejana",
+   "name": "Açorda alentejana",
+   "native": "Açorda alentejana",
+   "roman": null,
+   "tier": "core",
+   "category": "soup",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "prego_no_pao",
+   "name": "Prego no pão",
+   "native": "Prego no pão",
+   "roman": null,
+   "tier": "extended",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    4,
+    5,
+    8
+   ]
+  },
+  {
+   "id": "sopa_da_pedra",
+   "name": "Sopa da pedra",
+   "native": "Sopa da pedra",
+   "roman": null,
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "canja_de_galinha",
+   "name": "Canja de galinha",
+   "native": "Canja de galinha",
+   "roman": null,
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    6,
+    14
+   ]
+  },
+  {
+   "id": "rojoes_a_moda_do_minho",
+   "name": "Rojões à moda do Minho",
+   "native": "Rojões à moda do Minho",
+   "roman": null,
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    1,
+    4,
+    6
+   ]
+  },
+  {
+   "id": "papas_de_sarrabulho",
+   "name": "Papas de sarrabulho",
+   "native": "Papas de sarrabulho",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    1,
+    4,
+    6,
+    12
+   ]
+  },
+  {
+   "id": "chanfana",
+   "name": "Chanfana",
+   "native": "Chanfana",
+   "roman": null,
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    5,
+    6,
+    8,
+    15
+   ]
+  },
+  {
+   "id": "peixinhos_da_horta",
+   "name": "Peixinhos da horta",
+   "native": "Peixinhos da horta",
+   "roman": null,
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    4,
+    8,
+    12
+   ]
+  },
+  {
+   "id": "choco_frito",
+   "name": "Choco frito",
+   "native": "Choco frito",
+   "roman": null,
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    6,
+    8
+   ]
+  },
+  {
+   "id": "secretos_de_porco_preto",
+   "name": "Secretos de porco preto",
+   "native": "Secretos de porco preto",
+   "roman": null,
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    8,
+    9
+   ]
+  },
+  {
+   "id": "espetada_madeirense",
+   "name": "Espetada madeirense",
+   "native": "Espetada",
+   "roman": null,
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    5,
+    6,
+    8
+   ]
+  },
+  {
+   "id": "pica_pau",
+   "name": "Pica-pau",
+   "native": "Pica-pau",
+   "roman": null,
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    6,
+    8
+   ]
+  },
+  {
+   "id": "migas_alentejanas",
+   "name": "Migas à alentejana",
+   "native": "Migas à alentejana",
+   "roman": null,
+   "tier": "extended",
+   "category": "side",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    6,
+    8
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "spanish",
+     "dish": "migas",
+     "note": "See Spanish migas.",
+     "src": []
+    }
+   ]
+  },
+  {
+   "id": "chourico_assado",
+   "name": "Chouriço assado",
+   "native": "Chouriço assado",
+   "roman": null,
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    6,
+    8
+   ]
+  },
+  {
+   "id": "lapas_grelhadas",
+   "name": "Lapas grelhadas (grilled limpets)",
+   "native": "Lapas grelhadas",
+   "roman": null,
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    6,
+    8,
+    9
+   ]
+  },
+  {
+   "id": "arroz_doce",
+   "name": "Arroz doce",
+   "native": "Arroz doce",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    4,
+    8
+   ],
+   "shared": true
+  },
+  {
+   "id": "ovos_moles",
+   "name": "Ovos moles",
+   "native": "Ovos moles",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    6
+   ]
+  },
+  {
+   "id": "filhoses",
+   "name": "Filhós",
+   "native": "Filhós",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    6,
+    14
+   ]
+  },
+  {
+   "id": "salame_de_chocolate",
+   "name": "Salame de chocolate",
+   "native": "Salame de chocolate",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    6,
+    8
+   ]
+  },
+  {
+   "id": "flan",
+   "name": "Pudim flan (caramel custard)",
+   "native": "Pudim flã",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    11,
+    14
+   ],
+   "shared": true
+  }
+ ],
+ "pantry": [
+  {
+   "id": "olive_oil",
+   "name": "Olive oil",
+   "native": "Azeite",
+   "type": "fat",
+   "src": [
+    2,
+    3,
+    5,
+    8
+   ]
+  },
+  {
+   "id": "wine_vinegar",
+   "name": "Wine vinegar",
+   "native": "Vinagre de vinho",
+   "type": "sauce",
+   "src": [
+    11,
+    14
+   ]
+  },
+  {
+   "id": "paprika",
+   "name": "Sweet paprika",
+   "native": "Colorau",
+   "type": "spice",
+   "src": [
+    5,
+    8,
+    12,
+    13
+   ]
+  },
+  {
+   "id": "piri_piri",
+   "name": "Piri-piri chili and sauce",
+   "native": "Piri-piri",
+   "type": "spice",
+   "src": [
+    3,
+    5,
+    8,
+    9
+   ]
+  },
+  {
+   "id": "bay_leaf",
+   "name": "Bay leaf",
+   "native": "Louro",
+   "type": "herb",
+   "src": [
+    3,
+    8,
+    10,
+    13
+   ]
+  },
+  {
+   "id": "cinnamon",
+   "name": "Cinnamon",
+   "native": "Canela",
+   "type": "spice",
+   "src": [
+    2,
+    3,
+    5,
+    8
+   ]
+  },
+  {
+   "id": "chorizo",
+   "name": "Chouriço",
+   "native": "Chouriço",
+   "type": "cured_meat",
+   "src": [
+    2,
+    3,
+    5,
+    8
+   ]
+  },
+  {
+   "id": "presunto",
+   "name": "Presunto",
+   "native": "Presunto",
+   "type": "cured_meat",
+   "src": [
+    3,
+    5,
+    8,
+    9
+   ]
+  },
+  {
+   "id": "cilantro",
+   "name": "Fresh coriander",
+   "native": "Coentros",
+   "type": "herb",
+   "src": [
+    2,
+    5,
+    8,
+    9
+   ]
+  },
+  {
+   "id": "parsley",
+   "name": "Parsley",
+   "native": "Salsa",
+   "type": "herb",
+   "src": [
+    2,
+    3,
+    8,
+    10
+   ]
+  },
+  {
+   "id": "quince_paste",
+   "name": "Quince paste",
+   "native": "Marmelada",
+   "type": "sweetener",
+   "src": [
+    13,
+    14,
+    15
+   ]
+  }
+ ],
+ "sources": [
+  "https://www.gourmandtrotter.com/traditional-food-from-portugal",
+  "https://bkpk.me/10-traditional-dishes-a-portuguese-grandma-would-feed-you/",
+  "https://www.kayak.co.uk/news/portuguese-food/",
+  "https://www.2foodtrippers.com/portuguese-food-favorites/",
+  "https://www.willflyforfood.net/portuguese-food-guide/",
+  "https://www.frommers.com/destinations/portugal/in-depth/cuisine/",
+  "https://en.wikipedia.org/wiki/List_of_Portuguese_dishes",
+  "https://www.foxnews.com/world/portuguese-food-guide.amp",
+  "https://blog.remitly.com/lifestyle-culture/portugal-food",
+  "https://www.afar.com/magazine/iconic-portuguese-dishes-and-where-to-try-them",
+  "https://www.portugal.com/food-drink/10-best-portuguese-foods-and-dishes/",
+  "https://en.wikipedia.org/wiki/Portuguese_cuisine",
+  "https://theplanetd.com/traditional-portuguese-food/",
+  "https://www.sbs.com.au/food/article/key-ingredients-portuguese/gp0tsxfw9",
+  "https://www.tasteoflisboa.com/blog/what-portuguese-people-usually-have-in-their-pantry/",
+  "https://en.wikivoyage.org/wiki/Portuguese_cuisine",
+  "https://en.wikipedia.org/wiki/Francesinha"
+ ],
+ "matches": {},
+ "notes": [
+  "Id: feijoada_portuguese is suffixed because feijoada is used by the Brazilian list; the Portuguese version is feijoada à transmontana.",
+  "Id: arroz_doce_portuguese and pudim_flan are separate from arroz_doce (Brazilian) and flan_spanish; pasteis_de_bacalhau is separate from the Brazilian bolinho_de_bacalhau (the dishes are close cousins).",
+  "Id: chorizo is the shared id for chouriço; presunto is separate from jamon. paprika (colorau) and piri_piri are shared ids; piri_piri may merge with birds_eye_chili or peri_peri_sauce.",
+  "Scope: pastel de nata, pão de ló, bolo rei, queijadas, travesseiros, bola de Berlim and sericaia are baked and left out. ginjinha is a drink and left out. leitão assado is a whole-animal roast and left out.",
+  "Uncertain: frango piri-piri is listed because seven lists name it, although much of its fame comes from restaurants abroad; abroad is left false because it is also a standard Portuguese churrasco dish.",
+  "Uncertain: canja de galinha, rissóis, pudim flan, filhós, arroz de cabidela and pica-pau rest on Wikipedia plus Wikivoyage (treated as separate publishers) or on a Wikipedia list plus one other page.",
+  "Uncertain: the bkpk.me page includes reader comments; entries relying on it also have other sources, except none depends on a comment alone.",
+  "Uncertain: arroz de pato, bacalhau à Brás and cozido are ranked by source count; core is about 40% as asked.",
+  "Candidate: bacalhau com natas, pataniscas de bacalhau, caracóis, leite-creme, arroz de tamboril, arroz de lingueirão, sopa de peixe, torresmos, salada de polvo and cabrito assado each had only one clean source.",
+  "Candidate: massa de pimentão (red pepper paste) had only the Taste of Lisboa page; salt cod (bacalhau) is the defining ingredient but is a main protein and so is left out of the pantry.",
+  "Candidate: rissois (fried pastry turnovers); only Wikipedia and Wikivoyage support it, which count as one publisher.",
+  "Candidate: arroz de cabidela; only Wikipedia and Wikivoyage support it, which count as one publisher.",
+  "Scope: pudim flan dropped; it is baked in a water bath, like flan elsewhere, and had only Wikipedia support."
+ ]
+}

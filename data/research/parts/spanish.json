@@ -1,0 +1,1130 @@
+{
+ "region": "europe",
+ "cuisine": "spanish",
+ "dishes": [
+  {
+   "id": "paella",
+   "name": "Paella valenciana",
+   "native": "Paella valenciana",
+   "roman": null,
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    4
+   ]
+  },
+  {
+   "id": "tortilla_espanola",
+   "name": "Tortilla española (Spanish omelette)",
+   "native": "Tortilla de patatas",
+   "roman": null,
+   "tier": "core",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "gazpacho",
+   "name": "Gazpacho",
+   "native": "Gazpacho",
+   "roman": null,
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "jamon",
+   "name": "Jamón ibérico",
+   "native": "Jamón ibérico",
+   "roman": null,
+   "tier": "core",
+   "category": "snack",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "croquetas",
+   "name": "Croquetas",
+   "native": "Croquetas de jamón",
+   "roman": null,
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "french",
+     "dish": null,
+     "note": "Croquette originates in French cuisine and is most widespread in Spain, where béchamel croquetas with ham are the standard.",
+     "src": [
+      22
+     ]
+    },
+    {
+     "type": "version",
+     "cuisine": "caribbean",
+     "dish": "croquetas_cuban",
+     "note": "Cuban croquetas are ham-based and cylindrical, a staple of their own.",
+     "src": []
+    }
+   ]
+  },
+  {
+   "id": "churros",
+   "name": "Churros con chocolate",
+   "native": "Churros con chocolate",
+   "roman": null,
+   "tier": "core",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    4
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "mexican",
+     "dish": "churros_mexican",
+     "note": "Mexican churros are thinner, cinnamon-sugared and often filled.",
+     "src": []
+    }
+   ]
+  },
+  {
+   "id": "pulpo_a_la_gallega",
+   "name": "Pulpo a la gallega",
+   "native": "Pulpo á feira",
+   "roman": null,
+   "tier": "core",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "fabada_asturiana",
+   "name": "Fabada asturiana",
+   "native": "Fabada asturiana",
+   "roman": null,
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    4
+   ]
+  },
+  {
+   "id": "patatas_bravas",
+   "name": "Patatas bravas",
+   "native": "Patatas bravas",
+   "roman": null,
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "gambas_al_ajillo",
+   "name": "Gambas al ajillo",
+   "native": "Gambas al ajillo",
+   "roman": null,
+   "tier": "core",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "pan_con_tomate",
+   "name": "Pan con tomate",
+   "native": "Pa amb tomàquet",
+   "roman": null,
+   "tier": "core",
+   "category": "snack",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "pimientos_de_padron",
+   "name": "Pimientos de Padrón",
+   "native": "Pimientos de Padrón",
+   "roman": null,
+   "tier": "core",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "cocido_madrileno",
+   "name": "Cocido madrileño",
+   "native": "Cocido madrileño",
+   "roman": null,
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    5,
+    6,
+    7,
+    9
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "portuguese",
+     "dish": "cozido_a_portuguesa",
+     "note": "Boiled meat, sausage and chickpea or vegetable pot.",
+     "src": []
+    }
+   ]
+  },
+  {
+   "id": "salmorejo",
+   "name": "Salmorejo",
+   "native": "Salmorejo",
+   "roman": null,
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    5
+   ]
+  },
+  {
+   "id": "fideua",
+   "name": "Fideuà",
+   "native": "Fideuà",
+   "roman": null,
+   "tier": "core",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "albondigas_en_salsa",
+   "name": "Albóndigas en salsa (Spanish meatballs)",
+   "native": "Albóndigas en salsa",
+   "roman": null,
+   "tier": "core",
+   "category": "braise",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    4,
+    10
+   ]
+  },
+  {
+   "id": "ensaladilla_rusa",
+   "name": "Ensaladilla rusa",
+   "native": "Ensaladilla rusa",
+   "roman": null,
+   "tier": "core",
+   "category": "salad",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    6,
+    7,
+    13
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "russian",
+     "dish": "olivier_salad",
+     "note": "Spanish tapas form of Olivier salad (Russian salad), made with tuna and mayonnaise.",
+     "src": [
+      23
+     ]
+    }
+   ]
+  },
+  {
+   "id": "calamares_fritos",
+   "name": "Calamares fritos (fried squid)",
+   "native": "Calamares fritos",
+   "roman": null,
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    3,
+    19
+   ]
+  },
+  {
+   "id": "bacalao_al_pil_pil",
+   "name": "Bacalao al pil-pil",
+   "native": "Bacalao al pil-pil",
+   "roman": null,
+   "tier": "core",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    4,
+    6,
+    10
+   ]
+  },
+  {
+   "id": "pisto",
+   "name": "Pisto manchego",
+   "native": "Pisto manchego",
+   "roman": null,
+   "tier": "core",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    6,
+    7
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "french",
+     "dish": "ratatouille",
+     "note": "Slow-cooked tomato, pepper and courgette stew, the Manchegan counterpart of ratatouille.",
+     "src": []
+    }
+   ]
+  },
+  {
+   "id": "crema_catalana",
+   "name": "Crema catalana",
+   "native": "Crema catalana",
+   "roman": null,
+   "tier": "core",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    6,
+    20
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "french",
+     "dish": "creme_brulee",
+     "note": "Burnt-sugar custard; Catalan version is stovetop and flavoured with citrus and cinnamon.",
+     "src": []
+    }
+   ]
+  },
+  {
+   "id": "calcots",
+   "name": "Calçots with romesco",
+   "native": "Calçotada",
+   "roman": null,
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    2,
+    7,
+    11,
+    12
+   ]
+  },
+  {
+   "id": "morcilla",
+   "name": "Morcilla",
+   "native": "Morcilla",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "argentine",
+     "dish": "morcilla_argentine",
+     "note": "Argentine morcilla is softer and sweeter.",
+     "src": []
+    }
+   ]
+  },
+  {
+   "id": "migas",
+   "name": "Migas",
+   "native": "Migas",
+   "roman": null,
+   "tier": "extended",
+   "category": "side",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    4,
+    6,
+    9
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "portuguese",
+     "dish": "migas_alentejanas",
+     "note": "Fried breadcrumb dish; Portuguese migas are made with bread and pork fat in the Alentejo.",
+     "src": []
+    }
+   ]
+  },
+  {
+   "id": "callos_a_la_madrilena",
+   "name": "Callos a la madrileña",
+   "native": "Callos a la madrileña",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    2,
+    8,
+    11
+   ]
+  },
+  {
+   "id": "boquerones_en_vinagre",
+   "name": "Boquerones en vinagre",
+   "native": "Boquerones en vinagre",
+   "roman": null,
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    3,
+    5
+   ]
+  },
+  {
+   "id": "huevos_rotos",
+   "name": "Huevos rotos",
+   "native": "Huevos rotos",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    5,
+    8,
+    12
+   ]
+  },
+  {
+   "id": "escalivada",
+   "name": "Escalivada",
+   "native": "Escalivada",
+   "roman": null,
+   "tier": "extended",
+   "category": "side",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    6,
+    9
+   ]
+  },
+  {
+   "id": "marmitako",
+   "name": "Marmitako",
+   "native": "Marmitako",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "id": "gilda",
+   "name": "Gilda",
+   "native": "Gilda",
+   "roman": null,
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    6,
+    7,
+    13
+   ]
+  },
+  {
+   "id": "ajoblanco",
+   "name": "Ajoblanco",
+   "native": "Ajoblanco",
+   "roman": null,
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    6,
+    9,
+    11,
+    20
+   ]
+  },
+  {
+   "id": "papas_arrugadas",
+   "name": "Papas arrugadas con mojo",
+   "native": "Papas arrugadas con mojo",
+   "roman": null,
+   "tier": "extended",
+   "category": "side",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    6,
+    9,
+    20
+   ]
+  },
+  {
+   "id": "cachopo",
+   "name": "Cachopo",
+   "native": "Cachopo",
+   "roman": null,
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    6,
+    13
+   ]
+  },
+  {
+   "id": "garbanzos_con_espinacas",
+   "name": "Espinacas con garbanzos",
+   "native": "Espinacas con garbanzos",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    7
+   ]
+  },
+  {
+   "id": "frito_mallorquin",
+   "name": "Frito mallorquín",
+   "native": "Frito mallorquín",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    2,
+    13
+   ]
+  },
+  {
+   "id": "arroz_negro",
+   "name": "Arroz negro (black rice)",
+   "native": "Arroz negro",
+   "roman": null,
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    2,
+    8,
+    19
+   ]
+  },
+  {
+   "id": "mejillones_en_escabeche",
+   "name": "Mejillones en escabeche",
+   "native": "Mejillones en escabeche",
+   "roman": null,
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    11,
+    13
+   ]
+  },
+  {
+   "id": "pescaito_frito",
+   "name": "Pescaíto frito",
+   "native": "Pescaíto frito",
+   "roman": null,
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    3,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "oreja_a_la_plancha",
+   "name": "Oreja a la plancha",
+   "native": "Oreja a la plancha",
+   "roman": null,
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    2,
+    6,
+    11
+   ]
+  },
+  {
+   "id": "rabo_de_toro",
+   "name": "Rabo de toro",
+   "native": "Rabo de toro",
+   "roman": null,
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    2,
+    13
+   ]
+  },
+  {
+   "id": "mojama",
+   "name": "Mojama",
+   "native": "Mojama",
+   "roman": null,
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    3,
+    5,
+    8
+   ]
+  },
+  {
+   "id": "puchero_spanish",
+   "name": "Puchero",
+   "native": "Puchero",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    5,
+    19,
+    21
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "argentine",
+     "dish": "puchero",
+     "note": "Argentine puchero uses different cuts and vegetables.",
+     "src": []
+    }
+   ]
+  },
+  {
+   "id": "leche_frita",
+   "name": "Leche frita",
+   "native": "Leche frita",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    4,
+    9
+   ]
+  },
+  {
+   "id": "natillas",
+   "name": "Natillas",
+   "native": "Natillas",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    8
+   ]
+  },
+  {
+   "id": "flan",
+   "name": "Flan",
+   "native": "Flan",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    6,
+    7,
+    19
+   ],
+   "shared": true
+  },
+  {
+   "id": "arroz_con_leche",
+   "name": "Arroz con leche",
+   "native": "Arroz con leche",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    19,
+    20
+   ],
+   "shared": true
+  },
+  {
+   "id": "torrijas",
+   "name": "Torrijas",
+   "native": "Torrijas",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    7
+   ]
+  },
+  {
+   "id": "bunuelos_de_viento",
+   "name": "Buñuelos de viento",
+   "native": "Buñuelos de viento",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    6,
+    7,
+    9
+   ]
+  },
+  {
+   "id": "turron",
+   "name": "Turrón",
+   "native": "Turrón",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    6,
+    10
+   ]
+  }
+ ],
+ "pantry": [
+  {
+   "id": "olive_oil",
+   "name": "Olive oil",
+   "native": "Aceite de oliva",
+   "type": "fat",
+   "src": [
+    6,
+    11,
+    14,
+    16
+   ]
+  },
+  {
+   "id": "saffron",
+   "name": "Saffron",
+   "native": "Azafrán",
+   "type": "spice",
+   "src": [
+    6,
+    11,
+    14,
+    16
+   ]
+  },
+  {
+   "id": "pimenton",
+   "name": "Pimentón (sweet and smoked paprika)",
+   "native": "Pimentón",
+   "type": "spice",
+   "src": [
+    6,
+    11,
+    14,
+    16
+   ]
+  },
+  {
+   "id": "sherry_vinegar",
+   "name": "Sherry vinegar",
+   "native": "Vinagre de Jerez",
+   "type": "sauce",
+   "src": [
+    11,
+    16,
+    17,
+    20
+   ]
+  },
+  {
+   "id": "sherry",
+   "name": "Sherry",
+   "native": "Jerez",
+   "type": "sauce",
+   "src": [
+    6,
+    11,
+    15,
+    16
+   ]
+  },
+  {
+   "id": "nora_pepper",
+   "name": "Ñora pepper",
+   "native": "Ñora",
+   "type": "spice",
+   "src": [
+    11,
+    18
+   ]
+  },
+  {
+   "id": "piquillo_pepper",
+   "name": "Piquillo pepper",
+   "native": "Pimiento del piquillo",
+   "type": "pickle",
+   "src": [
+    11,
+    16,
+    19,
+    20
+   ]
+  },
+  {
+   "id": "manchego",
+   "name": "Manchego",
+   "native": "Queso manchego",
+   "type": "cheese",
+   "src": [
+    6,
+    11,
+    14,
+    17
+   ]
+  },
+  {
+   "id": "jamon",
+   "name": "Jamón (serrano, ibérico)",
+   "native": "Jamón",
+   "type": "cured_meat",
+   "src": [
+    6,
+    11,
+    14,
+    16
+   ]
+  },
+  {
+   "id": "chorizo",
+   "name": "Chorizo",
+   "native": "Chorizo",
+   "type": "cured_meat",
+   "src": [
+    6,
+    11,
+    15,
+    16
+   ]
+  },
+  {
+   "id": "sofrito",
+   "name": "Sofrito",
+   "native": "Sofrito",
+   "type": "other",
+   "src": [
+    13,
+    18,
+    19
+   ]
+  },
+  {
+   "id": "romesco",
+   "name": "Romesco sauce",
+   "native": "Salsa romesco",
+   "type": "sauce",
+   "src": [
+    11,
+    13,
+    15,
+    19
+   ]
+  },
+  {
+   "id": "almond",
+   "name": "Marcona almonds",
+   "native": "Almendra marcona",
+   "type": "nut",
+   "src": [
+    6,
+    11,
+    15,
+    16
+   ]
+  },
+  {
+   "id": "pine_nut",
+   "name": "Pine nuts",
+   "native": "Piñones",
+   "type": "nut",
+   "src": [
+    6,
+    11,
+    17
+   ]
+  },
+  {
+   "id": "parsley",
+   "name": "Parsley",
+   "native": "Perejil",
+   "type": "herb",
+   "src": [
+    11,
+    16,
+    17,
+    19
+   ]
+  },
+  {
+   "id": "oregano",
+   "name": "Oregano",
+   "native": "Orégano",
+   "type": "herb",
+   "src": [
+    13,
+    17
+   ]
+  },
+  {
+   "id": "thyme",
+   "name": "Thyme",
+   "native": "Tomillo",
+   "type": "herb",
+   "src": [
+    11,
+    13,
+    18
+   ]
+  },
+  {
+   "id": "rosemary",
+   "name": "Rosemary",
+   "native": "Romero",
+   "type": "herb",
+   "src": [
+    13,
+    18
+   ]
+  },
+  {
+   "id": "quince_paste",
+   "name": "Quince paste",
+   "native": "Membrillo",
+   "type": "sweetener",
+   "src": [
+    6,
+    14
+   ]
+  }
+ ],
+ "sources": [
+  "https://berlitz.com/en-pl/blog/spanish-cuisine",
+  "https://roughguides.com/articles/best-spanish-food",
+  "https://bucketlistjourney.net/spanish-foods/",
+  "https://www.tastingtable.com/695657/best-spanish-tapas-list/",
+  "https://amp.cnn.com/cnn/travel/article/essential-spanish-dishes",
+  "https://foodandroad.com/spanish-food-and-traditional-dishes/",
+  "https://travelpast50.com/traditional-spanish-foods/",
+  "https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-spain",
+  "https://en.wikipedia.org/wiki/List_of_Spanish_dishes",
+  "https://matadornetwork.com/read/23-spanish-foods-whole-world-know-love",
+  "https://www.insightvacations.com/blog/best-food-in-spain/",
+  "https://www.tastingtable.com/773256/20-authentic-spanish-dishes-you-need-to-try-at-least-once/",
+  "https://www.afar.com/magazine/iconic-spanish-foods-and-where-to-try-them",
+  "https://en.wikipedia.org/wiki/Spanish_cuisine",
+  "https://www.sbs.com.au/food/article/key-ingredients-spanish/5luwfk9xe",
+  "https://www.sbs.com.au/food/article/the-lowdown-spanish-cuisine/jkgo23lqf",
+  "https://www.greatbritishchefs.com/features/essential-spanish-ingredients",
+  "https://www.cookist.com/love-spanish-cooking-10-ingredients-you-must-have-in-your-pantry",
+  "https://www.foodswinesfromspain.com/en/food/articles/2026/September/spotlight-on-paella-ingredients",
+  "https://www.whats4eats.com/?p=717",
+  "https://www.food.com/ideas/spanish-food-recipes-at-home-7122",
+  "https://www.spanish-fiestas.com/recipes/",
+  "https://en.wikipedia.org/wiki/Croquette",
+  "https://en.wikipedia.org/wiki/Olivier_salad"
+ ],
+ "matches": {},
+ "notes": [
+  "Id: churros, croquetas, migas, paella and tortilla_espanola keep their bare ids because Spain is their home; the Mexican and Cuban versions already use churros_mexican and croquetas_cuban.",
+  "Id: flan_spanish and arroz_con_leche_spanish are suffixed because flan and arroz_con_leche are already used by the Mexican list; the dishes are Spanish in origin.",
+  "Id: puchero_spanish is suffixed because puchero is used by the Argentine list; Spain is its home.",
+  "Id: albondigas_en_salsa is separate from Mexican albondigas_soup; ensaladilla_rusa is the Spanish tapa version of Argentine ensalada_rusa.",
+  "Id: pimenton is a new pantry id for Spanish sweet and smoked paprika; the game already has paprika (Turkish list) and the two are not interchangeable in Spanish cooking. chorizo reuses the existing id, which also covers Portuguese chouriço and Mexican chorizo.",
+  "Scope: jamon is kept as a dish (snack) because nearly every list names it as the defining Spanish food, although it is cured and not cooked at home.",
+  "Scope: left out: sangria and horchata (drinks), tarta de Santiago and Basque burnt cheesecake (baked), cochinillo, lechazo and other whole-animal roasts.",
+  "Scope: no Andorran dishes were added.",
+  "Uncertain: tier, rarity and category are judgement calls from how many lists name a dish; regional dishes with only 2 or 3 sources (frito mallorquin, rabo de toro, natillas, torrijas, mejillones en escabeche) are the weakest entries.",
+  "Uncertain: oreja a la plancha (pig ear) and frito mallorquin (lamb offal) are listed as legendary because they are offal dishes named by two or three lists; they are not showpieces.",
+  "Uncertain: several pantry entries (pine nuts, sofrito, piquillo, ñora) rest on a pantry page plus one general food page, so the 'staple' support is thinner than for olive oil, saffron or pimentón.",
+  "Candidate: almejas a la gaditana, pinchos morunos, carrillada, ensalada murciana, zarangollo, tumbet, sopa de ajo, torreznos and arroz a banda each had only one reachable source.",
+  "Candidate: alioli, bay leaf, sobrasada, mojo (Canarian, differs from the Cuban mojo id already in the game) and anchovy had fewer than two pantry sources that treat them as staples.",
+  "Candidate: salmorejo, porra antequeña, cocido montañés and the regional cocidos were not added separately from cocido madrileño."
+ ]
+}

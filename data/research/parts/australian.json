@@ -1,0 +1,528 @@
+{
+ "region": "oceania",
+ "cuisine": "australian",
+ "dishes": [
+  {
+   "id": "chicken_parma",
+   "name": "Chicken parma",
+   "native": "Chicken parmigiana",
+   "roman": null,
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "italian",
+     "dish": null,
+     "note": "Chicken parmigiana is an Italian-American dish known in Australia by the 1950s and now a pub staple.",
+     "src": [
+      17
+     ]
+    },
+    {
+     "type": "descends",
+     "cuisine": "american",
+     "dish": null,
+     "note": "Chicken parmigiana is an Italian-American dish known in Australia by the 1950s and now a pub staple.",
+     "src": [
+      17
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sausage_sizzle",
+   "name": "Sausage sizzle",
+   "native": "Sausage sizzle",
+   "roman": null,
+   "tier": "core",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "vegemite_toast",
+   "name": "Vegemite on toast",
+   "native": "Vegemite on toast",
+   "roman": null,
+   "tier": "core",
+   "category": "snack",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "roast_lamb",
+   "name": "Roast lamb",
+   "native": "Roast lamb",
+   "roman": null,
+   "tier": "core",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    4,
+    7
+   ]
+  },
+  {
+   "id": "grilled_barramundi",
+   "name": "Grilled barramundi",
+   "native": "Barramundi",
+   "roman": null,
+   "tier": "core",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    4,
+    6
+   ]
+  },
+  {
+   "id": "aussie_burger",
+   "name": "Burger with the lot",
+   "native": "Burger with the lot",
+   "roman": null,
+   "tier": "core",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "bbq_prawns",
+   "name": "Barbecued prawns",
+   "native": "Prawns on the barbie",
+   "roman": null,
+   "tier": "core",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "fairy_bread",
+   "name": "Fairy bread",
+   "native": "Fairy bread",
+   "roman": null,
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "kangaroo_steak",
+   "name": "Kangaroo steak",
+   "native": "Kangaroo steak",
+   "roman": null,
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    4,
+    6
+   ]
+  },
+  {
+   "id": "oysters_fresh",
+   "name": "Fresh oysters (Sydney rock, Bluff)",
+   "native": "Oysters",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    4,
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "chiko_roll",
+   "name": "Chiko roll",
+   "native": "Chiko roll",
+   "roman": null,
+   "tier": "extended",
+   "category": "street",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    3,
+    5
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "cantonese",
+     "dish": "cantonese_spring_rolls",
+     "note": "Created by Frank McEncroe in 1951 and inspired by the Chinese spring roll.",
+     "src": [
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "id": "moreton_bay_bugs",
+   "name": "Moreton Bay bugs",
+   "native": "Moreton Bay bugs",
+   "roman": null,
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    4,
+    9
+   ]
+  },
+  {
+   "id": "whitebait_fritter",
+   "name": "Whitebait fritters",
+   "native": "Whitebait fritters",
+   "roman": null,
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    7,
+    8
+   ]
+  },
+  {
+   "id": "hokey_pokey_ice_cream",
+   "name": "Hokey pokey ice cream",
+   "native": "Hokey pokey ice cream",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    7,
+    8
+   ]
+  },
+  {
+   "id": "green_lipped_mussels",
+   "name": "Green-lipped mussels",
+   "native": "Green-lipped mussels",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    7,
+    8
+   ]
+  },
+  {
+   "id": "smashed_avocado_toast",
+   "name": "Smashed avocado on toast",
+   "native": "Smashed avo",
+   "roman": null,
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    6,
+    10
+   ]
+  },
+  {
+   "id": "witchetty_grubs",
+   "name": "Witchetty grubs",
+   "native": "Witchetty grubs",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "crocodile_meat",
+   "name": "Crocodile meat",
+   "native": "Crocodile meat",
+   "roman": null,
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    9
+   ]
+  },
+  {
+   "id": "dim_sim",
+   "name": "Dim sim",
+   "native": "Dim sim",
+   "roman": null,
+   "tier": "core",
+   "category": "dumpling",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    13,
+    14
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "cantonese",
+     "dish": "siu_mai",
+     "note": "Dumpling snack inspired by Cantonese dim sum and siu mai, popularised in the 1940s by Chinese Australian William Chen Wing Young.",
+     "src": [
+      13
+     ]
+    }
+   ]
+  },
+  {
+   "id": "halal_snack_pack",
+   "name": "Halal snack pack",
+   "native": "Halal snack pack",
+   "roman": null,
+   "tier": "core",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    15,
+    16
+   ],
+   "links": [
+    {
+     "type": "fusion",
+     "cuisine": "turkish",
+     "dish": null,
+     "note": "Chips topped with halal doner kebab meat and garlic, chilli and barbecue sauces, from Australian kebab shops.",
+     "src": [
+      19,
+      15
+     ]
+    },
+    {
+     "type": "fusion",
+     "cuisine": "levantine",
+     "dish": null,
+     "note": "Chips topped with halal doner kebab meat and garlic, chilli and barbecue sauces, from Australian kebab shops.",
+     "src": [
+      19,
+      15
+     ]
+    }
+   ]
+  }
+ ],
+ "pantry": [
+  {
+   "id": "vegemite",
+   "name": "Vegemite (yeast extract)",
+   "native": "Vegemite",
+   "type": "paste",
+   "src": [
+    0,
+    2,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "ketchup",
+   "name": "Tomato sauce (ketchup)",
+   "native": "Tomato sauce",
+   "type": "sauce",
+   "src": [
+    0,
+    1,
+    3,
+    10
+   ]
+  },
+  {
+   "id": "macadamia",
+   "name": "Macadamia nut",
+   "native": "Macadamia",
+   "type": "nut",
+   "src": [
+    0,
+    2,
+    3,
+    6
+   ]
+  },
+  {
+   "id": "lemon_myrtle",
+   "name": "Lemon myrtle",
+   "native": "Lemon myrtle",
+   "type": "herb",
+   "src": [
+    2,
+    9,
+    11
+   ]
+  },
+  {
+   "id": "wattleseed",
+   "name": "Wattleseed",
+   "native": "Wattleseed",
+   "type": "spice",
+   "src": [
+    9,
+    11,
+    12
+   ]
+  },
+  {
+   "id": "finger_lime",
+   "name": "Finger lime",
+   "native": "Finger lime",
+   "type": "citrus",
+   "src": [
+    0,
+    2,
+    9,
+    11
+   ]
+  },
+  {
+   "id": "kakadu_plum",
+   "name": "Kakadu plum",
+   "native": "Kakadu plum",
+   "type": "other",
+   "src": [
+    9,
+    11
+   ]
+  },
+  {
+   "id": "bush_tomato",
+   "name": "Bush tomato (kutjera)",
+   "native": "Bush tomato",
+   "type": "spice",
+   "src": [
+    5,
+    11
+   ]
+  },
+  {
+   "id": "golden_syrup",
+   "name": "Golden syrup",
+   "native": "Golden syrup",
+   "type": "sweetener",
+   "src": [
+    0,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "manuka_honey",
+   "name": "Mānuka honey",
+   "native": "Mānuka honey",
+   "type": "sweetener",
+   "src": [
+    8,
+    12
+   ]
+  }
+ ],
+ "sources": [
+  "https://www.contiki.com/six-two/iconic-australian-foods",
+  "https://www.kayak.com/news/traditional-food-and-drink-from-australia",
+  "https://www.bhg.com.au/food/tips-how-to/austalias-top-10-national-dishes-what-is-traditional-aussie-food/",
+  "https://www.remitly.com/blog/lifestyle-culture/top-australian-dishes/",
+  "https://www.tastingtable.com/1920403/australian-dishes-to-try/",
+  "https://www.australiangeographic.com.au/?p=16043",
+  "https://www.australia.com/en-us/things-to-do/food-and-drinks/typical-aussie-foods-to-try.html",
+  "https://www.airnewzealand.com/travel-inspiration-new-zealand-foods",
+  "https://www.remitly.com/blog/en-nz/lifestyle-culture/new-zealand-food-and-cuisine/",
+  "https://www.australia.com/en-us/things-to-do/food-and-drinks/native-australian-ingredients.html",
+  "https://intrepidtravel.com/australia/things-to-eat-in-australia",
+  "https://www.sbs.com.au/food/article/key-ingredients-native-australian/v6lyg0jr8",
+  "https://en.wikipedia.org/wiki/Australian_cuisine",
+  "https://en.wikipedia.org/wiki/Dim_sim",
+  "https://www.sbs.com.au/food/article/2019/03/01/six-decades-south-melbourne-market-dim-sims",
+  "https://www.sbs.com.au/food/article/unpacking-the-halal-snack-pack/stedyxkcy",
+  "https://www.gourmettraveller.com.au/explainers/halal-snack-pack-explainer-2303/",
+  "https://en.wikipedia.org/wiki/Chicken_parmigiana",
+  "https://en.wikipedia.org/wiki/Chiko_Roll",
+  "https://en.wikipedia.org/wiki/Halal_snack_pack"
+ ],
+ "matches": {},
+ "notes": [
+  "Uncertain: oysters_fresh and green_lipped_mussels are seafood served simply, so they are really ingredients with a serving style; they pass the two-source test as typical dishes but a reviewer may prefer to cut them.",
+  "Uncertain: hangi is left out because it is an earth-oven feast; whitebait fritters stay (legendary because of the short West Coast season).",
+  "Scope: left out as baked goods or pastry: meat pie, pavlova (baked meringue), lamington, Anzac biscuits, damper, vanilla slice, Tim Tams, caramel slice, scones, neenish tart, sausage rolls. Flat white, Milo and other drinks left out. Chiko roll is kept because it is deep-fried, not baked.",
+  "Scope: fish and chips is strongly sourced for Australia and New Zealand but belongs to british_irish, so it is not repeated here.",
+  "Scope: New Zealand dishes are included where sources treat them as part of this cuisine: whitebait fritters, hokey pokey ice cream, green-lipped mussels and Bluff oysters.",
+  "Id: oysters_fresh, green_lipped_mussels, aussie_burger and bbq_prawns are new ids; ketchup, vegemite, macadamia, lemon_myrtle, wattleseed, finger_lime and golden_syrup are shared ingredient ids.",
+  "Uncertain: aussie_burger regex counts mentions of beetroot on burgers and the burger with the lot; sources describe the same Australian burger style.",
+  "Candidate: saltbush (one readable source), mountain pepper, quandong, riberry, warrigal greens, cheese rolls, pumpkin soup, smashed avocado on toast, witchetty grubs, crocodile, paua fritters, spaghetti bolognese and kiwi lolly cake each had one readable source or only a passing mention.",
+  "Candidate: chicken salt and pickled beetroot are Australian flavor staples with a single usable source each.",
+  "Uncertain: witchetty grubs and crocodile meat are bush foods that three and two sources list as typical Australian foods, but they are ingredients more than composed dishes; reviewers may cut them.",
+  "Candidate: cheese rolls, pāua fritters, Kaikōura crayfish, lolly cake, pie floater, bacon and egg roll, pumpkin soup, spaghetti bolognese and yiros each have only one opened source so far (research ran out of web search budget).",
+  "Scope: damper, meat pie, sausage rolls, Anzac biscuits, pavlova and lamingtons remain excluded as baked goods.",
+  "Scope: dim_sim added in the 2026-12-15 links review (fusion or descended dish).",
+  "Scope: halal_snack_pack added in the 2026-12-15 links review (fusion or descended dish)."
+ ]
+}

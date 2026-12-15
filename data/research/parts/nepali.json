@@ -1,0 +1,598 @@
+{
+ "region": "south_asia",
+ "cuisine": "nepali",
+ "dishes": [
+  {
+   "id": "dal_bhat",
+   "name": "Dal bhat",
+   "native": "दाल भात",
+   "roman": "dal bhat",
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "momo_nepali",
+   "name": "Momo",
+   "native": "म:म:",
+   "roman": "mo:mo",
+   "tier": "core",
+   "category": "dumpling",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "tibetan",
+     "dish": "momo",
+     "note": "Momo is a Tibetan dumpling that has become one of the most popular foods in Nepal.",
+     "src": [
+      6
+     ]
+    },
+    {
+     "type": "version",
+     "cuisine": "tibetan",
+     "dish": "momo",
+     "note": "Nepali momo come with tomato achar and different fillings.",
+     "src": []
+    }
+   ]
+  },
+  {
+   "id": "sel_roti",
+   "name": "Sel roti",
+   "native": "सेल रोटी",
+   "roman": "sel roti",
+   "tier": "core",
+   "category": "bread",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "gundruk_ko_jhol",
+   "name": "Gundruk ko jhol",
+   "native": "गुन्द्रुकको झोल",
+   "roman": "gundruk ko jhol",
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    3,
+    5
+   ]
+  },
+  {
+   "id": "dhido",
+   "name": "Dhido",
+   "native": "ढिँडो",
+   "roman": "dhindo",
+   "tier": "core",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    3,
+    5
+   ]
+  },
+  {
+   "id": "chatamari",
+   "name": "Chatamari",
+   "native": "चतामरी",
+   "roman": "chatamari",
+   "tier": "core",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    3,
+    5
+   ]
+  },
+  {
+   "id": "yomari",
+   "name": "Yomari",
+   "native": "योमरी",
+   "roman": "yomari",
+   "tier": "core",
+   "category": "dessert",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    5
+   ]
+  },
+  {
+   "id": "bara",
+   "name": "Bara (wo)",
+   "native": "बारा",
+   "roman": "bārā",
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    3,
+    5
+   ]
+  },
+  {
+   "id": "sekuwa",
+   "name": "Sekuwa",
+   "native": "सेकुवा",
+   "roman": "sekuwa",
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "choila",
+   "name": "Choila",
+   "native": "चोइला",
+   "roman": "choilā",
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    5
+   ]
+  },
+  {
+   "id": "sukuti",
+   "name": "Sukuti",
+   "native": "सुकुटी",
+   "roman": "sukuṭī",
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    4,
+    6
+   ]
+  },
+  {
+   "id": "aloo_tama",
+   "name": "Aloo tama",
+   "native": "आलु तामा",
+   "roman": "ālu tāmā",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "samay_baji",
+   "name": "Samay baji",
+   "native": "समय बजि",
+   "roman": "samay baji",
+   "tier": "extended",
+   "category": "other",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "juju_dhau",
+   "name": "Juju dhau",
+   "native": "जुजु धौ",
+   "roman": "juju dhau",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    5
+   ]
+  },
+  {
+   "id": "thakali_set",
+   "name": "Thakali khana set",
+   "native": "थकाली खाना",
+   "roman": "thakālī khānā",
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    6
+   ]
+  },
+  {
+   "id": "gorkhali_lamb",
+   "name": "Gorkhali lamb",
+   "native": "गोर्खाली मासु",
+   "roman": "gorkhālī māsu",
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "ema_datshi",
+   "name": "Ema datshi",
+   "native": "ཨེ་མ་དར་ཚིལ་",
+   "roman": "ema datshi",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    7,
+    8
+   ]
+  },
+  {
+   "id": "phaksha_paa",
+   "name": "Phaksha paa",
+   "native": "ཕག་ཤ་པ་",
+   "roman": "phag sha pa",
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    7,
+    8
+   ]
+  },
+  {
+   "id": "jasha_maru",
+   "name": "Jasha maru",
+   "native": "བྱ་ཤ་མ་རུ་",
+   "roman": "bja sha ma ru",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    7,
+    8
+   ]
+  }
+ ],
+ "pantry": [
+  {
+   "id": "jimbu",
+   "name": "Jimbu (Himalayan allium herb)",
+   "native": "जिम्बु",
+   "type": "herb",
+   "src": [
+    0,
+    1,
+    6
+   ]
+  },
+  {
+   "id": "timur",
+   "name": "Timur (Nepali pepper)",
+   "native": "टिमुर",
+   "type": "spice",
+   "src": [
+    0,
+    6
+   ]
+  },
+  {
+   "id": "asafoetida",
+   "name": "Asafoetida",
+   "native": "हिङ",
+   "type": "spice",
+   "src": [
+    0,
+    1,
+    3,
+    9
+   ]
+  },
+  {
+   "id": "fenugreek_seed",
+   "name": "Fenugreek seed",
+   "native": "मेथी",
+   "type": "spice",
+   "src": [
+    0,
+    3,
+    9
+   ]
+  },
+  {
+   "id": "cumin",
+   "name": "Cumin",
+   "native": "जीरा",
+   "type": "spice",
+   "src": [
+    1,
+    3,
+    4,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "turmeric",
+   "name": "Turmeric",
+   "native": "बेसार",
+   "type": "spice",
+   "src": [
+    1,
+    3,
+    4,
+    9
+   ]
+  },
+  {
+   "id": "coriander_seed",
+   "name": "Coriander seed",
+   "native": "धनियाँ",
+   "type": "spice",
+   "src": [
+    4,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "cardamom",
+   "name": "Cardamom",
+   "native": "सुकुमेल",
+   "type": "spice",
+   "src": [
+    1,
+    3,
+    4,
+    10
+   ]
+  },
+  {
+   "id": "clove",
+   "name": "Clove",
+   "native": "ल्वाङ",
+   "type": "spice",
+   "src": [
+    3,
+    4,
+    10
+   ]
+  },
+  {
+   "id": "garam_masala",
+   "name": "Garam masala",
+   "native": "गरम मसला",
+   "type": "spice",
+   "src": [
+    1,
+    10
+   ]
+  },
+  {
+   "id": "fresh_chili",
+   "name": "Green chili",
+   "native": "खुर्सानी",
+   "type": "spice",
+   "src": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": "ginger",
+   "name": "Ginger",
+   "native": "अदुवा",
+   "type": "aromatic",
+   "src": [
+    1,
+    3,
+    4,
+    9
+   ]
+  },
+  {
+   "id": "cilantro",
+   "name": "Cilantro",
+   "native": "हरियो धनियाँ",
+   "type": "herb",
+   "src": [
+    0,
+    1,
+    10
+   ]
+  },
+  {
+   "id": "lemon",
+   "name": "Lemon",
+   "native": "कागती",
+   "type": "citrus",
+   "src": [
+    0,
+    1,
+    10
+   ]
+  },
+  {
+   "id": "ghee",
+   "name": "Ghee",
+   "native": "घ्यू",
+   "type": "fat",
+   "src": [
+    1,
+    3,
+    4,
+    6
+   ]
+  },
+  {
+   "id": "mustard_oil",
+   "name": "Mustard oil",
+   "native": "तोरीको तेल",
+   "type": "fat",
+   "src": [
+    3,
+    6
+   ]
+  },
+  {
+   "id": "yogurt",
+   "name": "Yogurt",
+   "native": "दही",
+   "type": "dairy",
+   "src": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "achaar",
+   "name": "Achar (spiced pickle)",
+   "native": "अचार",
+   "type": "pickle",
+   "src": [
+    0,
+    2,
+    3,
+    6
+   ]
+  },
+  {
+   "id": "gundruk",
+   "name": "Gundruk (fermented leafy greens)",
+   "native": "गुन्द्रुक",
+   "type": "pickle",
+   "src": [
+    0,
+    1,
+    3,
+    5
+   ]
+  },
+  {
+   "id": "bamboo_shoot",
+   "name": "Fermented bamboo shoot (tama)",
+   "native": "तामा",
+   "type": "pickle",
+   "src": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "lapsi",
+   "name": "Lapsi (Nepali hog plum)",
+   "native": "लप्सी",
+   "type": "other",
+   "src": [
+    0,
+    6
+   ]
+  },
+  {
+   "id": "sesame_seed",
+   "name": "Sesame seed",
+   "native": "तिल",
+   "type": "nut",
+   "src": [
+    1,
+    6
+   ]
+  },
+  {
+   "id": "datshi",
+   "name": "Datshi (Bhutanese farm cheese)",
+   "native": "དར་ཚིལ་",
+   "type": "cheese",
+   "src": [
+    7,
+    8
+   ]
+  }
+ ],
+ "sources": [
+  "https://ntb.gov.np/things-to-do/food-&-culinary",
+  "https://www.tastingtable.com/1987551/nepali-dishes-try-once/",
+  "https://english.onlinekhabar.com/local-foods-in-nepal.html",
+  "https://www.remitly.com/blog/en-au/food/national-dish-of-nepal",
+  "https://www.momondo.com.au/discover/nepalese-food-must-try",
+  "https://traveltriangle.com/blog/nepalese-food",
+  "https://en.wikipedia.org/wiki/Nepalese_cuisine",
+  "https://bhutan.travel/journal/editorial/the-diverse-and-delicious-food-of-bhutan",
+  "https://en.wikipedia.org/wiki/Bhutanese_cuisine",
+  "https://theannapurnaexpress.com/story/47727",
+  "https://www.196flavors.com/nepal-dal-bhat/",
+  "https://en.wikipedia.org/wiki/Thukpa"
+ ],
+ "matches": {},
+ "notes": [
+  "Id: Momo has its home under Tibetan, so the Nepali entry is momo_nepali. Thukpa is also Tibetan, so it is thukpa_nepali.",
+  "Scope: Bhutan is in this territory. Three Bhutanese dishes (ema datshi, phaksha paa, jasha maru) and datshi cheese are included, each supported by bhutan.travel and Wikipedia's Bhutanese cuisine page. Sikkim adds no separate entry.",
+  "Scope: Drinks are left out: tongba, chhyang and aila (alcohol) and suja (butter tea). Samosa, aloo gobi, pulao and plain roti appear in some Nepal lists but are shared with North Indian.",
+  "Uncertain: Bara is the lentil patty known as wo in Newari and bara elsewhere. Wikipedia and Remitly give it as a Newari snack.",
+  "Uncertain: Dhido is filed under category other because no listed category fits a stiff porridge of buckwheat, millet or maize.",
+  "Uncertain: The Dzongkha native spellings for phaksha paa and jasha maru are from memory of standard spelling and were not shown in the sources, so they should be checked by a native reader.",
+  "Candidate: Newa khaja set, dhungre roti, kinema, chow mein, puri tarkari, suji halwa, chukauni and lapsi candy each had only one source I could read.",
+  "Uncertain: Sekuwa rests on the tourism board and Momondo only.",
+  "Scope: the pantry has no staple starches or pulses (rice, buckwheat, millet, masoor dal, rice flour) by the flavor-only rule."
+ ]
+}

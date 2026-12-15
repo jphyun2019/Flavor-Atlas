@@ -1,0 +1,1098 @@
+{
+ "region": "south_asia",
+ "cuisine": "bengali",
+ "dishes": [
+  {
+   "id": "shorshe_ilish",
+   "name": "Shorshe ilish",
+   "native": "সর্ষে ইলিশ",
+   "roman": "shorshe ilish",
+   "tier": "core",
+   "category": "braise",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    7,
+    8
+   ],
+   "aliases": [
+    "Ilish bhapa",
+    "Shorshe ilish bhapa",
+    "Bhapa ilish"
+   ]
+  },
+  {
+   "id": "machher_jhol",
+   "name": "Machher jhol",
+   "native": "মাছের ঝোল",
+   "roman": "machher jhol",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    5,
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "id": "kosha_mangsho",
+   "name": "Kosha mangsho",
+   "native": "কষা মাংস",
+   "roman": "kosha mangsho",
+   "tier": "core",
+   "category": "braise",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    3,
+    5,
+    7,
+    8,
+    10
+   ]
+  },
+  {
+   "id": "rosogolla",
+   "name": "Rosogolla",
+   "native": "রসগোল্লা",
+   "roman": "rosogolla",
+   "tier": "core",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    3,
+    5,
+    6,
+    7,
+    8,
+    10
+   ]
+  },
+  {
+   "id": "phuchka",
+   "name": "Phuchka",
+   "native": "ফুচকা",
+   "roman": "phuchka",
+   "tier": "core",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    4,
+    5
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "north_indian",
+     "dish": "pani_puri",
+     "note": "Kolkata form of pani puri with a tamarind water and mashed potato filling.",
+     "src": []
+    }
+   ]
+  },
+  {
+   "id": "mishti_doi",
+   "name": "Mishti doi",
+   "native": "মিষ্টি দই",
+   "roman": "mishti doi",
+   "tier": "core",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    4,
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "shukto",
+   "name": "Shukto",
+   "native": "শুক্তো",
+   "roman": "shukto",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    7,
+    8,
+    10
+   ]
+  },
+  {
+   "id": "luchi",
+   "name": "Luchi",
+   "native": "লুচি",
+   "roman": "luchi",
+   "tier": "core",
+   "category": "bread",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    7,
+    8,
+    9,
+    10
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "north_indian",
+     "dish": "puri",
+     "note": "Bengali luchi is made with refined flour and is a version of puri.",
+     "src": []
+    }
+   ]
+  },
+  {
+   "id": "alur_dom",
+   "name": "Alur dom",
+   "native": "আলুর দম",
+   "roman": "alur dom",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "khichuri",
+   "name": "Khichuri",
+   "native": "খিচুড়ি",
+   "roman": "khichuri",
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    4,
+    7
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "north_indian",
+     "dish": "khichdi",
+     "note": "Bengali festive khichuri of rice and dal cooked with ghee and spices, a version of khichdi.",
+     "src": []
+    }
+   ]
+  },
+  {
+   "id": "sandesh",
+   "name": "Sandesh",
+   "native": "সন্দেশ",
+   "roman": "sandesh",
+   "tier": "core",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    5,
+    6,
+    7,
+    8,
+    10
+   ]
+  },
+  {
+   "id": "kathi_roll",
+   "name": "Kathi roll",
+   "native": "কাঠি রোল",
+   "roman": "kathi roll",
+   "tier": "core",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "id": "chingri_malai_curry",
+   "name": "Chingri malai curry",
+   "native": "চিংড়ি মালাইকারি",
+   "roman": "chingri malaikari",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "aloo_posto",
+   "name": "Aloo posto",
+   "native": "আলু পোস্ত",
+   "roman": "alu posto",
+   "tier": "core",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "jhal_muri",
+   "name": "Jhal muri",
+   "native": "ঝালমুড়ি",
+   "roman": "jhalmuri",
+   "tier": "core",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "id": "kacchi_biryani",
+   "name": "Kacchi biryani",
+   "native": "কাচ্চি বিরিয়ানি",
+   "roman": "kacchi biriyani",
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "beguni",
+   "name": "Beguni",
+   "native": "বেগুনি",
+   "roman": "beguni",
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    7
+   ]
+  },
+  {
+   "id": "payesh",
+   "name": "Payesh",
+   "native": "পায়েস",
+   "roman": "payesh",
+   "tier": "core",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    8
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "north_indian",
+     "dish": "kheer",
+     "note": "Bengali rice pudding with gobindobhog rice and date palm jaggery.",
+     "src": []
+    }
+   ]
+  },
+  {
+   "id": "bhorta",
+   "name": "Bhorta",
+   "native": "ভর্তা",
+   "roman": "bhorta",
+   "tier": "core",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    4
+   ]
+  },
+  {
+   "id": "kolkata_biryani",
+   "name": "Kolkata biryani",
+   "native": "কলকাতা বিরিয়ানি",
+   "roman": "kolkata biriyani",
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    5,
+    6
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "north_indian",
+     "dish": "biryani",
+     "note": "Created in the kitchen of Nawab Wajid Ali Shah in exile in Calcutta (1856) as a cheaper, lighter version of Lucknow biryani, with potato added.",
+     "src": [
+      16
+     ]
+    }
+   ]
+  },
+  {
+   "id": "begun_bhaja",
+   "name": "Begun bhaja",
+   "native": "বেগুন ভাজা",
+   "roman": "begun bhaja",
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    8,
+    9
+   ]
+  },
+  {
+   "id": "singara",
+   "name": "Singara",
+   "native": "সিঙাড়া",
+   "roman": "singara",
+   "tier": "extended",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    8
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "north_indian",
+     "dish": "samosa",
+     "note": "Bengali singara is the local form of the samosa.",
+     "src": [
+      21
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bengali_chop",
+   "name": "Chop (telebhaja)",
+   "native": "চপ",
+   "roman": "chôp",
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    5
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "british_irish",
+     "dish": null,
+     "note": "Cutlets and chops in Kolkata cabins came with the British Raj and were localised with fish, prawn and kasundi.",
+     "src": [
+      13,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ghugni",
+   "name": "Ghugni",
+   "native": "ঘুগনি",
+   "roman": "ghugni",
+   "tier": "extended",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    5,
+    7
+   ]
+  },
+  {
+   "id": "cholar_dal",
+   "name": "Cholar dal",
+   "native": "ছোলার ডাল",
+   "roman": "cholar dal",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    8,
+    9
+   ]
+  },
+  {
+   "id": "pitha",
+   "name": "Pitha",
+   "native": "পিঠা",
+   "roman": "pitha",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    3,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "chomchom",
+   "name": "Chomchom",
+   "native": "চমচম",
+   "roman": "chomchom",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "pantua",
+   "name": "Pantua",
+   "native": "পান্তুয়া",
+   "roman": "pantua",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    7,
+    8
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "north_indian",
+     "dish": "gulab_jamun",
+     "note": "Bengali fried and syrup-soaked chhena sweet, close relative of gulab jamun made from khoya.",
+     "src": []
+    }
+   ]
+  },
+  {
+   "id": "rasmalai",
+   "name": "Rasmalai",
+   "native": "রসমালাই",
+   "roman": "rasmalai",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    4,
+    6
+   ]
+  },
+  {
+   "id": "langcha",
+   "name": "Langcha",
+   "native": "ল্যাংচা",
+   "roman": "langcha",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "bhetki_paturi",
+   "name": "Bhetki paturi",
+   "native": "ভেটকি পাতুরি",
+   "roman": "bhetki paturi",
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    6,
+    8,
+    9
+   ]
+  },
+  {
+   "id": "mochar_ghonto",
+   "name": "Mochar ghonto",
+   "native": "মোচার ঘণ্ট",
+   "roman": "mochar ghonto",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    8,
+    9
+   ]
+  },
+  {
+   "id": "lau_chingri",
+   "name": "Lau chingri",
+   "native": "লাউ চিংড়ি",
+   "roman": "lau chingri",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    10
+   ]
+  },
+  {
+   "id": "fish_fry",
+   "name": "Fish fry (Kolkata style)",
+   "native": "ফিশ ফ্রাই",
+   "roman": "fish fry",
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    6
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "british_irish",
+     "dish": null,
+     "note": "Kolkata fish fry was made for British officials in Calcutta and is said to derive from British fish and chips.",
+     "src": [
+      20,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dimer_devil",
+   "name": "Dimer devil",
+   "native": "ডিমের ডেভিল",
+   "roman": "dimer devil",
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    6
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "british_irish",
+     "dish": null,
+     "note": "Inspired by British devilled eggs; the batter-fried boiled egg with a potato or keema coat was made in colonial India.",
+     "src": [
+      18,
+      19
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tehari",
+   "name": "Tehari",
+   "native": "তেহারি",
+   "roman": "tehari",
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "morog_polao",
+   "name": "Morog polao",
+   "native": "মোরগ পোলাও",
+   "roman": "morog polao",
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "haleem_bengali",
+   "name": "Haleem (Bangladeshi)",
+   "native": "হালিম",
+   "roman": "halim",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    4
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "arabian",
+     "dish": "harees",
+     "note": "Haleem evolved from the Arab dish harees; the Dhaka version is a local form.",
+     "src": [
+      17
+     ]
+    },
+    {
+     "type": "version",
+     "cuisine": "pakistani",
+     "dish": "haleem",
+     "note": "Hyderabadi haleem is a distinct GI-tagged style; Bengali and Pakistani versions differ.",
+     "src": []
+    },
+    {
+     "type": "version",
+     "cuisine": "south_indian",
+     "dish": "haleem_hyderabadi",
+     "note": "Hyderabadi haleem is a distinct GI-tagged style; Bengali and Pakistani versions differ.",
+     "src": []
+    }
+   ]
+  },
+  {
+   "id": "akhni",
+   "name": "Akhni",
+   "native": "আখনি",
+   "roman": "akhni",
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    7
+   ]
+  },
+  {
+   "id": "patishapta",
+   "name": "Patishapta",
+   "native": "পাটিসাপটা",
+   "roman": "patishapta",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": "daab_chingri",
+   "name": "Daab chingri",
+   "native": "ডাব চিংড়ি",
+   "roman": "daab chingri",
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    7,
+    8
+   ]
+  },
+  {
+   "id": "muri_ghonto",
+   "name": "Muri ghonto",
+   "native": "মুড়িঘণ্ট",
+   "roman": "muri ghonto",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    1,
+    8,
+    10
+   ]
+  },
+  {
+   "id": "moong_dal_macher_matha",
+   "name": "Moong dal with fish head",
+   "native": "মাছের মাথা দিয়ে মুগ ডাল",
+   "roman": "maachher matha diye moong dal",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    8,
+    10
+   ]
+  },
+  {
+   "id": "fish_kabiraji",
+   "name": "Fish kabiraji",
+   "native": "ফিশ কবিরাজি",
+   "roman": "phish kobiraji",
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    13,
+    14,
+    15
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "british_irish",
+     "dish": null,
+     "note": "A cutlet from the British Raj in Calcutta (name from 'coverage'), crumbed European cutlets turned Bengali with fish and an egg lace coating.",
+     "src": [
+      13,
+      14
+     ]
+    }
+   ]
+  }
+ ],
+ "pantry": [
+  {
+   "id": "mustard_oil",
+   "name": "Mustard oil",
+   "native": "সরিষার তেল",
+   "type": "fat",
+   "src": [
+    1,
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "id": "mustard_seed",
+   "name": "Mustard seed and paste (shorshe)",
+   "native": "সর্ষে",
+   "type": "spice",
+   "src": [
+    3,
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "id": "panch_phoron",
+   "name": "Panch phoron (five-spice mix)",
+   "native": "পাঁচফোড়ন",
+   "type": "spice",
+   "src": [
+    8,
+    9,
+    11,
+    12
+   ]
+  },
+  {
+   "id": "nigella_seed",
+   "name": "Nigella seed (kalonji)",
+   "native": "কালোজিরা",
+   "type": "spice",
+   "src": [
+    11,
+    12
+   ]
+  },
+  {
+   "id": "fennel_seed",
+   "name": "Fennel seed",
+   "native": "মৌরি",
+   "type": "spice",
+   "src": [
+    8,
+    11,
+    12
+   ]
+  },
+  {
+   "id": "fenugreek_seed",
+   "name": "Fenugreek seed",
+   "native": "মেথি",
+   "type": "spice",
+   "src": [
+    8,
+    11,
+    12
+   ]
+  },
+  {
+   "id": "radhuni",
+   "name": "Radhuni (wild celery seed)",
+   "native": "রাধুনি",
+   "type": "spice",
+   "src": [
+    0,
+    8,
+    11
+   ]
+  },
+  {
+   "id": "poppy_seed",
+   "name": "Poppy seed (posto)",
+   "native": "পোস্ত",
+   "type": "nut",
+   "src": [
+    3,
+    8,
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "id": "garam_masala",
+   "name": "Garam masala (gorom moshla)",
+   "native": "গরম মসলা",
+   "type": "spice",
+   "src": [
+    1,
+    2,
+    7
+   ]
+  },
+  {
+   "id": "cumin",
+   "name": "Cumin",
+   "native": "জিরে",
+   "type": "spice",
+   "src": [
+    7,
+    8,
+    11
+   ]
+  },
+  {
+   "id": "cardamom",
+   "name": "Cardamom",
+   "native": "এলাচ",
+   "type": "spice",
+   "src": [
+    0,
+    7
+   ]
+  },
+  {
+   "id": "bay_leaf",
+   "name": "Bay leaf (tej pata)",
+   "native": "তেজপাতা",
+   "type": "herb",
+   "src": [
+    7,
+    8
+   ]
+  },
+  {
+   "id": "fresh_chili",
+   "name": "Green chili",
+   "native": "কাঁচা লঙ্কা",
+   "type": "spice",
+   "src": [
+    1,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "ginger",
+   "name": "Ginger",
+   "native": "আদা",
+   "type": "aromatic",
+   "src": [
+    3,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "tamarind",
+   "name": "Tamarind",
+   "native": "তেঁতুল",
+   "type": "paste",
+   "src": [
+    3,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "coconut_milk",
+   "name": "Coconut milk",
+   "native": "নারকেলের দুধ",
+   "type": "fat",
+   "src": [
+    3,
+    7,
+    9
+   ]
+  },
+  {
+   "id": "nolen_gur",
+   "name": "Date palm jaggery (nolen gur)",
+   "native": "নলেন গুড়",
+   "type": "sweetener",
+   "src": [
+    0,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "ghee",
+   "name": "Ghee",
+   "native": "ঘি",
+   "type": "fat",
+   "src": [
+    0,
+    1,
+    2,
+    7
+   ]
+  },
+  {
+   "id": "yogurt",
+   "name": "Yogurt (doi)",
+   "native": "দই",
+   "type": "dairy",
+   "src": [
+    0,
+    4,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "chhena",
+   "name": "Chhena (fresh curd cheese)",
+   "native": "ছানা",
+   "type": "cheese",
+   "src": [
+    0,
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "id": "dried_fish",
+   "name": "Dried fish (shutki)",
+   "native": "শুঁটকি",
+   "type": "other",
+   "src": [
+    0,
+    1,
+    11
+   ]
+  }
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Bengali_cuisine",
+  "https://www.thedailystar.net/node/1325551",
+  "https://gulfnews.com/food/culinary-layers-the-many-stages-of-a-bengali-meal-1.1620203117748",
+  "https://www.thebetterindia.com/171655/kolkata-food-must-try-dishes-india/",
+  "https://nijhoom.com/top-bangladeshi-food/",
+  "https://www.localsamosa.com/2020/03/05/taste-of-bengal-top-12-dishes-to-try-when-in-kolkata",
+  "https://www.incredibleindia.gov.in/en/west-bengal/kolkata/food-guide-a-culinary-journey-through-kolkata-s-best-restaurantsby",
+  "https://www.fifteen.net/dishes/bengali",
+  "https://www.culturalindia.net/indian-food/bengali-cuisine.html",
+  "https://ling-app.com/blog/bengali-food/",
+  "https://www.scrolldroll.com/?p=36532",
+  "https://www.bongeats.com/recipe/panch-phoron",
+  "https://thefinancialexpress.com.bd/food/the-magic-of-five-the-journey-of-paanchphoron",
+  "https://www.slurrp.com/article/uncovering-the-history-of-kolkatas-kobiraji-cutlet-1643792795751",
+  "https://curlytales.com/from-coverage-to-kobiraji-chef-ranveer-brar-revealed-the-surprising-origins-of-kolkatas-iconic-cutlet",
+  "https://www.eazydiner.com/food-trends/top-5-anglo-indian-dishes-in-kolkata-and-the-best-restaurants-to-savor-them_1",
+  "https://en.wikipedia.org/wiki/Kolkata_biryani",
+  "https://en.wikipedia.org/wiki/Haleem",
+  "https://www.differenttruths.com/how-the-sahibs-influenced-bengali-cuisine/",
+  "https://dailyo.in/lifestyle/durga-pujo-bengali-cuisine-dimer-devil-colonialism-lord-clive-battle-of-plassey-raja-harinath-of-cossimbazar-keema-chop-vijaya-dashami-6939",
+  "https://www.slurrp.com/article/kolkata-fish-fry-the-iconic-snack-with-british-link-heres-the-backstory-1674118513623",
+  "https://en.wikipedia.org/wiki/Samosa"
+ ],
+ "matches": {},
+ "notes": [
+  "Scope: Bengali covers West Bengal and Bangladesh. Odisha and Northeast states are in the territory, but no Odia, Assamese or Naga dishes are listed because none had two sources yet.",
+  "Id: phuchka is the Kolkata form of pani puri (North Indian pani_puri). singara overlaps with North Indian samosa, and khichuri with khichdi. Each keeps a separate Bengali id because Bengali sources treat them as local dishes.",
+  "Id: haleem_bengali is the Dhaka version, since the bare id haleem belongs to Pakistani. rasmalai is claimed by Bengali sources; Pakistani sources also name it but it is not listed there.",
+  "Uncertain: Rosogolla's origin is disputed between West Bengal and Odisha. It is placed here because the Bengali sources claim it most.",
+  "Scope: borhani (a thin spiced yogurt drink) is left out as a thin drink. Rasmalai and mishti doi are kept as desserts.",
+  "Uncertain: Kacchi biryani rests on only Wikipedia and Nijhoom. Kolkata biryani rests on Local Samosa and Incredible India.",
+  "Uncertain: Several deep cuts (daab chingri, muri ghonto, moong dal with fish head, lau chingri, mochar ghonto) are backed mostly by Cultural India's long list plus one other source. Daab chingri is served in a coconut shell and may be hard to make at home.",
+  "Uncertain: Nigella, fennel, fenugreek and radhuni entries rest on panch phoron pages and Cultural India, which name them as parts of the blend or of the Bengali spice set.",
+  "Candidate: Kasundi, posto bata, chotpoti, mughlai paratha, rezala, panta bhat, shutki bhuna, dhokar dalna, kanchkolar kofta, chhanar dalna, sitabhog, mihidana and doi chira were each named by only one source I could read.",
+  "Scope: Cutlets and fish kabiraji are left out as overlapping with fish fry and chop.",
+  "Scope: fish_kabiraji added in the 2026-12-15 links review (fusion or descended dish)."
+ ]
+}

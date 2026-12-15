@@ -1,0 +1,218 @@
+{
+ "region": "americas",
+ "cuisine": "inuit",
+ "dishes": [
+  {
+   "id": "suaasat",
+   "name": "Suaasat",
+   "native": "Suaasat",
+   "roman": null,
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    4,
+    5,
+    7
+   ]
+  },
+  {
+   "id": "muktuk",
+   "name": "Muktuk (maktaaq, mattak)",
+   "native": "ᒪᒃᑖᖅ / mattak",
+   "roman": "maktaaq / mattak",
+   "tier": "core",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    3,
+    4,
+    5
+   ],
+   "aliases": [
+    "maktaaq",
+    "mattak"
+   ]
+  },
+  {
+   "id": "akutaq",
+   "name": "Akutaq",
+   "native": "ᐊᑯᑕᖅ",
+   "roman": "akutaq",
+   "tier": "core",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    8
+   ]
+  },
+  {
+   "id": "bannock",
+   "name": "Inuit bannock",
+   "native": "Inuit bannock",
+   "roman": null,
+   "tier": "core",
+   "category": "bread",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2
+   ],
+   "shared": true
+  },
+  {
+   "id": "reindeer_steak",
+   "name": "Greenlandic reindeer steak",
+   "native": "Greenlandic reindeer steak",
+   "roman": null,
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    4,
+    6
+   ]
+  },
+  {
+   "id": "dried_arctic_char",
+   "name": "Dried Arctic char (pitsi)",
+   "native": "Dried Arctic char (pitsi)",
+   "roman": null,
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": "muskox_tartare",
+   "name": "Muskox tartare",
+   "native": "Muskox tartare",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    7
+   ]
+  },
+  {
+   "id": "dried_meat_strips",
+   "name": "Dried meat strips",
+   "native": "Dried meat strips",
+   "roman": null,
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "quaq",
+   "name": "Quaq (frozen raw meat or fish)",
+   "native": "Quaq",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": "roast_ptarmigan",
+   "name": "Roast ptarmigan",
+   "native": "Roast ptarmigan",
+   "roman": null,
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    5,
+    6
+   ]
+  }
+ ],
+ "pantry": [
+  {
+   "id": "seal_fat",
+   "name": "Seal fat",
+   "native": "Seal fat",
+   "type": "fat",
+   "src": [
+    3,
+    6
+   ]
+  },
+  {
+   "id": "bay_leaf",
+   "name": "Bay leaf",
+   "native": "Bay leaf",
+   "type": "herb",
+   "src": [
+    7,
+    9
+   ]
+  },
+  {
+   "id": "black_pepper",
+   "name": "Black pepper",
+   "native": "Black pepper",
+   "type": "spice",
+   "src": [
+    7,
+    9
+   ]
+  },
+  {
+   "id": "angelica",
+   "name": "Wild angelica",
+   "native": "Wild angelica",
+   "type": "herb",
+   "src": [
+    4,
+    9
+   ]
+  }
+ ],
+ "sources": [
+  "https://www.thecanadianencyclopedia.ca/en/article/country-food-inuit-food-in-canada",
+  "https://www.remitly.com/blog/food/inuit-cuisine",
+  "https://irc.inuvialuit.com/about-irc/culture/food/",
+  "https://destinationnunavut.ca/discover/what-country-food-nunavut",
+  "https://visitgreenland.com/activities/greenlandic-gastronomy-a-taste-of-greenland/",
+  "https://expeditions.com/expedition-stories/stories/a-world-of-flavor-7-traditional-foods-of-greenland",
+  "https://www.thetakeout.com/2103455/unique-food-in-greenland/",
+  "https://www.celebritycruises.com/blog/greenland-food",
+  "https://en.wikipedia.org/wiki/Inuit_cuisine",
+  "https://en.wikipedia.org/wiki/Greenlandic_cuisine"
+ ],
+ "matches": {},
+ "notes": [
+  "Scope: territory covers Greenland and Canadian Inuit regions, so Greenlandic dishes (suaasat, mattak, reindeer, ptarmigan) are included with Canadian Inuit country food. Raw, frozen and fermented traditions are covered only where a dish is named, because home cooking is limited.",
+  "Scope: left out as outrageous or unsafe to make at home: kiviak (little auks fermented in a sealskin), igunaq (fermented walrus) and aged whole-animal preparations. Polar bear and other protected game are not listed. Candidate: dried capelin (ammassat), Greenlandic lamb and halibut, lumpfish roe, Arctic char grilled or smoked, caribou stew, berry dishes.",
+  "Uncertain: size 1 cuisine with sparse food-writer coverage; the list is short because most sources describe ingredients (seal, caribou, char) rather than named dishes. Remitly is a corporate money-transfer blog and is used for only two entries, each also backed by another publisher.",
+  "Uncertain: native uses Inuktitut syllabics only for maktaaq and akutaq, written from general knowledge and not confirmed by the pages read; all other names are Latin-script Kalaallisut or English.",
+  "Id: bannock_inuit is the Inuit fried bread; the bare id bannock belongs to Canadian. muktuk covers both Canadian muktuk and Greenlandic mattak, which the sources treat as the same food.",
+  "Uncertain: pantry is small because sources name seasonings only for suaasat (bay leaf, black pepper, per Celebrity Cruises and Wikipedia), seal fat as cooking oil and preservative, and angelica as a wild herb."
+ ]
+}

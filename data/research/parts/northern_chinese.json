@@ -1,0 +1,651 @@
+{
+ "region": "east_asia",
+ "cuisine": "northern_chinese",
+ "dishes": [
+  {
+   "id": "peking_duck",
+   "name": "Peking duck",
+   "native": "北京烤鸭",
+   "roman": "Beijing kaoya",
+   "tier": "core",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    8,
+    10,
+    11
+   ]
+  },
+  {
+   "id": "pork_chive_dumplings",
+   "name": "Jiaozi (pork and chive dumplings)",
+   "native": "饺子",
+   "roman": "jiaozi",
+   "tier": "core",
+   "category": "dumpling",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    3,
+    8,
+    10
+   ]
+  },
+  {
+   "id": "zhajiangmian",
+   "name": "Zhajiangmian",
+   "native": "炸酱面",
+   "roman": "zhajiangmian",
+   "tier": "core",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    8,
+    11
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "korean",
+     "dish": "jjajangmyeon",
+     "note": "Korean jjajangmyeon is the Korean-Chinese version of the northern fried bean sauce noodle.",
+     "src": [
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "id": "jianbing",
+   "name": "Jianbing guozi",
+   "native": "煎饼果子",
+   "roman": "jianbing guozi",
+   "tier": "core",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "roujiamo",
+   "name": "Roujiamo",
+   "native": "肉夹馍",
+   "roman": "roujiamo",
+   "tier": "core",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    6,
+    9
+   ]
+  },
+  {
+   "id": "lanzhou_beef_noodles",
+   "name": "Lanzhou beef noodles",
+   "native": "兰州牛肉面",
+   "roman": "Lanzhou niurou mian",
+   "tier": "core",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    10
+   ]
+  },
+  {
+   "id": "biangbiang_noodles",
+   "name": "Biangbiang noodles",
+   "native": "𰻞𰻞面",
+   "roman": "biangbiang mian",
+   "tier": "core",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    6,
+    9
+   ]
+  },
+  {
+   "id": "guobaorou",
+   "name": "Guobaorou",
+   "native": "锅包肉",
+   "roman": "guobaorou",
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "shuan_yangrou",
+   "name": "Beijing mutton hot pot",
+   "native": "涮羊肉",
+   "roman": "shuan yangrou",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    10,
+    11
+   ]
+  },
+  {
+   "id": "liangpi",
+   "name": "Liangpi",
+   "native": "凉皮",
+   "roman": "liangpi",
+   "tier": "core",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    6,
+    9
+   ]
+  },
+  {
+   "id": "moo_shu_pork",
+   "name": "Moo shu pork",
+   "native": "木须肉",
+   "roman": "muxu rou",
+   "tier": "extended",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    9
+   ]
+  },
+  {
+   "id": "daoxiaomian",
+   "name": "Shanxi knife-cut noodles",
+   "native": "刀削面",
+   "roman": "daoxiaomian",
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "huimian",
+   "name": "Henan huimian",
+   "native": "烩面",
+   "roman": "huimian",
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "di_san_xian",
+   "name": "Di san xian",
+   "native": "地三鲜",
+   "roman": "di san xian",
+   "tier": "extended",
+   "category": "side",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    3,
+    7
+   ]
+  },
+  {
+   "id": "tangcu_liyu",
+   "name": "Sweet and sour carp",
+   "native": "糖醋鲤鱼",
+   "roman": "tangcu liyu",
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    4,
+    5,
+    12
+   ]
+  },
+  {
+   "id": "dezhou_paji",
+   "name": "Dezhou braised chicken",
+   "native": "德州扒鸡",
+   "roman": "Dezhou paji",
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    4,
+    5,
+    12
+   ]
+  },
+  {
+   "id": "hulatang",
+   "name": "Hulatang",
+   "native": "胡辣汤",
+   "roman": "hulatang",
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    6
+   ]
+  },
+  {
+   "id": "tanghulu",
+   "name": "Tanghulu",
+   "native": "糖葫芦",
+   "roman": "tanghulu",
+   "tier": "core",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    7,
+    11
+   ]
+  },
+  {
+   "id": "jiuzhuan_dachang",
+   "name": "Nine-turn intestines",
+   "native": "九转大肠",
+   "roman": "jiuzhuan dachang",
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    1,
+    4,
+    5,
+    12
+   ]
+  },
+  {
+   "id": "cong_shao_haishen",
+   "name": "Scallion-braised sea cucumber",
+   "native": "葱烧海参",
+   "roman": "congshao haishen",
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    1,
+    4,
+    9,
+    12
+   ]
+  },
+  {
+   "id": "sixi_wanzi",
+   "name": "Four joy meatballs",
+   "native": "四喜丸子",
+   "roman": "sixi wanzi",
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    1,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "tieguodun",
+   "name": "Tieguodun (iron pot stew)",
+   "native": "铁锅炖",
+   "roman": "tieguodun",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "luzhu_huoshao",
+   "name": "Luzhu huoshao",
+   "native": "卤煮火烧",
+   "roman": "luzhu huoshao",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    11
+   ]
+  },
+  {
+   "id": "lu_da_gun",
+   "name": "Lüdagun (donkey roll)",
+   "native": "驴打滚",
+   "roman": "lü dagun",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    11
+   ]
+  },
+  {
+   "id": "youmen_daxia",
+   "name": "Braised prawns",
+   "native": "油焖大虾",
+   "roman": "youmen daxia",
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    4,
+    12
+   ]
+  },
+  {
+   "id": "basi_digua",
+   "name": "Candied sweet potato",
+   "native": "拔丝地瓜",
+   "roman": "basi digua",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    4,
+    7,
+    12
+   ]
+  },
+  {
+   "id": "yangrou_paomo",
+   "name": "Yangrou paomo",
+   "native": "羊肉泡馍",
+   "roman": "yángròu pàomó",
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    6,
+    14
+   ]
+  },
+  {
+   "id": "da_lu_mian",
+   "name": "Da lu mian",
+   "native": "打卤面",
+   "roman": "dǎlǔmiàn",
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    15,
+    16
+   ]
+  },
+  {
+   "id": "xiaoji_dun_mogu",
+   "name": "Xiaoji dun mogu",
+   "native": "小鸡炖蘑菇",
+   "roman": "xiǎojī dùn mógu",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    16,
+    17
+   ]
+  },
+  {
+   "id": "zhurou_fentiao",
+   "name": "Braised pork with vermicelli",
+   "native": "猪肉炖粉条",
+   "roman": "zhūròu dùn fěntiáo",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    10,
+    17
+   ]
+  },
+  {
+   "id": "suancai_bairou",
+   "name": "Suancai bairou",
+   "native": "酸菜白肉",
+   "roman": "suāncài báiròu",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    7
+   ]
+  },
+  {
+   "id": "chao_gan",
+   "name": "Chao gan",
+   "native": "炒肝",
+   "roman": "chǎogān",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    11
+   ]
+  }
+ ],
+ "pantry": [
+  {
+   "id": "suancai",
+   "name": "Suancai (pickled napa cabbage)",
+   "native": "酸菜",
+   "type": "pickle",
+   "src": [
+    0,
+    3,
+    7
+   ]
+  },
+  {
+   "id": "ginger",
+   "name": "Ginger",
+   "native": "姜",
+   "type": "aromatic",
+   "src": [
+    4,
+    5,
+    11
+   ]
+  },
+  {
+   "id": "soy_sauce",
+   "name": "Soy sauce",
+   "native": "酱油",
+   "type": "sauce",
+   "src": [
+    4,
+    5,
+    6,
+    9
+   ]
+  },
+  {
+   "id": "black_vinegar",
+   "name": "Aged black vinegar (Shanxi mature vinegar)",
+   "native": "陈醋",
+   "type": "sauce",
+   "src": [
+    5,
+    6,
+    9,
+    11
+   ]
+  },
+  {
+   "id": "tianmianjiang",
+   "name": "Sweet bean sauce",
+   "native": "甜面酱",
+   "type": "paste",
+   "src": [
+    11,
+    13
+   ]
+  },
+  {
+   "id": "yellow_soybean_paste",
+   "name": "Yellow soybean paste",
+   "native": "黄酱",
+   "type": "paste",
+   "src": [
+    0,
+    11
+   ]
+  },
+  {
+   "id": "sesame_paste",
+   "name": "Chinese sesame paste",
+   "native": "芝麻酱",
+   "type": "paste",
+   "src": [
+    0,
+    2,
+    6,
+    11
+   ]
+  },
+  {
+   "id": "chili_oil",
+   "name": "Chili oil",
+   "native": "辣椒油",
+   "type": "fat",
+   "src": [
+    0,
+    6
+   ]
+  },
+  {
+   "id": "cumin",
+   "name": "Cumin",
+   "native": "孜然",
+   "type": "spice",
+   "src": [
+    0,
+    3,
+    6
+   ]
+  },
+  {
+   "id": "chili_powder",
+   "name": "Chili powder and flakes",
+   "native": "辣椒面",
+   "type": "spice",
+   "src": [
+    0,
+    6,
+    9
+   ]
+  }
+ ],
+ "sources": [
+  "https://www.chinaxiantour.com/travel-guide/north-china-food",
+  "https://chinesecookingdemystified.substack.com/p/63-chinese-cuisines-the-complete",
+  "https://en.wikipedia.org/wiki/Beijing_cuisine",
+  "https://en.wikipedia.org/wiki/Northeastern_Chinese_cuisine",
+  "https://www.travelchinaguide.com/shandong-cuisine.htm",
+  "https://www.chinahighlights.com/travelguide/chinese-food/lu-cuisine.htm",
+  "https://www.trip.com/blog/xian-famous-foods-to-try-culinary-guide",
+  "https://www.laweekly.com/10-great-dongbei-style-chinese-dishes-plus-where-to-eat-them/",
+  "https://www.chinahighlights.com/travelguide/chinese-food/eight-chinese-dishes.htm",
+  "https://tastingtable.com/1121996/regional-chinese-food-explained",
+  "https://www.chefspencil.com/most-popular-chinese-foods/",
+  "https://www.chinahighlights.com/beijing/food-restaurant.htm",
+  "https://en.wikipedia.org/wiki/Shandong_cuisine",
+  "https://thewoksoflife.com/chinese-ingredients-glossary/chinese-sauces-vinegars-oils/",
+  "https://www.chinahighlights.com/xian/food-restaurant.htm",
+  "https://www.travelchinaguide.com/shandong-noodles.htm",
+  "https://omnivorescookbook.com/cuisine/northern-cuisine/",
+  "https://www.chinahighlights.com/harbin/food-restaurant.htm",
+  "https://en.wikipedia.org/wiki/Zhajiangmian"
+ ],
+ "matches": {
+  "pork_chive_dumplings": "pork_chive_dumplings"
+ },
+ "notes": [
+  "Scope: Northern Chinese is treated as an umbrella over Shandong (Lu), Beijing and Tianjin, Dongbei (Liaoning, Jilin, Heilongjiang), Shaanxi, Gansu, Shanxi, Henan and Hebei, all inside the map territory. Henan gets two dishes (huimian, hulatang) and Gansu one (Lanzhou beef noodles).",
+  "Id: the jiaozi entry uses Jonny's id pork_chive_dumplings, since pork and chive is the classic northern filling (Wikipedia Northeastern Chinese cuisine names pork-and-chive jiaozi); its name reads 'Jiaozi (pork and chive dumplings)'.",
+  "Id: lanzhou_beef_noodles is kept distinct from Taiwanese beef noodle soup, which gets its own id in the Taiwanese list.",
+  "Uncertain: moo shu pork is claimed by both Shandong and Beijing pages; it is also known abroad from American Chinese menus, but the sources here describe it as a northern dish, so abroad is false.",
+  "Uncertain: Shanxi aged vinegar uses the shared id black_vinegar (existing id named Chinkiang). Shanxi laochencu is a different product from Zhenjiang vinegar; a separate id shanxi_vinegar may be better.",
+  "Uncertain: yellow_soybean_paste (huangjiang, used in zhajiangmian) is supported by China Highlights ('salty soybean paste') and Chinaxiantour ('noodles with soybean paste'), which is loose. Doenjang is a related but different product.",
+  "Uncertain: Inner Mongolia is mapped to Mongolian, so Inner Mongolian lamb dishes named by Chinaxiantour were not used here. Lamb skewers are left to Xinjiang.",
+  "Scope: douzhi is left out as a thin fermented drink; the pantry leaves out starches, vegetables, proteins and near-universal aromatics (flour, noodles, potato, cabbage, scallion, garlic, pork, lamb).",
+  "Uncertain: lüdagun, luzhu huoshao, braised prawns, basi digua and tieguodun rest on source indices that were not re-read; luzhu huoshao uses a pan-fried huoshao bun in the stew, not a baked good.",
+  "Scope: Peking duck means the home-oven version eaten with pancakes, not the hanging-oven restaurant roast.",
+  "Scope: roujiamo uses a pan-baked flatbread (mo), treated as a griddle bread rather than an oven baked good.",
+  "Uncertain: braised pork with vermicelli is placed in Dongbei by China Highlights Harbin (one of the 'Eight Stews') but Chef's Pencil says Sichuan and northeastern, so its home region is loose.",
+  "Uncertain: chao gan has Wikipedia (Beijing cuisine, which lists it) and China Highlights Beijing as sources; the Wikipedia support is a list entry only.",
+  "Uncertain: da lu mian is also a Beijing noodle; the Shandong page (Jinan version) and Omnivore's Cookbook (northern section) support it.",
+  "Candidate: qishan saozi mian, hulutou, Shaanxi tangbao, Goubuli baozi, wuxiang shaobing, baodu, aiwowo, doornail meat pie, donkey burger (lvrou huoshao), Spanish mackerel dumplings, scallion pancake, mantou, luandun each had only one usable source or only Wikipedia. Douzhi is a thin drink and stays out; Xinjiang lamb skewers belong to Xinjiang.",
+  "Scope: Wikipedia returned 429 for Shandong and Shaanxi, so those provinces are thin. No further pantry item had two non-Wikipedia sources (sesame oil and fermented tofu appear only in Wikipedia pages)."
+ ]
+}

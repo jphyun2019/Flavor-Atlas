@@ -1,0 +1,394 @@
+{
+ "region": "east_asia",
+ "cuisine": "fujian",
+ "dishes": [
+  {
+   "id": "oyster_omelette",
+   "name": "Oyster omelette",
+   "native": "蚵仔煎 / 海蛎煎",
+   "roman": "ke zai jian / hai li jian",
+   "tier": "core",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "malaysian_singaporean",
+     "dish": "oyster_omelette_malaysian_singaporean",
+     "note": "Southern Min dish carried by Hokkien and Teochew migrants; the Malaysian, Singaporean and Taiwanese (oyster_omelet) forms are separate versions.",
+     "src": [
+      10
+     ]
+    },
+    {
+     "type": "version",
+     "cuisine": "taiwanese",
+     "dish": null,
+     "note": "Southern Min dish carried by Hokkien and Teochew migrants; the Malaysian, Singaporean and Taiwanese (oyster_omelet) forms are separate versions.",
+     "src": [
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fuzhou_fish_balls",
+   "name": "Fuzhou fish balls",
+   "native": "福州鱼丸",
+   "roman": "fu zhou yu wan",
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "rouyan_soup",
+   "name": "Rouyan (pork swallow) soup",
+   "native": "肉燕",
+   "roman": "rou yan",
+   "tier": "core",
+   "category": "dumpling",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    4
+   ]
+  },
+  {
+   "id": "sea_worm_jelly",
+   "name": "Sea worm jelly",
+   "native": "土笋冻",
+   "roman": "tu sun dong",
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    6
+   ]
+  },
+  {
+   "id": "lychee_pork",
+   "name": "Lychee pork",
+   "native": "荔枝肉",
+   "roman": "li zhi rou",
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    3,
+    6
+   ]
+  },
+  {
+   "id": "satay_noodles",
+   "name": "Satay noodles",
+   "native": "沙茶面",
+   "roman": "sha cha mian",
+   "tier": "core",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "indonesian",
+     "dish": "satay",
+     "note": "Named after satay (sate); the Minnan word sa-te was mapped to sha-cha, and Xiamen locals say the noodle came back from Nanyang.",
+     "src": [
+      7,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mee_sua_soup",
+   "name": "Mee sua soup (miàn xiàn hú)",
+   "native": "面线糊",
+   "roman": "mian xian hu",
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    5
+   ]
+  },
+  {
+   "id": "buddha_jumps_over_the_wall",
+   "name": "Buddha jumps over the wall",
+   "native": "佛跳墙",
+   "roman": "fo tiao qiang",
+   "tier": "core",
+   "category": "soup",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    1,
+    3,
+    5
+   ]
+  },
+  {
+   "id": "clams_in_chicken_soup",
+   "name": "Sea clams in chicken soup",
+   "native": "鸡汤汆海蚌",
+   "roman": "ji tang cuan hai bang",
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    5
+   ]
+  },
+  {
+   "id": "red_lees_chicken",
+   "name": "Red lees chicken (hong zao ji)",
+   "native": "红糟鸡",
+   "roman": "hong zao ji",
+   "tier": "core",
+   "category": "braise",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    5
+   ]
+  },
+  {
+   "id": "whelk_in_red_lees",
+   "name": "Sliced whelk in wine lees",
+   "native": "淡糟香螺片",
+   "roman": "dan zao xiang luo pian",
+   "tier": "extended",
+   "category": "other",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    6
+   ]
+  },
+  {
+   "id": "drunken_ribs",
+   "name": "Drunken ribs",
+   "native": "醉排骨",
+   "roman": "zui pai gu",
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    5
+   ]
+  },
+  {
+   "id": "popiah_fujian",
+   "name": "Popiah (run bing)",
+   "native": "薄饼 / 润饼",
+   "roman": "bo bing / run bing",
+   "tier": "core",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    5
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "malaysian_singaporean",
+     "dish": "popiah",
+     "note": "Southeast Asian popiah descends from the Minnan original and differs in fillings.",
+     "src": [
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ding_bian_hu",
+   "name": "Ding bian hu (pot-edge rice batter soup)",
+   "native": "鼎边糊",
+   "roman": "ding bian hu",
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    5
+   ]
+  },
+  {
+   "id": "shaxian_flat_meat",
+   "name": "Shaxian flat meat wontons",
+   "native": "沙县扁肉",
+   "roman": "sha xian bian rou",
+   "tier": "core",
+   "category": "dumpling",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    5
+   ]
+  },
+  {
+   "id": "braised_pork_zongzi",
+   "name": "Braised pork zongzi (shao rou zong)",
+   "native": "烧肉粽",
+   "roman": "shao rou zong",
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    4
+   ]
+  }
+ ],
+ "pantry": [
+  {
+   "id": "shacha_sauce",
+   "name": "Shacha (satay) sauce",
+   "native": "沙茶酱",
+   "type": "paste",
+   "src": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "wine_lees",
+   "name": "Wine lees",
+   "native": "酒糟",
+   "type": "other",
+   "src": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "red_yeast_rice",
+   "name": "Red yeast rice (hong zao)",
+   "native": "红糟",
+   "type": "paste",
+   "src": [
+    0,
+    5
+   ]
+  },
+  {
+   "id": "shrimp_paste",
+   "name": "Chinese shrimp paste",
+   "native": "虾酱",
+   "type": "paste",
+   "src": [
+    0,
+    5
+   ]
+  },
+  {
+   "id": "fish_sauce",
+   "name": "Fish sauce",
+   "native": "鱼露",
+   "type": "sauce",
+   "src": [
+    0,
+    5
+   ]
+  },
+  {
+   "id": "five_spice",
+   "name": "Five-spice powder",
+   "native": "五香粉",
+   "type": "spice",
+   "src": [
+    0,
+    5
+   ]
+  },
+  {
+   "id": "shaoxing",
+   "name": "Rice wine",
+   "native": "米酒",
+   "type": "sauce",
+   "src": [
+    0,
+    6
+   ]
+  },
+  {
+   "id": "peanut",
+   "name": "Peanut",
+   "native": "花生",
+   "type": "nut",
+   "src": [
+    0,
+    5
+   ]
+  }
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Fujian_cuisine",
+  "https://www.travelchinaguide.com/fujian-food.htm",
+  "https://fj.gov.cn/english/cultureandtravel/dining/202510/t20251030_7028068.htm",
+  "https://www.chinadaily.com.cn/a/202510/30/WS6902c36fa310f735438b7bbe.html",
+  "https://us.trip.com/blog/fujian-food/",
+  "https://chinesefoodwiki.org/Fujian_Food",
+  "https://travelchinaguide.com/fujian-cuisine.htm",
+  "https://en.wikipedia.org/wiki/Shacha_noodles",
+  "https://johorkaki.blogspot.com/2024/11/sha-cha-mian-satay-noodle-of-xiamen.html",
+  "https://en.wikipedia.org/wiki/Popiah",
+  "https://en.wikipedia.org/wiki/Oyster_omelette"
+ ],
+ "matches": {},
+ "notes": [
+  "Scope: Fujian is covered thinly in English, so the list is short; most dishes rest on Wikipedia's Fujian dish list paired with Chinese Food Wiki, Trip.com and Travel China Guide.",
+  "Scope: shrimp_oil is left out of the pantry (Wikipedia only; Chinese Food Wiki says shrimp sauce, which is merged into shrimp_paste).",
+  "Scope: Hakka and Putian foods (lor mee, Shaxian peanut noodles) are only added where two sources name them.",
+  "Uncertain: Buddha jumps over the wall needs shark fin, abalone and sea cucumber in the classic form; it is listed as a hard, legendary dish, not a showpiece roast. Remove it if the player rules say otherwise.",
+  "Uncertain: shaoxing in this file is generic rice wine (native 米酒); the Travel China Guide page names Shaoxing wine only for Buddha jumps over the wall, and Wikipedia does too. Red lees may be the better Fujian-specific wine ingredient.",
+  "Uncertain: native characters for lychee pork, satay noodles and sea worm jelly were checked against Chinese Food Wiki spelling (荔枝肉, 沙茶面, 土笋冻) and match.",
+  "Id: popiah_fujian is used because popiah is already taken by malaysian_singaporean; Fujian is where it originates. shrimp_paste, five_spice, fish_sauce, shaoxing and peanut are shared ids.",
+  "Candidate: Fujian fried noodles, Fujian fried rice, soy-sauce water seafood (Trip.com only), ginger duck (Travel China Guide only), ngo hiang / fried five-spice rolls (Wikipedia, Chinese Food Wiki and Trip.com mention it; may belong with Malaysian/Singaporean), Shaxian peanut-sauce noodles, gua bao (Taiwanese), taro paste, oyster cake, braised frog, Jian'ou pressed duck."
+ ]
+}

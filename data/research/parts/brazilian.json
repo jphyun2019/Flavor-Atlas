@@ -1,0 +1,1075 @@
+{
+ "region": "americas",
+ "cuisine": "brazilian",
+ "dishes": [
+  {
+   "id": "feijoada",
+   "name": "Feijoada",
+   "native": "Feijoada",
+   "roman": null,
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "portuguese",
+     "dish": "feijoada_portuguese",
+     "note": "Brazilian national dish of black beans and pork cuts; the feijoada family originates in Portugal.",
+     "src": [
+      20
+     ]
+    }
+   ]
+  },
+  {
+   "id": "moqueca",
+   "name": "Moqueca baiana",
+   "native": "Moqueca baiana",
+   "roman": null,
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "coxinha",
+   "name": "Coxinha",
+   "native": "Coxinha",
+   "roman": null,
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "farofa",
+   "name": "Farofa",
+   "native": "Farofa",
+   "roman": null,
+   "tier": "core",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "acaraje",
+   "name": "Acaraje",
+   "native": "Acarajé",
+   "roman": null,
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "nigerian",
+     "dish": "akara",
+     "note": "Descended from Yoruba akara, brought to Bahia by enslaved Yoruba people and fried in dende oil.",
+     "src": [
+      21,
+      22
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vatapa",
+   "name": "Vatapa",
+   "native": "Vatapá",
+   "roman": null,
+   "tier": "core",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    4,
+    5
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "nigerian",
+     "dish": null,
+     "note": "Afro-Brazilian dish of West African origin that arrived with the Yoruba as ehba-tápa.",
+     "src": [
+      23
+     ]
+    }
+   ]
+  },
+  {
+   "id": "brigadeiro",
+   "name": "Brigadeiro",
+   "native": "Brigadeiro",
+   "roman": null,
+   "tier": "core",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "churrasco_picanha",
+   "name": "Picanha na brasa",
+   "native": "Picanha na brasa",
+   "roman": null,
+   "tier": "core",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "tapioca_crepe",
+   "name": "Tapioca",
+   "native": "Tapioca",
+   "roman": null,
+   "tier": "core",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "acai_na_tigela",
+   "name": "Acai na tigela",
+   "native": "Açaí na tigela",
+   "roman": null,
+   "tier": "core",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "arroz_e_feijao",
+   "name": "Arroz e feijao",
+   "native": "Arroz e feijão",
+   "roman": null,
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    4,
+    6
+   ]
+  },
+  {
+   "id": "pastel",
+   "name": "Pastel",
+   "native": "Pastel",
+   "roman": null,
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2
+   ],
+   "links": [
+    {
+     "type": "fusion",
+     "cuisine": "cantonese",
+     "dish": "cantonese_spring_rolls",
+     "note": "Fried turnover said to come from Chinese spring rolls, popularized by Japanese immigrants in São Paulo; origin is debated.",
+     "src": [
+      25,
+      26
+     ]
+    },
+    {
+     "type": "fusion",
+     "cuisine": "japanese",
+     "dish": null,
+     "note": "Fried turnover said to come from Chinese spring rolls, popularized by Japanese immigrants in São Paulo; origin is debated.",
+     "src": [
+      25,
+      26
+     ]
+    }
+   ]
+  },
+  {
+   "id": "baiao_de_dois",
+   "name": "Baiao de dois",
+   "native": "Baião de dois",
+   "roman": null,
+   "tier": "core",
+   "category": "rice",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    4,
+    6
+   ]
+  },
+  {
+   "id": "bobo_de_camarao",
+   "name": "Bobo de camarao",
+   "native": "Bobó de camarão",
+   "roman": null,
+   "tier": "core",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    3,
+    4
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "nigerian",
+     "dish": null,
+     "note": "Shrimp bobó is nearly identical to the West African dish ipetê.",
+     "src": [
+      24
+     ]
+    }
+   ]
+  },
+  {
+   "id": "escondidinho",
+   "name": "Escondidinho",
+   "native": "Escondidinho",
+   "roman": null,
+   "tier": "core",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    4,
+    7
+   ]
+  },
+  {
+   "id": "kibe_brazilian",
+   "name": "Kibe",
+   "native": "Quibe",
+   "roman": null,
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    5,
+    7,
+    8
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "levantine",
+     "dish": "kibbeh",
+     "note": "Brazilian quibe comes from kibbeh brought by Lebanese immigrants and is eaten widely among Brazilians.",
+     "src": [
+      17,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bolinho_de_bacalhau",
+   "name": "Bolinho de bacalhau",
+   "native": "Bolinho de bacalhau",
+   "roman": null,
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "feijao_tropeiro",
+   "name": "Feijao tropeiro",
+   "native": "Feijão tropeiro",
+   "roman": null,
+   "tier": "core",
+   "category": "side",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    6,
+    9
+   ]
+  },
+  {
+   "id": "galinhada",
+   "name": "Galinhada",
+   "native": "Galinhada",
+   "roman": null,
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "tacaca",
+   "name": "Tacaca",
+   "native": "Tacacá",
+   "roman": null,
+   "tier": "core",
+   "category": "soup",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    6,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "pato_no_tucupi",
+   "name": "Pato no tucupi",
+   "native": "Pato no tucupi",
+   "roman": null,
+   "tier": "core",
+   "category": "braise",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    6,
+    8,
+    10
+   ]
+  },
+  {
+   "id": "caruru",
+   "name": "Caruru",
+   "native": "Caruru",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    6,
+    7,
+    10
+   ]
+  },
+  {
+   "id": "abara",
+   "name": "Abara",
+   "native": "Abará",
+   "roman": null,
+   "tier": "extended",
+   "category": "street",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    7,
+    11
+   ]
+  },
+  {
+   "id": "moqueca_capixaba",
+   "name": "Moqueca capixaba",
+   "native": "Moqueca capixaba",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    6,
+    7,
+    9
+   ]
+  },
+  {
+   "id": "camarao_na_moranga",
+   "name": "Camarao na moranga",
+   "native": "Camarão na moranga",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    6,
+    7,
+    10
+   ]
+  },
+  {
+   "id": "virado_a_paulista",
+   "name": "Virado a paulista",
+   "native": "Virado à paulista",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    6,
+    11
+   ]
+  },
+  {
+   "id": "barreado",
+   "name": "Barreado",
+   "native": "Barreado",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    6,
+    9,
+    11
+   ]
+  },
+  {
+   "id": "xinxim_de_galinha",
+   "name": "Xinxim de galinha",
+   "native": "Xinxim de galinha",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    11,
+    12
+   ]
+  },
+  {
+   "id": "frango_com_quiabo",
+   "name": "Frango com quiabo",
+   "native": "Frango com quiabo",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    11,
+    12
+   ]
+  },
+  {
+   "id": "carne_de_sol",
+   "name": "Carne de sol",
+   "native": "Carne de sol",
+   "roman": null,
+   "tier": "core",
+   "category": "grill",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    4,
+    7,
+    9
+   ]
+  },
+  {
+   "id": "strogonoff",
+   "name": "Estrogonofe de carne",
+   "native": "Estrogonofe",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    10,
+    13,
+    14
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "russian",
+     "dish": "beef_stroganoff",
+     "note": "Brazilian estrogonofe uses tomato paste or ketchup and mushrooms and is served with rice and potato straws.",
+     "src": [
+      19
+     ]
+    }
+   ]
+  },
+  {
+   "id": "salpicao",
+   "name": "Salpicao",
+   "native": "Salpicão",
+   "roman": null,
+   "tier": "extended",
+   "category": "salad",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    7,
+    8,
+    10
+   ]
+  },
+  {
+   "id": "mocoto",
+   "name": "Mocoto",
+   "native": "Mocotó",
+   "roman": null,
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    10,
+    11,
+    15
+   ]
+  },
+  {
+   "id": "pamonha",
+   "name": "Pamonha",
+   "native": "Pamonha",
+   "roman": null,
+   "tier": "core",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    7,
+    8,
+    10
+   ]
+  },
+  {
+   "id": "cuscuz_nordestino",
+   "name": "Cuscuz nordestino",
+   "native": "Cuscuz",
+   "roman": null,
+   "tier": "extended",
+   "category": "side",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    8,
+    10,
+    12
+   ]
+  },
+  {
+   "id": "canjica",
+   "name": "Canjica",
+   "native": "Canjica",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "pacoca",
+   "name": "Pacoca",
+   "native": "Paçoca",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "beijinho",
+   "name": "Beijinho",
+   "native": "Beijinho",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    7,
+    8,
+    13
+   ]
+  },
+  {
+   "id": "cocada_brazilian",
+   "name": "Cocada",
+   "native": "Cocada",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    4,
+    8,
+    13
+   ]
+  },
+  {
+   "id": "bolinho_de_chuva",
+   "name": "Bolinho de chuva",
+   "native": "Bolinho de chuva",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    8,
+    10,
+    12
+   ]
+  },
+  {
+   "id": "arroz_doce",
+   "name": "Arroz doce",
+   "native": "Arroz doce",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    8,
+    11
+   ],
+   "shared": true
+  },
+  {
+   "id": "curau",
+   "name": "Curau",
+   "native": "Curau",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    7,
+    11
+   ]
+  },
+  {
+   "id": "risole",
+   "name": "Risole",
+   "native": "Risole",
+   "roman": null,
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    8,
+    11,
+    13
+   ]
+  },
+  {
+   "id": "torresmo",
+   "name": "Torresmo",
+   "native": "Torresmo",
+   "roman": null,
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    11,
+    15
+   ]
+  },
+  {
+   "id": "bauru",
+   "name": "Bauru",
+   "native": "Bauru",
+   "roman": null,
+   "tier": "extended",
+   "category": "street",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    8,
+    11
+   ]
+  },
+  {
+   "id": "queijo_coalho_grelhado",
+   "name": "Queijo coalho na brasa",
+   "native": "Queijo coalho na brasa",
+   "roman": null,
+   "tier": "extended",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    7,
+    10
+   ]
+  },
+  {
+   "id": "mandioca_frita",
+   "name": "Mandioca frita",
+   "native": "Mandioca frita",
+   "roman": null,
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    4,
+    8
+   ]
+  },
+  {
+   "id": "pirao_de_peixe",
+   "name": "Pirao de peixe",
+   "native": "Pirão de peixe",
+   "roman": null,
+   "tier": "extended",
+   "category": "side",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    7,
+    11
+   ]
+  },
+  {
+   "id": "pudim_de_leite",
+   "name": "Pudim de leite (condensed milk flan)",
+   "native": "Pudim de leite condensado",
+   "roman": null,
+   "tier": "core",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    8,
+    11
+   ]
+  },
+  {
+   "id": "quindim",
+   "name": "Quindim",
+   "native": "Quindim",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    4,
+    8
+   ]
+  }
+ ],
+ "pantry": [
+  {
+   "id": "dende_oil",
+   "name": "Dende (red palm oil)",
+   "native": "Azeite de dendê",
+   "type": "fat",
+   "src": [
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "malagueta",
+   "name": "Malagueta pepper",
+   "native": "Pimenta malagueta",
+   "type": "spice",
+   "src": [
+    3,
+    15
+   ]
+  },
+  {
+   "id": "coconut_milk",
+   "name": "Coconut milk",
+   "native": "Leite de coco",
+   "type": "fat",
+   "src": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "carne_seca",
+   "name": "Carne seca (dried salted beef)",
+   "native": "Carne seca",
+   "type": "cured_meat",
+   "src": [
+    1,
+    4,
+    6
+   ]
+  },
+  {
+   "id": "linguica",
+   "name": "Linguica sausage",
+   "native": "Linguiça",
+   "type": "cured_meat",
+   "src": [
+    9,
+    16
+   ]
+  },
+  {
+   "id": "queijo_coalho",
+   "name": "Queijo coalho",
+   "native": "Queijo coalho",
+   "type": "cheese",
+   "src": [
+    1,
+    7,
+    10
+   ]
+  },
+  {
+   "id": "requeijao",
+   "name": "Requeijao",
+   "native": "Requeijão",
+   "type": "dairy",
+   "src": [
+    8,
+    10,
+    13
+   ]
+  },
+  {
+   "id": "tucupi",
+   "name": "Tucupi",
+   "native": "Tucupi",
+   "type": "sauce",
+   "src": [
+    6,
+    8,
+    9
+   ]
+  },
+  {
+   "id": "jambu",
+   "name": "Jambu",
+   "native": "Jambu",
+   "type": "herb",
+   "src": [
+    6,
+    10,
+    15
+   ]
+  },
+  {
+   "id": "condensed_milk",
+   "name": "Sweetened condensed milk",
+   "native": "Leite condensado",
+   "type": "sweetener",
+   "src": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "peanut",
+   "name": "Peanut",
+   "native": "Amendoim",
+   "type": "nut",
+   "src": [
+    0,
+    1,
+    4
+   ]
+  },
+  {
+   "id": "cashew",
+   "name": "Cashew",
+   "native": "Castanha de caju",
+   "type": "nut",
+   "src": [
+    3,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "dried_shrimp",
+   "name": "Dried shrimp",
+   "native": "Camarão seco",
+   "type": "other",
+   "src": [
+    3,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "cilantro",
+   "name": "Cilantro",
+   "native": "Coentro",
+   "type": "herb",
+   "src": [
+    0,
+    6,
+    13
+   ]
+  },
+  {
+   "id": "lime",
+   "name": "Lime",
+   "native": "Limão",
+   "type": "citrus",
+   "src": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "pequi",
+   "name": "Pequi",
+   "native": "Pequi",
+   "type": "other",
+   "src": [
+    4,
+    6,
+    7
+   ]
+  },
+  {
+   "id": "bacon",
+   "name": "Bacon",
+   "native": "Bacon",
+   "type": "cured_meat",
+   "src": [
+    0,
+    1,
+    4
+   ]
+  },
+  {
+   "id": "guava_paste",
+   "name": "Guava paste",
+   "native": "Goiabada",
+   "type": "sweetener",
+   "src": [
+    7,
+    8,
+    10
+   ]
+  }
+ ],
+ "sources": [
+  "https://www.tastingtable.com/694087/authentic-brazilian-cuisine-dishes",
+  "https://www.trafalgar.com/real-word/traditional-brazilian-food/",
+  "https://www.bbcgoodfood.com/recipes/collection/brazilian",
+  "https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-brazil",
+  "https://theplanetd.com/brazilian-food/",
+  "https://www.greatbritishchefs.com/features/top-brazilian-street-foods",
+  "https://foodandroad.com/?p=21704",
+  "https://www.willflyforfood.net/brazilian-food/",
+  "https://www.easyanddelish.com/traditional-brazilian-food/",
+  "https://www.familysearch.org/en/blog/traditional-brazilian-food-authentic-recipes",
+  "https://www.tudogostoso.com.br/noticias/cultura-brasileira-a-mesa-20-pratos-tipicos-do-brasil-para-se-deliciar-a7578.htm",
+  "https://en.wikipedia.org/wiki/List_of_Brazilian_dishes",
+  "https://www.whats4eats.com/?p=791",
+  "https://lacademie.com/brazilian-recipes",
+  "https://caminhoslanguages.com/blog/es/brazilian-foods-must-try",
+  "https://www.ciachef.edu/blog/brazilian-cuisine-bold-flavors-shaped-people-culture-climate/",
+  "https://en.wikipedia.org/wiki/Brazilian_cuisine",
+  "https://en.wikipedia.org/wiki/Lebanese_Brazilians",
+  "https://en.wikipedia.org/wiki/Kibbeh",
+  "https://en.wikipedia.org/wiki/Beef_Stroganoff",
+  "https://en.wikipedia.org/wiki/Feijoada",
+  "https://en.wikipedia.org/wiki/Acarajé",
+  "https://en.wikipedia.org/wiki/Akara",
+  "https://en.wikipedia.org/wiki/Vatapá",
+  "https://en.wikipedia.org/wiki/Bobó_de_camarão",
+  "https://en.wikipedia.org/wiki/Pastel_(Brazilian_food)",
+  "https://www.sbs.com.au/food/article/2020/08/14/try-gyoza-inspired-brazilian-snack"
+ ],
+ "matches": {},
+ "notes": [
+  "Scope: Pao de queijo, quindim, pudim de leite, empada, esfiha, bolo de rolo and other baked goods are left out. Pudim de leite and quindim are baked in a water bath, so they count as baked.",
+  "Uncertain: Picanha na brasa stands for churrasco as an ordinary grilled cut. Rodizio spit roasting and whole-animal churrasco are left out by rule.",
+  "Uncertain: Acai na tigela is a thick frozen fruit bowl served as dessert or snack, kept as food-like rather than a drink.",
+  "Id: kibe_brazilian and cocada_brazilian are suffixed because kibbeh and cocadas are already game ids (Levantine and Mexican). caldo_verde is Portuguese-home and already used, so it is not listed here.",
+  "Candidate: Maniçoba, vaca atolada, dobradinha, rabada, frango com molho pardo, sarapatel, buchada, cuxa, peixada, pe de moleque, bolo-style sweets; each had fewer than two independent sources or is baked or a drink.",
+  "Id: moqueca is Bahian (moqueca baiana, with dende and coconut milk) and moqueca_capixaba is the Espirito Santo version without them, so they are separate dishes.",
+  "Scope: Cachaca, caipirinha and guarana are drinks and are left out. Farinha de mandioca and tapioca flour are staple starches and not in the pantry."
+ ]
+}

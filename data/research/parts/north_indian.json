@@ -1,0 +1,1276 @@
+{
+ "region": "south_asia",
+ "cuisine": "north_indian",
+ "dishes": [
+  {
+   "id": "butter_chicken",
+   "name": "Butter chicken",
+   "native": "मुर्ग़ मखनी",
+   "roman": "murgh makhani",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "dal_makhani",
+   "name": "Dal makhani",
+   "native": "दाल मखनी",
+   "roman": "dal makhani",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    5
+   ]
+  },
+  {
+   "id": "chole_bhature",
+   "name": "Chole bhature",
+   "native": "छोले भटूरे",
+   "roman": "chole bhature",
+   "tier": "core",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    4
+   ],
+   "aliases": [
+    "Bhatura",
+    "Chole bhatura"
+   ]
+  },
+  {
+   "id": "biryani",
+   "name": "Biryani",
+   "native": "बिरयानी",
+   "roman": "biryani",
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    5,
+    6
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "persian",
+     "dish": null,
+     "note": "Thought to derive from a Persian rice dish, pilau or birinj biryan, combined with Indian spicing in the Mughal court.",
+     "src": [
+      16
+     ]
+    },
+    {
+     "type": "version",
+     "cuisine": "east_african",
+     "dish": "biryani_swahili",
+     "note": "Swahili biryani is a distinct coastal style.",
+     "src": []
+    }
+   ]
+  },
+  {
+   "id": "rogan_josh",
+   "name": "Rogan josh",
+   "native": "रोगन जोश",
+   "roman": "rogan josh",
+   "tier": "core",
+   "category": "braise",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "palak_paneer",
+   "name": "Palak paneer",
+   "native": "पालक पनीर",
+   "roman": "palak paneer",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    6
+   ]
+  },
+  {
+   "id": "samosa",
+   "name": "Samosa",
+   "native": "समोसा",
+   "roman": "samosa",
+   "tier": "core",
+   "category": "snack",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    5,
+    6
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "bengali",
+     "dish": "singara",
+     "note": "Singara has a different filling and fold.",
+     "src": []
+    }
+   ]
+  },
+  {
+   "id": "rajma",
+   "name": "Rajma",
+   "native": "राजमा",
+   "roman": "rajma",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    3,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "aloo_paratha",
+   "name": "Aloo paratha",
+   "native": "आलू पराठा",
+   "roman": "aloo paratha",
+   "tier": "core",
+   "category": "bread",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    5
+   ]
+  },
+  {
+   "id": "sarson_ka_saag",
+   "name": "Sarson ka saag",
+   "native": "सरसों का साग",
+   "roman": "sarson ka saag",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    3,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "makki_di_roti",
+   "name": "Makki di roti",
+   "native": "मक्की दी रोटी",
+   "roman": "makki di roti",
+   "tier": "core",
+   "category": "bread",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "chana_masala",
+   "name": "Chana masala",
+   "native": "चना मसाला",
+   "roman": "chana masala",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "kulfi",
+   "name": "Kulfi",
+   "native": "कुल्फ़ी",
+   "roman": "kulfi",
+   "tier": "core",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "lassi",
+   "name": "Lassi",
+   "native": "लस्सी",
+   "roman": "lassi",
+   "tier": "core",
+   "category": "drink",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "pani_puri",
+   "name": "Pani puri",
+   "native": "पानी पूरी",
+   "roman": "pani puri",
+   "tier": "core",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    6
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "bengali",
+     "dish": "phuchka",
+     "note": "Phuchka uses tamarind water and a mashed potato filling.",
+     "src": []
+    }
+   ]
+  },
+  {
+   "id": "aloo_gobi",
+   "name": "Aloo gobi",
+   "native": "आलू गोभी",
+   "roman": "aloo gobhi",
+   "tier": "core",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    3,
+    5
+   ]
+  },
+  {
+   "id": "malai_kofta",
+   "name": "Malai kofta",
+   "native": "मलाई कोफ़्ता",
+   "roman": "malai kofta",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    3,
+    5
+   ]
+  },
+  {
+   "id": "shahi_paneer",
+   "name": "Shahi paneer",
+   "native": "शाही पनीर",
+   "roman": "shahi paneer",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "matar_paneer",
+   "name": "Matar paneer",
+   "native": "मटर पनीर",
+   "roman": "matar paneer",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    3,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "aloo_matar",
+   "name": "Aloo matar",
+   "native": "आलू मटर",
+   "roman": "aloo matar",
+   "tier": "extended",
+   "category": "side",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "baingan_bharta",
+   "name": "Baingan bharta",
+   "native": "बैंगन भरता",
+   "roman": "baingan bharta",
+   "tier": "extended",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    3,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "bhindi_masala",
+   "name": "Bhindi masala",
+   "native": "भिंडी मसाला",
+   "roman": "bhindi masala",
+   "tier": "extended",
+   "category": "side",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    3,
+    5
+   ]
+  },
+  {
+   "id": "dal_tadka",
+   "name": "Dal tadka",
+   "native": "दाल तड़का",
+   "roman": "dal tadka",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    5,
+    6
+   ],
+   "shared": true
+  },
+  {
+   "id": "panchratna_dal",
+   "name": "Panchratna dal",
+   "native": "पंचरत्न दाल",
+   "roman": "panchratna dal",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "khichdi",
+   "name": "Khichdi",
+   "native": "खिचड़ी",
+   "roman": "khichdi",
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    5,
+    6
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "bengali",
+     "dish": "khichuri",
+     "note": "Bengali khichuri is richer, a festive dish.",
+     "src": []
+    }
+   ]
+  },
+  {
+   "id": "jeera_rice",
+   "name": "Jeera rice",
+   "native": "जीरा राइस",
+   "roman": "jeera rice",
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    5
+   ]
+  },
+  {
+   "id": "kheer",
+   "name": "Kheer",
+   "native": "खीर",
+   "roman": "kheer",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "jalebi",
+   "name": "Jalebi",
+   "native": "जलेबी",
+   "roman": "jalebi",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    5,
+    6
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "arabian",
+     "dish": null,
+     "note": "Earliest known recipe is the Arabic zalabiya in the 10th century cookbook Kitab al-Tabikh; the name derives from Arabic zulabiya or Persian zolbiya.",
+     "src": [
+      17
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gulab_jamun",
+   "name": "Gulab jamun",
+   "native": "गुलाब जामुन",
+   "roman": "gulab jamun",
+   "tier": "core",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "rabri",
+   "name": "Rabri",
+   "native": "रबड़ी",
+   "roman": "rabri",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "gajar_ka_halwa",
+   "name": "Gajar ka halwa",
+   "native": "गाजर का हलवा",
+   "roman": "gajar ka halwa",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "barfi",
+   "name": "Barfi",
+   "native": "बर्फ़ी",
+   "roman": "barfi",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "ladoo",
+   "name": "Ladoo",
+   "native": "लड्डू",
+   "roman": "laddu",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    5
+   ]
+  },
+  {
+   "id": "peda",
+   "name": "Peda",
+   "native": "पेड़ा",
+   "roman": "peda",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    1,
+    7
+   ]
+  },
+  {
+   "id": "malpua",
+   "name": "Malpua",
+   "native": "मालपुआ",
+   "roman": "malpua",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "pinni",
+   "name": "Pinni",
+   "native": "पिन्नी",
+   "roman": "pinni",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "sheer_korma",
+   "name": "Sheer korma",
+   "native": "शीर क़ोरमा",
+   "roman": "sheer khorma",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "korma",
+   "name": "Korma",
+   "native": "क़ोरमा",
+   "roman": "korma",
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "dum_aloo",
+   "name": "Dum aloo",
+   "native": "दम आलू",
+   "roman": "dum aloo",
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "kadai_chicken",
+   "name": "Kadai chicken",
+   "native": "कड़ाही चिकन",
+   "roman": "kadhai murgh",
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "saag_gosht",
+   "name": "Saag gosht",
+   "native": "साग गोश्त",
+   "roman": "saag gosht",
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "egg_curry",
+   "name": "Egg curry",
+   "native": "अंडा करी",
+   "roman": "anda curry",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    5
+   ]
+  },
+  {
+   "id": "kadhi_pakora",
+   "name": "Kadhi pakora",
+   "native": "कढ़ी पकौड़ा",
+   "roman": "kadhi pakoda",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    6
+   ]
+  },
+  {
+   "id": "amritsari_fish",
+   "name": "Amritsari fish",
+   "native": "अमृतसरी मछली",
+   "roman": "amritsari machhi",
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "lachha_paratha",
+   "name": "Lachha paratha",
+   "native": "लच्छा पराठा",
+   "roman": "lachha paratha",
+   "tier": "extended",
+   "category": "bread",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "gobi_paratha",
+   "name": "Gobi paratha",
+   "native": "गोभी पराठा",
+   "roman": "gobi paratha",
+   "tier": "extended",
+   "category": "bread",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "puri",
+   "name": "Puri",
+   "native": "पूरी",
+   "roman": "poori",
+   "tier": "extended",
+   "category": "bread",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "kachori",
+   "name": "Kachori",
+   "native": "कचौड़ी",
+   "roman": "kachori",
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    6
+   ]
+  },
+  {
+   "id": "pakora",
+   "name": "Pakora",
+   "native": "पकौड़ा",
+   "roman": "pakora",
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    5,
+    6
+   ],
+   "shared": true
+  },
+  {
+   "id": "aloo_tikki",
+   "name": "Aloo tikki",
+   "native": "आलू टिक्की",
+   "roman": "aloo tikki",
+   "tier": "extended",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "dahi_vada",
+   "name": "Dahi vada",
+   "native": "दही वड़ा",
+   "roman": "dahi vada",
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "raita",
+   "name": "Raita",
+   "native": "रायता",
+   "roman": "raita",
+   "tier": "extended",
+   "category": "side",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "chicken_manchurian",
+   "name": "Chicken Manchurian",
+   "native": "चिकन मंचूरियन",
+   "roman": "chikan manchuriyan",
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    8,
+    9,
+    10,
+    11
+   ],
+   "links": [
+    {
+     "type": "fusion",
+     "cuisine": "cantonese",
+     "dish": null,
+     "note": "Invented in 1975 by Nelson Wang in Mumbai: chopped chicken in an Indian garlic, ginger and chilli base with soy sauce and cornstarch.",
+     "src": [
+      8,
+      9,
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gobi_manchurian",
+   "name": "Gobi Manchurian",
+   "native": "गोबी मंचूरियन",
+   "roman": "gobi manchuriyan",
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    8,
+    11
+   ],
+   "links": [
+    {
+     "type": "fusion",
+     "cuisine": "cantonese",
+     "dish": null,
+     "note": "Cauliflower version of Nelson Wang's Manchurian sauce dish, sold in Chinese restaurants and street carts across India.",
+     "src": [
+      8,
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chilli_chicken",
+   "name": "Chilli chicken",
+   "native": "चिली चिकन",
+   "roman": "chili chikan",
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    12,
+    9,
+    10
+   ],
+   "links": [
+    {
+     "type": "fusion",
+     "cuisine": "cantonese",
+     "dish": null,
+     "note": "Indian Chinese dish created by Chinese restaurants of Kolkata and Mumbai from Hakka-Chinese cooking with Indian ingredients; Hakka has no cuisine id, so Cantonese (Guangdong) is the nearest.",
+     "src": [
+      12,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hakka_noodles",
+   "name": "Hakka noodles (Indian Chinese chow mein)",
+   "native": "हक्का नूडल्स",
+   "roman": "hakka nudals",
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    13,
+    9,
+    10,
+    11
+   ],
+   "links": [
+    {
+     "type": "fusion",
+     "cuisine": "cantonese",
+     "dish": null,
+     "note": "Stir-fried wheat noodles in the Indian Chinese style of Kolkata's Hakka community, sold across India as chowmein.",
+     "src": [
+      13,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chicken_lollipop",
+   "name": "Chicken lollipop",
+   "native": "चिकन लॉलीपॉप",
+   "roman": "chikan lolipop",
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    13,
+    9,
+    10
+   ],
+   "links": [
+    {
+     "type": "fusion",
+     "cuisine": "cantonese",
+     "dish": null,
+     "note": "Indian Chinese appetizer popularised by Nelson Wang, often sold as Schezwan chicken lollipop.",
+     "src": [
+      9,
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "id": "railway_mutton_curry",
+   "name": "Railway mutton curry",
+   "native": "रेलवे मटन करी",
+   "roman": "relave maTan kari",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    14,
+    15
+   ],
+   "links": [
+    {
+     "type": "fusion",
+     "cuisine": "british_irish",
+     "dish": null,
+     "note": "Anglo-Indian curry reportedly invented on long-distance trains of British India; no Anglo-Indian cuisine exists in the game.",
+     "src": [
+      14,
+      15
+     ]
+    }
+   ]
+  }
+ ],
+ "pantry": [
+  {
+   "id": "garam_masala",
+   "name": "Garam masala",
+   "native": "गरम मसाला",
+   "type": "spice",
+   "src": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "cumin",
+   "name": "Cumin",
+   "native": "जीरा",
+   "type": "spice",
+   "src": [
+    0,
+    5
+   ]
+  },
+  {
+   "id": "coriander_seed",
+   "name": "Coriander seed",
+   "native": "धनिया",
+   "type": "spice",
+   "src": [
+    0,
+    5
+   ]
+  },
+  {
+   "id": "turmeric",
+   "name": "Turmeric",
+   "native": "हल्दी",
+   "type": "spice",
+   "src": [
+    0,
+    6
+   ]
+  },
+  {
+   "id": "chili_powder",
+   "name": "Red chili powder",
+   "native": "लाल मिर्च",
+   "type": "spice",
+   "src": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "green_chili",
+   "name": "Green chili",
+   "native": "हरी मिर्च",
+   "type": "spice",
+   "src": [
+    0,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "cardamom",
+   "name": "Cardamom",
+   "native": "इलायची",
+   "type": "spice",
+   "src": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "black_pepper",
+   "name": "Black pepper",
+   "native": "काली मिर्च",
+   "type": "spice",
+   "src": [
+    0,
+    5
+   ]
+  },
+  {
+   "id": "nutmeg",
+   "name": "Nutmeg",
+   "native": "जायफल",
+   "type": "spice",
+   "src": [
+    1,
+    6
+   ]
+  },
+  {
+   "id": "fennel_seed",
+   "name": "Fennel seed",
+   "native": "सौंफ",
+   "type": "spice",
+   "src": [
+    0,
+    6
+   ]
+  },
+  {
+   "id": "mustard_seed",
+   "name": "Mustard seed",
+   "native": "राई",
+   "type": "spice",
+   "src": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "kasuri_methi",
+   "name": "Dried fenugreek leaves",
+   "native": "कसूरी मेथी",
+   "type": "herb",
+   "src": [
+    0,
+    5
+   ]
+  },
+  {
+   "id": "saffron",
+   "name": "Saffron",
+   "native": "केसर",
+   "type": "spice",
+   "src": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "ginger",
+   "name": "Ginger",
+   "native": "अदरक",
+   "type": "aromatic",
+   "src": [
+    0,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "ghee",
+   "name": "Ghee",
+   "native": "घी",
+   "type": "fat",
+   "src": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "paneer",
+   "name": "Paneer",
+   "native": "पनीर",
+   "type": "cheese",
+   "src": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "yogurt",
+   "name": "Yogurt (dahi)",
+   "native": "दही",
+   "type": "dairy",
+   "src": [
+    0,
+    6
+   ]
+  },
+  {
+   "id": "mint",
+   "name": "Mint",
+   "native": "पुदीना",
+   "type": "herb",
+   "src": [
+    0,
+    5
+   ]
+  },
+  {
+   "id": "cilantro",
+   "name": "Cilantro",
+   "native": "हरा धनिया",
+   "type": "herb",
+   "src": [
+    0,
+    5
+   ]
+  },
+  {
+   "id": "tamarind",
+   "name": "Tamarind",
+   "native": "इमली",
+   "type": "paste",
+   "src": [
+    0,
+    5
+   ]
+  },
+  {
+   "id": "mango_pickle",
+   "name": "Mango pickle",
+   "native": "आम का अचार",
+   "type": "pickle",
+   "src": [
+    1,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "jaggery",
+   "name": "Jaggery",
+   "native": "गुड़",
+   "type": "sweetener",
+   "src": [
+    0,
+    1
+   ]
+  }
+ ],
+ "sources": [
+  "https://www.lacademie.com/north-indian-foods",
+  "https://www.cozymeal.com/magazine/North-Indian-food",
+  "https://www.tasteatlas.com/50-most-popular-foods-in-northern-india",
+  "https://www.tasteatlas.com/best-rated-vegetarian-dishes-in-northern-india",
+  "https://www.tasteatlas.com/best-rated-street-food-in-northern-india",
+  "https://www.culturalindia.net/indian-food/punjabi.html",
+  "https://en.wikipedia.org/wiki/Punjabi_cuisine",
+  "https://en.wikipedia.org/wiki/North_Indian_cuisine",
+  "https://en.wikipedia.org/wiki/Chicken_Manchurian",
+  "https://www.slurrp.com/article/tracing-the-history-of-indian-chinese-culinary-trails-1643969303466",
+  "https://homegrown.co.in/amp/story/homegrown-explore/why-schezwan-and-manchurian-exist-only-in-india",
+  "https://thebetterindia.com/275426/how-indian-chinese-food-emerged-in-kolkata-mumbai-nelson-wang",
+  "https://en.wikipedia.org/wiki/Chilli_chicken",
+  "https://en.wikipedia.org/wiki/Indian_Chinese_cuisine",
+  "https://www.sbs.com.au/food/article/get-on-board-with-railway-mutton-curry/5irqo0s39",
+  "https://www.slurrp.com/article/railway-mutton-curry-tracing-history-of-the-golden-curry-from-the-british-indian-railways-1639204073896",
+  "https://en.wikipedia.org/wiki/Biryani",
+  "https://en.wikipedia.org/wiki/Jalebi"
+ ],
+ "matches": {},
+ "notes": [
+  "Uncertain: only 8 pages were readable because the web budget ran out. Dal baati churma, ghewar, gushtaba, galouti kebab and thandai have only one publisher so far and are candidates.",
+  "Candidate: Dal baati churma, ghewar, gushtaba, galouti kebab, thandai, paneer tikka, chilli paneer, phirni, kulfi falooda, papdi chaat, chicken tikka masala, rumali roti, litti chokha, gatte ki sabzi, laal maas, nihari, haleem, shami kebab, boondi, bharwan karela; each had only one publisher in the pages read.",
+  "Scope: Rajasthani, Awadhi and Kashmiri dishes are thin because those regional pages could not be opened; the list leans Punjabi and Delhi. Nihari and falooda live under Pakistani.",
+  "Uncertain: Dal tadka is merged with dal fry; sources use both names for the same tempered dal.",
+  "Uncertain: TasteAtlas pages (indices 2, 3, 4) count as one publisher; their rankings were only readable for the first 20 entries. Rarity and tier labels are my judgement, not from sources.",
+  "Uncertain: Lassi is kept as a thick food-like drink; kulfi and pani puri are placed here though Pakistani sources also list them.",
+  "Scope: Pantry leaves out garlic, onion, tomato, cream, milk, besan and dals as non-flavor or staple items. Asafoetida, mustard oil, chaat masala, kewra and khoya were named by only one opened source and are left out.",
+  "Scope: chicken_manchurian added in the 2026-12-15 links review (fusion or descended dish).",
+  "Scope: gobi_manchurian added in the 2026-12-15 links review (fusion or descended dish).",
+  "Scope: chilli_chicken added in the 2026-12-15 links review (fusion or descended dish).",
+  "Scope: hakka_noodles added in the 2026-12-15 links review (fusion or descended dish).",
+  "Scope: chicken_lollipop added in the 2026-12-15 links review (fusion or descended dish).",
+  "Scope: railway_mutton_curry added in the 2026-12-15 links review (fusion or descended dish)."
+ ]
+}

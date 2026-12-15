@@ -1,0 +1,859 @@
+{
+ "region": "africa",
+ "cuisine": "south_african",
+ "dishes": [
+  {
+   "id": "bobotie",
+   "name": "Bobotie",
+   "native": "Bobotie",
+   "roman": null,
+   "tier": "core",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    4,
+    6
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "indonesian",
+     "dish": null,
+     "note": "Recipe from the Dutch East India Company colony of Batavia; the name comes from Indonesian bobotok, brought to the Cape with enslaved Malay cooks.",
+     "src": [
+      20,
+      21
+     ]
+    }
+   ]
+  },
+  {
+   "id": "boerewors",
+   "name": "Boerewors",
+   "native": "Boerewors",
+   "roman": null,
+   "tier": "core",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    5,
+    8
+   ]
+  },
+  {
+   "id": "bunny_chow",
+   "name": "Bunny chow",
+   "native": "Bunny chow",
+   "roman": null,
+   "tier": "core",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    3,
+    5,
+    10
+   ],
+   "links": [
+    {
+     "type": "fusion",
+     "cuisine": "south_indian",
+     "dish": null,
+     "note": "Curry in a hollowed loaf created by Indian South Africans of Durban (indentured workers and Gujarati merchants); exact origin is disputed.",
+     "src": [
+      23,
+      15
+     ]
+    },
+    {
+     "type": "fusion",
+     "cuisine": "north_indian",
+     "dish": null,
+     "note": "Curry in a hollowed loaf created by Indian South Africans of Durban (indentured workers and Gujarati merchants); exact origin is disputed.",
+     "src": [
+      23,
+      15
+     ]
+    }
+   ]
+  },
+  {
+   "id": "biltong",
+   "name": "Biltong",
+   "native": "Biltong",
+   "roman": null,
+   "tier": "core",
+   "category": "snack",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "pap",
+   "name": "Pap",
+   "native": "Mieliepap / uphuthu",
+   "roman": null,
+   "tier": "core",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    3,
+    5,
+    9
+   ]
+  },
+  {
+   "id": "chakalaka",
+   "name": "Chakalaka",
+   "native": "Chakalaka",
+   "roman": null,
+   "tier": "core",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    3,
+    5
+   ]
+  },
+  {
+   "id": "potjiekos",
+   "name": "Potjiekos",
+   "native": "Potjiekos",
+   "roman": null,
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    3,
+    5
+   ]
+  },
+  {
+   "id": "vetkoek",
+   "name": "Vetkoek",
+   "native": "Vetkoek",
+   "roman": null,
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    5
+   ]
+  },
+  {
+   "id": "cape_malay_curry",
+   "name": "Cape Malay curry",
+   "native": "Cape Malay curry",
+   "roman": null,
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    4,
+    5,
+    6,
+    10
+   ],
+   "links": [
+    {
+     "type": "fusion",
+     "cuisine": "indonesian",
+     "dish": null,
+     "note": "Cape Malay curries come from the cooking of Indonesian, Malay and Indian Muslim exiles and enslaved people brought by the Dutch East India Company; combined with Cape ingredients and Dutch kitchens.",
+     "src": [
+      18,
+      17,
+      20
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tomato_bredie",
+   "name": "Tomato bredie",
+   "native": "Tamatiebredie",
+   "roman": null,
+   "tier": "core",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    5,
+    8,
+    9,
+    10
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "indonesian",
+     "dish": null,
+     "note": "Bredie (the word and long-stewed meat and vegetable method) was introduced by the Malay slaves at the Cape.",
+     "src": [
+      17,
+      21
+     ]
+    },
+    {
+     "type": "descends",
+     "cuisine": "malaysian_singaporean",
+     "dish": null,
+     "note": "Bredie (the word and long-stewed meat and vegetable method) was introduced by the Malay slaves at the Cape.",
+     "src": [
+      17,
+      21
+     ]
+    }
+   ]
+  },
+  {
+   "id": "braaibroodjie",
+   "name": "Braaibroodjie",
+   "native": "Braaibroodjie",
+   "roman": null,
+   "tier": "core",
+   "category": "street",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    6,
+    8
+   ]
+  },
+  {
+   "id": "koeksisters",
+   "name": "Koeksisters",
+   "native": "Koeksisters",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    3,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "sosaties",
+   "name": "Sosaties",
+   "native": "Sosaties",
+   "roman": null,
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    7,
+    10
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "indonesian",
+     "dish": "satay",
+     "note": "Cape Malay dish whose name comes from sate (skewered meat) and saus; descends from satay.",
+     "src": [
+      22,
+      21
+     ]
+    }
+   ]
+  },
+  {
+   "id": "umngqusho",
+   "name": "Umngqusho (samp and beans)",
+   "native": "Umngqusho (samp and beans)",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    4,
+    5,
+    6,
+    7,
+    12
+   ]
+  },
+  {
+   "id": "waterblommetjie_bredie",
+   "name": "Waterblommetjie bredie",
+   "native": "Waterblommetjiebredie",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    7,
+    9,
+    10
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "indonesian",
+     "dish": null,
+     "note": "Bredie method introduced by Malay slaves, applied to a local Cape water flower; uncertain how much is Malay and how much Cape Dutch.",
+     "src": [
+      17,
+      21
+     ]
+    },
+    {
+     "type": "descends",
+     "cuisine": "malaysian_singaporean",
+     "dish": null,
+     "note": "Bredie method introduced by Malay slaves, applied to a local Cape water flower; uncertain how much is Malay and how much Cape Dutch.",
+     "src": [
+      17,
+      21
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mala_mogodu",
+   "name": "Mala mogodu (tripe)",
+   "native": "Mala mogodu",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    3,
+    7
+   ]
+  },
+  {
+   "id": "kota",
+   "name": "Kota (spatlo)",
+   "native": "Kota (spatlo)",
+   "roman": null,
+   "tier": "extended",
+   "category": "street",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "gatsby",
+   "name": "Gatsby",
+   "native": "Gatsby",
+   "roman": null,
+   "tier": "extended",
+   "category": "street",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    5,
+    7,
+    10
+   ]
+  },
+  {
+   "id": "dombolo",
+   "name": "Dombolo (steamed bread)",
+   "native": "Amadombolo",
+   "roman": null,
+   "tier": "extended",
+   "category": "bread",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    5,
+    7
+   ]
+  },
+  {
+   "id": "yellow_rice",
+   "name": "Cape Malay yellow rice",
+   "native": "Geelrys",
+   "roman": null,
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    4,
+    6,
+    7
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "indonesian",
+     "dish": null,
+     "note": "Cape Malay yellow rice with raisins and cinnamon comes from the Cape Malay community of the Dutch East India Company era (ancestor dish not named in sources).",
+     "src": [
+      20,
+      17
+     ]
+    }
+   ]
+  },
+  {
+   "id": "denningvleis",
+   "name": "Denningvleis",
+   "native": "Denningvleis",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    5,
+    8
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "indonesian",
+     "dish": null,
+     "note": "Braised lamb with cloves, nutmeg and vinegar; a Cape Malay dish of the enslaved Southeast Asian community (ancestor dish not named).",
+     "src": [
+      21,
+      17
+     ]
+    }
+   ]
+  },
+  {
+   "id": "morogo",
+   "name": "Morogo (wild greens)",
+   "native": "Morogo",
+   "roman": null,
+   "tier": "extended",
+   "category": "side",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    5,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "chicken_feet",
+   "name": "Walkie talkies (chicken feet)",
+   "native": "Amanqina",
+   "roman": null,
+   "tier": "extended",
+   "category": "street",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    5,
+    7
+   ]
+  },
+  {
+   "id": "pickled_fish",
+   "name": "Pickled fish",
+   "native": "Ingelegde vis",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    5,
+    7
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "indonesian",
+     "dish": null,
+     "note": "Pickled fish is listed as part of the Cape Malay contribution to Cape cooking (ancestor dish not named).",
+     "src": [
+      20
+     ]
+    }
+   ]
+  },
+  {
+   "id": "frikkadelle",
+   "name": "Frikkadelle",
+   "native": "Frikkadelle",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    7
+   ]
+  },
+  {
+   "id": "peri_peri_chicken",
+   "name": "Peri-peri chicken",
+   "native": "Peri-peri chicken",
+   "roman": null,
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    5,
+    8,
+    10
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "portuguese",
+     "dish": "frango_piri_piri",
+     "note": "Afro-Lusitanian grilled chicken with piri-piri from Mozambique (frango a cafreal, galinha a Zambeziana), brought to South Africa by Portuguese-Mozambican communities and popularised by Nando's.",
+     "src": [
+      24,
+      25
+     ]
+    }
+   ]
+  },
+  {
+   "id": "durban_curry",
+   "name": "Durban curry",
+   "native": null,
+   "roman": null,
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    14,
+    15
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "south_indian",
+     "dish": null,
+     "note": "Curry of the Indian indentured labourers brought to Natal from 1860, made red and hot with oil, fresh chilli, curry leaves, tomato and potatoes.",
+     "src": [
+      14
+     ]
+    },
+    {
+     "type": "descends",
+     "cuisine": "north_indian",
+     "dish": null,
+     "note": "Curry of the Indian indentured labourers brought to Natal from 1860, made red and hot with oil, fresh chilli, curry leaves, tomato and potatoes.",
+     "src": [
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "id": "durban_breyani",
+   "name": "Breyani (Durban biryani)",
+   "native": null,
+   "roman": null,
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    14,
+    16
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "north_indian",
+     "dish": "biryani",
+     "note": "Biryani of the Natal Indian community, with potatoes added, which the Durban source calls unheard of in India.",
+     "src": [
+      14
+     ]
+    },
+    {
+     "type": "descends",
+     "cuisine": "south_indian",
+     "dish": null,
+     "note": "Biryani of the Natal Indian community, with potatoes added, which the Durban source calls unheard of in India.",
+     "src": [
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "id": "koesisters",
+   "name": "Cape Malay koesisters",
+   "native": null,
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    17,
+    18,
+    19
+   ]
+  }
+ ],
+ "pantry": [
+  {
+   "id": "curry_powder",
+   "name": "Curry powder",
+   "native": "Kerriepoeier",
+   "type": "spice",
+   "src": [
+    8,
+    12,
+    13
+   ]
+  },
+  {
+   "id": "fruit_chutney",
+   "name": "Fruit chutney (Mrs H.S. Ball's)",
+   "native": "Blatjang",
+   "type": "sauce",
+   "src": [
+    8,
+    12,
+    13
+   ]
+  },
+  {
+   "id": "atchar",
+   "name": "Atchar",
+   "native": "Atjar",
+   "type": "pickle",
+   "src": [
+    12,
+    13
+   ]
+  },
+  {
+   "id": "peri_peri_sauce",
+   "name": "Peri-peri sauce",
+   "native": "Peri-peri",
+   "type": "sauce",
+   "src": [
+    11,
+    13
+   ]
+  },
+  {
+   "id": "amasi",
+   "name": "Amasi (soured milk)",
+   "native": "Amasi / maas",
+   "type": "dairy",
+   "src": [
+    7,
+    13
+   ]
+  },
+  {
+   "id": "coriander_seed",
+   "name": "Coriander seed",
+   "native": "Koljander",
+   "type": "spice",
+   "src": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "cumin",
+   "name": "Cumin",
+   "native": "Komyn",
+   "type": "spice",
+   "src": [
+    12,
+    13
+   ]
+  },
+  {
+   "id": "turmeric",
+   "name": "Turmeric",
+   "native": "Borrie",
+   "type": "spice",
+   "src": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "cinnamon",
+   "name": "Cinnamon",
+   "native": "Kaneel",
+   "type": "spice",
+   "src": [
+    2,
+    8
+   ]
+  },
+  {
+   "id": "clove",
+   "name": "Clove",
+   "native": "Naeltjie",
+   "type": "spice",
+   "src": [
+    2,
+    8
+   ]
+  },
+  {
+   "id": "cardamom",
+   "name": "Cardamom",
+   "native": "Kardemom",
+   "type": "spice",
+   "src": [
+    8,
+    10
+   ]
+  },
+  {
+   "id": "nutmeg",
+   "name": "Nutmeg",
+   "native": "Neutmuskaat",
+   "type": "spice",
+   "src": [
+    2,
+    8
+   ]
+  },
+  {
+   "id": "allspice",
+   "name": "Allspice",
+   "native": "Wonderpeper",
+   "type": "spice",
+   "src": [
+    5,
+    12
+   ]
+  },
+  {
+   "id": "ginger",
+   "name": "Ginger",
+   "native": "Gemmer",
+   "type": "aromatic",
+   "src": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "fennel_seed",
+   "name": "Fennel seed",
+   "native": "Vinkelsaad",
+   "type": "spice",
+   "src": [
+    7,
+    12
+   ]
+  },
+  {
+   "id": "tamarind",
+   "name": "Tamarind",
+   "native": "Tamarinde",
+   "type": "paste",
+   "src": [
+    5,
+    12
+   ]
+  },
+  {
+   "id": "worcestershire_sauce",
+   "name": "Worcestershire sauce",
+   "native": "Worcestersous",
+   "type": "sauce",
+   "src": [
+    7,
+    8
+   ]
+  }
+ ],
+ "sources": [
+  "https://www.sbs.com.au/food/article/south-african-recipes/dl1oo7bnl",
+  "https://expatica.com/za/lifestyle/food-drink/top-south-african-foods-with-recipes-504435",
+  "https://www.scottdunn.com/us/blog/traditional-food-south-africa",
+  "https://www.mashed.com/873900/the-best-south-african-foods-you-probably-havent-tried-yet",
+  "https://matadornetwork.com/read/essential-dishes-south-africa",
+  "https://www.inyourpocket.com/southafrica/johannesburg/articles/an-a-z-guide-to-south-african-food",
+  "https://discoverafrica.com/blog/10-must-try-dishes-from-south-africa",
+  "https://en.wikipedia.org/wiki/South_African_cuisine",
+  "https://www.tastingtable.com/1449152/essential-ingredients-south-african-cooking",
+  "https://www.frommers.com/destinations/south-africa/in-depth/cuisine/",
+  "https://www.remitly.com/blog/lifestyle-culture/traditional-south-african-dishes/",
+  "https://www.bona.co.za/lifestyle/inside-the-south-african-pantry-the-everyday-essentials-we-cant-live-without",
+  "https://www.sbs.com.au/food/article/key-ingredients-south-african/30pg0abbw",
+  "https://taste.co.za/?p=143683",
+  "https://www.southafrica.net/za/en/travel/article/all-you-need-to-know-about-durban-indian-cuisine",
+  "https://www.nationalgeographic.com/travel/article/where-to-eat-bunny-chow-in-durban-the-citys-beloved-curry-in-a-loaf-dish",
+  "https://citizen.co.za/lifestyle/food-and-drink/biryani-the-dish-to-serve-on-all-best-and-auspicious-occasions",
+  "https://www.southafrica.net/ug/en/travel/article/cape-malay-cuisine-food-that-feeds-the-soul",
+  "https://www.dailymaverick.co.za/article/2020-07-30-the-complex-history-of-cape-muslim-cuisine/",
+  "https://en.wikipedia.org/wiki/Koeksister",
+  "https://en.wikipedia.org/wiki/Afrikaner_cuisine",
+  "https://www.timeslive.co.za/sunday-times/lifestyle/food/2019-03-28-cape-malay-recipes-have-had-a-lasting--delicious-impact-on-how-sa-eats/",
+  "https://en.wikipedia.org/wiki/Sosatie",
+  "https://en.wikipedia.org/wiki/Bunny_chow",
+  "https://southafrica.net/gl/en/travel/article/portuguese-and-mozambican-magic-afro-lusitanian-food",
+  "https://mozambiquehistory.net/cozinha.php"
+ ],
+ "matches": {},
+ "notes": [
+  "Scope: covers South Africa mainly, with peri-peri chicken for the Mozambican and Portuguese link. No sadza, nshima, matapa or muamba were added because I did not read pages on Zimbabwe, Zambia, Mozambique or Angola; they are candidates.",
+  "Uncertain: malva pudding is a baked sponge pudding and milk tart (melktert) is a tart, so both are left out; malva pudding is the closest call. Hertzoggies and rusks are baked and also out.",
+  "Uncertain: bunny chow, kota and gatsby are served in bought bread, but the dish is the curry or filling, so they are kept as street dishes. Braaibroodjie is toasted on the braai, not baked.",
+  "Scope: rooibos tea is left out as a thin drink. Cornmeal and samp are left out of the pantry as staple starches.",
+  "Candidate (one or two weak mentions): smiley (cooked head), snoek on the braai, samoosas, biryani, pumpkin fritters, fish and chips, roosterkoek, potbrood, mopane worms, canned pilchards.",
+  "Uncertain: umngqusho and denningvleis tiers and rarities are my judgement. Pickled fish is marked legendary as a Cape festive (Easter) dish, but the sources I read only name it, they do not say it is festive.",
+  "Uncertain: walkie talkies is the Wikipedia/IYP street name for chicken feet; native uses the Zulu amanqina from Wikipedia.",
+  "Scope: durban_curry added in the 2026-12-15 links review (fusion or descended dish).",
+  "Scope: durban_breyani added in the 2026-12-15 links review (fusion or descended dish).",
+  "Scope: koesisters added in the 2026-12-15 links review (fusion or descended dish)."
+ ]
+}

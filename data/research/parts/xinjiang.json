@@ -1,0 +1,378 @@
+{
+ "region": "east_asia",
+ "cuisine": "xinjiang",
+ "dishes": [
+  {
+   "id": "polo_xinjiang",
+   "name": "Uyghur polo",
+   "native": "抓饭 / پولۇ",
+   "roman": "zhuafan / polo",
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "central_asian",
+     "dish": "plov",
+     "note": "Xinjiang polu is the Uyghur form of Central Asian plov.",
+     "src": [
+      8
+     ]
+    },
+    {
+     "type": "version",
+     "cuisine": "afghan",
+     "dish": "kabuli_pulao",
+     "note": "Distinct regional rice pilafs.",
+     "src": []
+    },
+    {
+     "type": "version",
+     "cuisine": "east_african",
+     "dish": "pilau_swahili",
+     "note": "Distinct regional rice pilafs.",
+     "src": []
+    }
+   ]
+  },
+  {
+   "id": "laghman",
+   "name": "Laghman",
+   "native": "拌面 / لەڭمەن",
+   "roman": "banmian / laghman",
+   "tier": "core",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "northern_chinese",
+     "dish": null,
+     "note": "Laghman is likely a loanword from Chinese lamian (pulled noodles) and adapts northern Chinese noodle dishes.",
+     "src": [
+      9
+     ]
+    },
+    {
+     "type": "version",
+     "cuisine": "central_asian",
+     "dish": "laghman_central_asian",
+     "note": "Central Asian lagman is the same pulled-noodle dish in a Dungan and Kazakh form.",
+     "src": [
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dapanji",
+   "name": "Dapanji (big plate chicken)",
+   "native": "大盘鸡 / چوڭ تەخسە توخۇ قورۇمىسى",
+   "roman": "dapanji",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    7
+   ],
+   "links": [
+    {
+     "type": "fusion",
+     "cuisine": "sichuan",
+     "dish": null,
+     "note": "Invented in Shawan in the 1980s by a Sichuan migrant chef who mixed chili with chicken and potatoes to recreate a Sichuan taste, then made halal for Uyghur customers.",
+     "src": [
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kawap",
+   "name": "Xinjiang lamb kebabs",
+   "native": "羊肉串 / كاۋاپ",
+   "roman": "yangrouchuan / kawap",
+   "tier": "core",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "id": "naren",
+   "name": "Naren",
+   "native": "纳仁 / نارىن",
+   "roman": "naren",
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": "yutaza",
+   "name": "Yutaza (steamed layered bread)",
+   "native": "油塔子 / يۇتازا",
+   "roman": "youtazi / yutaza",
+   "tier": "extended",
+   "category": "bread",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": "gosh_nan",
+   "name": "Goshnan (nang filled with meat)",
+   "native": "馕包肉 / گۆشنان",
+   "roman": "nangbaorou / goshnan",
+   "tier": "extended",
+   "category": "bread",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    5
+   ]
+  },
+  {
+   "id": "matang",
+   "name": "Matang (Xinjiang nut candy)",
+   "native": "麻糖 / ماتاڭ",
+   "roman": "matang",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    5
+   ]
+  },
+  {
+   "id": "manta",
+   "name": "Manta (Uyghur steamed dumplings)",
+   "native": "曼塔 / مانتا",
+   "roman": "manta",
+   "tier": "core",
+   "category": "dumpling",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    6,
+    7
+   ]
+  },
+  {
+   "id": "stuffed_lamb_intestine",
+   "name": "Stuffed lamb intestine (rice sausage)",
+   "native": "米肠子",
+   "roman": "michangzi",
+   "tier": "extended",
+   "category": "other",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "xinjiang_ice_cream",
+   "name": "Xinjiang ice cream",
+   "native": "冰淇淋 / مۇزقايماق",
+   "roman": "bingqilin / muzqaymaq",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    4
+   ]
+  }
+ ],
+ "pantry": [
+  {
+   "id": "cumin",
+   "name": "Cumin",
+   "native": "孜然 / زېرە",
+   "type": "spice",
+   "src": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "chili_flakes",
+   "name": "Chili flakes and powder",
+   "native": "辣椒面 / چىلى",
+   "type": "spice",
+   "src": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "black_pepper",
+   "name": "Black pepper",
+   "native": "黑胡椒",
+   "type": "spice",
+   "src": [
+    0,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "white_pepper",
+   "name": "White pepper",
+   "native": "白胡椒",
+   "type": "spice",
+   "src": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": "huajiao",
+   "name": "Sichuan peppercorn",
+   "native": "花椒",
+   "type": "spice",
+   "src": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "nigella_seed",
+   "name": "Black cumin (nigella) seeds",
+   "native": "黑种草籽 / قارا زىرە",
+   "type": "nut",
+   "src": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": "sesame_seed",
+   "name": "Sesame seeds",
+   "native": "芝麻 / كۈنجۈت",
+   "type": "nut",
+   "src": [
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "ginger",
+   "name": "Ginger",
+   "native": "姜 / زەنجىۋىل",
+   "type": "aromatic",
+   "src": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "chili_sauce",
+   "name": "Laza (Uyghur chili sauce)",
+   "native": "辣子 / لازا",
+   "type": "sauce",
+   "src": [
+    2,
+    6
+   ]
+  },
+  {
+   "id": "yogurt",
+   "name": "Yogurt",
+   "native": "酸奶 / قېتىق",
+   "type": "dairy",
+   "src": [
+    2,
+    3
+   ]
+  }
+ ],
+ "sources": [
+  "https://www.farwestchina.com/cuisine/uyghur-food-best-xinjia",
+  "https://www.cathaypacific.com/cx/en_SA/inspiration/dining/ultimate-guide-xinjiang-cuisine.html",
+  "https://en.wikipedia.org/wiki/Uyghur_cuisine",
+  "https://www.travelofchina.com/xinjiang-food/",
+  "https://www.chinaxiantour.com/xinjiang-travel-guide/xinjiang-cuisine.html",
+  "https://www.thebeijinger.com/node/1667462",
+  "https://www.uncorneredmarket.com/top-10-xinjiang-dishes/",
+  "https://dcist.com/story/17/01/26/uyghur-cuisine-explainer",
+  "https://en.wikipedia.org/wiki/Pilaf",
+  "https://en.wikipedia.org/wiki/Laghman_%28food%29",
+  "https://en.wikipedia.org/wiki/Dapanji"
+ ],
+ "matches": {},
+ "notes": [
+  "Scope: oven-baked items are excluded: samsa (kao baozi, baked in a tunur), nang and girde bread, tunur kawap, bakkali-style cookies and pies.",
+  "Id: laghman lives here (laghman_central_asian is the Central Asian version); polo_xinjiang is the Xinjiang version of plov.",
+  "Id: kawap, naren, yutaza, gosh_nan and matang are local names with no clash found in the existing parts files.",
+  "Uncertain: kawap (lamb skewers) is grilled over charcoal and is feasible at home; kao_quan_yang is marked infeasible. Dapanji is of Han and Hui origin in Xinjiang but all six sources call it a Xinjiang staple.",
+  "Uncertain: chili_flakes merges chili powder and flakes; Xinjiang sources list both.",
+  "Candidate: shorpa and suykash (Wikipedia only), suoman, nokot and serik ash (Uncornered Market only), chuchura and sangza and sambusa and maxar (Wikipedia only), yangza tang, naren-style stir-fried rice noodles and kaogeda (Travel of China only), piyaz baozi (Cathay Pacific only), gangzirou (China Xian Tour only) each had one usable publisher; the web search budget ran out before a second source could be found.",
+  "Candidate: vinegar (named for naren and as a table sauce by two sources but no single product id) and lamb tail fat or animal fat (Wikipedia, China Xian Tour) were left out of the pantry as too generic.",
+  "Scope: samsa, nang, girde nan, tunur kawap, baklava and napoleon cake are baked and left out; whole roast lamb (listed by China Xian Tour) is a showpiece and left out; suannai (thick yogurt) is covered by the yogurt pantry item, not a dish.",
+  "Uncertain: stuffed lamb intestine has only an English name in both sources; the Chinese name 米肠子 is from general knowledge and should be checked. Xinjiang ice cream native muzqaymaq is likewise unverified in the sources.",
+  "Uncertain: source 5 (thebeijinger.com) did not respond on a later check, so goshnan (sources 2 and 5) could not be re-verified; Wikipedia does list goshnan.",
+  "Id: manta has no clash in existing parts files (central_asian uses chuchvara and no bare manta); if Central Asian or Turkish lists add manta, theirs should be suffixed."
+ ]
+}

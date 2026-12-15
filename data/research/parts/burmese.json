@@ -1,0 +1,871 @@
+{
+ "region": "southeast_asia",
+ "cuisine": "burmese",
+ "dishes": [
+  {
+   "id": "mohinga",
+   "name": "Mohinga",
+   "native": "မုန့်ဟင်းခါး",
+   "roman": "mont hin gar",
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "laphet_thoke",
+   "name": "Laphet thoke (tea leaf salad)",
+   "native": "လက်ဖက်သုပ်",
+   "roman": "lahpet thoke",
+   "tier": "core",
+   "category": "salad",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    9
+   ]
+  },
+  {
+   "id": "shan_khao_swe",
+   "name": "Shan noodles",
+   "native": "ရှမ်းခေါက်ဆွဲ",
+   "roman": "shan khauk swe",
+   "tier": "core",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    4,
+    7,
+    9
+   ]
+  },
+  {
+   "id": "ohn_no_khao_swe",
+   "name": "Ohn no khao swe (coconut chicken noodles)",
+   "native": "အုန်းနို့ခေါက်ဆွဲ",
+   "roman": "ohn no khauk swe",
+   "tier": "core",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    4,
+    8,
+    9,
+    10,
+    15
+   ]
+  },
+  {
+   "id": "nan_gyi_thoke",
+   "name": "Nan gyi thoke (Mandalay mont di)",
+   "native": "နန်းကြီးသုပ်",
+   "roman": "nan gyi thoke",
+   "tier": "core",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    4,
+    6,
+    10
+   ]
+  },
+  {
+   "id": "wet_tha_hin",
+   "name": "Burmese pork curry (wet tha hin)",
+   "native": "ဝက်သားဟင်း",
+   "roman": "wet tha hin",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    6,
+    8,
+    16
+   ]
+  },
+  {
+   "id": "pazun_hin",
+   "name": "Burmese shrimp curry (pazun hin)",
+   "native": "ပုစွန်ဟင်း",
+   "roman": "pazun hin",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    10,
+    14
+   ]
+  },
+  {
+   "id": "kyay_oh",
+   "name": "Kyay oh",
+   "native": "ကြေးအိုး",
+   "roman": "kyay oh",
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    9,
+    15,
+    16
+   ]
+  },
+  {
+   "id": "meeshay",
+   "name": "Meeshay",
+   "native": "မီးရှေ့",
+   "roman": "mi shay",
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    5,
+    6,
+    10,
+    16
+   ]
+  },
+  {
+   "id": "shan_tofu",
+   "name": "Shan tofu (tofu nway)",
+   "native": "ရှမ်းတို့ဟူး",
+   "roman": "shan tohu",
+   "tier": "core",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    4,
+    5,
+    6,
+    8,
+    10
+   ]
+  },
+  {
+   "id": "gyin_thoke",
+   "name": "Gyin thoke (ginger salad)",
+   "native": "ချင်းသုပ်",
+   "roman": "gyin thoke",
+   "tier": "extended",
+   "category": "salad",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    4,
+    16
+   ]
+  },
+  {
+   "id": "khauk_swe_thoke",
+   "name": "Khauk swe thoke (noodle salad)",
+   "native": "ခေါက်ဆွဲသုပ်",
+   "roman": "khauk swe thoke",
+   "tier": "core",
+   "category": "salad",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    13,
+    16
+   ]
+  },
+  {
+   "id": "samusa_thoke",
+   "name": "Samusa thoke (samosa salad)",
+   "native": "စမူဆာသုပ်",
+   "roman": "samuza thoke",
+   "tier": "core",
+   "category": "salad",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    5,
+    13,
+    14
+   ],
+   "links": [
+    {
+     "type": "fusion",
+     "cuisine": "north_indian",
+     "dish": "samosa",
+     "note": "Indian samosa chopped into a Burmese tossed thoke salad with cabbage, herbs and tamarind.",
+     "src": [
+      22,
+      20
+     ]
+    }
+   ]
+  },
+  {
+   "id": "let_thoke_sone",
+   "name": "Let thoke sone",
+   "native": "လက်သုပ်စုံ",
+   "roman": "let thoke son",
+   "tier": "extended",
+   "category": "salad",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "danbauk",
+   "name": "Danbauk (Burmese biryani)",
+   "native": "ဒံပေါက်",
+   "roman": "dan pauk",
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    5,
+    7,
+    16
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "north_indian",
+     "dish": "biryani",
+     "note": "Myanmar's answer to Indian biryani, brought by the Indian Muslim community.",
+     "src": [
+      21
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hsi_htamin",
+   "name": "Hsi htamin (turmeric oil rice)",
+   "native": "ဆီထမင်း",
+   "roman": "hsi htamin",
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    4,
+    16
+   ]
+  },
+  {
+   "id": "htamin_gyaw",
+   "name": "Htamin gyaw (Burmese fried rice)",
+   "native": "ထမင်းကြော်",
+   "roman": "htamin gyaw",
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    13,
+    16
+   ]
+  },
+  {
+   "id": "ohn_htamin",
+   "name": "Ohn htamin (coconut rice)",
+   "native": "အုန်းထမင်း",
+   "roman": "ohn htamin",
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    8,
+    10,
+    16
+   ]
+  },
+  {
+   "id": "htamin_jin",
+   "name": "Htamin jin (fermented rice)",
+   "native": "ထမင်းချဉ်",
+   "roman": "htamin gyin",
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    8,
+    10,
+    16
+   ]
+  },
+  {
+   "id": "kat_kyi_kaik",
+   "name": "Kat kyi kaik",
+   "native": "ကပ်ကြေးကိုက်",
+   "roman": "kat kyi kaik",
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "sigyet_khauk_swe",
+   "name": "Sigyet khauk swe",
+   "native": "ဆီချက်ခေါက်ဆွဲ",
+   "roman": "hsi gyet khauk swe",
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    8
+   ]
+  },
+  {
+   "id": "kyar_zan_hinga",
+   "name": "Kyar zan hinga (glass noodle soup)",
+   "native": "ကြာဆံဟင်းခါး",
+   "roman": "kya zan hin gar",
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "palata",
+   "name": "Palata",
+   "native": "ပလာတာ",
+   "roman": "pa la ta",
+   "tier": "core",
+   "category": "bread",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    13,
+    14
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "north_indian",
+     "dish": null,
+     "note": "Burmese interpretation of Indian paratha, brought by Indian communities under British rule.",
+     "src": [
+      19,
+      20
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a_kyaw",
+   "name": "A kyaw (Burmese fritters)",
+   "native": "အကြော်",
+   "roman": "a kyaw",
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    10,
+    16
+   ]
+  },
+  {
+   "id": "htamane",
+   "name": "Htamane (festival sticky rice)",
+   "native": "ထမနဲ",
+   "roman": "htamane",
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    4,
+    8,
+    16
+   ]
+  },
+  {
+   "id": "mont_lin_ma_yar",
+   "name": "Mont lin ma yar",
+   "native": "မုန့်လင်မယား",
+   "roman": "mont lin ma yar",
+   "tier": "core",
+   "category": "snack",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    4,
+    7,
+    15
+   ]
+  },
+  {
+   "id": "mont_lone_yay_paw",
+   "name": "Mont lone yay paw",
+   "native": "မုန့်လုံးရေပေါ်",
+   "roman": "mont lone yay baw",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    4,
+    13
+   ]
+  },
+  {
+   "id": "ngapyaw_baung",
+   "name": "Ngapyaw baung (banana coconut pudding)",
+   "native": "ငှက်ပျောပေါင်း",
+   "roman": "nga pyaw baung",
+   "tier": "core",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "shwe_yin_aye",
+   "name": "Shwe yin aye",
+   "native": "ရွှေရင်အေး",
+   "roman": "shwe yin aye",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    8,
+    12
+   ]
+  },
+  {
+   "id": "phaluda",
+   "name": "Phaluda (Burmese falooda)",
+   "native": "ဖာလူဒါ",
+   "roman": "hpa lu da",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    8,
+    16
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "pakistani",
+     "dish": "falooda",
+     "note": "Burmese falooda, a descendant of Persian faloodeh via India.",
+     "src": [
+      23
+     ]
+    }
+   ]
+  },
+  {
+   "id": "htoe_mont",
+   "name": "Htoe mont",
+   "native": "ထိုးမုန့်",
+   "roman": "htoe mont",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "kyauk_kyaw",
+   "name": "Kyauk kyaw (agar jelly)",
+   "native": "ကျောက်ကျော",
+   "roman": "kyauk kyaw",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    8,
+    12
+   ]
+  },
+  {
+   "id": "mont_let_saung",
+   "name": "Mont let saung",
+   "native": "မုန့်လက်ဆောင်း",
+   "roman": "mont let saung",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    12
+   ]
+  },
+  {
+   "id": "bein_mont",
+   "name": "Bein mont",
+   "native": "ဘိန်းမုန့်",
+   "roman": "bein mont",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    13
+   ]
+  }
+ ],
+ "pantry": [
+  {
+   "id": "ngapi",
+   "name": "Ngapi (fermented fish paste)",
+   "native": "ငါးပိ",
+   "type": "paste",
+   "src": [
+    1,
+    3,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "fish_sauce",
+   "name": "Fish sauce",
+   "native": "ငံပြာရည်",
+   "type": "sauce",
+   "src": [
+    1,
+    3,
+    6,
+    17
+   ]
+  },
+  {
+   "id": "soy_sauce",
+   "name": "Soy sauce",
+   "native": "ပဲငံပြာရည်",
+   "type": "sauce",
+   "src": [
+    6,
+    17
+   ]
+  },
+  {
+   "id": "pon_ye_gyi",
+   "name": "Pon ye gyi (fermented bean paste)",
+   "native": "ပုန်းရည်ကြီး",
+   "type": "paste",
+   "src": [
+    6,
+    18
+   ]
+  },
+  {
+   "id": "turmeric",
+   "name": "Turmeric",
+   "native": "နနွင်း",
+   "type": "spice",
+   "src": [
+    1,
+    2,
+    3,
+    5
+   ]
+  },
+  {
+   "id": "dried_chili",
+   "name": "Dried red chilies",
+   "native": "ငရုတ်သီးခြောက်",
+   "type": "spice",
+   "src": [
+    3,
+    9,
+    17
+   ]
+  },
+  {
+   "id": "chickpea_flour",
+   "name": "Toasted chickpea flour",
+   "native": "ပဲမှုန့်",
+   "type": "other",
+   "src": [
+    1,
+    2,
+    3,
+    10
+   ]
+  },
+  {
+   "id": "dried_shrimp",
+   "name": "Dried shrimp",
+   "native": "ပုစွန်ခြောက်",
+   "type": "other",
+   "src": [
+    1,
+    3,
+    6,
+    9
+   ]
+  },
+  {
+   "id": "ginger",
+   "name": "Ginger",
+   "native": "ချင်း",
+   "type": "aromatic",
+   "src": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "lemongrass",
+   "name": "Lemongrass",
+   "native": "စပါးလင်",
+   "type": "aromatic",
+   "src": [
+    1,
+    2,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "shallot",
+   "name": "Shallot",
+   "native": "ရှောလော့",
+   "type": "aromatic",
+   "src": [
+    2,
+    4,
+    6
+   ]
+  },
+  {
+   "id": "cilantro",
+   "name": "Cilantro",
+   "native": "နံနံပင်",
+   "type": "herb",
+   "src": [
+    1,
+    2,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "tamarind",
+   "name": "Tamarind",
+   "native": "မန်ကျည်း",
+   "type": "paste",
+   "src": [
+    2,
+    6,
+    10
+   ]
+  },
+  {
+   "id": "lime",
+   "name": "Lime",
+   "native": "သံပုရာ",
+   "type": "citrus",
+   "src": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "lahpet",
+   "name": "Pickled tea leaves (lahpet)",
+   "native": "လက်ဖက်",
+   "type": "pickle",
+   "src": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "peanut_oil",
+   "name": "Peanut oil",
+   "native": "ပဲဆီ",
+   "type": "fat",
+   "src": [
+    3,
+    9
+   ]
+  },
+  {
+   "id": "fried_garlic",
+   "name": "Fried garlic",
+   "native": "ကြက်သွန်ဖြူကြော်",
+   "type": "garnish",
+   "src": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "sesame_seed",
+   "name": "Toasted sesame seeds",
+   "native": "နှမ်း",
+   "type": "nut",
+   "src": [
+    2,
+    3,
+    4,
+    9
+   ]
+  },
+  {
+   "id": "peanut",
+   "name": "Roasted peanuts",
+   "native": "မြေပဲ",
+   "type": "nut",
+   "src": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "coconut_milk",
+   "name": "Coconut milk",
+   "native": "အုန်းနို့",
+   "type": "fat",
+   "src": [
+    4,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "palm_sugar",
+   "name": "Jaggery (palm sugar)",
+   "native": "တာလ်ကျည်းသကြား",
+   "type": "sweetener",
+   "src": [
+    1,
+    8,
+    9
+   ]
+  }
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/List_of_Burmese_dishes",
+  "https://www.foodrepublic.com/2017/02/22/burmese-food-primer/",
+  "https://explorepartsunknown.com/myanmar/myanmar-in-five-dishes/",
+  "https://www.sbs.com.au/food/article/in-the-kitchen-burmese/vb0dvyn8m",
+  "https://www.chefspencil.com/top-burmese-foods/",
+  "https://www.souschef.co.uk/blogs/the-bureau-of-taste/everything-you-need-to-know-about-burmese-food-with-mimi-aye",
+  "https://greatbritishchefs.com/features/burmese-food-cuisine-introduction",
+  "https://www.cathaypacific.com/cx/en_AU/inspiration/dining/how-myanmar-cuisine-is-opening-up-to-the-world.html",
+  "https://trek.zone/en/burma-myanmar/cuisine",
+  "https://ling-app.com/blog/burmese-food/",
+  "https://www.rainforestcruises.com/guides/myanmar-food",
+  "https://grantourismotravels.com/what-to-eat-in-myanmar/",
+  "https://www.chefspencil.com/popular-burmese-desserts/",
+  "https://matadornetwork.com/abroad/guide-myanmar-street-food/",
+  "https://www.storiesbysoumya.com/best-of-myanmar-traditional-food-favorite-dishes-burmese-cuisine/",
+  "https://thesmartlocal.com/read/yangon-street-food/amp/",
+  "https://www.fifteen.net/dishes/burmese",
+  "https://theburmalicious.com/ingredients",
+  "https://en.wikipedia.org/wiki/List_of_ingredients_in_Burmese_cuisine",
+  "https://roadsandkingdoms.com/2017/the-soothing-familiarity-of-curry-scooping-bread/",
+  "https://en.wikipedia.org/wiki/Burmese_cuisine",
+  "https://www.sbs.com.au/food/article/feels-like-home-myanmars-answer-to-the-indian-biryani/jwdnfp5aw",
+  "https://www.thechoppingblock.com/blog/burmese-street-food-samosa-thoke",
+  "https://en.wikipedia.org/wiki/Falooda"
+ ],
+ "matches": {},
+ "notes": [
+  "Id: ngapi is kept separate from terasi because Burmese ngapi is mainly fermented fish paste (MiMi Aye), though shrimp versions exist. peanut, sesame_seed, palm_sugar, coconut_milk, cilantro, tamarind and turmeric reuse ids from other cuisines.",
+  "Id: nan_gyi_thoke covers Mandalay mont di as well; Chef's Pencil and Rainforest Cruises treat them as one or near-one dish. Burmese Shan dishes (khao soi, nam ngiao, sai oua) are listed under Thai.",
+  "Scope: no jonnyDishes for Burmese, so matches is empty. Left out as baked or non-food: sanwin makin, shwe kyi and other semolina or toddy cakes, nan bya (needs a tandoor), laphet yay (thin tea drink). Mont let saung is listed as a thick coconut milk dessert with tapioca and sticky rice, not a drink.",
+  "Uncertain: shan_tofu is rated rare and core; it is a chickpea or split-pea tofu set by hand and named on six pages. chickpea_flour is typed other and may count as a staple starch; it is kept because toasted chickpea flour seasons the thoke salads and mohinga.",
+  "Uncertain: htamin_jin (Inle fermented rice with Shan tofu) and sigyet_khauk_swe have only two usable sources each; htamin_jin is rated legendary as a regional deep cut.",
+  "Uncertain: the trek.zone page was used for several entries; it is a travel blog whose dish list reads as scattered keywords, so entries resting on it are backed by at least one other source.",
+  "Uncertain: shallot native ရှောလော့ is a loanword spelling; the Burmese word for shallot and onion is shared (kyet thun ni), so a reviewer may want to check it.",
+  "Candidate: balachaung (one source), tar la baw, lal tha mar soup, ngapi jet, bazun thoke, thayet chin thoke, kaw yay khauk swe, panthay khauk swe, mont kywe thae, htamin thoke and Burmese chicken curry had one source or Wikipedia only among pages read."
+ ]
+}

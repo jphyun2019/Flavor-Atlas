@@ -1,0 +1,1241 @@
+{
+ "region": "europe",
+ "cuisine": "italian",
+ "dishes": [
+  {
+   "id": "pizza_napoletana",
+   "name": "Pizza napoletana (Margherita)",
+   "native": "Pizza napoletana",
+   "roman": null,
+   "tier": "core",
+   "category": "bread",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "carbonara",
+   "name": "Spaghetti alla carbonara",
+   "native": "Spaghetti alla carbonara",
+   "roman": null,
+   "tier": "core",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    7
+   ]
+  },
+  {
+   "id": "lasagne",
+   "name": "Lasagne alla bolognese",
+   "native": "Lasagne alla bolognese",
+   "roman": null,
+   "tier": "core",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3,
+    7
+   ]
+  },
+  {
+   "id": "tagliatelle_al_ragu",
+   "name": "Tagliatelle al ragù (Bolognese)",
+   "native": "Tagliatelle al ragù",
+   "roman": null,
+   "tier": "core",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "risotto",
+   "name": "Risotto (ai funghi and other styles)",
+   "native": "Risotto",
+   "roman": null,
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    6,
+    7
+   ]
+  },
+  {
+   "id": "risotto_alla_milanese",
+   "name": "Risotto alla milanese",
+   "native": "Risotto alla milanese",
+   "roman": null,
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "tiramisu",
+   "name": "Tiramisù",
+   "native": "Tiramisù",
+   "roman": null,
+   "tier": "core",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "gelato",
+   "name": "Gelato",
+   "native": "Gelato",
+   "roman": null,
+   "tier": "core",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    3,
+    5
+   ]
+  },
+  {
+   "id": "pesto_genovese",
+   "name": "Trofie al pesto genovese",
+   "native": "Trofie al pesto",
+   "roman": null,
+   "tier": "core",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    3,
+    5,
+    7
+   ]
+  },
+  {
+   "id": "cacio_e_pepe",
+   "name": "Cacio e pepe",
+   "native": "Cacio e pepe",
+   "roman": null,
+   "tier": "core",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    3,
+    5,
+    7
+   ]
+  },
+  {
+   "id": "gnocchi",
+   "name": "Gnocchi di patate",
+   "native": "Gnocchi",
+   "roman": null,
+   "tier": "core",
+   "category": "dumpling",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    6
+   ]
+  },
+  {
+   "id": "parmigiana_di_melanzane",
+   "name": "Parmigiana di melanzane",
+   "native": "Parmigiana di melanzane",
+   "roman": null,
+   "tier": "core",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    6,
+    7
+   ]
+  },
+  {
+   "id": "amatriciana",
+   "name": "Bucatini all'amatriciana",
+   "native": "Bucatini all'amatriciana",
+   "roman": null,
+   "tier": "core",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    7
+   ]
+  },
+  {
+   "id": "arancini",
+   "name": "Arancini",
+   "native": "Arancini",
+   "roman": null,
+   "tier": "core",
+   "category": "snack",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "ossobuco",
+   "name": "Ossobuco alla milanese",
+   "native": "Ossobuco alla milanese",
+   "roman": null,
+   "tier": "core",
+   "category": "braise",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "id": "bistecca_alla_fiorentina",
+   "name": "Bistecca alla fiorentina",
+   "native": "Bistecca alla fiorentina",
+   "roman": null,
+   "tier": "core",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "spaghetti_aglio_olio",
+   "name": "Spaghetti aglio, olio e peperoncino",
+   "native": "Spaghetti aglio, olio e peperoncino",
+   "roman": null,
+   "tier": "core",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "tortellini",
+   "name": "Tortellini in brodo",
+   "native": "Tortellini in brodo",
+   "roman": null,
+   "tier": "core",
+   "category": "dumpling",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    7
+   ]
+  },
+  {
+   "id": "minestrone",
+   "name": "Minestrone di verdure",
+   "native": "Minestrone di verdure",
+   "roman": null,
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    7
+   ]
+  },
+  {
+   "id": "pasta_alla_norma",
+   "name": "Pasta alla Norma",
+   "native": "Pasta alla Norma",
+   "roman": null,
+   "tier": "core",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    4,
+    5,
+    7
+   ]
+  },
+  {
+   "id": "orecchiette_cime_di_rapa",
+   "name": "Orecchiette con le cime di rapa",
+   "native": "Orecchiette con le cime di rapa",
+   "roman": null,
+   "tier": "core",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "cotoletta_alla_milanese",
+   "name": "Cotoletta alla milanese",
+   "native": "Cotoletta alla milanese",
+   "roman": null,
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    3,
+    7
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "german_austrian",
+     "dish": "wiener_schnitzel",
+     "note": "See Wiener Schnitzel.",
+     "src": []
+    }
+   ]
+  },
+  {
+   "id": "panna_cotta",
+   "name": "Panna cotta",
+   "native": "Panna cotta",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    3,
+    5
+   ]
+  },
+  {
+   "id": "saltimbocca",
+   "name": "Saltimbocca alla romana",
+   "native": "Saltimbocca alla romana",
+   "roman": null,
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "ribollita",
+   "name": "Ribollita",
+   "native": "Ribollita",
+   "roman": null,
+   "tier": "core",
+   "category": "soup",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    6,
+    7
+   ]
+  },
+  {
+   "id": "polenta",
+   "name": "Polenta",
+   "native": "Polenta",
+   "roman": null,
+   "tier": "core",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    6
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "balkan",
+     "dish": "mamaliga",
+     "note": "Boiled cornmeal; Romanian mămăligă is the same dish made thicker and eaten with sour cream and cheese.",
+     "src": []
+    }
+   ]
+  },
+  {
+   "id": "vitello_tonnato",
+   "name": "Vitello tonnato",
+   "native": "Vitello tonnato",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    4,
+    6
+   ]
+  },
+  {
+   "id": "cannoli",
+   "name": "Cannoli siciliani",
+   "native": "Cannoli siciliani",
+   "roman": null,
+   "tier": "core",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "id": "caponata",
+   "name": "Caponata",
+   "native": "Caponata",
+   "roman": null,
+   "tier": "extended",
+   "category": "side",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    7
+   ]
+  },
+  {
+   "id": "ravioli",
+   "name": "Ravioli",
+   "native": "Ravioli",
+   "roman": null,
+   "tier": "extended",
+   "category": "dumpling",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "pasta_e_fagioli",
+   "name": "Pasta e fagioli",
+   "native": "Pasta e fagioli",
+   "roman": null,
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "penne_arrabbiata",
+   "name": "Penne all'arrabbiata",
+   "native": "Penne all'arrabbiata",
+   "roman": null,
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    7
+   ]
+  },
+  {
+   "id": "spaghetti_puttanesca",
+   "name": "Spaghetti alla puttanesca",
+   "native": "Spaghetti alla puttanesca",
+   "roman": null,
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    7
+   ]
+  },
+  {
+   "id": "fritto_misto",
+   "name": "Fritto misto",
+   "native": "Fritto misto",
+   "roman": null,
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "supli",
+   "name": "Supplì",
+   "native": "Supplì",
+   "roman": null,
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "bruschetta",
+   "name": "Bruschetta al pomodoro",
+   "native": "Bruschetta al pomodoro",
+   "roman": null,
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "impepata_di_cozze",
+   "name": "Impepata di cozze",
+   "native": "Impepata di cozze",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "gnocchi_alla_sorrentina",
+   "name": "Gnocchi alla sorrentina",
+   "native": "Gnocchi alla sorrentina",
+   "roman": null,
+   "tier": "extended",
+   "category": "dumpling",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": "gnudi",
+   "name": "Gnudi",
+   "native": "Gnudi",
+   "roman": null,
+   "tier": "extended",
+   "category": "dumpling",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    6
+   ]
+  },
+  {
+   "id": "canederli",
+   "name": "Canederli",
+   "native": "Canederli",
+   "roman": null,
+   "tier": "extended",
+   "category": "dumpling",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    4
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "german_austrian",
+     "dish": "knodel",
+     "note": "South Tyrol Knödel.",
+     "src": []
+    }
+   ]
+  },
+  {
+   "id": "risi_e_bisi",
+   "name": "Risi e bisi",
+   "native": "Risi e bisi",
+   "roman": null,
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": "fegato_alla_veneziana",
+   "name": "Fegato alla veneziana",
+   "native": "Fegato alla veneziana",
+   "roman": null,
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    7
+   ]
+  },
+  {
+   "id": "pasta_alla_norcina",
+   "name": "Pasta alla norcina",
+   "native": "Pasta alla norcina",
+   "roman": null,
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": "cacciucco",
+   "name": "Cacciucco alla livornese",
+   "native": "Cacciucco alla livornese",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": "brodetto",
+   "name": "Brodetto di pesce",
+   "native": "Brodetto di pesce",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    4
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "balkan",
+     "dish": "brodet",
+     "note": "Adriatic fish stew shared across both coasts.",
+     "src": []
+    }
+   ]
+  },
+  {
+   "id": "coniglio_alla_ligure",
+   "name": "Coniglio alla ligure",
+   "native": "Coniglio alla ligure",
+   "roman": null,
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    6
+   ]
+  },
+  {
+   "id": "olive_ascolane",
+   "name": "Olive all'ascolana",
+   "native": "Olive all'ascolana",
+   "roman": null,
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "arrosticini",
+   "name": "Arrosticini",
+   "native": "Arrosticini",
+   "roman": null,
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    3,
+    4,
+    7
+   ]
+  },
+  {
+   "id": "frico",
+   "name": "Frico",
+   "native": "Frico",
+   "roman": null,
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    4
+   ]
+  },
+  {
+   "id": "maccheroni_alla_chitarra",
+   "name": "Spaghetti alla chitarra",
+   "native": "Spaghetti alla chitarra",
+   "roman": null,
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    4
+   ]
+  },
+  {
+   "id": "culurgiones",
+   "name": "Culurgiones",
+   "native": "Culurgiones",
+   "roman": null,
+   "tier": "extended",
+   "category": "dumpling",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "vincisgrassi",
+   "name": "Vincisgrassi",
+   "native": "Vincisgrassi",
+   "roman": null,
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "fonduta_valdostana",
+   "name": "Fonduta valdostana",
+   "native": "Fonduta valdostana",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": "cotoletta_alla_valdostana",
+   "name": "Costoletta alla valdostana",
+   "native": "Costoletta alla valdostana",
+   "roman": null,
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": "gran_bollito_misto",
+   "name": "Bollito misto",
+   "native": "Gran bollito misto",
+   "roman": null,
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": "bagnetto_verde",
+   "name": "Bagnetto verde",
+   "native": "Bagnetto verde",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": "bagna_cauda",
+   "name": "Bagna cauda",
+   "native": "Bagna càuda",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    3,
+    6
+   ]
+  },
+  {
+   "id": "agnolotti_del_plin",
+   "name": "Agnolotti del plin",
+   "native": "Agnolotti del plin",
+   "roman": null,
+   "tier": "extended",
+   "category": "dumpling",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "sarde_in_saor",
+   "name": "Sarde in saor",
+   "native": "Sarde in saor",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "baccala_alla_vicentina",
+   "name": "Baccalà alla vicentina",
+   "native": "Baccalà alla vicentina",
+   "roman": null,
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "strangolapreti",
+   "name": "Strangolapreti",
+   "native": "Strangolapreti",
+   "roman": null,
+   "tier": "extended",
+   "category": "dumpling",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": "zeppole",
+   "name": "Zeppole",
+   "native": "Zeppole",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    2,
+    7
+   ]
+  },
+  {
+   "id": "panzerotti",
+   "name": "Panzerotti fritti",
+   "native": "Panzerotti",
+   "roman": null,
+   "tier": "extended",
+   "category": "street",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    4
+   ]
+  },
+  {
+   "id": "bombette_pugliesi",
+   "name": "Bombette pugliesi",
+   "native": "Bombette pugliesi",
+   "roman": null,
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    2,
+    6
+   ]
+  }
+ ],
+ "pantry": [
+  {
+   "id": "olive_oil",
+   "name": "Extra virgin olive oil",
+   "native": "Olio extravergine d'oliva",
+   "type": "fat",
+   "src": [
+    8,
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "id": "basil",
+   "name": "Basil",
+   "native": "Basilico",
+   "type": "herb",
+   "src": [
+    8,
+    10
+   ]
+  },
+  {
+   "id": "oregano",
+   "name": "Oregano",
+   "native": "Origano",
+   "type": "herb",
+   "src": [
+    9,
+    10
+   ]
+  },
+  {
+   "id": "rosemary",
+   "name": "Rosemary",
+   "native": "Rosmarino",
+   "type": "herb",
+   "src": [
+    7,
+    10
+   ]
+  },
+  {
+   "id": "peperoncino",
+   "name": "Peperoncino (dried chili)",
+   "native": "Peperoncino",
+   "type": "spice",
+   "src": [
+    9,
+    10
+   ]
+  },
+  {
+   "id": "parmigiano",
+   "name": "Parmigiano Reggiano and Grana Padano",
+   "native": "Parmigiano Reggiano",
+   "type": "cheese",
+   "src": [
+    7,
+    8,
+    10
+   ]
+  },
+  {
+   "id": "pecorino",
+   "name": "Pecorino",
+   "native": "Pecorino",
+   "type": "cheese",
+   "src": [
+    7,
+    10
+   ]
+  },
+  {
+   "id": "gorgonzola",
+   "name": "Gorgonzola",
+   "native": "Gorgonzola",
+   "type": "cheese",
+   "src": [
+    7,
+    8
+   ]
+  },
+  {
+   "id": "anchovy",
+   "name": "Anchovies",
+   "native": "Acciughe",
+   "type": "other",
+   "src": [
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "id": "capers",
+   "name": "Capers",
+   "native": "Capperi",
+   "type": "pickle",
+   "src": [
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "id": "olive",
+   "name": "Olives",
+   "native": "Olive",
+   "type": "pickle",
+   "src": [
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "dried_porcini",
+   "name": "Dried porcini",
+   "native": "Porcini secchi",
+   "type": "other",
+   "src": [
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "id": "balsamic_vinegar",
+   "name": "Balsamic vinegar",
+   "native": "Aceto balsamico",
+   "type": "sauce",
+   "src": [
+    7,
+    8,
+    10
+   ]
+  },
+  {
+   "id": "wine_vinegar",
+   "name": "Wine vinegar",
+   "native": "Aceto di vino",
+   "type": "sauce",
+   "src": [
+    9,
+    10
+   ]
+  },
+  {
+   "id": "canned_tomatoes",
+   "name": "Canned whole tomatoes (San Marzano)",
+   "native": "Pomodori pelati",
+   "type": "sauce",
+   "src": [
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "prosciutto",
+   "name": "Prosciutto",
+   "native": "Prosciutto",
+   "type": "cured_meat",
+   "src": [
+    1,
+    5,
+    7
+   ]
+  },
+  {
+   "id": "nduja",
+   "name": "'Nduja",
+   "native": "'Nduja",
+   "type": "cured_meat",
+   "src": [
+    3,
+    4,
+    7
+   ]
+  },
+  {
+   "id": "mortadella",
+   "name": "Mortadella",
+   "native": "Mortadella",
+   "type": "cured_meat",
+   "src": [
+    3,
+    7
+   ]
+  }
+ ],
+ "sources": [
+  "https://www.finedininglovers.com/article/30-dishes-every-italian-should-know",
+  "https://chefspencil.com/top-25-most-popular-italian-foods-dishes/",
+  "https://visititaly.eu/food-and-flavours/most-famous-italian-recipes",
+  "https://fullsuitcase.com/traditional-italian-food-by-region/",
+  "https://www.civitatis.com/blog/en/traditional-italian-food/",
+  "https://www.trafalgar.com/real-word/traditional-italian-food/",
+  "https://www.advantour.com/italy/food.htm",
+  "https://en.wikipedia.org/wiki/Italian_cuisine",
+  "https://www.sbs.com.au/food/article/key-ingredients-italian/vrcxhlj75",
+  "https://madtasting.com/italian-cuisine/how-the-italian-pantry-is-organized-the-twenty-staples-that-cook-everything/",
+  "https://curiousappetitetravel.squarespace.com/travel-tips/2018/4/5/must-have-pantry-essentials-for-italian-cooking",
+  "https://www.sbs.com.au/food/article/2020/01/07/shop-italian-pack-your-pantry-these-eight-essentials"
+ ],
+ "matches": {
+  "spaghetti_marinara": null,
+  "carbonara": "carbonara",
+  "risotto": "risotto"
+ },
+ "notes": [
+  "Uncertain: spaghetti_marinara maps to null. Spaghetti al pomodoro (finedininglovers only) is the closest classic, but alla marinara is an Italian-American style here; it stayed off the list for lack of a second source.",
+  "Uncertain: shrimp_scampi maps to null; it is an Italian-American dish and no Italian source names it.",
+  "Uncertain: risotto is one generic entry (matches risotto ai funghi) and risotto alla milanese is separate; Piedmont risotto ai porcini (fullsuitcase) is folded into the generic entry.",
+  "Uncertain: baccala_alla_vicentina, vincisgrassi, strangolapreti and similar deep cuts rest on exactly two sources, one of them a travel site.",
+  "Uncertain: cassata siciliana, sfogliatella, baba, pastiera, panettone, bonet and calzone were dropped as baked goods or sponge-cake desserts; cassata is the closest call because it is assembled, not baked as a whole.",
+  "Scope: espresso and other drinks dropped per the no-drinks rule. Granita was left out as a drink-like ice (one source).",
+  "Scope: Malta and San Marino are in the territory; no Maltese dishes (pastizzi, ftira) were included.",
+  "Scope: 'abroad' is false for all entries; every listed dish is eaten in Italy.",
+  "Candidate: frittata, spaghetti al pomodoro, polpette, scaloppine, zabaione, pizzoccheri, polenta taragna, gricia, gnocchi alla romana, coda alla vaccinara, pappa al pomodoro, panzanella, farinata, piadina, gnocco fritto, carpaccio, casoncelli, malloreddus, tajarin, risotto al nero di seppia (single source each).",
+  "Candidate pantry: guanciale, pancetta, saffron, parsley, sage, tomato paste, breadcrumbs, truffle oil, bottarga, marsala, mascarpone, fennel, taleggio and bresaola each had one source or came only from a page that failed to load. guanciale and parsley are game ids used by carbonara and others, so they are worth a second source.",
+  "Scope: research ran out of web budget here, so Saveur, Food Republic, Italy Magazine and Tasting Table pantry pages were not read and are not cited.",
+  "Id: risotto, gnocchi, ravioli, polenta and supli are bare ids owned by Italian; other cuisines listing similar dishes should suffix theirs.",
+  "Scope: focaccia is left out as an oven-baked bread. Pizza is kept as a dish."
+ ]
+}
