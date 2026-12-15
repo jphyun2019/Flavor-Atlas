@@ -9,6 +9,14 @@ import { T } from './physics';
 import { hover, sDish } from './input';
 /* drawing */
 function label(c,txt,x,y,font,fill,stroke='rgba(255,250,238,.95)'){c.font=font;c.lineWidth=4;c.strokeStyle=stroke;c.lineJoin='round';c.strokeText(txt,x,y);c.fillStyle=fill;c.fillText(txt,x,y)}
+// 7 x 7 pixel star, drawn at 2 screen px per pixel under charted banners
+const STAR=['...#...','..###..','#######','.#####.','..###..','.##.##.','.#...#.'];
+function stars(c,n,x,y,H){const p=2,w=7*p,gap=3,x0=Math.round(x-(5*w+4*gap)/2),y0=Math.round(y);
+ const tw=5*w+4*gap+10,tx=x0-5;c.fillStyle=hsl(H.h,55,28);c.fillRect(tx,y0-4,tw,w+7);c.fillStyle='#fff4dc';c.fillRect(tx+2,y0-3,tw-4,w+4);c.strokeStyle='#2a1a10';c.lineWidth=2;c.strokeRect(tx,y0-4,tw,w+7);
+ for(let k=0;k<5;k++){const sx=x0+k*(w+gap);
+  for(let r=0;r<7;r++)for(let q=0;q<7;q++){if(STAR[r][q]!=='#')continue;
+   const edge=r===0||q===0||q===6||r===6||STAR[r-1]?.[q]!=='#'||STAR[r+1]?.[q]!=='#'||STAR[r][q-1]!=='#'||STAR[r][q+1]!=='#';
+   c.fillStyle=edge?(k<n?'#8a5a12':'#7d6a55'):(k<n?(r<3?'#ffd75e':'#f2b632'):'#f3ead6');c.fillRect(sx+q*p,y0+r*p,p,p)}}}
 function banner(c,H,x,y){
  c.font="700 15px 'Pixelify Sans',monospace";const tw=c.measureText(H.c.name).width;
  if(!H.disc){label(c,H.c.name,x,y,"600 15px 'Pixelify Sans',monospace",hsl(H.h,25,30),'rgba(255,255,255,.9)');H.bb=[x-tw/2-4,y-10,x+tw/2+4,y+10];return}
@@ -85,10 +93,11 @@ function draw(){
  const hitR=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];
  hubs.forEach(H=>H.bb=null);
  for(const H of bord){const rs=H.IR*V.S,force=H===st.sel||H===hover;if(V.S<BANNER_S&&!force)continue;
-  const[x,y]=P2(H.bx??H.x,H.by??H.y);c.font="700 15px 'Pixelify Sans',monospace";const hw=c.measureText(H.c.name).width/2+(H.disc?32:8),nat=H.disc&&H.c.native&&rs>=90,hb=nat?34:14;H.bpx=hw;
+  const[x,y]=P2(H.bx??H.x,H.by??H.y);c.font="700 15px 'Pixelify Sans',monospace";const hw=c.measureText(H.c.name).width/2+(H.disc?32:8),nat=H.disc&&H.c.native&&rs>=90,hb=H.disc?(nat?52:32):14;H.bpx=hw;
   if(x<-hw||x>cw+hw||y<-60||y>ch+60)continue;
   if(!force&&placed.some(q=>hitR([x-hw,y-14,x+hw,y+hb],q)))continue;
   placed.push([x-hw,y-14,x+hw,y+hb]);banner(c,H,x,y);
-  if(nat)label(c,H.c.native,x,y+22,"800 13px Nunito,sans-serif",hsl(H.h,40,25))}
+  if(H.disc)stars(c,H.cs.stars,x,y+16,H);
+  if(nat)label(c,H.c.native,x,y+(H.disc?40:22),"800 13px Nunito,sans-serif",hsl(H.h,40,25))}
 }
 export { label, banner, corners, draw };

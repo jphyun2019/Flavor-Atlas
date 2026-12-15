@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { derive } from './rules';
+import { derive, nextStar } from './rules';
 import type { Cook, Dish, RulesData } from './types';
 
 const data: RulesData = { size: { s: 1, m: 2, l: 3 }, reach: { soy: 15, sumac: 1, shaoxing: 4 } };
@@ -171,5 +171,13 @@ describe('ingredient stars', () => {
   it('handles a dish with no flavors', () => {
     const s = derive([dish('a', 'm', [])], [cook('a', 0)], data);
     expect(s.ingredients).toEqual({});
+  });
+});
+
+describe('nextStar', () => {
+  it('says what the next star still needs', () => {
+    expect(nextStar(3, { points: 36, staples: 5, dishes: 10, stars: 3 })).toEqual({ star: 4, points: 14, staples: 0 });
+    expect(nextStar(2, { points: 26, staples: 1, dishes: 13, stars: 2 })).toEqual({ star: 3, points: 0, staples: 1 });
+    expect(nextStar(1, { points: 40, staples: 5, dishes: 10, stars: 5 })).toBeNull();
   });
 });
