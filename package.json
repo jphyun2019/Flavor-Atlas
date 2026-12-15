@@ -17,7 +17,8 @@
     "all": "npm run geo && npm run sprites && npm run paint && npm run export && npm run check",
     "export": "python3 tools/export_web.py",
     "dev": "npm --prefix web run dev",
-    "site": "npm --prefix web run build"
+    "site": "npm --prefix web run build",
+    "test": "npm --prefix web test"
   },
   "dependencies": {
     "d3-geo": "3.1.0",
