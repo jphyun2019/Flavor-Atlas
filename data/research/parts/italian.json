@@ -426,21 +426,6 @@
    ]
   },
   {
-   "id": "focaccia",
-   "name": "Focaccia genovese",
-   "native": "Focaccia genovese",
-   "roman": null,
-   "tier": "core",
-   "category": "bread",
-   "rarity": "common",
-   "abroad": false,
-   "src": [
-    1,
-    2,
-    3
-   ]
-  },
-  {
    "id": "vitello_tonnato",
    "name": "Vitello tonnato",
    "native": "Vitello tonnato",
@@ -1216,6 +1201,7 @@
   "Candidate pantry: guanciale, pancetta, saffron, parsley, sage, tomato paste, breadcrumbs, truffle oil, bottarga, marsala, mascarpone, fennel, taleggio and bresaola each had one source or came only from a page that failed to load. guanciale and parsley are existing game ids used by carbonara and others, so a reviewer may want to add them back with a second source.",
   "Scope: web-fetch budget ran out mid-task, so Saveur, Food Republic, Italy Magazine and Tasting Table pantry pages were not read and not cited. The Marks and Spencer page loaded only in part and is not cited.",
   "Id: olive_oil, basil, oregano, peperoncino, parmigiano and pecorino reuse existing ids. anchovy, olive, capers, rosemary, dried_porcini, canned_tomatoes, prosciutto, nduja, mortadella, wine_vinegar, balsamic_vinegar and gorgonzola are new here and may collide with other helpers.",
-  "Id: risotto, gnocchi, ravioli, polenta and supli are bare ids owned by Italian; other cuisines listing similar dishes should suffix theirs."
+  "Id: risotto, gnocchi, ravioli, polenta and supli are bare ids owned by Italian; other cuisines listing similar dishes should suffix theirs.",
+  "Scope: focaccia removed at merge as an oven-baked bread. Pizza is kept pending a decision from Jonny."
  ]
 }

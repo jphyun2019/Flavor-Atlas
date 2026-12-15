@@ -1,8 +1,9 @@
-"""Merge data/research/<region>.json into data/signatures.json and check the result.
+"""Merge data/research/parts/<cuisine>.json into data/signatures.json and check the result.
 
 usage: python3 tools/merge_signatures.py [--report REGION] [--no-write]
 
-Checks: every cuisine present, pantry length 8 to 30, ids unique across
+No fixed list lengths: counts are reported, never enforced.
+Checks: every cuisine present, ids unique across
 the game, every src index resolves to >= 2 different publishers, every match points into the same
 cuisine, all of Jonny's dishes accounted for, every pantry id in the merged ingredient list, one
 type per ingredient id. Prints proportions (core share, rarity split, categories) per cuisine.
@@ -12,8 +13,6 @@ from collections import Counter, defaultdict
 from urllib.parse import urlparse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SIZE_DISHES = {1: 8, 2: 12, 3: 16, 4: 22, 5: 30}
-SIZE_PANTRY = {1: (8, 14), 2: (10, 18), 3: (14, 22), 4: (18, 28), 5: (20, 30)}
 CATEGORIES = set('soup stew noodle rice dumpling bread grill fried braise salad street snack side dessert drink other'.split())
 TYPES = set('spice sauce paste fat stock herb aromatic citrus pickle sweetener nut cheese dairy cured_meat garnish other'.split())
 # basics that are not pantry (flavor) ingredients: near-universal aromatics, main proteins, starches, plain produce
@@ -59,15 +58,21 @@ SYN = {
     'cilantro_leaves': 'cilantro', 'culantro_leaf': 'culantro', 'chinese_five_spice': 'five_spice', 'five_spice_powder': 'five_spice',
     'oyster_sauce_chinese': 'oyster_sauce', 'mirin_sweet_rice_wine': 'mirin', 'shaoxing_rice_wine': 'shaoxing',
     'rice_wine': 'shaoxing', 'worcestershire': 'worcestershire_sauce', 'dijon': 'dijon_mustard', 'mustard': 'mustard',
-    'olive_oil_extra_virgin': 'olive_oil', 'lard_pork': 'lard', 'pork_lard': 'lard',
+    'olive_oil_extra_virgin': 'olive_oil', 'fried_shallots': 'fried_shallot', 'lard_pork': 'lard', 'pork_lard': 'lard',
 }
+
+
+# sites owned by one publisher (Static Media) count as one
+STATIC_MEDIA = ('tastingtable.', 'mashed.', 'thetakeout.', 'chowhound.', 'thedailymeal.', 'foodrepublic.')
 
 
 def publisher(url):
     h = urlparse(url).netloc.lower().split(':')[0]
     h = re.sub(r'^(www|m|en|amp)\.', '', h)
-    if 'wikipedia.org' in h or 'wikiwand' in h:
+    if 'wikipedia.org' in h or 'wikiwand' in h or 'wikivoyage.org' in h:
         return 'wikipedia'
+    if any(x in h for x in STATIC_MEDIA):
+        return 'staticmedia'
     parts = h.split('.')
     if len(parts) > 2 and parts[-2] in ('co', 'com', 'org', 'gov', 'go', 'or', 'ac', 'gc', 'net', 'edu'):
         return '.'.join(parts[-3:])
@@ -84,22 +89,26 @@ def main():
     errors, warns = [], []
     merged_c, ing_seen = {}, defaultdict(list)  # ing id -> [(cuisine, entry)]
     dish_owner = {}
-    found_regions = {}
-    for path in sorted(glob.glob(os.path.join(ROOT, 'data/research/*.json'))):
+    parts = {}
+    for path in sorted(glob.glob(os.path.join(ROOT, 'data/research/parts/*.json'))):
         R = json.load(open(path))  # raises on invalid JSON
-        found_regions[R['region']] = R
+        # a part file is either one cuisine entry with "cuisine" and "region" keys,
+        # or {"region": ..., "cuisines": {id: entry}}
+        entries = R['cuisines'] if 'cuisines' in R else {R['cuisine']: R}
+        for k, v in entries.items():
+            if k in parts:
+                errors.append(f'{k}: in more than one part file')
+            parts[k] = v
+    for k in parts:
+        if k not in cuisines:
+            errors.append(f'{k}: part file for unknown cuisine')
     for cid, c in cuisines.items():
-        R = found_regions.get(c['region'])
-        if not R or cid not in R['cuisines']:
-            errors.append(f'{cid}: missing (region {c["region"]})')
+        if cid not in parts:
+            errors.append(f'{cid}: missing part file')
             continue
-        e = R['cuisines'][cid]
+        e = parts[cid]
         srcs = e.get('sources', [])
         dishes, pantry = e.get('dishes', []), e.get('pantry', [])
-        if len(dishes) < 8:
-            warns.append(f'{cid}: only {len(dishes)} dishes')
-        if not 8 <= len(pantry) <= 30:
-            warns.append(f'{cid}: pantry {len(pantry)} outside 8-30')
 
         def chk_src(kind, x):
             s = x.get('src', [])
@@ -108,7 +117,7 @@ def main():
                 errors.append(f'{cid}: {kind} {x.get("id")} has src index out of range {bad}')
                 return
             pubs = {publisher(srcs[i]) for i in s}
-            if len(pubs) < 2 and not x.get('weak'):
+            if len(pubs) < 2:
                 errors.append(f'{cid}: {kind} {x.get("id")} has {len(pubs)} publisher(s) {sorted(pubs)}')
         for d in dishes:
             if d['id'] in dish_owner:
@@ -125,9 +134,10 @@ def main():
             chk_src('dish', d)
             if d.get('category') == 'drink':
                 warns.append(f'{cid}: drink {d["id"]} (allowed only if thick and food-like)')
-            if 'home' in d:
-                warns.append(f'{cid}: dish {d["id"]} still has a home field (stripped)')
-                d.pop('home')
+            for k in ('home', 'weak', 'infeasible'):
+                if k in d:
+                    warns.append(f'{cid}: dish {d["id"]} has a {k} field (stripped)')
+                    d.pop(k)
         pids = []
         for p in pantry:
             p = dict(p)
@@ -204,22 +214,22 @@ def main():
         stats[cid] = {
             'n': len(ds), 'core': sum(d['tier'] == 'core' for d in ds),
             'rarity': Counter(d['rarity'] for d in ds), 'cats': len({d['category'] for d in ds}),
-            'pantry': len(e['pantry']), 'sources': len(e['sources']), 'weak': sum(bool(d.get('weak')) for d in ds),
+            'pantry': len(e['pantry']), 'sources': len(e['sources']),
         }
-    print(f'regions found: {sorted(found_regions)}')
+    print(f'part files: {len(parts)} cuisines')
     print(f'cuisines merged: {len(merged_c)}/67, dishes: {sum(len(e["dishes"]) for e in merged_c.values())}, '
           f'ingredients: {len(ingredients)}, off-list Jonny dishes: {len(off_list)}')
     for cid, s in stats.items():
-        if report and cuisines[cid]['region'] != report:
+        if report and cuisines[cid].get('region') != report:
             continue
         r = s['rarity']
         print(f'  {cid:24s} dishes {s["n"]:2d} core {s["core"]:2d} ({100*s["core"]//max(s["n"],1)}%) '
               f'c/r/l {r["common"]}/{r["rare"]}/{r["legendary"]} cats {s["cats"]} pantry {s["pantry"]} '
-              f'sources {s["sources"]} weak {s["weak"]}')
+              f'sources {s["sources"]}')
     print(f'\n{len(errors)} errors'); [print('  E', x) for x in errors]
     print(f'{len(warns)} warnings'); [print('  W', x) for x in warns]
     if write and not errors:
-        out = {'version': 1, 'note': 'Names only. Built by tools/merge_signatures.py from data/research/*.json.',
+        out = {'version': 1, 'note': 'Names only. Built by tools/merge_signatures.py from data/research/parts/*.json.',
                'cuisines': merged_c, 'ingredients': ingredients, 'offList': off_list}
         json.dump(out, open(os.path.join(ROOT, 'data/signatures.json'), 'w'), ensure_ascii=False, indent=1)
         print('wrote data/signatures.json')

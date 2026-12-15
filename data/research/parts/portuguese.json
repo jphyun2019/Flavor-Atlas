@@ -363,7 +363,7 @@
    "abroad": false,
    "src": [
     6,
-    15
+    14
    ]
   },
   {
@@ -391,8 +391,10 @@
    "rarity": "legendary",
    "abroad": false,
    "src": [
+    1,
+    4,
     6,
-    15
+    12
    ]
   },
   {
@@ -532,34 +534,6 @@
    ]
   },
   {
-   "id": "rissois",
-   "name": "Rissóis",
-   "native": "Rissóis",
-   "roman": null,
-   "tier": "extended",
-   "category": "fried",
-   "rarity": "rare",
-   "abroad": false,
-   "src": [
-    6,
-    15
-   ]
-  },
-  {
-   "id": "arroz_de_cabidela",
-   "name": "Arroz de cabidela",
-   "native": "Arroz de cabidela",
-   "roman": null,
-   "tier": "extended",
-   "category": "rice",
-   "rarity": "legendary",
-   "abroad": false,
-   "src": [
-    6,
-    15
-   ]
-  },
-  {
    "id": "arroz_doce_portuguese",
    "name": "Arroz doce",
    "native": "Arroz doce",
@@ -591,20 +565,6 @@
    ]
   },
   {
-   "id": "pudim_flan",
-   "name": "Pudim flan",
-   "native": "Pudim flan",
-   "roman": null,
-   "tier": "extended",
-   "category": "dessert",
-   "rarity": "common",
-   "abroad": false,
-   "src": [
-    11,
-    15
-   ]
-  },
-  {
    "id": "filhoses",
    "name": "Filhós",
    "native": "Filhós",
@@ -615,7 +575,7 @@
    "abroad": false,
    "src": [
     6,
-    15
+    14
    ]
   },
   {
@@ -794,6 +754,9 @@
   "Uncertain: the bkpk.me page includes reader comments; entries relying on it also have other sources, except none depends on a comment alone.",
   "Uncertain: arroz de pato, bacalhau à Brás and cozido are ranked by source count; core is about 40% as asked.",
   "Candidate: bacalhau com natas, pataniscas de bacalhau, caracóis, leite-creme, arroz de tamboril, arroz de lingueirão, sopa de peixe, torresmos, salada de polvo and cabrito assado each had only one clean source.",
-  "Candidate: massa de pimentão (red pepper paste) had only the Taste of Lisboa page; salt cod (bacalhau) is the defining ingredient but is a main protein and so is left out of the pantry."
+  "Candidate: massa de pimentão (red pepper paste) had only the Taste of Lisboa page; salt cod (bacalhau) is the defining ingredient but is a main protein and so is left out of the pantry.",
+  "Candidate: rissois (fried pastry turnovers); only Wikipedia and Wikivoyage support it, which count as one publisher.",
+  "Candidate: arroz de cabidela; only Wikipedia and Wikivoyage support it, which count as one publisher.",
+  "Scope: pudim flan dropped; it is baked in a water bath, like flan elsewhere, and had only Wikipedia support."
  ]
 }
