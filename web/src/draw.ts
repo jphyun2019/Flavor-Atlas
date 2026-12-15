@@ -89,30 +89,31 @@ function draw(){
   c.imageSmoothingEnabled=false;c.drawImage(o.spr,Math.round(x-s/2),Math.round(y-s/2),Math.round(s),Math.round(s));
   if(o===st.sel)corners(c,x,y,s*1.08);
   let ly=y+s/2+4;
-  if(s>=34){const pw=Math.max(5,s*.09),gap=2,w0=x-(3*pw+2*gap)/2;for(let i=0;i<3;i++){c.fillStyle=i<o.n?'#f2b632':'#fffaf0';c.fillRect(w0+i*(pw+gap),ly,pw,pw);c.strokeStyle='#4a2e15';c.lineWidth=1.5;c.strokeRect(w0+i*(pw+gap),ly,pw,pw)}ly+=pw+10}
+  
   if(s>=64||o===hover||(o.H===fH&&s>=40)){const lb=dishLabel(o.d.name);dl.push({lb,x:Math.round(x-lb.cssW/2),y:Math.round(ly-6),a:base,pri:o===hover||o===st.sel})}
   c.globalAlpha=1}
  const placed=[],bord=[...hubs].sort((p,q)=>(q===st.sel||q===hover)-(p===st.sel||p===hover)||q.dishes.length-p.dishes.length||(q.c.size||0)-(p.c.size||0));
  const hitR=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];
  hubs.forEach(H=>H.bb=null);
- const D=V.S>=1.2?60:V.S>=.7?52:44,BB=badgeBox(D);
+ const BB=badgeBox(V.S>=.7?2:1);
  for(const H of bord){const rs=H.IR*V.S,force=H===st.sel||H===hover;if(V.S<BANNER_S&&!force)continue;
   const[ax,ay]=P2(H.bx??H.x,H.by??H.y),x=Math.round(ax),y=Math.round(ay);
   const tier=tierOf(H.disc,H.cs.stars),top0=H.dishes[0];
-  const bg=badge(H.h,tier,top0?top0.spr:null,D,top0?top0.d.id:''),lb=nameLabel(H.c.name,H.h,H.disc),nat=H.disc&&H.c.native&&rs>=90?nameLabel(H.c.native,H.h,true,true):null;
+  const bg=badge(H.h,tier,top0?top0.spr:null,top0?top0.d.id:''),lb=nameLabel(H.c.name,H.h,H.disc),nat=H.disc&&H.c.native&&rs>=90?nameLabel(H.c.native,H.h,true,true):null;
   const left=x-BB.ax,top=y-BB.ay,ly=y+4,w=Math.max(BB.w,lb.cssW),bottom=ly+lb.cssH+(nat?nat.cssH-4:0);
   const box=[x-w/2,top,x+w/2,bottom];
   if(x<-w||x>cw+w||bottom<-20||top>ch+20)continue;
   if(!force&&placed.some(q=>hitR(box,q)))continue;
   placed.push(box);H.bb=box;H.bpx=w/2+6;H.btp=y-top;H.bbp=bottom-y;
-  if(force){c.fillStyle='rgba(255,236,170,.45)';c.beginPath();c.ellipse(x,y,D*.55,D*.18,0,0,7);c.fill()}
-  c.imageSmoothingEnabled=true;
+  if(force){c.fillStyle='rgba(255,236,170,.45)';c.beginPath();c.ellipse(x,y,BB.w*.4,BB.w*.12,0,0,7);c.fill()}
+  c.imageSmoothingEnabled=false;
   c.drawImage(bg,left,top,BB.w,BB.h);
   c.drawImage(lb,Math.round(x-lb.cssW/2),ly,lb.cssW,lb.cssH);
   if(nat)c.drawImage(nat,Math.round(x-nat.cssW/2),ly+lb.cssH-4,nat.cssW,nat.cssH)}
  // dish names last, skipping any that would cover a landmark or another name
  dl.sort((a,b)=>b.pri-a.pri);
- for(const L of dl){const box=[L.x+2,L.y+2,L.x+L.lb.cssW-2,L.y+L.lb.cssH-2];if(!L.pri&&placed.some(q=>hitR(box,q)))continue;placed.push(box);
+ for(const L of dl){let box=[L.x+2,L.y+2,L.x+L.lb.cssW-2,L.y+L.lb.cssH-2];if(!L.pri&&placed.some(q=>hitR(box,q)))continue;
+  if(L.pri){for(let n=0;n<4;n++){const q=placed.find(q=>hitR(box,q));if(!q)break;const dy=q[3]-box[1]+2;L.y+=dy;box=[box[0],box[1]+dy,box[2],box[3]+dy]}}placed.push(box);
   c.globalAlpha=L.a;c.drawImage(L.lb,L.x,L.y,L.lb.cssW,L.lb.cssH);c.globalAlpha=1}
 }
 export { label, banner, corners, draw, clearDishLabels };

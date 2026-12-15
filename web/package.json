@@ -15,7 +15,6 @@
     "vitest": "2.1.9"
   },
   "dependencies": {
-    "@fontsource/alegreya-sans": "^5.3.1",
     "galmuri": "^2.40.3"
   }
 }
