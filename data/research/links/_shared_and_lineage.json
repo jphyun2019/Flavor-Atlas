@@ -1,0 +1,478 @@
+{
+ "shared": [
+  {
+   "stem": "general_tsos_chicken",
+   "call": "majority",
+   "home": "american",
+   "reason": "Created in Taiwan by a Hunanese chef, but eaten in American Chinese restaurants and barely known in Hunan. Drop the Hunan copy; American gets a fusion link to Hunan."
+  },
+  {
+   "stem": "oyster_omelette",
+   "call": "version",
+   "home": null,
+   "reason": "Singapore orh luak is starchier and crisped; Fujian/Taiwan version is softer with sweet chili sauce."
+  },
+  {
+   "stem": "popiah",
+   "call": "version",
+   "home": null,
+   "reason": "Nyonya popiah has jicama and sweet sauce; Fujian run bing differs in filling."
+  },
+  {
+   "stem": "laghman",
+   "call": "version",
+   "home": null,
+   "reason": "Central Asian lagman is soupier with different vegetables; Xinjiang is the home."
+  },
+  {
+   "stem": "momo",
+   "call": "version",
+   "home": null,
+   "reason": "Nepali momo come with tomato achar and different fillings."
+  },
+  {
+   "stem": "thukpa",
+   "call": "majority",
+   "home": "tibetan",
+   "reason": "Nepali thukpa is the Tibetan dish eaten in Nepal. Drop the Nepali copy."
+  },
+  {
+   "stem": "khao_soi",
+   "call": "version",
+   "home": null,
+   "reason": "Lao khao soi is a pork and tomato noodle soup with no curry; a different dish."
+  },
+  {
+   "stem": "som_tam",
+   "call": "version",
+   "home": null,
+   "reason": "Lao tam mak hoong uses padaek (fermented fish), sharper and funkier."
+  },
+  {
+   "stem": "larb",
+   "call": "equal",
+   "home": null,
+   "reason": "Lao national dish and an Isan staple; no clear single home."
+  },
+  {
+   "stem": "sai_oua",
+   "call": "equal",
+   "home": null,
+   "reason": "Northern Thai and Lao sausage, same dish."
+  },
+  {
+   "stem": "cendol",
+   "call": "equal",
+   "home": null,
+   "reason": "Same dessert in Malaysia, Singapore and Indonesia."
+  },
+  {
+   "stem": "satay",
+   "call": "majority",
+   "home": "indonesian",
+   "reason": "Originated in Java; Malaysian satay is the same dish. Drop the Malaysian copy (close call, could be equal)."
+  },
+  {
+   "stem": "ikan_bakar",
+   "call": "equal",
+   "home": null,
+   "reason": "Generic grilled fish, same in both."
+  },
+  {
+   "stem": "rendang",
+   "call": "majority",
+   "home": "indonesian",
+   "reason": "Minangkabau dish. Drop the Malaysian copy."
+  },
+  {
+   "stem": "kari_ayam",
+   "call": "version",
+   "home": null,
+   "reason": "Malaysian and Indonesian chicken curries use different spice pastes."
+  },
+  {
+   "stem": "pisang_goreng",
+   "call": "equal",
+   "home": null,
+   "reason": "Same fried banana; both entries currently suffixed. One entry."
+  },
+  {
+   "stem": "dodol",
+   "call": "version",
+   "home": null,
+   "reason": "Sri Lankan kalu dodol and Indonesian dodol differ in ingredients and texture."
+  },
+  {
+   "stem": "menudo",
+   "call": "unrelated",
+   "home": null,
+   "reason": "Same name, unrelated dishes (Filipino pork and tomato stew vs Mexican tripe soup). No link."
+  },
+  {
+   "stem": "haleem",
+   "call": "version",
+   "home": null,
+   "reason": "Hyderabadi haleem is a distinct GI-tagged style; Bengali and Pakistani versions differ."
+  },
+  {
+   "stem": "sheer_khurma",
+   "call": "equal",
+   "home": null,
+   "reason": "Same Eid vermicelli pudding across Pakistan and Afghanistan."
+  },
+  {
+   "stem": "pakora",
+   "call": "equal",
+   "home": null,
+   "reason": "Same Punjabi fritter on both sides of the border."
+  },
+  {
+   "stem": "kabuli_pulao",
+   "call": "majority",
+   "home": "afghan",
+   "reason": "Afghan national dish. Drop the Pakistani copy."
+  },
+  {
+   "stem": "samosa",
+   "call": "majority",
+   "home": "north_indian",
+   "reason": "Drop the East African copy."
+  },
+  {
+   "stem": "jalebi",
+   "call": "majority",
+   "home": "north_indian",
+   "reason": "Drop the Afghan copy."
+  },
+  {
+   "stem": "dolma",
+   "call": "version",
+   "home": null,
+   "reason": "Georgian tolma, Persian dolmeh and Iraqi dolma differ in filling and sauce; Turkish is the home."
+  },
+  {
+   "stem": "molokhia",
+   "call": "version",
+   "home": null,
+   "reason": "Levantine version keeps the leaves whole; Egyptian is minced into a soup."
+  },
+  {
+   "stem": "ful_medames",
+   "call": "majority",
+   "home": "egyptian",
+   "reason": "Egypt is the home. Drop the Levantine copy."
+  },
+  {
+   "stem": "atayef",
+   "call": "equal",
+   "home": null,
+   "reason": "Same Ramadan pancake in Egypt and the Levant."
+  },
+  {
+   "stem": "shashlik",
+   "call": "equal",
+   "home": null,
+   "reason": "Eaten as their own in Russia and Central Asia."
+  },
+  {
+   "stem": "kofta",
+   "call": "version",
+   "home": null,
+   "reason": "Afghan kofta curry and Egyptian grilled kofta are different dishes of one family."
+  },
+  {
+   "stem": "brochettes",
+   "call": "version",
+   "home": null,
+   "reason": "West African street brochettes differ from Moroccan."
+  },
+  {
+   "stem": "jollof_rice",
+   "call": "version",
+   "home": null,
+   "reason": "Nigerian and Ghanaian jollof differ in rice and method."
+  },
+  {
+   "stem": "fufu",
+   "call": "version",
+   "home": null,
+   "reason": "Nigerian fufu is fermented cassava; Ghanaian is pounded cassava and plantain."
+  },
+  {
+   "stem": "okra_soup",
+   "call": "version",
+   "home": null,
+   "reason": "Nigerian okra soup differs (palm oil, assorted meats)."
+  },
+  {
+   "stem": "puff_puff",
+   "call": "equal",
+   "home": null,
+   "reason": "Same fried dough."
+  },
+  {
+   "stem": "pierogi",
+   "call": "majority",
+   "home": "eastern_european",
+   "reason": "Ukrainian-Canadian pierogi are the same dish. Drop the Canadian copy."
+  },
+  {
+   "stem": "borscht",
+   "call": "majority",
+   "home": "eastern_european",
+   "reason": "UNESCO lists Ukrainian borscht culture (2022). Russian borscht is the same dish. Drop the Russian copy (sensitive, your call)."
+  },
+  {
+   "stem": "kholodets",
+   "call": "equal",
+   "home": null,
+   "reason": "Same aspic across Ukraine, Belarus and Russia."
+  },
+  {
+   "stem": "churros",
+   "call": "version",
+   "home": null,
+   "reason": "Mexican churros are thinner, cinnamon-sugared and often filled."
+  },
+  {
+   "stem": "morcilla",
+   "call": "version",
+   "home": null,
+   "reason": "Argentine morcilla is softer and sweeter."
+  },
+  {
+   "stem": "puchero",
+   "call": "version",
+   "home": null,
+   "reason": "Argentine puchero uses different cuts and vegetables."
+  },
+  {
+   "stem": "flan",
+   "call": "equal",
+   "home": null,
+   "reason": "Same caramel custard. One entry under Spanish, Mexican, Caribbean, Argentine and Portuguese (pudim flan). Brazilian pudim de leite and Filipino leche flan stay versions (condensed milk, egg yolks)."
+  },
+  {
+   "stem": "arroz_con_leche",
+   "call": "equal",
+   "home": null,
+   "reason": "Same rice pudding."
+  },
+  {
+   "stem": "feijoada",
+   "call": "version",
+   "home": null,
+   "reason": "Brazilian black bean feijoada differs from Portuguese."
+  },
+  {
+   "stem": "arroz_doce",
+   "call": "equal",
+   "home": null,
+   "reason": "Same rice pudding."
+  },
+  {
+   "stem": "lobster_roll",
+   "call": "majority",
+   "home": "american",
+   "reason": "Drop the Canadian copy (close call)."
+  },
+  {
+   "stem": "arroz_con_pollo",
+   "call": "version",
+   "home": null,
+   "reason": "Peruvian version is green with cilantro."
+  },
+  {
+   "stem": "bannock",
+   "call": "equal",
+   "home": null,
+   "reason": "Same Indigenous bread across Canada."
+  },
+  {
+   "stem": "biryani",
+   "call": "version",
+   "home": null,
+   "reason": "Swahili biryani is a distinct coastal style."
+  },
+  {
+   "stem": "croquetas",
+   "call": "version",
+   "home": null,
+   "reason": "Cuban croquetas are ham-based and cylindrical, a staple of their own."
+  }
+ ],
+ "related": [
+  {
+   "ids": [
+    "salep",
+    "sahlab"
+   ],
+   "call": "equal",
+   "reason": "Same thick drink."
+  },
+  {
+   "ids": [
+    "kibbeh",
+    "kubba"
+   ],
+   "call": "version",
+   "reason": "Iraqi kubba is a family of its own (incl. soups); keep both, version link."
+  },
+  {
+   "ids": [
+    "quipe",
+    "kibe_brazilian"
+   ],
+   "call": "descends",
+   "reason": "Both descend from Levantine kibbeh (helpers linked)."
+  },
+  {
+   "ids": [
+    "fatteh",
+    "fattah"
+   ],
+   "call": "version",
+   "reason": "Egyptian fattah is rice, bread and meat with vinegar garlic sauce."
+  },
+  {
+   "ids": [
+    "dolmades_greek",
+    "yaprak_sarma",
+    "warak_enab"
+   ],
+   "call": "version",
+   "reason": "Stuffed vine leaves, versions of the dolma family."
+  },
+  {
+   "ids": [
+    "manti",
+    "manty",
+    "mantu"
+   ],
+   "call": "version",
+   "reason": "Different sizes, sauces and folds."
+  },
+  {
+   "ids": [
+    "falafel",
+    "taameya"
+   ],
+   "call": "version",
+   "reason": "Taameya is made with fava beans."
+  },
+  {
+   "ids": [
+    "samosa",
+    "singara"
+   ],
+   "call": "version",
+   "reason": "Singara has a different filling and fold."
+  },
+  {
+   "ids": [
+    "pani_puri",
+    "phuchka"
+   ],
+   "call": "version",
+   "reason": "Phuchka uses tamarind water and a mashed potato filling."
+  },
+  {
+   "ids": [
+    "khichdi",
+    "khichuri"
+   ],
+   "call": "version",
+   "reason": "Bengali khichuri is richer, a festive dish."
+  },
+  {
+   "ids": [
+    "dal_tadka",
+    "tarka_dal_pakistani"
+   ],
+   "call": "equal",
+   "reason": "Same dish."
+  },
+  {
+   "ids": [
+    "plov",
+    "polo_xinjiang",
+    "kabuli_pulao",
+    "pilau_swahili"
+   ],
+   "call": "version",
+   "reason": "Distinct regional rice pilafs."
+  }
+ ],
+ "lineage": [
+  {
+   "dish": "jjajangmyeon",
+   "call": "keep",
+   "type": "descends",
+   "to": "northern_chinese",
+   "reason": "From Shandong zhajiangmian (named ancestor). Also a version link to zhajiangmian."
+  },
+  {
+   "dish": "budae_jjigae",
+   "call": "keep",
+   "type": "fusion",
+   "to": "american",
+   "reason": "US army surplus in a Korean stew."
+  },
+  {
+   "dish": "ramen",
+   "call": "keep",
+   "type": "descends",
+   "to": "northern_chinese",
+   "reason": "From Chinese wheat noodle soup (shina soba)."
+  },
+  {
+   "dish": "curry_udon",
+   "call": "change",
+   "type": "descends",
+   "to": "british_irish",
+   "reason": "Japanese curry came from the British navy. Drop north_indian: India is the grandparent, not a direct source."
+  },
+  {
+   "dish": "miso_salmon",
+   "call": "keep",
+   "type": "fusion",
+   "to": "american",
+   "reason": "Japanese-American restaurant dish after Nobu. Off-list dish."
+  },
+  {
+   "dish": "bo_luc_lac",
+   "call": "change",
+   "type": "fusion",
+   "to": "french",
+   "reason": "No named ancestor dish, but it visibly combines French ingredients (beef, butter, watercress). Fusion rather than lineage."
+  },
+  {
+   "dish": "lugaw",
+   "call": "keep",
+   "type": "descends",
+   "to": "cantonese",
+   "reason": "From congee (jook)."
+  },
+  {
+   "dish": "hainanese_chicken_rice",
+   "call": "keep",
+   "type": "descends",
+   "to": "hainanese",
+   "reason": "From Wenchang chicken."
+  },
+  {
+   "dish": "gaeng_kari",
+   "call": "drop",
+   "type": null,
+   "to": null,
+   "reason": "Note only says shaped by traders: no named ancestor, so no link."
+  },
+  {
+   "dish": "shrimp_scampi",
+   "call": "change",
+   "type": "fusion",
+   "to": "italian",
+   "reason": "Italian-American dish. Under the home test it belongs to American, with a link to Italian."
+  }
+ ]
+}

@@ -1,0 +1,923 @@
+{
+ "group": "sea",
+ "links": [
+  {
+   "cuisine": "vietnamese",
+   "dish": "banh_mi",
+   "type": "fusion",
+   "to_cuisines": [
+    "french"
+   ],
+   "note": "Baguette and pate from French colonial rule combined with Vietnamese pickles, herbs and fillings in 1950s Saigon.",
+   "src": [
+    "https://en.wikipedia.org/wiki/B%C3%A1nh_m%C3%AC"
+   ],
+   "to_dish": null
+  },
+  {
+   "cuisine": "vietnamese",
+   "dish": "bo_kho",
+   "type": "descends",
+   "to_cuisines": [
+    "french"
+   ],
+   "note": "Wikipedia says it arose in French colonial southern Vietnam and is believed to be an interpretation of French pot-au-feu or boeuf bourguignon, with Chinese spices added.",
+   "src": [
+    "https://en.wikipedia.org/wiki/B%C3%B2_kho"
+   ],
+   "to_dish": "pot_au_feu"
+  },
+  {
+   "cuisine": "vietnamese",
+   "dish": "hu_tieu",
+   "type": "version",
+   "to_cuisines": [
+    "cambodian"
+   ],
+   "note": "The Phnom Penh style, hu tieu Nam Vang, comes from Cambodian kuy teav; the Vietnamese noodle soup family itself is Teochew in origin.",
+   "src": [
+    "https://en.wikipedia.org/wiki/H%E1%BB%A7_ti%E1%BA%BFu"
+   ],
+   "to_dish": "kuy_teav"
+  },
+  {
+   "cuisine": "cambodian",
+   "dish": "lok_lak",
+   "type": "descends",
+   "to_cuisines": [
+    "vietnamese"
+   ],
+   "note": "Spread from Vietnamese bo luc lac (shaking beef), itself French-inspired, to Cambodia where it became a national dish.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Shaking_beef"
+   ],
+   "to_dish": "bo_luc_lac"
+  },
+  {
+   "cuisine": "cambodian",
+   "dish": "num_pang",
+   "type": "fusion",
+   "to_cuisines": [
+    "french"
+   ],
+   "note": "Baguettes entered Cambodian food during the French protectorate; filled with pate, pickles and herbs.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Num_pang"
+   ],
+   "to_dish": null
+  },
+  {
+   "cuisine": "cambodian",
+   "dish": "num_pang",
+   "type": "version",
+   "to_cuisines": [
+    "vietnamese"
+   ],
+   "note": "Khmer baguette sandwich, a regional version of the Vietnamese banh mi.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Num_pang"
+   ],
+   "to_dish": "banh_mi"
+  },
+  {
+   "cuisine": "lao",
+   "dish": "khao_jee_pate",
+   "type": "fusion",
+   "to_cuisines": [
+    "french"
+   ],
+   "note": "Baguettes sold on the street in Vientiane are a French legacy of French Indochina, filled with pate and Lao fillings.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Lao_cuisine"
+   ],
+   "to_dish": null
+  },
+  {
+   "cuisine": "thai",
+   "dish": "khao_man_gai",
+   "type": "descends",
+   "to_cuisines": [
+    "hainanese"
+   ],
+   "note": "Thai version of Hainanese chicken rice, which is based on Wenchang chicken.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Hainanese_chicken_rice"
+   ],
+   "to_dish": "wenchang_chicken"
+  },
+  {
+   "cuisine": "thai",
+   "dish": "gaeng_massaman",
+   "type": "fusion",
+   "to_cuisines": [
+    "persian",
+    "north_indian"
+   ],
+   "note": "Combines Persian, Indian and Malay spices; the origin story names the 17th century Ayutthaya court and the Persian merchant Sheikh Ahmad Qomi.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Massaman_curry"
+   ],
+   "to_dish": null
+  },
+  {
+   "cuisine": "thai",
+   "dish": "luk_chup",
+   "type": "descends",
+   "to_cuisines": [
+    "portuguese"
+   ],
+   "note": "Thai royal dessert derived from Portuguese massapao (marzipan), with mung beans in place of almonds.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Luk_chup"
+   ],
+   "to_dish": null
+  },
+  {
+   "cuisine": "thai",
+   "dish": "thai_satay",
+   "type": "descends",
+   "to_cuisines": [
+    "indonesian"
+   ],
+   "note": "Thai satay descends from Javanese and Malay satay, which Wikipedia says reached Thailand through trade.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Satay"
+   ],
+   "to_dish": "satay"
+  },
+  {
+   "cuisine": "thai",
+   "dish": "som_tam",
+   "type": "version",
+   "to_cuisines": [
+    "lao"
+   ],
+   "note": "Thai papaya salad is the Bangkok and Isan version of Lao tam mak hoong, which sources describe as created by the Lao.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Papaya_salad"
+   ],
+   "to_dish": "som_tam_lao"
+  },
+  {
+   "cuisine": "thai",
+   "dish": "larb",
+   "type": "version",
+   "to_cuisines": [
+    "lao"
+   ],
+   "note": "Thai larb is a version of Lao larb, the Lao national dish.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Larb"
+   ],
+   "to_dish": "larb_lao"
+  },
+  {
+   "cuisine": "burmese",
+   "dish": "palata",
+   "type": "descends",
+   "to_cuisines": [
+    "north_indian"
+   ],
+   "note": "Burmese interpretation of Indian paratha, brought by Indian communities under British rule.",
+   "src": [
+    "https://roadsandkingdoms.com/2017/the-soothing-familiarity-of-curry-scooping-bread/",
+    "https://en.wikipedia.org/wiki/Burmese_cuisine"
+   ],
+   "to_dish": null
+  },
+  {
+   "cuisine": "burmese",
+   "dish": "danbauk",
+   "type": "descends",
+   "to_cuisines": [
+    "north_indian"
+   ],
+   "note": "Myanmar's answer to Indian biryani, brought by the Indian Muslim community.",
+   "src": [
+    "https://www.sbs.com.au/food/article/feels-like-home-myanmars-answer-to-the-indian-biryani/jwdnfp5aw"
+   ],
+   "to_dish": "biryani"
+  },
+  {
+   "cuisine": "burmese",
+   "dish": "samusa_thoke",
+   "type": "fusion",
+   "to_cuisines": [
+    "north_indian"
+   ],
+   "note": "Indian samosa chopped into a Burmese tossed thoke salad with cabbage, herbs and tamarind.",
+   "src": [
+    "https://www.thechoppingblock.com/blog/burmese-street-food-samosa-thoke",
+    "https://en.wikipedia.org/wiki/Burmese_cuisine"
+   ],
+   "to_dish": "samosa"
+  },
+  {
+   "cuisine": "burmese",
+   "dish": "phaluda",
+   "type": "descends",
+   "to_cuisines": [
+    "pakistani"
+   ],
+   "note": "Burmese falooda, a descendant of Persian faloodeh via India.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Falooda"
+   ],
+   "to_dish": "falooda"
+  },
+  {
+   "cuisine": "malaysian_singaporean",
+   "dish": "hainanese_chicken_rice",
+   "type": "descends",
+   "to_cuisines": [
+    "hainanese"
+   ],
+   "note": "Adapted by Hainanese immigrants from Wenchang chicken.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Hainanese_chicken_rice"
+   ],
+   "to_dish": "wenchang_chicken"
+  },
+  {
+   "cuisine": "malaysian_singaporean",
+   "dish": "kaya_toast",
+   "type": "fusion",
+   "to_cuisines": [
+    "british_irish"
+   ],
+   "note": "Hainanese cooks adapted the toast and eggs breakfast of British ships and homes with kaya jam.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Kaya_toast"
+   ],
+   "to_dish": null
+  },
+  {
+   "cuisine": "malaysian_singaporean",
+   "dish": "roti_canai",
+   "type": "descends",
+   "to_cuisines": [
+    "south_indian"
+   ],
+   "note": "Created by the South Indian diaspora in Southeast Asia from the Indian flatbread (paratha) tradition.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Roti_canai"
+   ],
+   "to_dish": null
+  },
+  {
+   "cuisine": "malaysian_singaporean",
+   "dish": "murtabak",
+   "type": "descends",
+   "to_cuisines": [
+    "arabian"
+   ],
+   "note": "Mamak stalls adapted the Yemeni and Saudi stuffed pan bread mutabbaq.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Murtabak"
+   ],
+   "to_dish": "mutabbaq"
+  },
+  {
+   "cuisine": "malaysian_singaporean",
+   "dish": "fish_head_curry",
+   "type": "fusion",
+   "to_cuisines": [
+    "south_indian"
+   ],
+   "note": "Singapore dish credited to Kerala chef M.J. Gomez, adapting a Kerala-style curry to Chinese customers who prized fish head.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Fish_head_curry"
+   ],
+   "to_dish": null
+  },
+  {
+   "cuisine": "malaysian_singaporean",
+   "dish": "popiah",
+   "type": "descends",
+   "to_cuisines": [
+    "fujian"
+   ],
+   "note": "Fujianese and Teochew fresh spring roll (bobiah), brought by migrants.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Popiah"
+   ],
+   "to_dish": "popiah_fujian"
+  },
+  {
+   "cuisine": "malaysian_singaporean",
+   "dish": "hokkien_mee",
+   "type": "descends",
+   "to_cuisines": [
+    "fujian"
+   ],
+   "note": "The dishes are indigenous to Southeast Asia but thought to descend from Fujianese lor mee.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Hokkien_mee"
+   ],
+   "to_dish": null
+  },
+  {
+   "cuisine": "malaysian_singaporean",
+   "dish": "wonton_mee",
+   "type": "descends",
+   "to_cuisines": [
+    "cantonese"
+   ],
+   "note": "Malaysian dry version of Cantonese wonton noodles, with char siu added.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Wonton_noodles"
+   ],
+   "to_dish": "wonton_noodle_soup"
+  },
+  {
+   "cuisine": "malaysian_singaporean",
+   "dish": "apam_balik",
+   "type": "descends",
+   "to_cuisines": [
+    "fujian"
+   ],
+   "note": "Descends from Fujian man jian guo (ban jian kueh) pancake.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Apam_balik"
+   ],
+   "to_dish": null
+  },
+  {
+   "cuisine": "malaysian_singaporean",
+   "dish": "bak_kut_teh",
+   "type": "descends",
+   "to_cuisines": [
+    "fujian"
+   ],
+   "note": "Believed to come from Minnan, said to be based on a Quanzhou beef rib herbal stew; origin is disputed.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Bak_kut_teh"
+   ],
+   "to_dish": null
+  },
+  {
+   "cuisine": "malaysian_singaporean",
+   "dish": "ayam_buah_keluak",
+   "type": "fusion",
+   "to_cuisines": [
+    "indonesian"
+   ],
+   "note": "Peranakan dish built on keluak nuts brought to Malacca from Java and Sumatra; Wikipedia says it was influenced more by Indonesian cooking than most Peranakan dishes.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Ayam_buah_keluak"
+   ],
+   "to_dish": null
+  },
+  {
+   "cuisine": "malaysian_singaporean",
+   "dish": "rendang_malaysian",
+   "type": "version",
+   "to_cuisines": [
+    "indonesian"
+   ],
+   "note": "Malaysian rendang is a regional version of Minangkabau rendang.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Rendang"
+   ],
+   "to_dish": "rendang"
+  },
+  {
+   "cuisine": "malaysian_singaporean",
+   "dish": "satay_malaysian",
+   "type": "version",
+   "to_cuisines": [
+    "indonesian"
+   ],
+   "note": "Malaysian satay is a regional version of Javanese and Madurese sate.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Satay"
+   ],
+   "to_dish": "satay"
+  },
+  {
+   "cuisine": "indonesian",
+   "dish": "mie_goreng",
+   "type": "descends",
+   "to_cuisines": [
+    "cantonese"
+   ],
+   "note": "Wikipedia says the dish derives from Chinese chow mein and is tied to Chinese Indonesian cooking.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Mie_goreng"
+   ],
+   "to_dish": null
+  },
+  {
+   "cuisine": "indonesian",
+   "dish": "siomay",
+   "type": "descends",
+   "to_cuisines": [
+    "cantonese"
+   ],
+   "note": "Chinese Indonesian version of shumai (siu mai).",
+   "src": [
+    "https://en.wikipedia.org/wiki/Siomay"
+   ],
+   "to_dish": "siu_mai"
+  },
+  {
+   "cuisine": "indonesian",
+   "dish": "lumpia_semarang",
+   "type": "descends",
+   "to_cuisines": [
+    "fujian"
+   ],
+   "note": "Lumpia was introduced by Chinese settlers; the name comes from Hokkien lun pia, the Fujianese spring roll.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Lumpia"
+   ],
+   "to_dish": "popiah_fujian"
+  },
+  {
+   "cuisine": "indonesian",
+   "dish": "martabak_telur",
+   "type": "descends",
+   "to_cuisines": [
+    "arabian"
+   ],
+   "note": "Indonesian martabak descends from the Yemeni and Saudi stuffed pan bread mutabbaq.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Martabak"
+   ],
+   "to_dish": "mutabbaq"
+  },
+  {
+   "cuisine": "indonesian",
+   "dish": "martabak_manis",
+   "type": "descends",
+   "to_cuisines": [
+    "arabian"
+   ],
+   "note": "Sweet thick pancake version of mutabbaq via Indian Muslim traders.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Martabak"
+   ],
+   "to_dish": "mutabbaq"
+  },
+  {
+   "cuisine": "indonesian",
+   "dish": "perkedel",
+   "type": "descends",
+   "to_cuisines": [],
+   "note": "Believed to derive from Dutch frikadel (no Dutch cuisine id exists, see notes).",
+   "src": [
+    "https://en.wikipedia.org/wiki/Perkedel"
+   ],
+   "to_dish": null
+  },
+  {
+   "cuisine": "filipino",
+   "dish": "pancit_canton",
+   "type": "fusion",
+   "to_cuisines": [
+    "fujian",
+    "spanish"
+   ],
+   "note": "Noodles introduced by Chinese immigrants, cooked with Spanish guisado technique.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Pancit"
+   ],
+   "to_dish": null
+  },
+  {
+   "cuisine": "filipino",
+   "dish": "pancit_bihon",
+   "type": "fusion",
+   "to_cuisines": [
+    "fujian",
+    "spanish"
+   ],
+   "note": "Noodles introduced by Chinese immigrants, cooked with Spanish guisado technique.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Pancit"
+   ],
+   "to_dish": null
+  },
+  {
+   "cuisine": "filipino",
+   "dish": "siopao",
+   "type": "descends",
+   "to_cuisines": [
+    "fujian"
+   ],
+   "note": "Indigenized Fujianese baozi, introduced by Hokkien immigrants in the Spanish colonial period.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Siopao"
+   ],
+   "to_dish": null
+  },
+  {
+   "cuisine": "filipino",
+   "dish": "taho",
+   "type": "descends",
+   "to_cuisines": [
+    "fujian"
+   ],
+   "note": "Originated in China; its name is the Hokkien word for soft tofu.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Taho"
+   ],
+   "to_dish": null
+  },
+  {
+   "cuisine": "filipino",
+   "dish": "lugaw",
+   "type": "descends",
+   "to_cuisines": [
+    "cantonese"
+   ],
+   "note": "Savory lugaw is derived from Chinese congee brought by Chinese-Filipino migrants.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Lugaw"
+   ],
+   "to_dish": null
+  },
+  {
+   "cuisine": "filipino",
+   "dish": "champorado",
+   "type": "descends",
+   "to_cuisines": [
+    "mexican"
+   ],
+   "note": "Native adaptation of Mexican champurrado, via the Manila galleon trade.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Champorado"
+   ],
+   "to_dish": "champurrado"
+  },
+  {
+   "cuisine": "filipino",
+   "dish": "spaghetti_filipino",
+   "type": "fusion",
+   "to_cuisines": [
+    "american",
+    "italian"
+   ],
+   "note": "Spaghetti with Bolognese sauce introduced in the American colonial period, adapted with banana ketchup and hot dogs.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Filipino_spaghetti"
+   ],
+   "to_dish": null
+  },
+  {
+   "cuisine": "filipino",
+   "dish": "halo_halo",
+   "type": "descends",
+   "to_cuisines": [
+    "japanese"
+   ],
+   "note": "Traced to pre-war Japanese Filipinos and the kakigori class of desserts, via mongo-ya.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Halo-halo"
+   ],
+   "to_dish": null
+  },
+  {
+   "cuisine": "filipino",
+   "dish": "kaldereta",
+   "type": "descends",
+   "to_cuisines": [
+    "spanish"
+   ],
+   "note": "Filipino version comes directly from Spanish caldereta.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Kaldereta"
+   ],
+   "to_dish": null
+  },
+  {
+   "cuisine": "filipino",
+   "dish": "mechado",
+   "type": "descends",
+   "to_cuisines": [
+    "spanish"
+   ],
+   "note": "Based on the Spanish technique of larding beef with strips of pork fat.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Mechado"
+   ],
+   "to_dish": null
+  },
+  {
+   "cuisine": "filipino",
+   "dish": "afritada",
+   "type": "descends",
+   "to_cuisines": [
+    "spanish"
+   ],
+   "note": "Name and method come from Spanish fritada.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Afritada"
+   ],
+   "to_dish": null
+  },
+  {
+   "cuisine": "filipino",
+   "dish": "pochero",
+   "type": "descends",
+   "to_cuisines": [
+    "spanish"
+   ],
+   "note": "Filipino pochero is the Spanish puchero stew.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Pochero"
+   ],
+   "to_dish": "puchero_spanish"
+  },
+  {
+   "cuisine": "filipino",
+   "dish": "arroz_a_la_cubana",
+   "type": "descends",
+   "to_cuisines": [
+    "spanish"
+   ],
+   "note": "Takes its name and form from the Spanish dish arroz a la cubana.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Arroz_a_la_cubana"
+   ],
+   "to_dish": null
+  },
+  {
+   "cuisine": "filipino",
+   "dish": "leche_flan",
+   "type": "descends",
+   "to_cuisines": [
+    "spanish"
+   ],
+   "note": "Spanish colonial descendant of Spanish flan.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Leche_flan"
+   ],
+   "to_dish": "flan_spanish"
+  }
+ ],
+ "moves": [],
+ "add": [
+  {
+   "cuisine": "indonesian",
+   "entry": {
+    "id": "selat_solo",
+    "name": "Selat solo",
+    "native": "Selat Solo",
+    "roman": null,
+    "tier": "extended",
+    "category": "braise",
+    "rarity": "rare",
+    "abroad": false,
+    "src": [
+     "https://en.wikipedia.org/wiki/Selat_solo",
+     "https://www.goodnewsfromindonesia.id/2022/01/19/selat-solo-makanan-khas-jawa-dengan-sentuhan-eropa"
+    ]
+   },
+   "link": {
+    "type": "fusion",
+    "to_cuisines": [],
+    "to_dish": null,
+    "note": "Javanese braised beef steak in sweet sauce from Dutch East Indies era beefsteak and salad; Dutch cuisine has no id.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Selat_solo"
+    ]
+   }
+  },
+  {
+   "cuisine": "indonesian",
+   "entry": {
+    "id": "bistik_jawa",
+    "name": "Bistik Jawa",
+    "native": "Bistik Jawa",
+    "roman": null,
+    "tier": "extended",
+    "category": "braise",
+    "rarity": "rare",
+    "abroad": false,
+    "src": [
+     "https://tastingtable.com/1348780/bistik-jawa-europe-indo-fusion-steak",
+     "https://tasty-indonesian-food.com/indonesian-food-recipes/beef/bistik-daging-sapi-ala-jawa/"
+    ]
+   },
+   "link": {
+    "type": "fusion",
+    "to_cuisines": [],
+    "to_dish": null,
+    "note": "Javanese beefsteak modified from a western steak (Dutch biefstuk); Dutch cuisine has no id.",
+    "src": [
+     "https://tastingtable.com/1348780/bistik-jawa-europe-indo-fusion-steak",
+     "https://tasty-indonesian-food.com/indonesian-food-recipes/beef/bistik-daging-sapi-ala-jawa/"
+    ]
+   }
+  },
+  {
+   "cuisine": "indonesian",
+   "entry": {
+    "id": "semur_daging",
+    "name": "Semur daging",
+    "native": "Semur daging",
+    "roman": null,
+    "tier": "extended",
+    "category": "stew",
+    "rarity": "common",
+    "abroad": false,
+    "src": [
+     "https://en.wikipedia.org/wiki/Semur_(Indonesian_stew)",
+     "https://www.byandreajanssen.com/slow-cooker-semur-daging/"
+    ]
+   },
+   "link": {
+    "type": "descends",
+    "to_cuisines": [],
+    "to_dish": null,
+    "note": "Name derives from Dutch smoren (to braise); Dutch Indonesian 'smoor'. Dutch cuisine has no id.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Semur_(Indonesian_stew)"
+    ]
+   }
+  },
+  {
+   "cuisine": "indonesian",
+   "entry": {
+    "id": "lontong_cap_go_meh",
+    "name": "Lontong cap go meh",
+    "native": "Lontong cap go meh",
+    "roman": null,
+    "tier": "extended",
+    "category": "rice",
+    "rarity": "rare",
+    "abroad": false,
+    "src": [
+     "https://en.wikipedia.org/wiki/Lontong_cap_go_meh",
+     "https://www.indonesia.travel/gb/en/travel-ideas/gastronomy/the-scrumptious-story-of-lontong-cap-go-meh"
+    ]
+   },
+   "link": {
+    "type": "fusion",
+    "to_cuisines": [],
+    "to_dish": null,
+    "note": "Chinese Indonesian (Peranakan) Lunar New Year dish adapted from Javanese lontong, opor and sayur lodeh; the Chinese region is not named by sources.",
+    "src": [
+     "https://www.indonesia.travel/gb/en/travel-ideas/gastronomy/the-scrumptious-story-of-lontong-cap-go-meh"
+    ]
+   }
+  },
+  {
+   "cuisine": "thai",
+   "entry": {
+    "id": "thong_yod",
+    "name": "Thong yod",
+    "native": "ทองหยอด",
+    "roman": "thong yot",
+    "tier": "extended",
+    "category": "dessert",
+    "rarity": "rare",
+    "abroad": false,
+    "src": [
+     "https://en.wikipedia.org/wiki/Thong_yod",
+     "https://www.nationalgeographic.com/travel/article/best-portuguese-food-in-bangkok"
+    ]
+   },
+   "link": {
+    "type": "descends",
+    "to_cuisines": [
+     "portuguese"
+    ],
+    "to_dish": "ovos_moles",
+    "note": "Adapted from Portuguese ovos moles by Maria Guyomar de Pinha in the Ayutthaya royal kitchen.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Thong_yod"
+    ]
+   }
+  },
+  {
+   "cuisine": "thai",
+   "entry": {
+    "id": "foi_thong",
+    "name": "Foi thong",
+    "native": "ฝอยทอง",
+    "roman": "foi thong",
+    "tier": "extended",
+    "category": "dessert",
+    "rarity": "rare",
+    "abroad": false,
+    "src": [
+     "https://en.wikipedia.org/wiki/Foi_thong",
+     "https://www.nationalgeographic.com/travel/article/best-portuguese-food-in-bangkok"
+    ]
+   },
+   "link": {
+    "type": "descends",
+    "to_cuisines": [
+     "portuguese"
+    ],
+    "to_dish": null,
+    "note": "Egg yolk threads in syrup from Portuguese fios de ovos, popularized by Maria Guyomar de Pinha.",
+    "src": [
+     "https://www.nationalgeographic.com/travel/article/best-portuguese-food-in-bangkok"
+    ]
+   }
+  },
+  {
+   "cuisine": "filipino",
+   "entry": {
+    "id": "bistek_tagalog",
+    "name": "Bistek Tagalog",
+    "native": "Bistek",
+    "roman": null,
+    "tier": "core",
+    "category": "braise",
+    "rarity": "common",
+    "abroad": false,
+    "src": [
+     "https://en.wikipedia.org/wiki/Bistek",
+     "https://www.tastingtable.com/1900533/how-filipino-steak-bistek-tagalog-differs-usual-steak"
+    ]
+   },
+   "link": {
+    "type": "descends",
+    "to_cuisines": [
+     "spanish"
+    ],
+    "to_dish": null,
+    "note": "Version of Spanish bistec encebollado with soy sauce and calamansi.",
+    "src": [
+     "https://www.tastingtable.com/1900533/how-filipino-steak-bistek-tagalog-differs-usual-steak"
+    ]
+   }
+  },
+  {
+   "cuisine": "filipino",
+   "entry": {
+    "id": "sopas",
+    "name": "Sopas",
+    "native": "Sopas",
+    "roman": null,
+    "tier": "extended",
+    "category": "soup",
+    "rarity": "common",
+    "abroad": false,
+    "src": [
+     "https://en.wikipedia.org/wiki/Sopas",
+     "https://panlasangpinoy.com/pinoy-chicken-sopas/"
+    ]
+   },
+   "link": {
+    "type": "descends",
+    "to_cuisines": [
+     "american"
+    ],
+    "to_dish": null,
+    "note": "Filipino version of American chicken noodle soup, introduced in the American colonial period.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Sopas"
+    ]
+   }
+  }
+ ],
+ "merges": [
+  {
+   "cuisine": "indonesian",
+   "keep": "lontong_sayur",
+   "drop": [
+    "ketupat_sayur"
+   ],
+   "aliases": [
+    "Ketupat sayur"
+   ],
+   "reason": "Same vegetable coconut curry served over compressed rice; only the rice wrapper (banana leaf lontong or woven ketupat) differs."
+  },
+  {
+   "cuisine": "indonesian",
+   "keep": "pecel",
+   "drop": [
+    "nasi_pecel"
+   ],
+   "aliases": [
+    "Nasi pecel"
+   ],
+   "reason": "Nasi pecel is pecel served with rice; same blanched vegetables and peanut sauce."
+  }
+ ],
+ "notes": [
+  "Gap: there is no Dutch cuisine id in cuisine_data.json, so Dutch-Indonesian dishes (perkedel from frikadel, semur from smoor, bistik jawa, selat solo, sop buntut, kroket, risoles) cannot carry a to_cuisines link. Those links are given with to_cuisines empty. Needs a decision: add a Dutch id or leave unlinked.",
+  "Gap: no Teochew, Hakka or generic Chinese cuisine id, so Teochew and Hakka origin dishes (hu tieu, kuy teav, rad na, yen ta fo, yong tau foo, pan mee, char kway teow, pad see ew) have no link. Fujian is used for Hokkien origin and cantonese for Cantonese origin.",
+  "Uncertain: pho is not linked. Wikipedia says its origin is debated between Chinese and French pot-au-feu influence.",
+  "Uncertain: bo_luc_lac (French-inspired, no named ancestor dish), nasi_goreng and bubur ayam (Chinese fried rice and congee, region not stated) were not linked.",
+  "Uncertain: gaeng_massaman links to persian and north_indian; Wikipedia says Persia, India and the Malay Archipelago and 'India' is not narrowed to a region.",
+  "Uncertain: mie_goreng linked to cantonese because Wikipedia says it derives from Chinese chow mein, which is a Cantonese dish name; the page itself does not name a region.",
+  "Uncertain: roti_canai linked to south_indian because Wikipedia says created by the South Indian diaspora; paratha itself is also North Indian and Pakistani.",
+  "Uncertain: ayam_buah_keluak is a Peranakan dish; the single link to indonesian reflects the keluak nut origin only. Peranakan cooking in general blends Hokkien and Malay, which is not a single named ancestor dish.",
+  "Uncertain: palata and danbauk to north_indian are by reading 'Indian' communities in Burma; sources do not give an Indian region.",
+  "Cross-cuisine shared dish: cendol (cendol, Malaysian and Singaporean) and cendol_indonesian are the example dish in LINKS.md for a truly equal shared dish and should be merged into one entry listed under both cuisines. Pisang goreng (pisang_goreng_malaysian, pisang_goreng_indonesian) is likely the same case.",
+  "Cross-cuisine: onde-onde (Malaysian pandan coconut balls) and onde_onde_indonesian (sesame fried balls with mung bean) share a name but differ in form, so no link is proposed.",
+  "Cross-cuisine ids: som_tam and larb sit under Thai with Lao as the home of both; I only added version links. Whether the bare ids should move to Lao is a home-test call for the reviewer.",
+  "Family entries to review: nyonya_kuih duplicates kuih_lapis and ondeh_ondeh (Malaysian); xoi duplicates xoi_gac and che duplicates che_troi_nuoc (Vietnamese); satay duplicates sate_padang and sate_lilit (Indonesian). Not merged because they are family entries, a reviewer may prefer to drop the family entry.",
+  "Possible duplicate: bun_ca and bun_cha_ca (Vietnamese fish noodle soups) and bo_bit_tet versus a not-listed bo ne; left as separate.",
+  "Candidate (single source or no second publisher found): banh flan (Vietnamese, French creme caramel), kikiam (Filipino, Hokkien and Teochew ngo hiang), mee siam (Penang, only vague Thai influence), atho (Indian-Burmese noodle salad, mainly eaten in India, Wikipedia credits Indian returnees), thong yip (Portuguese trouxas das caldas, same sources as thong yod, add if wanted), khao mok gai (biryani descendant, no source opened), Hainanese pork chop and Eurasian curry debal (not searched).",
+  "Candidate links not made for lack of an opened page: Thai suki (Chinese hot pot with a Japanese name), longganisa (Spanish longaniza), tocino, embutido, kare-kare (disputed origin), Cambodian num banh chao (version of banh xeo), Lao feu (descendant of Vietnamese pho).",
+  "Uncertain: perkedel link has an empty to_cuisines; the sole source (Wikipedia) says 'believed to derive from Dutch frikadellen'.",
+  "Moves: none proposed. Checked fusion dishes in this group against the home test; all are already under the eating cuisine."
+ ]
+}

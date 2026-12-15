@@ -1,0 +1,254 @@
+{
+ "group": "wca",
+ "links": [
+  {
+   "cuisine": "levantine",
+   "dish": "shakshuka_levantine",
+   "type": "descends",
+   "to_cuisines": [
+    "moroccan"
+   ],
+   "to_dish": null,
+   "note": "Maghrebi egg-and-tomato dish brought to Israel by North African Jewish migrants in the 1950s; not previously part of Levantine cooking.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Shakshouka"
+   ]
+  },
+  {
+   "cuisine": "levantine",
+   "dish": "malawach",
+   "type": "descends",
+   "to_cuisines": [
+    "arabian"
+   ],
+   "to_dish": null,
+   "note": "Yemenite Jewish laminated pan bread (same dough as jachnun) brought to Israel by Yemenite Jews.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Malawach"
+   ]
+  },
+  {
+   "cuisine": "arabian",
+   "dish": "bukhari_rice",
+   "type": "descends",
+   "to_cuisines": [
+    "central_asian"
+   ],
+   "to_dish": "plov",
+   "note": "Saudi rice dish named for Bukhara, brought by Central Asian (Bukharan and Turkic) settlers in the Hejaz; a local take on plov.",
+   "src": [
+    "https://wikipedia.com/wiki/Turkic_Saudi_Arabians",
+    "https://thehalalkitchen.blogspot.com/2025/05/bukhari-rice-culinary-journey-from.html"
+   ]
+  },
+  {
+   "cuisine": "arabian",
+   "dish": "zurbian",
+   "type": "descends",
+   "to_cuisines": [
+    "south_indian"
+   ],
+   "to_dish": "hyderabadi_biryani",
+   "note": "Yemeni biryani that came back from Hyderabad with Hadrami migrants who lived there from the 1700s to 1948.",
+   "src": [
+    "https://gulfnews.com/food/zurbian-a-biryani-from-aden-via-hyderabad-1.1619006890576"
+   ]
+  },
+  {
+   "cuisine": "central_asian",
+   "dish": "laghman_central_asian",
+   "type": "version",
+   "to_cuisines": [
+    "xinjiang"
+   ],
+   "to_dish": "laghman",
+   "note": "Uzbek, Kyrgyz and Dungan laghman is a regional version of the Uyghur dish (soup or fried form, different vegetables).",
+   "src": []
+  },
+  {
+   "cuisine": "afghan",
+   "dish": "mantu",
+   "type": "version",
+   "to_cuisines": [
+    "central_asian"
+   ],
+   "to_dish": "manty",
+   "note": "Smaller steamed dumpling topped with yogurt and a meat or lentil sauce.",
+   "src": []
+  },
+  {
+   "cuisine": "turkish",
+   "dish": "manti",
+   "type": "version",
+   "to_cuisines": [
+    "central_asian"
+   ],
+   "to_dish": "manty",
+   "note": "Tiny boiled dumplings with garlic yogurt and spiced butter, versus large steamed manty.",
+   "src": []
+  },
+  {
+   "cuisine": "afghan",
+   "dish": "kabuli_pulao",
+   "type": "version",
+   "to_cuisines": [
+    "central_asian"
+   ],
+   "to_dish": "plov",
+   "note": "Pilaf with a caramelized-sugar rice, carrots and raisins, versus fried-rice plov.",
+   "src": []
+  },
+  {
+   "cuisine": "levantine",
+   "dish": "fatteh",
+   "type": "version",
+   "to_cuisines": [
+    "egyptian"
+   ],
+   "to_dish": "fattah",
+   "note": "Levantine fatteh layers toasted bread with chickpeas and yogurt; Egyptian fattah uses rice, broth and garlic-vinegar sauce.",
+   "src": []
+  },
+  {
+   "cuisine": "levantine",
+   "dish": "molokhia_levantine",
+   "type": "version",
+   "to_cuisines": [
+    "egyptian"
+   ],
+   "to_dish": "molokhia",
+   "note": "Levantine mulukhiyah is cooked with whole or cut leaves, chicken and coriander-garlic, versus the finely chopped Egyptian soup.",
+   "src": []
+  },
+  {
+   "cuisine": "persian",
+   "dish": "halim",
+   "type": "version",
+   "to_cuisines": [
+    "pakistani"
+   ],
+   "to_dish": "haleem",
+   "note": "Iranian wheat and meat porridge served with sugar and cinnamon, versus spiced lentil haleem.",
+   "src": []
+  }
+ ],
+ "moves": [],
+ "add": [
+  {
+   "cuisine": "persian",
+   "entry": {
+    "id": "salad_olivieh",
+    "name": "Salad Olivieh",
+    "native": "سالاد الویه",
+    "roman": "salad-e olivier",
+    "tier": "extended",
+    "category": "salad",
+    "rarity": "common",
+    "abroad": false,
+    "src": [
+     "https://en.wikipedia.org/wiki/Olivier_salad",
+     "https://hooshmand.net/persian-salad-olivier-olivieh-olvieh/"
+    ]
+   },
+   "link": {
+    "type": "descends",
+    "to_cuisines": [
+     "russian"
+    ],
+    "to_dish": "olivier_salad",
+    "note": "Potato, egg, chicken and mayonnaise salad that came from Russian Olivier salad.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Olivier_salad",
+     "https://hooshmand.net/persian-salad-olivier-olivieh-olvieh/"
+    ]
+   }
+  },
+  {
+   "cuisine": "central_asian",
+   "entry": {
+    "id": "morkovcha",
+    "name": "Morkovcha (Korean carrot salad)",
+    "native": "морковча",
+    "roman": "morkovcha",
+    "tier": "extended",
+    "category": "salad",
+    "rarity": "common",
+    "abroad": false,
+    "src": [
+     "https://en.wikipedia.org/wiki/Morkovcha",
+     "https://www.themoscowtimes.com/2020/06/27/taming-mokovcha-russias-beloved-korean-carrot-salad-a70717"
+    ]
+   },
+   "link": {
+    "type": "fusion",
+    "to_cuisines": [
+     "korean"
+    ],
+    "to_dish": null,
+    "note": "Koryo-saram, deported to Central Asia in 1937, adapted Korean seasoned root banchan using carrots, oil and vinegar.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Morkovcha",
+     "https://www.themoscowtimes.com/2020/06/27/taming-mokovcha-russias-beloved-korean-carrot-salad-a70717"
+    ]
+   }
+  },
+  {
+   "cuisine": "levantine",
+   "entry": {
+    "id": "schnitzel_israeli",
+    "name": "Israeli schnitzel",
+    "native": "שניצל",
+    "roman": "shnitsel",
+    "tier": "core",
+    "category": "fried",
+    "rarity": "common",
+    "abroad": false,
+    "src": [
+     "https://en.wikipedia.org/wiki/Schnitzel",
+     "https://www.myjewishlearning.com/the-nosher/how-schnitzel-became-an-israeli-staple/",
+     "https://jta.org/?p=1695550"
+    ]
+   },
+   "link": {
+    "type": "descends",
+    "to_cuisines": [
+     "german_austrian"
+    ],
+    "to_dish": "wiener_schnitzel",
+    "note": "Breaded chicken or turkey cutlet adapted from Wiener schnitzel by Central European immigrants.",
+    "src": [
+     "https://www.myjewishlearning.com/the-nosher/how-schnitzel-became-an-israeli-staple/",
+     "https://jta.org/?p=1695550"
+    ]
+   }
+  }
+ ],
+ "merges": [
+  {
+   "cuisine": "central_asian",
+   "keep": "beshbarmak",
+   "drop": [
+    "naryn"
+   ],
+   "aliases": [
+    "Naryn"
+   ],
+   "reason": "Wikipedia says beshbarmak is also known as naryn; the cold Uzbek naryn is a minor variant, so one entry (uncertain)."
+  }
+ ],
+ "notes": [
+  "Uncertain: sabich descends from the Iraqi Jewish Shabbat breakfast, but Iraq is inside the levantine cuisine, so no cross-cuisine link was drawn (source: Wikipedia Sabich).",
+  "Uncertain: machboos and kabsa are often compared to biryani, but sources read (Arab News, The National) say only that, so no link; a named source is needed.",
+  "Uncertain: shish_taouk (Wikipedia: Ottoman Empire, Arab, Armenian and Turkish dish) and tavuk_sis are close; no link drawn, could be a version.",
+  "Uncertain: Persian kotlet is a fried potato and meat patty, name from French or Russian cutlet, but no source read states a named ancestor, so no link.",
+  "Uncertain: Israeli salad is called salat aravi (Arab salad) and was popularized in kibbutzim; the ancestor is in the same levantine cuisine, so no link.",
+  "Uncertain: versions without src are cook-level differences only; fusion and descends links all carry opened pages. The Wikipedia pages for manti, khinkali and laghman returned 429 or no match, so no origin claims were made for them.",
+  "Candidate: kuksi (Koryo-saram cold noodle soup) and funchoza (Koryo-saram japchae variant) are Koryo-saram dishes eaten in Uzbekistan and Kazakhstan; only Wikipedia was read, so a second publisher is needed before adding.",
+  "Candidate: ptitim (Israeli couscous, Osem, 1950s austerity) is a pasta product; Wikipedia read, one publisher only, and it is more ingredient than dish.",
+  "Candidate: Turkish islak burger and tost (European toasties) were not researched.",
+  "Candidate: central_asian qovurma and kazan_kabob are very close pot dishes; consider merging.",
+  "Candidate: levantine sahlab and turkish salep are the same thick orchid drink in two cuisines; decide shared or one owner.",
+  "Candidate: ful_medames_levantine and atayef_levantine are versions of Egyptian dishes but differ little; no version link proposed.",
+  "Candidate: jalebi_afghan and sheer_khurma_afghan overlap with Indian dishes; no links proposed since Afghan versions are not clearly different."
+ ]
+}

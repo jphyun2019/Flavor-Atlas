@@ -1,0 +1,600 @@
+{
+ "group": "sam",
+ "links": [
+  {
+   "cuisine": "peruvian",
+   "dish": "lomo_saltado",
+   "type": "fusion",
+   "to_cuisines": [
+    "cantonese"
+   ],
+   "to_dish": null,
+   "note": "Chifa stir-fry made by Chinese Peruvians, combining a wok beef stir-fry with Peruvian onions, tomato, aji and fries.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Lomo_saltado"
+   ]
+  },
+  {
+   "cuisine": "peruvian",
+   "dish": "arroz_chaufa",
+   "type": "descends",
+   "to_cuisines": [
+    "cantonese"
+   ],
+   "to_dish": "cantonese_fried_rice",
+   "note": "Localized Chinese fried rice (chaofan) from Chinese immigrants in the late 19th century.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Arroz_chaufa"
+   ]
+  },
+  {
+   "cuisine": "peruvian",
+   "dish": "tiradito",
+   "type": "fusion",
+   "to_cuisines": [
+    "japanese"
+   ],
+   "to_dish": null,
+   "note": "Raw fish cut like sashimi in a Peruvian spicy sauce, reflecting Japanese immigrants.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Tiradito"
+   ]
+  },
+  {
+   "cuisine": "peruvian",
+   "dish": "escabeche_de_pescado",
+   "type": "descends",
+   "to_cuisines": [
+    "spanish"
+   ],
+   "to_dish": null,
+   "note": "Peruvian version of the Iberian escabeche pickled fish.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Escabeche",
+    "https://en.wikipedia.org/wiki/Peruvian_cuisine"
+   ]
+  },
+  {
+   "cuisine": "peruvian",
+   "dish": "picarones",
+   "type": "descends",
+   "to_cuisines": [
+    "spanish"
+   ],
+   "to_dish": null,
+   "note": "Created in colonial Lima as a cheaper replacement for Spanish buñuelos.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Picarones"
+   ]
+  },
+  {
+   "cuisine": "peruvian",
+   "dish": "arroz_con_pollo_peruvian",
+   "type": "version",
+   "to_cuisines": [
+    "caribbean"
+   ],
+   "to_dish": "arroz_con_pollo_caribbean",
+   "note": "Same rice and chicken dish; the Peruvian version is the green cilantro one, the Caribbean one uses beer, annatto or sofrito.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Arroz_con_pollo"
+   ]
+  },
+  {
+   "cuisine": "argentine",
+   "dish": "milanesa",
+   "type": "descends",
+   "to_cuisines": [
+    "italian"
+   ],
+   "to_dish": "cotoletta_alla_milanese",
+   "note": "Widely believed to derive from cotoletta alla milanese, brought by Italian immigrants from Lombardy.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Milanesa"
+   ]
+  },
+  {
+   "cuisine": "argentine",
+   "dish": "milanesa_a_la_napolitana",
+   "type": "fusion",
+   "to_cuisines": [
+    "italian"
+   ],
+   "to_dish": null,
+   "note": "Milanesa topped with tomato sauce, ham and cheese, created in Buenos Aires, not Naples.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Milanesa"
+   ]
+  },
+  {
+   "cuisine": "argentine",
+   "dish": "sorrentinos",
+   "type": "fusion",
+   "to_cuisines": [
+    "italian"
+   ],
+   "to_dish": "ravioli",
+   "note": "Large round stuffed pasta created in Mar del Plata by Italian immigrants, a local variant of Italian ravioli capresi.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Sorrentinos"
+   ]
+  },
+  {
+   "cuisine": "argentine",
+   "dish": "ensalada_rusa",
+   "type": "descends",
+   "to_cuisines": [
+    "russian"
+   ],
+   "to_dish": "olivier_salad",
+   "note": "Argentine version of the Olivier (Russian) salad.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Russian_salad"
+   ]
+  },
+  {
+   "cuisine": "argentine",
+   "dish": "canelones",
+   "type": "descends",
+   "to_cuisines": [
+    "italian"
+   ],
+   "to_dish": null,
+   "note": "Argentine and Uruguayan version of Italian cannelloni, served baked with sauce.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Cannelloni"
+   ]
+  },
+  {
+   "cuisine": "brazilian",
+   "dish": "kibe_brazilian",
+   "type": "descends",
+   "to_cuisines": [
+    "levantine"
+   ],
+   "to_dish": "kibbeh",
+   "note": "Brazilian quibe comes from kibbeh brought by Lebanese immigrants and is eaten widely among Brazilians.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Lebanese_Brazilians",
+    "https://en.wikipedia.org/wiki/Kibbeh"
+   ]
+  },
+  {
+   "cuisine": "brazilian",
+   "dish": "strogonoff",
+   "type": "version",
+   "to_cuisines": [
+    "russian"
+   ],
+   "to_dish": "beef_stroganoff",
+   "note": "Brazilian estrogonofe uses tomato paste or ketchup and mushrooms and is served with rice and potato straws.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Beef_Stroganoff"
+   ]
+  },
+  {
+   "cuisine": "brazilian",
+   "dish": "feijoada",
+   "type": "version",
+   "to_cuisines": [
+    "portuguese"
+   ],
+   "to_dish": "feijoada_portuguese",
+   "note": "Brazilian national dish of black beans and pork cuts; the feijoada family originates in Portugal.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Feijoada"
+   ]
+  },
+  {
+   "cuisine": "brazilian",
+   "dish": "acaraje",
+   "type": "descends",
+   "to_cuisines": [
+    "nigerian"
+   ],
+   "to_dish": "akara",
+   "note": "Descended from Yoruba akara, brought to Bahia by enslaved Yoruba people and fried in dende oil.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Acarajé",
+    "https://en.wikipedia.org/wiki/Akara"
+   ]
+  },
+  {
+   "cuisine": "brazilian",
+   "dish": "vatapa",
+   "type": "descends",
+   "to_cuisines": [
+    "nigerian"
+   ],
+   "to_dish": null,
+   "note": "Afro-Brazilian dish of West African origin that arrived with the Yoruba as ehba-tápa.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Vatapá"
+   ]
+  },
+  {
+   "cuisine": "brazilian",
+   "dish": "bobo_de_camarao",
+   "type": "descends",
+   "to_cuisines": [
+    "nigerian"
+   ],
+   "to_dish": null,
+   "note": "Shrimp bobó is nearly identical to the West African dish ipetê.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Bobó_de_camarão"
+   ]
+  },
+  {
+   "cuisine": "brazilian",
+   "dish": "pastel",
+   "type": "fusion",
+   "to_cuisines": [
+    "cantonese",
+    "japanese"
+   ],
+   "to_dish": "cantonese_spring_rolls",
+   "note": "Fried turnover said to come from Chinese spring rolls, popularized by Japanese immigrants in São Paulo; origin is debated.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Pastel_(Brazilian_food)",
+    "https://www.sbs.com.au/food/article/2020/08/14/try-gyoza-inspired-brazilian-snack"
+   ]
+  },
+  {
+   "cuisine": "caribbean",
+   "dish": "doubles",
+   "type": "descends",
+   "to_cuisines": [
+    "north_indian"
+   ],
+   "to_dish": "chole_bhature",
+   "note": "Indo-Trinidadian street food speculated to be inspired by chole bhature.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Doubles_(food)"
+   ]
+  },
+  {
+   "cuisine": "caribbean",
+   "dish": "buss_up_shut",
+   "type": "descends",
+   "to_cuisines": [
+    "north_indian"
+   ],
+   "to_dish": null,
+   "note": "Caribbean form of paratha brought by Indian indentured labourers, torn up after cooking.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Buss_up_shut"
+   ]
+  },
+  {
+   "cuisine": "caribbean",
+   "dish": "aloo_pie",
+   "type": "descends",
+   "to_cuisines": [
+    "north_indian"
+   ],
+   "to_dish": "samosa",
+   "note": "Indo-Trinidadian fried potato pastry similar to a samosa, from Indian indentured labourers.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Aloo_pie"
+   ]
+  },
+  {
+   "cuisine": "caribbean",
+   "dish": "pholourie",
+   "type": "descends",
+   "to_cuisines": [
+    "north_indian"
+   ],
+   "to_dish": "pakora",
+   "note": "Fritter brought to Trinidad, Guyana and Suriname by Indian indentured migrants and adapted to local ingredients.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Pholourie"
+   ]
+  },
+  {
+   "cuisine": "caribbean",
+   "dish": "pelau",
+   "type": "fusion",
+   "to_cuisines": [
+    "north_indian",
+    "west_african"
+   ],
+   "to_dish": null,
+   "note": "Indian indentured servants passed their pilaf to enslaved Africans, who added caramelized meat.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Pelau"
+   ]
+  },
+  {
+   "cuisine": "caribbean",
+   "dish": "garlic_pork",
+   "type": "descends",
+   "to_cuisines": [
+    "portuguese"
+   ],
+   "to_dish": null,
+   "note": "Trinidadian and Guyanese garlic pork is the Portuguese carne de vinha d'alhos, introduced in the early 19th century.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Garlic_pork",
+    "https://en.wikipedia.org/wiki/Cuisine_of_Trinidad_and_Tobago"
+   ]
+  },
+  {
+   "cuisine": "caribbean",
+   "dish": "ropa_vieja",
+   "type": "descends",
+   "to_cuisines": [
+    "spanish"
+   ],
+   "to_dish": null,
+   "note": "Originated in Spain (Sephardic Shabbat stew, Canary Islands) and reached Cuba with Canary Islanders.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Ropa_vieja"
+   ]
+  },
+  {
+   "cuisine": "caribbean",
+   "dish": "mofongo",
+   "type": "descends",
+   "to_cuisines": [
+    "west_african"
+   ],
+   "to_dish": "fufu",
+   "note": "Mashed plantain dish rooted in West and Central African mashing traditions.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Mofongo"
+   ]
+  },
+  {
+   "cuisine": "caribbean",
+   "dish": "jug_jug",
+   "type": "descends",
+   "to_cuisines": [
+    "british_irish"
+   ],
+   "to_dish": "haggis",
+   "note": "Barbadian Christmas dish believed to come from Scottish haggis brought by Scottish immigrants in the 1600s.",
+   "src": [
+    "https://www.barbados.org/barbados-recipes-jug-jug.htm"
+   ]
+  },
+  {
+   "cuisine": "caribbean",
+   "dish": "quipe",
+   "type": "descends",
+   "to_cuisines": [
+    "levantine"
+   ],
+   "to_dish": "kibbeh",
+   "note": "Dominican quipe was brought by Lebanese immigrants.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Kibbeh"
+   ]
+  },
+  {
+   "cuisine": "jamaican",
+   "dish": "curry_goat",
+   "type": "descends",
+   "to_cuisines": [
+    "north_indian"
+   ],
+   "to_dish": null,
+   "note": "Goat curry was brought to Jamaica by Indian indentured labourers.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Curry_goat"
+   ]
+  },
+  {
+   "cuisine": "jamaican",
+   "dish": "escovitch_fish",
+   "type": "descends",
+   "to_cuisines": [
+    "spanish",
+    "portuguese"
+   ],
+   "to_dish": null,
+   "note": "Inherited from Spanish and Portuguese escabeche during the colonial era.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Escabeche"
+   ]
+  }
+ ],
+ "moves": [],
+ "add": [
+  {
+   "cuisine": "peruvian",
+   "entry": {
+    "id": "tallarin_saltado",
+    "name": "Tallarín saltado",
+    "native": "Tallarín saltado",
+    "roman": null,
+    "tier": "extended",
+    "category": "noodle",
+    "rarity": "common",
+    "abroad": false,
+    "src": [
+     "https://en.wikipedia.org/wiki/Tallar%C3%ADn_saltado",
+     "https://www.177milkstreet.com/2022/11/perus-saut%C3%A9ed-noodles-pack-big-flavor-into-a-simple-stir-fry?token=274"
+    ]
+   },
+   "link": {
+    "type": "descends",
+    "to_cuisines": [
+     "cantonese"
+    ],
+    "to_dish": null,
+    "note": "Chifa version of Cantonese stir-fried noodles (chow mein, lo mein) with Peruvian ingredients.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Tallar%C3%ADn_saltado",
+     "https://www.177milkstreet.com/2022/11/perus-saut%C3%A9ed-noodles-pack-big-flavor-into-a-simple-stir-fry?token=274"
+    ]
+   }
+  },
+  {
+   "cuisine": "peruvian",
+   "entry": {
+    "id": "tallarines_verdes",
+    "name": "Tallarines verdes",
+    "native": "Tallarines verdes",
+    "roman": null,
+    "tier": "extended",
+    "category": "noodle",
+    "rarity": "common",
+    "abroad": false,
+    "src": [
+     "https://diariocorreo.pe/gastronomia/el-viaje-del-tallarin-verde-859359",
+     "https://prod.177milkstreet.com/stories/peruvian-pesto",
+     "https://www.americastestkitchen.com/articles/8611-tallarines-verdes-peruvian-pesto"
+    ]
+   },
+   "link": {
+    "type": "descends",
+    "to_cuisines": [
+     "italian"
+    ],
+    "to_dish": "pesto_genovese",
+    "note": "Italian immigrants' pesto genovese became a local pasta with spinach and basil.",
+    "src": [
+     "https://diariocorreo.pe/gastronomia/el-viaje-del-tallarin-verde-859359"
+    ]
+   }
+  },
+  {
+   "cuisine": "argentine",
+   "entry": {
+    "id": "fugazzeta",
+    "name": "Fugazzeta",
+    "native": "Fugazzeta",
+    "roman": null,
+    "tier": "extended",
+    "category": "other",
+    "rarity": "common",
+    "abroad": false,
+    "src": [
+     "https://www.foodrepublic.com/1629779/argentinian-fugazzeta-pizza-explained",
+     "https://www.tastingtable.com/1196466/the-south-america-pizza-that-comes-smothered-in-sweet-onions",
+     "https://en.wikipedia.org/wiki/Argentine_pizza"
+    ]
+   },
+   "link": {
+    "type": "descends",
+    "to_cuisines": [
+     "italian"
+    ],
+    "to_dish": null,
+    "note": "Cheese-stuffed Argentine pizza that grew out of fugazza, from Genoese fugassa focaccia, made by Italian immigrants.",
+    "src": [
+     "https://www.foodrepublic.com/1629779/argentinian-fugazzeta-pizza-explained",
+     "https://en.wikipedia.org/wiki/Fugazza"
+    ]
+   }
+  },
+  {
+   "cuisine": "caribbean",
+   "entry": {
+    "id": "chofan",
+    "name": "Chofán",
+    "native": "Chofán",
+    "roman": null,
+    "tier": "extended",
+    "category": "rice",
+    "rarity": "common",
+    "abroad": false,
+    "src": [
+     "https://www.dominicancooking.com/chofan-dominican-fried-rice-recipe",
+     "https://loisa.com/blogs/comida-real/chofan-dominican-fried-rice"
+    ]
+   },
+   "link": {
+    "type": "descends",
+    "to_cuisines": [
+     "cantonese"
+    ],
+    "to_dish": "cantonese_fried_rice",
+    "note": "Dominican fried rice from chow fan, brought by the Chinese-Dominican community.",
+    "src": [
+     "https://www.dominicancooking.com/dominican-chinese-food",
+     "https://www.dominicancooking.com/chofan-dominican-fried-rice-recipe"
+    ]
+   }
+  },
+  {
+   "cuisine": "caribbean",
+   "entry": {
+    "id": "guyanese_chow_mein",
+    "name": "Guyanese chow mein",
+    "native": "Guyanese chow mein",
+    "roman": null,
+    "tier": "extended",
+    "category": "noodle",
+    "rarity": "common",
+    "abroad": false,
+    "src": [
+     "https://csmonitor.com/The-Culture/Food/Stir-It-Up/2011/0430/Guyanese-chow-mein",
+     "https://en.wikipedia.org/wiki/Caribbean_Chinese_cuisine"
+    ]
+   },
+   "link": {
+    "type": "fusion",
+    "to_cuisines": [
+     "cantonese"
+    ],
+    "to_dish": null,
+    "note": "Chow mein of Guyana's small Cantonese community, seasoned with Caribbean curry and soy sauce.",
+    "src": [
+     "https://csmonitor.com/The-Culture/Food/Stir-It-Up/2011/0430/Guyanese-chow-mein"
+    ]
+   }
+  },
+  {
+   "cuisine": "caribbean",
+   "entry": {
+    "id": "baigan_choka",
+    "name": "Baigan choka",
+    "native": "Baigan choka",
+    "roman": null,
+    "tier": "extended",
+    "category": "side",
+    "rarity": "common",
+    "abroad": false,
+    "src": [
+     "https://www.sbs.com.au/food/recipe/trinidadian-vegetable-dip-with-grilled-flatbreads-choka-with-bakes/965c627mj",
+     "https://www.guardian.co.tt/article/keeping-tradition-alive-one-choka-at-a-time-6.2.2664055.b8a4cb6305"
+    ]
+   },
+   "link": {
+    "type": "descends",
+    "to_cuisines": [
+     "north_indian"
+    ],
+    "to_dish": "baingan_bharta",
+    "note": "Trinidadian roasted eggplant dip of the Indian community, from Indian baingan chokha.",
+    "src": [
+     "https://www.sbs.com.au/food/recipe/trinidadian-vegetable-dip-with-grilled-flatbreads-choka-with-bakes/965c627mj",
+     "https://en.wikipedia.org/wiki/Begun_bhorta"
+    ]
+   }
+  }
+ ],
+ "merges": [],
+ "notes": [
+  "Uncertain: pastel (Brazil) origin is debated between Chinese spring rolls and Japanese immigrants' wonton or gyoza; the link names both cuisines and is sourced to Wikipedia and SBS.",
+  "Uncertain: doubles is only 'speculated' to descend from chole bhature (Wikipedia), so the link may be dropped.",
+  "Uncertain: pelau is linked as fusion of Indian pilaf and African caramelized-meat technique (Wikipedia, citing Ganeshram); one page only.",
+  "Uncertain: Guyanese chow mein has a second source of weak quality (Wikipedia Caribbean Chinese cuisine page names the Guyana variants but the page text I could read did not describe the dish); NPR was blocked (403). Consider dropping if a better second publisher is not found.",
+  "Uncertain: baigan choka's origin line rests on SBS and Wikipedia's baingan bharta page; the Trinidad Guardian page only confirms it is a common Trinidad dish.",
+  "Uncertain: the Peruvian tallarin saltado link cites Wikipedia and Milk Street for chifa origin, and tallarines verdes cites Diario Correo (Spanish) for the pesto origin; the Milk Street page quotes Acurio saying it is a mix of both cultures.",
+  "Candidate: Peruvian chifa dishes sopa wantan, wantan frito, kam lu wantan, pollo chi jau kai and aeropuerto appear in the Wikipedia chifa list only, no second publisher found.",
+  "Candidate: Brazilian yakisoba and sushi-style Japanese-Brazilian dishes, Beirute sandwich, and Peruvian nikkei dishes such as acevichado rolls had no two publishers opened, so they are not added.",
+  "Candidate: Indo-Caribbean saheena, kachori, curry duck, geera pork and Trinidad chow mein are real but were not sourced; Trinidad Wikipedia page lists saheena, baiganee and kachori as Christmas appetisers.",
+  "Candidate: Argentine vitel tone (from Italian vitello tonnato), capeletis a la caruso, pastel de papa (from British shepherd's pie) and sandwich de miga are plausible descends links but no page opened stated the origin.",
+  "Candidate: Brazilian bolinho de bacalhau and risole (Portuguese pasteis de bacalhau, rissol), cuscuz nordestino (couscous), escondidinho, xinxim de galinha (egusi, West African) and caruru were not linked because no opened page named the ancestor dish.",
+  "Candidate: Caribbean pasteles (Trinidad pastelles are called hallaca where they originated, Venezuela per Wikipedia) have no Venezuelan cuisine id to link to; jug jug, escovitch and ropa vieja links go to existing cuisine ids with to_dish null or haggis.",
+  "Candidate: Jamaican curry chicken, jerk (Taino and Maroon origin), bammy (Taino cassava bread) and rice and peas have plausible descent but no cuisine id (Taino) or no opened source.",
+  "Home test: cuban_sandwich is listed Caribbean but Wikipedia calls it Cuban-American (US and Cuba); if Jonny wants Cuban-American food under American, move it. No move is proposed because Cuba itself eats it.",
+  "Version links skipped because no source opened: jamaican callaloo vs callaloo_soup, jamaican pepperpot_soup vs pepperpot, bahamian pigeon_peas_and_rice vs arroz_con_gandules, moro_de_guandules vs congri vs moros_y_cristianos. These look real; reviewer can add them.",
+  "Synonyms: no duplicate entries found within my five cuisines. Near cases kept: asado vs asado_de_tira (whole barbecue vs one cut), milanesa vs milanesa_a_la_napolitana (topped version is its own well-known dish), curry_and_roti vs buss_up_shut (the family and one roti type), souse vs pudding_and_souse vs chicken_souse, moqueca vs moqueca_capixaba (stated different dish in the part file).",
+  "Argentine fugazzeta was left out of the part file as baked, but the task says pizza is fine, so it is added."
+ ]
+}

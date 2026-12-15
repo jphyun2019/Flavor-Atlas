@@ -1,0 +1,300 @@
+{
+ "group": "ea_china",
+ "links": [
+  {
+   "cuisine": "cantonese",
+   "dish": "cheung_fun",
+   "type": "version",
+   "to_cuisines": [
+    "vietnamese"
+   ],
+   "to_dish": "banh_cuon",
+   "note": "Vietnamese banh cuon uses the same thin steamed rice sheet with a pork and mushroom filling.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Cheung_fun"
+   ]
+  },
+  {
+   "cuisine": "northern_chinese",
+   "dish": "zhajiangmian",
+   "type": "version",
+   "to_cuisines": [
+    "korean"
+   ],
+   "to_dish": "jjajangmyeon",
+   "note": "Korean jjajangmyeon is the Korean-Chinese version of the northern fried bean sauce noodle.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Zhajiangmian"
+   ]
+  },
+  {
+   "cuisine": "fujian",
+   "dish": "satay_noodles",
+   "type": "descends",
+   "to_cuisines": [
+    "indonesian"
+   ],
+   "to_dish": "satay",
+   "note": "Named after satay (sate); the Minnan word sa-te was mapped to sha-cha, and Xiamen locals say the noodle came back from Nanyang.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Shacha_noodles",
+    "https://johorkaki.blogspot.com/2024/11/sha-cha-mian-satay-noodle-of-xiamen.html"
+   ]
+  },
+  {
+   "cuisine": "fujian",
+   "dish": "popiah_fujian",
+   "type": "version",
+   "to_cuisines": [
+    "malaysian_singaporean"
+   ],
+   "to_dish": "popiah",
+   "note": "Southeast Asian popiah descends from the Minnan original and differs in fillings.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Popiah"
+   ]
+  },
+  {
+   "cuisine": "fujian",
+   "dish": "oyster_omelette",
+   "type": "version",
+   "to_cuisines": [
+    "malaysian_singaporean",
+    "taiwanese"
+   ],
+   "to_dish": "oyster_omelette_malaysian_singaporean",
+   "note": "Southern Min dish carried by Hokkien and Teochew migrants; the Malaysian, Singaporean and Taiwanese (oyster_omelet) forms are separate versions.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Oyster_omelette"
+   ]
+  },
+  {
+   "cuisine": "xinjiang",
+   "dish": "polo_xinjiang",
+   "type": "version",
+   "to_cuisines": [
+    "central_asian"
+   ],
+   "to_dish": "plov",
+   "note": "Xinjiang polu is the Uyghur form of Central Asian plov.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Pilaf"
+   ]
+  },
+  {
+   "cuisine": "xinjiang",
+   "dish": "laghman",
+   "type": "descends",
+   "to_cuisines": [
+    "northern_chinese"
+   ],
+   "to_dish": null,
+   "note": "Laghman is likely a loanword from Chinese lamian (pulled noodles) and adapts northern Chinese noodle dishes.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Laghman_%28food%29"
+   ]
+  },
+  {
+   "cuisine": "xinjiang",
+   "dish": "laghman",
+   "type": "version",
+   "to_cuisines": [
+    "central_asian"
+   ],
+   "to_dish": "laghman_central_asian",
+   "note": "Central Asian lagman is the same pulled-noodle dish in a Dungan and Kazakh form.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Laghman_%28food%29"
+   ]
+  },
+  {
+   "cuisine": "xinjiang",
+   "dish": "dapanji",
+   "type": "fusion",
+   "to_cuisines": [
+    "sichuan"
+   ],
+   "to_dish": null,
+   "note": "Invented in Shawan in the 1980s by a Sichuan migrant chef who mixed chili with chicken and potatoes to recreate a Sichuan taste, then made halal for Uyghur customers.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Dapanji"
+   ]
+  },
+  {
+   "cuisine": "tibetan",
+   "dish": "momo",
+   "type": "version",
+   "to_cuisines": [
+    "nepali"
+   ],
+   "to_dish": "momo_nepali",
+   "note": "Nepali (Newar) mamacha and Tibetan momo are regional versions of one steamed dumpling.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Momo_%28food%29"
+   ]
+  },
+  {
+   "cuisine": "jiangnan",
+   "dish": "hongshao_rou",
+   "type": "version",
+   "to_cuisines": [
+    "hunan"
+   ],
+   "to_dish": "maos_braised_pork",
+   "note": "Mao's braised pork is the Hunan red-braised pork belly, a different recipe.",
+   "src": []
+  },
+  {
+   "cuisine": "jiangnan",
+   "dish": "shanghai_wonton",
+   "type": "version",
+   "to_cuisines": [
+    "cantonese"
+   ],
+   "to_dish": "wonton_noodle_soup",
+   "note": "Different wrapper, vegetable filling and plain broth versus Cantonese shrimp wonton in noodle soup.",
+   "src": []
+  }
+ ],
+ "moves": [
+  {
+   "dish": "general_tsos_chicken_hunan",
+   "from": "hunan",
+   "to": "american",
+   "reason": "Created by Hunanese chef Peng Chang-kuei in Taiwan, but the dish eaten today is the sweeter American Chinese version. american.json already lists general_tsos_chicken, so drop the Hunan entry and keep the American one, which should carry a fusion link to hunan.",
+   "src": [
+    "https://www.smithsonianmag.com/smart-news/general-tsos-chicken-got-its-start-fine-dining-180956795/"
+   ]
+  }
+ ],
+ "add": [
+  {
+   "cuisine": "cantonese",
+   "entry": {
+    "id": "baked_pork_chop_rice",
+    "name": "Baked pork chop rice",
+    "native": "焗豬扒飯",
+    "roman": "guk6 zyu1 paa4 faan6",
+    "tier": "extended",
+    "category": "rice",
+    "rarity": "common",
+    "abroad": false,
+    "src": [
+     "https://en.wikipedia.org/wiki/Baked_pork_chop_rice",
+     "https://thewoksoflife.com/baked-pork-chop-rice/"
+    ]
+   },
+   "link": {
+    "type": "fusion",
+    "to_cuisines": [
+     "french"
+    ],
+    "to_dish": null,
+    "note": "Hong Kong cafe casserole of egg fried rice, fried pork chop, tomato sauce and cheese, based on the French casserole.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Baked_pork_chop_rice"
+    ]
+   }
+  },
+  {
+   "cuisine": "cantonese",
+   "entry": {
+    "id": "hong_kong_french_toast",
+    "name": "Hong Kong-style French toast",
+    "native": "西多士",
+    "roman": "sai1 do1 si2",
+    "tier": "extended",
+    "category": "snack",
+    "rarity": "common",
+    "abroad": false,
+    "src": [
+     "https://en.wikipedia.org/wiki/Hong_Kong-style_French_toast",
+     "https://www.sbs.com.au/food/article/making-sense-of-hong-kongs-cha-chaan-tengs/lfixqb45v"
+    ]
+   },
+   "link": {
+    "type": "descends",
+    "to_cuisines": [
+     "french"
+    ],
+    "to_dish": null,
+    "note": "Cha chaan teng version of French toast: filled with peanut butter or jam, dipped in egg, deep fried and topped with butter and condensed milk.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Hong_Kong-style_French_toast"
+    ]
+   }
+  },
+  {
+   "cuisine": "cantonese",
+   "entry": {
+    "id": "african_chicken",
+    "name": "African chicken",
+    "native": "非洲雞",
+    "roman": "fei1 zau1 gai1",
+    "tier": "extended",
+    "category": "stew",
+    "rarity": "rare",
+    "abroad": false,
+    "src": [
+     "https://en.wikipedia.org/wiki/African_chicken",
+     "https://www.goldthread2.com/food/why-macaus-national-dish-called-african-chicken/article/3000272",
+     "https://omnivorescookbook.com/african-chicken"
+    ]
+   },
+   "link": {
+    "type": "fusion",
+    "to_cuisines": [
+     "portuguese"
+    ],
+    "to_dish": null,
+    "note": "Macanese dish from Portuguese colonial Macau, tied to garrison troops from Mozambique and Angola (piri-piri), with curry-like sauce.",
+    "src": [
+     "https://www.goldthread2.com/food/why-macaus-national-dish-called-african-chicken/article/3000272"
+    ]
+   }
+  },
+  {
+   "cuisine": "jiangnan",
+   "entry": {
+    "id": "luo_song_tang",
+    "name": "Luo song tang (Shanghai-style borscht)",
+    "native": "罗宋汤",
+    "roman": "luó sòng tāng",
+    "tier": "extended",
+    "category": "soup",
+    "rarity": "common",
+    "abroad": false,
+    "src": [
+     "https://en.wikipedia.org/wiki/Haipai_cuisine",
+     "https://www.sbs.com.au/food/article/luo-song-tang-the-ultimate-leftover-soup-whether-i-like-it-or-not/54yvr9mrw",
+     "https://www.madewithlau.com/recipes/cantonese-borscht-soup"
+    ]
+   },
+   "link": {
+    "type": "descends",
+    "to_cuisines": [
+     "russian"
+    ],
+    "to_dish": "borscht_russian",
+    "note": "Russian emigres brought borscht to Shanghai in the early 20th century; locals swapped beetroot for tomato. Also a Hong Kong cafe staple.",
+    "src": [
+     "https://www.sbs.com.au/food/article/luo-song-tang-the-ultimate-leftover-soup-whether-i-like-it-or-not/54yvr9mrw",
+     "https://www.goldthread2.com/food/how-russian-borscht-became-hong-kong-staple/article/3000268"
+    ]
+   }
+  }
+ ],
+ "merges": [],
+ "notes": [
+  "Candidate link: general_tsos_chicken (american) fusion to hunan, per the move above (Smithsonian page: Peng's original was Hunanese, the American version is sweeter).",
+  "Candidate: hainanese_chicken_rice (malaysian_singaporean) descends to wenchang_chicken; taiwanese_beef_noodle_soup and lanzhou_beef_noodles are not linked (no source opened); japanese mabo dofu, tantanmen and ramen should link back to sichuan and northern_chinese from the Japanese side.",
+  "Uncertain: kung_pao_chicken (sichuan) is said to descend from Shandong jiangbao jiding, but I did not open a page stating it, so no link.",
+  "Uncertain: Singapore noodles (Cantonese, Hong Kong cafe, curry powder from British colonies, Wikipedia) names no ancestor dish, so not added. Also not added for lack of a second opened publisher: Hong Kong macaroni in soup, Portuguese chicken (Macau) and baked rice in Portuguese sauce, Swiss wing, Shanghai fried pork chop and Shanghai salad (Haipai, Wikipedia only), Michelin and SCMP cha chaan teng pages returned non-200.",
+  "Uncertain: Macanese food has no cuisine of its own in the game, so african_chicken is placed in cantonese (nearest). The reviewer may prefer portuguese. Link target is portuguese only; Mozambique and Angola influence is in the note.",
+  "Uncertain: luo_song_tang is placed under jiangnan (Shanghai origin) although it is equally a Hong Kong cafe staple; cantonese could also claim it. One entry only.",
+  "Uncertain: dapanji fusion link to sichuan rests on Wikipedia alone; Han Sichuan chef plus halal adaptation is the event.",
+  "Uncertain: version links for hongshao_rou to maos_braised_pork and shanghai_wonton to wonton_noodle_soup have no opened source; they rest on the part-file notes about differing technique.",
+  "Synonyms: none found to merge. Close pairs kept separate: bang_bang_chicken vs kou_shui_ji (shredded in sesame sauce vs sliced in chili oil), thukpa vs thenthuk, gyathuk and mokthuk (family entry plus specific forms; reviewer may fold thukpa into the specific ones), tangbao vs xiaolongbao (larger soup bun), amdo_balep and numtrak_balep vs balep_korkun (regional versions).",
+  "Uncertain: zhajiangmian is said to originate in Shandong per Wikipedia; Jiaozi, mapo tofu and the like were not linked because the descent is on the other cuisine's side."
+ ]
+}

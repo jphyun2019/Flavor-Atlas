@@ -1,0 +1,597 @@
+{
+ "group": "af",
+ "links": [
+  {
+   "cuisine": "egyptian",
+   "dish": "koshari",
+   "type": "fusion",
+   "to_cuisines": [
+    "north_indian",
+    "italian"
+   ],
+   "to_dish": "khichdi",
+   "note": "Name and rice-lentil base come from Hindi khichri, reportedly brought by Indians with British soldiers in the early 1900s; the pasta is attributed to Italians living in Egypt (origin is disputed).",
+   "src": [
+    "https://egyptianstreets.com/2021/09/21/the-history-of-koshari/",
+    "https://en.wikipedia.org/wiki/Koshary"
+   ]
+  },
+  {
+   "cuisine": "egyptian",
+   "dish": "macarona_bechamel",
+   "type": "fusion",
+   "to_cuisines": [
+    "greek",
+    "french"
+   ],
+   "to_dish": "pastitsio",
+   "note": "Egyptian baked pasta shaped by the Greek community's pastitsio, with bechamel brought by French-trained chefs of the khedivial palace and hotels.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Egyptian_cuisine",
+    "https://en.wikipedia.org/wiki/Pastitsio"
+   ]
+  },
+  {
+   "cuisine": "nigerian",
+   "dish": "jollof_rice_nigerian",
+   "type": "version",
+   "to_cuisines": [
+    "west_african"
+   ],
+   "to_dish": "jollof_rice",
+   "note": "Nigerian jollof is a separate regional version of the Senegambian jollof rice.",
+   "src": []
+  },
+  {
+   "cuisine": "nigerian",
+   "dish": "fufu_nigerian",
+   "type": "version",
+   "to_cuisines": [
+    "west_african"
+   ],
+   "to_dish": "fufu",
+   "note": "Nigerian fufu (cassava or yam, pounded or swallowed) differs from the plantain and cassava fufu of Ghana and Cote d'Ivoire; uncertain whether a cook would count them as two dishes.",
+   "src": []
+  },
+  {
+   "cuisine": "nigerian",
+   "dish": "okra_soup_nigerian",
+   "type": "version",
+   "to_cuisines": [
+    "west_african"
+   ],
+   "to_dish": "okra_soup",
+   "note": "Nigerian okra soup (with palm oil, crayfish, stockfish) versus Ghanaian okro soup; uncertain, may be one dish.",
+   "src": []
+  },
+  {
+   "cuisine": "ethiopian",
+   "dish": "baasto_suugo",
+   "type": "descends",
+   "to_cuisines": [
+    "italian"
+   ],
+   "to_dish": null,
+   "note": "Spaghetti or penne with a xawaash-spiced meat sauce and a banana, introduced during the Italian colonial period.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Somali_cuisine",
+    "https://www.kqed.org/bayareabites/138982/how-colonialism-brought-a-new-evolution-of-pasta-to-east-africa",
+    "https://www.sbs.com.au/food/article/pasta-in-other-cuisines/dt2rmbnfk"
+   ]
+  },
+  {
+   "cuisine": "ethiopian",
+   "dish": "sambuus",
+   "type": "descends",
+   "to_cuisines": [
+    "north_indian"
+   ],
+   "to_dish": "samosa",
+   "note": "Somali sambuus is described as a Somali variation of the samosa.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Somali_cuisine",
+    "https://en.wikipedia.org/wiki/Samosa"
+   ]
+  },
+  {
+   "cuisine": "ethiopian",
+   "dish": "ful_ethiopian",
+   "type": "version",
+   "to_cuisines": [
+    "egyptian"
+   ],
+   "to_dish": "ful_medames",
+   "note": "Ful in Ethiopia and Eritrea is the Egyptian ful medames topped with oil and berbere and eaten with wheat bread, not injera.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Ful_medames"
+   ]
+  },
+  {
+   "cuisine": "east_african",
+   "dish": "pilau_swahili",
+   "type": "descends",
+   "to_cuisines": [
+    "central_asian"
+   ],
+   "to_dish": "plov",
+   "note": "Swahili pilau descends from pulao (Central Asia) via Omani, Yemeni and Persian settlers on the coast; Wikipedia calls the Zanzibar pilau clearly Arab in origin.",
+   "src": [
+    "https://www.theelephant.info/analysis/2022/09/20/food-culture-at-the-kenyan-coast/",
+    "https://en.wikipedia.org/wiki/Zanzibari_cuisine"
+   ]
+  },
+  {
+   "cuisine": "east_african",
+   "dish": "biryani_swahili",
+   "type": "descends",
+   "to_cuisines": [
+    "north_indian"
+   ],
+   "to_dish": "biryani",
+   "note": "Biryani reached the Swahili coast with the Omani sultanate's trade links to India.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Zanzibari_cuisine",
+    "https://www.theelephant.info/analysis/2022/09/20/food-culture-at-the-kenyan-coast/",
+    "https://matadornetwork.com/read/essential-kenya-dishes-swahili-coast"
+   ]
+  },
+  {
+   "cuisine": "east_african",
+   "dish": "chapati_east_african",
+   "type": "descends",
+   "to_cuisines": [
+    "north_indian"
+   ],
+   "to_dish": null,
+   "note": "Fried East African chapati came from the Indian chapati through trade and Indian indentured railway workers.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Chapati"
+   ]
+  },
+  {
+   "cuisine": "east_african",
+   "dish": "bhajia_east_african",
+   "type": "descends",
+   "to_cuisines": [
+    "north_indian"
+   ],
+   "to_dish": "pakora",
+   "note": "Coastal potato bhajia is the Indian bhajia (pakora family) of Gujarati and other Indian communities.",
+   "src": [
+    "https://matadornetwork.com/read/essential-kenya-dishes-swahili-coast",
+    "https://en.wikipedia.org/wiki/Zanzibari_cuisine"
+   ]
+  },
+  {
+   "cuisine": "south_african",
+   "dish": "bobotie",
+   "type": "descends",
+   "to_cuisines": [
+    "indonesian"
+   ],
+   "to_dish": null,
+   "note": "Recipe from the Dutch East India Company colony of Batavia; the name comes from Indonesian bobotok, brought to the Cape with enslaved Malay cooks.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Afrikaner_cuisine",
+    "https://www.timeslive.co.za/sunday-times/lifestyle/food/2019-03-28-cape-malay-recipes-have-had-a-lasting--delicious-impact-on-how-sa-eats/"
+   ]
+  },
+  {
+   "cuisine": "south_african",
+   "dish": "sosaties",
+   "type": "descends",
+   "to_cuisines": [
+    "indonesian"
+   ],
+   "to_dish": "satay",
+   "note": "Cape Malay dish whose name comes from sate (skewered meat) and saus; descends from satay.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Sosatie",
+    "https://www.timeslive.co.za/sunday-times/lifestyle/food/2019-03-28-cape-malay-recipes-have-had-a-lasting--delicious-impact-on-how-sa-eats/"
+   ]
+  },
+  {
+   "cuisine": "south_african",
+   "dish": "cape_malay_curry",
+   "type": "fusion",
+   "to_cuisines": [
+    "indonesian"
+   ],
+   "to_dish": null,
+   "note": "Cape Malay curries come from the cooking of Indonesian, Malay and Indian Muslim exiles and enslaved people brought by the Dutch East India Company; combined with Cape ingredients and Dutch kitchens.",
+   "src": [
+    "https://www.dailymaverick.co.za/article/2020-07-30-the-complex-history-of-cape-muslim-cuisine/",
+    "https://www.southafrica.net/ug/en/travel/article/cape-malay-cuisine-food-that-feeds-the-soul",
+    "https://en.wikipedia.org/wiki/Afrikaner_cuisine"
+   ]
+  },
+  {
+   "cuisine": "south_african",
+   "dish": "yellow_rice",
+   "type": "descends",
+   "to_cuisines": [
+    "indonesian"
+   ],
+   "to_dish": null,
+   "note": "Cape Malay yellow rice with raisins and cinnamon comes from the Cape Malay community of the Dutch East India Company era (ancestor dish not named in sources).",
+   "src": [
+    "https://en.wikipedia.org/wiki/Afrikaner_cuisine",
+    "https://www.southafrica.net/ug/en/travel/article/cape-malay-cuisine-food-that-feeds-the-soul"
+   ]
+  },
+  {
+   "cuisine": "south_african",
+   "dish": "denningvleis",
+   "type": "descends",
+   "to_cuisines": [
+    "indonesian"
+   ],
+   "to_dish": null,
+   "note": "Braised lamb with cloves, nutmeg and vinegar; a Cape Malay dish of the enslaved Southeast Asian community (ancestor dish not named).",
+   "src": [
+    "https://www.timeslive.co.za/sunday-times/lifestyle/food/2019-03-28-cape-malay-recipes-have-had-a-lasting--delicious-impact-on-how-sa-eats/",
+    "https://www.southafrica.net/ug/en/travel/article/cape-malay-cuisine-food-that-feeds-the-soul"
+   ]
+  },
+  {
+   "cuisine": "south_african",
+   "dish": "tomato_bredie",
+   "type": "descends",
+   "to_cuisines": [
+    "indonesian",
+    "malaysian_singaporean"
+   ],
+   "to_dish": null,
+   "note": "Bredie (the word and long-stewed meat and vegetable method) was introduced by the Malay slaves at the Cape.",
+   "src": [
+    "https://www.southafrica.net/ug/en/travel/article/cape-malay-cuisine-food-that-feeds-the-soul",
+    "https://www.timeslive.co.za/sunday-times/lifestyle/food/2019-03-28-cape-malay-recipes-have-had-a-lasting--delicious-impact-on-how-sa-eats/"
+   ]
+  },
+  {
+   "cuisine": "south_african",
+   "dish": "waterblommetjie_bredie",
+   "type": "descends",
+   "to_cuisines": [
+    "indonesian",
+    "malaysian_singaporean"
+   ],
+   "to_dish": null,
+   "note": "Bredie method introduced by Malay slaves, applied to a local Cape water flower; uncertain how much is Malay and how much Cape Dutch.",
+   "src": [
+    "https://www.southafrica.net/ug/en/travel/article/cape-malay-cuisine-food-that-feeds-the-soul",
+    "https://www.timeslive.co.za/sunday-times/lifestyle/food/2019-03-28-cape-malay-recipes-have-had-a-lasting--delicious-impact-on-how-sa-eats/"
+   ]
+  },
+  {
+   "cuisine": "south_african",
+   "dish": "pickled_fish",
+   "type": "descends",
+   "to_cuisines": [
+    "indonesian"
+   ],
+   "to_dish": null,
+   "note": "Pickled fish is listed as part of the Cape Malay contribution to Cape cooking (ancestor dish not named).",
+   "src": [
+    "https://en.wikipedia.org/wiki/Afrikaner_cuisine"
+   ]
+  },
+  {
+   "cuisine": "south_african",
+   "dish": "bunny_chow",
+   "type": "fusion",
+   "to_cuisines": [
+    "south_indian",
+    "north_indian"
+   ],
+   "to_dish": null,
+   "note": "Curry in a hollowed loaf created by Indian South Africans of Durban (indentured workers and Gujarati merchants); exact origin is disputed.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Bunny_chow",
+    "https://www.nationalgeographic.com/travel/article/where-to-eat-bunny-chow-in-durban-the-citys-beloved-curry-in-a-loaf-dish"
+   ]
+  },
+  {
+   "cuisine": "south_african",
+   "dish": "peri_peri_chicken",
+   "type": "descends",
+   "to_cuisines": [
+    "portuguese"
+   ],
+   "to_dish": "frango_piri_piri",
+   "note": "Afro-Lusitanian grilled chicken with piri-piri from Mozambique (frango a cafreal, galinha a Zambeziana), brought to South Africa by Portuguese-Mozambican communities and popularised by Nando's.",
+   "src": [
+    "https://southafrica.net/gl/en/travel/article/portuguese-and-mozambican-magic-afro-lusitanian-food",
+    "https://mozambiquehistory.net/cozinha.php"
+   ]
+  }
+ ],
+ "moves": [
+  {
+   "dish": "samosa_east_african",
+   "from": "east_african",
+   "to": "north_indian",
+   "reason": "LINKS.md: samosa is North Indian and is not repeated under East African; north_indian already has samosa. Drop the East African copy (the dish is eaten on the coast, noted in the Zanzibari cuisine page).",
+   "src": [
+    "https://en.wikipedia.org/wiki/Zanzibari_cuisine",
+    "https://en.wikipedia.org/wiki/Samosa"
+   ]
+  }
+ ],
+ "add": [
+  {
+   "cuisine": "ethiopian",
+   "entry": {
+    "id": "lasagna_ethiopian",
+    "name": "Ethiopian and Eritrean lasagna",
+    "native": null,
+    "roman": null,
+    "tier": "extended",
+    "category": "noodle",
+    "rarity": "rare",
+    "abroad": false,
+    "src": [
+     "https://www.kqed.org/bayareabites/138982/how-colonialism-brought-a-new-evolution-of-pasta-to-east-africa",
+     "https://www.sbs.com.au/language/english/audio/what-is-east-african-lasagne",
+     "https://en.wikipedia.org/wiki/Italian_Eritrean_cuisine"
+    ]
+   },
+   "link": {
+    "type": "descends",
+    "to_cuisines": [
+     "italian"
+    ],
+    "to_dish": "lasagne",
+    "note": "Italian colonial-era lasagna, rebuilt with berbere beef sauce and served at Eritrean and Ethiopian gatherings beside native dishes.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Italian_Eritrean_cuisine",
+     "https://www.kqed.org/bayareabites/138982/how-colonialism-brought-a-new-evolution-of-pasta-to-east-africa"
+    ]
+   }
+  },
+  {
+   "cuisine": "ethiopian",
+   "entry": {
+    "id": "pasta_al_sugo_berbere",
+    "name": "Pasta with berbere tomato sauce (pasta al sugo e berbere)",
+    "native": null,
+    "roman": null,
+    "tier": "extended",
+    "category": "noodle",
+    "rarity": "rare",
+    "abroad": false,
+    "src": [
+     "https://www.kqed.org/bayareabites/138982/how-colonialism-brought-a-new-evolution-of-pasta-to-east-africa",
+     "https://en.wikipedia.org/wiki/Italian_Eritrean_cuisine"
+    ]
+   },
+   "link": {
+    "type": "descends",
+    "to_cuisines": [
+     "italian"
+    ],
+    "to_dish": null,
+    "note": "Italian spaghetti with sugo from the colonial period, with berbere in the sauce; in Ethiopian restaurants often served on injera.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Italian_Eritrean_cuisine",
+     "https://www.kqed.org/bayareabites/138982/how-colonialism-brought-a-new-evolution-of-pasta-to-east-africa"
+    ]
+   }
+  },
+  {
+   "cuisine": "south_african",
+   "entry": {
+    "id": "durban_curry",
+    "name": "Durban curry",
+    "native": null,
+    "roman": null,
+    "tier": "core",
+    "category": "stew",
+    "rarity": "common",
+    "abroad": false,
+    "src": [
+     "https://www.southafrica.net/za/en/travel/article/all-you-need-to-know-about-durban-indian-cuisine",
+     "https://www.nationalgeographic.com/travel/article/where-to-eat-bunny-chow-in-durban-the-citys-beloved-curry-in-a-loaf-dish"
+    ]
+   },
+   "link": {
+    "type": "descends",
+    "to_cuisines": [
+     "south_indian",
+     "north_indian"
+    ],
+    "to_dish": null,
+    "note": "Curry of the Indian indentured labourers brought to Natal from 1860, made red and hot with oil, fresh chilli, curry leaves, tomato and potatoes.",
+    "src": [
+     "https://www.southafrica.net/za/en/travel/article/all-you-need-to-know-about-durban-indian-cuisine"
+    ]
+   }
+  },
+  {
+   "cuisine": "south_african",
+   "entry": {
+    "id": "durban_breyani",
+    "name": "Breyani (Durban biryani)",
+    "native": null,
+    "roman": null,
+    "tier": "extended",
+    "category": "rice",
+    "rarity": "rare",
+    "abroad": false,
+    "src": [
+     "https://www.southafrica.net/za/en/travel/article/all-you-need-to-know-about-durban-indian-cuisine",
+     "https://citizen.co.za/lifestyle/food-and-drink/biryani-the-dish-to-serve-on-all-best-and-auspicious-occasions"
+    ]
+   },
+   "link": {
+    "type": "descends",
+    "to_cuisines": [
+     "north_indian",
+     "south_indian"
+    ],
+    "to_dish": "biryani",
+    "note": "Biryani of the Natal Indian community, with potatoes added, which the Durban source calls unheard of in India.",
+    "src": [
+     "https://www.southafrica.net/za/en/travel/article/all-you-need-to-know-about-durban-indian-cuisine"
+    ]
+   }
+  },
+  {
+   "cuisine": "south_african",
+   "entry": {
+    "id": "koesisters",
+    "name": "Cape Malay koesisters",
+    "native": null,
+    "roman": null,
+    "tier": "extended",
+    "category": "dessert",
+    "rarity": "common",
+    "abroad": false,
+    "src": [
+     "https://www.southafrica.net/ug/en/travel/article/cape-malay-cuisine-food-that-feeds-the-soul",
+     "https://www.dailymaverick.co.za/article/2020-07-30-the-complex-history-of-cape-muslim-cuisine/",
+     "https://en.wikipedia.org/wiki/Koeksister"
+    ]
+   },
+   "link": {
+    "type": "version",
+    "to_cuisines": [
+     "south_african"
+    ],
+    "to_dish": "koeksisters",
+    "note": "Spiced, coconut-rolled Cape Malay fried dough, separate from the plaited syrup-soaked Afrikaner koeksister.",
+    "src": [
+     "https://www.dailymaverick.co.za/article/2020-07-30-the-complex-history-of-cape-muslim-cuisine/",
+     "https://en.wikipedia.org/wiki/Koeksister"
+    ]
+   }
+  },
+  {
+   "cuisine": "west_african",
+   "entry": {
+    "id": "canja_cape_verdean",
+    "name": "Canja (Cape Verdean chicken and rice soup)",
+    "native": "Canja de galinha",
+    "roman": null,
+    "tier": "extended",
+    "category": "soup",
+    "rarity": "common",
+    "abroad": false,
+    "src": [
+     "https://www.fifteen.net/dishes/cape-verdean",
+     "https://www.crumbsnatched.com/cape-verdean-food-recipes/"
+    ]
+   },
+   "link": {
+    "type": "descends",
+    "to_cuisines": [
+     "portuguese"
+    ],
+    "to_dish": "canja_de_galinha",
+    "note": "Chicken and rice soup from Portuguese rule of the islands (colonised 1462 to 1975), now a Cape Verdean comfort dish.",
+    "src": [
+     "https://www.crumbsnatched.com/cape-verdean-food-recipes/",
+     "https://www.fifteen.net/dishes/cape-verdean"
+    ]
+   }
+  },
+  {
+   "cuisine": "west_african",
+   "entry": {
+    "id": "feijoada_cape_verdean",
+    "name": "Cape Verdean feijoada",
+    "native": "Feijoada",
+    "roman": null,
+    "tier": "extended",
+    "category": "stew",
+    "rarity": "common",
+    "abroad": false,
+    "src": [
+     "https://www.fifteen.net/dishes/cape-verdean",
+     "https://www.crumbsnatched.com/cape-verdean-food-recipes/"
+    ]
+   },
+   "link": {
+    "type": "descends",
+    "to_cuisines": [
+     "portuguese"
+    ],
+    "to_dish": "feijoada_portuguese",
+    "note": "Bean and cured pork stew shared with Portugal and Brazil through Portuguese colonial rule; served with rice.",
+    "src": [
+     "https://www.fifteen.net/dishes/cape-verdean"
+    ]
+   }
+  }
+ ],
+ "merges": [
+  {
+   "cuisine": "west_african",
+   "keep": "eru",
+   "drop": [
+    "okok"
+   ],
+   "aliases": [
+    "Okok",
+    "Koko"
+   ],
+   "reason": "Fifteen.net says eru is the wild gnetum leaf known as okok in Cameroon; both entries are the same shredded-leaf stew."
+  },
+  {
+   "cuisine": "ethiopian",
+   "keep": "misir_wat",
+   "drop": [
+    "tsebhi_birsen"
+   ],
+   "aliases": [
+    "Tsebhi birsen",
+    "Birsen"
+   ],
+   "reason": "Birsen is the Eritrean name for the spiced lentil stew, same as misir wat; the cuisine already merges other Eritrean names."
+  },
+  {
+   "cuisine": "ethiopian",
+   "keep": "ful_ethiopian",
+   "drop": [
+    "shahan_ful"
+   ],
+   "aliases": [
+    "Shahan ful"
+   ],
+   "reason": "Shahan ful is ful served in a shahan dish, called simply ful in Eritrea."
+  },
+  {
+   "cuisine": "ethiopian",
+   "keep": "sambusa_ethiopian",
+   "drop": [
+    "sambuus"
+   ],
+   "aliases": [
+    "Sambuus",
+    "Sambusa"
+   ],
+   "reason": "Same fried triangular pastry under Ethiopian and Somali spellings. Alternative: keep both and link sambuus to samosa; Somali sambuus is meat or seafood filled, Ethiopian is often lentil."
+  }
+ ],
+ "notes": [
+  "Uncertain: koshari fusion link. Egyptian Streets says the Indian khichri and British soldiers story is 'believed' and the Italian pasta input comes from 'some accounts'. Wikipedia confirms only the Hindi name. Drop the link if Jonny wants only firm origins.",
+  "Uncertain: Cape Malay links to indonesian (and malaysian_singaporean for bredie). Sources agree on the Dutch East India Company enslaved exiles from Java, Sumatra, Malaysia, India and Ceylon, but name no ancestor dish except bobotok and sate. Daily Maverick says roots lie more in Indonesia than Malaysia.",
+  "Uncertain: pilau_swahili to central_asian plov. The Elephant says pulao originates in Central Asia; Wikipedia says Zanzibari pilau is clearly Arab. Persian or Arabian could be the better target.",
+  "Uncertain: bunny_chow targets south_indian and north_indian because sources split between indentured workers from Madras and Gujarati 'bania' merchants.",
+  "Uncertain: peri_peri_chicken to portuguese frango_piri_piri. Wikipedia says the sauce is only provably from the Portuguese Empire, not necessarily Mozambique. Also the Portuguese list's frango_piri_piri home may arguably be Mozambican or Angolan; reviewer may prefer a version link instead of descends.",
+  "Uncertain: Nigerian vs West African versions of fufu and okra soup are weak; puff_puff and puff_puff_nigerian are probably the same dish (West African note already merges bofrot), so I propose no version link and suggest treating them as one shared dish or merging.",
+  "Uncertain: tagine, chicken_tagine, kefta_tagine and mrouzia overlap; I proposed no merge because chicken and kefta tagine are named dishes, but the generic tagine entry is a family and could be dropped if Jonny prefers named dishes only.",
+  "Uncertain: soupou_kanja (okra, palm oil, fish) is a specific okra soup and okra_soup is a family entry; not merged because sources list them separately.",
+  "Candidate: kota (spatlo) descends from bunny chow (same cuisine, no cross-cuisine link); sources conflict on Soweto vs Durban origin. Gatsby has no usable origin source opened.",
+  "Candidate: sambusa_ethiopian descends from the samosa; no opened page states Ethiopian origin, so no link. Same for xalwo (halwa, Persian origin per Wikipedia, no Somali-specific source), sabaayad (paratha-like) and mahamri.",
+  "Candidate: kuku paka (Wikipedia, Columbian) and viazi karai; sources say only 'Indian and Arabic influences', which LINKS.md excludes as vague, so no link or add. Zanzibar pizza has a 'mysterious' origin per Migrationology, no link.",
+  "Candidate: kachumbari, Swahili name from Indian cachumber (Wikipedia). Name derivation only, no link.",
+  "Scope: no named Ottoman ancestor found for Egyptian dishes. Wikipedia Egyptian cuisine only says Ottoman-influenced elites refined common dishes; Muhallebi is Persian in origin and Ottoman-era, atayef is Middle East generally. No Ottoman links proposed. loqmet_el_qadi overlaps arabian luqaimat and turkish lokma; reviewer may decide shared vs separate.",
+  "Scope: mahshi_egyptian could be a version of Turkish dolma (home of dolma per BRIEF), but I opened no page tying Egyptian mahshi to a named dolma, so no link.",
+  "Scope: French and Lebanese influence in West Africa. The Lebanese are the largest non-African minority (westafricacooks), but that page says Lebanese and African food 'failed to blend'; shawarma and kibbeh stay Lebanese eaten in West Africa, no West African fusion dish found. Poulet DG, kedjenou, attieke and alloco have no opened source naming a French ancestor dish.",
+  "Scope: Moroccan list has no link. Bastilla (Andalusian or Sephardi per Yabiladi) is excluded as a baked pie and dafina (Jewish Moroccan stew) has no source with two publishers; both are candidates. No Italian influence found for Somali dishes beyond baasto, and cotoletta alla milanese in Eritrea is an Italian dish eaten there, not added.",
+  "Scope: Mozambique and Angola are in the south_african territory but have no list entries; matapa, muamba and frango a zambeziana are candidates for a regional pass.",
+  "Id: new ids lasagna_ethiopian, pasta_al_sugo_berbere, durban_curry, durban_breyani, koesisters, canja_cape_verdean, feijoada_cape_verdean were grepped in signatures.json and are unused. Native names for the two Ethiopian pasta entries are null because I did not confirm Amharic or Tigrinya spellings.",
+  "Uncertain: koesisters is categorised dessert but is a fried dough; it passes the no-baking rule. Its version link points to the same cuisine (south_african)."
+ ]
+}

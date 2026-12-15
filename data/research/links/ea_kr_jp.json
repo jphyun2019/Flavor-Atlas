@@ -1,0 +1,392 @@
+{
+ "group": "ea_kr_jp",
+ "links": [
+  {
+   "cuisine": "korean",
+   "dish": "budae_jjigae",
+   "type": "fusion",
+   "to_cuisines": [
+    "american"
+   ],
+   "to_dish": null,
+   "note": "Post Korean War stew built on US army base Spam, sausages and hot dogs with Korean gochujang broth.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Budae-jjigae",
+    "https://www.csmonitor.com/World/Global-News/2011/1109/US-troops-brought-South-Korea-democracy-hot-dogs-and-Spam",
+    "https://www.foodrepublic.com/1807877/budae-jjigae-army-base-stew-korean/"
+   ]
+  },
+  {
+   "cuisine": "korean",
+   "dish": "jjajangmyeon",
+   "type": "descends",
+   "to_cuisines": [
+    "northern_chinese"
+   ],
+   "to_dish": "zhajiangmian",
+   "note": "Korean version of zhajiangmian brought by Shandong migrant workers in Incheon in the late 19th century.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Jajangmyeon",
+    "https://www.koreajoongangdaily.com/lifestyle/celebrating-100-years-of-jajangmyeon/11278308"
+   ]
+  },
+  {
+   "cuisine": "korean",
+   "dish": "hotteok",
+   "type": "descends",
+   "to_cuisines": [
+    "northern_chinese"
+   ],
+   "to_dish": null,
+   "note": "Sweet filled griddle cake first sold in Korea by Chinese merchants selling dough snacks in the 19th century.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Hotteok"
+   ]
+  },
+  {
+   "cuisine": "korean",
+   "dish": "gimbap",
+   "type": "descends",
+   "to_cuisines": [
+    "japanese"
+   ],
+   "to_dish": "sushi",
+   "note": "Developed from Japanese norimaki (makizushi) introduced during Japanese colonial rule.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Gimbap"
+   ]
+  },
+  {
+   "cuisine": "korean",
+   "dish": "korean_fried_chicken",
+   "type": "descends",
+   "to_cuisines": [
+    "american"
+   ],
+   "to_dish": "fried_chicken",
+   "note": "Wikipedia says the US military presence after the Korean War introduced deep-fried chicken; the modern double-fried style came in the 1970s.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Korean_fried_chicken"
+   ]
+  },
+  {
+   "cuisine": "japanese",
+   "dish": "ramen",
+   "type": "descends",
+   "to_cuisines": [
+    "northern_chinese",
+    "cantonese"
+   ],
+   "to_dish": null,
+   "note": "Began in Yokohama Chinatown in the late 19th century from Chinese wheat noodle soups (shina soba).",
+   "src": [
+    "https://en.wikipedia.org/wiki/Ramen"
+   ]
+  },
+  {
+   "cuisine": "japanese",
+   "dish": "gyoza",
+   "type": "descends",
+   "to_cuisines": [
+    "northern_chinese"
+   ],
+   "to_dish": "pork_chive_dumplings",
+   "note": "Japanese form of jiaozi, spread by Japanese returning from China after World War II.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Gyoza"
+   ]
+  },
+  {
+   "cuisine": "japanese",
+   "dish": "tonkatsu",
+   "type": "descends",
+   "to_cuisines": [
+    "french"
+   ],
+   "to_dish": null,
+   "note": "Pork version made in 1899 at Rengatei, Tokyo, from the European cutlet (katsuretsu), one of the three great yoshoku dishes.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Tonkatsu",
+    "https://www.nippon.com/en/articles/print/15886"
+   ]
+  },
+  {
+   "cuisine": "japanese",
+   "dish": "curry_rice",
+   "type": "descends",
+   "to_cuisines": [
+    "british_irish"
+   ],
+   "to_dish": null,
+   "note": "Curry arrived in Meiji Japan via the British Royal Navy and its curry powder stew served over rice.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Japanese_curry",
+    "https://www.gov-online.go.jp/hlj/en/april_2026/april_2026-03.html"
+   ]
+  },
+  {
+   "cuisine": "japanese",
+   "dish": "nikujaga",
+   "type": "descends",
+   "to_cuisines": [
+    "british_irish"
+   ],
+   "to_dish": null,
+   "note": "One story says Admiral Togo had cooks copy the Royal Navy beef stew in 1895; the story is disputed.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Nikujaga"
+   ]
+  },
+  {
+   "cuisine": "japanese",
+   "dish": "shabu_shabu",
+   "type": "descends",
+   "to_cuisines": [
+    "northern_chinese"
+   ],
+   "to_dish": "shuan_yangrou",
+   "note": "One account says it comes from Inner Mongolian instant-boiled mutton hot pot, brought home by Japanese who lived in Beijing.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Shabu-shabu"
+   ]
+  },
+  {
+   "cuisine": "japanese",
+   "dish": "yakisoba",
+   "type": "descends",
+   "to_cuisines": [
+    "cantonese"
+   ],
+   "to_dish": null,
+   "note": "Grew from Chinese fried noodles served by Chinese restaurants and shina soba stalls in Asakusa from about 1907.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Yakisoba"
+   ]
+  },
+  {
+   "cuisine": "japanese",
+   "dish": "tempura",
+   "type": "descends",
+   "to_cuisines": [
+    "portuguese"
+   ],
+   "to_dish": "peixinhos_da_horta",
+   "note": "Batter-frying technique learned from Portuguese Jesuits in 16th century Nagasaki; the peixinhos da horta tie is the common theory.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Tempura"
+   ]
+  },
+  {
+   "cuisine": "japanese",
+   "dish": "yakiniku",
+   "type": "descends",
+   "to_cuisines": [
+    "korean"
+   ],
+   "to_dish": "bulgogi",
+   "note": "Contemporary yakiniku comes from Korean barbecue, renamed in the early Showa period.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Yakiniku"
+   ]
+  },
+  {
+   "cuisine": "taiwanese",
+   "dish": "taiwanese_beef_noodle_soup",
+   "type": "descends",
+   "to_cuisines": [
+    "sichuan"
+   ],
+   "to_dish": null,
+   "note": "Created in Kaohsiung military dependents' villages by Sichuanese Kuomintang veterans after 1949.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Taiwanese_beef_noodle_soup"
+   ]
+  },
+  {
+   "cuisine": "taiwanese",
+   "dish": "gua_bao",
+   "type": "descends",
+   "to_cuisines": [
+    "fujian"
+   ],
+   "to_dish": null,
+   "note": "Fujianese lotus leaf bun (koah-pau) carried to Taiwan.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Gua_bao"
+   ]
+  },
+  {
+   "cuisine": "taiwanese",
+   "dish": "tian_bu_la",
+   "type": "descends",
+   "to_cuisines": [
+    "japanese"
+   ],
+   "to_dish": "tempura",
+   "note": "Taiwanese fish cake from Japanese satsuma-age, called tempura in Kyushu, introduced under Japanese rule.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Satsuma-age"
+   ]
+  },
+  {
+   "cuisine": "taiwanese",
+   "dish": "taiwanese_biandang",
+   "type": "descends",
+   "to_cuisines": [
+    "japanese"
+   ],
+   "to_dish": null,
+   "note": "Lunch box culture grew under Japanese rule (1895 to 1945) from the Japanese bento and the railway ekiben.",
+   "src": [
+    "https://topics.amcham.com.tw/2019/01/the-biandang-from-japanese-days-to-the-present/"
+   ]
+  },
+  {
+   "cuisine": "taiwanese",
+   "dish": "oyster_omelet",
+   "type": "version",
+   "to_cuisines": [
+    "fujian"
+   ],
+   "to_dish": "oyster_omelette",
+   "note": "Taiwanese form of the Southern Min oyster omelette, popular in Minnan and Taiwan.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Oyster_omelette"
+   ]
+  }
+ ],
+ "moves": [],
+ "add": [
+  {
+   "cuisine": "korean",
+   "entry": {
+    "id": "tangsuyuk",
+    "name": "Tangsuyuk",
+    "native": "탕수육",
+    "roman": "tangsuyuk",
+    "tier": "extended",
+    "category": "fried",
+    "rarity": "common",
+    "abroad": false,
+    "src": [
+     "https://en.wikipedia.org/wiki/Tangsuyuk",
+     "https://thisiskoreatours.com/tangsuyuk-china-korea/"
+    ]
+   },
+   "link": {
+    "type": "descends",
+    "to_cuisines": [
+     "northern_chinese"
+    ],
+    "to_dish": "guobaorou",
+    "note": "Made first by Chinese merchants in Incheon from Shandong guobaorou sweet and sour pork.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Tangsuyuk"
+    ]
+   }
+  },
+  {
+   "cuisine": "korean",
+   "entry": {
+    "id": "ramyeon",
+    "name": "Korean ramyeon",
+    "native": "라면",
+    "roman": "ramyeon",
+    "tier": "core",
+    "category": "noodle",
+    "rarity": "common",
+    "abroad": false,
+    "src": [
+     "https://www.koreaherald.com/article/10872698",
+     "https://asianews.network/ramen-ramyun-or-ramyeon-stories-behind-the-popular-instant-noodles/"
+    ]
+   },
+   "link": {
+    "type": "descends",
+    "to_cuisines": [
+     "japanese"
+    ],
+    "to_dish": "ramen",
+    "note": "Samyang's 1963 instant noodles were inspired by Japanese instant noodles, and the name is a loan from ramen.",
+    "src": [
+     "https://www.koreaherald.com/article/10872698",
+     "https://asianews.network/ramen-ramyun-or-ramyeon-stories-behind-the-popular-instant-noodles/"
+    ]
+   }
+  },
+  {
+   "cuisine": "japanese",
+   "entry": {
+    "id": "naporitan",
+    "name": "Naporitan (spaghetti Napolitan)",
+    "native": "ナポリタン",
+    "roman": "naporitan",
+    "tier": "extended",
+    "category": "noodle",
+    "rarity": "common",
+    "abroad": false,
+    "src": [
+     "https://www.nippon.com/en/articles/-/19824",
+     "https://www.gov-online.go.jp/hlj/en/august_2025/august_2025-02.html"
+    ]
+   },
+   "link": {
+    "type": "fusion",
+    "to_cuisines": [
+     "italian",
+     "american"
+    ],
+    "to_dish": null,
+    "note": "Yokohama chef Irie Shigetada's pasta stir-fried with ketchup, said to be made for General MacArthur after World War II.",
+    "src": [
+     "https://www.nippon.com/en/articles/-/19824",
+     "https://en.wikipedia.org/wiki/Naporitan"
+    ]
+   }
+  },
+  {
+   "cuisine": "japanese",
+   "entry": {
+    "id": "taco_rice",
+    "name": "Taco rice",
+    "native": "タコライス",
+    "roman": "takoraisu",
+    "tier": "extended",
+    "category": "rice",
+    "rarity": "common",
+    "abroad": false,
+    "src": [
+     "https://en.wikipedia.org/wiki/Taco_rice",
+     "https://www.chowhound.com/1919396/taco-rice-origin-story/",
+     "https://www.wearethemighty.com/articles/taco-rice-cheese-okinawa/"
+    ]
+   },
+   "link": {
+    "type": "fusion",
+    "to_cuisines": [
+     "mexican",
+     "american"
+    ],
+    "to_dish": null,
+    "note": "Created in 1984 in Kin, Okinawa, outside Camp Hansen, as Tex-Mex taco meat over rice for US service members.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Taco_rice",
+     "https://www.wearethemighty.com/articles/taco-rice-cheese-okinawa/"
+    ]
+   }
+  }
+ ],
+ "merges": [],
+ "notes": [
+  "Uncertain: ramen lists northern_chinese and cantonese because Wikipedia says lamian is northern but ramen evolved from southern (Guangdong) noodle dishes in Yokohama; drop one if the game wants a single line.",
+  "Uncertain: yakisoba to cantonese is a guess; the page names Chinese restaurants and chefs from Yokohama Chinatown without a regional cuisine. Chow mein is the likely ancestor.",
+  "Uncertain: korean_fried_chicken to american rests on one Wikipedia sentence about US military presence after the Korean War; the style is mostly a 1970s Korean development. Consider dropping.",
+  "Uncertain: tempura to peixinhos_da_horta; sources name Portuguese Jesuits and a batter-frying technique, the specific dish is a common theory. nikujaga's Royal Navy stew origin is a disputed anecdote.",
+  "Uncertain: jjajangmyeon could also be a version link to zhajiangmian per LINKS.md examples; descends is used here (named ancestor, Shandong migrants). Korean Chinese tangsuyuk and jjamppong are the same pattern; jjamppong got no link because the opened pages gave no named ancestor dish.",
+  "Uncertain: hotteok and gimbap links have no list ancestor beyond sushi; Wikipedia also says gimbap has older Korean seaweed-wrapped rice precursors.",
+  "Candidate: Korean corn dog (gamja hotdog), chicken nanban (Nobeoka 1950s, MAFF page), korokke (French croquette, 1887), hayashi rice, tenshinhan, Japanese mapo tofu and ebi chili (Chen Kenmin), eomuk (from Japanese fishcake, introduced 1910 to 1945), Korean donkatsu: each had only one publisher read or no clear named ancestor, so not added.",
+  "Candidate: Taiwanese ding bian cuo looks like Fuzhou ding bian hu (fujian) as a version and danzai noodles / lu rou fan have Southern Min roots, but no opened page said so.",
+  "Candidate: Mongolian boortsog may be a version of central_asian baursak and khuushuur of chebureki, but no opened page stated it; Mongolian buuz, bansh and tsuivan pages gave no named ancestor, so no Mongolian links.",
+  "Scope: no moves proposed; none of my dishes fails the home test (gyoza, ramen, jjajangmyeon, taiwanese_beef_noodle_soup are eaten as the local cuisine's own). Mongolian beef is correctly absent here and sits under american Chinese. No synonyms found within the four cuisines (bindaetteok is already one entry; tian_bu_la and lu_wei are different items)."
+ ]
+}

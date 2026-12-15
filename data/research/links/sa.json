@@ -1,0 +1,661 @@
+{
+ "group": "sa",
+ "links": [
+  {
+   "cuisine": "north_indian",
+   "dish": "biryani",
+   "type": "descends",
+   "to_cuisines": [
+    "persian"
+   ],
+   "to_dish": null,
+   "note": "Thought to derive from a Persian rice dish, pilau or birinj biryan, combined with Indian spicing in the Mughal court.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Biryani"
+   ]
+  },
+  {
+   "cuisine": "south_indian",
+   "dish": "hyderabadi_biryani",
+   "type": "version",
+   "to_cuisines": [
+    "north_indian"
+   ],
+   "to_dish": "biryani",
+   "note": "Hyderabadi biryani was created in the kitchens of the Nizam of Hyderabad and combines Hyderabadi and Mughlai cooking.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Hyderabadi_biryani"
+   ]
+  },
+  {
+   "cuisine": "south_indian",
+   "dish": "thalassery_biryani",
+   "type": "version",
+   "to_cuisines": [
+    "north_indian"
+   ],
+   "to_dish": "biryani",
+   "note": "Thalassery biryani uses kaima aromatic rice instead of basmati and shows Mughal influence.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Thalassery_biryani"
+   ]
+  },
+  {
+   "cuisine": "pakistani",
+   "dish": "sindhi_biryani",
+   "type": "version",
+   "to_cuisines": [
+    "north_indian"
+   ],
+   "to_dish": "biryani",
+   "note": "Regional Sindhi style of biryani.",
+   "src": []
+  },
+  {
+   "cuisine": "bengali",
+   "dish": "kolkata_biryani",
+   "type": "descends",
+   "to_cuisines": [
+    "north_indian"
+   ],
+   "to_dish": "biryani",
+   "note": "Created in the kitchen of Nawab Wajid Ali Shah in exile in Calcutta (1856) as a cheaper, lighter version of Lucknow biryani, with potato added.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Kolkata_biryani"
+   ]
+  },
+  {
+   "cuisine": "pakistani",
+   "dish": "haleem",
+   "type": "descends",
+   "to_cuisines": [
+    "arabian"
+   ],
+   "to_dish": "harees",
+   "note": "Haleem is generally considered to have evolved from the Arab dish harees (harisa).",
+   "src": [
+    "https://en.wikipedia.org/wiki/Haleem"
+   ]
+  },
+  {
+   "cuisine": "south_indian",
+   "dish": "haleem_hyderabadi",
+   "type": "descends",
+   "to_cuisines": [
+    "arabian"
+   ],
+   "to_dish": "harees",
+   "note": "Hyderabadi haleem originated with the Chaush (Hyderabadi Arabs) from harees.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Hyderabadi_haleem"
+   ]
+  },
+  {
+   "cuisine": "bengali",
+   "dish": "haleem_bengali",
+   "type": "descends",
+   "to_cuisines": [
+    "arabian"
+   ],
+   "to_dish": "harees",
+   "note": "Haleem evolved from the Arab dish harees; the Dhaka version is a local form.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Haleem"
+   ]
+  },
+  {
+   "cuisine": "pakistani",
+   "dish": "falooda",
+   "type": "descends",
+   "to_cuisines": [
+    "persian"
+   ],
+   "to_dish": "faloodeh",
+   "note": "Falooda has origins in the Persian dish faloodeh and became a Mughlai cold dessert.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Falooda"
+   ]
+  },
+  {
+   "cuisine": "north_indian",
+   "dish": "jalebi",
+   "type": "descends",
+   "to_cuisines": [
+    "arabian"
+   ],
+   "to_dish": null,
+   "note": "Earliest known recipe is the Arabic zalabiya in the 10th century cookbook Kitab al-Tabikh; the name derives from Arabic zulabiya or Persian zolbiya.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Jalebi"
+   ]
+  },
+  {
+   "cuisine": "south_indian",
+   "dish": "vindaloo",
+   "type": "descends",
+   "to_cuisines": [
+    "portuguese"
+   ],
+   "to_dish": null,
+   "note": "Name and dish derive from Portuguese Goan carne de vinha d'alhos (pork in garlic wine or vinegar), adapted with palm vinegar and spices, later spread through Anglo-Indian cooking.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Vindaloo"
+   ]
+  },
+  {
+   "cuisine": "bengali",
+   "dish": "dimer_devil",
+   "type": "descends",
+   "to_cuisines": [
+    "british_irish"
+   ],
+   "to_dish": null,
+   "note": "Inspired by British devilled eggs; the batter-fried boiled egg with a potato or keema coat was made in colonial India.",
+   "src": [
+    "https://www.differenttruths.com/how-the-sahibs-influenced-bengali-cuisine/",
+    "https://dailyo.in/lifestyle/durga-pujo-bengali-cuisine-dimer-devil-colonialism-lord-clive-battle-of-plassey-raja-harinath-of-cossimbazar-keema-chop-vijaya-dashami-6939"
+   ]
+  },
+  {
+   "cuisine": "bengali",
+   "dish": "fish_fry",
+   "type": "descends",
+   "to_cuisines": [
+    "british_irish"
+   ],
+   "to_dish": null,
+   "note": "Kolkata fish fry was made for British officials in Calcutta and is said to derive from British fish and chips.",
+   "src": [
+    "https://www.slurrp.com/article/kolkata-fish-fry-the-iconic-snack-with-british-link-heres-the-backstory-1674118513623",
+    "https://www.differenttruths.com/how-the-sahibs-influenced-bengali-cuisine/"
+   ]
+  },
+  {
+   "cuisine": "bengali",
+   "dish": "bengali_chop",
+   "type": "descends",
+   "to_cuisines": [
+    "british_irish"
+   ],
+   "to_dish": null,
+   "note": "Cutlets and chops in Kolkata cabins came with the British Raj and were localised with fish, prawn and kasundi.",
+   "src": [
+    "https://www.slurrp.com/article/uncovering-the-history-of-kolkatas-kobiraji-cutlet-1643792795751",
+    "https://www.differenttruths.com/how-the-sahibs-influenced-bengali-cuisine/"
+   ]
+  },
+  {
+   "cuisine": "bengali",
+   "dish": "phuchka",
+   "type": "version",
+   "to_cuisines": [
+    "north_indian"
+   ],
+   "to_dish": "pani_puri",
+   "note": "Kolkata form of pani puri with a tamarind water and mashed potato filling.",
+   "src": []
+  },
+  {
+   "cuisine": "bengali",
+   "dish": "singara",
+   "type": "version",
+   "to_cuisines": [
+    "north_indian"
+   ],
+   "to_dish": "samosa",
+   "note": "Bengali singara is the local form of the samosa.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Samosa"
+   ]
+  },
+  {
+   "cuisine": "bengali",
+   "dish": "khichuri",
+   "type": "version",
+   "to_cuisines": [
+    "north_indian"
+   ],
+   "to_dish": "khichdi",
+   "note": "Bengali festive khichuri of rice and dal cooked with ghee and spices, a version of khichdi.",
+   "src": []
+  },
+  {
+   "cuisine": "bengali",
+   "dish": "payesh",
+   "type": "version",
+   "to_cuisines": [
+    "north_indian"
+   ],
+   "to_dish": "kheer",
+   "note": "Bengali rice pudding with gobindobhog rice and date palm jaggery.",
+   "src": []
+  },
+  {
+   "cuisine": "south_indian",
+   "dish": "payasam",
+   "type": "version",
+   "to_cuisines": [
+    "north_indian"
+   ],
+   "to_dish": "kheer",
+   "note": "Southern rice or vermicelli pudding made with jaggery and coconut milk.",
+   "src": []
+  },
+  {
+   "cuisine": "bengali",
+   "dish": "luchi",
+   "type": "version",
+   "to_cuisines": [
+    "north_indian"
+   ],
+   "to_dish": "puri",
+   "note": "Bengali luchi is made with refined flour and is a version of puri.",
+   "src": []
+  },
+  {
+   "cuisine": "bengali",
+   "dish": "pantua",
+   "type": "version",
+   "to_cuisines": [
+    "north_indian"
+   ],
+   "to_dish": "gulab_jamun",
+   "note": "Bengali fried and syrup-soaked chhena sweet, close relative of gulab jamun made from khoya.",
+   "src": []
+  },
+  {
+   "cuisine": "nepali",
+   "dish": "momo_nepali",
+   "type": "descends",
+   "to_cuisines": [
+    "tibetan"
+   ],
+   "to_dish": "momo",
+   "note": "Momo is a Tibetan dumpling that has become one of the most popular foods in Nepal.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Nepalese_cuisine"
+   ]
+  },
+  {
+   "cuisine": "nepali",
+   "dish": "thukpa_nepali",
+   "type": "version",
+   "to_cuisines": [
+    "tibetan"
+   ],
+   "to_dish": "thukpa",
+   "note": "Nepalese thukpa is mostly vegetarian and spicier than the Tibetan noodle soup.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Thukpa"
+   ]
+  },
+  {
+   "cuisine": "sri_lankan",
+   "dish": "lamprais",
+   "type": "descends",
+   "to_cuisines": [
+    "indonesian"
+   ],
+   "to_dish": null,
+   "note": "Introduced by the Dutch Burgher community from Dutch lomprijst, with roots also suggested in Indonesian lemper (no Dutch cuisine exists in the game).",
+   "src": [
+    "https://en.wikipedia.org/wiki/Lamprais",
+    "https://roadsandkingdoms.com/2014/history-baked-in-banana-leaf/"
+   ]
+  },
+  {
+   "cuisine": "sri_lankan",
+   "dish": "watalappan",
+   "type": "descends",
+   "to_cuisines": [
+    "indonesian"
+   ],
+   "to_dish": null,
+   "note": "Believed to have been brought to Sri Lanka by Sri Lankan Malays who came from Indonesia under Dutch rule in the 18th century.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Watalappam"
+   ]
+  },
+  {
+   "cuisine": "sri_lankan",
+   "dish": "dodol",
+   "type": "version",
+   "to_cuisines": [
+    "indonesian"
+   ],
+   "to_dish": "dodol_indonesian",
+   "note": "Sri Lankan kalu dodol uses local low-gluten rice flour and kithul jaggery instead of glutinous rice flour.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Dodol"
+   ]
+  },
+  {
+   "cuisine": "sri_lankan",
+   "dish": "hot_butter_cuttlefish",
+   "type": "fusion",
+   "to_cuisines": [
+    "cantonese"
+   ],
+   "to_dish": null,
+   "note": "Listed as a Sri Lankan Chinese dish, from Colombo Chinese restaurants adapted to local taste since the 1940s.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Sri_Lankan_cuisine"
+   ]
+  }
+ ],
+ "moves": [],
+ "add": [
+  {
+   "cuisine": "north_indian",
+   "entry": {
+    "id": "chicken_manchurian",
+    "name": "Chicken Manchurian",
+    "native": "चिकन मंचूरियन",
+    "roman": "chikan manchuriyan",
+    "tier": "core",
+    "category": "fried",
+    "rarity": "common",
+    "abroad": false,
+    "src": [
+     "https://en.wikipedia.org/wiki/Chicken_Manchurian",
+     "https://www.slurrp.com/article/tracing-the-history-of-indian-chinese-culinary-trails-1643969303466",
+     "https://homegrown.co.in/amp/story/homegrown-explore/why-schezwan-and-manchurian-exist-only-in-india",
+     "https://thebetterindia.com/275426/how-indian-chinese-food-emerged-in-kolkata-mumbai-nelson-wang"
+    ]
+   },
+   "link": {
+    "type": "fusion",
+    "to_cuisines": [
+     "cantonese"
+    ],
+    "to_dish": null,
+    "note": "Invented in 1975 by Nelson Wang in Mumbai: chopped chicken in an Indian garlic, ginger and chilli base with soy sauce and cornstarch.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Chicken_Manchurian",
+     "https://www.slurrp.com/article/tracing-the-history-of-indian-chinese-culinary-trails-1643969303466",
+     "https://thebetterindia.com/275426/how-indian-chinese-food-emerged-in-kolkata-mumbai-nelson-wang"
+    ]
+   }
+  },
+  {
+   "cuisine": "north_indian",
+   "entry": {
+    "id": "gobi_manchurian",
+    "name": "Gobi Manchurian",
+    "native": "गोबी मंचूरियन",
+    "roman": "gobi manchuriyan",
+    "tier": "core",
+    "category": "fried",
+    "rarity": "common",
+    "abroad": false,
+    "src": [
+     "https://en.wikipedia.org/wiki/Chicken_Manchurian",
+     "https://thebetterindia.com/275426/how-indian-chinese-food-emerged-in-kolkata-mumbai-nelson-wang"
+    ]
+   },
+   "link": {
+    "type": "fusion",
+    "to_cuisines": [
+     "cantonese"
+    ],
+    "to_dish": null,
+    "note": "Cauliflower version of Nelson Wang's Manchurian sauce dish, sold in Chinese restaurants and street carts across India.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Chicken_Manchurian",
+     "https://thebetterindia.com/275426/how-indian-chinese-food-emerged-in-kolkata-mumbai-nelson-wang"
+    ]
+   }
+  },
+  {
+   "cuisine": "north_indian",
+   "entry": {
+    "id": "chilli_chicken",
+    "name": "Chilli chicken",
+    "native": "चिली चिकन",
+    "roman": "chili chikan",
+    "tier": "core",
+    "category": "fried",
+    "rarity": "common",
+    "abroad": false,
+    "src": [
+     "https://en.wikipedia.org/wiki/Chilli_chicken",
+     "https://www.slurrp.com/article/tracing-the-history-of-indian-chinese-culinary-trails-1643969303466",
+     "https://homegrown.co.in/amp/story/homegrown-explore/why-schezwan-and-manchurian-exist-only-in-india"
+    ]
+   },
+   "link": {
+    "type": "fusion",
+    "to_cuisines": [
+     "cantonese"
+    ],
+    "to_dish": null,
+    "note": "Indian Chinese dish created by Chinese restaurants of Kolkata and Mumbai from Hakka-Chinese cooking with Indian ingredients; Hakka has no cuisine id, so Cantonese (Guangdong) is the nearest.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Chilli_chicken",
+     "https://www.slurrp.com/article/tracing-the-history-of-indian-chinese-culinary-trails-1643969303466"
+    ]
+   }
+  },
+  {
+   "cuisine": "north_indian",
+   "entry": {
+    "id": "hakka_noodles",
+    "name": "Hakka noodles (Indian Chinese chow mein)",
+    "native": "हक्का नूडल्स",
+    "roman": "hakka nudals",
+    "tier": "extended",
+    "category": "noodle",
+    "rarity": "common",
+    "abroad": false,
+    "src": [
+     "https://en.wikipedia.org/wiki/Indian_Chinese_cuisine",
+     "https://www.slurrp.com/article/tracing-the-history-of-indian-chinese-culinary-trails-1643969303466",
+     "https://homegrown.co.in/amp/story/homegrown-explore/why-schezwan-and-manchurian-exist-only-in-india",
+     "https://thebetterindia.com/275426/how-indian-chinese-food-emerged-in-kolkata-mumbai-nelson-wang"
+    ]
+   },
+   "link": {
+    "type": "fusion",
+    "to_cuisines": [
+     "cantonese"
+    ],
+    "to_dish": null,
+    "note": "Stir-fried wheat noodles in the Indian Chinese style of Kolkata's Hakka community, sold across India as chowmein.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Indian_Chinese_cuisine",
+     "https://www.slurrp.com/article/tracing-the-history-of-indian-chinese-culinary-trails-1643969303466"
+    ]
+   }
+  },
+  {
+   "cuisine": "north_indian",
+   "entry": {
+    "id": "chicken_lollipop",
+    "name": "Chicken lollipop",
+    "native": "चिकन लॉलीपॉप",
+    "roman": "chikan lolipop",
+    "tier": "extended",
+    "category": "fried",
+    "rarity": "common",
+    "abroad": false,
+    "src": [
+     "https://en.wikipedia.org/wiki/Indian_Chinese_cuisine",
+     "https://www.slurrp.com/article/tracing-the-history-of-indian-chinese-culinary-trails-1643969303466",
+     "https://homegrown.co.in/amp/story/homegrown-explore/why-schezwan-and-manchurian-exist-only-in-india"
+    ]
+   },
+   "link": {
+    "type": "fusion",
+    "to_cuisines": [
+     "cantonese"
+    ],
+    "to_dish": null,
+    "note": "Indian Chinese appetizer popularised by Nelson Wang, often sold as Schezwan chicken lollipop.",
+    "src": [
+     "https://www.slurrp.com/article/tracing-the-history-of-indian-chinese-culinary-trails-1643969303466",
+     "https://homegrown.co.in/amp/story/homegrown-explore/why-schezwan-and-manchurian-exist-only-in-india"
+    ]
+   }
+  },
+  {
+   "cuisine": "north_indian",
+   "entry": {
+    "id": "railway_mutton_curry",
+    "name": "Railway mutton curry",
+    "native": "रेलवे मटन करी",
+    "roman": "relave maTan kari",
+    "tier": "extended",
+    "category": "stew",
+    "rarity": "rare",
+    "abroad": false,
+    "src": [
+     "https://www.sbs.com.au/food/article/get-on-board-with-railway-mutton-curry/5irqo0s39",
+     "https://www.slurrp.com/article/railway-mutton-curry-tracing-history-of-the-golden-curry-from-the-british-indian-railways-1639204073896"
+    ]
+   },
+   "link": {
+    "type": "fusion",
+    "to_cuisines": [
+     "british_irish"
+    ],
+    "to_dish": null,
+    "note": "Anglo-Indian curry reportedly invented on long-distance trains of British India; no Anglo-Indian cuisine exists in the game.",
+    "src": [
+     "https://www.sbs.com.au/food/article/get-on-board-with-railway-mutton-curry/5irqo0s39",
+     "https://www.slurrp.com/article/railway-mutton-curry-tracing-history-of-the-golden-curry-from-the-british-indian-railways-1639204073896"
+    ]
+   }
+  },
+  {
+   "cuisine": "bengali",
+   "entry": {
+    "id": "fish_kabiraji",
+    "name": "Fish kabiraji",
+    "native": "ফিশ কবিরাজি",
+    "roman": "phish kobiraji",
+    "tier": "extended",
+    "category": "fried",
+    "rarity": "rare",
+    "abroad": false,
+    "src": [
+     "https://www.slurrp.com/article/uncovering-the-history-of-kolkatas-kobiraji-cutlet-1643792795751",
+     "https://curlytales.com/from-coverage-to-kobiraji-chef-ranveer-brar-revealed-the-surprising-origins-of-kolkatas-iconic-cutlet",
+     "https://www.eazydiner.com/food-trends/top-5-anglo-indian-dishes-in-kolkata-and-the-best-restaurants-to-savor-them_1"
+    ]
+   },
+   "link": {
+    "type": "descends",
+    "to_cuisines": [
+     "british_irish"
+    ],
+    "to_dish": null,
+    "note": "A cutlet from the British Raj in Calcutta (name from 'coverage'), crumbed European cutlets turned Bengali with fish and an egg lace coating.",
+    "src": [
+     "https://www.slurrp.com/article/uncovering-the-history-of-kolkatas-kobiraji-cutlet-1643792795751",
+     "https://curlytales.com/from-coverage-to-kobiraji-chef-ranveer-brar-revealed-the-surprising-origins-of-kolkatas-iconic-cutlet"
+    ]
+   }
+  },
+  {
+   "cuisine": "south_indian",
+   "entry": {
+    "id": "sorpotel",
+    "name": "Sorpotel",
+    "native": "सोरपोतेल",
+    "roman": "sorpotel",
+    "tier": "extended",
+    "category": "braise",
+    "rarity": "rare",
+    "abroad": false,
+    "src": [
+     "https://en.wikipedia.org/wiki/Goan_cuisine",
+     "https://www.thegoan.net/life-sunday/sorpotel-a-journey-from-survival-to-celebration/149361.html"
+    ]
+   },
+   "link": {
+    "type": "descends",
+    "to_cuisines": [
+     "portuguese"
+    ],
+    "to_dish": null,
+    "note": "Goan pork and offal dish in vinegar descending from Portuguese sarapatel of the Alentejo.",
+    "src": [
+     "https://www.thegoan.net/life-sunday/sorpotel-a-journey-from-survival-to-celebration/149361.html",
+     "https://en.wikipedia.org/wiki/Goan_cuisine"
+    ]
+   }
+  },
+  {
+   "cuisine": "south_indian",
+   "entry": {
+    "id": "chicken_cafreal",
+    "name": "Chicken cafreal",
+    "native": "चिकन काफ्रियल",
+    "roman": "chikan kafriyal",
+    "tier": "extended",
+    "category": "grill",
+    "rarity": "rare",
+    "abroad": false,
+    "src": [
+     "https://en.wikipedia.org/wiki/Cafreal",
+     "https://www.slurrp.com/article/chicken-cafreal-the-story-if-a-dish-that-travelled-allthe-way-from-africa-to-goa-1650538335236",
+     "https://www.deccanherald.com/lifestyle/food-and-drink/when-maputo-meets-mapusa-3103088"
+    ]
+   },
+   "link": {
+    "type": "descends",
+    "to_cuisines": [
+     "portuguese"
+    ],
+    "to_dish": null,
+    "note": "Goan green-masala chicken that came with Portuguese colonial cooks from the African colonies (Mozambique), originally guinea fowl.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Cafreal",
+     "https://www.slurrp.com/article/chicken-cafreal-the-story-if-a-dish-that-travelled-allthe-way-from-africa-to-goa-1650538335236"
+    ]
+   }
+  }
+ ],
+ "merges": [
+  {
+   "cuisine": "north_indian",
+   "keep": "chole_bhature",
+   "drop": [
+    "bhatura"
+   ],
+   "aliases": [
+    "Bhatura",
+    "Chole bhatura"
+   ],
+   "reason": "Bhatura is the bread half of chole bhature and is not cooked as a separate dish; the combined name is the most searched."
+  },
+  {
+   "cuisine": "bengali",
+   "keep": "shorshe_ilish",
+   "drop": [
+    "ilish_bhapa"
+   ],
+   "aliases": [
+    "Ilish bhapa",
+    "Shorshe ilish bhapa",
+    "Bhapa ilish"
+   ],
+   "reason": "Wikipedia lists shorshe ilish bhapa as a variation of shorshe ilish: hilsa in mustard paste, steamed or simmered, is the same dish."
+  }
+ ],
+ "notes": [
+  "Uncertain: Indian Chinese dishes are placed under north_indian because no pan-Indian cuisine exists; they are eaten across India. Hakka has no cuisine id, so links point to cantonese as the nearest (Hakka are from Guangdong). The reviewer may prefer a Hakka link or none.",
+  "Uncertain: railway_mutton_curry is filed under north_indian and linked to british_irish because no Anglo-Indian cuisine exists; mulligatawny (descends from Tamil rasam, per Wikipedia) and jalfrezi are Anglo-Indian dishes that live in British curry-house cooking, so I leave them to the british_irish helper. Kedgeree (British, from khichdi) is already listed there and should get a descends link to north_indian khichdi.",
+  "Uncertain: the rice-based biryani versions (Hyderabadi, Thalassery, Sindhi) are given version links to the generic biryani entry; if biryani stays a family entry, these may be redundant. Sindhi biryani, phuchka, khichuri, payesh, payasam, luchi and pantua version links have no opened source and rest on the plain difference in ingredient or form.",
+  "Uncertain: jalebi to arabian rests on Wikipedia giving the Arabic zalabiya recipes as the earliest known; the Indian form (fermented batter) is distinct, so this is a descends link only.",
+  "Uncertain: hot_butter_cuttlefish (Sri Lankan Chinese) links to cantonese only because Chinese restaurants of Colombo are the named event; the source names the dish but not which Chinese regional cooking.",
+  "Uncertain: native scripts of the new entries (Devanagari and Bengali) were written from memory, not copied from pages.",
+  "Candidate: kokis (Dutch koekjes, per Wikipedia) and lamprais have a Dutch ancestor but the game has no Dutch cuisine, so kokis gets no link; lamprais is linked to indonesian only for lemper.",
+  "Candidate: cross-cuisine same dishes needing a shared decision (not linked): dal_tadka and tarka_dal_pakistani; kadai_chicken and karahi; gajar_ka_halwa and gajrela_pakistani; sheer_korma and sheer_khurma_pakistani (Wikipedia redirects Sheer Qorma to Sheer khurma); string_hoppers and idiyappam; hoppers and appam; pittu and puttu (Sri Lankan and Kerala forms are near identical).",
+  "Candidate: Goan xacuti and balchao, Indian Chinese chilli paneer, Chinese bhel and schezwan fried rice, Sri Lankan nasi goreng and devilled dishes, Kolkata Chinese chowmein, kothu parotta (Tamil Nadu, from Sri Lankan kottu) each had fewer than two publishers opened.",
+  "Candidate: Mughlai dishes without a named foreign ancestor dish got no link (nihari, shami kebab, rogan josh, zarda, gulab jamun, kulfi, sheer khurma, double ka meetha, mirchi ka salan); Wikipedia names only Persianate influence or Mughal-era origin for them.",
+  "Uncertain: fish_cutlets and mutton_rolls (Sri Lanka) have no opened source naming a foreign ancestor, so no link; Sri Lankan Wikipedia only lists Chinese rolls as a short eat.",
+  "Uncertain: daab_chingri may be chingri malai curry served in a green coconut; I could not open a page saying so, so no merge is proposed. Also unmerged: poriyal and thoran, kuzhambu and meen_kuzhambu.",
+  "Scope: no moves proposed; the home test holds for every dish in these six cuisines (Hyderabadi dishes are eaten as local food in Hyderabad)."
+ ]
+}

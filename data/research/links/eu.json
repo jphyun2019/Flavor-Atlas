@@ -1,0 +1,763 @@
+{
+ "group": "eu",
+ "links": [
+  {
+   "cuisine": "british_irish",
+   "dish": "chicken_tikka_masala_british",
+   "type": "fusion",
+   "to_cuisines": [
+    "north_indian",
+    "pakistani"
+   ],
+   "to_dish": null,
+   "note": "Chicken tikka in a spiced tomato cream sauce, created in a British restaurant, possibly by Ali Ahmed Aslam in Glasgow.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Chicken_tikka_masala"
+   ]
+  },
+  {
+   "cuisine": "british_irish",
+   "dish": "kedgeree",
+   "type": "descends",
+   "to_cuisines": [
+    "north_indian"
+   ],
+   "to_dish": "khichdi",
+   "note": "Anglo-Indian breakfast dish brought home by British colonials, adapted from khichri (rice and lentils) with smoked fish and egg.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Kedgeree"
+   ]
+  },
+  {
+   "cuisine": "nordic",
+   "dish": "korv_stroganoff",
+   "type": "descends",
+   "to_cuisines": [
+    "russian"
+   ],
+   "to_dish": "beef_stroganoff",
+   "note": "Swedish school-meal variation of beef stroganoff with falukorv in place of beef, from the 1950s.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Korv_stroganoff"
+   ]
+  },
+  {
+   "cuisine": "nordic",
+   "dish": "kaalikaaryleet",
+   "type": "descends",
+   "to_cuisines": [
+    "turkish"
+   ],
+   "to_dish": "yaprak_sarma",
+   "note": "Finnish cabbage rolls follow Swedish kåldolmar (cabbage dolma), said to come from the Ottoman stay of Charles XII's army at Bender after 1709.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Cabbage_roll"
+   ]
+  },
+  {
+   "cuisine": "german_austrian",
+   "dish": "currywurst",
+   "type": "fusion",
+   "to_cuisines": [
+    "british_irish"
+   ],
+   "to_dish": null,
+   "note": "Herta Heuwer made it in Berlin in 1949 from ketchup or Worcestershire sauce and curry powder obtained from British soldiers.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Currywurst"
+   ]
+  },
+  {
+   "cuisine": "german_austrian",
+   "dish": "wiener_schnitzel",
+   "type": "version",
+   "to_cuisines": [
+    "italian"
+   ],
+   "to_dish": "cotoletta_alla_milanese",
+   "note": "Breaded veal cutlet; the Milan cutlet is bone-in and fried in butter. The claim that one came from the other is disputed, so this is only a version link.",
+   "src": []
+  },
+  {
+   "cuisine": "german_austrian",
+   "dish": "knodel",
+   "type": "version",
+   "to_cuisines": [
+    "italian"
+   ],
+   "to_dish": "canederli",
+   "note": "Canederli are the South Tyrol bread dumplings, the same family as Austrian and Bavarian Knödel.",
+   "src": []
+  },
+  {
+   "cuisine": "german_austrian",
+   "dish": "palatschinken",
+   "type": "version",
+   "to_cuisines": [
+    "hungarian"
+   ],
+   "to_dish": "palacsinta",
+   "note": "Austrian name and form of the thin filled pancake; Hungarian palacsinta is the same pancake with Hungarian fillings.",
+   "src": []
+  },
+  {
+   "cuisine": "german_austrian",
+   "dish": "marillenknodel",
+   "type": "version",
+   "to_cuisines": [
+    "hungarian"
+   ],
+   "to_dish": "szilvas_gomboc",
+   "note": "Fruit-filled potato or curd dough dumpling, apricot in Austria and plum in Hungary.",
+   "src": []
+  },
+  {
+   "cuisine": "german_austrian",
+   "dish": "kohlrouladen",
+   "type": "version",
+   "to_cuisines": [
+    "balkan"
+   ],
+   "to_dish": "sarma",
+   "note": "Cabbage leaves rolled round minced meat; Balkan sarma uses fermented cabbage and rice.",
+   "src": []
+  },
+  {
+   "cuisine": "eastern_european",
+   "dish": "kotlet_schabowy",
+   "type": "version",
+   "to_cuisines": [
+    "german_austrian"
+   ],
+   "to_dish": "wiener_schnitzel",
+   "note": "Breaded fried pork cutlet, the Polish form of the Central European schnitzel.",
+   "src": []
+  },
+  {
+   "cuisine": "eastern_european",
+   "dish": "golabki",
+   "type": "version",
+   "to_cuisines": [
+    "balkan"
+   ],
+   "to_dish": "sarma",
+   "note": "Fresh cabbage leaves round rice and meat in tomato sauce; Balkan sarma uses sour cabbage leaves.",
+   "src": []
+  },
+  {
+   "cuisine": "eastern_european",
+   "dish": "borscht",
+   "type": "version",
+   "to_cuisines": [
+    "russian"
+   ],
+   "to_dish": "borscht_russian",
+   "note": "Beet soup; Ukrainian and Polish forms against the Russian beef-and-cabbage form.",
+   "src": []
+  },
+  {
+   "cuisine": "russian",
+   "dish": "borscht_russian",
+   "type": "version",
+   "to_cuisines": [
+    "eastern_european"
+   ],
+   "to_dish": "borscht",
+   "note": "Same pair as above, from the Russian side.",
+   "src": []
+  },
+  {
+   "cuisine": "russian",
+   "dish": "golubtsy",
+   "type": "version",
+   "to_cuisines": [
+    "balkan"
+   ],
+   "to_dish": "sarma",
+   "note": "Russian stuffed cabbage rolls, a version of the Ottoman-descended sarma family.",
+   "src": []
+  },
+  {
+   "cuisine": "russian",
+   "dish": "chicken_kiev",
+   "type": "descends",
+   "to_cuisines": [
+    "french"
+   ],
+   "to_dish": null,
+   "note": "Grew from the French côtelette de volaille adopted by Russian chefs; the Russian Tea Room Cookbook credits Carême. Origin is disputed.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Chicken_Kiev"
+   ]
+  },
+  {
+   "cuisine": "russian",
+   "dish": "chebureki",
+   "type": "descends",
+   "to_cuisines": [
+    "turkish"
+   ],
+   "to_dish": null,
+   "note": "Crimean Tatar fried pastry from the Turkic börek family; Crimean Tatar cuisine has no territory on the map, so Turkish is the nearest.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Cheburek"
+   ]
+  },
+  {
+   "cuisine": "russian",
+   "dish": "shashlik_russian",
+   "type": "version",
+   "to_cuisines": [
+    "central_asian"
+   ],
+   "to_dish": "shashlik",
+   "note": "Marinated skewered meat from the Caucasus and Crimea, here usually pork.",
+   "src": []
+  },
+  {
+   "cuisine": "hungarian",
+   "dish": "toltott_kaposzta",
+   "type": "version",
+   "to_cuisines": [
+    "balkan"
+   ],
+   "to_dish": "sarma",
+   "note": "Stuffed sour cabbage, the Hungarian form of the sarma family.",
+   "src": []
+  },
+  {
+   "cuisine": "spanish",
+   "dish": "croquetas",
+   "type": "descends",
+   "to_cuisines": [
+    "french"
+   ],
+   "to_dish": null,
+   "note": "Croquette originates in French cuisine and is most widespread in Spain, where béchamel croquetas with ham are the standard.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Croquette"
+   ]
+  },
+  {
+   "cuisine": "spanish",
+   "dish": "ensaladilla_rusa",
+   "type": "version",
+   "to_cuisines": [
+    "russian"
+   ],
+   "to_dish": "olivier_salad",
+   "note": "Spanish tapas form of Olivier salad (Russian salad), made with tuna and mayonnaise.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Olivier_salad"
+   ]
+  },
+  {
+   "cuisine": "spanish",
+   "dish": "crema_catalana",
+   "type": "version",
+   "to_cuisines": [
+    "french"
+   ],
+   "to_dish": "creme_brulee",
+   "note": "Burnt-sugar custard; Catalan version is stovetop and flavoured with citrus and cinnamon.",
+   "src": []
+  },
+  {
+   "cuisine": "spanish",
+   "dish": "pisto",
+   "type": "version",
+   "to_cuisines": [
+    "french"
+   ],
+   "to_dish": "ratatouille",
+   "note": "Slow-cooked tomato, pepper and courgette stew, the Manchegan counterpart of ratatouille.",
+   "src": []
+  },
+  {
+   "cuisine": "spanish",
+   "dish": "migas",
+   "type": "version",
+   "to_cuisines": [
+    "portuguese"
+   ],
+   "to_dish": "migas_alentejanas",
+   "note": "Fried breadcrumb dish; Portuguese migas are made with bread and pork fat in the Alentejo.",
+   "src": []
+  },
+  {
+   "cuisine": "spanish",
+   "dish": "cocido_madrileno",
+   "type": "version",
+   "to_cuisines": [
+    "portuguese"
+   ],
+   "to_dish": "cozido_a_portuguesa",
+   "note": "Boiled meat, sausage and chickpea or vegetable pot.",
+   "src": []
+  },
+  {
+   "cuisine": "spanish",
+   "dish": "flan_spanish",
+   "type": "version",
+   "to_cuisines": [
+    "portuguese"
+   ],
+   "to_dish": "pudim_flan",
+   "note": "Caramel custard; Portuguese pudim is richer in yolks.",
+   "src": []
+  },
+  {
+   "cuisine": "portuguese",
+   "dish": "francesinha",
+   "type": "descends",
+   "to_cuisines": [
+    "french"
+   ],
+   "to_dish": "croque_monsieur",
+   "note": "Daniel da Silva returned to Porto from France and tried to adapt the croque monsieur to Portuguese tastes; first served in 1953.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Francesinha"
+   ]
+  },
+  {
+   "cuisine": "portuguese",
+   "dish": "feijoada_portuguese",
+   "type": "version",
+   "to_cuisines": [
+    "brazilian"
+   ],
+   "to_dish": "feijoada",
+   "note": "Bean and pork stew; the Brazilian feijoada uses black beans and the Portuguese ancestor uses white beans.",
+   "src": []
+  },
+  {
+   "cuisine": "portuguese",
+   "dish": "pasteis_de_bacalhau",
+   "type": "version",
+   "to_cuisines": [
+    "brazilian"
+   ],
+   "to_dish": "bolinho_de_bacalhau",
+   "note": "Salt cod fritters, shared across Portugal and Brazil.",
+   "src": []
+  },
+  {
+   "cuisine": "portuguese",
+   "dish": "migas_alentejanas",
+   "type": "version",
+   "to_cuisines": [
+    "spanish"
+   ],
+   "to_dish": "migas",
+   "note": "See Spanish migas.",
+   "src": []
+  },
+  {
+   "cuisine": "portuguese",
+   "dish": "cozido_a_portuguesa",
+   "type": "version",
+   "to_cuisines": [
+    "spanish"
+   ],
+   "to_dish": "cocido_madrileno",
+   "note": "See Spanish cocido.",
+   "src": []
+  },
+  {
+   "cuisine": "portuguese",
+   "dish": "pudim_flan",
+   "type": "version",
+   "to_cuisines": [
+    "spanish"
+   ],
+   "to_dish": "flan_spanish",
+   "note": "See Spanish flan.",
+   "src": []
+  },
+  {
+   "cuisine": "italian",
+   "dish": "cotoletta_alla_milanese",
+   "type": "version",
+   "to_cuisines": [
+    "german_austrian"
+   ],
+   "to_dish": "wiener_schnitzel",
+   "note": "See Wiener Schnitzel.",
+   "src": []
+  },
+  {
+   "cuisine": "italian",
+   "dish": "canederli",
+   "type": "version",
+   "to_cuisines": [
+    "german_austrian"
+   ],
+   "to_dish": "knodel",
+   "note": "South Tyrol Knödel.",
+   "src": []
+  },
+  {
+   "cuisine": "italian",
+   "dish": "brodetto",
+   "type": "version",
+   "to_cuisines": [
+    "balkan"
+   ],
+   "to_dish": "brodet",
+   "note": "Adriatic fish stew shared across both coasts.",
+   "src": []
+  },
+  {
+   "cuisine": "italian",
+   "dish": "polenta",
+   "type": "version",
+   "to_cuisines": [
+    "balkan"
+   ],
+   "to_dish": "mamaliga",
+   "note": "Boiled cornmeal; Romanian mămăligă is the same dish made thicker and eaten with sour cream and cheese.",
+   "src": []
+  },
+  {
+   "cuisine": "balkan",
+   "dish": "sarma",
+   "type": "descends",
+   "to_cuisines": [
+    "turkish"
+   ],
+   "to_dish": "yaprak_sarma",
+   "note": "Sarma is the Ottoman dish of rolled leaves; the Balkan form uses sour cabbage.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Sarma_(food)"
+   ]
+  },
+  {
+   "cuisine": "balkan",
+   "dish": "cevapi",
+   "type": "descends",
+   "to_cuisines": [
+    "turkish"
+   ],
+   "to_dish": null,
+   "note": "The word ćevap comes from Ottoman Turkish kebap; first mentioned in former Yugoslavia from the 1850s.",
+   "src": [
+    "https://en.wikipedia.org/wiki/%C4%86evapi"
+   ]
+  },
+  {
+   "cuisine": "balkan",
+   "dish": "cufte",
+   "type": "descends",
+   "to_cuisines": [
+    "turkish"
+   ],
+   "to_dish": "kofte",
+   "note": "Name comes from Turkish köfte; Bosnian and Serbian meatballs.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Swedish_meatballs"
+   ]
+  },
+  {
+   "cuisine": "balkan",
+   "dish": "karadjordjeva_snicla",
+   "type": "descends",
+   "to_cuisines": [
+    "russian"
+   ],
+   "to_dish": "chicken_kiev",
+   "note": "Created in Belgrade in 1956 or 1957 by chef Mića Stojanović as an improvisation of chicken Kiev, using veal.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Kara%C4%91or%C4%91eva_%C5%A1nicla"
+   ]
+  },
+  {
+   "cuisine": "balkan",
+   "dish": "salata_de_boeuf",
+   "type": "version",
+   "to_cuisines": [
+    "russian"
+   ],
+   "to_dish": "olivier_salad",
+   "note": "Romanian version of Olivier salad; the page says it closely resembles it.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Salata_de_boeuf"
+   ]
+  },
+  {
+   "cuisine": "balkan",
+   "dish": "musaka_balkan",
+   "type": "version",
+   "to_cuisines": [
+    "greek"
+   ],
+   "to_dish": "moussaka",
+   "note": "Balkan musaka is built on potatoes with minced meat and a yogurt-egg top; Greek moussaka uses aubergine and béchamel.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Moussaka"
+   ]
+  },
+  {
+   "cuisine": "balkan",
+   "dish": "tarator",
+   "type": "version",
+   "to_cuisines": [
+    "greek",
+    "turkish"
+   ],
+   "to_dish": "tzatziki",
+   "note": "Cold cucumber and yogurt soup, same family as tzatziki and cacık.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Tzatziki"
+   ]
+  },
+  {
+   "cuisine": "greek",
+   "dish": "pastitsio",
+   "type": "descends",
+   "to_cuisines": [
+    "italian"
+   ],
+   "to_dish": null,
+   "note": "Named after the Venetian pasticcio, a family of baked savoury pies including pasta ones.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Pastitsio"
+   ]
+  },
+  {
+   "cuisine": "greek",
+   "dish": "tzatziki",
+   "type": "version",
+   "to_cuisines": [
+    "turkish"
+   ],
+   "to_dish": "cacik",
+   "note": "Greek tzatziki is thicker, with garlic and olive oil, against Turkish cacık.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Tzatziki"
+   ]
+  },
+  {
+   "cuisine": "greek",
+   "dish": "melitzanosalata",
+   "type": "version",
+   "to_cuisines": [
+    "levantine"
+   ],
+   "to_dish": "baba_ghanoush",
+   "note": "Smoked aubergine dip; Greek uses olive oil, garlic and vinegar, Levantine uses tahini.",
+   "src": []
+  },
+  {
+   "cuisine": "greek",
+   "dish": "dolmades_greek",
+   "type": "version",
+   "to_cuisines": [
+    "turkish"
+   ],
+   "to_dish": "dolma",
+   "note": "Stuffed vine leaves, the Greek form of the Ottoman dolma family.",
+   "src": []
+  },
+  {
+   "cuisine": "greek",
+   "dish": "keftedes",
+   "type": "version",
+   "to_cuisines": [
+    "turkish"
+   ],
+   "to_dish": "kofte",
+   "note": "Fried herb meatballs, Greek form of the köfte family.",
+   "src": []
+  }
+ ],
+ "moves": [],
+ "add": [
+  {
+   "cuisine": "british_irish",
+   "entry": {
+    "id": "chicken_balti",
+    "name": "Balti",
+    "native": "Balti",
+    "roman": null,
+    "tier": "extended",
+    "category": "stew",
+    "rarity": "common",
+    "abroad": false,
+    "src": [
+     "https://en.wikipedia.org/wiki/Balti_(food)",
+     "https://www.nationalgeographic.com/travel/article/story-behind-balti-birmingham-uk"
+    ]
+   },
+   "link": {
+    "type": "fusion",
+    "to_cuisines": [
+     "pakistani"
+    ],
+    "to_dish": null,
+    "note": "Stir-fried curry cooked and served in a steel bowl, developed in Birmingham in the 1970s from Pakistani and Kashmiri cooking.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Balti_(food)",
+     "https://www.nationalgeographic.com/travel/article/story-behind-balti-birmingham-uk"
+    ]
+   }
+  },
+  {
+   "cuisine": "british_irish",
+   "entry": {
+    "id": "mulligatawny",
+    "name": "Mulligatawny",
+    "native": "Mulligatawny",
+    "roman": null,
+    "tier": "extended",
+    "category": "soup",
+    "rarity": "common",
+    "abroad": false,
+    "src": [
+     "https://en.wikipedia.org/wiki/Mulligatawny",
+     "https://www.bbcgoodfood.com/recipes/mulligatawny-soup"
+    ]
+   },
+   "link": {
+    "type": "descends",
+    "to_cuisines": [
+     "south_indian"
+    ],
+    "to_dish": null,
+    "note": "From the Tamil pepper water (milagu thanni) broth, transformed in Anglo-Indian kitchens during the colonial period.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Mulligatawny",
+     "https://www.bbcgoodfood.com/recipes/mulligatawny-soup"
+    ]
+   }
+  },
+  {
+   "cuisine": "british_irish",
+   "entry": {
+    "id": "coronation_chicken",
+    "name": "Coronation chicken",
+    "native": "Coronation chicken",
+    "roman": null,
+    "tier": "extended",
+    "category": "salad",
+    "rarity": "common",
+    "abroad": false,
+    "src": [
+     "https://en.wikipedia.org/wiki/Coronation_chicken",
+     "https://boroughmarket.org.uk/market-blog/crowning-glory/",
+     "https://www.cooksinfo.com/coronation-chicken"
+    ]
+   },
+   "link": null
+  },
+  {
+   "cuisine": "french",
+   "entry": {
+    "id": "couscous_royal",
+    "name": "Couscous royal",
+    "native": "Couscous royal",
+    "roman": null,
+    "tier": "extended",
+    "category": "stew",
+    "rarity": "common",
+    "abroad": false,
+    "src": [
+     "https://www.eatingeurope.com/blog/moroccan-couscous-is-one-of-the-most-parisian-dishes-you-can-eat",
+     "https://www.arabnews.com/node/1245366"
+    ]
+   },
+   "link": {
+    "type": "fusion",
+    "to_cuisines": [
+     "moroccan"
+    ],
+    "to_dish": "couscous",
+    "note": "Couscous with lamb, chicken, merguez and meatballs, served in France since North African immigration after the 1950s.",
+    "src": [
+     "https://www.eatingeurope.com/blog/moroccan-couscous-is-one-of-the-most-parisian-dishes-you-can-eat",
+     "https://www.arabnews.com/node/1245366"
+    ]
+   }
+  },
+  {
+   "cuisine": "german_austrian",
+   "entry": {
+    "id": "soljanka",
+    "name": "Soljanka",
+    "native": "Soljanka",
+    "roman": null,
+    "tier": "extended",
+    "category": "soup",
+    "rarity": "common",
+    "abroad": false,
+    "src": [
+     "https://en.wikipedia.org/wiki/Solyanka",
+     "https://www.familie.de/familienleben/von-soljanka-bis-broiler-24-ddr-gerichte-die-auch-heute-noch-kult-sind--01H2SZ276G871S3XAMC5FTZMD5",
+     "https://www.berliner-kurier.de/rezepte/nach-original-rezept-so-kochten-ddr-gastronomen-russische-soljanka-li.2293153"
+    ]
+   },
+   "link": {
+    "type": "descends",
+    "to_cuisines": [
+     "russian"
+    ],
+    "to_dish": "solyanka",
+    "note": "East German form of Russian solyanka, one of the most available dishes in the GDR.",
+    "src": [
+     "https://en.wikipedia.org/wiki/Solyanka"
+    ]
+   }
+  }
+ ],
+ "merges": [
+  {
+   "cuisine": "french",
+   "keep": "moules_marinieres",
+   "drop": [
+    "moules_frites"
+   ],
+   "aliases": [
+    "Moules-frites"
+   ],
+   "reason": "Moules-frites is moules marinières served with fries; a serving style, not a different dish."
+  },
+  {
+   "cuisine": "french",
+   "keep": "croque_monsieur",
+   "drop": [
+    "croque_madame"
+   ],
+   "aliases": [
+    "Croque madame"
+   ],
+   "reason": "Croque madame is a croque monsieur with a fried egg on top; a garnish. Uncertain, could be kept as a separate entry."
+  },
+  {
+   "cuisine": "balkan",
+   "keep": "shkembe_chorba",
+   "drop": [
+    "ciorba_de_burta"
+   ],
+   "aliases": [
+    "Ciorbă de burtă",
+    "Tripe soup"
+   ],
+   "reason": "Same tripe soup in Bulgaria and Romania, differing only in sour cream and garlic vinegar finish. Uncertain."
+  }
+ ],
+ "notes": [
+  "Scope: no Dutch cuisine exists in the game, so rijsttafel dishes have no home cuisine in this group; they belong to indonesian (not mine).",
+  "Scope: Turkish-German doner and Italian-American dishes. Doner needs a vertical spit so none was added. The italian list contains no Italian-American dishes; spaghetti and meatballs is already under american. Candidates for the american group: chicken parmigiana, fettuccine Alfredo (born in Rome, popular in the US), chicken marsala, baked ziti.",
+  "Uncertain: Swedish meatballs. Wikipedia reports the claim that Charles XII brought them from the Ottoman Empire but a food historian says there is no evidence, so no link was added.",
+  "Uncertain: coronation chicken has link null. Wikipedia says the Jubilee chicken link is claimed without evidence and no foreign ancestor dish is named; the curry powder is the only Anglo-Indian element.",
+  "Uncertain: couscous_royal home is French (couscous is a common dish in France) but could be argued as Moroccan or Algerian; the second source only says couscous became popular in France.",
+  "Candidate: Anglo-Indian chicken jalfrezi, korma and madras for british_irish; no second publisher opened.",
+  "Candidate: Portuguese chamuças (Goan samosa) and camarão à moçambicana for portuguese; not sourced.",
+  "Candidate links not added for lack of an opened page: soupe au pistou from Genoese pesto (Wikipedia calls them only similar), frango piri-piri from Mozambican and Angolan piri-piri, soutzoukakia from Smyrna (page 404), Balkan gulaš from Hungarian goulash, bograch from Hungarian bogrács, black risotto from Venetian risotto al nero di seppia, Danish and Icelandic hot dogs from the American hot dog, Greek moussaka via Tselementes and French béchamel (page says only that he created the modern Greek form), Spanish ensaladilla.",
+  "Candidate: Wiener Schnitzel from Milanese cutlet (Radetzky story) is disputed, so only a version link was proposed.",
+  "Candidate: carbonara from US army rations in Rome 1944 is disputed and was not linked.",
+  "Home check: moules_frites and carbonnade_flamande are Belgian dishes; no Belgian cuisine exists, so French is acceptable. Vichyssoise was made in New York by a French chef, left in french. Rösti is Swiss, left in german_austrian.",
+  "Cross-cuisine duplicates for the merge step: draniki (russian) duplicates the draniki variant inside eastern_european placki_ziemniaczane; kholodets exists under both eastern_european and russian_kholodets_russian. Treat as shared dishes or remove one copy.",
+  "Not merged on purpose: shepherds_pie and cottage_pie (lamb against beef), hernekeitto and artsoppa (green against yellow peas), fiskekaker and fiskefrikadeller (could be merged, uncertain), cocido_madrileno and puchero_spanish, generic risotto against risotto_alla_milanese, generic ciorba against specific ciorba entries (family entry could be dropped).",
+  "Version links carry no source on purpose; they are cook-noticeable differences stated in the note. The to_dish ids were checked against signatures.json."
+ ]
+}
