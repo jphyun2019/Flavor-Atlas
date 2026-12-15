@@ -150,7 +150,7 @@
    "name": "Liangpi",
    "native": "凉皮",
    "roman": "liangpi",
-   "tier": "extended",
+   "tier": "core",
    "category": "noodle",
    "rarity": "common",
    "abroad": false,
@@ -268,7 +268,7 @@
    "name": "Tanghulu",
    "native": "糖葫芦",
    "roman": "tanghulu",
-   "tier": "extended",
+   "tier": "core",
    "category": "dessert",
    "rarity": "rare",
    "abroad": false,
@@ -395,6 +395,91 @@
     4,
     7,
     12
+   ]
+  },
+  {
+   "id": "yangrou_paomo",
+   "name": "Yangrou paomo",
+   "native": "羊肉泡馍",
+   "roman": "yángròu pàomó",
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    6,
+    14
+   ]
+  },
+  {
+   "id": "da_lu_mian",
+   "name": "Da lu mian",
+   "native": "打卤面",
+   "roman": "dǎlǔmiàn",
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    15,
+    16
+   ]
+  },
+  {
+   "id": "xiaoji_dun_mogu",
+   "name": "Xiaoji dun mogu",
+   "native": "小鸡炖蘑菇",
+   "roman": "xiǎojī dùn mógu",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    16,
+    17
+   ]
+  },
+  {
+   "id": "zhurou_fentiao",
+   "name": "Braised pork with vermicelli",
+   "native": "猪肉炖粉条",
+   "roman": "zhūròu dùn fěntiáo",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    10,
+    17
+   ]
+  },
+  {
+   "id": "suancai_bairou",
+   "name": "Suancai bairou",
+   "native": "酸菜白肉",
+   "roman": "suāncài báiròu",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    7
+   ]
+  },
+  {
+   "id": "chao_gan",
+   "name": "Chao gan",
+   "native": "炒肝",
+   "roman": "chǎogān",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    11
    ]
   }
  ],
@@ -524,7 +609,11 @@
   "https://www.chefspencil.com/most-popular-chinese-foods/",
   "https://www.chinahighlights.com/beijing/food-restaurant.htm",
   "https://en.wikipedia.org/wiki/Shandong_cuisine",
-  "https://thewoksoflife.com/chinese-ingredients-glossary/chinese-sauces-vinegars-oils/"
+  "https://thewoksoflife.com/chinese-ingredients-glossary/chinese-sauces-vinegars-oils/",
+  "https://www.chinahighlights.com/xian/food-restaurant.htm",
+  "https://www.travelchinaguide.com/shandong-noodles.htm",
+  "https://omnivorescookbook.com/cuisine/northern-cuisine/",
+  "https://www.chinahighlights.com/harbin/food-restaurant.htm"
  ],
  "matches": {
   "pork_chive_dumplings": "pork_chive_dumplings"
@@ -538,8 +627,13 @@
   "Uncertain: yellow_soybean_paste (huangjiang, used in zhajiangmian) is supported by China Highlights ('salty soybean paste') and Chinaxiantour ('noodles with soybean paste'), which is loose. Doenjang is a related but different product.",
   "Uncertain: Inner Mongolia is mapped to Mongolian, so Inner Mongolian lamb dishes named by Chinaxiantour were not used here. Lamb skewers are left to Xinjiang.",
   "Scope: dropped from the earlier pass: douzhi (thin fermented drink) and all starch, vegetable, protein and near-universal aromatic items from the pantry (flour, noodles, potato, cabbage, scallion, garlic, pork, lamb and the like).",
-  "Candidate: yangrou paomo, baozi, sesame oil, fermented tofu, star anise, white pepper, millet and Chinese chives each had one usable source only.",
   "Uncertain: lüdagun, luzhu huoshao, braised prawns, basi digua and tieguodun reuse source indices recorded in the earlier pass notes; luzhu huoshao uses a pan-fried huoshao bun in the stew, not a baked good.",
-  "Uncertain: Web fetch budget ran out mid-task, so this list was extended less than planned and no new sources were read for northern_chinese beyond the earlier pass."
+  "Scope: Peking duck is kept as the home-feasible version (duck roasted in a home oven and eaten with pancakes); a hanging-oven restaurant roast is not what the entry means. Reviewer may drop it if only the hanging-oven version counts.",
+  "Scope: roujiamo uses a pan-baked flatbread (mo), treated as a griddle bread rather than an oven baked good.",
+  "Uncertain: braised pork with vermicelli is placed in Dongbei by China Highlights Harbin (one of the 'Eight Stews') but Chef's Pencil says Sichuan and northeastern, so its home region is loose.",
+  "Uncertain: chao gan has Wikipedia (Beijing cuisine, which lists it) and China Highlights Beijing as sources; the Wikipedia support is a list entry only.",
+  "Uncertain: da lu mian is also a Beijing noodle; the Shandong page (Jinan version) and Omnivore's Cookbook (northern section) support it.",
+  "Candidate: qishan saozi mian, hulutou, Shaanxi tangbao, Goubuli baozi, wuxiang shaobing, baodu, aiwowo, doornail meat pie, donkey burger (lvrou huoshao), Spanish mackerel dumplings, scallion pancake, mantou, luandun each had only one usable source or only Wikipedia. Douzhi is a thin drink and stays out; Xinjiang lamb skewers belong to Xinjiang.",
+  "Scope: web search was unavailable in this pass and Wikipedia returned 429 for Shandong and Shaanxi, so the list grew by 6 only. Pantry was re-checked against the sources; no further item had two non-Wikipedia sources (sesame oil and fermented tofu only appear in Wikipedia pages)."
  ]
 }

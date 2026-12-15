@@ -157,6 +157,21 @@
     0,
     2
    ]
+  },
+  {
+   "id": "general_tsos_chicken_hunan",
+   "name": "General Tso's chicken",
+   "native": "左宗棠鸡",
+   "roman": "zuǒ zōngtáng jī",
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "rare",
+   "abroad": true,
+   "src": [
+    3,
+    6,
+    7
+   ]
   }
  ],
  "pantry": [
@@ -277,6 +292,16 @@
     3,
     5
    ]
+  },
+  {
+   "id": "chili_flakes",
+   "name": "Dried chili flakes",
+   "native": "干辣椒粉",
+   "type": "spice",
+   "src": [
+    3,
+    5
+   ]
   }
  ],
  "sources": [
@@ -285,15 +310,19 @@
   "https://amp.scmp.com/lifestyle/food-drink/article/2183312/chinese-regional-cuisine-hunan-food-and-where-find-spicy-and",
   "https://www.yahoo.com/lifestyle/song-spice-fire-real-deal-120000948.html",
   "https://laist.com/news/food/hunan-food-is-hotter-than-sichuan-food",
-  "https://www.chinatravel.com/chinese-food/hunan-cuisine"
+  "https://www.chinatravel.com/chinese-food/hunan-cuisine",
+  "https://thewoksoflife.com/general-tsos-chicken/",
+  "https://omnivorescookbook.com/general-tsos-chicken/"
  ],
  "matches": {},
  "notes": [
-  "Uncertain: Dish list is short (10) because the web-fetch budget ran out; many Hunan dishes have only one read source and are listed as candidates.",
   "Uncertain: Pantry id shaoxing is reused for generic Hunan cooking rice wine (liaojiu); sources say rice wine or cooking wine, not Shaoxing specifically.",
   "Uncertain: Xiangxi_larou is a general smoked-pork stir-fry (la rou with smoked tofu or leeks), not the Xiangxi regional product specifically.",
   "Id: larou and fresh_chili reuse or create shared ids; fresh_chili already exists in other parts. Mao's braised pork has its own id (maos_braised_pork) because it differs from generic hong shao rou.",
   "Candidate: Jiangbanya (one source), dry-wok chicken (one), home-style tofu (one), Changde beef rice noodles (one), bamboo-steamed ribs (one), sweet and sour ribs (one), smacked cucumber (one), duojiao fried cabbage (one), Gold fish playing lotus (one), frog dishes (one), Changsha shumai (one), General Tso's chicken (one; Hunan origin disputed), fermented tofu and rock sugar and oyster sauce (one source each).",
-  "Scope: Hunan territory also covers Jiangxi and Hubei; none of their dishes were researched."
+  "Scope: Hunan territory also covers Jiangxi and Hubei; none of their dishes were researched.",
+  "Uncertain: General Tso's chicken is credited to a Hunanese chef (Peng Chang-kuei, in Taiwan) and is far more an American Chinese staple; it is listed with abroad true. The id carries the _hunan suffix because american.json already has general_tsos_chicken.",
+  "Id: general_tsos_chicken_hunan; chili_flakes is a shared id.",
+  "Candidate (second pass): sweet and sour spare ribs 糖醋排骨 (Dunlop via Yahoo only), steamed bacon with smoked tofu and la ba dou (Dunlop only), jiangbanya 酱板鸭 (travelchinaguide only), smacked cucumber (Dunlop only), duo jiao stir-fried cabbage (Dunlop only), Hunan beef and Hunan chicken (takeout style, Woks of Life and Omnivore's Cookbook, native name unclear), sanxiaguo 三下锅 (one), Tujia smoked pork with dried beans (one), Changsha tangyuan (one), fermented tofu (Dunlop only)."
  ]
 }

@@ -334,6 +334,50 @@
     2,
     7
    ]
+  },
+  {
+   "id": "guthuk",
+   "name": "Guthuk (Losar dumpling soup)",
+   "native": "གུ་ཐུག་",
+   "roman": "guthuk",
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "tsam_thuk",
+   "name": "Tsam-thuk (barley flour gruel)",
+   "native": "ཚམ་ཐུག་",
+   "roman": "tsam-thuk",
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": "thue",
+   "name": "Thue (butter and cheese cake)",
+   "native": "ཐུ་",
+   "roman": "thue",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    3
+   ]
   }
  ],
  "pantry": [
@@ -420,9 +464,12 @@
  "matches": {},
  "notes": [
   "Uncertain: butter tea (po cha), chang and milk tea are drinks, left out.",
-  "Candidate: lowa katsa (fried lung), gyagoh (monk hot pot), shoogoi momo, shamey tsel, labsha, drothuk each have only one source.",
   "Id: momo is the bare id, home Tibetan; other cuisines should use momo_nepali.",
   "Scope: balep and sha phaley are pan-fried or deep-fried breads, not baked.",
-  "Uncertain: yak butter merged into the shared id butter; dried yak cheese shown with a chhurpi id."
+  "Uncertain: yak butter merged into the shared id butter; dried yak cheese shown with a chhurpi id.",
+  "Candidate: lowa katsa, gyagoh, shamey tsel, labsha, drothuk, dtowa katsa, de-thuk, papza mogu, gyabrag (barley pancake) and masan (a pastry, possibly baked) each had one usable publisher or an unclear cooking method.",
+  "Uncertain: thue is called a cheese cake pastry on Wikipedia; it is shaped from butter, cheese and sugar without baking per Travel Food Atlas, but this is not confirmed. Its Tibetan spelling ཐུ་ is from general knowledge.",
+  "Uncertain: yowangdu.com (source 1) returned HTTP 429 on re-check, so the many entries resting on source 1 could not be re-verified in this pass.",
+  "Uncertain: the pantry stays at 6 because every source describes Tibetan seasoning as light (salt, chili, onion, garlic); turmeric, cardamom and fennel appear in one source each."
  ]
 }

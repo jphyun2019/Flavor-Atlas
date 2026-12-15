@@ -54,23 +54,6 @@
    ]
   },
   {
-   "id": "khorkhog",
-   "name": "Khorkhog",
-   "native": "хорхог",
-   "roman": "khorkhog",
-   "tier": "core",
-   "category": "stew",
-   "rarity": "rare",
-   "abroad": false,
-   "src": [
-    1,
-    2,
-    3,
-    4,
-    5
-   ]
-  },
-  {
    "id": "guriltai_shul",
    "name": "Guriltai shul",
    "native": "гурилтай шөл",
@@ -235,6 +218,20 @@
     2,
     4
    ]
+  },
+  {
+   "id": "gambir",
+   "name": "Gambir",
+   "native": "гамбир",
+   "roman": "gambir",
+   "tier": "extended",
+   "category": "bread",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    2
+   ]
   }
  ],
  "pantry": [
@@ -278,6 +275,16 @@
     2,
     5
    ]
+  },
+  {
+   "id": "wild_leek",
+   "name": "Wild leek or wild onion (ramson)",
+   "native": "мангир",
+   "type": "herb",
+   "src": [
+    1,
+    4
+   ]
   }
  ],
  "sources": [
@@ -293,8 +300,11 @@
   "Scope: Mongolian seasoning is minimal (Wikipedia says spices are limited), so the pantry is short: fats and cultured dairy only.",
   "Scope: left out Mongolian beef and Mongolian barbecue (American Chinese and Taiwanese-origin inventions), suutei tsai, airag, shimiin arkhi, banshtai tsai (drinks), and ul boov (baked).",
   "Id: urum reuses the shared id kaymak in the pantry; the dish id is urum.",
-  "Uncertain: eezgii is rare and legendary per sources only at two to three mentions; chanasan_makh (plain boiled mutton) and urum are lightly sourced (two publishers each). Boodog is marked infeasible, khorkhog is not (hot stones in a pot are possible at home).",
-  "Candidate: gambir (fried flatbread, cooking method not confirmed), khailmag, jimbii, uuts, sulen hot pot, zookhii, bituu shul, tsotsgii each had one usable source only.",
-  "Uncertain: Web fetch budget ran out mid-task, so no further Mongolian sources were read."
+  "Uncertain: Web fetch budget ran out mid-task, so no further Mongolian sources were read.",
+  "Scope: khorkhog (hot stones in a pot with meat) and boodog (stones in a whole animal) are left out as showpieces; uuts (steamed mutton back and tail) likewise.",
+  "Candidate: bituu shul (CNN Travel only), khailmag, jimbii, zookhii, tsotsgii, sulen hot pot each had one usable publisher; no further search was possible.",
+  "Uncertain: gambir is a pan-cooked ghee flatbread per Wikipedia and a pancake per Chef's Pencil, so it counts as a griddle bread, not a baked one.",
+  "Uncertain: eezgii (fried curd) has three sources but is rare in practice; chanasan_makh and urum are lightly sourced.",
+  "Uncertain: wild_leek native name мангир is from general knowledge, not from the sources, which call it ramsons and wild leeks. The tasteatlas and insanelygoodrecipes pages (sources 0 and 3) returned 403 on re-check, so claims resting on them could not be re-verified in this pass."
  ]
 }

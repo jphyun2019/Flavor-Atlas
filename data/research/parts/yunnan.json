@@ -237,6 +237,62 @@
     3,
     8
    ]
+  },
+  {
+   "id": "laonai_yangyu",
+   "name": "Laonai yangyu (Granny's mashed potato)",
+   "native": "老奶洋芋",
+   "roman": "lǎonǎi yángyù",
+   "tier": "extended",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    7
+   ]
+  },
+  {
+   "id": "lijiang_cured_rib_hotpot",
+   "name": "Lijiang cured pork rib hot pot",
+   "native": "腊排骨火锅",
+   "roman": "làpáigǔ huǒguō",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    6,
+    0
+   ]
+  },
+  {
+   "id": "jidou_liangfen",
+   "name": "Jidou liangfen (Naxi chickpea jelly)",
+   "native": "鸡豆凉粉",
+   "roman": "jīdòu liángfěn",
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    6,
+    7
+   ]
+  },
+  {
+   "id": "doufu_mixian",
+   "name": "Tofu pudding rice noodles",
+   "native": "豆花米线",
+   "roman": "dòuhuā mǐxiàn",
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    6
+   ]
   }
  ],
  "pantry": [
@@ -347,6 +403,46 @@
     1,
     10
    ]
+  },
+  {
+   "id": "huajiao",
+   "name": "Sichuan peppercorn",
+   "native": "花椒",
+   "type": "spice",
+   "src": [
+    0,
+    8
+   ]
+  },
+  {
+   "id": "chili_oil",
+   "name": "Chili oil",
+   "native": "辣椒油",
+   "type": "fat",
+   "src": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "chili_flakes",
+   "name": "Dried chili powder (dry dip)",
+   "native": "辣椒面",
+   "type": "spice",
+   "src": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "fermented_tofu",
+   "name": "Fermented bean curd",
+   "native": "腐乳",
+   "type": "paste",
+   "src": [
+    1,
+    6
+   ]
   }
  ],
  "sources": [
@@ -369,6 +465,9 @@
   "Candidate: jianshouqing mushroom stir-fry, ganba mushroom, zhe'ergen salad (fish mint), Granny's potatoes (laonai yangyu), xidoufen, jidou liangfen, fried bamboo worms, nanpie. Each had only Wikipedia or one other readable publisher.",
   "Uncertain: the Yunnan source set is mostly travel sites; thick on noodles, mushrooms and Dai or Bai dishes, thinner on Han home cooking. The list is shorter than the size 3 would suggest because of the two-source rule.",
   "Id: wild_mushroom_hotpot and yunnan_rice_noodle_soup are Yunnan-specific; crossing_the_bridge_noodles is the Yunnan home. No Jonny dishes are assigned to this cuisine, so matches is empty.",
-  "Uncertain: rose_petals is in the pantry for edible Yunnan roses; the sources mention them mainly for flower cake (baked), so check that it counts as a flavor ingredient. Pantry is short because many Yunnan flavors (mint, cilantro, chili) have weak source support."
+  "Uncertain: rose_petals is in the pantry for edible Yunnan roses; the sources mention them mainly for flower cake (baked), so check that it counts as a flavor ingredient. Pantry is short because many Yunnan flavors (mint, cilantro, chili) have weak source support.",
+  "Uncertain (second pass): huajiao, chili_oil and chili_flakes are supported by Dali and Kunming noodle and dip descriptions (Asia Odyssey, the Australian consulate blog, China Services Info), not by a source that lists Yunnan pantry staples as such.",
+  "Uncertain (second pass): Jidou liangfen and the Lijiang rib hot pot rest on a Wikipedia entry or a single guide plus one more mention; Naxi dishes are thinly covered in English.",
+  "Candidate (second pass): xidoufen 稀豆粉 (Wikipedia only), yak meat hot pot (Shangri-La, may belong to Tibetan), Dai hand pilaf (one), fried potato 炸洋芋 (one), smoked stinky tofu (one), Yunnan eight treasures rice (one), rice milk baba (one), Guandu baba (omitted as a baked or fried dough item, unclear), fish mint salad and nanpie (Wikipedia only), lime, tamarind and coconut for Dai cooking (one source each), Yunnan vinegars and sweet soy sauce (one)."
  ]
 }

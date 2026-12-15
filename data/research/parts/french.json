@@ -1,912 +1,1259 @@
 {
- "region": "europe",
- "cuisine": "french",
- "dishes": [
-  {
-   "id": "coq_au_vin",
-   "name": "Coq au vin",
-   "native": "Coq au vin",
-   "roman": null,
-   "tier": "core",
-   "category": "braise",
-   "rarity": "common",
-   "abroad": false,
-   "src": [
-    0,
-    1,
-    2,
-    3,
-    11
-   ]
-  },
-  {
-   "id": "boeuf_bourguignon",
-   "name": "Boeuf bourguignon",
-   "native": "Bœuf bourguignon",
-   "roman": null,
-   "tier": "core",
-   "category": "stew",
-   "rarity": "common",
-   "abroad": false,
-   "src": [
-    0,
-    1,
-    3
-   ]
-  },
-  {
-   "id": "french_onion_soup",
-   "name": "French onion soup",
-   "native": "Soupe à l'oignon",
-   "roman": null,
-   "tier": "core",
-   "category": "soup",
-   "rarity": "common",
-   "abroad": false,
-   "src": [
-    0,
-    1,
-    3
-   ]
-  },
-  {
-   "id": "ratatouille",
-   "name": "Ratatouille",
-   "native": "Ratatouille",
-   "roman": null,
-   "tier": "core",
-   "category": "stew",
-   "rarity": "common",
-   "abroad": false,
-   "src": [
-    0,
-    1,
-    2,
-    3
-   ]
-  },
-  {
-   "id": "crepe",
-   "name": "Crêpes",
-   "native": "Crêpes",
-   "roman": null,
-   "tier": "core",
-   "category": "street",
-   "rarity": "common",
-   "abroad": false,
-   "src": [
-    0,
-    2,
-    3,
-    7,
-    11
-   ]
-  },
-  {
-   "id": "cassoulet",
-   "name": "Cassoulet",
-   "native": "Cassoulet",
-   "roman": null,
-   "tier": "core",
-   "category": "stew",
-   "rarity": "common",
-   "abroad": false,
-   "src": [
-    0,
-    1,
-    2,
-    11
-   ]
-  },
-  {
-   "id": "bouillabaisse",
-   "name": "Bouillabaisse",
-   "native": "Bouillabaisse",
-   "roman": null,
-   "tier": "core",
-   "category": "soup",
-   "rarity": "common",
-   "abroad": false,
-   "src": [
-    0,
-    1,
-    3
-   ]
-  },
-  {
-   "id": "steak_frites",
-   "name": "Steak frites",
-   "native": "Steak-frites",
-   "roman": null,
-   "tier": "core",
-   "category": "grill",
-   "rarity": "common",
-   "abroad": false,
-   "src": [
-    0,
-    1,
-    2
-   ]
-  },
-  {
-   "id": "confit_de_canard",
-   "name": "Duck confit",
-   "native": "Confit de canard",
-   "roman": null,
-   "tier": "core",
-   "category": "braise",
-   "rarity": "common",
-   "abroad": false,
-   "src": [
-    0,
-    1,
-    11
-   ]
-  },
-  {
-   "id": "croque_monsieur",
-   "name": "Croque monsieur",
-   "native": "Croque-monsieur",
-   "roman": null,
-   "tier": "core",
-   "category": "snack",
-   "rarity": "common",
-   "abroad": false,
-   "src": [
-    0,
-    1,
-    2,
-    3,
-    11
-   ]
-  },
-  {
-   "id": "pot_au_feu",
-   "name": "Pot-au-feu",
-   "native": "Pot-au-feu",
-   "roman": null,
-   "tier": "core",
-   "category": "stew",
-   "rarity": "rare",
-   "abroad": false,
-   "src": [
-    0,
-    1,
-    2,
-    11
-   ]
-  },
-  {
-   "id": "steak_tartare",
-   "name": "Steak tartare",
-   "native": "Steak tartare",
-   "roman": null,
-   "tier": "core",
-   "category": "other",
-   "rarity": "common",
-   "abroad": false,
-   "src": [
-    0,
-    1,
-    2
-   ]
-  },
-  {
-   "id": "escargots",
-   "name": "Escargots de Bourgogne",
-   "native": "Escargots",
-   "roman": null,
-   "tier": "core",
-   "category": "other",
-   "rarity": "legendary",
-   "abroad": false,
-   "src": [
-    0,
-    1,
-    2,
-    11
-   ]
-  },
-  {
-   "id": "moules_marinieres",
-   "name": "Moules marinières",
-   "native": "Moules marinières",
-   "roman": null,
-   "tier": "core",
-   "category": "other",
-   "rarity": "common",
-   "abroad": false,
-   "src": [
-    0,
-    1,
-    7
-   ]
-  },
-  {
-   "id": "salade_nicoise",
-   "name": "Salade niçoise",
-   "native": "Salade niçoise",
-   "roman": null,
-   "tier": "core",
-   "category": "salad",
-   "rarity": "common",
-   "abroad": false,
-   "src": [
-    0,
-    1
-   ]
-  },
-  {
-   "id": "gratin_dauphinois",
-   "name": "Gratin dauphinois",
-   "native": "Gratin dauphinois",
-   "roman": null,
-   "tier": "core",
-   "category": "side",
-   "rarity": "common",
-   "abroad": false,
-   "src": [
-    0,
-    1,
-    11
-   ]
-  },
-  {
-   "id": "souffle",
-   "name": "Soufflé",
-   "native": "Soufflé",
-   "roman": null,
-   "tier": "core",
-   "category": "other",
-   "rarity": "common",
-   "abroad": false,
-   "src": [
-    0,
-    1,
-    3,
-    7
-   ]
-  },
-  {
-   "id": "blanquette_de_veau",
-   "name": "Blanquette de veau",
-   "native": "Blanquette de veau",
-   "roman": null,
-   "tier": "extended",
-   "category": "braise",
-   "rarity": "rare",
-   "abroad": false,
-   "src": [
-    0,
-    1
-   ]
-  },
-  {
-   "id": "tartiflette",
-   "name": "Tartiflette",
-   "native": "Tartiflette",
-   "roman": null,
-   "tier": "extended",
-   "category": "other",
-   "rarity": "rare",
-   "abroad": false,
-   "src": [
-    0,
-    1
-   ]
-  },
-  {
-   "id": "sole_meuniere",
-   "name": "Sole meunière",
-   "native": "Sole meunière",
-   "roman": null,
-   "tier": "extended",
-   "category": "fried",
-   "rarity": "rare",
-   "abroad": false,
-   "src": [
-    0,
-    1
-   ]
-  },
-  {
-   "id": "croque_madame",
-   "name": "Croque madame",
-   "native": "Croque-madame",
-   "roman": null,
-   "tier": "extended",
-   "category": "snack",
-   "rarity": "common",
-   "abroad": false,
-   "src": [
-    0,
-    1,
-    11
-   ]
-  },
-  {
-   "id": "omelette",
-   "name": "French omelette",
-   "native": "Omelette",
-   "roman": null,
-   "tier": "extended",
-   "category": "other",
-   "rarity": "common",
-   "abroad": false,
-   "src": [
-    0,
-    2,
-    11
-   ]
-  },
-  {
-   "id": "jambon_beurre",
-   "name": "Jambon-beurre",
-   "native": "Jambon-beurre",
-   "roman": null,
-   "tier": "extended",
-   "category": "snack",
-   "rarity": "common",
-   "abroad": false,
-   "src": [
-    0,
-    1,
-    3
-   ]
-  },
-  {
-   "id": "poulet_roti",
-   "name": "Roast chicken",
-   "native": "Poulet rôti",
-   "roman": null,
-   "tier": "extended",
-   "category": "grill",
-   "rarity": "common",
-   "abroad": false,
-   "src": [
-    0,
-    7
-   ]
-  },
-  {
-   "id": "magret_de_canard",
-   "name": "Duck breast (magret)",
-   "native": "Magret de canard",
-   "roman": null,
-   "tier": "extended",
-   "category": "grill",
-   "rarity": "rare",
-   "abroad": false,
-   "src": [
-    0,
-    7
-   ]
-  },
-  {
-   "id": "raclette",
-   "name": "Raclette",
-   "native": "Raclette",
-   "roman": null,
-   "tier": "extended",
-   "category": "other",
-   "rarity": "rare",
-   "abroad": false,
-   "src": [
-    0,
-    7
-   ]
-  },
-  {
-   "id": "aligot",
-   "name": "Aligot",
-   "native": "Aligot",
-   "roman": null,
-   "tier": "extended",
-   "category": "side",
-   "rarity": "rare",
-   "abroad": false,
-   "src": [
-    0,
-    7
-   ]
-  },
-  {
-   "id": "galette_complete",
-   "name": "Galette complète (buckwheat galette)",
-   "native": "Galette complète",
-   "roman": null,
-   "tier": "extended",
-   "category": "street",
-   "rarity": "rare",
-   "abroad": false,
-   "src": [
-    0,
-    11
-   ]
-  },
-  {
-   "id": "coquilles_saint_jacques",
-   "name": "Coquilles Saint-Jacques",
-   "native": "Coquilles Saint-Jacques",
-   "roman": null,
-   "tier": "extended",
-   "category": "other",
-   "rarity": "rare",
-   "abroad": false,
-   "src": [
-    0,
-    1
-   ]
-  },
-  {
-   "id": "lobster_bisque",
-   "name": "Lobster bisque",
-   "native": "Bisque de homard",
-   "roman": null,
-   "tier": "extended",
-   "category": "soup",
-   "rarity": "rare",
-   "abroad": false,
-   "src": [
-    0,
-    2
-   ]
-  },
-  {
-   "id": "rillettes",
-   "name": "Rillettes",
-   "native": "Rillettes",
-   "roman": null,
-   "tier": "extended",
-   "category": "snack",
-   "rarity": "rare",
-   "abroad": false,
-   "src": [
-    0,
-    1
-   ]
-  },
-  {
-   "id": "terrine",
-   "name": "Terrine",
-   "native": "Terrine",
-   "roman": null,
-   "tier": "extended",
-   "category": "snack",
-   "rarity": "rare",
-   "abroad": false,
-   "src": [
-    0,
-    1,
-    11
-   ]
-  },
-  {
-   "id": "tapenade",
-   "name": "Tapenade",
-   "native": "Tapenade",
-   "roman": null,
-   "tier": "extended",
-   "category": "side",
-   "rarity": "rare",
-   "abroad": false,
-   "src": [
-    0,
-    10
-   ]
-  },
-  {
-   "id": "creme_brulee",
-   "name": "Crème brûlée",
-   "native": "Crème brûlée",
-   "roman": null,
-   "tier": "extended",
-   "category": "dessert",
-   "rarity": "common",
-   "abroad": false,
-   "src": [
-    2,
-    7
-   ]
-  },
-  {
-   "id": "cuisses_de_grenouille",
-   "name": "Frog legs (cuisses de grenouille)",
-   "native": "Cuisses de grenouille",
-   "roman": null,
-   "tier": "extended",
-   "category": "fried",
-   "rarity": "legendary",
-   "abroad": false,
-   "src": [
-    0,
-    1,
-    2
-   ]
-  },
-  {
-   "id": "foie_gras",
-   "name": "Foie gras",
-   "native": "Foie gras",
-   "roman": null,
-   "tier": "extended",
-   "category": "other",
-   "rarity": "legendary",
-   "abroad": false,
-   "src": [
-    0,
-    11
-   ]
-  },
-  {
-   "id": "choucroute_garnie",
-   "name": "Choucroute garnie",
-   "native": "Choucroute garnie",
-   "roman": null,
-   "tier": "extended",
-   "category": "braise",
-   "rarity": "legendary",
-   "abroad": false,
-   "src": [
-    0,
-    11
-   ]
-  },
-  {
-   "id": "fondue_savoyarde",
-   "name": "Cheese fondue (fondue savoyarde)",
-   "native": "Fondue savoyarde",
-   "roman": null,
-   "tier": "extended",
-   "category": "other",
-   "rarity": "legendary",
-   "abroad": false,
-   "src": [
-    0,
-    2
-   ]
-  }
- ],
- "pantry": [
-  {
-   "id": "butter",
-   "name": "Butter",
-   "native": "Beurre",
-   "type": "fat",
-   "src": [
-    4,
-    5,
-    9
-   ]
-  },
-  {
-   "id": "shallot",
-   "name": "Shallot",
-   "native": "Échalote",
-   "type": "aromatic",
-   "src": [
-    6,
-    9,
-    10
-   ]
-  },
-  {
-   "id": "dijon_mustard",
-   "name": "Dijon mustard",
-   "native": "Moutarde de Dijon",
-   "type": "sauce",
-   "src": [
-    3,
-    4,
-    6,
-    8,
-    10
-   ]
-  },
-  {
-   "id": "creme_fraiche",
-   "name": "Crème fraîche",
-   "native": "Crème fraîche",
-   "type": "dairy",
-   "src": [
-    3,
-    4,
-    5,
-    10
-   ]
-  },
-  {
-   "id": "herbes_de_provence",
-   "name": "Herbes de Provence",
-   "native": "Herbes de Provence",
-   "type": "herb",
-   "src": [
-    3,
-    9,
-    10,
-    11
-   ]
-  },
-  {
-   "id": "thyme",
-   "name": "Thyme",
-   "native": "Thym",
-   "type": "herb",
-   "src": [
-    3,
-    5,
-    9,
-    10,
-    11
-   ]
-  },
-  {
-   "id": "parsley",
-   "name": "Parsley",
-   "native": "Persil",
-   "type": "herb",
-   "src": [
-    5,
-    9
-   ]
-  },
-  {
-   "id": "bay_leaf",
-   "name": "Bay leaf",
-   "native": "Laurier",
-   "type": "herb",
-   "src": [
-    3,
-    5,
-    9,
-    10,
-    11
-   ]
-  },
-  {
-   "id": "tarragon",
-   "name": "Tarragon",
-   "native": "Estragon",
-   "type": "herb",
-   "src": [
-    3,
-    9,
-    11
-   ]
-  },
-  {
-   "id": "bouquet_garni",
-   "name": "Bouquet garni",
-   "native": "Bouquet garni",
-   "type": "herb",
-   "src": [
-    9,
-    10
-   ]
-  },
-  {
-   "id": "fleur_de_sel",
-   "name": "Fleur de sel",
-   "native": "Fleur de sel",
-   "type": "other",
-   "src": [
-    4,
-    5,
-    8,
-    10
-   ]
-  },
-  {
-   "id": "red_wine",
-   "name": "Red wine",
-   "native": "Vin rouge",
-   "type": "sauce",
-   "src": [
-    3,
-    5,
-    8,
-    9
-   ]
-  },
-  {
-   "id": "white_wine",
-   "name": "White wine",
-   "native": "Vin blanc",
-   "type": "sauce",
-   "src": [
-    3,
-    5,
-    8,
-    9
-   ]
-  },
-  {
-   "id": "wine_vinegar",
-   "name": "Wine vinegar",
-   "native": "Vinaigre de vin",
-   "type": "sauce",
-   "src": [
-    4,
-    5,
-    10
-   ]
-  },
-  {
-   "id": "cognac",
-   "name": "Cognac",
-   "native": "Cognac",
-   "type": "sauce",
-   "src": [
-    3,
-    5,
-    8,
-    9
-   ]
-  },
-  {
-   "id": "verjus",
-   "name": "Verjus",
-   "native": "Verjus",
-   "type": "sauce",
-   "src": [
-    3,
-    9,
-    11
-   ]
-  },
-  {
-   "id": "chicken_stock",
-   "name": "Chicken stock",
-   "native": "Fond de volaille",
-   "type": "stock",
-   "src": [
-    3,
-    5,
-    10
-   ]
-  },
-  {
-   "id": "olive_oil",
-   "name": "Olive oil",
-   "native": "Huile d'olive",
-   "type": "fat",
-   "src": [
-    4,
-    5,
-    10
-   ]
-  },
-  {
-   "id": "nutmeg",
-   "name": "Nutmeg",
-   "native": "Noix de muscade",
-   "type": "spice",
-   "src": [
-    3,
-    5,
-    11
-   ]
-  },
-  {
-   "id": "saffron",
-   "name": "Saffron",
-   "native": "Safran",
-   "type": "spice",
-   "src": [
-    3,
-    11
-   ]
-  },
-  {
-   "id": "capers",
-   "name": "Capers",
-   "native": "Câpres",
-   "type": "pickle",
-   "src": [
-    9,
-    10
-   ]
-  },
-  {
-   "id": "anchovy",
-   "name": "Anchovies",
-   "native": "Anchois",
-   "type": "other",
-   "src": [
-    10,
-    11
-   ]
-  },
-  {
-   "id": "truffle",
-   "name": "Truffle",
-   "native": "Truffe",
-   "type": "other",
-   "src": [
-    6,
-    9
-   ]
-  },
-  {
-   "id": "gruyere",
-   "name": "Gruyère / Comté",
-   "native": "Gruyère / Comté",
-   "type": "cheese",
-   "src": [
-    3,
-    4,
-    5,
-    10
-   ]
-  },
-  {
-   "id": "roquefort",
-   "name": "Roquefort",
-   "native": "Roquefort",
-   "type": "cheese",
-   "src": [
-    3,
-    10,
-    11
-   ]
-  },
-  {
-   "id": "goat_cheese",
-   "name": "Goat cheese",
-   "native": "Fromage de chèvre",
-   "type": "cheese",
-   "src": [
-    3,
-    5,
-    10
-   ]
-  },
-  {
-   "id": "lardon",
-   "name": "Lardons",
-   "native": "Lardons",
-   "type": "cured_meat",
-   "src": [
-    5,
-    9
-   ]
-  },
-  {
-   "id": "saucisson_sec",
-   "name": "Saucisson sec",
-   "native": "Saucisson sec",
-   "type": "cured_meat",
-   "src": [
-    8,
-    10
-   ]
-  }
- ],
- "sources": [
-  "https://www.chefspencil.com/french-food-50-popular-french-dishes/",
-  "https://www.tastingtable.com/761628/french-dishes-you-need-to-try-at-least-once",
-  "https://www.familysearch.org/en/blog/31-french-foods-and-recipes",
-  "https://www.themanual.com/food-and-drink/french-cuisine-guide",
-  "https://www.tastingtable.com/693994/french-pantry-staples",
-  "https://snippetsofparis.com/french-pantry/",
-  "https://www.sbs.com.au/food/article/key-ingredients-french/vao4x0nlc",
-  "https://www.tasteatlas.com/100-most-popular-dishes-in-france",
-  "https://www.tastefrance.com/magazine/french-pantry/french-pantry-basics-you-should-always-have-home",
-  "https://tastingtable.com/1350378/essential-ingredients-french-cooking",
-  "https://www.agfg.com.au/article/the-french-pantry-essentials-for-everyday-cooking",
-  "https://en.wikipedia.org/wiki/French_cuisine"
- ],
- "matches": {},
- "notes": [
-  "Scope: no Belgian or Swiss Romand dishes added; moules-frites was only named in passing by one list (plus Wikipedia), so it is a candidate, as are carbonnade flamande, waterzooi and Belgian waffles (waffles are baked).",
-  "Uncertain: crème brûlée is a baked custard finished with a torch; kept as a pudding but a reviewer may count it as baking. Sources are familysearch and TasteAtlas.",
-  "Uncertain: quiche lorraine, tarte flambée, pissaladière, gougères, pâté en croûte, croissant, baguette, éclair, macaron and mille-feuille were dropped from the earlier pass as baked goods.",
-  "Uncertain: kir was dropped as a drink. Champagne and cider are not listed.",
-  "Uncertain: escargots, frog legs, foie gras and fondue savoyarde are marked legendary as deep cuts for a home cook; none is truly infeasible. Choucroute garnie is French Alsatian and also sits in German cuisine.",
-  "Candidate: fondue bourguignonne, gigot d'agneau, hachis parmentier, piperade, poulet basquaise, daube, navarin d'agneau, pan bagnat, quenelles, andouillette, boudin noir, truffade, tomates farcies, mouclade, soupe de poissons, salade de chèvre chaud, poulet chasseur, brandade, bourride, moules-frites, steak au poivre, îles flottantes and mousse au chocolat each had only one opened source that names them.",
-  "Candidate: sauces (béchamel, hollandaise, béarnaise, beurre blanc) were not added as dishes; rosemary, basil, chives, vanilla, duck fat, jambon de Bayonne, cornichons and sherry vinegar each had one opened pantry source.",
-  "Uncertain: butter, olive oil and chicken stock are kept as flavor fats and stock; dairy-free pantry judged by the flavor-only rule, so cream, flour, mushrooms and lentils were left out.",
-  "Id: dishes reuse ids from the earlier pass (croque_monsieur, souffle, escargots, fondue_savoyarde). Pantry reuses ids already in the earlier pass and existing_ingredients.json (olive_oil, butter, shallot, white_wine, thyme, chicken_stock); the earlier pass has dairy-type butter and creme_fraiche, here typed fat and dairy.",
-  "Scope: tapenade and rillettes are condiment-style spreads, kept as side and snack."
- ]
+  "region": "europe",
+  "cuisine": "french",
+  "dishes": [
+    {
+      "id": "coq_au_vin",
+      "name": "Coq au vin",
+      "native": "Coq au vin",
+      "roman": null,
+      "tier": "core",
+      "category": "braise",
+      "rarity": "common",
+      "abroad": false,
+      "src": [
+        0,
+        1,
+        2,
+        3,
+        11
+      ]
+    },
+    {
+      "id": "boeuf_bourguignon",
+      "name": "Boeuf bourguignon",
+      "native": "Bœuf bourguignon",
+      "roman": null,
+      "tier": "core",
+      "category": "stew",
+      "rarity": "common",
+      "abroad": false,
+      "src": [
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "id": "french_onion_soup",
+      "name": "French onion soup",
+      "native": "Soupe à l'oignon",
+      "roman": null,
+      "tier": "core",
+      "category": "soup",
+      "rarity": "common",
+      "abroad": false,
+      "src": [
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "id": "ratatouille",
+      "name": "Ratatouille",
+      "native": "Ratatouille",
+      "roman": null,
+      "tier": "core",
+      "category": "stew",
+      "rarity": "common",
+      "abroad": false,
+      "src": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "crepe",
+      "name": "Crêpes",
+      "native": "Crêpes",
+      "roman": null,
+      "tier": "core",
+      "category": "street",
+      "rarity": "common",
+      "abroad": false,
+      "src": [
+        0,
+        2,
+        3,
+        7,
+        11
+      ]
+    },
+    {
+      "id": "cassoulet",
+      "name": "Cassoulet",
+      "native": "Cassoulet",
+      "roman": null,
+      "tier": "core",
+      "category": "stew",
+      "rarity": "common",
+      "abroad": false,
+      "src": [
+        0,
+        1,
+        2,
+        11
+      ]
+    },
+    {
+      "id": "bouillabaisse",
+      "name": "Bouillabaisse",
+      "native": "Bouillabaisse",
+      "roman": null,
+      "tier": "core",
+      "category": "soup",
+      "rarity": "common",
+      "abroad": false,
+      "src": [
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "id": "steak_frites",
+      "name": "Steak frites",
+      "native": "Steak-frites",
+      "roman": null,
+      "tier": "core",
+      "category": "grill",
+      "rarity": "common",
+      "abroad": false,
+      "src": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "confit_de_canard",
+      "name": "Duck confit",
+      "native": "Confit de canard",
+      "roman": null,
+      "tier": "core",
+      "category": "braise",
+      "rarity": "common",
+      "abroad": false,
+      "src": [
+        0,
+        1,
+        11
+      ]
+    },
+    {
+      "id": "croque_monsieur",
+      "name": "Croque monsieur",
+      "native": "Croque-monsieur",
+      "roman": null,
+      "tier": "core",
+      "category": "snack",
+      "rarity": "common",
+      "abroad": false,
+      "src": [
+        0,
+        1,
+        2,
+        3,
+        11
+      ]
+    },
+    {
+      "id": "pot_au_feu",
+      "name": "Pot-au-feu",
+      "native": "Pot-au-feu",
+      "roman": null,
+      "tier": "core",
+      "category": "stew",
+      "rarity": "rare",
+      "abroad": false,
+      "src": [
+        0,
+        1,
+        2,
+        11
+      ]
+    },
+    {
+      "id": "steak_tartare",
+      "name": "Steak tartare",
+      "native": "Steak tartare",
+      "roman": null,
+      "tier": "core",
+      "category": "other",
+      "rarity": "common",
+      "abroad": false,
+      "src": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "escargots",
+      "name": "Escargots de Bourgogne",
+      "native": "Escargots",
+      "roman": null,
+      "tier": "core",
+      "category": "other",
+      "rarity": "legendary",
+      "abroad": false,
+      "src": [
+        0,
+        1,
+        2,
+        11
+      ]
+    },
+    {
+      "id": "moules_marinieres",
+      "name": "Moules marinières",
+      "native": "Moules marinières",
+      "roman": null,
+      "tier": "core",
+      "category": "other",
+      "rarity": "common",
+      "abroad": false,
+      "src": [
+        0,
+        1,
+        7
+      ]
+    },
+    {
+      "id": "salade_nicoise",
+      "name": "Salade niçoise",
+      "native": "Salade niçoise",
+      "roman": null,
+      "tier": "core",
+      "category": "salad",
+      "rarity": "common",
+      "abroad": false,
+      "src": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "gratin_dauphinois",
+      "name": "Gratin dauphinois",
+      "native": "Gratin dauphinois",
+      "roman": null,
+      "tier": "core",
+      "category": "side",
+      "rarity": "common",
+      "abroad": false,
+      "src": [
+        0,
+        1,
+        11
+      ]
+    },
+    {
+      "id": "souffle",
+      "name": "Soufflé",
+      "native": "Soufflé",
+      "roman": null,
+      "tier": "core",
+      "category": "other",
+      "rarity": "common",
+      "abroad": false,
+      "src": [
+        0,
+        1,
+        3,
+        7
+      ]
+    },
+    {
+      "id": "blanquette_de_veau",
+      "name": "Blanquette de veau",
+      "native": "Blanquette de veau",
+      "roman": null,
+      "tier": "extended",
+      "category": "braise",
+      "rarity": "rare",
+      "abroad": false,
+      "src": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "tartiflette",
+      "name": "Tartiflette",
+      "native": "Tartiflette",
+      "roman": null,
+      "tier": "extended",
+      "category": "other",
+      "rarity": "rare",
+      "abroad": false,
+      "src": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "sole_meuniere",
+      "name": "Sole meunière",
+      "native": "Sole meunière",
+      "roman": null,
+      "tier": "extended",
+      "category": "fried",
+      "rarity": "rare",
+      "abroad": false,
+      "src": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "croque_madame",
+      "name": "Croque madame",
+      "native": "Croque-madame",
+      "roman": null,
+      "tier": "extended",
+      "category": "snack",
+      "rarity": "common",
+      "abroad": false,
+      "src": [
+        0,
+        1,
+        11
+      ]
+    },
+    {
+      "id": "omelette",
+      "name": "French omelette",
+      "native": "Omelette",
+      "roman": null,
+      "tier": "extended",
+      "category": "other",
+      "rarity": "common",
+      "abroad": false,
+      "src": [
+        0,
+        2,
+        11
+      ]
+    },
+    {
+      "id": "jambon_beurre",
+      "name": "Jambon-beurre",
+      "native": "Jambon-beurre",
+      "roman": null,
+      "tier": "extended",
+      "category": "snack",
+      "rarity": "common",
+      "abroad": false,
+      "src": [
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "id": "poulet_roti",
+      "name": "Roast chicken",
+      "native": "Poulet rôti",
+      "roman": null,
+      "tier": "extended",
+      "category": "grill",
+      "rarity": "common",
+      "abroad": false,
+      "src": [
+        0,
+        7
+      ]
+    },
+    {
+      "id": "magret_de_canard",
+      "name": "Duck breast (magret)",
+      "native": "Magret de canard",
+      "roman": null,
+      "tier": "extended",
+      "category": "grill",
+      "rarity": "rare",
+      "abroad": false,
+      "src": [
+        0,
+        7
+      ]
+    },
+    {
+      "id": "raclette",
+      "name": "Raclette",
+      "native": "Raclette",
+      "roman": null,
+      "tier": "extended",
+      "category": "other",
+      "rarity": "rare",
+      "abroad": false,
+      "src": [
+        0,
+        7
+      ]
+    },
+    {
+      "id": "aligot",
+      "name": "Aligot",
+      "native": "Aligot",
+      "roman": null,
+      "tier": "extended",
+      "category": "side",
+      "rarity": "rare",
+      "abroad": false,
+      "src": [
+        0,
+        7
+      ]
+    },
+    {
+      "id": "galette_complete",
+      "name": "Galette complète (buckwheat galette)",
+      "native": "Galette complète",
+      "roman": null,
+      "tier": "extended",
+      "category": "street",
+      "rarity": "rare",
+      "abroad": false,
+      "src": [
+        0,
+        11
+      ]
+    },
+    {
+      "id": "coquilles_saint_jacques",
+      "name": "Coquilles Saint-Jacques",
+      "native": "Coquilles Saint-Jacques",
+      "roman": null,
+      "tier": "extended",
+      "category": "other",
+      "rarity": "rare",
+      "abroad": false,
+      "src": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "lobster_bisque",
+      "name": "Lobster bisque",
+      "native": "Bisque de homard",
+      "roman": null,
+      "tier": "extended",
+      "category": "soup",
+      "rarity": "rare",
+      "abroad": false,
+      "src": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": "rillettes",
+      "name": "Rillettes",
+      "native": "Rillettes",
+      "roman": null,
+      "tier": "extended",
+      "category": "snack",
+      "rarity": "rare",
+      "abroad": false,
+      "src": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "terrine",
+      "name": "Terrine",
+      "native": "Terrine",
+      "roman": null,
+      "tier": "extended",
+      "category": "snack",
+      "rarity": "rare",
+      "abroad": false,
+      "src": [
+        0,
+        1,
+        11
+      ]
+    },
+    {
+      "id": "tapenade",
+      "name": "Tapenade",
+      "native": "Tapenade",
+      "roman": null,
+      "tier": "extended",
+      "category": "side",
+      "rarity": "rare",
+      "abroad": false,
+      "src": [
+        0,
+        10
+      ]
+    },
+    {
+      "id": "creme_brulee",
+      "name": "Crème brûlée",
+      "native": "Crème brûlée",
+      "roman": null,
+      "tier": "extended",
+      "category": "dessert",
+      "rarity": "common",
+      "abroad": false,
+      "src": [
+        2,
+        7
+      ]
+    },
+    {
+      "id": "cuisses_de_grenouille",
+      "name": "Frog legs (cuisses de grenouille)",
+      "native": "Cuisses de grenouille",
+      "roman": null,
+      "tier": "extended",
+      "category": "fried",
+      "rarity": "legendary",
+      "abroad": false,
+      "src": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "foie_gras",
+      "name": "Foie gras",
+      "native": "Foie gras",
+      "roman": null,
+      "tier": "extended",
+      "category": "other",
+      "rarity": "legendary",
+      "abroad": false,
+      "src": [
+        0,
+        11
+      ]
+    },
+    {
+      "id": "choucroute_garnie",
+      "name": "Choucroute garnie",
+      "native": "Choucroute garnie",
+      "roman": null,
+      "tier": "extended",
+      "category": "braise",
+      "rarity": "legendary",
+      "abroad": false,
+      "src": [
+        0,
+        11
+      ]
+    },
+    {
+      "id": "fondue_savoyarde",
+      "name": "Cheese fondue (fondue savoyarde)",
+      "native": "Fondue savoyarde",
+      "roman": null,
+      "tier": "extended",
+      "category": "other",
+      "rarity": "legendary",
+      "abroad": false,
+      "src": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": "moules_frites",
+      "name": "Moules-frites",
+      "native": "Moules-frites",
+      "roman": null,
+      "tier": "core",
+      "category": "other",
+      "rarity": "common",
+      "abroad": false,
+      "src": [
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "id": "poulet_basquaise",
+      "name": "Poulet basquaise",
+      "native": "Poulet basquaise",
+      "roman": null,
+      "tier": "extended",
+      "category": "braise",
+      "rarity": "common",
+      "abroad": false,
+      "src": [
+        12,
+        17,
+        25
+      ]
+    },
+    {
+      "id": "piperade",
+      "name": "Piperade",
+      "native": "Piperade",
+      "roman": null,
+      "tier": "extended",
+      "category": "stew",
+      "rarity": "rare",
+      "abroad": false,
+      "src": [
+        12,
+        18,
+        20
+      ]
+    },
+    {
+      "id": "pan_bagnat",
+      "name": "Pan bagnat",
+      "native": "Pan bagnat",
+      "roman": null,
+      "tier": "extended",
+      "category": "snack",
+      "rarity": "rare",
+      "abroad": false,
+      "src": [
+        12,
+        16,
+        20
+      ]
+    },
+    {
+      "id": "quenelles",
+      "name": "Quenelles (quenelles de brochet)",
+      "native": "Quenelles",
+      "roman": null,
+      "tier": "extended",
+      "category": "dumpling",
+      "rarity": "rare",
+      "abroad": false,
+      "src": [
+        13,
+        16,
+        22
+      ]
+    },
+    {
+      "id": "andouillette",
+      "name": "Andouillette",
+      "native": "Andouillette",
+      "roman": null,
+      "tier": "extended",
+      "category": "grill",
+      "rarity": "legendary",
+      "abroad": false,
+      "src": [
+        15,
+        17
+      ]
+    },
+    {
+      "id": "brandade_de_morue",
+      "name": "Brandade de morue",
+      "native": "Brandade de morue",
+      "roman": null,
+      "tier": "extended",
+      "category": "other",
+      "rarity": "rare",
+      "abroad": false,
+      "src": [
+        17,
+        18
+      ]
+    },
+    {
+      "id": "soupe_au_pistou",
+      "name": "Soupe au pistou",
+      "native": "Soupe au pistou",
+      "roman": null,
+      "tier": "extended",
+      "category": "soup",
+      "rarity": "rare",
+      "abroad": false,
+      "src": [
+        16,
+        17,
+        20
+      ]
+    },
+    {
+      "id": "baeckeoffe",
+      "name": "Baeckeoffe",
+      "native": "Baeckeoffe",
+      "roman": null,
+      "tier": "extended",
+      "category": "stew",
+      "rarity": "legendary",
+      "abroad": false,
+      "src": [
+        13,
+        16,
+        17
+      ]
+    },
+    {
+      "id": "jambon_persille",
+      "name": "Jambon persillé",
+      "native": "Jambon persillé",
+      "roman": null,
+      "tier": "extended",
+      "category": "snack",
+      "rarity": "legendary",
+      "abroad": false,
+      "src": [
+        16,
+        20
+      ]
+    },
+    {
+      "id": "carbonnade_flamande",
+      "name": "Carbonnade flamande",
+      "native": "Carbonnade flamande",
+      "roman": null,
+      "tier": "extended",
+      "category": "stew",
+      "rarity": "rare",
+      "abroad": false,
+      "src": [
+        15,
+        16,
+        18
+      ]
+    },
+    {
+      "id": "lapin_a_la_moutarde",
+      "name": "Lapin à la moutarde",
+      "native": "Lapin à la moutarde",
+      "roman": null,
+      "tier": "extended",
+      "category": "braise",
+      "rarity": "rare",
+      "abroad": false,
+      "src": [
+        20,
+        21
+      ]
+    },
+    {
+      "id": "hachis_parmentier",
+      "name": "Hachis parmentier",
+      "native": "Hachis parmentier",
+      "roman": null,
+      "tier": "core",
+      "category": "other",
+      "rarity": "common",
+      "abroad": false,
+      "src": [
+        25,
+        29,
+        30
+      ]
+    },
+    {
+      "id": "mousse_au_chocolat",
+      "name": "Mousse au chocolat",
+      "native": "Mousse au chocolat",
+      "roman": null,
+      "tier": "core",
+      "category": "dessert",
+      "rarity": "common",
+      "abroad": false,
+      "src": [
+        20,
+        22,
+        23
+      ]
+    },
+    {
+      "id": "steak_au_poivre",
+      "name": "Steak au poivre",
+      "native": "Steak au poivre",
+      "roman": null,
+      "tier": "core",
+      "category": "grill",
+      "rarity": "common",
+      "abroad": false,
+      "src": [
+        21,
+        31
+      ]
+    },
+    {
+      "id": "poulet_chasseur",
+      "name": "Poulet chasseur",
+      "native": "Poulet chasseur",
+      "roman": null,
+      "tier": "extended",
+      "category": "braise",
+      "rarity": "common",
+      "abroad": false,
+      "src": [
+        25,
+        32
+      ]
+    },
+    {
+      "id": "salade_lyonnaise",
+      "name": "Salade lyonnaise",
+      "native": "Salade lyonnaise",
+      "roman": null,
+      "tier": "extended",
+      "category": "salad",
+      "rarity": "common",
+      "abroad": false,
+      "src": [
+        12,
+        25,
+        27,
+        29
+      ]
+    },
+    {
+      "id": "vichyssoise",
+      "name": "Vichyssoise",
+      "native": "Vichyssoise",
+      "roman": null,
+      "tier": "extended",
+      "category": "soup",
+      "rarity": "rare",
+      "abroad": false,
+      "src": [
+        25,
+        27
+      ]
+    },
+    {
+      "id": "crepes_suzette",
+      "name": "Crêpes Suzette",
+      "native": "Crêpes Suzette",
+      "roman": null,
+      "tier": "extended",
+      "category": "dessert",
+      "rarity": "rare",
+      "abroad": false,
+      "src": [
+        24,
+        25,
+        29
+      ]
+    },
+    {
+      "id": "riz_au_lait",
+      "name": "Riz au lait",
+      "native": "Riz au lait",
+      "roman": null,
+      "tier": "extended",
+      "category": "dessert",
+      "rarity": "common",
+      "abroad": false,
+      "src": [
+        28,
+        29
+      ]
+    },
+    {
+      "id": "lobster_thermidor",
+      "name": "Lobster thermidor",
+      "native": "Homard thermidor",
+      "roman": null,
+      "tier": "extended",
+      "category": "other",
+      "rarity": "legendary",
+      "abroad": false,
+      "src": [
+        25,
+        29
+      ]
+    },
+    {
+      "id": "veal_marengo",
+      "name": "Veal marengo (poulet marengo)",
+      "native": "Veau marengo",
+      "roman": null,
+      "tier": "extended",
+      "category": "stew",
+      "rarity": "rare",
+      "abroad": false,
+      "src": [
+        29,
+        32
+      ]
+    }
+  ],
+  "pantry": [
+    {
+      "id": "butter",
+      "name": "Butter",
+      "native": "Beurre",
+      "type": "fat",
+      "src": [
+        4,
+        5,
+        9
+      ]
+    },
+    {
+      "id": "shallot",
+      "name": "Shallot",
+      "native": "Échalote",
+      "type": "aromatic",
+      "src": [
+        6,
+        9,
+        10
+      ]
+    },
+    {
+      "id": "dijon_mustard",
+      "name": "Dijon mustard",
+      "native": "Moutarde de Dijon",
+      "type": "sauce",
+      "src": [
+        3,
+        4,
+        6,
+        8,
+        10
+      ]
+    },
+    {
+      "id": "creme_fraiche",
+      "name": "Crème fraîche",
+      "native": "Crème fraîche",
+      "type": "dairy",
+      "src": [
+        3,
+        4,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "herbes_de_provence",
+      "name": "Herbes de Provence",
+      "native": "Herbes de Provence",
+      "type": "herb",
+      "src": [
+        3,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "id": "thyme",
+      "name": "Thyme",
+      "native": "Thym",
+      "type": "herb",
+      "src": [
+        3,
+        5,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "id": "parsley",
+      "name": "Parsley",
+      "native": "Persil",
+      "type": "herb",
+      "src": [
+        5,
+        9
+      ]
+    },
+    {
+      "id": "bay_leaf",
+      "name": "Bay leaf",
+      "native": "Laurier",
+      "type": "herb",
+      "src": [
+        3,
+        5,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "id": "tarragon",
+      "name": "Tarragon",
+      "native": "Estragon",
+      "type": "herb",
+      "src": [
+        3,
+        9,
+        11
+      ]
+    },
+    {
+      "id": "bouquet_garni",
+      "name": "Bouquet garni",
+      "native": "Bouquet garni",
+      "type": "herb",
+      "src": [
+        9,
+        10
+      ]
+    },
+    {
+      "id": "fleur_de_sel",
+      "name": "Fleur de sel",
+      "native": "Fleur de sel",
+      "type": "other",
+      "src": [
+        4,
+        5,
+        8,
+        10
+      ]
+    },
+    {
+      "id": "red_wine",
+      "name": "Red wine",
+      "native": "Vin rouge",
+      "type": "sauce",
+      "src": [
+        3,
+        5,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "white_wine",
+      "name": "White wine",
+      "native": "Vin blanc",
+      "type": "sauce",
+      "src": [
+        3,
+        5,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "wine_vinegar",
+      "name": "Wine vinegar",
+      "native": "Vinaigre de vin",
+      "type": "sauce",
+      "src": [
+        4,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "cognac",
+      "name": "Cognac",
+      "native": "Cognac",
+      "type": "sauce",
+      "src": [
+        3,
+        5,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "verjus",
+      "name": "Verjus",
+      "native": "Verjus",
+      "type": "sauce",
+      "src": [
+        3,
+        9,
+        11
+      ]
+    },
+    {
+      "id": "chicken_stock",
+      "name": "Chicken stock",
+      "native": "Fond de volaille",
+      "type": "stock",
+      "src": [
+        3,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "olive_oil",
+      "name": "Olive oil",
+      "native": "Huile d'olive",
+      "type": "fat",
+      "src": [
+        4,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "nutmeg",
+      "name": "Nutmeg",
+      "native": "Noix de muscade",
+      "type": "spice",
+      "src": [
+        3,
+        5,
+        11
+      ]
+    },
+    {
+      "id": "saffron",
+      "name": "Saffron",
+      "native": "Safran",
+      "type": "spice",
+      "src": [
+        3,
+        11
+      ]
+    },
+    {
+      "id": "capers",
+      "name": "Capers",
+      "native": "Câpres",
+      "type": "pickle",
+      "src": [
+        9,
+        10
+      ]
+    },
+    {
+      "id": "anchovy",
+      "name": "Anchovies",
+      "native": "Anchois",
+      "type": "other",
+      "src": [
+        10,
+        11
+      ]
+    },
+    {
+      "id": "truffle",
+      "name": "Truffle",
+      "native": "Truffe",
+      "type": "other",
+      "src": [
+        6,
+        9
+      ]
+    },
+    {
+      "id": "gruyere",
+      "name": "Gruyère / Comté",
+      "native": "Gruyère / Comté",
+      "type": "cheese",
+      "src": [
+        3,
+        4,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "roquefort",
+      "name": "Roquefort",
+      "native": "Roquefort",
+      "type": "cheese",
+      "src": [
+        3,
+        10,
+        11
+      ]
+    },
+    {
+      "id": "goat_cheese",
+      "name": "Goat cheese",
+      "native": "Fromage de chèvre",
+      "type": "cheese",
+      "src": [
+        3,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "lardon",
+      "name": "Lardons",
+      "native": "Lardons",
+      "type": "cured_meat",
+      "src": [
+        5,
+        9
+      ]
+    },
+    {
+      "id": "saucisson_sec",
+      "name": "Saucisson sec",
+      "native": "Saucisson sec",
+      "type": "cured_meat",
+      "src": [
+        8,
+        10
+      ]
+    }
+  ],
+  "sources": [
+    "https://www.chefspencil.com/french-food-50-popular-french-dishes/",
+    "https://www.tastingtable.com/761628/french-dishes-you-need-to-try-at-least-once",
+    "https://www.familysearch.org/en/blog/31-french-foods-and-recipes",
+    "https://www.themanual.com/food-and-drink/french-cuisine-guide",
+    "https://www.tastingtable.com/693994/french-pantry-staples",
+    "https://snippetsofparis.com/french-pantry/",
+    "https://www.sbs.com.au/food/article/key-ingredients-french/vao4x0nlc",
+    "https://www.tasteatlas.com/100-most-popular-dishes-in-france",
+    "https://www.tastefrance.com/magazine/french-pantry/french-pantry-basics-you-should-always-have-home",
+    "https://tastingtable.com/1350378/essential-ingredients-french-cooking",
+    "https://www.agfg.com.au/article/the-french-pantry-essentials-for-everyday-cooking",
+    "https://en.wikipedia.org/wiki/French_cuisine",
+    "https://saltandwind.com/famous-foods-in-france/",
+    "https://www.thelocal.fr/20231213/the-one-food-you-need-to-try-from-every-part-of-france",
+    "https://matadornetwork.com/read/iconic-dishes-every-french-region/",
+    "https://www.easyjet.com/en/traveller/france/best-regional-dishes-france",
+    "https://easyfrancenow.com/blog/french-food",
+    "https://www.greatvaluevacations.com/travel-inspiration/regional-dishes-of-france",
+    "https://www.trafalgar.com/real-word/regional-french-cuisine/",
+    "https://www.tastefrance.com/recipes/french-classics?page=3",
+    "https://www.food.com/ideas/french-food-at-home-7129",
+    "https://www.greatbritishchefs.com/features/french-bistro-recipes-at-home",
+    "https://www.connexionfrance.com/magazine/alain-ducasse-and-bistro-classics/465791",
+    "https://www.recipetineats.com/category/french-recipes/",
+    "https://www.gourmettraveller.com.au/recipe-collections/french-cuisine-recipes/",
+    "https://www.yahoo.com/lifestyle/22-traditional-french-recipes-150222379.html",
+    "https://www.aol.com/24-essential-french-dishes-coq-122700747.html",
+    "https://www.lcbo.com/content/lcbo/en/food-and-drink/french-bistro-style-classics.html",
+    "https://tastefrance.com/fr/node/2723",
+    "https://cooking-ez.com/liste-tradition.php",
+    "https://pardonyourfrench.com/category/recipes/page/11",
+    "https://www.aol.com/23-restaurant-worthy-french-recipes-170300906.html",
+    "https://www.bbcgoodfood.com/recipes/collection/french-recipes"
+  ],
+  "matches": {},
+  "notes": [
+    "Scope: no Belgian or Swiss Romand dishes added; moules-frites was only named in passing by one list (plus Wikipedia), so it is a candidate, as are carbonnade flamande, waterzooi and Belgian waffles (waffles are baked).",
+    "Uncertain: crème brûlée is a baked custard finished with a torch; kept as a pudding but a reviewer may count it as baking. Sources are familysearch and TasteAtlas.",
+    "Uncertain: quiche lorraine, tarte flambée, pissaladière, gougères, pâté en croûte, croissant, baguette, éclair, macaron and mille-feuille were dropped from the earlier pass as baked goods.",
+    "Uncertain: kir was dropped as a drink. Champagne and cider are not listed.",
+    "Uncertain: escargots, frog legs, foie gras and fondue savoyarde are marked legendary as deep cuts for a home cook; none is truly infeasible. Choucroute garnie is French Alsatian and also sits in German cuisine.",
+    "Candidate: sauces (béchamel, hollandaise, béarnaise, beurre blanc) were not added as dishes; rosemary, basil, chives, vanilla, duck fat, jambon de Bayonne, cornichons and sherry vinegar each had one opened pantry source.",
+    "Uncertain: butter, olive oil and chicken stock are kept as flavor fats and stock; dairy-free pantry judged by the flavor-only rule, so cream, flour, mushrooms and lentils were left out.",
+    "Id: dishes reuse ids from the earlier pass (croque_monsieur, souffle, escargots, fondue_savoyarde). Pantry reuses ids already in the earlier pass and existing_ingredients.json (olive_oil, butter, shallot, white_wine, thyme, chicken_stock); the earlier pass has dairy-type butter and creme_fraiche, here typed fat and dairy.",
+    "Scope: tapenade and rillettes are condiment-style spreads, kept as side and snack.",
+    "Candidate: fondue bourguignonne, gigot d'agneau, piperade variants, daube provençale, navarin, tomates farcies, mouclade, soupe de poissons, bourride, ttoro, garbure, tripes à la mode de Caen, potée, aïoli, steak tartare variants, île flottante, crème caramel, canard à l'orange, oeufs en meurette, truffade, boudin noir, poule au pot, pâté de campagne and céleri rémoulade each had only one opened source in the second pass.",
+    "Uncertain: vichyssoise is claimed by both France and the US (created in New York by a French chef); kept as a rare soup because two sources list it among French dishes.",
+    "Uncertain: moules-frites is a Belgian and northern French national dish; kept under French because the map territory includes Belgium. Carbonnade flamande is likewise Franco-Belgian.",
+    "Uncertain: veal marengo is cited from a French dishes list and a BBC Good Food chicken marengo collection entry, so the veal or chicken form is not settled. Crêpes Suzette is a flambéed crêpe dessert, kept as a stovetop dessert.",
+    "Scope: socca (usually baked in a hot oven), pissaladière, tarte flambée, flamiche, Paris-Brest, profiteroles, gougères, canelés, kouign-amann and gâteau basque were not added as baked goods or choux pastry. Mont d'Or baked cheese was left out as a baked-cheese dish with one source.",
+    "Id: new ids hachis_parmentier (British cottage pie is separate), carbonnade_flamande, moules_frites were checked against all parts files."
+  ]
 }

@@ -17,7 +17,9 @@
     2,
     3,
     4,
-    5
+    5,
+    6,
+    7
    ]
   },
   {
@@ -35,7 +37,9 @@
     2,
     3,
     4,
-    5
+    5,
+    6,
+    7
    ]
   },
   {
@@ -53,7 +57,8 @@
     2,
     3,
     4,
-    5
+    5,
+    7
    ]
   },
   {
@@ -71,7 +76,9 @@
     2,
     3,
     4,
-    5
+    5,
+    6,
+    7
    ]
   },
   {
@@ -129,6 +136,49 @@
     0,
     2,
     5
+   ]
+  },
+  {
+   "id": "manta",
+   "name": "Manta (Uyghur steamed dumplings)",
+   "native": "曼塔 / مانتا",
+   "roman": "manta",
+   "tier": "core",
+   "category": "dumpling",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    6,
+    7
+   ]
+  },
+  {
+   "id": "stuffed_lamb_intestine",
+   "name": "Stuffed lamb intestine (rice sausage)",
+   "native": "米肠子",
+   "roman": "michangzi",
+   "tier": "extended",
+   "category": "other",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "xinjiang_ice_cream",
+   "name": "Xinjiang ice cream",
+   "native": "冰淇淋 / مۇزقايماق",
+   "roman": "bingqilin / muzqaymaq",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    4
    ]
   }
  ],
@@ -220,6 +270,26 @@
     3,
     4
    ]
+  },
+  {
+   "id": "chili_sauce",
+   "name": "Laza (Uyghur chili sauce)",
+   "native": "辣子 / لازا",
+   "type": "sauce",
+   "src": [
+    2,
+    6
+   ]
+  },
+  {
+   "id": "yogurt",
+   "name": "Yogurt",
+   "native": "酸奶 / قېتىق",
+   "type": "dairy",
+   "src": [
+    2,
+    3
+   ]
   }
  ],
  "sources": [
@@ -228,7 +298,9 @@
   "https://en.wikipedia.org/wiki/Uyghur_cuisine",
   "https://www.travelofchina.com/xinjiang-food/",
   "https://www.chinaxiantour.com/xinjiang-travel-guide/xinjiang-cuisine.html",
-  "https://www.thebeijinger.com/node/1667462"
+  "https://www.thebeijinger.com/node/1667462",
+  "https://www.uncorneredmarket.com/top-10-xinjiang-dishes/",
+  "https://dcist.com/story/17/01/26/uyghur-cuisine-explainer"
  ],
  "matches": {},
  "notes": [
@@ -237,7 +309,11 @@
   "Id: kawap, naren, yutaza, gosh_nan and matang are local names with no clash found in the existing parts files.",
   "Uncertain: kawap (lamb skewers) is grilled over charcoal and is feasible at home; kao_quan_yang is marked infeasible. Dapanji is of Han and Hui origin in Xinjiang but all six sources call it a Xinjiang staple.",
   "Uncertain: chili_flakes merges chili powder and flakes as the brief asks; Xinjiang sources list both.",
-  "Candidate: shorpa and suykash (lamb soups), manta, chuchura, sangza, maxar, sambusa (fried), yangza tang, hongliu kaorou, gangzirou, guoyourou ban mian, laza chili sauce each had one usable source only, because the web fetch budget ran out before more sources could be read.",
-  "Candidate: Xinjiang list is short for the same reason and should be extended later; sources are mostly travel sites plus Wikipedia."
+  "Candidate: shorpa and suykash (Wikipedia only), suoman, nokot and serik ash (Uncornered Market only), chuchura and sangza and sambusa and maxar (Wikipedia only), yangza tang, naren-style stir-fried rice noodles and kaogeda (Travel of China only), piyaz baozi (Cathay Pacific only), gangzirou (China Xian Tour only) each had one usable publisher; the web search budget ran out before a second source could be found.",
+  "Candidate: vinegar (named for naren and as a table sauce by two sources but no single product id) and lamb tail fat or animal fat (Wikipedia, China Xian Tour) were left out of the pantry as too generic.",
+  "Scope: samsa, nang, girde nan, tunur kawap, baklava and napoleon cake are baked and left out; whole roast lamb (listed by China Xian Tour) is a showpiece and left out; suannai (thick yogurt) is covered by the yogurt pantry item, not a dish.",
+  "Uncertain: stuffed lamb intestine has only an English name in both sources; the Chinese name 米肠子 is from general knowledge and should be checked. Xinjiang ice cream native muzqaymaq is likewise unverified in the sources.",
+  "Uncertain: source 5 (thebeijinger.com) returned HTTP 000 on re-check in this pass, so goshnan (sources 2 and 5) and the first-pass citations of it could not be re-verified; Wikipedia does list goshnan.",
+  "Id: manta has no clash in existing parts files (central_asian uses chuchvara and no bare manta); if Central Asian or Turkish lists add manta, theirs should be suffixed."
  ]
 }
