@@ -13,11 +13,12 @@ Last updated 2026-12-15. Work top to bottom; stop after each step for Jonny's re
 | Yes | Port from the single-file Claude artifact to Vite + TypeScript (`web/`); renders and behaves the same |
 | Yes | Phase 0: deployed on Vercel from GitHub main (https://flavor-atlas-taupe.vercel.app); real-phone check still open |
 | Yes | Phase 1 research: 67 cuisines, about 2,670 dishes and 493 ingredients in `data/signatures.json`, with links between cuisines |
-| Next | Review the lists and cuisine sizes region by region, then Phase 2 |
+| Yes | Rules design agreed: stars, XP, rank, ingredient stars, cuisine sizes 1 to 3 (`docs/superpowers/specs/2026-12-15-rules-module-design.md`) |
+| Next | Build the rules module, then Phase 2 |
 
 ## Decisions already made
 
-- Region progress uses researched signature dish lists with a percentage (option A).
+- Region progress uses stars from distinct dishes cooked, scaled by cuisine size 1 to 3 (rules design).
 - Chef ranks: the 8-rank brigade below. Currency is cosmetics only.
 - In: collection book (with rarity), monthly quests (specific), seasonal events, sharing.
   Out for now: technique skills, fusion crafting, streaks.
@@ -125,28 +126,17 @@ Supabase tables (row-level security: only Jonny writes; public profile reads go 
 
 ## Phase 3: Game core (`web/src/game/rules.ts`, strict TypeScript, unit tested)
 
-**Region exploration.** Points: core 2, extended 1, staple (3+ cooks) counts 1.5x; off-list dishes
-0.5 each, capped at 15% of the cuisine total. Percentage = points / total list points.
-Stars: 1 at 10%, 2 at 25%, 3 at 45%, 4 at 70%, 5 at 90% with at least 3 staples. World-region totals
-like Genshin's region screen. Landmarks on the map, free with progress: stall at 1 star, market at
-3, restaurant at 5.
+Scoring is fixed in `docs/superpowers/specs/2026-12-15-rules-module-design.md` (agreed 2026-12-15). In short:
 
-**Chef rank.** 40 levels, 5 per rank: Dishwasher (1 to 5), Prep Cook, Commis, Line Cook, Chef de
-Partie, Sous Chef, Chef de Cuisine, Executive Chef (36 to 40). Each level costs about 8% more XP than
-the last; target about 2 years to Executive Chef at 2 or 3 cooks a week (tune after seeing real data).
+- **Region stars** reward exploration: each distinct dish (on-list or off) earns 2, 1 and 2 points
+  for its first three cooks, then nothing once it is a staple. Cuisine size 1 to 3 sets the star
+  thresholds and staple requirements; list length plays no part.
+- **XP and chef rank** reward proficiency: 30, 25, 25 + 40 staple bonus, then 5 for every later
+  cook. 40 levels, Executive Chef at about 5 years of 3 cooks a week.
+- World-region totals like Genshin's region screen. Landmarks on the map, free with progress:
+  stall at 1 star, market at 3, restaurant at 5.
 
-| XP source | XP |
-|---|---|
-| New dish | 40 |
-| Repeat cook | 15, then 5 once the dish is a staple |
-| New cuisine charted | 100 |
-| Region star | 50 x star number |
-| Ingredient star | 20 x star number |
-| Monthly quest | 60 to 150 |
-| Seasonal event | 100 to 250 |
-| Collection stamp | 25 per stamp |
-
-UI: rank badge and XP bar in the header, promotion screen, stars and percentage on banners and cards.
+UI: rank badge and XP bar in the header, promotion screen, stars on banners and cards.
 
 ## Phase 4: Pantry
 
@@ -154,16 +144,16 @@ A pixel-art pantry room (shelves, spice rack, hanging garlic and chilies, sacks,
 Sort by type or by region (each cuisine's typical pantry on its own shelf). Unused ingredients are
 labelled outline jars until first used, when they get real art.
 
-Ingredient stars: score = cooks using it x 1 + distinct dishes x 3 + distinct cuisines x 5; stars at
-3, 10, 25, 50, 90. Ingredient card: description, taste, use per cuisine, substitutes, your dishes,
+Ingredient stars: score = cooks x 1 + distinct dishes x 3 + distinct cuisines x 3, with thresholds
+by reach tier (see the rules design). Ingredient card: description, taste, use per cuisine, substitutes, your dishes,
 listed dishes that would use it next.
 
 ## Phase 5: Collection book
 
 A book with a tab per world region and a page per cuisine. Each signature dish is a card: cooked
 cards show art, first-cooked date and count; uncooked cards show the name in a blank frame. Rarity
-shown by border (common, rare, legendary). Cards flip for description and key ingredients. Stamps
-at 25, 50, 75 and 100% of a cuisine page.
+shown by border (common, rare, legendary). Cards flip for description and key ingredients. Off-list
+dishes you cook get cards too. No stamps or completion percentage: stars already measure progress.
 
 ## Phase 6: Monthly quests, Coin, cosmetics, avatar
 
@@ -172,7 +162,7 @@ written specifically: "Cook a noodle dish from Southeast Asia", "Cook 2 Peruvian
 for the first time", "Make bulgogi a staple". Unfinished quests expire with no penalty.
 
 **Coin** (derived from the log, cosmetics only): new dish 10, region star 20 x star, ingredient star
-5 x star, quests 30 to 100, stamps and events.
+5 x star, quests 30 to 100, events. Amounts get set together with cosmetic prices.
 
 **Cosmetics to build first:**
 - Map: restaurant styles for landmarks (noodle bar, trattoria, taco truck, hanok tea house), boats
@@ -209,7 +199,6 @@ placeholder and let Claude in chat draw the final sprite.
 ## Open questions and known uncertainties
 
 - Phone performance with 4 MB of map images is untested on a real phone.
-- XP curve and star thresholds are first guesses; tune after a month of real logs.
 - Sprite quality from the in-site LLM (Phase 9) is unknown until tried.
 - Lying about cooking cannot be fully prevented; the public version can require a photo for new
   dishes, judged by the model.
