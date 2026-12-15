@@ -902,9 +902,6 @@
   "Uncertain: rarity values are judgement calls. Har gow, siu mai and cha siu bao are rated common although hard to make; wu_gok is rated legendary for its difficulty.",
   "Candidate: ma lai go (steamed sponge cake), zaa leung, dace fish balls, sampan congee, ginger scallion lobster, Singapore noodles, clams or shrimp in black bean sauce, lemon chicken, steamed ribs with sticky rice, e-fu noodles, tang yuan, mung bean soup, sweet almond soup, tofu skin rolls, beef balls, steamed tiger prawns with garlic (each has only one source so far).",
   "Id: dau_fu_fa is used for Cantonese tofu pudding because tofu_pudding belongs to taiwanese. phoenix_claws is used instead of chicken_feet, which another cuisine already uses. cantonese_spring_rolls is suffixed to avoid a clash with other cuisines' spring rolls.",
-  "Id: shrimp_paste, hoisin_sauce, oyster_sauce, douchi, soy_sauce, shaoxing, black_pepper, ginger, five_spice, star_anise, dried_shrimp and salted_fish are shared ids reused from other cuisines.",
-  "Scope: baked_pork_chop_rice added in the 2026-12-15 links review (fusion or descended dish).",
-  "Scope: hong_kong_french_toast added in the 2026-12-15 links review (fusion or descended dish).",
-  "Scope: african_chicken added in the 2026-12-15 links review (fusion or descended dish)."
+  "Id: shrimp_paste, hoisin_sauce, oyster_sauce, douchi, soy_sauce, shaoxing, black_pepper, ginger, five_spice, star_anise, dried_shrimp and salted_fish are shared ids reused from other cuisines."
  ]
 }

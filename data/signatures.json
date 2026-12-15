@@ -1083,9 +1083,7 @@
     "Candidate: kongguksu, chueotang, gopchang, tangsuyuk, kimchijeon, yaksik, jatjuk, danpatjuk, jangjorim, myeolchi bokkeum, daegutang, manduguk, wanjajeon, gyeongdan, hwajeon, dasik, yakgwa, dotori-muk, baechu doenjangguk, jjimdak, dakgomtang, kimchi jjim, kongbiji jjigae, gilgeori toast, eomuk bokkeum each had only one source read (Joy of Korean, Korean Bapsang or Chef's Pencil).",
     "Scope: gyeran-ppang (egg bread) and bungeoppang were left out as oven-baked; sikhye, dalgona coffee and omija tea are drinks. Dalgona candy (pulled sugar) is an unbaked street sweet and is kept.",
     "Scope: Maangchi, Masterclass and Eat This would not load, so Korean Bapsang category pages and list pages are the second sources. TasteAtlas-type sources could add the candidates above.",
-    "Candidate pantry: guk ganjang, ssamjang and chunjang each had one source (Kimchimari or Tasting Table).",
-    "Scope: tangsuyuk added in the 2026-12-15 links review (fusion or descended dish).",
-    "Scope: ramyeon added in the 2026-12-15 links review (fusion or descended dish)."
+    "Candidate pantry: guk ganjang, ssamjang and chunjang each had one source (Kimchimari or Tasting Table)."
    ]
   },
   "japanese": {
@@ -2000,6 +1998,316 @@
        ]
       }
      ]
+    },
+    {
+     "id": "tsukemen",
+     "name": "Tsukemen",
+     "native": "つけ麺",
+     "roman": "tsukemen",
+     "tier": "extended",
+     "category": "noodle",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      7,
+      33
+     ]
+    },
+    {
+     "id": "chicken_nanban",
+     "name": "Chicken nanban",
+     "native": "チキン南蛮",
+     "roman": "chikin nanban",
+     "tier": "extended",
+     "category": "fried",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      7,
+      34
+     ]
+    },
+    {
+     "id": "korokke",
+     "name": "Korokke (Japanese croquette)",
+     "native": "コロッケ",
+     "roman": "korokke",
+     "tier": "core",
+     "category": "fried",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      35
+     ]
+    },
+    {
+     "id": "hayashi_rice",
+     "name": "Hayashi rice",
+     "native": "ハヤシライス",
+     "roman": "hayashi raisu",
+     "tier": "extended",
+     "category": "rice",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      1,
+      35
+     ]
+    },
+    {
+     "id": "hiyayakko",
+     "name": "Hiyayakko",
+     "native": "冷奴",
+     "roman": "hiyayakko",
+     "tier": "extended",
+     "category": "side",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      38,
+      39,
+      42
+     ]
+    },
+    {
+     "id": "yudofu",
+     "name": "Yudofu",
+     "native": "湯豆腐",
+     "roman": "yudoufu",
+     "tier": "extended",
+     "category": "stew",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      1,
+      39
+     ]
+    },
+    {
+     "id": "tendon",
+     "name": "Tendon",
+     "native": "天丼",
+     "roman": "tendon",
+     "tier": "extended",
+     "category": "rice",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "chazuke",
+     "name": "Ochazuke",
+     "native": "お茶漬け",
+     "roman": "ochazuke",
+     "tier": "extended",
+     "category": "rice",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      42
+     ]
+    },
+    {
+     "id": "kitsune_udon",
+     "name": "Kitsune udon",
+     "native": "きつねうどん",
+     "roman": "kitsune udon",
+     "tier": "extended",
+     "category": "noodle",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      7
+     ]
+    },
+    {
+     "id": "tonjiru",
+     "name": "Tonjiru",
+     "native": "豚汁",
+     "roman": "tonjiru",
+     "tier": "core",
+     "category": "soup",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      34,
+      37
+     ]
+    },
+    {
+     "id": "katsuo_tataki",
+     "name": "Katsuo no tataki",
+     "native": "鰹のたたき",
+     "roman": "katsuo no tataki",
+     "tier": "extended",
+     "category": "other",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      7,
+      34
+     ]
+    },
+    {
+     "id": "doria",
+     "name": "Doria",
+     "native": "ドリア",
+     "roman": "doria",
+     "tier": "extended",
+     "category": "rice",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      7,
+      35
+     ]
+    },
+    {
+     "id": "nikuman",
+     "name": "Nikuman",
+     "native": "肉まん",
+     "roman": "nikuman",
+     "tier": "extended",
+     "category": "dumpling",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      7,
+      36
+     ],
+     "links": [
+      {
+       "type": "descends",
+       "cuisine": "northern_chinese",
+       "dish": null,
+       "note": "Japanese take on the Chinese steamed pork bun, sold as chuka-man.",
+       "src": [
+        36
+       ]
+      }
+     ]
+    },
+    {
+     "id": "menchi_katsu",
+     "name": "Menchi katsu",
+     "native": "メンチカツ",
+     "roman": "menchikatsu",
+     "tier": "extended",
+     "category": "fried",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      7,
+      40
+     ]
+    },
+    {
+     "id": "monjayaki",
+     "name": "Monjayaki",
+     "native": "もんじゃ焼き",
+     "roman": "monjayaki",
+     "tier": "extended",
+     "category": "street",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      1,
+      34
+     ]
+    },
+    {
+     "id": "butadon",
+     "name": "Butadon",
+     "native": "豚丼",
+     "roman": "butadon",
+     "tier": "extended",
+     "category": "rice",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      1,
+      34
+     ]
+    },
+    {
+     "id": "kaisendon",
+     "name": "Kaisendon",
+     "native": "海鮮丼",
+     "roman": "kaisendon",
+     "tier": "extended",
+     "category": "rice",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "jingisukan",
+     "name": "Jingisukan (Hokkaido lamb grill)",
+     "native": "ジンギスカン",
+     "roman": "jingisukan",
+     "tier": "extended",
+     "category": "grill",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      7,
+      34
+     ]
+    },
+    {
+     "id": "edamame",
+     "name": "Edamame",
+     "native": "枝豆",
+     "roman": "edamame",
+     "tier": "extended",
+     "category": "side",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      42,
+      43
+     ]
+    },
+    {
+     "id": "taiyaki",
+     "name": "Taiyaki",
+     "native": "たい焼き",
+     "roman": "taiyaki",
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      5,
+      41
+     ]
+    },
+    {
+     "id": "dango",
+     "name": "Dango",
+     "native": "団子",
+     "roman": "dango",
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      34,
+      41
+     ]
     }
    ],
    "pantry": [
@@ -2207,6 +2515,48 @@
       12,
       15
      ]
+    },
+    {
+     "id": "sansho",
+     "native": "山椒",
+     "src": [
+      44,
+      45,
+      46
+     ]
+    },
+    {
+     "id": "karashi",
+     "native": "和からし",
+     "src": [
+      44,
+      45,
+      47
+     ]
+    },
+    {
+     "id": "yuzu_kosho",
+     "native": "柚子胡椒",
+     "src": [
+      15,
+      45
+     ]
+    },
+    {
+     "id": "mentsuyu",
+     "native": "めんつゆ",
+     "src": [
+      15,
+      46
+     ]
+    },
+    {
+     "id": "chili_oil",
+     "native": "ラー油",
+     "src": [
+      44,
+      45
+     ]
     }
    ],
    "sources": [
@@ -2242,7 +2592,22 @@
     "https://en.wikipedia.org/wiki/Yakisoba",
     "https://en.wikipedia.org/wiki/Tempura",
     "https://en.wikipedia.org/wiki/Yakiniku",
-    "https://en.wikipedia.org/wiki/Naporitan"
+    "https://en.wikipedia.org/wiki/Naporitan",
+    "https://www.tasteofhome.com/collection/japanese-recipes/",
+    "https://www.maff.go.jp/e/policies/market/k_ryouri/search_menu/syllabary/index.html",
+    "https://blog.japanwondertravel.com/?p=46394",
+    "https://timeout.com/tokyo/restaurants/the-konbini-connoisseurs-guide-to-nikuman",
+    "https://norecipes.com/tonjiru-japanese-pork-soup/",
+    "https://justhungry.com/node/202",
+    "https://www.japan-experience.com/to-know/chopsticks-at-the-ready/tofu",
+    "https://www.cathaypacific.com/cx/en_US/inspiration/dining/best-street-food-tokyo.html",
+    "https://www.afar.com/magazine/japanese-street-food-to-try",
+    "https://www.magical-trip.com/media/eat-izakayajapanese-gastropub-shinjuku-japanese-food-washoku",
+    "https://tokyotreat.com/blog/best-izakaya-food",
+    "https://justhungry.com/node/306",
+    "https://www.sbs.com.au/food/article/japanese-condiments-with-confidence/z3lbgkekh",
+    "https://san-j.com/blog/30-japanese-pantry-items-for-your-next-grocery-trip/",
+    "https://www.tatlerasia.com/dining/food/japanese-seasoning-spices-condiments"
    ],
    "matches": {
     "ramen": "ramen",
@@ -2255,13 +2620,16 @@
    "notes": [
     "Uncertain: yakiniku is included although it is Korean-derived; sources 0 to 5 and 7 name it as a Japanese dish. Gyoza is likewise Chinese-derived but listed by all sources as a Japanese staple.",
     "Uncertain: natto rests on sources 1, 2, 4, 6 and 9; the japan-guide page does not name natto itself.",
-    "Uncertain: dorayaki is a griddled pancake sandwich and kept as not baked; taiyaki (mould-cooked, close to baking) is left out. Matcha is left out as a drink.",
-    "Candidate: tsukemen, chicken nanban, menchi katsu, korokke, hayashi rice, hiyayakko, yudofu, tendon, chazuke, kitsune udon, tonjiru, buta kakuni, saba shioyaki, saba misoni, kinpira gobo, Japanese potato salad, goya champuru, nikuman, fugu, katsuo no tataki, doria, taco rice each had only one source so far.",
-    "Candidate: saikyo-yaki (miso-marinated fish) appears in Sudachi only; miso-glazed salmon (miso_salmon) stays off-list, and curry udon does not match curry_rice.",
-    "Scope: research ran out of web budget here, so the lists rest on japan-guide, Japanese Taste, Sudachi, Saveur and Tsunagu Japan; TasteAtlas and Just One Cookbook would not load.",
-    "Scope: pantry leaves out items that are not flavor-defining (rice, soba noodles, panko, potato starch, daikon, tofu, aburaage, scallion, wakame); aonori and beni_shoga had no source.",
-    "Scope: naporitan added in the 2026-12-15 links review (fusion or descended dish).",
-    "Scope: taco_rice added in the 2026-12-15 links review (fusion or descended dish)."
+    "Uncertain: dorayaki and taiyaki are griddled or mould-cooked batter cakes and are kept as not baked. Matcha is left out as a drink.",
+    "Uncertain: dango rests on one regional listing (source 34) and one street food guide (source 41).",
+    "Uncertain: monjayaki, butadon and jingisukan are regional (Tokyo, Obihiro, Hokkaido) and rest on japan-guide or Japanese Taste plus the government regional cuisine list.",
+    "Uncertain: nikuman descends link to northern_chinese names no ancestor dish id; source 36 only says it is the Japanese take on the Chinese steamed pork bun.",
+    "Candidate: buta kakuni, saba shioyaki, saba misoni, kinpira gobo, Japanese potato salad, goya champuru, saikyo-yaki, katsu sando, and gyukatsu each have only one source so far.",
+    "Candidate: shiso (perilla_leaf, 紫蘇) is named as a staple herb in one source only; aonori and beni shoga also have one or none.",
+    "Scope: fugu is left out because it can only be prepared by licensed chefs. Kobe beef is an ingredient, not a dish.",
+    "Scope: pantry leaves out items that are not flavor-defining (rice, soba noodles, panko, potato starch, daikon, tofu, aburaage, scallion, wakame).",
+    "Id: rayu uses the shared id chili_oil with the Japanese native name; the sesame-based oil is close enough that a cook could swap them.",
+    "Scope: naporitan and taco_rice are fusion dishes eaten as Japanese today and carry fusion links."
    ]
   },
   "northern_chinese": {
@@ -4362,10 +4730,7 @@
     "Uncertain: rarity values are judgement calls. Har gow, siu mai and cha siu bao are rated common although hard to make; wu_gok is rated legendary for its difficulty.",
     "Candidate: ma lai go (steamed sponge cake), zaa leung, dace fish balls, sampan congee, ginger scallion lobster, Singapore noodles, clams or shrimp in black bean sauce, lemon chicken, steamed ribs with sticky rice, e-fu noodles, tang yuan, mung bean soup, sweet almond soup, tofu skin rolls, beef balls, steamed tiger prawns with garlic (each has only one source so far).",
     "Id: dau_fu_fa is used for Cantonese tofu pudding because tofu_pudding belongs to taiwanese. phoenix_claws is used instead of chicken_feet, which another cuisine already uses. cantonese_spring_rolls is suffixed to avoid a clash with other cuisines' spring rolls.",
-    "Id: shrimp_paste, hoisin_sauce, oyster_sauce, douchi, soy_sauce, shaoxing, black_pepper, ginger, five_spice, star_anise, dried_shrimp and salted_fish are shared ids reused from other cuisines.",
-    "Scope: baked_pork_chop_rice added in the 2026-12-15 links review (fusion or descended dish).",
-    "Scope: hong_kong_french_toast added in the 2026-12-15 links review (fusion or descended dish).",
-    "Scope: african_chicken added in the 2026-12-15 links review (fusion or descended dish)."
+    "Id: shrimp_paste, hoisin_sauce, oyster_sauce, douchi, soy_sauce, shaoxing, black_pepper, ginger, five_spice, star_anise, dried_shrimp and salted_fish are shared ids reused from other cuisines."
    ]
   },
   "jiangnan": {
@@ -5037,8 +5402,7 @@
     "Uncertain: tangbao (汤包) is cited from lists that call it small steamed bun or tang bao in Nanjing and Shanghai; dishes with one thin source were kept out.",
     "Candidate: yanduxian (腌笃鲜), yangchun noodles, drunken chicken, drunken crab, eight-treasure duck, osmanthus lotus root, Wuxi spare ribs, three-nested duck, Pingqiao tofu soup, Shanghai borscht, braised wheat gluten (kaofu), Shanghai vegetable rice (cai fan), jiuniang yuanzi. Each had only one publisher in what I could read.",
     "Candidate pantry: wine lees (糟), fermented tofu, sweet bean sauce, pickled potherb mustard (xuecai); no second readable source.",
-    "Scope: no Jonny dishes are assigned to this cuisine, so matches is empty. Bubble-tea style drinks and tea are not listed; longjing_tea is a flavoring ingredient only.",
-    "Scope: luo_song_tang added in the 2026-12-15 links review (fusion or descended dish)."
+    "Scope: no Jonny dishes are assigned to this cuisine, so matches is empty. Bubble-tea style drinks and tea are not listed; longjing_tea is a flavoring ingredient only."
    ]
   },
   "hunan": {
@@ -5198,6 +5562,78 @@
       0,
       2
      ]
+    },
+    {
+     "id": "xiaochao_huangniurou",
+     "name": "Hunan stir-fried yellow beef",
+     "native": "小炒黄牛肉",
+     "roman": "xiǎochǎo huángniúròu",
+     "tier": "core",
+     "category": "fried",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      8,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "tangyou_baba",
+     "name": "Tangyou baba (sugar oil rice cakes)",
+     "native": "糖油粑粑",
+     "roman": "tángyóu bābā",
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      8,
+      11,
+      12
+     ]
+    },
+    {
+     "id": "xueba_ya",
+     "name": "Xueba ya (blood cake duck)",
+     "native": "血粑鸭",
+     "roman": "xuèbā yā",
+     "tier": "extended",
+     "category": "braise",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      8,
+      11
+     ]
+    },
+    {
+     "id": "changde_niurou_fen",
+     "name": "Changde beef rice noodles",
+     "native": "常德牛肉粉",
+     "roman": "Chángdé niúròu fěn",
+     "tier": "extended",
+     "category": "noodle",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      9
+     ]
+    },
+    {
+     "id": "jiangbanya",
+     "name": "Jiangbanya (spicy salted duck)",
+     "native": "酱板鸭",
+     "roman": "jiàngbǎnyā",
+     "tier": "extended",
+     "category": "braise",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      1,
+      8
+     ]
     }
    ],
    "pantry": [
@@ -5304,6 +5740,30 @@
       3,
       5
      ]
+    },
+    {
+     "id": "yongfeng_chili_sauce",
+     "native": "永丰辣酱",
+     "src": [
+      0,
+      8
+     ]
+    },
+    {
+     "id": "tea_seed_oil",
+     "native": "茶油",
+     "src": [
+      8,
+      9
+     ]
+    },
+    {
+     "id": "lard",
+     "native": "猪油",
+     "src": [
+      8,
+      9
+     ]
     }
    ],
    "sources": [
@@ -5314,18 +5774,23 @@
     "https://laist.com/news/food/hunan-food-is-hotter-than-sichuan-food",
     "https://www.chinatravel.com/chinese-food/hunan-cuisine",
     "https://thewoksoflife.com/general-tsos-chicken/",
-    "https://omnivorescookbook.com/general-tsos-chicken/"
+    "https://omnivorescookbook.com/general-tsos-chicken/",
+    "https://www.chinaxiantour.com/travel-guide/hunan-cuisine",
+    "https://www.chinesefoodatlas.com/regions/hunan/",
+    "https://gochinafreely.com/food-and-drink/hunan-cuisine-guide",
+    "https://www.silkroadtravel.com/hunan-travel-tips/cuisine",
+    "https://gochinafreely.com/food-and-drink/changsha-food-guide"
    ],
    "matches": {},
    "notes": [
     "Uncertain: Pantry id shaoxing is reused for generic Hunan cooking rice wine (liaojiu); sources say rice wine or cooking wine, not Shaoxing specifically.",
     "Uncertain: Xiangxi_larou is a general smoked-pork stir-fry (la rou with smoked tofu or leeks), not the Xiangxi regional product specifically.",
-    "Id: larou and fresh_chili reuse or create shared ids; fresh_chili already exists in other parts. Mao's braised pork has its own id (maos_braised_pork) because it differs from generic hong shao rou.",
-    "Candidate: Jiangbanya (one source), dry-wok chicken (one), home-style tofu (one), Changde beef rice noodles (one), bamboo-steamed ribs (one), sweet and sour ribs (one), smacked cucumber (one), duojiao fried cabbage (one), Gold fish playing lotus (one), frog dishes (one), Changsha shumai (one), General Tso's chicken (one; Hunan origin disputed), fermented tofu and rock sugar and oyster sauce (one source each).",
+    "Uncertain: Tea seed oil is named by Chinaxiantour (specialty seasoning, used in frying) and Chinese Food Atlas (Hengdong cooking), but neither calls it a staple of the whole cuisine.",
+    "Id: larou, fresh_chili, lard and chili_flakes are shared ids. Mao's braised pork has its own id (maos_braised_pork) because it differs from generic hong shao rou. Xueba_ya (duck cooked with a steamed duck blood and glutinous rice cake, western Hunan) is separate from xue_ya (Yongzhou duck stir-fried with blood).",
+    "Scope: General Tso's chicken is credited to a Hunanese chef in Taipei but lives in the American list (general_tsos_chicken), so it is not repeated here.",
     "Scope: Hunan territory also covers Jiangxi and Hubei; none of their dishes were researched.",
-    "Uncertain: General Tso's chicken is credited to a Hunanese chef (Peng Chang-kuei, in Taiwan) and is far more an American Chinese staple; it is listed with abroad true. The id carries the _hunan suffix because american.json already has general_tsos_chicken.",
-    "Id: general_tsos_chicken_hunan; chili_flakes is a shared id.",
-    "Candidate: sweet and sour spare ribs 糖醋排骨 (Dunlop via Yahoo only), steamed bacon with smoked tofu and la ba dou (Dunlop only), jiangbanya 酱板鸭 (travelchinaguide only), smacked cucumber (Dunlop only), duo jiao stir-fried cabbage (Dunlop only), Hunan beef and Hunan chicken (takeout style, Woks of Life and Omnivore's Cookbook, native name unclear), sanxiaguo 三下锅 (one), Tujia smoked pork with dried beans (one), Changsha tangyuan (one), fermented tofu (Dunlop only)."
+    "Candidate: Hunan dry-wok chicken (Wikipedia only), home-style tofu and pan-fried tofu (Wikipedia and Chinese Food Atlas list different tofu dishes), bamboo-steamed spare ribs (Wikipedia only), sweet and sour spare ribs (Dunlop via Yahoo only), steamed taro with chopped chili (Dunlop and LAist mention only), smacked cucumber (Dunlop only), duo jiao stir-fried cabbage (Dunlop only), Gold fish playing lotus (Travel China Guide only), frog dishes (LAist only), Changsha shumai (LAist only), double-cooked pork (Chinaxiantour only), chopped chili chicken (Chinaxiantour only), Xiangxi grandmother's vegetables (Chinaxiantour only), Xiangxi sour meat (Wikipedia and a Chinaxiantour caption), sour long beans with minced pork (Go China Freely only), rice tofu (Silkroad Travel only), Qifengdu fish noodles (Chinese Food Atlas only), Tujia smoked pork with dried beans (one), fermented tofu and rock sugar (one source each).",
+    "Candidate: Hunan hot and spicy chicken (la zi ji) is already in the Sichuan list as la_zi_ji, so it is not added here."
    ]
   },
   "fujian": {
@@ -5611,6 +6076,230 @@
       1,
       4
      ]
+    },
+    {
+     "id": "minnan_ginger_duck",
+     "name": "Ginger duck (jiang mu ya)",
+     "native": "姜母鸭",
+     "roman": "jiang mu ya",
+     "tier": "extended",
+     "category": "braise",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      11,
+      13,
+      14,
+      15
+     ]
+    },
+    {
+     "id": "fujian_braised_noodles",
+     "name": "Braised noodles (lor mee)",
+     "native": "卤面",
+     "roman": "lu mian",
+     "tier": "extended",
+     "category": "noodle",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      5,
+      15,
+      16
+     ],
+     "links": [
+      {
+       "type": "version",
+       "cuisine": "malaysian_singaporean",
+       "dish": "hokkien_mee",
+       "note": "Baidu Baike says the dark Kuala Lumpur Hokkien noodles, first called black or big braised noodles, are a Malaysian branch of Fujian braised noodles; the Malaysian dish is stir-fried, not a thick gravy.",
+       "src": [
+        16
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ngo_hiang",
+     "name": "Ngo hiang (five-spice rolls)",
+     "native": "五香条",
+     "roman": "wu xiang tiao",
+     "tier": "extended",
+     "category": "fried",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      4,
+      5,
+      12,
+      19
+     ]
+    },
+    {
+     "id": "fuzhou_taro_paste",
+     "name": "Fuzhou taro paste",
+     "native": "芋泥",
+     "roman": "yu ni",
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      4,
+      5,
+      6,
+      11,
+      17
+     ]
+    },
+    {
+     "id": "peanut_soup",
+     "name": "Sweet peanut soup",
+     "native": "花生汤",
+     "roman": "hua sheng tang",
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      4,
+      5,
+      12,
+      13,
+      19
+     ]
+    },
+    {
+     "id": "minnan_beef_soup",
+     "name": "Minnan beef soup",
+     "native": "牛肉羹",
+     "roman": "niu rou geng",
+     "tier": "extended",
+     "category": "soup",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      4,
+      5,
+      11,
+      13
+     ]
+    },
+    {
+     "id": "vinegar_pork",
+     "name": "Quanzhou vinegar pork",
+     "native": "醋肉",
+     "roman": "cu rou",
+     "tier": "extended",
+     "category": "fried",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      5,
+      13
+     ]
+    },
+    {
+     "id": "stone_flower_jelly",
+     "name": "Stone-flower jelly",
+     "native": "石花膏",
+     "roman": "shi hua gao",
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      5,
+      13
+     ]
+    },
+    {
+     "id": "four_fruit_soup",
+     "name": "Four-fruit soup",
+     "native": "四果汤",
+     "roman": "si guo tang",
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      5,
+      13
+     ]
+    },
+    {
+     "id": "fuding_pork_slices",
+     "name": "Fuding pork slices",
+     "native": "福鼎肉片",
+     "roman": "fu ding rou pian",
+     "tier": "extended",
+     "category": "soup",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      5,
+      15
+     ]
+    },
+    {
+     "id": "chongwu_fish_rolls",
+     "name": "Chongwu fish rolls",
+     "native": "崇武鱼卷",
+     "roman": "chong wu yu juan",
+     "tier": "extended",
+     "category": "snack",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      5,
+      15
+     ]
+    },
+    {
+     "id": "shaxian_peanut_noodles",
+     "name": "Shaxian peanut-sauce noodles",
+     "native": "沙县拌面",
+     "roman": "sha xian ban mian",
+     "tier": "extended",
+     "category": "noodle",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      5,
+      18
+     ]
+    },
+    {
+     "id": "jianou_pressed_duck",
+     "name": "Jian'ou pressed duck",
+     "native": "建瓯板鸭",
+     "roman": "jian ou ban ya",
+     "tier": "extended",
+     "category": "braise",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      3,
+      5
+     ]
+    },
+    {
+     "id": "shacha_beef",
+     "name": "Satay (shacha) beef stir-fry",
+     "native": "沙茶牛肉",
+     "roman": "sha cha niu rou",
+     "tier": "extended",
+     "category": "fried",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      3,
+      6,
+      17
+     ]
     }
    ],
    "pantry": [
@@ -5677,6 +6366,40 @@
       0,
       5
      ]
+    },
+    {
+     "id": "chili_sauce",
+     "native": "甜辣酱",
+     "src": [
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "dried_scallop",
+     "native": "干贝",
+     "src": [
+      11,
+      12,
+      16
+     ]
+    },
+    {
+     "id": "dried_shrimp",
+     "native": "虾米",
+     "src": [
+      12,
+      16
+     ]
+    },
+    {
+     "id": "white_pepper",
+     "native": "白胡椒",
+     "src": [
+      5,
+      13
+     ]
     }
    ],
    "sources": [
@@ -5690,7 +6413,16 @@
     "https://en.wikipedia.org/wiki/Shacha_noodles",
     "https://johorkaki.blogspot.com/2024/11/sha-cha-mian-satay-noodle-of-xiamen.html",
     "https://en.wikipedia.org/wiki/Popiah",
-    "https://en.wikipedia.org/wiki/Oyster_omelette"
+    "https://en.wikipedia.org/wiki/Oyster_omelette",
+    "https://www.slitours.com/fujian-food/",
+    "https://www.umamicart.com/fujian-food-guide/",
+    "https://gochinafreely.com/food-and-drink/quanzhou-food-guide",
+    "https://www.chinaxiantour.com/fujian-travel-guide/fujian-cuisine",
+    "https://www.silkroadtravel.com/fujian-travel-tips/fujian-food",
+    "https://baike.baidu.com/en/item/Braised%20Noodles/41235",
+    "https://baike.baidu.com/en/item/Fujian%20Cuisine/951193",
+    "https://openspicebox.com/recipes/shaxian-peanut-sauce-noodles",
+    "https://manyouchina.com/guides/xiamen-gulangyu-food-guide"
    ],
    "matches": {},
    "notes": [
@@ -5701,7 +6433,11 @@
     "Uncertain: shaoxing in this file is generic rice wine (native 米酒); the Travel China Guide page names Shaoxing wine only for Buddha jumps over the wall, and Wikipedia does too. Red lees may be the better Fujian-specific wine ingredient.",
     "Uncertain: native characters for lychee pork, satay noodles and sea worm jelly were checked against Chinese Food Wiki spelling (荔枝肉, 沙茶面, 土笋冻) and match.",
     "Id: popiah_fujian is used because popiah is already taken by malaysian_singaporean; Fujian is where it originates. shrimp_paste, five_spice, fish_sauce, shaoxing and peanut are shared ids.",
-    "Candidate: Fujian fried noodles, Fujian fried rice, soy-sauce water seafood (Trip.com only), ginger duck (Travel China Guide only), ngo hiang / fried five-spice rolls (Wikipedia, Chinese Food Wiki and Trip.com mention it; may belong with Malaysian/Singaporean), Shaxian peanut-sauce noodles, gua bao (Taiwanese), taro paste, oyster cake, braised frog, Jian'ou pressed duck."
+    "Id: ginger duck is also eaten in Taiwan (not yet on the Taiwanese list); minnan_ginger_duck is the Quanzhou and Xiamen dish. ngo_hiang is the Minnan fried roll that Malaysian and Singaporean (lor bak) and Filipino (kikiam) cooks also make, so those cuisines may need a version link to it.",
+    "Uncertain: fuding_pork_slices and chongwu_fish_rolls rest on Chinese Food Wiki naming them in county lists plus one description each from Silk Road Travel, so they are thinner than the other additions. jianou_pressed_duck pairs China Daily's Jian'ou pressed duck with Chinese Food Wiki's Jian'ou flat duck, which I took to be the same pressed duck; the 建瓯板鸭 spelling is from my own knowledge, not from a page.",
+    "Scope: vinegar (Yongchun aged red vinegar, red rice vinegar) is left out of the pantry because sources say only vinegar or give conflicting types (red versus black), so no existing vinegar id fits cleanly.",
+    "Scope: guang bing (Fujian light bread, baked in a clay oven) is left out as a baked good.",
+    "Candidate: Fujian fried noodles and Fujian fried rice (Trip.com only), soy-sauce water seafood (Trip.com only), Zhangzhou hand-grab noodles and Xinghua rice noodles (Chinese Food Wiki only), oyster cake (Chinese Food Wiki, Trip.com and Travel China Guide name it, but the Travel China Guide entry is called oyster pie and may be a different food), five colours shrimp, crispy skin fish rolls, dried scallop with radish and min sheng guo (Wikipedia only), Youxi smoked duck and Wuyi smoked goose (one source each), drunken eel (Sea Level Tours only), gua bao (listed under Taiwanese)."
    ]
   },
   "yunnan": {
@@ -6306,6 +7042,65 @@
       1,
       6
      ]
+    },
+    {
+     "id": "baoluo_rice_noodles",
+     "name": "Baoluo rice noodles",
+     "native": "抱罗粉",
+     "roman": "bao luo fen",
+     "tier": "extended",
+     "category": "noodle",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      1,
+      10
+     ]
+    },
+    {
+     "id": "coconut_boat_rice",
+     "name": "Coconut rice (coconut boat)",
+     "native": "椰子饭",
+     "roman": "ye zi fan",
+     "tier": "extended",
+     "category": "rice",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      1,
+      10,
+      13
+     ]
+    },
+    {
+     "id": "wenquan_goose",
+     "name": "Wenquan goose",
+     "native": "温泉鹅",
+     "roman": "wen quan e",
+     "tier": "extended",
+     "category": "other",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      0,
+      11,
+      12
+     ]
+    },
+    {
+     "id": "hainan_sour_fish_soup",
+     "name": "Hainan sour fish soup",
+     "native": "酸鱼汤",
+     "roman": "suan yu tang",
+     "tier": "extended",
+     "category": "soup",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      1,
+      8,
+      9
+     ]
     }
    ],
    "pantry": [
@@ -6339,7 +7134,17 @@
      "native": "青桔",
      "src": [
       1,
-      3
+      3,
+      9
+     ]
+    },
+    {
+     "id": "yellow_lantern_chili_sauce",
+     "native": "黄灯笼辣椒酱",
+     "src": [
+      8,
+      9,
+      14
      ]
     }
    ],
@@ -6351,18 +7156,25 @@
     "https://www.travelchinaguide.com/cityguides/hainan/haikou/dining.htm",
     "https://www.traveller.com.au/how-to-eat-on-hainan-island-h14eor",
     "https://govt.chinadaily.com.cn/s/202509/26/WS6a101c45498e36855033cc13/bite-into-a-fusion-of-culinary-traditions_4.html",
-    "https://subsites.chinadaily.com.cn/hainan/2017-12/21/c_121901.htm"
+    "https://subsites.chinadaily.com.cn/hainan/2017-12/21/c_121901.htm",
+    "https://www.theworldofchinese.com/2021/03/a-bite-of-hainan/",
+    "https://news.cgtn.com/news/7963544f7a6b7a6333566d54/index.html",
+    "https://news.cgtn.com/news/2020-12-04/Hainan-cuisine-Food-from-mountains-and-sea-VWQZpI028E/index.html",
+    "https://govt.chinadaily.com.cn/s/201904/29/WS5ce20624498e079e680212e3/wenquan-goose.html",
+    "https://news.cgtn.com/news/2024-08-10/Roast-Wenquan-goose-a-popular-dish-in-Hainan-1vWOXJTtKww/p.html",
+    "https://govt.chinadaily.com.cn/s/201904/19/WS5cb95ec6498e079e6801e8ec/coconut-rice.html",
+    "https://thewoksoflife.com/yellow-lantern-chili-sauce/"
    ],
    "matches": {},
    "notes": [
     "Scope: Hainanese dishes beyond the four famous ones and the snacks have thin English-language coverage, so the list is short.",
-    "Scope: pantry cut to entries with 2 sources. Dropped lime, shrimp_paste, dried_shrimp, salted_fish, lees_vinegar and palm_sugar because each rested on one page. black_pepper was replaced by white_pepper (the China Daily page names white pepper for Dongshan goat; Chinese Food Wiki says only pepper).",
-    "Id: Wenchang chicken uses wenchang_chicken as instructed; Hainanese chicken rice is left to Malaysian/Singaporean. white_pepper is a shared id.",
-    "Uncertain: calamansi is backed by Chinese Food Wiki (calamansi in the condiment list) and China Daily, which only says 'green orange sauce' for coconut chicken hot pot. The match of green orange to calamansi is an inference.",
+    "Scope: Lingao and Sigeng roast suckling pig are whole-animal roasts and left out. Hainanese chicken rice is Malaysian/Singaporean.",
+    "Id: Wenchang chicken uses wenchang_chicken as instructed. white_pepper is a shared id. coconut_boat_rice is separate from the South Indian coconut_rice (glutinous rice steamed in a coconut shell).",
+    "Uncertain: calamansi rests on Chinese Food Wiki, China Daily (which says only 'green orange sauce', read here as calamansi) and CGTN (which names calamansi in the Wenchang chicken dip).",
     "Uncertain: the zaopocu hot pot second source (China Daily) names it only in a caption; the Chinese Food Wiki describes it in detail. Characters 糟粕醋火锅 come from Chinese Food Wiki.",
-    "Uncertain: native characters for Hele crab, Dongshan goat and Jiaji duck are simplified as Chinese Food Wiki spells them (和乐蟹, 东山羊, 嘉积鸭).",
-    "Candidate: Hainan hot pot (Wikipedia, Travel China Guide), Wenquan goose (Wikipedia), Baoluo rice noodles (Chinese Food Wiki), yezifan (coconut sticky rice, one page), chaobing (one page), Tunchang black pork, Li bamboo-tube rice, fish tea, Danzhou mi lan (each one source).",
-    "Scope: Lingao roast suckling pig (listed on Chinese Food Wiki) is a whole-animal roast and left out. Hainanese chicken rice is Malaysian/Singaporean."
+    "Uncertain: native characters for Hele crab, Dongshan goat and Jiaji duck are simplified as Chinese Food Wiki spells them. The characters 酸鱼汤 for Hainan sour fish soup are a plain translation, since the sources give only the English name.",
+    "Candidate: Hainan hot pot (Wikipedia, and Travel China Guide only mentions a restaurant serving local hot pot), Danzhou mi lan, Huangliu old duck, Tunchang black pork, Li bamboo-tube rice, fish tea, chaobing (each one source).",
+    "Candidate: pantry items lees vinegar, shrimp paste, dried shrimp, salted fish, lime and palm sugar each have only one source."
    ]
   },
   "taiwanese": {
@@ -7321,6 +8133,10 @@
       2,
       6,
       7
+     ],
+     "aliases": [
+      "Pitir manta",
+      "Thin-skin bun"
      ]
     },
     {
@@ -7349,6 +8165,103 @@
      "src": [
       0,
       4
+     ]
+    },
+    {
+     "id": "gangzirou",
+     "name": "Gangzirou (lamb stewed in a jar)",
+     "native": "缸子肉",
+     "roman": "gangzirou",
+     "tier": "extended",
+     "category": "stew",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      4,
+      11,
+      16
+     ]
+    },
+    {
+     "id": "chuchura",
+     "name": "Chuchura (Uyghur dumplings in broth)",
+     "native": "چۆچۈرە",
+     "roman": "chuchura",
+     "tier": "extended",
+     "category": "dumpling",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      11,
+      12,
+      13
+     ],
+     "links": [
+      {
+       "type": "version",
+       "cuisine": "central_asian",
+       "dish": "chuchvara",
+       "note": "Distinct regional versions of small meat dumplings served in broth.",
+       "src": []
+      }
+     ]
+    },
+    {
+     "id": "dingding_chaomian",
+     "name": "Dingding chaomian (diced noodle stir-fry)",
+     "native": "丁丁炒面",
+     "roman": "dingding chaomian",
+     "tier": "extended",
+     "category": "noodle",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      17,
+      18
+     ]
+    },
+    {
+     "id": "jiaoma_ji",
+     "name": "Jiaoma chicken (Sichuan pepper shredded chicken)",
+     "native": "椒麻鸡",
+     "roman": "jiaomaji",
+     "tier": "extended",
+     "category": "salad",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      11,
+      15,
+      19
+     ]
+    },
+    {
+     "id": "chao_mifen_xinjiang",
+     "name": "Xinjiang fried rice noodles",
+     "native": "炒米粉",
+     "roman": "chao mifen",
+     "tier": "extended",
+     "category": "noodle",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      11,
+      15,
+      19
+     ]
+    },
+    {
+     "id": "sangza",
+     "name": "Sangza (fried dough ropes)",
+     "native": "馓子 / ساڭزا",
+     "roman": "sanzi / sangza",
+     "tier": "extended",
+     "category": "snack",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      2,
+      20
      ]
     }
    ],
@@ -7440,6 +8353,23 @@
       2,
       3
      ]
+    },
+    {
+     "id": "lamb_tail_fat",
+     "native": "دنبه / 羊尾油",
+     "src": [
+      20,
+      14
+     ]
+    },
+    {
+     "id": "walnut",
+     "native": "核桃 / ياڭاق",
+     "src": [
+      2,
+      11,
+      14
+     ]
     }
    ],
    "sources": [
@@ -7453,19 +8383,32 @@
     "https://dcist.com/story/17/01/26/uyghur-cuisine-explainer",
     "https://en.wikipedia.org/wiki/Pilaf",
     "https://en.wikipedia.org/wiki/Laghman_%28food%29",
-    "https://en.wikipedia.org/wiki/Dapanji"
+    "https://en.wikipedia.org/wiki/Dapanji",
+    "https://www.chinadragontravel.com/xinjiang-food-guide-20-must-try-dishes-you-cant-miss-in-xinjiang/",
+    "https://justchinatours.com/10-essential-xinjiang-foods/",
+    "https://chinavisitguide.com/food/uyghur",
+    "https://www.trip.com/blog/xinjiang-food-guide/",
+    "https://www.xinjiangtravel.org/blog/characteristic-xinjiang-cuisine",
+    "https://www.asiaodysseytravel.com/xinjiang/food.html",
+    "https://www.sohu.com/a/543624444_121265844",
+    "https://lookxj.com/news/article-99.html",
+    "https://finance.sina.cn/2023-06-07/detail-imywmqym3797275.d.html",
+    "https://halalkitchenatlas.com/cuisines/uyghur/"
    ],
    "matches": {},
    "notes": [
     "Scope: oven-baked items are excluded: samsa (kao baozi, baked in a tunur), nang and girde bread, tunur kawap, bakkali-style cookies and pies.",
     "Id: laghman lives here (laghman_central_asian is the Central Asian version); polo_xinjiang is the Xinjiang version of plov.",
-    "Id: kawap, naren, yutaza, gosh_nan and matang are local names with no clash found in the existing parts files.",
-    "Uncertain: kawap (lamb skewers) is grilled over charcoal and is feasible at home; kao_quan_yang is marked infeasible. Dapanji is of Han and Hui origin in Xinjiang but all six sources call it a Xinjiang staple.",
+    "Id: kawap, naren, yutaza, gosh_nan, matang, gangzirou, chuchura, dingding_chaomian, jiaoma_ji, chao_mifen_xinjiang and sangza are local names with no clash found in the existing parts files. Pitir manta (thin-skinned steamed dumplings) is kept as an alias of manta because Wikipedia lists it as a variety of manta.",
+    "Uncertain: kawap (lamb skewers) is grilled over charcoal and is feasible at home. Dapanji is of Han and Hui origin in Xinjiang but most sources call it a Xinjiang staple.",
     "Uncertain: chili_flakes merges chili powder and flakes; Xinjiang sources list both.",
-    "Candidate: shorpa and suykash (Wikipedia only), suoman, nokot and serik ash (Uncornered Market only), chuchura and sangza and sambusa and maxar (Wikipedia only), yangza tang, naren-style stir-fried rice noodles and kaogeda (Travel of China only), piyaz baozi (Cathay Pacific only), gangzirou (China Xian Tour only) each had one usable publisher; the web search budget ran out before a second source could be found.",
-    "Candidate: vinegar (named for naren and as a table sauce by two sources but no single product id) and lamb tail fat or animal fat (Wikipedia, China Xian Tour) were left out of the pantry as too generic.",
-    "Scope: samsa, nang, girde nan, tunur kawap, baklava and napoleon cake are baked and left out; whole roast lamb (listed by China Xian Tour) is a showpiece and left out; suannai (thick yogurt) is covered by the yogurt pantry item, not a dish.",
-    "Uncertain: stuffed lamb intestine has only an English name in both sources; the Chinese name 米肠子 is from general knowledge and should be checked. Xinjiang ice cream native muzqaymaq is likewise unverified in the sources.",
+    "Uncertain: chuchura is described as small lamb dumplings in broth by two sources but as an offal soup with hand-rolled pasta by one; it is kept as a dumpling dish with a version link to chuchvara.",
+    "Uncertain: lamb_tail_fat is supported by one source naming fat-tail sheep fat and one naming rendered lamb fat in polo.",
+    "Candidate: suykash (Wikipedia only), suoman, nokot and serik ash (Uncornered Market only), sambusa and maxar (Wikipedia only), yangza tang and kaogeda (Travel of China only), piyaz baozi (Cathay Pacific only), red willow lamb skewers and spicy lamb trotters (China Dragon Travel only) each have one usable publisher.",
+    "Candidate: shorpa (lamb soup) has two sources but the same dish already lives in central_asian as shurpa, so it is not repeated here.",
+    "Candidate: vinegar as a laghman table condiment (Halal Kitchen Atlas only), cilantro (Halal Kitchen Atlas only) and paprika (China Visit Guide only) each have one source and are left out of the pantry.",
+    "Scope: samsa, nang, girde nan, tunur kawap, baklava and napoleon cake are baked and left out; whole roast lamb and tandoor pit lamb are showpieces and left out; suannai (thick yogurt) is covered by the yogurt pantry item, not a dish.",
+    "Uncertain: stuffed lamb intestine has only an English name in two sources; the Chinese name 米肠子 is from general knowledge and should be checked. Xinjiang ice cream native muzqaymaq is likewise unverified in the sources.",
     "Uncertain: source 5 (thebeijinger.com) did not respond on a later check, so goshnan (sources 2 and 5) could not be re-verified; Wikipedia does list goshnan.",
     "Id: manta has no clash in existing parts files (central_asian uses chuchvara and no bare manta); if Central Asian or Turkish lists add manta, theirs should be suffixed."
    ]
@@ -8175,6 +9118,109 @@
       1,
       2
      ]
+    },
+    {
+     "id": "bituu_shul",
+     "name": "Bituu shul",
+     "native": "битүү шөл",
+     "roman": "bitüü shöl",
+     "tier": "extended",
+     "category": "soup",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      7,
+      8,
+      10,
+      11,
+      12
+     ]
+    },
+    {
+     "id": "khuitsaa",
+     "name": "Khuitsaa",
+     "native": "хуйцаа",
+     "roman": "khuitsaa",
+     "tier": "extended",
+     "category": "stew",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      7,
+      10
+     ]
+    },
+    {
+     "id": "khailmag",
+     "name": "Khailmag",
+     "native": "хайлмаг",
+     "roman": "khailmag",
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      7,
+      9,
+      11
+     ]
+    },
+    {
+     "id": "byaslag",
+     "name": "Byaslag",
+     "native": "бяслаг",
+     "roman": "byaslag",
+     "tier": "extended",
+     "category": "snack",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      2,
+      6,
+      10
+     ]
+    },
+    {
+     "id": "shorlog",
+     "name": "Shorlog",
+     "native": "шорлог",
+     "roman": "shorlog",
+     "tier": "extended",
+     "category": "grill",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      10,
+      11
+     ]
+    },
+    {
+     "id": "kaz",
+     "name": "Kaz (horse rib sausage)",
+     "native": "хаз",
+     "roman": "khaz",
+     "tier": "extended",
+     "category": "other",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      6,
+      11
+     ]
+    },
+    {
+     "id": "hyaramtsag",
+     "name": "Hyaramtsag",
+     "native": "хярамцаг",
+     "roman": "khyaramtsag",
+     "tier": "extended",
+     "category": "soup",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      6,
+      11
+     ]
     }
    ],
    "pantry": [
@@ -8218,6 +9264,15 @@
       1,
       4
      ]
+    },
+    {
+     "id": "ghee",
+     "native": "шар тос",
+     "src": [
+      9,
+      11,
+      12
+     ]
     }
    ],
    "sources": [
@@ -8226,19 +9281,29 @@
     "https://en.wikipedia.org/wiki/Mongolian_cuisine",
     "https://insanelygoodrecipes.com/mongolian-foods/",
     "https://amp.cnn.com/cnn/travel/best-mongolia-foods-cmd",
-    "https://meanwhileinmongolia.com/traditional-mongolian-food/"
+    "https://meanwhileinmongolia.com/traditional-mongolian-food/",
+    "https://www.shantitravel.com/en/guide-travel-mongolia/mongolian-food",
+    "https://insightmongolia.com/guides/20-authentic-mongolian-foods-you-must-try",
+    "https://www.crazymasalafood.com/20-most-popular-foods-in-mongolia/",
+    "https://silkroadmongolia.com/mongolian-food/",
+    "https://www.aruvis.com/post/30-must-try-mongolian-dishes-a-food-lovers-guide-to-traditions-and-where-to-find-them",
+    "https://www.viewmongolia.com/mongolian-food.html",
+    "https://mongoliagrouptours.com/travel_tools/mongolian-cuisine-mongolian-dishes/"
    ],
    "matches": {},
    "notes": [
     "Scope: Mongolian seasoning is minimal (Wikipedia says spices are limited), so the pantry is short: fats and cultured dairy only.",
     "Scope: left out Mongolian beef and Mongolian barbecue (American Chinese and Taiwanese-origin inventions), suutei tsai, airag, shimiin arkhi, banshtai tsai (drinks), and ul boov (baked).",
     "Id: urum reuses the shared id kaymak in the pantry; the dish id is urum.",
-    "Uncertain: the web budget ran out, so few Mongolian sources were read.",
     "Scope: khorkhog (hot stones in a pot with meat) and boodog (stones in a whole animal) are left out as showpieces; uuts (steamed mutton back and tail) likewise.",
-    "Candidate: bituu shul (CNN Travel only), khailmag, jimbii, zookhii, tsotsgii, sulen hot pot each had one usable publisher; no further search was possible.",
     "Uncertain: gambir is a pan-cooked ghee flatbread per Wikipedia and a pancake per Chef's Pencil, so it counts as a griddle bread, not a baked one.",
     "Uncertain: eezgii (fried curd) has three sources but is rare in practice; chanasan_makh and urum are lightly sourced.",
-    "Uncertain: wild_leek native name мангир is from general knowledge, not from the sources, which call it ramsons and wild leeks. The tasteatlas and insanelygoodrecipes pages (sources 0 and 3) returned 403 on a later check, so claims resting on them could not be re-verified."
+    "Uncertain: wild_leek native name мангир is from general knowledge, not from the sources, which call it ramsons and wild leeks. The tasteatlas and insanelygoodrecipes pages (sources 0 and 3) returned 403 on a later check, so claims resting on them could not be re-verified.",
+    "Candidate: jimbii (sealed pot meat dish), gedes dotor (offal plate), niislel (salad), tumsnii huchmal (mashed potato meat bake), suutei guril (milk noodles), khar shul (black soup) and cream (tsotsgii) each have only one usable publisher so far.",
+    "Scope: lavsha or lapsha is treated as the same noodle soup as guriltai shul and not listed separately.",
+    "Uncertain: the native spellings of khuitsaa, kaz and hyaramtsag are from general knowledge, since the sources only give Latin spellings; sources spell khuitsaa also as khuistaa.",
+    "Uncertain: cumin, fennel seed and dill appear only as occasional seasonings of buuz and similar dishes, so they are not in the pantry.",
+    "Id: the pantry entry ghee covers shar tos (yellow butter), and butter stays as a separate entry for cream butter."
    ]
   },
   "vietnamese": {
@@ -10932,9 +11997,7 @@
     "Candidate: khao moo daeng, gaeng jued, gaeng liang, tom saep, kuay jab, mu kratha, chuchi pla, pad prik king, pad pong karee, goong ob woon sen, yam pla dook foo, pandan chicken, gai tod, por pia, khao khluk kapi, gaeng pa (jungle curry), hor mok, pla rad prik, pla neung manao, yam som o and mee krob had only one usable source or only a Wikipedia entry (Michelin pages could not be read).",
     "Candidate: kai jeow poo (crab omelette) appears on one page only and is tied to a single restaurant.",
     "Uncertain: pantry stock and a plain light soy sauce are shared ids; yellow_curry_paste and red_curry_paste reuse existing ids.",
-    "Uncertain: white pepper, coriander seed and cumin are used in Thai pastes but no pantry page read lists them as staples, so they are not in the pantry.",
-    "Scope: thong_yod added in the 2026-12-15 links review (fusion or descended dish).",
-    "Scope: foi_thong added in the 2026-12-15 links review (fusion or descended dish)."
+    "Uncertain: white pepper, coriander seed and cumin are used in Thai pastes but no pantry page read lists them as staples, so they are not in the pantry."
    ]
   },
   "lao": {
@@ -16401,11 +17464,7 @@
     "Uncertain: Tumpeng is a festive cone of rice with side dishes, not a single recipe; kept as rare and not core.",
     "Candidate: soto Lamongan, sop konro, semur, sate maranggi, karedok, rujak cingur, bakwan, capcay, risoles, lemper, es doger, babi kecap, sate babi, empal gentong, tahu campur, lontong balap, tahu telur, bakmi Jawa, mie kocok, sop iga had only Wikipedia or one other source so far.",
     "Uncertain: Many sources are travel listicles. Wikipedia list pages are used as one of two sources for most extended dishes.",
-    "Uncertain: Pantry entries rely on cookbook pantry pages from SBS, Sous Chef (Lara Lee), Daily Cooking Quest, Asian Inspirations and The Takeout, supplemented by dish-list pages that mention the ingredient as part of typical dishes. Spices such as cumin, cinnamon and nutmeg have thin support.",
-    "Scope: selat_solo added in the 2026-12-15 links review (fusion or descended dish).",
-    "Scope: bistik_jawa added in the 2026-12-15 links review (fusion or descended dish).",
-    "Scope: semur_daging added in the 2026-12-15 links review (fusion or descended dish).",
-    "Scope: lontong_cap_go_meh added in the 2026-12-15 links review (fusion or descended dish)."
+    "Uncertain: Pantry entries rely on cookbook pantry pages from SBS, Sous Chef (Lara Lee), Daily Cooking Quest, Asian Inspirations and The Takeout, supplemented by dish-list pages that mention the ingredient as part of typical dishes. Spices such as cumin, cinnamon and nutmeg have thin support."
    ]
   },
   "filipino": {
@@ -18032,9 +19091,7 @@
     "Uncertain: Siopao and siomai are Chinese-Filipino dishes now treated as Filipino street and snack food; siopao has two sources, siomai only Wikipedia.",
     "Candidate: dinengdeng, bistek Tagalog, escabeche, beef pares, siomai, ensaladang talong, igado, palitaw, camote cue, adobong pusit, sinampalukang manok, salpicao, lechon paksiw had only Wikipedia or fewer than two sources so far.",
     "Uncertain: Filipino sources used are mostly travel and food-media listicles plus Wikipedia lists; Kawaling Pinoy was not readable. Panlasang Pinoy pages are used where they list dishes.",
-    "Uncertain: Pantry rests on seven pantry pages (Tasting Table, Splendid Table, Tatler Asia, SBS, Alton Brown, Yahoo, Remitly, Daily Meal). Bagoong is kept as its own id rather than merged with terasi because a cook would not swap them in kare-kare or pinakbet.",
-    "Scope: bistek_tagalog added in the 2026-12-15 links review (fusion or descended dish).",
-    "Scope: sopas added in the 2026-12-15 links review (fusion or descended dish)."
+    "Uncertain: Pantry rests on seven pantry pages (Tasting Table, Splendid Table, Tatler Asia, SBS, Alton Brown, Yahoo, Remitly, Daily Meal). Bagoong is kept as its own id rather than merged with terasi because a cook would not swap them in kare-kare or pinakbet."
    ]
   },
   "pakistani": {
@@ -19930,6 +20987,250 @@
        ]
       }
      ]
+    },
+    {
+     "id": "dal_baati_churma",
+     "name": "Dal baati churma",
+     "native": "दाल बाटी चूरमा",
+     "roman": "dal baati churma",
+     "tier": "core",
+     "category": "other",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      18,
+      22,
+      23,
+      25
+     ]
+    },
+    {
+     "id": "laal_maas",
+     "name": "Laal maas",
+     "native": "लाल मास",
+     "roman": "laal maas",
+     "tier": "core",
+     "category": "braise",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      18,
+      22,
+      23,
+      24
+     ]
+    },
+    {
+     "id": "gatte_ki_sabzi",
+     "name": "Gatte ki sabzi",
+     "native": "गट्टे की सब्ज़ी",
+     "roman": "gatte ki sabzi",
+     "tier": "extended",
+     "category": "stew",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      18,
+      22,
+      23,
+      24,
+      25
+     ]
+    },
+    {
+     "id": "ker_sangri",
+     "name": "Ker sangri",
+     "native": "केर सांगरी",
+     "roman": "ker sangri",
+     "tier": "extended",
+     "category": "side",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      18,
+      22,
+      23,
+      24,
+      25
+     ]
+    },
+    {
+     "id": "mawa_kachori",
+     "name": "Mawa kachori",
+     "native": "मावा कचौड़ी",
+     "roman": "mawa kachori",
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      18,
+      22,
+      23,
+      24
+     ]
+    },
+    {
+     "id": "ghewar",
+     "name": "Ghewar",
+     "native": "घेवर",
+     "roman": "ghevar",
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      18,
+      23
+     ]
+    },
+    {
+     "id": "mirchi_vada",
+     "name": "Mirchi vada",
+     "native": "मिर्ची वड़ा",
+     "roman": "mirchi vada",
+     "tier": "extended",
+     "category": "snack",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      23,
+      24
+     ]
+    },
+    {
+     "id": "galouti_kebab",
+     "name": "Galouti kebab",
+     "native": "गलौटी कबाब",
+     "roman": "galauti kabab",
+     "tier": "extended",
+     "category": "grill",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      19,
+      26,
+      28
+     ],
+     "aliases": [
+      "Galawati kebab",
+      "Tunday kebab"
+     ]
+    },
+    {
+     "id": "gushtaba",
+     "name": "Gushtaba",
+     "native": "गुश्ताबा",
+     "roman": "gushtaba",
+     "tier": "extended",
+     "category": "braise",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      21,
+      27
+     ]
+    },
+    {
+     "id": "rista",
+     "name": "Rista",
+     "native": "रिस्ता",
+     "roman": "rista",
+     "tier": "extended",
+     "category": "braise",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      21,
+      27
+     ]
+    },
+    {
+     "id": "tabak_maaz",
+     "name": "Tabak maaz",
+     "native": "तबक माज़",
+     "roman": "tabak maaz",
+     "tier": "extended",
+     "category": "fried",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      20,
+      27
+     ]
+    },
+    {
+     "id": "yakhni",
+     "name": "Yakhni",
+     "native": "यख़नी",
+     "roman": "yakhni",
+     "tier": "extended",
+     "category": "braise",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      20,
+      21
+     ]
+    },
+    {
+     "id": "haak_saag",
+     "name": "Haak saag",
+     "native": "हाक साग",
+     "roman": "haak saag",
+     "tier": "extended",
+     "category": "side",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      20,
+      21
+     ]
+    },
+    {
+     "id": "modur_pulav",
+     "name": "Modur pulav",
+     "native": "मोदुर पुलाव",
+     "roman": "modur pulav",
+     "tier": "extended",
+     "category": "rice",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      20,
+      21
+     ]
+    },
+    {
+     "id": "papdi_chaat",
+     "name": "Papdi chaat",
+     "native": "पापड़ी चाट",
+     "roman": "papdi chaat",
+     "tier": "core",
+     "category": "street",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      28,
+      29,
+      30
+     ]
+    },
+    {
+     "id": "litti_chokha",
+     "name": "Litti chokha",
+     "native": "लिट्टी चोखा",
+     "roman": "litti chokha",
+     "tier": "extended",
+     "category": "street",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      28,
+      29,
+      30,
+      31
+     ]
     }
    ],
    "pantry": [
@@ -20111,6 +21412,72 @@
       0,
       1
      ]
+    },
+    {
+     "id": "asafoetida",
+     "native": "हींग",
+     "src": [
+      0,
+      34
+     ]
+    },
+    {
+     "id": "mustard_oil",
+     "native": "सरसों का तेल",
+     "src": [
+      0,
+      32
+     ]
+    },
+    {
+     "id": "chaat_masala",
+     "native": "चाट मसाला",
+     "src": [
+      0,
+      26
+     ]
+    },
+    {
+     "id": "khoya",
+     "native": "खोया",
+     "src": [
+      0,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "bay_leaf",
+     "native": "तेज पत्ता",
+     "src": [
+      33,
+      34
+     ]
+    },
+    {
+     "id": "cinnamon",
+     "native": "दालचीनी",
+     "src": [
+      33,
+      34
+     ]
+    },
+    {
+     "id": "clove",
+     "native": "लौंग",
+     "src": [
+      33,
+      34
+     ]
+    },
+    {
+     "id": "black_cardamom",
+     "native": "बड़ी इलायची",
+     "src": [
+      0,
+      33,
+      34
+     ]
     }
    ],
    "sources": [
@@ -20131,23 +21498,37 @@
     "https://www.sbs.com.au/food/article/get-on-board-with-railway-mutton-curry/5irqo0s39",
     "https://www.slurrp.com/article/railway-mutton-curry-tracing-history-of-the-golden-curry-from-the-british-indian-railways-1639204073896",
     "https://en.wikipedia.org/wiki/Biryani",
-    "https://en.wikipedia.org/wiki/Jalebi"
+    "https://en.wikipedia.org/wiki/Jalebi",
+    "https://traveltriangle.com/blog/food-of-rajasthan/",
+    "https://www.incredibleindia.gov.in/en/uttar-pradesh/lucknow/food-guide-what-and-where-to-eat-in-lucknow",
+    "https://outlooktraveller.com/ampstories/experiences/food-and-drink/top-10-dishes-to-try-on-your-kashmir-trip",
+    "https://www.pinkvilla.com/stories/lifestyle/10-famous-dishes-of-kashmir-1327100",
+    "https://www.yoyotripsindia.com/blog/famous-food-of-rajasthan/",
+    "https://www.thrillophilia.com/famous-dishes-of-rajasthan",
+    "https://experiencemyindia.com/10-famous-foods-in-rajasthan-that-you-must-try/",
+    "https://en.wikipedia.org/wiki/Rajasthani_cuisine",
+    "https://en.wikipedia.org/wiki/Awadhi_cuisine",
+    "https://en.wikipedia.org/wiki/Wazwan",
+    "https://holidify.com/pages/street-food-in-india-1549.html",
+    "https://www.thedailyjagran.com/trending/list-of-most-loved-street-food-in-india-and-why-it-is-popular-10251334",
+    "https://traveltriangle.com/blog/list-of-popular-indian-snacks-you-must-try/",
+    "https://www.outlooktraveller.com/ampstories/experiences/food-and-drink/10-lip-smacking-street-foods-from-different-indian-states",
+    "https://www.finedininglovers.com/explore/articles/5-essential-ingredients-punjabi-food",
+    "https://ministryofcurry.com/essential-indian-spices",
+    "https://www.tasteofhome.com/collection/indian-spices-and-herbs/"
    ],
    "matches": {},
    "notes": [
-    "Uncertain: only 8 pages were readable because the web budget ran out. Dal baati churma, ghewar, gushtaba, galouti kebab and thandai have only one publisher so far and are candidates.",
-    "Candidate: Dal baati churma, ghewar, gushtaba, galouti kebab, thandai, paneer tikka, chilli paneer, phirni, kulfi falooda, papdi chaat, chicken tikka masala, rumali roti, litti chokha, gatte ki sabzi, laal maas, nihari, haleem, shami kebab, boondi, bharwan karela; each had only one publisher in the pages read.",
-    "Scope: Rajasthani, Awadhi and Kashmiri dishes are thin because those regional pages could not be opened; the list leans Punjabi and Delhi. Nihari and falooda live under Pakistani.",
+    "Uncertain: Candidates still short of a second publisher: paneer tikka, chilli paneer, kulfi falooda, rumali roti, kakori kebab, aab gosht, nadru yakhni, bharwan karela, boondi.",
+    "Scope: Nihari, haleem and falooda live under Pakistani, phirni under South Indian, chicken tikka masala under British and Irish, and Awadhi shami kebab is not listed because shami_kebab_pakistani holds it. Thandai is left out as a drink.",
+    "Scope: Kashmiri, Rajasthani, Awadhi and Bihari dishes are included alongside the Punjabi and Delhi core. Rajasthani and Kashmiri dishes are covered by travel and food pages, so tier and rarity labels are my judgement.",
+    "Uncertain: Dal baati churma and litti chokha use baked or coal-roasted dough balls but are served as a dal and side meal, not as a baked good, so they are kept.",
     "Uncertain: Dal tadka is merged with dal fry; sources use both names for the same tempered dal.",
     "Uncertain: TasteAtlas pages (indices 2, 3, 4) count as one publisher; their rankings were only readable for the first 20 entries. Rarity and tier labels are my judgement, not from sources.",
     "Uncertain: Lassi is kept as a thick food-like drink; kulfi and pani puri are placed here though Pakistani sources also list them.",
-    "Scope: Pantry leaves out garlic, onion, tomato, cream, milk, besan and dals as non-flavor or staple items. Asafoetida, mustard oil, chaat masala, kewra and khoya were named by only one opened source and are left out.",
-    "Scope: chicken_manchurian added in the 2026-12-15 links review (fusion or descended dish).",
-    "Scope: gobi_manchurian added in the 2026-12-15 links review (fusion or descended dish).",
-    "Scope: chilli_chicken added in the 2026-12-15 links review (fusion or descended dish).",
-    "Scope: hakka_noodles added in the 2026-12-15 links review (fusion or descended dish).",
-    "Scope: chicken_lollipop added in the 2026-12-15 links review (fusion or descended dish).",
-    "Scope: railway_mutton_curry added in the 2026-12-15 links review (fusion or descended dish)."
+    "Id: Galouti kebab carries Tunday kebab as an alias because the cited pages describe it as the same minced meat kebab.",
+    "Scope: Pantry leaves out garlic, onion, tomato, cream, milk, besan and dals as non-flavor or staple items. Kewra water, ajwain and amchur were named by only one opened source for this cuisine and are left out. Bay leaf, cinnamon, clove and black cardamom are cited from general Indian spice guides.",
+    "Scope: Chicken Manchurian, gobi Manchurian, chilli chicken, hakka noodles and chicken lollipop are Indian Chinese dishes kept here as fusion or descended dishes. Railway mutton curry is kept as a descended dish from the British Indian railways."
    ]
   },
   "nepali": {
@@ -21750,8 +23131,7 @@
     "Uncertain: Several deep cuts (daab chingri, muri ghonto, moong dal with fish head, lau chingri, mochar ghonto) are backed mostly by Cultural India's long list plus one other source. Daab chingri is served in a coconut shell and may be hard to make at home.",
     "Uncertain: Nigella, fennel, fenugreek and radhuni entries rest on panch phoron pages and Cultural India, which name them as parts of the blend or of the Bengali spice set.",
     "Candidate: Kasundi, posto bata, chotpoti, mughlai paratha, rezala, panta bhat, shutki bhuna, dhokar dalna, kanchkolar kofta, chhanar dalna, sitabhog, mihidana and doi chira were each named by only one source I could read.",
-    "Scope: Cutlets and fish kabiraji are left out as overlapping with fish fry and chop.",
-    "Scope: fish_kabiraji added in the 2026-12-15 links review (fusion or descended dish)."
+    "Scope: Cutlets and fish kabiraji are left out as overlapping with fish fry and chop."
    ]
   },
   "south_indian": {
@@ -23435,7 +24815,7 @@
    ],
    "matches": {},
    "notes": [
-    "Scope: Goa is in this territory but only vindaloo is listed (Wikipedia, Travelogy India and Chef's Pencil). Bebinca is baked and was dropped; xacuti, sorpotel, cafreal and balchao are candidates with no second source read. No Maharashtra coast dish is listed.",
+    "Scope: Goa is in this territory; vindaloo, sorpotel and chicken cafreal are listed. Bebinca is left out as baked; xacuti and balchao are candidates with no second source read. No Maharashtra coast dish is listed.",
     "Scope: Hyderabadi dishes are included because Telangana is in the territory. Lakshadweep dishes were not researched.",
     "Id: haleem_hyderabadi is suffixed because a bare haleem id already exists in another part file. hyderabadi_biryani keeps a bare id since Telangana is its home, and the generic biryani id already exists from north_indian.",
     "Id: idiyappam and appam are the South Indian forms; Sri Lankan string_hoppers and hoppers keep their own ids in the sri_lankan file.",
@@ -23448,9 +24828,7 @@
     "Scope: Drinks left out: filter coffee, Irani chai and jigarthanda. Baked items left out: Osmania biscuit, bebinca, khara biscuit style items.",
     "Candidate: Kothu parotta, pepper chicken fry, mutton chukka, nandu masala, kola urundai, kal dosa, ariselu, adhirasam, unniyappam, egg roast, vangi bath, goli baje, Mangalore buns, set dosa, kosambari, shahi tukda, shikampuri kebab, dum ka murgh, lukhmi, pathar ka gosht, pappu, uppudu pindi, ragi sangati with natu kodi pulusu; each had one publisher or only a passing mention.",
     "Uncertain: Pantry type for kokum is other (a souring agent with no listed type). gingelly_oil is kept apart from the toasted sesame_oil id because cold pressed nallennai is not swappable. Candidates left out of the pantry for one source: sambar powder, garam masala, poppy seed.",
-    "Uncertain: pantry native names are Tamil except kokum (Kannada), saffron, gongura and avakaya (Telugu). fresh_chili and north_indian's green_chili may be merged.",
-    "Scope: sorpotel added in the 2026-12-15 links review (fusion or descended dish).",
-    "Scope: chicken_cafreal added in the 2026-12-15 links review (fusion or descended dish)."
+    "Uncertain: pantry native names are Tamil except kokum (Kannada), saffron, gongura and avakaya (Telugu). fresh_chili and north_indian's green_chili may be merged."
    ]
   },
   "sri_lankan": {
@@ -27441,8 +28819,7 @@
     "Uncertain: the native Arabic and Hebrew spellings and the romanizations were written from general knowledge, not verified on each source page.",
     "Uncertain: musakhan is served on taboon bread, which is baked; it is kept because the dish is a roast chicken and onion dish, with the bread as the base.",
     "Candidate: kibbeh labanieh (one publisher), yalanji, kishk soup, ashta, znoud el sit, hindbeh, samke harra, rishta, farrouj meshwi, halloumi, galayet bandora, sumagiyyeh and hummus bil lahme appeared on only one publisher or only in passing.",
-    "Candidate: lentil soup (shorbat adas) had no solid second publisher. Bamia (okra stew) is cooked here too but lives under Egyptian.",
-    "Scope: schnitzel_israeli added in the 2026-12-15 links review (fusion or descended dish)."
+    "Candidate: lentil soup (shorbat adas) had no solid second publisher. Bamia (okra stew) is cooked here too but lives under Egyptian."
    ]
   },
   "persian": {
@@ -28461,8 +29838,7 @@
     "Candidate: ash-e jo (barley soup), reshteh polo, kabab tabei, kuku sibzamini, sirabi, khoresh gheisi, ash-e anar, havij polo and halva had only one non-Wikipedia source in what was read.",
     "Candidate: ghee (roghan heyvani) and dried plum (aloo bokhara) appear on only one pantry page that was read.",
     "Excluded: doogh (thin yogurt drink), tea, sangak, barbari and lavash (baked breads), baklava, koloocheh and nan-e berenji (baked sweets).",
-    "Scope: the input file lists no jonnyDishes for this cuisine, so matches is empty.",
-    "Scope: salad_olivieh added in the 2026-12-15 links review (fusion or descended dish)."
+    "Scope: the input file lists no jonnyDishes for this cuisine, so matches is empty."
    ]
   },
   "central_asian": {
@@ -29191,8 +30567,7 @@
     "Uncertain: gutap is a Turkmen griddle-fried stuffed flatbread; ichlekli and fitchi are left out because they are oven pies.",
     "Uncertain: pantry is thin because most sources describe Central Asian food as lightly spiced; cumin, barberry, dill, qurut, sour cream and lamb tail fat are the flavor core, and 'chili_flakes' rests on mixed regional mentions.",
     "Candidate: tukhum barak, hasip, kespe, syrne, koktal, irimshik, jarkop, kutabi, tushbera and sherbet had only one non-Wikipedia source; kuza shurpa was left out as a clay-pot dish.",
-    "Scope: the input file lists no jonnyDishes for this cuisine, so matches is empty.",
-    "Scope: morkovcha added in the 2026-12-15 links review (fusion or descended dish)."
+    "Scope: the input file lists no jonnyDishes for this cuisine, so matches is empty."
    ]
   },
   "afghan": {
@@ -32768,9 +34143,7 @@
     "Uncertain: grains_of_paradise cites a Salon essay by a Nigerian cook (alligator pepper as grains of paradise) next to Wikipedia; grains_of_selim cites Wikipedia and a Liberian travel guide.",
     "Candidate: bourakhe, ketoun and yetisse (Guinea), garba, claclo, placali and foutou (Cote d'Ivoire), mokor and granat cake (Sierra Leone), akoumé-like watche/atassi, hankpete and telibo (Benin), thiakry, firire and pastels (Senegal), calulu (Cabo Verde), ebbeh, angwamo, yam pottage (asaro) and ayoyo soup (Ghana) each had only one readable source and are left out.",
     "Candidate: Hausa koko and koose (Ghana) only had one source naming koko as a dish, and koose is covered by Nigerian akara; fonio and bissap are a grain and a drink and were left out. Dibi/suya-style grills are covered by brochettes and dibi.",
-    "Candidate: pantry items with one source only (ogiri, baobab leaf powder, kpakpo shito chili, prekese, tamarind, nutmeg) were left out; a Mali, Burkina Faso and Guinea sauce-and-to block is thin because Chef's Pencil pages for Mali and Burkina Faso did not load.",
-    "Scope: canja_cape_verdean added in the 2026-12-15 links review (fusion or descended dish).",
-    "Scope: feijoada_cape_verdean added in the 2026-12-15 links review (fusion or descended dish)."
+    "Candidate: pantry items with one source only (ogiri, baobab leaf powder, kpakpo shito chili, prekese, tamarind, nutmeg) were left out; a Mali, Burkina Faso and Guinea sauce-and-to block is thin because Chef's Pencil pages for Mali and Burkina Faso did not load."
    ]
   },
   "nigerian": {
@@ -34444,9 +35817,7 @@
     "Id: xalwo uses the Somali name because Somali xalwo is a starch and ghee confection, not tahini or semolina halva.",
     "Candidate: ayibe cheese, minchet abish, yataklete kilkil, fossolia, timatim, asa tibs, dabo kolo, atkilt wat, suqaar, soor and mushaari each had one source among the pages read.",
     "Candidate: Eritrean tsebhi dinich, shlsi and qulwa came from one source (Chef's Pencil) only.",
-    "Uncertain: ajwain, nigella and fenugreek are spices that the pantry sources name as Ethiopian staples; cardamom is separate from korarima because both are named separately in sources.",
-    "Scope: lasagna_ethiopian added in the 2026-12-15 links review (fusion or descended dish).",
-    "Scope: pasta_al_sugo_berbere added in the 2026-12-15 links review (fusion or descended dish)."
+    "Uncertain: ajwain, nigella and fenugreek are spices that the pantry sources name as Ethiopian staples; cardamom is separate from korarima because both are named separately in sources."
    ]
   },
   "east_african": {
@@ -35955,10 +37326,7 @@
     "Scope: rooibos tea is left out as a thin drink. Cornmeal and samp are left out of the pantry as staple starches.",
     "Candidate (one or two weak mentions): smiley (cooked head), snoek on the braai, samoosas, biryani, pumpkin fritters, fish and chips, roosterkoek, potbrood, mopane worms, canned pilchards.",
     "Uncertain: umngqusho and denningvleis tiers and rarities are my judgement. Pickled fish is marked legendary as a Cape festive (Easter) dish, but the sources I read only name it, they do not say it is festive.",
-    "Uncertain: walkie talkies is the Wikipedia/IYP street name for chicken feet; native uses the Zulu amanqina from Wikipedia.",
-    "Scope: durban_curry added in the 2026-12-15 links review (fusion or descended dish).",
-    "Scope: durban_breyani added in the 2026-12-15 links review (fusion or descended dish).",
-    "Scope: koesisters added in the 2026-12-15 links review (fusion or descended dish)."
+    "Uncertain: walkie talkies is the Wikipedia/IYP street name for chicken feet; native uses the Zulu amanqina from Wikipedia."
    ]
   },
   "british_irish": {
@@ -36874,10 +38242,7 @@
     "Candidate: potted shrimp, pease pudding, pigs in blankets, kippers, faggots, ploughman's lunch, coronation chicken, fish pie, mince and tatties, Cumberland sausage, summer pudding and Anglesey eggs each had only one readable source or only a Wikipedia mention, so they are left out.",
     "Candidate: pantry items mint sauce, apple sauce, Marmite, piccalilli, pickled onions and Stilton each had only one readable source.",
     "Candidate: black pudding is named in many sources but is treated as a breakfast component, not a separate dish.",
-    "Scope: Falklands, Saint Helena, Channel Islands and Isle of Man have no separate dishes on the list. Welsh, Scottish and Irish dishes sit in one cuisine by the game's map.",
-    "Scope: chicken_balti added in the 2026-12-15 links review (fusion or descended dish).",
-    "Scope: mulligatawny added in the 2026-12-15 links review (fusion or descended dish).",
-    "Scope: coronation_chicken added in the 2026-12-15 links review (fusion or descended dish)."
+    "Scope: Falklands, Saint Helena, Channel Islands and Isle of Man have no separate dishes on the list. Welsh, Scottish and Irish dishes sit in one cuisine by the game's map."
    ]
   },
   "nordic": {
@@ -39109,8 +40474,7 @@
     "Uncertain: moules-frites is a Belgian and northern French national dish; kept under French because the map territory includes Belgium. Carbonnade flamande is likewise Franco-Belgian.",
     "Uncertain: veal marengo is cited from a French dishes list and a BBC Good Food chicken marengo collection entry, so the veal or chicken form is not settled. Crêpes Suzette is a flambéed crêpe dessert, kept as a stovetop dessert.",
     "Scope: socca (usually baked in a hot oven), pissaladière, tarte flambée, flamiche, Paris-Brest, profiteroles, gougères, canelés, kouign-amann and gâteau basque were not added as baked goods or choux pastry. Mont d'Or baked cheese was left out as a baked-cheese dish with one source.",
-    "Id: new ids hachis_parmentier (British cottage pie is separate), carbonnade_flamande, moules_frites were checked against all parts files.",
-    "Scope: couscous_royal added in the 2026-12-15 links review (fusion or descended dish)."
+    "Id: new ids hachis_parmentier (British cottage pie is separate), carbonnade_flamande, moules_frites were checked against all parts files."
    ]
   },
   "german_austrian": {
@@ -40130,8 +41494,7 @@
     "Uncertain: tafelspitz, weisswurst, leberkase, saumagen and blutwurst use category other because no listed category fits (boiled beef, simmered sausage, loaf, stuffed stomach).",
     "Uncertain: Goulash (Gulasch) is a common Austrian and German dish too, but its home is Hungary, so the bare id goulash is in hungarian.json and not repeated here.",
     "Uncertain: pantry bacon and lard are listed because Speck and Schmalz recur across the dish pages; the evidence is dish text rather than a dedicated pantry page. Pumpkin seed oil has only austria.info, Chef's Pencil, Will Fly for Food or Wikipedia as support and is Styrian specific.",
-    "Scope: beer, rye flour, potato and cabbage are left out of the pantry as drink, staple starch and ordinary vegetables.",
-    "Scope: soljanka added in the 2026-12-15 links review (fusion or descended dish)."
+    "Scope: beer, rye flour, potato and cabbage are left out of the pantry as drink, staple starch and ordinary vegetables."
    ]
   },
   "eastern_european": {
@@ -44384,8 +45747,7 @@
     "Candidate: bacalhau com natas, pataniscas de bacalhau, caracóis, leite-creme, arroz de tamboril, arroz de lingueirão, sopa de peixe, torresmos, salada de polvo and cabrito assado each had only one clean source.",
     "Candidate: massa de pimentão (red pepper paste) had only the Taste of Lisboa page; salt cod (bacalhau) is the defining ingredient but is a main protein and so is left out of the pantry.",
     "Candidate: rissois (fried pastry turnovers); only Wikipedia and Wikivoyage support it, which count as one publisher.",
-    "Candidate: arroz de cabidela; only Wikipedia and Wikivoyage support it, which count as one publisher.",
-    "Scope: pudim flan dropped; it is baked in a water bath, like flan elsewhere, and had only Wikipedia support."
+    "Candidate: arroz de cabidela; only Wikipedia and Wikivoyage support it, which count as one publisher."
    ]
   },
   "italian": {
@@ -48861,12 +50223,7 @@
     "Uncertain: several pairs cite two 24/7 Wall St pages or Wikipedia as one publisher, so each entry is paired with a different publisher. Many regional entries (spiedies, chicken_riggies, horseshoe_sandwich, goetta, scrapple, toasted_ravioli) rest on one list article plus Wikipedia's regional dish list.",
     "Uncertain: American pantry support is thin because no source lists American flavor ingredients as such. Entries were kept where a condiment poll or list (Chowhound, Cheapism, Tasting Table) or a dish list names them; ketchup and cheddar in particular are named in passing.",
     "Candidate: French fries, tater tots, deviled eggs, popcorn, grilled cheese, BLT, Caesar salad, tuna melt, Kansas City burnt ends, Cuban sandwich (Southern), s'mores, sloppy joe, hotdish, Navajo taco and fry bread, Polish boy and loose meat sandwich each have only one usable source so far.",
-    "Uncertain: native equals the English name for every entry, since the cuisine's language is English. Rarity and tier are judgement calls on a list this broad.",
-    "Scope: chop_suey added in the 2026-12-15 links review (fusion or descended dish).",
-    "Scope: crab_rangoon added in the 2026-12-15 links review (fusion or descended dish).",
-    "Scope: orange_chicken added in the 2026-12-15 links review (fusion or descended dish).",
-    "Scope: chicken_parmesan added in the 2026-12-15 links review (fusion or descended dish).",
-    "Scope: chimichanga added in the 2026-12-15 links review (fusion or descended dish)."
+    "Uncertain: native equals the English name for every entry, since the cuisine's language is English. Rarity and tier are judgement calls on a list this broad."
    ]
   },
   "southern_soul": {
@@ -50188,8 +51545,7 @@
     "Candidate: Grillades and grits, crawfish pie, crawfish bisque, oysters Bienville, calas, pain perdu, trout meuniere, eggs Sardou, stuffed mirliton, chicken fricassee, yaka mein, head cheese and smothered turkey necks (Wikipedia or one other page only); fried alligator (Mashed, Cook Clean Repeat and Wikipedia mention it but not as a named staple dish); bread pudding with whiskey sauce (baked, left out); boudin balls are folded into boudin.",
     "Scope: pantry leaves out the holy trinity vegetables (bell pepper, celery, onion), garlic and scallion as ordinary vegetables or near-universal aromatics, and leaves out rice, flour, okra, tomato and the proteins (crawfish, shrimp, oyster).",
     "Uncertain: andouille and tasso are kept as cured meats used as seasoning (Cooking Louisiana calls them seasoning meats); crab boil seasoning is only on Wikipedia pages and is not listed.",
-    "Id: pecan, hot_sauce, cayenne, thyme, parsley and bay_leaf are shared ids with southern_soul and other regions. Gumbo z'herbes is a separate id from gumbo because sources name it as its own Good Friday dish.",
-    "Scope: yaka_mein added in the 2026-12-15 links review (fusion or descended dish)."
+    "Id: pecan, hot_sauce, cayenne, thyme, parsley and bay_leaf are shared ids with southern_soul and other regions. Gumbo z'herbes is a separate id from gumbo because sources name it as its own Good Friday dish."
    ]
   },
   "mexican": {
@@ -51014,6 +52370,245 @@
       16,
       18
      ]
+    },
+    {
+     "id": "queso_fundido",
+     "name": "Queso fundido",
+     "native": "Queso fundido / Queso flameado",
+     "roman": null,
+     "tier": "extended",
+     "category": "side",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      18,
+      24
+     ]
+    },
+    {
+     "id": "rajas_con_crema",
+     "name": "Rajas con crema",
+     "native": "Rajas con crema",
+     "roman": null,
+     "tier": "extended",
+     "category": "side",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      18,
+      25
+     ]
+    },
+    {
+     "id": "enfrijoladas",
+     "name": "Enfrijoladas",
+     "native": "Enfrijoladas",
+     "roman": null,
+     "tier": "extended",
+     "category": "other",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      21,
+      26
+     ]
+    },
+    {
+     "id": "tacos_de_canasta",
+     "name": "Tacos de canasta",
+     "native": "Tacos de canasta",
+     "roman": null,
+     "tier": "extended",
+     "category": "street",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      18,
+      21
+     ]
+    },
+    {
+     "id": "pipian",
+     "name": "Pipián",
+     "native": "Pipián",
+     "roman": null,
+     "tier": "extended",
+     "category": "braise",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      18,
+      21
+     ]
+    },
+    {
+     "id": "escamoles",
+     "name": "Escamoles",
+     "native": "Escamoles",
+     "roman": null,
+     "tier": "extended",
+     "category": "other",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      5,
+      21
+     ]
+    },
+    {
+     "id": "sopa_de_fideo",
+     "name": "Sopa de fideo",
+     "native": "Sopa de fideo",
+     "roman": null,
+     "tier": "extended",
+     "category": "soup",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      22,
+      23
+     ]
+    },
+    {
+     "id": "tinga_de_pollo",
+     "name": "Tinga de pollo",
+     "native": "Tinga de pollo",
+     "roman": null,
+     "tier": "extended",
+     "category": "stew",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      21,
+      23
+     ]
+    },
+    {
+     "id": "nopalitos",
+     "name": "Nopalitos",
+     "native": "Ensalada de nopalitos",
+     "roman": null,
+     "tier": "extended",
+     "category": "salad",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      18,
+      27
+     ]
+    },
+    {
+     "id": "memelas",
+     "name": "Memelas",
+     "native": "Memelas",
+     "roman": null,
+     "tier": "extended",
+     "category": "street",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      4,
+      21,
+      28
+     ]
+    },
+    {
+     "id": "panuchos",
+     "name": "Panuchos",
+     "native": "Panuchos",
+     "roman": null,
+     "tier": "extended",
+     "category": "street",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      29,
+      30
+     ]
+    },
+    {
+     "id": "salbutes",
+     "name": "Salbutes",
+     "native": "Salbutes",
+     "roman": null,
+     "tier": "extended",
+     "category": "street",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      29,
+      31
+     ]
+    },
+    {
+     "id": "papadzules",
+     "name": "Papadzules",
+     "native": "Papadzules",
+     "roman": null,
+     "tier": "extended",
+     "category": "other",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      5,
+      29
+     ]
+    },
+    {
+     "id": "relleno_negro",
+     "name": "Relleno negro",
+     "native": "Relleno negro",
+     "roman": null,
+     "tier": "extended",
+     "category": "braise",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      29,
+      30
+     ]
+    },
+    {
+     "id": "huevos_motulenos",
+     "name": "Huevos motuleños",
+     "native": "Huevos motuleños",
+     "roman": null,
+     "tier": "extended",
+     "category": "other",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      5,
+      29
+     ]
+    },
+    {
+     "id": "poc_chuc",
+     "name": "Poc chuc",
+     "native": "Poc chuc",
+     "roman": null,
+     "tier": "extended",
+     "category": "grill",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      29,
+      31
+     ]
+    },
+    {
+     "id": "queso_relleno",
+     "name": "Queso relleno",
+     "native": "Queso relleno",
+     "roman": null,
+     "tier": "extended",
+     "category": "other",
+     "rarity": "legendary",
+     "abroad": false,
+     "src": [
+      30,
+      31
+     ]
     }
    ],
    "pantry": [
@@ -51224,6 +52819,30 @@
       11,
       1
      ]
+    },
+    {
+     "id": "cotija",
+     "native": "Queso cotija",
+     "src": [
+      11,
+      23
+     ]
+    },
+    {
+     "id": "clove",
+     "native": "Clavo",
+     "src": [
+      11,
+      10
+     ]
+    },
+    {
+     "id": "lime",
+     "native": "Limón",
+     "src": [
+      11,
+      23
+     ]
     }
    ],
    "sources": [
@@ -51247,19 +52866,29 @@
     "https://www.spanishdict.com/guide/10-mexican-dishes-that-arent-tacos",
     "https://www.berlitz.com/blog/mexican-food-cuisine-dishes-desserts-appetizers",
     "https://en.wikipedia.org/wiki/Tacos_al_pastor",
-    "https://en.wikipedia.org/wiki/Churro"
+    "https://en.wikipedia.org/wiki/Churro",
+    "https://www.willflyforfood.net/mexican-food",
+    "https://www.tastingtable.com/2318183/best-mexican-soups-must-try/",
+    "https://en.wikivoyage.org/wiki/Mexican_cuisine",
+    "https://en.wikipedia.org/wiki/Queso_flameado",
+    "https://en.wikipedia.org/wiki/Rajas_con_crema",
+    "https://en.wikipedia.org/wiki/Enfrijoladas",
+    "https://en.wikipedia.org/wiki/Nopalitos",
+    "https://en.wikipedia.org/wiki/Memela",
+    "https://yucatantoday.com/en/yucatecan-gastronomy",
+    "https://matadornetwork.com/read/traditional-dishes-yucatan-peninsula-mexico",
+    "https://www.willflyforfood.net/yucatan-food-mayan-cuisine/"
    ],
    "matches": {},
    "notes": [
     "Scope: territory adds El Salvador, Guatemala, Honduras. Only pupusas (El Salvador) is included; candidates: baleadas (Honduras), pepian (Guatemala), each with only Remitly and G Adventures.",
-    "Id: churros_mexican is suffixed because churros originate in Spanish cuisine. oregano and cumin, thyme and lime reuse existing ids (Mexican oregano merged into oregano).",
-    "Scope: left out as baked goods: tres leches cake, pan de muerto, conchas, polvorones, chocoflan. Left out as drinks: horchata and pulque; champurrado stays as a thick drink.",
-    "Uncertain: flan and arroz con leche are included as unbaked-style custard and pudding; flan is often cooked in a water bath in the oven.",
-    "Candidate pantry: cotija, crema, pasilla, allspice, clove, Mexican vinegar and chamoy were not researched because the web budget ran out. Pantry sources 9 to 13 were not re-read.",
-    "Uncertain: sources 9 and 12 are the same publisher (Mexico News Daily), 3 and 6 are the same publisher (Tasting Table), 0 and 10 are Chowhound; src lists were checked to keep at least two publishers per entry where possible.",
-    "Candidate: caldo tlalpeno, sopa de fideo, mole de olla, tinga de pollo, queso fundido, rajas con crema, cecina, enfrijoladas, escamoles, huitlacoche, papadzules, pescado zarandeado, pipian, chongos zamoranos, capirotada, tacos de canasta, tacos dorados, fajitas (Tex-Mex), ceviche, chicharron, nopalitos, baleadas, pepian. Each has one source only.",
-    "Candidate: huevos divorciados, tacos gobernador, tacos de suadero (Berlitz only).",
-    "Candidate pantry: lime (no source read)."
+    "Id: churros_mexican is suffixed because churros originate in Spanish cuisine. oregano and cumin, thyme, clove and lime reuse existing ids (Mexican oregano merged into oregano). pipian is the Mexican pumpkin seed sauce.",
+    "Scope: left out as baked goods: tres leches cake, pan de muerto, conchas, polvorones, chocoflan. Left out as drinks: horchata and pulque; champurrado stays as a thick drink. Left out as pit-cooked showpieces: barbacoa and mixiote.",
+    "Uncertain: flan and arroz con leche are included as unbaked-style custard and pudding; flan is often cooked in a water bath in the oven. Queso relleno is a hollowed cheese filled with pork and baked, kept as a main dish and not a baked good.",
+    "Uncertain: sources 9 and 12 are the same publisher (Mexico News Daily), 3, 6 and 22 are Tasting Table, 0 and 10 are Chowhound, 21 and 31 are Will Fly For Food, and Wikipedia and Wikivoyage count as one; src lists keep at least two publishers per entry where possible. Sources 9 and 12 returned HTTP 403 when re-checked.",
+    "Id: tacos dorados are covered by flautas. Ceviche lives in Peruvian cuisine and fajitas in American cuisine, so neither is listed here. Chicharron is not listed because its cuisine home is unclear.",
+    "Candidate: caldo tlalpeno, mole de olla, cecina, molotes, alambre, gringas, tacos de suadero, capirotada, chongos zamoranos, pescado zarandeado, huevos divorciados, tacos gobernador, baleadas, pepian (Guatemalan). Each has one publisher only.",
+    "Candidate pantry: crema, pasilla chile, allspice, Mexican vinegar, pickled jalapeno, chamoy and hoja santa each have only one publisher naming them as a pantry staple."
    ]
   },
   "caribbean": {
@@ -53224,10 +54853,7 @@
     "Candidate: arroz con leche, flan, tres leches and Cuban natilla have ids already used by other cuisines or are generic Spanish-origin desserts, so they are left to those cuisines.",
     "Uncertain: aji_dulce has only two sources (17, 36). hot_sauce is the shared id for Caribbean pepper sauce even though other cuisines use it for Louisiana sauce. green_seasoning (culantro, scallion, thyme blend) has only one source and is not listed.",
     "Id: allspice, scotch_bonnet, thyme, clove, culantro, achiote, cumin, oregano, coconut_milk, curry_powder, tamarind and hot_sauce reuse ids used by other cuisines. sofrito, adobo_seasoning, sazon, sour_orange, mojo, cassareep, colombo_powder, aji_dulce, pikliz and djon_djon are new ids.",
-    "Scope: Garlic, onion, scallion, salt cod, pigeon peas and plantains are left out of the pantry as near universal, main proteins or staple starches.",
-    "Scope: chofan added in the 2026-12-15 links review (fusion or descended dish).",
-    "Scope: guyanese_chow_mein added in the 2026-12-15 links review (fusion or descended dish).",
-    "Scope: baigan_choka added in the 2026-12-15 links review (fusion or descended dish)."
+    "Scope: Garlic, onion, scallion, salt cod, pigeon peas and plantains are left out of the pantry as near universal, main proteins or staple starches."
    ]
   },
   "jamaican": {
@@ -54703,9 +56329,7 @@
     "Id: arroz_con_pollo_peruvian is suffixed because arroz con pollo is also a Spanish and Caribbean dish (green cilantro version here).",
     "Candidate: Tequenos (wonton-wrapped cheese sticks), sopa a la criolla, tallarines verdes, olluquito con charqui, arroz zambito, chanfainita, tallarin saltado; each had fewer than two independent sources or is Venezuelan in origin.",
     "Candidate: Humita (also eaten in the Andes) is listed once under the argentine cuisine with id humita; chicha de jora and pisco drinks are excluded as drinks.",
-    "Uncertain: Pantry types are judged from food-writer lists, not a single authoritative Peruvian source. Wikipedia and travel blogs name aji amarillo, panca, rocoto and huacatay consistently.",
-    "Scope: tallarin_saltado added in the 2026-12-15 links review (fusion or descended dish).",
-    "Scope: tallarines_verdes added in the 2026-12-15 links review (fusion or descended dish)."
+    "Uncertain: Pantry types are judged from food-writer lists, not a single authoritative Peruvian source. Wikipedia and travel blogs name aji amarillo, panca, rocoto and huacatay consistently."
    ]
   },
   "brazilian": {
@@ -56771,8 +58395,7 @@
     "Id: morcilla_argentine is suffixed because morcilla is already a Spanish id; asado, humita, milanesa and chivito are bare ids with home in this cuisine. milanesa differs from cotoletta_alla_milanese. noquis_del_29 is separate from the Italian gnocchi id.",
     "Uncertain: Pastel de jaiba and pastel de choclo are oven casseroles, not pastry, so they are kept. Humita covers the Argentine, Chilean and Andean corn dish and is listed here only.",
     "Candidate: Mote con huesillo (thick but a drink), payagua mascada, bori bori, chupe de locos, pantruca, yopara, arrollado huaso, bondiola sandwich, vitel tone; each had fewer than two independent sources or is a drink.",
-    "Uncertain: Pebre and chimichurri are sauces, listed under pantry and not as dishes.",
-    "Scope: fugazzeta added in the 2026-12-15 links review (fusion or descended dish)."
+    "Uncertain: Pebre and chimichurri are sauces, listed under pantry and not as dishes."
    ]
   },
   "canadian": {
@@ -57324,9 +58947,7 @@
     "Id: lobster_roll_canadian is the Maritime version of the lobster roll; the bare id lobster_roll belongs to American. pierogi_canadian suffixes the Polish and Ukrainian home dish. bannock keeps the bare id here and Inuit uses bannock_inuit. soupe_aux_pois uses the Quebec name to avoid clashing with generic pea soup ids.",
     "Candidate: Calgary ginger beef, hot chicken sandwich, Quebec baked beans (fèves au lard), jellied moose nose, fish cakes, cod au gratin, Newfoundland cold plate, blueberry grunt, fries with the works, Kraft Dinner and pizza-ghetti each have only one usable source so far.",
     "Uncertain: Canadian maple syrup, cheese curds and gravy are pantry entries because poutine and Quebec cooking depend on them; native names are Quebec French where a French name is used.",
-    "Scope: Inuit foods (muktuk, Arctic char and similar) are in the inuit cuisine, and pemmican is kept here because Wikipedia and the lists place it with Canadian Indigenous food generally.",
-    "Scope: hawaiian_pizza added in the 2026-12-15 links review (fusion or descended dish).",
-    "Scope: ginger_beef added in the 2026-12-15 links review (fusion or descended dish)."
+    "Scope: Inuit foods (muktuk, Arctic char and similar) are in the inuit cuisine, and pemmican is kept here because Wikipedia and the lists place it with Canadian Indigenous food generally."
    ]
   },
   "inuit": {
@@ -57483,6 +59104,123 @@
       5,
       6
      ]
+    },
+    {
+     "id": "caribou_stew",
+     "name": "Caribou stew (tuktu stew)",
+     "native": "Caribou stew (tuktu stew)",
+     "roman": null,
+     "tier": "extended",
+     "category": "stew",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      3,
+      10,
+      15
+     ]
+    },
+    {
+     "id": "smoked_arctic_char",
+     "name": "Smoked Arctic char",
+     "native": "Smoked Arctic char",
+     "roman": null,
+     "tier": "extended",
+     "category": "other",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      3,
+      11
+     ]
+    },
+    {
+     "id": "dried_capelin",
+     "name": "Dried capelin (ammassat)",
+     "native": "Ammassat",
+     "roman": null,
+     "tier": "extended",
+     "category": "snack",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      9,
+      13
+     ]
+    },
+    {
+     "id": "arfivik",
+     "name": "Smoked whale with onions and potato (arfivik)",
+     "native": "Arfivik",
+     "roman": null,
+     "tier": "extended",
+     "category": "other",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      7,
+      9,
+      14
+     ]
+    },
+    {
+     "id": "greenlandic_lamb",
+     "name": "Greenlandic lamb",
+     "native": "Greenlandic lamb",
+     "roman": null,
+     "tier": "extended",
+     "category": "grill",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      5,
+      12
+     ]
+    },
+    {
+     "id": "lumpfish_roe",
+     "name": "Lumpfish roe",
+     "native": "Lumpfish roe",
+     "roman": null,
+     "tier": "extended",
+     "category": "snack",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      4,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "greenlandic_shrimp",
+     "name": "Greenlandic shrimp",
+     "native": "Greenlandic shrimp",
+     "roman": null,
+     "tier": "extended",
+     "category": "other",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      1,
+      4,
+      7
+     ]
+    },
+    {
+     "id": "greenland_halibut",
+     "name": "Greenland halibut",
+     "native": "Greenland halibut",
+     "roman": null,
+     "tier": "extended",
+     "category": "grill",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      4,
+      12
+     ]
     }
    ],
    "pantry": [
@@ -57517,6 +59255,22 @@
       4,
       9
      ]
+    },
+    {
+     "id": "dried_fish",
+     "native": "Pitsi",
+     "src": [
+      3,
+      12
+     ]
+    },
+    {
+     "id": "labrador_tea",
+     "native": "Mamaittuqutik",
+     "src": [
+      8,
+      11
+     ]
     }
    ],
    "sources": [
@@ -57529,16 +59283,23 @@
     "https://www.thetakeout.com/2103455/unique-food-in-greenland/",
     "https://www.celebritycruises.com/blog/greenland-food",
     "https://en.wikipedia.org/wiki/Inuit_cuisine",
-    "https://en.wikipedia.org/wiki/Greenlandic_cuisine"
+    "https://en.wikipedia.org/wiki/Greenlandic_cuisine",
+    "https://www.abdn.ac.uk/socsci/research/projects/inuksiutit-food-sovereignty-in-nunavut/country-food/",
+    "https://amp.cbc.ca/news/canada/ottawa/arctic-food-inuit-culture-taste-country-food-1.5137491",
+    "https://www.npr.org/2025/02/26/nx-s1-5303465/an-award-winning-chef-offers-a-taste-of-greenlands-history-and-culture-through-food",
+    "https://eastgreenland.com/arctic-flavors-unveiled-a-culinary-journey-through-east-greenland/",
+    "https://www.thetravel.com/what-do-you-eat-in-greenland/",
+    "https://en.wikipedia.org/wiki/Caribou_stew"
    ],
    "matches": {},
    "notes": [
-    "Scope: territory covers Greenland and Canadian Inuit regions, so Greenlandic dishes (suaasat, mattak, reindeer, ptarmigan) are included with Canadian Inuit country food. Raw, frozen and fermented traditions are covered only where a dish is named, because home cooking is limited.",
-    "Scope: left out as outrageous or unsafe to make at home: kiviak (little auks fermented in a sealskin), igunaq (fermented walrus) and aged whole-animal preparations. Polar bear and other protected game are not listed. Candidate: dried capelin (ammassat), Greenlandic lamb and halibut, lumpfish roe, Arctic char grilled or smoked, caribou stew, berry dishes.",
-    "Uncertain: size 1 cuisine with sparse food-writer coverage; the list is short because most sources describe ingredients (seal, caribou, char) rather than named dishes. Remitly is a corporate money-transfer blog and is used for only two entries, each also backed by another publisher.",
+    "Scope: territory covers Greenland and Canadian Inuit regions, so Greenlandic dishes (suaasat, mattak, reindeer, ptarmigan, lamb, halibut) are listed with Canadian Inuit country food. Raw, frozen and fermented traditions are covered only where a dish is named, because home cooking is limited.",
+    "Scope: left out as outrageous or unsafe to make at home: kiviak (little auks fermented in a sealskin), igunaq (fermented walrus) and aged whole-animal preparations. Polar bear and other protected game are not listed.",
+    "Candidate: boiled and fried seal, seal stew and Arctic char eaten raw (each has one recipe or mention only), berry preparations such as crowberry jam, Greenlandic salmon and smoked salmon, and the East Greenlandic Arctic root and crowberry salad dressed in seal fat.",
+    "Uncertain: size 1 cuisine with sparse food-writer coverage; most sources describe ingredients (seal, caribou, char) rather than named dishes. Remitly is a corporate money-transfer blog and is cited for muktuk, bannock, dried meat, quaq and Greenlandic shrimp, each also backed by another publisher. Lumpfish roe, Greenlandic shrimp, dried capelin and Greenland halibut are products more than recipes, listed because several sources name them as typical foods.",
     "Uncertain: native uses Inuktitut syllabics only for maktaaq and akutaq, written from general knowledge and not confirmed by the pages read; all other names are Latin-script Kalaallisut or English.",
-    "Id: bannock_inuit is the Inuit fried bread; the bare id bannock belongs to Canadian. muktuk covers both Canadian muktuk and Greenlandic mattak, which the sources treat as the same food.",
-    "Uncertain: pantry is small because sources name seasonings only for suaasat (bay leaf, black pepper, per Celebrity Cruises and Wikipedia), seal fat as cooking oil and preservative, and angelica as a wild herb."
+    "Id: bannock is the Inuit fried bread and is also listed under Canadian as a shared dish. muktuk covers both Canadian muktuk and Greenlandic mattak, which the sources treat as the same food. caribou_stew is not listed under Canadian.",
+    "Uncertain: pantry is small because sources name seasonings only for suaasat (bay leaf, black pepper), seal fat as cooking oil and preservative, angelica and Labrador tea as wild herbs, and dried fish as a preserved staple. Wikipedia lists Labrador tea only as a preparation and CBC names it infusing scallops."
    ]
   },
   "hawaiian_polynesian": {
@@ -58677,6 +60438,168 @@
        ]
       }
      ]
+    },
+    {
+     "id": "hot_chips_chicken_salt",
+     "name": "Hot chips with chicken salt",
+     "native": "Hot chips with chicken salt",
+     "roman": null,
+     "tier": "extended",
+     "category": "fried",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      0,
+      30,
+      31,
+      26
+     ]
+    },
+    {
+     "id": "cheese_roll",
+     "name": "Southland cheese roll",
+     "native": "Cheese roll",
+     "roman": null,
+     "tier": "extended",
+     "category": "snack",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      20,
+      21,
+      23,
+      8
+     ]
+    },
+    {
+     "id": "rissoles",
+     "name": "Rissoles",
+     "native": "Rissoles",
+     "roman": null,
+     "tier": "extended",
+     "category": "other",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      25,
+      26
+     ]
+    },
+    {
+     "id": "curried_sausages",
+     "name": "Curried sausages",
+     "native": "Sausage curry",
+     "roman": null,
+     "tier": "extended",
+     "category": "stew",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      25,
+      26
+     ]
+    },
+    {
+     "id": "potato_scallop",
+     "name": "Potato scallop",
+     "native": "Potato cake",
+     "roman": null,
+     "tier": "extended",
+     "category": "fried",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      27,
+      26
+     ]
+    },
+    {
+     "id": "battered_sav",
+     "name": "Battered sav (dagwood dog)",
+     "native": "Battered sav",
+     "roman": null,
+     "tier": "extended",
+     "category": "street",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      27,
+      28
+     ],
+     "aliases": [
+      "Dagwood dog",
+      "Pluto pup"
+     ]
+    },
+    {
+     "id": "paua_fritters",
+     "name": "Pāua fritters",
+     "native": "Pāua fritters",
+     "roman": null,
+     "tier": "extended",
+     "category": "fried",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      8,
+      29
+     ]
+    },
+    {
+     "id": "kaikoura_crayfish",
+     "name": "Kaikōura crayfish",
+     "native": "Kaikōura crayfish",
+     "roman": null,
+     "tier": "extended",
+     "category": "other",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      23,
+      8
+     ]
+    },
+    {
+     "id": "boil_up",
+     "name": "Boil up",
+     "native": "Boil up",
+     "roman": null,
+     "tier": "extended",
+     "category": "stew",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      23,
+      34
+     ]
+    },
+    {
+     "id": "bacon_and_egg_roll",
+     "name": "Bacon and egg roll",
+     "native": "Bacon and egg roll",
+     "roman": null,
+     "tier": "extended",
+     "category": "snack",
+     "rarity": "common",
+     "abroad": false,
+     "src": [
+      6,
+      32
+     ]
+    },
+    {
+     "id": "lolly_cake",
+     "name": "Lolly cake",
+     "native": "Lolly cake",
+     "roman": null,
+     "tier": "extended",
+     "category": "dessert",
+     "rarity": "rare",
+     "abroad": false,
+     "src": [
+      8,
+      33
+     ]
     }
    ],
    "pantry": [
@@ -58771,6 +60694,23 @@
       8,
       12
      ]
+    },
+    {
+     "id": "chicken_salt",
+     "native": "Chicken salt",
+     "src": [
+      0,
+      30,
+      31
+     ]
+    },
+    {
+     "id": "mountain_pepper",
+     "native": "Mountain pepper",
+     "src": [
+      11,
+      35
+     ]
     }
    ],
    "sources": [
@@ -58793,7 +60733,23 @@
     "https://www.gourmettraveller.com.au/explainers/halal-snack-pack-explainer-2303/",
     "https://en.wikipedia.org/wiki/Chicken_parmigiana",
     "https://en.wikipedia.org/wiki/Chiko_Roll",
-    "https://en.wikipedia.org/wiki/Halal_snack_pack"
+    "https://en.wikipedia.org/wiki/Halal_snack_pack",
+    "https://southlandnz.com/blog/post/cheese-roll/",
+    "https://www.196flavors.com/new-zealand-southland-cheese-roll/",
+    "https://en.wikipedia.org/wiki/Cheese_roll",
+    "https://www.contiki.com/six-two/article/traditional-new-zealand-food/",
+    "https://en.wikipedia.org/wiki/Pie_floater",
+    "https://myfoodbook.com.au/tips/6-nostalgic-dinner-classics-making-a-comeback",
+    "https://en.wikipedia.org/wiki/List_of_Australian_and_New_Zealand_dishes",
+    "https://www.sbs.com.au/food/article/how-to-host-your-own-fish-and-chip-shop-party/rcd18nms6",
+    "https://en.wikipedia.org/wiki/Battered_sausage",
+    "https://www.nzwomansweeklyfood.co.nz/recipe/lunch/paua-fritters-2085/",
+    "https://www.broadsheet.com.au/national/food-and-drink/article/explainer-chicken-salt-recipes-australian-seasoning",
+    "https://www.thedailymeal.com/1979492/history-chicken-salt-australia/",
+    "https://bestspots.com.au/bacon-and-egg-roll-facts/",
+    "https://en.wikipedia.org/wiki/Lolly_cake",
+    "https://en.wikipedia.org/wiki/Boil_up",
+    "https://en.wikipedia.org/wiki/Bush_tucker"
    ],
    "matches": {},
    "notes": [
@@ -58804,13 +60760,13 @@
     "Scope: New Zealand dishes are included where sources treat them as part of this cuisine: whitebait fritters, hokey pokey ice cream, green-lipped mussels and Bluff oysters.",
     "Id: oysters_fresh, green_lipped_mussels, aussie_burger and bbq_prawns are new ids; ketchup, vegemite, macadamia, lemon_myrtle, wattleseed, finger_lime and golden_syrup are shared ingredient ids.",
     "Uncertain: aussie_burger regex counts mentions of beetroot on burgers and the burger with the lot; sources describe the same Australian burger style.",
-    "Candidate: saltbush (one readable source), mountain pepper, quandong, riberry, warrigal greens, cheese rolls, pumpkin soup, smashed avocado on toast, witchetty grubs, crocodile, paua fritters, spaghetti bolognese and kiwi lolly cake each had one readable source or only a passing mention.",
-    "Candidate: chicken salt and pickled beetroot are Australian flavor staples with a single usable source each.",
     "Uncertain: witchetty grubs and crocodile meat are bush foods that three and two sources list as typical Australian foods, but they are ingredients more than composed dishes; reviewers may cut them.",
-    "Candidate: cheese rolls, pāua fritters, Kaikōura crayfish, lolly cake, pie floater, bacon and egg roll, pumpkin soup, spaghetti bolognese and yiros each have only one opened source so far (research ran out of web search budget).",
     "Scope: damper, meat pie, sausage rolls, Anzac biscuits, pavlova and lamingtons remain excluded as baked goods.",
-    "Scope: dim_sim added in the 2026-12-15 links review (fusion or descended dish).",
-    "Scope: halal_snack_pack added in the 2026-12-15 links review (fusion or descended dish)."
+    "Candidate: saltbush, quandong, riberry, warrigal greens, pumpkin soup (lives under jamaican), spaghetti bolognese, yiros, mud crab, apricot chicken, charcoal chicken, surf and turf, wedges with sour cream and sweet chilli sauce, steak sandwich, pickled beetroot and fruit chutney each have only one or two weak sources, so they are not listed.",
+    "Uncertain: lolly_cake is unbaked (malt biscuit, butter and lollies) so it is kept; battered_sav, potato_scallop and curried_sausages rest on SBS or MyFoodbook plus the Wikipedia list of Australian and New Zealand dishes.",
+    "Scope: dim_sim and halal_snack_pack are kept because they are dishes of Australian origin that descend from or fuse other cuisines (see links).",
+    "Id: hot_chips_chicken_salt, cheese_roll, rissoles, curried_sausages, potato_scallop, battered_sav, paua_fritters, kaikoura_crayfish, boil_up, bacon_and_egg_roll and lolly_cake are new ids; chicken_salt and mountain_pepper are new ingredient ids.",
+    "Scope: pie floater is left out because it is a baked meat pie served in pea soup."
    ]
   }
  },
@@ -59145,12 +61101,14 @@
    "id": "asafoetida",
    "name": "Asafoetida",
    "type": "spice",
-   "native": "हिङ / பெருங்காயம்",
+   "native": "हींग / हिङ / பெருங்காயம்",
    "nativeBy": {
+    "north_indian": "हींग",
     "nepali": "हिङ",
     "south_indian": "பெருங்காயம்"
    },
    "cuisines": [
+    "north_indian",
     "nepali",
     "south_indian"
    ]
@@ -59305,9 +61263,10 @@
    "id": "bay_leaf",
    "name": "Bay leaf",
    "type": "herb",
-   "native": "laurel / তেজপাতা / Laurier / Lorbeerblatt",
+   "native": "laurel / तेज पत्ता / তেজপাতা / Laurier",
    "nativeBy": {
     "filipino": "laurel",
+    "north_indian": "तेज पत्ता",
     "bengali": "তেজপাতা",
     "french": "Laurier",
     "german_austrian": "Lorbeerblatt",
@@ -59322,6 +61281,7 @@
    },
    "cuisines": [
     "filipino",
+    "north_indian",
     "bengali",
     "french",
     "german_austrian",
@@ -59407,6 +61367,18 @@
     "indonesian",
     "filipino",
     "east_african"
+   ]
+  },
+  {
+   "id": "black_cardamom",
+   "name": "Black cardamom",
+   "type": "spice",
+   "native": "बड़ी इलायची",
+   "nativeBy": {
+    "north_indian": "बड़ी इलायची"
+   },
+   "cuisines": [
+    "north_indian"
    ]
   },
   {
@@ -59813,12 +61785,14 @@
    "id": "chaat_masala",
    "name": "Chaat masala",
    "type": "spice",
-   "native": "چاٹ مسالہ",
+   "native": "چاٹ مسالہ / चाट मसाला",
    "nativeBy": {
-    "pakistani": "چاٹ مسالہ"
+    "pakistani": "چاٹ مسالہ",
+    "north_indian": "चाट मसाला"
    },
    "cuisines": [
-    "pakistani"
+    "pakistani",
+    "north_indian"
    ]
   },
   {
@@ -59869,6 +61843,18 @@
    },
    "cuisines": [
     "bengali"
+   ]
+  },
+  {
+   "id": "chicken_salt",
+   "name": "Chicken salt",
+   "type": "spice",
+   "native": "Chicken salt",
+   "nativeBy": {
+    "australian": "Chicken salt"
+   },
+   "cuisines": [
+    "australian"
    ]
   },
   {
@@ -59939,13 +61925,15 @@
    "id": "chili_oil",
    "name": "Chili oil",
    "type": "fat",
-   "native": "辣椒油 / 红油",
+   "native": "ラー油 / 辣椒油 / 红油",
    "nativeBy": {
+    "japanese": "ラー油",
     "northern_chinese": "辣椒油",
     "sichuan": "红油",
     "yunnan": "辣椒油"
    },
    "cuisines": [
+    "japanese",
     "northern_chinese",
     "sichuan",
     "yunnan"
@@ -59987,13 +61975,15 @@
    "id": "chili_sauce",
    "name": "Sweet chili sauce",
    "type": "sauce",
-   "native": "甜辣醬 / 辣子 / لازا / tương ớt",
+   "native": "甜辣酱 / 甜辣醬 / 辣子 / لازا",
    "nativeBy": {
+    "fujian": "甜辣酱",
     "taiwanese": "甜辣醬",
     "xinjiang": "辣子 / لازا",
     "vietnamese": "tương ớt"
    },
    "cuisines": [
+    "fujian",
     "taiwanese",
     "xinjiang",
     "vietnamese"
@@ -60131,10 +62121,11 @@
    "id": "cinnamon",
    "name": "Cinnamon",
    "type": "spice",
-   "native": "quế / kayu manis / இலவங்கப்பட்டை / කුරුඳු",
+   "native": "quế / kayu manis / दालचीनी / இலவங்கப்பட்டை",
    "nativeBy": {
     "vietnamese": "quế",
     "indonesian": "kayu manis",
+    "north_indian": "दालचीनी",
     "south_indian": "இலவங்கப்பட்டை",
     "sri_lankan": "කුරුඳු",
     "turkish": "Tarçın",
@@ -60155,6 +62146,7 @@
    "cuisines": [
     "vietnamese",
     "indonesian",
+    "north_indian",
     "south_indian",
     "sri_lankan",
     "turkish",
@@ -60189,9 +62181,10 @@
    "id": "clove",
    "name": "Clove",
    "type": "spice",
-   "native": "cengkih / ल्वाङ / கிராம்பு / කරාබු නැටි",
+   "native": "cengkih / लौंग / ल्वाङ / கிராம்பு",
    "nativeBy": {
     "indonesian": "cengkih",
+    "north_indian": "लौंग",
     "nepali": "ल्वाङ",
     "south_indian": "கிராம்பு",
     "sri_lankan": "කරාබු නැටි",
@@ -60200,12 +62193,14 @@
     "east_african": "Karafuu",
     "south_african": "Naeltjie",
     "german_austrian": "Gewürznelke",
+    "mexican": "Clavo",
     "caribbean": "Cloves",
     "jamaican": "Cloves",
     "canadian": "Clove"
    },
    "cuisines": [
     "indonesian",
+    "north_indian",
     "nepali",
     "south_indian",
     "sri_lankan",
@@ -60214,6 +62209,7 @@
     "east_african",
     "south_african",
     "german_austrian",
+    "mexican",
     "caribbean",
     "jamaican",
     "canadian"
@@ -60377,6 +62373,18 @@
     "arabian",
     "egyptian",
     "south_african"
+   ]
+  },
+  {
+   "id": "cotija",
+   "name": "Cotija cheese",
+   "type": "cheese",
+   "native": "Queso cotija",
+   "nativeBy": {
+    "mexican": "Queso cotija"
+   },
+   "cuisines": [
+    "mexican"
    ]
   },
   {
@@ -60816,12 +62824,14 @@
    "nativeBy": {
     "bengali": "শুঁটকি",
     "west_african": "Guedj / poisson fumé",
-    "nigerian": "Eja gbigbe / azu"
+    "nigerian": "Eja gbigbe / azu",
+    "inuit": "Pitsi"
    },
    "cuisines": [
     "bengali",
     "west_african",
-    "nigerian"
+    "nigerian",
+    "inuit"
    ]
   },
   {
@@ -60877,6 +62887,18 @@
    ]
   },
   {
+   "id": "dried_scallop",
+   "name": "Dried scallop (conpoy)",
+   "type": "other",
+   "native": "干贝",
+   "nativeBy": {
+    "fujian": "干贝"
+   },
+   "cuisines": [
+    "fujian"
+   ]
+  },
+  {
    "id": "dried_shrimp",
    "name": "Dried shrimp",
    "type": "other",
@@ -60884,6 +62906,7 @@
    "nativeBy": {
     "cantonese": "蝦米",
     "jiangnan": "虾米",
+    "fujian": "虾米",
     "vietnamese": "tôm khô",
     "thai": "กุ้งแห้ง",
     "burmese": "ပုစွန်ခြောက်",
@@ -60894,6 +62917,7 @@
    "cuisines": [
     "cantonese",
     "jiangnan",
+    "fujian",
     "vietnamese",
     "thai",
     "burmese",
@@ -61342,8 +63366,9 @@
    "id": "ghee",
    "name": "Ghee",
    "type": "fat",
-   "native": "گھی / घी / घ्यू / ঘি",
+   "native": "шар тос / گھی / घी / घ्यू",
    "nativeBy": {
+    "mongolian": "шар тос",
     "pakistani": "گھی",
     "north_indian": "घी",
     "nepali": "घ्यू",
@@ -61355,6 +63380,7 @@
     "ethiopian": "Subag"
    },
    "cuisines": [
+    "mongolian",
     "pakistani",
     "north_indian",
     "nepali",
@@ -62027,6 +64053,18 @@
    ]
   },
   {
+   "id": "karashi",
+   "name": "Karashi (Japanese mustard)",
+   "type": "paste",
+   "native": "和からし",
+   "nativeBy": {
+    "japanese": "和からし"
+   },
+   "cuisines": [
+    "japanese"
+   ]
+  },
+  {
    "id": "kashk",
    "name": "Kashk",
    "type": "dairy",
@@ -62221,6 +64259,18 @@
    ]
   },
   {
+   "id": "khoya",
+   "name": "Khoya",
+   "type": "dairy",
+   "native": "खोया",
+   "nativeBy": {
+    "north_indian": "खोया"
+   },
+   "cuisines": [
+    "north_indian"
+   ]
+  },
+  {
    "id": "kishk",
    "name": "Kishk",
    "type": "dairy",
@@ -62331,6 +64381,18 @@
    ]
   },
   {
+   "id": "labrador_tea",
+   "name": "Labrador tea",
+   "type": "herb",
+   "native": "Mamaittuqutik",
+   "nativeBy": {
+    "inuit": "Mamaittuqutik"
+   },
+   "cuisines": [
+    "inuit"
+   ]
+  },
+  {
    "id": "lahpet",
    "name": "Pickled tea leaves (lahpet)",
    "type": "pickle",
@@ -62346,13 +64408,15 @@
    "id": "lamb_tail_fat",
    "name": "Lamb tail fat",
    "type": "fat",
-   "native": "сүүлний өөх / Dumba yog'i / دنبه",
+   "native": "دنبه / 羊尾油 / сүүлний өөх / Dumba yog'i",
    "nativeBy": {
+    "xinjiang": "دنبه / 羊尾油",
     "mongolian": "сүүлний өөх",
     "central_asian": "Dumba yog'i",
     "afghan": "دنبه"
    },
    "cuisines": [
+    "xinjiang",
     "mongolian",
     "central_asian",
     "afghan"
@@ -62384,16 +64448,18 @@
   },
   {
    "id": "lard",
-   "name": "Lard (Schmalz)",
+   "name": "Lard",
    "type": "fat",
-   "native": "Schmalz / Smalec / Zsír / Manteca de cerdo",
+   "native": "猪油 / Schmalz / Smalec / Zsír",
    "nativeBy": {
+    "hunan": "猪油",
     "german_austrian": "Schmalz",
     "eastern_european": "Smalec",
     "hungarian": "Zsír",
     "mexican": "Manteca de cerdo"
    },
    "cuisines": [
+    "hunan",
     "german_austrian",
     "eastern_european",
     "hungarian",
@@ -62550,6 +64616,7 @@
     "indonesian": "jeruk nipis",
     "sri_lankan": "දෙහි",
     "east_african": "Ndimu",
+    "mexican": "Limón",
     "peruvian": "Limón",
     "brazilian": "Limão",
     "hawaiian_polynesian": "Lime"
@@ -62563,6 +64630,7 @@
     "indonesian",
     "sri_lankan",
     "east_african",
+    "mexican",
     "peruvian",
     "brazilian",
     "hawaiian_polynesian"
@@ -62893,6 +64961,18 @@
    ]
   },
   {
+   "id": "mentsuyu",
+   "name": "Mentsuyu",
+   "type": "sauce",
+   "native": "めんつゆ",
+   "nativeBy": {
+    "japanese": "めんつゆ"
+   },
+   "cuisines": [
+    "japanese"
+   ]
+  },
+  {
    "id": "merken",
    "name": "Merken (smoked Chilean chili)",
    "type": "spice",
@@ -63051,6 +65131,18 @@
    ]
   },
   {
+   "id": "mountain_pepper",
+   "name": "Mountain pepper (Tasmanian pepper)",
+   "type": "spice",
+   "native": "Mountain pepper",
+   "nativeBy": {
+    "australian": "Mountain pepper"
+   },
+   "cuisines": [
+    "australian"
+   ]
+  },
+  {
    "id": "mozzarella",
    "name": "Mozzarella",
    "type": "cheese",
@@ -63086,12 +65178,14 @@
    "id": "mustard_oil",
    "name": "Mustard oil",
    "type": "fat",
-   "native": "तोरीको तेल / সরিষার তেল",
+   "native": "सरसों का तेल / तोरीको तेल / সরিষার তেল",
    "nativeBy": {
+    "north_indian": "सरसों का तेल",
     "nepali": "तोरीको तेल",
     "bengali": "সরিষার তেল"
    },
    "cuisines": [
+    "north_indian",
     "nepali",
     "bengali"
    ]
@@ -64603,6 +66697,18 @@
    ]
   },
   {
+   "id": "sansho",
+   "name": "Sansho pepper",
+   "type": "spice",
+   "native": "山椒",
+   "nativeBy": {
+    "japanese": "山椒"
+   },
+   "cuisines": [
+    "japanese"
+   ]
+  },
+  {
    "id": "satsebeli",
    "name": "Satsebeli (tomato sauce)",
    "type": "sauce",
@@ -65275,6 +67381,18 @@
    ]
   },
   {
+   "id": "tea_seed_oil",
+   "name": "Tea seed oil",
+   "type": "fat",
+   "native": "茶油",
+   "nativeBy": {
+    "hunan": "茶油"
+   },
+   "cuisines": [
+    "hunan"
+   ]
+  },
+  {
    "id": "tempoyak",
    "name": "Fermented durian (tempoyak)",
    "type": "other",
@@ -65654,14 +67772,16 @@
    "id": "walnut",
    "name": "Walnut",
    "type": "nut",
-   "native": "ნიგოზი / جوز / گردو / Орех",
+   "native": "核桃 / ياڭاق / ნიგოზი / جوز",
    "nativeBy": {
+    "xinjiang": "核桃 / ياڭاق",
     "georgian": "ნიგოზი",
     "levantine": "جوز",
     "persian": "گردو",
     "balkan": "Орех / Nucă"
    },
    "cuisines": [
+    "xinjiang",
     "georgian",
     "levantine",
     "persian",
@@ -65725,6 +67845,7 @@
    "native": "白胡椒 / merica",
    "nativeBy": {
     "jiangnan": "白胡椒",
+    "fujian": "白胡椒",
     "hainanese": "白胡椒",
     "taiwanese": "白胡椒",
     "xinjiang": "白胡椒",
@@ -65732,6 +67853,7 @@
    },
    "cuisines": [
     "jiangnan",
+    "fujian",
     "hainanese",
     "taiwanese",
     "xinjiang",
@@ -65919,6 +68041,18 @@
    ]
   },
   {
+   "id": "yellow_lantern_chili_sauce",
+   "name": "Yellow lantern chili sauce",
+   "type": "sauce",
+   "native": "黄灯笼辣椒酱",
+   "nativeBy": {
+    "hainanese": "黄灯笼辣椒酱"
+   },
+   "cuisines": [
+    "hainanese"
+   ]
+  },
+  {
    "id": "yellow_mustard",
    "name": "Yellow mustard",
    "type": "sauce",
@@ -65985,12 +68119,36 @@
    ]
   },
   {
+   "id": "yongfeng_chili_sauce",
+   "name": "Yongfeng chili sauce",
+   "type": "paste",
+   "native": "永丰辣酱",
+   "nativeBy": {
+    "hunan": "永丰辣酱"
+   },
+   "cuisines": [
+    "hunan"
+   ]
+  },
+  {
    "id": "yuzu",
    "name": "Yuzu",
    "type": "citrus",
    "native": "柚子",
    "nativeBy": {
     "japanese": "柚子"
+   },
+   "cuisines": [
+    "japanese"
+   ]
+  },
+  {
+   "id": "yuzu_kosho",
+   "name": "Yuzu kosho",
+   "type": "paste",
+   "native": "柚子胡椒",
+   "nativeBy": {
+    "japanese": "柚子胡椒"
    },
    "cuisines": [
     "japanese"

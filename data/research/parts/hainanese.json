@@ -159,6 +159,65 @@
     1,
     6
    ]
+  },
+  {
+   "id": "baoluo_rice_noodles",
+   "name": "Baoluo rice noodles",
+   "native": "抱罗粉",
+   "roman": "bao luo fen",
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    10
+   ]
+  },
+  {
+   "id": "coconut_boat_rice",
+   "name": "Coconut rice (coconut boat)",
+   "native": "椰子饭",
+   "roman": "ye zi fan",
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    10,
+    13
+   ]
+  },
+  {
+   "id": "wenquan_goose",
+   "name": "Wenquan goose",
+   "native": "温泉鹅",
+   "roman": "wen quan e",
+   "tier": "extended",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    11,
+    12
+   ]
+  },
+  {
+   "id": "hainan_sour_fish_soup",
+   "name": "Hainan sour fish soup",
+   "native": "酸鱼汤",
+   "roman": "suan yu tang",
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    8,
+    9
+   ]
   }
  ],
  "pantry": [
@@ -200,7 +259,19 @@
    "type": "citrus",
    "src": [
     1,
-    3
+    3,
+    9
+   ]
+  },
+  {
+   "id": "yellow_lantern_chili_sauce",
+   "name": "Yellow lantern chili sauce",
+   "native": "黄灯笼辣椒酱",
+   "type": "sauce",
+   "src": [
+    8,
+    9,
+    14
    ]
   }
  ],
@@ -212,17 +283,24 @@
   "https://www.travelchinaguide.com/cityguides/hainan/haikou/dining.htm",
   "https://www.traveller.com.au/how-to-eat-on-hainan-island-h14eor",
   "https://govt.chinadaily.com.cn/s/202509/26/WS6a101c45498e36855033cc13/bite-into-a-fusion-of-culinary-traditions_4.html",
-  "https://subsites.chinadaily.com.cn/hainan/2017-12/21/c_121901.htm"
+  "https://subsites.chinadaily.com.cn/hainan/2017-12/21/c_121901.htm",
+  "https://www.theworldofchinese.com/2021/03/a-bite-of-hainan/",
+  "https://news.cgtn.com/news/7963544f7a6b7a6333566d54/index.html",
+  "https://news.cgtn.com/news/2020-12-04/Hainan-cuisine-Food-from-mountains-and-sea-VWQZpI028E/index.html",
+  "https://govt.chinadaily.com.cn/s/201904/29/WS5ce20624498e079e680212e3/wenquan-goose.html",
+  "https://news.cgtn.com/news/2024-08-10/Roast-Wenquan-goose-a-popular-dish-in-Hainan-1vWOXJTtKww/p.html",
+  "https://govt.chinadaily.com.cn/s/201904/19/WS5cb95ec6498e079e6801e8ec/coconut-rice.html",
+  "https://thewoksoflife.com/yellow-lantern-chili-sauce/"
  ],
  "matches": {},
  "notes": [
   "Scope: Hainanese dishes beyond the four famous ones and the snacks have thin English-language coverage, so the list is short.",
-  "Scope: pantry cut to entries with 2 sources. Dropped lime, shrimp_paste, dried_shrimp, salted_fish, lees_vinegar and palm_sugar because each rested on one page. black_pepper was replaced by white_pepper (the China Daily page names white pepper for Dongshan goat; Chinese Food Wiki says only pepper).",
-  "Id: Wenchang chicken uses wenchang_chicken as instructed; Hainanese chicken rice is left to Malaysian/Singaporean. white_pepper is a shared id.",
-  "Uncertain: calamansi is backed by Chinese Food Wiki (calamansi in the condiment list) and China Daily, which only says 'green orange sauce' for coconut chicken hot pot. The match of green orange to calamansi is an inference.",
+  "Scope: Lingao and Sigeng roast suckling pig are whole-animal roasts and left out. Hainanese chicken rice is Malaysian/Singaporean.",
+  "Id: Wenchang chicken uses wenchang_chicken as instructed. white_pepper is a shared id. coconut_boat_rice is separate from the South Indian coconut_rice (glutinous rice steamed in a coconut shell).",
+  "Uncertain: calamansi rests on Chinese Food Wiki, China Daily (which says only 'green orange sauce', read here as calamansi) and CGTN (which names calamansi in the Wenchang chicken dip).",
   "Uncertain: the zaopocu hot pot second source (China Daily) names it only in a caption; the Chinese Food Wiki describes it in detail. Characters 糟粕醋火锅 come from Chinese Food Wiki.",
-  "Uncertain: native characters for Hele crab, Dongshan goat and Jiaji duck are simplified as Chinese Food Wiki spells them (和乐蟹, 东山羊, 嘉积鸭).",
-  "Candidate: Hainan hot pot (Wikipedia, Travel China Guide), Wenquan goose (Wikipedia), Baoluo rice noodles (Chinese Food Wiki), yezifan (coconut sticky rice, one page), chaobing (one page), Tunchang black pork, Li bamboo-tube rice, fish tea, Danzhou mi lan (each one source).",
-  "Scope: Lingao roast suckling pig (listed on Chinese Food Wiki) is a whole-animal roast and left out. Hainanese chicken rice is Malaysian/Singaporean."
+  "Uncertain: native characters for Hele crab, Dongshan goat and Jiaji duck are simplified as Chinese Food Wiki spells them. The characters 酸鱼汤 for Hainan sour fish soup are a plain translation, since the sources give only the English name.",
+  "Candidate: Hainan hot pot (Wikipedia, and Travel China Guide only mentions a restaurant serving local hot pot), Danzhou mi lan, Huangliu old duck, Tunchang black pork, Li bamboo-tube rice, fish tea, chaobing (each one source).",
+  "Candidate: pantry items lees vinegar, shrimp paste, dried shrimp, salted fish, lime and palm sugar each have only one source."
  ]
 }

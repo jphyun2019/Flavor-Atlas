@@ -1053,7 +1053,6 @@
   "Uncertain: tafelspitz, weisswurst, leberkase, saumagen and blutwurst use category other because no listed category fits (boiled beef, simmered sausage, loaf, stuffed stomach).",
   "Uncertain: Goulash (Gulasch) is a common Austrian and German dish too, but its home is Hungary, so the bare id goulash is in hungarian.json and not repeated here.",
   "Uncertain: pantry bacon and lard are listed because Speck and Schmalz recur across the dish pages; the evidence is dish text rather than a dedicated pantry page. Pumpkin seed oil has only austria.info, Chef's Pencil, Will Fly for Food or Wikipedia as support and is Styrian specific.",
-  "Scope: beer, rye flour, potato and cabbage are left out of the pantry as drink, staple starch and ordinary vegetables.",
-  "Scope: soljanka added in the 2026-12-15 links review (fusion or descended dish)."
+  "Scope: beer, rye flour, potato and cabbage are left out of the pantry as drink, staple starch and ordinary vegetables."
  ]
 }

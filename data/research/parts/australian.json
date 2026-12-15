@@ -370,6 +370,168 @@
      ]
     }
    ]
+  },
+  {
+   "id": "hot_chips_chicken_salt",
+   "name": "Hot chips with chicken salt",
+   "native": "Hot chips with chicken salt",
+   "roman": null,
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    30,
+    31,
+    26
+   ]
+  },
+  {
+   "id": "cheese_roll",
+   "name": "Southland cheese roll",
+   "native": "Cheese roll",
+   "roman": null,
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    20,
+    21,
+    23,
+    8
+   ]
+  },
+  {
+   "id": "rissoles",
+   "name": "Rissoles",
+   "native": "Rissoles",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    25,
+    26
+   ]
+  },
+  {
+   "id": "curried_sausages",
+   "name": "Curried sausages",
+   "native": "Sausage curry",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    25,
+    26
+   ]
+  },
+  {
+   "id": "potato_scallop",
+   "name": "Potato scallop",
+   "native": "Potato cake",
+   "roman": null,
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    27,
+    26
+   ]
+  },
+  {
+   "id": "battered_sav",
+   "name": "Battered sav (dagwood dog)",
+   "native": "Battered sav",
+   "roman": null,
+   "tier": "extended",
+   "category": "street",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    27,
+    28
+   ],
+   "aliases": [
+    "Dagwood dog",
+    "Pluto pup"
+   ]
+  },
+  {
+   "id": "paua_fritters",
+   "name": "Pāua fritters",
+   "native": "Pāua fritters",
+   "roman": null,
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    8,
+    29
+   ]
+  },
+  {
+   "id": "kaikoura_crayfish",
+   "name": "Kaikōura crayfish",
+   "native": "Kaikōura crayfish",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    23,
+    8
+   ]
+  },
+  {
+   "id": "boil_up",
+   "name": "Boil up",
+   "native": "Boil up",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    23,
+    34
+   ]
+  },
+  {
+   "id": "bacon_and_egg_roll",
+   "name": "Bacon and egg roll",
+   "native": "Bacon and egg roll",
+   "roman": null,
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    6,
+    32
+   ]
+  },
+  {
+   "id": "lolly_cake",
+   "name": "Lolly cake",
+   "native": "Lolly cake",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    8,
+    33
+   ]
   }
  ],
  "pantry": [
@@ -484,6 +646,27 @@
     8,
     12
    ]
+  },
+  {
+   "id": "chicken_salt",
+   "name": "Chicken salt",
+   "native": "Chicken salt",
+   "type": "spice",
+   "src": [
+    0,
+    30,
+    31
+   ]
+  },
+  {
+   "id": "mountain_pepper",
+   "name": "Mountain pepper (Tasmanian pepper)",
+   "native": "Mountain pepper",
+   "type": "spice",
+   "src": [
+    11,
+    35
+   ]
   }
  ],
  "sources": [
@@ -506,7 +689,23 @@
   "https://www.gourmettraveller.com.au/explainers/halal-snack-pack-explainer-2303/",
   "https://en.wikipedia.org/wiki/Chicken_parmigiana",
   "https://en.wikipedia.org/wiki/Chiko_Roll",
-  "https://en.wikipedia.org/wiki/Halal_snack_pack"
+  "https://en.wikipedia.org/wiki/Halal_snack_pack",
+  "https://southlandnz.com/blog/post/cheese-roll/",
+  "https://www.196flavors.com/new-zealand-southland-cheese-roll/",
+  "https://en.wikipedia.org/wiki/Cheese_roll",
+  "https://www.contiki.com/six-two/article/traditional-new-zealand-food/",
+  "https://en.wikipedia.org/wiki/Pie_floater",
+  "https://myfoodbook.com.au/tips/6-nostalgic-dinner-classics-making-a-comeback",
+  "https://en.wikipedia.org/wiki/List_of_Australian_and_New_Zealand_dishes",
+  "https://www.sbs.com.au/food/article/how-to-host-your-own-fish-and-chip-shop-party/rcd18nms6",
+  "https://en.wikipedia.org/wiki/Battered_sausage",
+  "https://www.nzwomansweeklyfood.co.nz/recipe/lunch/paua-fritters-2085/",
+  "https://www.broadsheet.com.au/national/food-and-drink/article/explainer-chicken-salt-recipes-australian-seasoning",
+  "https://www.thedailymeal.com/1979492/history-chicken-salt-australia/",
+  "https://bestspots.com.au/bacon-and-egg-roll-facts/",
+  "https://en.wikipedia.org/wiki/Lolly_cake",
+  "https://en.wikipedia.org/wiki/Boil_up",
+  "https://en.wikipedia.org/wiki/Bush_tucker"
  ],
  "matches": {},
  "notes": [
@@ -517,12 +716,12 @@
   "Scope: New Zealand dishes are included where sources treat them as part of this cuisine: whitebait fritters, hokey pokey ice cream, green-lipped mussels and Bluff oysters.",
   "Id: oysters_fresh, green_lipped_mussels, aussie_burger and bbq_prawns are new ids; ketchup, vegemite, macadamia, lemon_myrtle, wattleseed, finger_lime and golden_syrup are shared ingredient ids.",
   "Uncertain: aussie_burger regex counts mentions of beetroot on burgers and the burger with the lot; sources describe the same Australian burger style.",
-  "Candidate: saltbush (one readable source), mountain pepper, quandong, riberry, warrigal greens, cheese rolls, pumpkin soup, smashed avocado on toast, witchetty grubs, crocodile, paua fritters, spaghetti bolognese and kiwi lolly cake each had one readable source or only a passing mention.",
-  "Candidate: chicken salt and pickled beetroot are Australian flavor staples with a single usable source each.",
   "Uncertain: witchetty grubs and crocodile meat are bush foods that three and two sources list as typical Australian foods, but they are ingredients more than composed dishes; reviewers may cut them.",
-  "Candidate: cheese rolls, pāua fritters, Kaikōura crayfish, lolly cake, pie floater, bacon and egg roll, pumpkin soup, spaghetti bolognese and yiros each have only one opened source so far (research ran out of web search budget).",
   "Scope: damper, meat pie, sausage rolls, Anzac biscuits, pavlova and lamingtons remain excluded as baked goods.",
-  "Scope: dim_sim added in the 2026-12-15 links review (fusion or descended dish).",
-  "Scope: halal_snack_pack added in the 2026-12-15 links review (fusion or descended dish)."
+  "Candidate: saltbush, quandong, riberry, warrigal greens, pumpkin soup (lives under jamaican), spaghetti bolognese, yiros, mud crab, apricot chicken, charcoal chicken, surf and turf, wedges with sour cream and sweet chilli sauce, steak sandwich, pickled beetroot and fruit chutney each have only one or two weak sources, so they are not listed.",
+  "Uncertain: lolly_cake is unbaked (malt biscuit, butter and lollies) so it is kept; battered_sav, potato_scallop and curried_sausages rest on SBS or MyFoodbook plus the Wikipedia list of Australian and New Zealand dishes.",
+  "Scope: dim_sim and halal_snack_pack are kept because they are dishes of Australian origin that descend from or fuse other cuisines (see links).",
+  "Id: hot_chips_chicken_salt, cheese_roll, rissoles, curried_sausages, potato_scallop, battered_sav, paua_fritters, kaikoura_crayfish, boil_up, bacon_and_egg_roll and lolly_cake are new ids; chicken_salt and mountain_pepper are new ingredient ids.",
+  "Scope: pie floater is left out because it is a baked meat pie served in pea soup."
  ]
 }

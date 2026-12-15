@@ -283,6 +283,230 @@
     1,
     4
    ]
+  },
+  {
+   "id": "minnan_ginger_duck",
+   "name": "Ginger duck (jiang mu ya)",
+   "native": "姜母鸭",
+   "roman": "jiang mu ya",
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    11,
+    13,
+    14,
+    15
+   ]
+  },
+  {
+   "id": "fujian_braised_noodles",
+   "name": "Braised noodles (lor mee)",
+   "native": "卤面",
+   "roman": "lu mian",
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    5,
+    15,
+    16
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "malaysian_singaporean",
+     "dish": "hokkien_mee",
+     "note": "Baidu Baike says the dark Kuala Lumpur Hokkien noodles, first called black or big braised noodles, are a Malaysian branch of Fujian braised noodles; the Malaysian dish is stir-fried, not a thick gravy.",
+     "src": [
+      16
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ngo_hiang",
+   "name": "Ngo hiang (five-spice rolls)",
+   "native": "五香条",
+   "roman": "wu xiang tiao",
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    4,
+    5,
+    12,
+    19
+   ]
+  },
+  {
+   "id": "fuzhou_taro_paste",
+   "name": "Fuzhou taro paste",
+   "native": "芋泥",
+   "roman": "yu ni",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    4,
+    5,
+    6,
+    11,
+    17
+   ]
+  },
+  {
+   "id": "peanut_soup",
+   "name": "Sweet peanut soup",
+   "native": "花生汤",
+   "roman": "hua sheng tang",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    4,
+    5,
+    12,
+    13,
+    19
+   ]
+  },
+  {
+   "id": "minnan_beef_soup",
+   "name": "Minnan beef soup",
+   "native": "牛肉羹",
+   "roman": "niu rou geng",
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    4,
+    5,
+    11,
+    13
+   ]
+  },
+  {
+   "id": "vinegar_pork",
+   "name": "Quanzhou vinegar pork",
+   "native": "醋肉",
+   "roman": "cu rou",
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    5,
+    13
+   ]
+  },
+  {
+   "id": "stone_flower_jelly",
+   "name": "Stone-flower jelly",
+   "native": "石花膏",
+   "roman": "shi hua gao",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    5,
+    13
+   ]
+  },
+  {
+   "id": "four_fruit_soup",
+   "name": "Four-fruit soup",
+   "native": "四果汤",
+   "roman": "si guo tang",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    5,
+    13
+   ]
+  },
+  {
+   "id": "fuding_pork_slices",
+   "name": "Fuding pork slices",
+   "native": "福鼎肉片",
+   "roman": "fu ding rou pian",
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    5,
+    15
+   ]
+  },
+  {
+   "id": "chongwu_fish_rolls",
+   "name": "Chongwu fish rolls",
+   "native": "崇武鱼卷",
+   "roman": "chong wu yu juan",
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    5,
+    15
+   ]
+  },
+  {
+   "id": "shaxian_peanut_noodles",
+   "name": "Shaxian peanut-sauce noodles",
+   "native": "沙县拌面",
+   "roman": "sha xian ban mian",
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    5,
+    18
+   ]
+  },
+  {
+   "id": "jianou_pressed_duck",
+   "name": "Jian'ou pressed duck",
+   "native": "建瓯板鸭",
+   "roman": "jian ou ban ya",
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "shacha_beef",
+   "name": "Satay (shacha) beef stir-fry",
+   "native": "沙茶牛肉",
+   "roman": "sha cha niu rou",
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    6,
+    17
+   ]
   }
  ],
  "pantry": [
@@ -365,6 +589,48 @@
     0,
     5
    ]
+  },
+  {
+   "id": "chili_sauce",
+   "name": "Sweet chili sauce",
+   "native": "甜辣酱",
+   "type": "sauce",
+   "src": [
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "dried_scallop",
+   "name": "Dried scallop (conpoy)",
+   "native": "干贝",
+   "type": "other",
+   "src": [
+    11,
+    12,
+    16
+   ]
+  },
+  {
+   "id": "dried_shrimp",
+   "name": "Dried shrimp",
+   "native": "虾米",
+   "type": "other",
+   "src": [
+    12,
+    16
+   ]
+  },
+  {
+   "id": "white_pepper",
+   "name": "White pepper",
+   "native": "白胡椒",
+   "type": "spice",
+   "src": [
+    5,
+    13
+   ]
   }
  ],
  "sources": [
@@ -378,7 +644,16 @@
   "https://en.wikipedia.org/wiki/Shacha_noodles",
   "https://johorkaki.blogspot.com/2024/11/sha-cha-mian-satay-noodle-of-xiamen.html",
   "https://en.wikipedia.org/wiki/Popiah",
-  "https://en.wikipedia.org/wiki/Oyster_omelette"
+  "https://en.wikipedia.org/wiki/Oyster_omelette",
+  "https://www.slitours.com/fujian-food/",
+  "https://www.umamicart.com/fujian-food-guide/",
+  "https://gochinafreely.com/food-and-drink/quanzhou-food-guide",
+  "https://www.chinaxiantour.com/fujian-travel-guide/fujian-cuisine",
+  "https://www.silkroadtravel.com/fujian-travel-tips/fujian-food",
+  "https://baike.baidu.com/en/item/Braised%20Noodles/41235",
+  "https://baike.baidu.com/en/item/Fujian%20Cuisine/951193",
+  "https://openspicebox.com/recipes/shaxian-peanut-sauce-noodles",
+  "https://manyouchina.com/guides/xiamen-gulangyu-food-guide"
  ],
  "matches": {},
  "notes": [
@@ -389,6 +664,10 @@
   "Uncertain: shaoxing in this file is generic rice wine (native 米酒); the Travel China Guide page names Shaoxing wine only for Buddha jumps over the wall, and Wikipedia does too. Red lees may be the better Fujian-specific wine ingredient.",
   "Uncertain: native characters for lychee pork, satay noodles and sea worm jelly were checked against Chinese Food Wiki spelling (荔枝肉, 沙茶面, 土笋冻) and match.",
   "Id: popiah_fujian is used because popiah is already taken by malaysian_singaporean; Fujian is where it originates. shrimp_paste, five_spice, fish_sauce, shaoxing and peanut are shared ids.",
-  "Candidate: Fujian fried noodles, Fujian fried rice, soy-sauce water seafood (Trip.com only), ginger duck (Travel China Guide only), ngo hiang / fried five-spice rolls (Wikipedia, Chinese Food Wiki and Trip.com mention it; may belong with Malaysian/Singaporean), Shaxian peanut-sauce noodles, gua bao (Taiwanese), taro paste, oyster cake, braised frog, Jian'ou pressed duck."
+  "Id: ginger duck is also eaten in Taiwan (not yet on the Taiwanese list); minnan_ginger_duck is the Quanzhou and Xiamen dish. ngo_hiang is the Minnan fried roll that Malaysian and Singaporean (lor bak) and Filipino (kikiam) cooks also make, so those cuisines may need a version link to it.",
+  "Uncertain: fuding_pork_slices and chongwu_fish_rolls rest on Chinese Food Wiki naming them in county lists plus one description each from Silk Road Travel, so they are thinner than the other additions. jianou_pressed_duck pairs China Daily's Jian'ou pressed duck with Chinese Food Wiki's Jian'ou flat duck, which I took to be the same pressed duck; the 建瓯板鸭 spelling is from my own knowledge, not from a page.",
+  "Scope: vinegar (Yongchun aged red vinegar, red rice vinegar) is left out of the pantry because sources say only vinegar or give conflicting types (red versus black), so no existing vinegar id fits cleanly.",
+  "Scope: guang bing (Fujian light bread, baked in a clay oven) is left out as a baked good.",
+  "Candidate: Fujian fried noodles and Fujian fried rice (Trip.com only), soy-sauce water seafood (Trip.com only), Zhangzhou hand-grab noodles and Xinghua rice noodles (Chinese Food Wiki only), oyster cake (Chinese Food Wiki, Trip.com and Travel China Guide name it, but the Travel China Guide entry is called oyster pie and may be a different food), five colours shrimp, crispy skin fish rolls, dried scallop with radish and min sheng guo (Wikipedia only), Youxi smoked duck and Wuyi smoked goose (one source each), drunken eel (Sea Level Tours only), gua bao (listed under Taiwanese)."
  ]
 }

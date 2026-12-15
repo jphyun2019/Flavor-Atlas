@@ -232,6 +232,109 @@
     1,
     2
    ]
+  },
+  {
+   "id": "bituu_shul",
+   "name": "Bituu shul",
+   "native": "битүү шөл",
+   "roman": "bitüü shöl",
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    7,
+    8,
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "id": "khuitsaa",
+   "name": "Khuitsaa",
+   "native": "хуйцаа",
+   "roman": "khuitsaa",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    7,
+    10
+   ]
+  },
+  {
+   "id": "khailmag",
+   "name": "Khailmag",
+   "native": "хайлмаг",
+   "roman": "khailmag",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    7,
+    9,
+    11
+   ]
+  },
+  {
+   "id": "byaslag",
+   "name": "Byaslag",
+   "native": "бяслаг",
+   "roman": "byaslag",
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    6,
+    10
+   ]
+  },
+  {
+   "id": "shorlog",
+   "name": "Shorlog",
+   "native": "шорлог",
+   "roman": "shorlog",
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    10,
+    11
+   ]
+  },
+  {
+   "id": "kaz",
+   "name": "Kaz (horse rib sausage)",
+   "native": "хаз",
+   "roman": "khaz",
+   "tier": "extended",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    6,
+    11
+   ]
+  },
+  {
+   "id": "hyaramtsag",
+   "name": "Hyaramtsag",
+   "native": "хярамцаг",
+   "roman": "khyaramtsag",
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    6,
+    11
+   ]
   }
  ],
  "pantry": [
@@ -285,6 +388,17 @@
     1,
     4
    ]
+  },
+  {
+   "id": "ghee",
+   "name": "Clarified butter (shar tos)",
+   "native": "шар тос",
+   "type": "fat",
+   "src": [
+    9,
+    11,
+    12
+   ]
   }
  ],
  "sources": [
@@ -293,18 +407,28 @@
   "https://en.wikipedia.org/wiki/Mongolian_cuisine",
   "https://insanelygoodrecipes.com/mongolian-foods/",
   "https://amp.cnn.com/cnn/travel/best-mongolia-foods-cmd",
-  "https://meanwhileinmongolia.com/traditional-mongolian-food/"
+  "https://meanwhileinmongolia.com/traditional-mongolian-food/",
+  "https://www.shantitravel.com/en/guide-travel-mongolia/mongolian-food",
+  "https://insightmongolia.com/guides/20-authentic-mongolian-foods-you-must-try",
+  "https://www.crazymasalafood.com/20-most-popular-foods-in-mongolia/",
+  "https://silkroadmongolia.com/mongolian-food/",
+  "https://www.aruvis.com/post/30-must-try-mongolian-dishes-a-food-lovers-guide-to-traditions-and-where-to-find-them",
+  "https://www.viewmongolia.com/mongolian-food.html",
+  "https://mongoliagrouptours.com/travel_tools/mongolian-cuisine-mongolian-dishes/"
  ],
  "matches": {},
  "notes": [
   "Scope: Mongolian seasoning is minimal (Wikipedia says spices are limited), so the pantry is short: fats and cultured dairy only.",
   "Scope: left out Mongolian beef and Mongolian barbecue (American Chinese and Taiwanese-origin inventions), suutei tsai, airag, shimiin arkhi, banshtai tsai (drinks), and ul boov (baked).",
   "Id: urum reuses the shared id kaymak in the pantry; the dish id is urum.",
-  "Uncertain: the web budget ran out, so few Mongolian sources were read.",
   "Scope: khorkhog (hot stones in a pot with meat) and boodog (stones in a whole animal) are left out as showpieces; uuts (steamed mutton back and tail) likewise.",
-  "Candidate: bituu shul (CNN Travel only), khailmag, jimbii, zookhii, tsotsgii, sulen hot pot each had one usable publisher; no further search was possible.",
   "Uncertain: gambir is a pan-cooked ghee flatbread per Wikipedia and a pancake per Chef's Pencil, so it counts as a griddle bread, not a baked one.",
   "Uncertain: eezgii (fried curd) has three sources but is rare in practice; chanasan_makh and urum are lightly sourced.",
-  "Uncertain: wild_leek native name мангир is from general knowledge, not from the sources, which call it ramsons and wild leeks. The tasteatlas and insanelygoodrecipes pages (sources 0 and 3) returned 403 on a later check, so claims resting on them could not be re-verified."
+  "Uncertain: wild_leek native name мангир is from general knowledge, not from the sources, which call it ramsons and wild leeks. The tasteatlas and insanelygoodrecipes pages (sources 0 and 3) returned 403 on a later check, so claims resting on them could not be re-verified.",
+  "Candidate: jimbii (sealed pot meat dish), gedes dotor (offal plate), niislel (salad), tumsnii huchmal (mashed potato meat bake), suutei guril (milk noodles), khar shul (black soup) and cream (tsotsgii) each have only one usable publisher so far.",
+  "Scope: lavsha or lapsha is treated as the same noodle soup as guriltai shul and not listed separately.",
+  "Uncertain: the native spellings of khuitsaa, kaz and hyaramtsag are from general knowledge, since the sources only give Latin spellings; sources spell khuitsaa also as khuistaa.",
+  "Uncertain: cumin, fennel seed and dill appear only as occasional seasonings of buuz and similar dishes, so they are not in the pantry.",
+  "Id: the pantry entry ghee covers shar tos (yellow butter), and butter stays as a separate entry for cream butter."
  ]
 }

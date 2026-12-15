@@ -2000,10 +2000,7 @@
     "Candidate: arroz con leche, flan, tres leches and Cuban natilla have ids already used by other cuisines or are generic Spanish-origin desserts, so they are left to those cuisines.",
     "Uncertain: aji_dulce has only two sources (17, 36). hot_sauce is the shared id for Caribbean pepper sauce even though other cuisines use it for Louisiana sauce. green_seasoning (culantro, scallion, thyme blend) has only one source and is not listed.",
     "Id: allspice, scotch_bonnet, thyme, clove, culantro, achiote, cumin, oregano, coconut_milk, curry_powder, tamarind and hot_sauce reuse ids used by other cuisines. sofrito, adobo_seasoning, sazon, sour_orange, mojo, cassareep, colombo_powder, aji_dulce, pikliz and djon_djon are new ids.",
-    "Scope: Garlic, onion, scallion, salt cod, pigeon peas and plantains are left out of the pantry as near universal, main proteins or staple starches.",
-    "Scope: chofan added in the 2026-12-15 links review (fusion or descended dish).",
-    "Scope: guyanese_chow_mein added in the 2026-12-15 links review (fusion or descended dish).",
-    "Scope: baigan_choka added in the 2026-12-15 links review (fusion or descended dish)."
+    "Scope: Garlic, onion, scallion, salt cod, pigeon peas and plantains are left out of the pantry as near universal, main proteins or staple starches."
    ]
   }
  }

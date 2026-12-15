@@ -150,6 +150,123 @@
     5,
     6
    ]
+  },
+  {
+   "id": "caribou_stew",
+   "name": "Caribou stew (tuktu stew)",
+   "native": "Caribou stew (tuktu stew)",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    10,
+    15
+   ]
+  },
+  {
+   "id": "smoked_arctic_char",
+   "name": "Smoked Arctic char",
+   "native": "Smoked Arctic char",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    11
+   ]
+  },
+  {
+   "id": "dried_capelin",
+   "name": "Dried capelin (ammassat)",
+   "native": "Ammassat",
+   "roman": null,
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    9,
+    13
+   ]
+  },
+  {
+   "id": "arfivik",
+   "name": "Smoked whale with onions and potato (arfivik)",
+   "native": "Arfivik",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    7,
+    9,
+    14
+   ]
+  },
+  {
+   "id": "greenlandic_lamb",
+   "name": "Greenlandic lamb",
+   "native": "Greenlandic lamb",
+   "roman": null,
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    5,
+    12
+   ]
+  },
+  {
+   "id": "lumpfish_roe",
+   "name": "Lumpfish roe",
+   "native": "Lumpfish roe",
+   "roman": null,
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "id": "greenlandic_shrimp",
+   "name": "Greenlandic shrimp",
+   "native": "Greenlandic shrimp",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    4,
+    7
+   ]
+  },
+  {
+   "id": "greenland_halibut",
+   "name": "Greenland halibut",
+   "native": "Greenland halibut",
+   "roman": null,
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    4,
+    12
+   ]
   }
  ],
  "pantry": [
@@ -192,6 +309,26 @@
     4,
     9
    ]
+  },
+  {
+   "id": "dried_fish",
+   "name": "Dried fish (pitsi)",
+   "native": "Pitsi",
+   "type": "other",
+   "src": [
+    3,
+    12
+   ]
+  },
+  {
+   "id": "labrador_tea",
+   "name": "Labrador tea",
+   "native": "Mamaittuqutik",
+   "type": "herb",
+   "src": [
+    8,
+    11
+   ]
   }
  ],
  "sources": [
@@ -204,15 +341,22 @@
   "https://www.thetakeout.com/2103455/unique-food-in-greenland/",
   "https://www.celebritycruises.com/blog/greenland-food",
   "https://en.wikipedia.org/wiki/Inuit_cuisine",
-  "https://en.wikipedia.org/wiki/Greenlandic_cuisine"
+  "https://en.wikipedia.org/wiki/Greenlandic_cuisine",
+  "https://www.abdn.ac.uk/socsci/research/projects/inuksiutit-food-sovereignty-in-nunavut/country-food/",
+  "https://amp.cbc.ca/news/canada/ottawa/arctic-food-inuit-culture-taste-country-food-1.5137491",
+  "https://www.npr.org/2025/02/26/nx-s1-5303465/an-award-winning-chef-offers-a-taste-of-greenlands-history-and-culture-through-food",
+  "https://eastgreenland.com/arctic-flavors-unveiled-a-culinary-journey-through-east-greenland/",
+  "https://www.thetravel.com/what-do-you-eat-in-greenland/",
+  "https://en.wikipedia.org/wiki/Caribou_stew"
  ],
  "matches": {},
  "notes": [
-  "Scope: territory covers Greenland and Canadian Inuit regions, so Greenlandic dishes (suaasat, mattak, reindeer, ptarmigan) are included with Canadian Inuit country food. Raw, frozen and fermented traditions are covered only where a dish is named, because home cooking is limited.",
-  "Scope: left out as outrageous or unsafe to make at home: kiviak (little auks fermented in a sealskin), igunaq (fermented walrus) and aged whole-animal preparations. Polar bear and other protected game are not listed. Candidate: dried capelin (ammassat), Greenlandic lamb and halibut, lumpfish roe, Arctic char grilled or smoked, caribou stew, berry dishes.",
-  "Uncertain: size 1 cuisine with sparse food-writer coverage; the list is short because most sources describe ingredients (seal, caribou, char) rather than named dishes. Remitly is a corporate money-transfer blog and is used for only two entries, each also backed by another publisher.",
+  "Scope: territory covers Greenland and Canadian Inuit regions, so Greenlandic dishes (suaasat, mattak, reindeer, ptarmigan, lamb, halibut) are listed with Canadian Inuit country food. Raw, frozen and fermented traditions are covered only where a dish is named, because home cooking is limited.",
+  "Scope: left out as outrageous or unsafe to make at home: kiviak (little auks fermented in a sealskin), igunaq (fermented walrus) and aged whole-animal preparations. Polar bear and other protected game are not listed.",
+  "Candidate: boiled and fried seal, seal stew and Arctic char eaten raw (each has one recipe or mention only), berry preparations such as crowberry jam, Greenlandic salmon and smoked salmon, and the East Greenlandic Arctic root and crowberry salad dressed in seal fat.",
+  "Uncertain: size 1 cuisine with sparse food-writer coverage; most sources describe ingredients (seal, caribou, char) rather than named dishes. Remitly is a corporate money-transfer blog and is cited for muktuk, bannock, dried meat, quaq and Greenlandic shrimp, each also backed by another publisher. Lumpfish roe, Greenlandic shrimp, dried capelin and Greenland halibut are products more than recipes, listed because several sources name them as typical foods.",
   "Uncertain: native uses Inuktitut syllabics only for maktaaq and akutaq, written from general knowledge and not confirmed by the pages read; all other names are Latin-script Kalaallisut or English.",
-  "Id: bannock_inuit is the Inuit fried bread; the bare id bannock belongs to Canadian. muktuk covers both Canadian muktuk and Greenlandic mattak, which the sources treat as the same food.",
-  "Uncertain: pantry is small because sources name seasonings only for suaasat (bay leaf, black pepper, per Celebrity Cruises and Wikipedia), seal fat as cooking oil and preservative, and angelica as a wild herb."
+  "Id: bannock is the Inuit fried bread and is also listed under Canadian as a shared dish. muktuk covers both Canadian muktuk and Greenlandic mattak, which the sources treat as the same food. caribou_stew is not listed under Canadian.",
+  "Uncertain: pantry is small because sources name seasonings only for suaasat (bay leaf, black pepper), seal fat as cooking oil and preservative, angelica and Labrador tea as wild herbs, and dried fish as a preserved staple. Wikipedia lists Labrador tea only as a preparation and CBC names it infusing scallops."
  ]
 }

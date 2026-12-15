@@ -912,6 +912,316 @@
      ]
     }
    ]
+  },
+  {
+   "id": "tsukemen",
+   "name": "Tsukemen",
+   "native": "つけ麺",
+   "roman": "tsukemen",
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    7,
+    33
+   ]
+  },
+  {
+   "id": "chicken_nanban",
+   "name": "Chicken nanban",
+   "native": "チキン南蛮",
+   "roman": "chikin nanban",
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    7,
+    34
+   ]
+  },
+  {
+   "id": "korokke",
+   "name": "Korokke (Japanese croquette)",
+   "native": "コロッケ",
+   "roman": "korokke",
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    35
+   ]
+  },
+  {
+   "id": "hayashi_rice",
+   "name": "Hayashi rice",
+   "native": "ハヤシライス",
+   "roman": "hayashi raisu",
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    35
+   ]
+  },
+  {
+   "id": "hiyayakko",
+   "name": "Hiyayakko",
+   "native": "冷奴",
+   "roman": "hiyayakko",
+   "tier": "extended",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    38,
+    39,
+    42
+   ]
+  },
+  {
+   "id": "yudofu",
+   "name": "Yudofu",
+   "native": "湯豆腐",
+   "roman": "yudoufu",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    39
+   ]
+  },
+  {
+   "id": "tendon",
+   "name": "Tendon",
+   "native": "天丼",
+   "roman": "tendon",
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "chazuke",
+   "name": "Ochazuke",
+   "native": "お茶漬け",
+   "roman": "ochazuke",
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    42
+   ]
+  },
+  {
+   "id": "kitsune_udon",
+   "name": "Kitsune udon",
+   "native": "きつねうどん",
+   "roman": "kitsune udon",
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    7
+   ]
+  },
+  {
+   "id": "tonjiru",
+   "name": "Tonjiru",
+   "native": "豚汁",
+   "roman": "tonjiru",
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    34,
+    37
+   ]
+  },
+  {
+   "id": "katsuo_tataki",
+   "name": "Katsuo no tataki",
+   "native": "鰹のたたき",
+   "roman": "katsuo no tataki",
+   "tier": "extended",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    7,
+    34
+   ]
+  },
+  {
+   "id": "doria",
+   "name": "Doria",
+   "native": "ドリア",
+   "roman": "doria",
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    7,
+    35
+   ]
+  },
+  {
+   "id": "nikuman",
+   "name": "Nikuman",
+   "native": "肉まん",
+   "roman": "nikuman",
+   "tier": "extended",
+   "category": "dumpling",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    7,
+    36
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "northern_chinese",
+     "dish": null,
+     "note": "Japanese take on the Chinese steamed pork bun, sold as chuka-man.",
+     "src": [
+      36
+     ]
+    }
+   ]
+  },
+  {
+   "id": "menchi_katsu",
+   "name": "Menchi katsu",
+   "native": "メンチカツ",
+   "roman": "menchikatsu",
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    7,
+    40
+   ]
+  },
+  {
+   "id": "monjayaki",
+   "name": "Monjayaki",
+   "native": "もんじゃ焼き",
+   "roman": "monjayaki",
+   "tier": "extended",
+   "category": "street",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    34
+   ]
+  },
+  {
+   "id": "butadon",
+   "name": "Butadon",
+   "native": "豚丼",
+   "roman": "butadon",
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    34
+   ]
+  },
+  {
+   "id": "kaisendon",
+   "name": "Kaisendon",
+   "native": "海鮮丼",
+   "roman": "kaisendon",
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "jingisukan",
+   "name": "Jingisukan (Hokkaido lamb grill)",
+   "native": "ジンギスカン",
+   "roman": "jingisukan",
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    7,
+    34
+   ]
+  },
+  {
+   "id": "edamame",
+   "name": "Edamame",
+   "native": "枝豆",
+   "roman": "edamame",
+   "tier": "extended",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    42,
+    43
+   ]
+  },
+  {
+   "id": "taiyaki",
+   "name": "Taiyaki",
+   "native": "たい焼き",
+   "roman": "taiyaki",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    5,
+    41
+   ]
+  },
+  {
+   "id": "dango",
+   "name": "Dango",
+   "native": "団子",
+   "roman": "dango",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    34,
+    41
+   ]
   }
  ],
  "pantry": [
@@ -1161,6 +1471,58 @@
     12,
     15
    ]
+  },
+  {
+   "id": "sansho",
+   "name": "Sansho pepper",
+   "native": "山椒",
+   "type": "spice",
+   "src": [
+    44,
+    45,
+    46
+   ]
+  },
+  {
+   "id": "karashi",
+   "name": "Karashi (Japanese mustard)",
+   "native": "和からし",
+   "type": "paste",
+   "src": [
+    44,
+    45,
+    47
+   ]
+  },
+  {
+   "id": "yuzu_kosho",
+   "name": "Yuzu kosho",
+   "native": "柚子胡椒",
+   "type": "paste",
+   "src": [
+    15,
+    45
+   ]
+  },
+  {
+   "id": "mentsuyu",
+   "name": "Mentsuyu",
+   "native": "めんつゆ",
+   "type": "sauce",
+   "src": [
+    15,
+    46
+   ]
+  },
+  {
+   "id": "chili_oil",
+   "name": "Rayu (sesame chili oil)",
+   "native": "ラー油",
+   "type": "fat",
+   "src": [
+    44,
+    45
+   ]
   }
  ],
  "sources": [
@@ -1196,7 +1558,22 @@
   "https://en.wikipedia.org/wiki/Yakisoba",
   "https://en.wikipedia.org/wiki/Tempura",
   "https://en.wikipedia.org/wiki/Yakiniku",
-  "https://en.wikipedia.org/wiki/Naporitan"
+  "https://en.wikipedia.org/wiki/Naporitan",
+  "https://www.tasteofhome.com/collection/japanese-recipes/",
+  "https://www.maff.go.jp/e/policies/market/k_ryouri/search_menu/syllabary/index.html",
+  "https://blog.japanwondertravel.com/?p=46394",
+  "https://timeout.com/tokyo/restaurants/the-konbini-connoisseurs-guide-to-nikuman",
+  "https://norecipes.com/tonjiru-japanese-pork-soup/",
+  "https://justhungry.com/node/202",
+  "https://www.japan-experience.com/to-know/chopsticks-at-the-ready/tofu",
+  "https://www.cathaypacific.com/cx/en_US/inspiration/dining/best-street-food-tokyo.html",
+  "https://www.afar.com/magazine/japanese-street-food-to-try",
+  "https://www.magical-trip.com/media/eat-izakayajapanese-gastropub-shinjuku-japanese-food-washoku",
+  "https://tokyotreat.com/blog/best-izakaya-food",
+  "https://justhungry.com/node/306",
+  "https://www.sbs.com.au/food/article/japanese-condiments-with-confidence/z3lbgkekh",
+  "https://san-j.com/blog/30-japanese-pantry-items-for-your-next-grocery-trip/",
+  "https://www.tatlerasia.com/dining/food/japanese-seasoning-spices-condiments"
  ],
  "matches": {
   "ramen": "ramen",
@@ -1209,12 +1586,15 @@
  "notes": [
   "Uncertain: yakiniku is included although it is Korean-derived; sources 0 to 5 and 7 name it as a Japanese dish. Gyoza is likewise Chinese-derived but listed by all sources as a Japanese staple.",
   "Uncertain: natto rests on sources 1, 2, 4, 6 and 9; the japan-guide page does not name natto itself.",
-  "Uncertain: dorayaki is a griddled pancake sandwich and kept as not baked; taiyaki (mould-cooked, close to baking) is left out. Matcha is left out as a drink.",
-  "Candidate: tsukemen, chicken nanban, menchi katsu, korokke, hayashi rice, hiyayakko, yudofu, tendon, chazuke, kitsune udon, tonjiru, buta kakuni, saba shioyaki, saba misoni, kinpira gobo, Japanese potato salad, goya champuru, nikuman, fugu, katsuo no tataki, doria, taco rice each had only one source so far.",
-  "Candidate: saikyo-yaki (miso-marinated fish) appears in Sudachi only; miso-glazed salmon (miso_salmon) stays off-list, and curry udon does not match curry_rice.",
-  "Scope: research ran out of web budget here, so the lists rest on japan-guide, Japanese Taste, Sudachi, Saveur and Tsunagu Japan; TasteAtlas and Just One Cookbook would not load.",
-  "Scope: pantry leaves out items that are not flavor-defining (rice, soba noodles, panko, potato starch, daikon, tofu, aburaage, scallion, wakame); aonori and beni_shoga had no source.",
-  "Scope: naporitan added in the 2026-12-15 links review (fusion or descended dish).",
-  "Scope: taco_rice added in the 2026-12-15 links review (fusion or descended dish)."
+  "Uncertain: dorayaki and taiyaki are griddled or mould-cooked batter cakes and are kept as not baked. Matcha is left out as a drink.",
+  "Uncertain: dango rests on one regional listing (source 34) and one street food guide (source 41).",
+  "Uncertain: monjayaki, butadon and jingisukan are regional (Tokyo, Obihiro, Hokkaido) and rest on japan-guide or Japanese Taste plus the government regional cuisine list.",
+  "Uncertain: nikuman descends link to northern_chinese names no ancestor dish id; source 36 only says it is the Japanese take on the Chinese steamed pork bun.",
+  "Candidate: buta kakuni, saba shioyaki, saba misoni, kinpira gobo, Japanese potato salad, goya champuru, saikyo-yaki, katsu sando, and gyukatsu each have only one source so far.",
+  "Candidate: shiso (perilla_leaf, 紫蘇) is named as a staple herb in one source only; aonori and beni shoga also have one or none.",
+  "Scope: fugu is left out because it can only be prepared by licensed chefs. Kobe beef is an ingredient, not a dish.",
+  "Scope: pantry leaves out items that are not flavor-defining (rice, soba noodles, panko, potato starch, daikon, tofu, aburaage, scallion, wakame).",
+  "Id: rayu uses the shared id chili_oil with the Japanese native name; the sesame-based oil is close enough that a cook could swap them.",
+  "Scope: naporitan and taco_rice are fusion dishes eaten as Japanese today and carry fusion links."
  ]
 }
