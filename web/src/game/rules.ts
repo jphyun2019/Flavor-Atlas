@@ -1,8 +1,9 @@
 // The rules module: derives every score from the cook log. Pure: no DOM, no clock, no UI imports,
 // so the same code can run on a server later. Spec: docs/superpowers/specs/2026-12-15-rules-module-design.md
 import {
-  BACKDATE_DAYS, DAILY_CAP, DUPLICATE_HOURS, REGION_POINTS, STAPLE_COOKS, STAR_POINTS, STAR_STAPLES,
-  levelFor, type Level,
+  BACKDATE_DAYS, COOK_XP, DAILY_CAP, DUPLICATE_HOURS, NEW_CUISINE_XP, REGION_POINTS, REGION_STAR_XP,
+  REPEAT_XP, STAPLE_BONUS_XP, STAPLE_COOKS, STAR_POINTS, STAR_STAPLES,
+  LEVEL_COST, levelFor, type Level,
 } from './tables';
 import type { Cook, Dish, Reach, RulesData, Size } from './types';
 
@@ -57,6 +58,11 @@ function replayOrder(cooks: Cook[]): Cook[] {
   return idx.map(x => x.c);
 }
 
+/** Total XP at which level `l` starts. */
+function levelXp(l: number): number {
+  return LEVEL_COST.slice(0, l - 1).reduce((a, b) => a + b, 0);
+}
+
 function starsFor(size: Size, points: number, staples: number): number {
   let stars = 0;
   while (stars < 5 && points >= STAR_POINTS[size][stars] && staples >= STAR_STAPLES[size][stars]) stars++;
@@ -92,6 +98,8 @@ export function derive(dishes: Dish[], cooks: Cook[], data: RulesData): GameStat
 
     ds.rewarded++;
     const nth = ds.rewarded;
+    state.xp += nth <= STAPLE_COOKS ? COOK_XP[nth - 1] : REPEAT_XP;
+    if (nth === STAPLE_COOKS) state.xp += STAPLE_BONUS_XP;
     if (nth === 1) {
       ds.first = c.at;
       state.events.push({ kind: 'new_dish', dishId: d.id, cook: n });
@@ -105,13 +113,25 @@ export function derive(dishes: Dish[], cooks: Cook[], data: RulesData): GameStat
       const cs = state.cuisines[cid];
       const size = data.size[cid];
       if (!cs || !size) continue;
-      if (nth === 1) cs.dishes++;
+      if (nth === 1 && cs.dishes++ === 0) {
+        state.xp += NEW_CUISINE_XP;
+        state.events.push({ kind: 'new_cuisine', cuisine: cid, cook: n });
+      }
       if (nth <= STAPLE_COOKS) cs.points += REGION_POINTS[nth - 1];
       if (nth === STAPLE_COOKS) cs.staples++;
       const stars = starsFor(size, cs.points, cs.staples);
-      for (let k = cs.stars + 1; k <= stars; k++) state.events.push({ kind: 'region_star', cuisine: cid, stars: k, cook: n });
+      for (let k = cs.stars + 1; k <= stars; k++) {
+        state.xp += REGION_STAR_XP * k;
+        state.events.push({ kind: 'region_star', cuisine: cid, stars: k, cook: n });
+      }
       cs.stars = stars;
     }
+
+    const level = levelFor(state.xp);
+    for (let l = state.level.level + 1; l <= level.level; l++) {
+      state.events.push({ kind: 'level_up', level: l, rank: levelFor(levelXp(l)).rank, cook: n });
+    }
+    state.level = level;
   });
 
   return state;
