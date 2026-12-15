@@ -181,3 +181,26 @@ describe('nextStar', () => {
     expect(nextStar(1, { points: 40, staples: 5, dishes: 10, stars: 5 })).toBeNull();
   });
 });
+
+describe('guards against bad entries', () => {
+  const a = [dish('a', 'm')];
+  const one = (at: string, loggedAt: string | null): Cook[] => [{ dishId: 'a', at, loggedAt, imported: false }];
+
+  it('rejects an unreadable date or log time', () => {
+    expect(derive(a, one('not a date', '2026-01-01T18:00:00Z'), data).dishes.a.rewarded).toBe(0);
+    expect(derive(a, one('2026-01-01T18:00:00Z', 'nope'), data).dishes.a.rewarded).toBe(0);
+    expect(derive(a, one('2026-01-01T18:00:00Z', null), data).dishes.a.rewarded).toBe(0);
+  });
+
+  it('rejects a cook dated after it was logged', () => {
+    expect(derive(a, one('2026-01-02T18:00:00Z', '2026-01-01T18:00:00Z'), data).dishes.a.rewarded).toBe(0);
+    expect(derive(a, one('2026-01-01T18:05:00Z', '2026-01-01T18:00:00Z'), data).dishes.a.rewarded).toBe(1);
+  });
+
+  it('counts the daily cap by the local date written in the timestamp', () => {
+    const ds = many('d', 'm', 4);
+    const times = ['2026-01-01T20:00:00-05:00', '2026-01-01T21:00:00-05:00', '2026-01-01T22:00:00-05:00', '2026-01-02T08:00:00-05:00'];
+    const log: Cook[] = ds.map((d, i) => ({ dishId: d.id, at: times[i], loggedAt: times[i], imported: false }));
+    expect(derive(ds, log, data).cuisines.m.dishes).toBe(4);
+  });
+});

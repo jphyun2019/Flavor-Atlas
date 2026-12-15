@@ -10,7 +10,11 @@ export interface Dish {
   flavors: string[];
 }
 
-/** One cook. `at` and `loggedAt` are ISO 8601; both are null only for imported cooks. */
+/**
+ * One cook. `at` and `loggedAt` are ISO 8601; both are null only for imported cooks.
+ * `at` must keep the cook's local UTC offset (e.g. 2026-01-01T20:00:00-05:00), never be normalized
+ * to Z: the daily cap counts by the calendar date written in it.
+ */
 export interface Cook {
   dishId: string;
   at: string | null;

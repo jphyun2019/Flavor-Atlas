@@ -49,11 +49,18 @@ export interface GameState {
 }
 
 const HOUR = 3600_000;
+/** A cook may be dated at most this far after it was logged (clock skew), never in the future. */
+const FUTURE_SLACK_MINUTES = 10;
 const DAY = 24 * HOUR;
 
 /** Imported cooks first in input order, then dated cooks by time, ties by input order. */
 function replayOrder(cooks: Cook[]): Cook[] {
-  const idx = cooks.map((c, i) => ({ c, i, t: c.at === null ? -Infinity : Date.parse(c.at) }));
+  const time = (c: Cook) => {
+    if (c.at === null) return -Infinity;
+    const t = Date.parse(c.at);
+    return Number.isNaN(t) ? Infinity : t;
+  };
+  const idx = cooks.map((c, i) => ({ c, i, t: time(c) }));
   idx.sort((a, b) => (a.c.imported === b.c.imported ? a.t - b.t || a.i - b.i : a.c.imported ? -1 : 1));
   return idx.map(x => x.c);
 }
@@ -86,13 +93,16 @@ export function derive(dishes: Dish[], cooks: Cook[], data: RulesData): GameStat
     ds.cooks++;
 
     if (!c.imported) {
-      if (c.at === null) return;
+      if (c.at === null || c.loggedAt === null) return;
       const t = Date.parse(c.at);
+      const logged = Date.parse(c.loggedAt);
+      if (Number.isNaN(t) || Number.isNaN(logged)) return;
+      if (t - logged > FUTURE_SLACK_MINUTES * 60_000) return;
       const day = c.at.slice(0, 10);
       if ((perDay.get(day) ?? 0) >= DAILY_CAP) return;
       const last = lastRewarded.get(d.id);
       if (last !== undefined && t - last < DUPLICATE_HOURS * HOUR) return;
-      if (c.loggedAt !== null && Date.parse(c.loggedAt) - t > BACKDATE_DAYS * DAY) return;
+      if (logged - t > BACKDATE_DAYS * DAY) return;
       perDay.set(day, (perDay.get(day) ?? 0) + 1);
       lastRewarded.set(d.id, t);
     }

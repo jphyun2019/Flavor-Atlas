@@ -38,7 +38,7 @@ const row=o=>`<button class="dr" data-dish="${esc(o.d.id)}">${dImg(o.d.id)}<span
 function starBlock(H){const cs=H.cs,nx=nextStar(H.c.size,cs);
  const need=nx?[nx.points?`${nx.points} more point${nx.points==1?'':'s'}`:'',nx.staples?`${nx.staples} more staple${nx.staples==1?'':'s'}`:''].filter(Boolean).join(' and '):'';
  return `<div class="stars"><span class="sr" aria-label="${cs.stars} of 5 stars">${'★'.repeat(cs.stars)}<i>${'★'.repeat(5-cs.stars)}</i></span><span class="pt">${cs.points} pts</span></div><p class="nx">${nx?`Star ${nx.star}: ${need}.`:'All five stars.'}</p>`}
-function hubCard(H){const c=H.c,st=H.dishes.filter(o=>o.n>=3).length;
+function hubCard(H){const c=H.c,st=H.cs.staples;
  return `<div class="ch" style="--c1:${hsl(H.h,55,H.disc?48:84)};--c2:${hsl(H.h,45,H.disc?26:45)}"><div class="big"><span class="badge" style="${H.disc?'':'color:'+hsl(H.h,30,40)}">${H.disc?H.dishes.length:'?'}</span></div><div class="tt"><h2>${esc(c.name)}</h2>${c.native?`<div class="nat">${esc(c.native)}</div>`:''}<div class="en">${esc(REG[c.region].name)}</div></div><button class="x" aria-label="Close">×</button></div>
  ${H.disc?starBlock(H):''}${H.disc?`<div class="tags"><span class="tag">${H.dishes.length} dish${H.dishes.length>1?'es':''}</span><span class="tag">${st} staple${st==1?'':'s'}</span></div><h3>Dishes</h3><div class="dl">${H.dishes.map(row).join('')}</div>`
  :`<div class="fog">Uncharted. Cook any dish from this cuisine to put it on your map.</div>`}
