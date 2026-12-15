@@ -1,0 +1,719 @@
+{
+ "region": "africa",
+ "cuisine": "east_african",
+ "dishes": [
+  {
+   "id": "ugali",
+   "name": "Ugali",
+   "native": "Ugali",
+   "roman": null,
+   "tier": "core",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "nyama_choma",
+   "name": "Nyama choma",
+   "native": "Nyama choma",
+   "roman": null,
+   "tier": "core",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "pilau_swahili",
+   "name": "Pilau",
+   "native": "Pilau",
+   "roman": null,
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    4,
+    5
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "central_asian",
+     "dish": "plov",
+     "note": "Swahili pilau descends from pulao (Central Asia) via Omani, Yemeni and Persian settlers on the coast; Wikipedia calls the Zanzibar pilau clearly Arab in origin.",
+     "src": [
+      10,
+      11
+     ]
+    },
+    {
+     "type": "version",
+     "cuisine": "central_asian",
+     "dish": "plov",
+     "note": "Distinct regional rice pilafs.",
+     "src": []
+    },
+    {
+     "type": "version",
+     "cuisine": "xinjiang",
+     "dish": "polo_xinjiang",
+     "note": "Distinct regional rice pilafs.",
+     "src": []
+    },
+    {
+     "type": "version",
+     "cuisine": "afghan",
+     "dish": "kabuli_pulao",
+     "note": "Distinct regional rice pilafs.",
+     "src": []
+    }
+   ]
+  },
+  {
+   "id": "sukuma_wiki",
+   "name": "Sukuma wiki",
+   "native": "Sukuma wiki",
+   "roman": null,
+   "tier": "core",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "chapati_east_african",
+   "name": "Chapati",
+   "native": "Chapati",
+   "roman": null,
+   "tier": "core",
+   "category": "bread",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    5
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "north_indian",
+     "dish": null,
+     "note": "Fried East African chapati came from the Indian chapati through trade and Indian indentured railway workers.",
+     "src": [
+      13
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kachumbari",
+   "name": "Kachumbari",
+   "native": "Kachumbari",
+   "roman": null,
+   "tier": "core",
+   "category": "salad",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    4
+   ]
+  },
+  {
+   "id": "matoke",
+   "name": "Matoke",
+   "native": "Matoke",
+   "roman": null,
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    5
+   ]
+  },
+  {
+   "id": "githeri",
+   "name": "Githeri",
+   "native": "Githeri",
+   "roman": null,
+   "tier": "core",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    3,
+    4,
+    7
+   ]
+  },
+  {
+   "id": "irio",
+   "name": "Irio",
+   "native": "Irio",
+   "roman": null,
+   "tier": "core",
+   "category": "side",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    3,
+    5,
+    7
+   ]
+  },
+  {
+   "id": "mandazi",
+   "name": "Mandazi",
+   "native": "Maandazi",
+   "roman": null,
+   "tier": "core",
+   "category": "snack",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    3,
+    5
+   ]
+  },
+  {
+   "id": "wali_wa_nazi",
+   "name": "Wali wa nazi (coconut rice)",
+   "native": "Wali wa nazi",
+   "roman": null,
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    7
+   ]
+  },
+  {
+   "id": "chips_mayai",
+   "name": "Chips mayai",
+   "native": "Chips mayai",
+   "roman": null,
+   "tier": "core",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "wali_na_maharage",
+   "name": "Wali na maharage",
+   "native": "Wali na maharage",
+   "roman": null,
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "mukimo",
+   "name": "Mukimo",
+   "native": "Mukimo",
+   "roman": null,
+   "tier": "extended",
+   "category": "side",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    3,
+    4,
+    7
+   ]
+  },
+  {
+   "id": "mishkaki",
+   "name": "Mishkaki",
+   "native": "Mishkaki",
+   "roman": null,
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "urojo",
+   "name": "Urojo (Zanzibar mix)",
+   "native": "Urojo (Zanzibar mix)",
+   "roman": null,
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    1,
+    5
+   ]
+  },
+  {
+   "id": "biryani_swahili",
+   "name": "Swahili biryani",
+   "native": "Swahili biryani",
+   "roman": null,
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    5
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "north_indian",
+     "dish": "biryani",
+     "note": "Biryani reached the Swahili coast with the Omani sultanate's trade links to India.",
+     "src": [
+      11,
+      10,
+      12
+     ]
+    },
+    {
+     "type": "version",
+     "cuisine": "north_indian",
+     "dish": "biryani",
+     "note": "Swahili biryani is a distinct coastal style.",
+     "src": []
+    }
+   ]
+  },
+  {
+   "id": "masala_chips",
+   "name": "Masala chips",
+   "native": "Masala chips",
+   "roman": null,
+   "tier": "extended",
+   "category": "street",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    5
+   ]
+  },
+  {
+   "id": "bhajia_east_african",
+   "name": "Bhajia",
+   "native": "Bhajia",
+   "roman": null,
+   "tier": "extended",
+   "category": "street",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    5
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "north_indian",
+     "dish": "pakora",
+     "note": "Coastal potato bhajia is the Indian bhajia (pakora family) of Gujarati and other Indian communities.",
+     "src": [
+      12,
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rolex",
+   "name": "Rolex",
+   "native": "Rolex",
+   "roman": null,
+   "tier": "extended",
+   "category": "street",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "zanzibar_pizza",
+   "name": "Zanzibar pizza",
+   "native": "Zanzibar pizza",
+   "roman": null,
+   "tier": "extended",
+   "category": "street",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "samaki_wa_nazi",
+   "name": "Samaki wa nazi (fish in coconut)",
+   "native": "Samaki wa nazi (fish in coconut)",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    5,
+    7
+   ]
+  },
+  {
+   "id": "mutura",
+   "name": "Mutura",
+   "native": "Mutura",
+   "roman": null,
+   "tier": "extended",
+   "category": "street",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    4,
+    7
+   ]
+  },
+  {
+   "id": "fried_omena",
+   "name": "Omena (fried or stewed)",
+   "native": "Omena (fried or stewed)",
+   "roman": null,
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    4,
+    7
+   ]
+  },
+  {
+   "id": "mahamri",
+   "name": "Mahamri",
+   "native": "Mahamri",
+   "roman": null,
+   "tier": "extended",
+   "category": "bread",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    4,
+    9
+   ]
+  },
+  {
+   "id": "mahindi_choma",
+   "name": "Mahindi choma (roast corn)",
+   "native": "Mahindi choma (roast corn)",
+   "roman": null,
+   "tier": "extended",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    5,
+    7
+   ]
+  },
+  {
+   "id": "kashata",
+   "name": "Kashata",
+   "native": "Kashata",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    5,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "vitumbua",
+   "name": "Vitumbua",
+   "native": "Vitumbua",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    8
+   ]
+  },
+  {
+   "id": "isombe",
+   "name": "Isombe",
+   "native": "Isombe",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    2,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "kuku_choma",
+   "name": "Kuku choma",
+   "native": "Kuku choma",
+   "roman": null,
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    7
+   ]
+  },
+  {
+   "id": "uji",
+   "name": "Uji",
+   "native": "Uji",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    7
+   ]
+  }
+ ],
+ "pantry": [
+  {
+   "id": "pilau_masala",
+   "name": "Pilau masala",
+   "native": "Pilau masala",
+   "type": "spice",
+   "src": [
+    1,
+    4
+   ]
+  },
+  {
+   "id": "cardamom",
+   "name": "Cardamom",
+   "native": "Iliki",
+   "type": "spice",
+   "src": [
+    1,
+    6
+   ]
+  },
+  {
+   "id": "clove",
+   "name": "Clove",
+   "native": "Karafuu",
+   "type": "spice",
+   "src": [
+    0,
+    6
+   ]
+  },
+  {
+   "id": "cinnamon",
+   "name": "Cinnamon",
+   "native": "Mdalasini",
+   "type": "spice",
+   "src": [
+    0,
+    6
+   ]
+  },
+  {
+   "id": "black_pepper",
+   "name": "Black pepper",
+   "native": "Pilipili manga",
+   "type": "spice",
+   "src": [
+    1,
+    6
+   ]
+  },
+  {
+   "id": "cumin",
+   "name": "Cumin",
+   "native": "Bizari / jira",
+   "type": "spice",
+   "src": [
+    0,
+    6
+   ]
+  },
+  {
+   "id": "turmeric",
+   "name": "Turmeric",
+   "native": "Manjano",
+   "type": "spice",
+   "src": [
+    1,
+    6
+   ]
+  },
+  {
+   "id": "ginger",
+   "name": "Ginger",
+   "native": "Tangawizi",
+   "type": "aromatic",
+   "src": [
+    1,
+    4
+   ]
+  },
+  {
+   "id": "coconut_milk",
+   "name": "Coconut milk",
+   "native": "Tui la nazi",
+   "type": "fat",
+   "src": [
+    1,
+    4,
+    6,
+    7
+   ]
+  },
+  {
+   "id": "cilantro",
+   "name": "Cilantro",
+   "native": "Dania",
+   "type": "herb",
+   "src": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "lime",
+   "name": "Lime or lemon",
+   "native": "Ndimu",
+   "type": "citrus",
+   "src": [
+    1,
+    5
+   ]
+  },
+  {
+   "id": "pili_pili",
+   "name": "Pili pili sauce",
+   "native": "Pilipili",
+   "type": "sauce",
+   "src": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "birds_eye_chili",
+   "name": "Hot chili (pilipili)",
+   "native": "Pilipili",
+   "type": "spice",
+   "src": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "peanut",
+   "name": "Groundnuts / peanut",
+   "native": "Karanga",
+   "type": "nut",
+   "src": [
+    6,
+    7
+   ]
+  }
+ ],
+ "sources": [
+  "https://www.migrationology.com/kenyan-food/",
+  "https://explorepartsunknown.com/tanzania/your-guide-to-tanzanian-cuisine/",
+  "https://www.tastingtable.com/1708686/east-african-dishes-to-try/",
+  "https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-kenya",
+  "https://www.foodrepublic.com/2016/04/11/kenyan-food-primer-10-essential-dishes-and-drinks",
+  "https://www.heleninwonderlust.co.uk/?p=9570",
+  "https://www.remitly.com/blog/food/east-african-cuisine",
+  "https://www.whats4eats.com/?p=458",
+  "https://en.wikipedia.org/wiki/Tanzanian_cuisine",
+  "https://en.wikipedia.org/wiki/Kenyan_cuisine",
+  "https://www.theelephant.info/analysis/2022/09/20/food-culture-at-the-kenyan-coast/",
+  "https://en.wikipedia.org/wiki/Zanzibari_cuisine",
+  "https://matadornetwork.com/read/essential-kenya-dishes-swahili-coast",
+  "https://en.wikipedia.org/wiki/Chapati"
+ ],
+ "matches": {},
+ "notes": [
+  "Scope: covers Kenya, Tanzania, Zanzibar, Uganda and Rwanda or Burundi (isombe). Nothing from Madagascar, Mauritius, Reunion or the Seychelles was added because I did not read pages on them; candidates are romazava (Madagascar) and dholl puri (Mauritius).",
+  "Id: pilau_swahili, biryani_swahili, chapati_east_african, samosa_east_african and bhajia_east_african carry suffixes because pilau, biryani, chapati, samosa and bhajia have their home in South Asia or West and Central Asia.",
+  "Uncertain: tiers are my judgement; rarity is thin on data. Githeri, irio and mishkaki are marked rare although several lists name them, because they are regional or less known abroad.",
+  "Uncertain: samaki wa nazi (Helen in Wonderlust) and mtuzi wa samaki (Whats4eats, fish in coconut curry) are treated as the same dish.",
+  "Uncertain: mandazi and mahamri are fried, not baked, so they are kept (mandazi as snack, mahamri as bread). Uji is a thin porridge eaten from a bowl and kept as a food, not a drink.",
+  "Candidate (one source only): mtori (Helen), mchemsho and fried liver (Parts Unknown), kuku wa nazi, karanga, mbaazi wa nazi and mtuzi wa samaki (Whats4eats), luwombo and malewa (Wikipedia Uganda), mkate wa kumimina and ubuyu.",
+  "Candidate: Rwandan agatogo and Ethiopian items appear in Tasting Table but belong to other cuisines on the map (Ethiopian is separate), so they were left out.",
+  "Scope: spiced chai (chai ya viungo) is left out as a thin drink.",
+  "Uncertain: pantry hot chili uses the shared id birds_eye_chili, though sources only say hot peppers or chili peppers."
+ ]
+}

@@ -4449,7 +4449,8 @@
     "wheat noodles",
     "garlic",
     "scallion"
-   ]
+   ],
+   "lineageType": "descends"
   },
   {
    "id": "budae_jjigae",
@@ -4478,7 +4479,8 @@
     "ramyeon noodles",
     "garlic",
     "scallion"
-   ]
+   ],
+   "lineageType": "fusion"
   },
   {
    "id": "galbitang",
@@ -4839,7 +4841,8 @@
     "garlic",
     "scallion"
    ],
-   "note": "Made both shoyu and tonkotsu"
+   "note": "Made both shoyu and tonkotsu",
+   "lineageType": "descends"
   },
   {
    "id": "udon",
@@ -4888,8 +4891,7 @@
    "cuisine": "japanese",
    "count": 3,
    "lineage": [
-    "british_irish",
-    "north_indian"
+    "british_irish"
    ],
    "lineageNote": "Japanese curry arrived via the British navy, which got it from India",
    "flavors": [
@@ -4904,7 +4906,8 @@
     "onion",
     "potato starch",
     "scallion"
-   ]
+   ],
+   "lineageType": "descends"
   },
   {
    "id": "yakisoba",
@@ -4949,7 +4952,8 @@
    "also": [
     "salmon",
     "sugar"
-   ]
+   ],
+   "lineageType": "fusion"
   },
   {
    "id": "bun_cha",
@@ -5002,7 +5006,8 @@
     "watercress",
     "tomato",
     "garlic"
-   ]
+   ],
+   "lineageType": "fusion"
   },
   {
    "id": "lugaw",
@@ -5026,7 +5031,8 @@
     "egg",
     "garlic",
     "scallion"
-   ]
+   ],
+   "lineageType": "descends"
   },
   {
    "id": "hainanese_chicken_rice",
@@ -5057,7 +5063,8 @@
     "cucumber",
     "garlic",
     "scallion"
-   ]
+   ],
+   "lineageType": "descends"
   },
   {
    "id": "gaeng_phet",
@@ -5091,10 +5098,7 @@
    "english": "Yellow curry",
    "cuisine": "thai",
    "count": 1,
-   "lineage": [
-    "north_indian"
-   ],
-   "lineageNote": "Shaped by Indian and Persian traders' curries",
+   "lineage": [],
    "flavors": [
     "yellow_curry_paste",
     "coconut_milk",
@@ -5205,10 +5209,10 @@
    "name": "Shrimp scampi",
    "native": "Shrimp scampi",
    "english": "Garlic butter shrimp pasta",
-   "cuisine": "italian",
+   "cuisine": "american",
    "count": 1,
    "lineage": [
-    "american"
+    "italian"
    ],
    "lineageNote": "Italian-American; in Italy, scampi are langoustines",
    "flavors": [
@@ -5223,7 +5227,8 @@
     "shrimp",
     "linguine",
     "garlic"
-   ]
+   ],
+   "lineageType": "fusion"
   },
   {
    "id": "risotto",

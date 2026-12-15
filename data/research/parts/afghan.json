@@ -1,0 +1,532 @@
+{
+ "region": "west_central_asia",
+ "cuisine": "afghan",
+ "dishes": [
+  {
+   "id": "kabuli_pulao",
+   "name": "Kabuli pulao",
+   "native": "کابلی پلو",
+   "roman": "kābulī palaw",
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "central_asian",
+     "dish": "plov",
+     "note": "Pilaf with a caramelized-sugar rice, carrots and raisins, versus fried-rice plov.",
+     "src": []
+    },
+    {
+     "type": "version",
+     "cuisine": "xinjiang",
+     "dish": "polo_xinjiang",
+     "note": "Distinct regional rice pilafs.",
+     "src": []
+    },
+    {
+     "type": "version",
+     "cuisine": "east_african",
+     "dish": "pilau_swahili",
+     "note": "Distinct regional rice pilafs.",
+     "src": []
+    }
+   ]
+  },
+  {
+   "id": "chalau",
+   "name": "Chalau",
+   "native": "چلو",
+   "roman": "chalaw",
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "id": "mantu",
+   "name": "Mantu",
+   "native": "منتو",
+   "roman": "māntū",
+   "tier": "core",
+   "category": "dumpling",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "central_asian",
+     "dish": "manty",
+     "note": "Smaller steamed dumpling topped with yogurt and a meat or lentil sauce.",
+     "src": []
+    },
+    {
+     "type": "version",
+     "cuisine": "turkish",
+     "dish": "manti",
+     "note": "Different sizes, sauces and folds.",
+     "src": []
+    }
+   ]
+  },
+  {
+   "id": "aushak",
+   "name": "Aushak",
+   "native": "آشک",
+   "roman": "āshak",
+   "tier": "core",
+   "category": "dumpling",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "qormah",
+   "name": "Qormah",
+   "native": "قورمه",
+   "roman": "qorma",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    3,
+    8
+   ]
+  },
+  {
+   "id": "bolani",
+   "name": "Bolani",
+   "native": "بولانی",
+   "roman": "bolānī",
+   "tier": "core",
+   "category": "bread",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "afghan_kabab",
+   "name": "Afghan kabab",
+   "native": "کباب",
+   "roman": "kabāb",
+   "tier": "core",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "borani_banjan",
+   "name": "Borani banjan",
+   "native": "بورانی بادنجان",
+   "roman": "borānī-ye bādenjān",
+   "tier": "core",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    5
+   ]
+  },
+  {
+   "id": "aush",
+   "name": "Aush",
+   "native": "آش",
+   "roman": "āsh",
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    5
+   ]
+  },
+  {
+   "id": "shorwa",
+   "name": "Shorwa",
+   "native": "شوروا",
+   "roman": "shorwā",
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    5,
+    9
+   ]
+  },
+  {
+   "id": "firni",
+   "name": "Firni",
+   "native": "فرنی",
+   "roman": "firnī",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    9
+   ]
+  },
+  {
+   "id": "kofta_afghan",
+   "name": "Kofta",
+   "native": "کوفته",
+   "roman": "koftā",
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    3,
+    4,
+    10
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "egyptian",
+     "dish": "kofta_egyptian",
+     "note": "Afghan kofta curry and Egyptian grilled kofta are different dishes of one family.",
+     "src": []
+    }
+   ]
+  },
+  {
+   "id": "chopan_kabab",
+   "name": "Chopan kabab",
+   "native": "کباب چوپان",
+   "roman": "kabāb-e chopān",
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    9
+   ]
+  },
+  {
+   "id": "sheer_khurma",
+   "name": "Sheer khurma",
+   "native": "شیر خرما",
+   "roman": "shīr khormā",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "shared": true
+  },
+  {
+   "id": "gosh_e_fil",
+   "name": "Gosh-e fil",
+   "native": "گوش فیل",
+   "roman": "gūsh-e fīl",
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "sheer_yakh",
+   "name": "Sheer yakh",
+   "native": "شیر یخ",
+   "roman": "shīr yakh",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "mastawa",
+   "name": "Mastawa",
+   "native": "ماشاوه",
+   "roman": "māshāwa",
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    9
+   ]
+  },
+  {
+   "id": "haft_mewa",
+   "name": "Haft mewa",
+   "native": "هفت میوه",
+   "roman": "haft mēwa",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    11
+   ]
+  }
+ ],
+ "pantry": [
+  {
+   "id": "cardamom",
+   "name": "Cardamom",
+   "native": "هیل",
+   "type": "spice",
+   "src": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "cumin",
+   "name": "Cumin",
+   "native": "زیره",
+   "type": "spice",
+   "src": [
+    3,
+    4,
+    8
+   ]
+  },
+  {
+   "id": "turmeric",
+   "name": "Turmeric",
+   "native": "زردچوبه",
+   "type": "spice",
+   "src": [
+    8,
+    7,
+    12
+   ]
+  },
+  {
+   "id": "cinnamon",
+   "name": "Cinnamon",
+   "native": "دارچین",
+   "type": "spice",
+   "src": [
+    3,
+    4,
+    6
+   ]
+  },
+  {
+   "id": "black_pepper",
+   "name": "Black pepper",
+   "native": "مرچ سیاه",
+   "type": "spice",
+   "src": [
+    8,
+    9
+   ]
+  },
+  {
+   "id": "saffron",
+   "name": "Saffron",
+   "native": "زعفران",
+   "type": "spice",
+   "src": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "garam_masala",
+   "name": "Char masala (garam masala)",
+   "native": "چهار مصالحه",
+   "type": "spice",
+   "src": [
+    1,
+    4,
+    6
+   ]
+  },
+  {
+   "id": "chili_flakes",
+   "name": "Red chili flakes",
+   "native": "مرچ",
+   "type": "spice",
+   "src": [
+    0,
+    4,
+    12
+   ]
+  },
+  {
+   "id": "mint",
+   "name": "Dried mint",
+   "native": "نعناع",
+   "type": "herb",
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "cilantro",
+   "name": "Cilantro",
+   "native": "گشنیز",
+   "type": "herb",
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "yogurt",
+   "name": "Yogurt (maast)",
+   "native": "ماست",
+   "type": "dairy",
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "qurut",
+   "name": "Qurut (dried yogurt balls)",
+   "native": "قروت",
+   "type": "dairy",
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "lamb_tail_fat",
+   "name": "Lamb tail fat",
+   "native": "دنبه",
+   "type": "fat",
+   "src": [
+    0,
+    8,
+    6
+   ]
+  },
+  {
+   "id": "rosewater",
+   "name": "Rosewater",
+   "native": "گلاب",
+   "type": "other",
+   "src": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "pistachio",
+   "name": "Pistachio",
+   "native": "پسته",
+   "type": "nut",
+   "src": [
+    0,
+    1,
+    2
+   ]
+  }
+ ],
+ "sources": [
+  "https://www.chefspencil.com/most-popular-afghani-dishes/",
+  "https://www.fifteen.net/dishes/afghan",
+  "https://lacademie.com/afghan-foods",
+  "https://trek.zone/en/afghanistan/cuisine",
+  "https://www.sbs.com.au/food/article/about-afghan-food/4wyesgpcw",
+  "https://www.whats4eats.com/?p=330",
+  "https://foreignfork.com/tag/afghanistan/",
+  "https://www.afghancultureunveiled.com/humaira-ghilzai/category/Main",
+  "https://sunheron.com/blog/cuisine/what-to-eat-in-afghanistan/",
+  "https://en.wikipedia.org/wiki/Afghan_cuisine",
+  "https://worldtravelguide.net/guides/asia/afghanistan/food-and-drink",
+  "https://www.sbs.com.au/food/article/key-ingredients-afghan/et3nhxv2h",
+  "https://www.ion.ac.uk/articles/food-afghanistan"
+ ],
+ "matches": {},
+ "notes": [
+  "Id: sheer_khurma_afghan is suffixed because the bare id sheer_khurma is already used by another part file.",
+  "Id: kabuli_pulao is the Afghan name of the pilaf family; plov is the Central Asian home id. chalau is plain steamed rice served with qormah.",
+  "Id: qormah is the Afghan onion and tomato stew family, kept apart from South Asian korma. kofta_afghan and jalebi_afghan are suffixed because bare kofte, jalebi and similar ids belong to other cuisines.",
+  "Id: mantu is the Afghan steamed dumpling with yogurt and meat sauce; manty (Central Asian) and manti (Turkish) are separate ids.",
+  "Scope: shomleh (yogurt drink), sheer chai (milk tea), kahwah, doogh, naan, roghani naan, lavash and all baked breads and pastries are left out; bolani is a pan-fried flatbread and is kept.",
+  "Uncertain: mastawa (rice with dried lamb or yogurt, cooked slowly) marked legendary because sun-dried mutton and long cooking are hard to reproduce at home; haft mewa marked legendary as a Nowruz dish.",
+  "Uncertain: sheer khurma is a milk and vermicelli pudding served as a sweet, not a drink, so it stays in; sheer yakh is Afghan ice cream.",
+  "Uncertain: pantry has 'chili_flakes' resting on general mentions of chili in Afghan cooking, and 'garam_masala' standing in for Afghan char masala.",
+  "Candidate: bamya (okra stew), asafoetida (hing), chapli kebab (home arguably Peshawar), Afghan karahi, malida, halwa-e aurd-e sujee, kichiri qurut, samosa-style sambosa, lakhchak and kadu bourani had only one non-Wikipedia source or an uncertain home.",
+  "Scope: the input file lists no jonnyDishes for this cuisine, so matches is empty."
+ ]
+}

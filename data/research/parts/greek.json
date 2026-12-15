@@ -1,0 +1,864 @@
+{
+ "region": "europe",
+ "cuisine": "greek",
+ "dishes": [
+  {
+   "id": "moussaka",
+   "name": "Moussaka",
+   "native": "Μουσακάς",
+   "roman": "mousakas",
+   "tier": "core",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    3,
+    5
+   ]
+  },
+  {
+   "id": "souvlaki",
+   "name": "Souvlaki",
+   "native": "Σουβλάκι",
+   "roman": "souvlaki",
+   "tier": "core",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    6,
+    10
+   ]
+  },
+  {
+   "id": "horiatiki",
+   "name": "Greek salad (horiatiki)",
+   "native": "Χωριάτικη σαλάτα",
+   "roman": "choriatiki salata",
+   "tier": "core",
+   "category": "salad",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    3,
+    5
+   ]
+  },
+  {
+   "id": "tzatziki",
+   "name": "Tzatziki",
+   "native": "Τζατζίκι",
+   "roman": "tzatziki",
+   "tier": "core",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    10,
+    12
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "turkish",
+     "dish": "cacik",
+     "note": "Greek tzatziki is thicker, with garlic and olive oil, against Turkish cacık.",
+     "src": [
+      15
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dolmades_greek",
+   "name": "Dolmades",
+   "native": "Ντολμάδες",
+   "roman": "ntolmades",
+   "tier": "core",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    5
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "turkish",
+     "dish": "dolma",
+     "note": "Stuffed vine leaves, the Greek form of the Ottoman dolma family.",
+     "src": []
+    },
+    {
+     "type": "version",
+     "cuisine": "levantine",
+     "dish": "warak_enab",
+     "note": "Stuffed vine leaves, versions of the dolma family.",
+     "src": []
+    }
+   ]
+  },
+  {
+   "id": "pastitsio",
+   "name": "Pastitsio",
+   "native": "Παστίτσιο",
+   "roman": "pastitsio",
+   "tier": "core",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    12
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "italian",
+     "dish": null,
+     "note": "Named after the Venetian pasticcio, a family of baked savoury pies including pasta ones.",
+     "src": [
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gemista",
+   "name": "Gemista",
+   "native": "Γεμιστά",
+   "roman": "gemista",
+   "tier": "core",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    12
+   ]
+  },
+  {
+   "id": "stifado",
+   "name": "Stifado",
+   "native": "Στιφάδο",
+   "roman": "stifado",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "fasolada",
+   "name": "Fasolada",
+   "native": "Φασολάδα",
+   "roman": "fasolada",
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "avgolemono",
+   "name": "Avgolemono soup",
+   "native": "Αυγολέμονο",
+   "roman": "avgolemono",
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    8,
+    10
+   ]
+  },
+  {
+   "id": "keftedes",
+   "name": "Keftedes",
+   "native": "Κεφτέδες",
+   "roman": "keftedes",
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    5,
+    8
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "turkish",
+     "dish": "kofte",
+     "note": "Fried herb meatballs, Greek form of the köfte family.",
+     "src": []
+    }
+   ]
+  },
+  {
+   "id": "gigantes_plaki",
+   "name": "Gigantes plaki",
+   "native": "Γίγαντες πλακί",
+   "roman": "gigantes plaki",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    9
+   ]
+  },
+  {
+   "id": "saganaki",
+   "name": "Saganaki",
+   "native": "Σαγανάκι",
+   "roman": "saganaki",
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    7,
+    10
+   ]
+  },
+  {
+   "id": "loukoumades",
+   "name": "Loukoumades",
+   "native": "Λουκουμάδες",
+   "roman": "loukoumades",
+   "tier": "core",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    6,
+    12
+   ]
+  },
+  {
+   "id": "melitzanosalata",
+   "name": "Melitzanosalata",
+   "native": "Μελιτζανοσαλάτα",
+   "roman": "melitzanosalata",
+   "tier": "core",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    10
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "levantine",
+     "dish": "baba_ghanoush",
+     "note": "Smoked aubergine dip; Greek uses olive oil, garlic and vinegar, Levantine uses tahini.",
+     "src": []
+    }
+   ]
+  },
+  {
+   "id": "taramasalata",
+   "name": "Taramasalata",
+   "native": "Ταραμοσαλάτα",
+   "roman": "taramosalata",
+   "tier": "core",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    3,
+    10
+   ]
+  },
+  {
+   "id": "giouvetsi",
+   "name": "Giouvetsi",
+   "native": "Γιουβέτσι",
+   "roman": "giouvetsi",
+   "tier": "core",
+   "category": "braise",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    9
+   ]
+  },
+  {
+   "id": "kleftiko",
+   "name": "Kleftiko",
+   "native": "Κλέφτικο",
+   "roman": "kleftiko",
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    2,
+    6,
+    12
+   ]
+  },
+  {
+   "id": "dakos",
+   "name": "Dakos",
+   "native": "Ντάκος",
+   "roman": "dakos",
+   "tier": "extended",
+   "category": "salad",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    7,
+    8
+   ]
+  },
+  {
+   "id": "briam",
+   "name": "Briam",
+   "native": "Μπριάμ",
+   "roman": "briam",
+   "tier": "extended",
+   "category": "side",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    11
+   ]
+  },
+  {
+   "id": "soutzoukakia",
+   "name": "Soutzoukakia",
+   "native": "Σουτζουκάκια",
+   "roman": "soutzoukakia",
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    10
+   ]
+  },
+  {
+   "id": "kokkinisto",
+   "name": "Moschari kokkinisto",
+   "native": "Μοσχάρι κοκκινιστό",
+   "roman": "moschari kokkinisto",
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": "papoutsakia",
+   "name": "Papoutsakia",
+   "native": "Παπουτσάκια",
+   "roman": "papoutsakia",
+   "tier": "extended",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    6
+   ]
+  },
+  {
+   "id": "skordalia",
+   "name": "Skordalia",
+   "native": "Σκορδαλιά",
+   "roman": "skordalia",
+   "tier": "extended",
+   "category": "side",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    4
+   ]
+  },
+  {
+   "id": "fava",
+   "name": "Fava (yellow split pea puree)",
+   "native": "Φάβα",
+   "roman": "fava",
+   "tier": "extended",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    3,
+    8
+   ]
+  },
+  {
+   "id": "revithada",
+   "name": "Revithada",
+   "native": "Ρεβυθάδα",
+   "roman": "revithada",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "grilled_octopus",
+   "name": "Grilled octopus",
+   "native": "Χταπόδι στα κάρβουνα",
+   "roman": "chtapodi sta karvouna",
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    7
+   ]
+  },
+  {
+   "id": "fried_calamari",
+   "name": "Fried calamari (kalamarakia tiganita)",
+   "native": "Καλαμαράκια τηγανητά",
+   "roman": "kalamarakia tiganita",
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    7
+   ]
+  },
+  {
+   "id": "gavros",
+   "name": "Fried anchovies (gavros tiganitos)",
+   "native": "Γαύρος τηγανητός",
+   "roman": "gavros tiganitos",
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    2,
+    11
+   ]
+  },
+  {
+   "id": "horta",
+   "name": "Horta (boiled wild greens)",
+   "native": "Χόρτα",
+   "roman": "chorta",
+   "tier": "extended",
+   "category": "side",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    8,
+    10
+   ]
+  },
+  {
+   "id": "kolokithokeftedes",
+   "name": "Kolokithokeftedes",
+   "native": "Κολοκυθοκεφτέδες",
+   "roman": "kolokythokeftedes",
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    5
+   ]
+  },
+  {
+   "id": "lahanodolmades",
+   "name": "Lahanodolmades",
+   "native": "Λαχανοντολμάδες",
+   "roman": "lachanontolmades",
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    10,
+    11
+   ]
+  },
+  {
+   "id": "spoon_sweets",
+   "name": "Spoon sweets (glyka tou koutaliou)",
+   "native": "Γλυκά του κουταλιού",
+   "roman": "glyka tou koutaliou",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    1,
+    6,
+    12
+   ]
+  },
+  {
+   "id": "pasteli",
+   "name": "Pasteli",
+   "native": "Παστέλι",
+   "roman": "pasteli",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    9,
+    13
+   ]
+  },
+  {
+   "id": "fasolakia",
+   "name": "Fasolakia ladera",
+   "native": "Φασολάκια λαδερά",
+   "roman": "fasolakia ladera",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    8,
+    11
+   ]
+  },
+  {
+   "id": "trahanas",
+   "name": "Trahanas soup",
+   "native": "Τραχανάς",
+   "roman": "trachanas",
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    2,
+    11
+   ]
+  },
+  {
+   "id": "spetzofai",
+   "name": "Spetzofai",
+   "native": "Σπετζοφάι",
+   "roman": "spetzofai",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    11
+   ]
+  },
+  {
+   "id": "sheftalia",
+   "name": "Sheftalia",
+   "native": "Σεφταλιά",
+   "roman": "seftalia",
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    6,
+    10,
+    12
+   ]
+  },
+  {
+   "id": "afelia",
+   "name": "Afelia",
+   "native": "Αφέλια",
+   "roman": "afelia",
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    10,
+    12
+   ]
+  },
+  {
+   "id": "kolokasi",
+   "name": "Kolokasi (Cypriot taro stew)",
+   "native": "Κολοκάσι",
+   "roman": "kolokasi",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    2,
+    6,
+    13
+   ]
+  }
+ ],
+ "pantry": [
+  {
+   "id": "olive_oil",
+   "name": "Olive oil",
+   "native": "Ελαιόλαδο",
+   "type": "fat",
+   "src": [
+    2,
+    6,
+    10
+   ]
+  },
+  {
+   "id": "oregano",
+   "name": "Oregano (rigani)",
+   "native": "Ρίγανη",
+   "type": "herb",
+   "src": [
+    1,
+    2,
+    12
+   ]
+  },
+  {
+   "id": "lemon",
+   "name": "Lemon",
+   "native": "Λεμόνι",
+   "type": "citrus",
+   "src": [
+    2,
+    6,
+    10
+   ]
+  },
+  {
+   "id": "feta",
+   "name": "Feta",
+   "native": "Φέτα",
+   "type": "cheese",
+   "src": [
+    1,
+    4,
+    13
+   ]
+  },
+  {
+   "id": "kasseri",
+   "name": "Kasseri",
+   "native": "Κασέρι",
+   "type": "cheese",
+   "src": [
+    2,
+    6
+   ]
+  },
+  {
+   "id": "kefalotyri",
+   "name": "Kefalotyri",
+   "native": "Κεφαλοτύρι",
+   "type": "cheese",
+   "src": [
+    0,
+    2,
+    6
+   ]
+  },
+  {
+   "id": "graviera",
+   "name": "Graviera",
+   "native": "Γραβιέρα",
+   "type": "cheese",
+   "src": [
+    2,
+    4,
+    6
+   ]
+  },
+  {
+   "id": "mizithra",
+   "name": "Mizithra",
+   "native": "Μυζήθρα",
+   "type": "cheese",
+   "src": [
+    0,
+    7
+   ]
+  },
+  {
+   "id": "halloumi",
+   "name": "Halloumi",
+   "native": "Χαλούμι",
+   "type": "cheese",
+   "src": [
+    2,
+    10,
+    12
+   ]
+  },
+  {
+   "id": "yogurt",
+   "name": "Greek yogurt",
+   "native": "Γιαούρτι",
+   "type": "dairy",
+   "src": [
+    2,
+    7,
+    10
+   ]
+  },
+  {
+   "id": "mint",
+   "name": "Mint",
+   "native": "Δυόσμος",
+   "type": "herb",
+   "src": [
+    6,
+    10,
+    12
+   ]
+  },
+  {
+   "id": "dill",
+   "name": "Dill",
+   "native": "Άνηθος",
+   "type": "herb",
+   "src": [
+    4,
+    10,
+    12
+   ]
+  },
+  {
+   "id": "honey",
+   "name": "Honey",
+   "native": "Μέλι",
+   "type": "sweetener",
+   "src": [
+    2,
+    6,
+    10
+   ]
+  },
+  {
+   "id": "mastic",
+   "name": "Mastic",
+   "native": "Μαστίχα",
+   "type": "spice",
+   "src": [
+    4,
+    6,
+    9
+   ]
+  },
+  {
+   "id": "cinnamon",
+   "name": "Cinnamon",
+   "native": "Κανέλα",
+   "type": "spice",
+   "src": [
+    2,
+    10,
+    12
+   ]
+  },
+  {
+   "id": "bay_leaf",
+   "name": "Bay leaf",
+   "native": "Δάφνη",
+   "type": "herb",
+   "src": [
+    4,
+    6,
+    12
+   ]
+  },
+  {
+   "id": "olive",
+   "name": "Kalamata olives",
+   "native": "Ελιές",
+   "type": "pickle",
+   "src": [
+    2,
+    6,
+    10
+   ]
+  }
+ ],
+ "sources": [
+  "https://www.roughguides.com/articles/best-food-in-greece/",
+  "https://amp.cnn.com/cnn/travel/best-greek-food-dishes",
+  "https://www.chefspencil.com/top-25-greek-foods-the-most-popular-dishes-in-greece/",
+  "https://greekcitytimes.com/2026/11/20/top-greek-dishes-you-must-try/",
+  "https://www.nationalgeographic.com/travel/article/essential-dishes-to-try-in-greece",
+  "https://www.trafalgar.com/real-word/greek-dishes-to-try/",
+  "https://www.sbs.com.au/food/article/the-lowdown-greek-cuisine/qbd5qpujr",
+  "https://www.intrepidtravel.com/ie/greece/things-to-eat-greece",
+  "https://www.greatbritishchefs.com/features/essential-greek-cooking-ingredients",
+  "https://www.chowhound.com/2333235/greek-staples-deserve-permanent-spot-in-your-kitchen-cabinet/",
+  "https://www.inyourpocket.com/greece/athens/articles/greek-glossary",
+  "https://en.wikipedia.org/wiki/Greek_cuisine",
+  "https://cyprus-mail.com/2025/12/09/traditional-cypriot-dishes-a-guide-to-the-most-popular-foods-in-cyprus",
+  "https://www.international.ucla.edu/ccs/article/139341",
+  "https://en.wikipedia.org/wiki/Pastitsio",
+  "https://en.wikipedia.org/wiki/Tzatziki"
+ ],
+ "matches": {},
+ "notes": [
+  "Scope: left out: spanakopita and galaktoboureko (baked pastries), gyros (vertical spit) and Greek coffee (drink).",
+  "Id: dolmades_greek is suffixed because dolma belongs to turkish; moussaka and pastitsio keep bare ids as Greek-owned, and the Balkan moussaka is musaka_balkan. Cypriot koupepia is covered by dolmades_greek.",
+  "Scope: baked items left out: bougatsa, tiropita, koulouri, melomakarona, kourabiedes, revani, amygdalota, baklava. Souvla (Cypriot, turned on a long skewer over coals), kokoretsi and gyros were left out as spit dishes.",
+  "Uncertain: kleftiko, gemista and papoutsakia are oven dishes (parchment-sealed lamb, stuffed vegetables, baked stuffed aubergine) and were kept as non-baked-goods; kleftiko is marked legendary as slow festive cooking.",
+  "Uncertain: spoon sweets, trahanas, gavros, revithada and kolokasi are marked legendary because few lists name them and they take days or special ingredients; several have only one non-Wikipedia source plus a second list.",
+  "Candidate: bifteki, paidakia, youvarlakia, kakavia, tirokafteri (htipiti), spanakorizo, mageiritsa, patates lemonates, tomato fritters, bamies and psari plaki had only one clean source or only Wikipedia.",
+  "Scope: Cyprus is in the territory, so sheftalia, afelia, kolokasi and halloumi were added from Cypriot lists (cyprus-mail, UCLA, sbs).",
+  "Uncertain: olive is the shared id (Kalamata olives); ouzo, retsina, tahini and capers had only one or two weak mentions and are left out."
+ ]
+}

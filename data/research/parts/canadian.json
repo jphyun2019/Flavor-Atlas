@@ -1,0 +1,568 @@
+{
+ "region": "americas",
+ "cuisine": "canadian",
+ "dishes": [
+  {
+   "id": "poutine",
+   "name": "Poutine",
+   "native": "Poutine",
+   "roman": null,
+   "tier": "core",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "bannock",
+   "name": "Bannock",
+   "native": "Bannock",
+   "roman": null,
+   "tier": "core",
+   "category": "bread",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "shared": true
+  },
+  {
+   "id": "montreal_smoked_meat",
+   "name": "Montreal smoked meat sandwich",
+   "native": "Viande fumée de Montréal",
+   "roman": null,
+   "tier": "core",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "eastern_european",
+     "dish": null,
+     "note": "Smoked cured brisket created by Jewish immigrants in Montreal who came from Romania or Eastern Europe, close to pastrami.",
+     "src": [
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "id": "peameal_bacon_sandwich",
+   "name": "Peameal bacon sandwich",
+   "native": "Peameal bacon sandwich",
+   "roman": null,
+   "tier": "core",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    3,
+    5
+   ]
+  },
+  {
+   "id": "soupe_aux_pois",
+   "name": "Split pea soup",
+   "native": "Soupe aux pois",
+   "roman": null,
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "halifax_donair",
+   "name": "Halifax donair",
+   "native": "Halifax donair",
+   "roman": null,
+   "tier": "core",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    3,
+    5
+   ],
+   "links": [
+    {
+     "type": "fusion",
+     "cuisine": "turkish",
+     "dish": null,
+     "note": "Created by Peter Gamoulakos in Halifax area in the early 1970s as a Canadian variation of the Greek gyro, itself derived from the Turkish doner kebab, with a sweet condensed milk sauce.",
+     "src": [
+      19
+     ]
+    },
+    {
+     "type": "fusion",
+     "cuisine": "greek",
+     "dish": null,
+     "note": "Created by Peter Gamoulakos in Halifax area in the early 1970s as a Canadian variation of the Greek gyro, itself derived from the Turkish doner kebab, with a sweet condensed milk sauce.",
+     "src": [
+      19
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nanaimo_bars",
+   "name": "Nanaimo bars",
+   "native": "Nanaimo bars",
+   "roman": null,
+   "tier": "core",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "beavertails",
+   "name": "BeaverTails",
+   "native": "BeaverTails",
+   "roman": null,
+   "tier": "core",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "jiggs_dinner",
+   "name": "Jiggs dinner",
+   "native": "Jiggs dinner",
+   "roman": null,
+   "tier": "core",
+   "category": "braise",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "cretons",
+   "name": "Cretons",
+   "native": "Cretons",
+   "roman": null,
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    4,
+    12
+   ]
+  },
+  {
+   "id": "pate_chinois",
+   "name": "Pâté chinois",
+   "native": "Pâté chinois",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    4,
+    10
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "british_irish",
+     "dish": "cottage_pie",
+     "note": "Quebec layered meat, corn and mashed potato dish compared to shepherd's pie, cottage pie and French hachis Parmentier, differing by the corn layer.",
+     "src": [
+      20
+     ]
+    },
+    {
+     "type": "version",
+     "cuisine": "french",
+     "dish": null,
+     "note": "Quebec layered meat, corn and mashed potato dish compared to shepherd's pie, cottage pie and French hachis Parmentier, differing by the corn layer.",
+     "src": [
+      20
+     ]
+    }
+   ]
+  },
+  {
+   "id": "maple_taffy",
+   "name": "Maple taffy",
+   "native": "Tire d'érable",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    8,
+    9
+   ]
+  },
+  {
+   "id": "toutons",
+   "name": "Toutons",
+   "native": "Toutons",
+   "roman": null,
+   "tier": "extended",
+   "category": "bread",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    4,
+    11,
+    12
+   ]
+  },
+  {
+   "id": "fried_cod_tongues",
+   "name": "Fried cod tongues",
+   "native": "Fried cod tongues",
+   "roman": null,
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    4,
+    10
+   ]
+  },
+  {
+   "id": "cedar_plank_salmon",
+   "name": "Cedar-plank salmon",
+   "native": "Cedar-plank salmon",
+   "roman": null,
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    5
+   ]
+  },
+  {
+   "id": "hodge_podge",
+   "name": "Hodge podge",
+   "native": "Hodge podge",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    4,
+    13
+   ]
+  },
+  {
+   "id": "bouilli",
+   "name": "Bouilli",
+   "native": "Bouilli",
+   "roman": null,
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    4,
+    13
+   ]
+  },
+  {
+   "id": "ploye",
+   "name": "Ploye",
+   "native": "Ploye",
+   "roman": null,
+   "tier": "extended",
+   "category": "bread",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    4,
+    10,
+    12
+   ]
+  },
+  {
+   "id": "steamie",
+   "name": "Steamie",
+   "native": "Steamé",
+   "roman": null,
+   "tier": "extended",
+   "category": "street",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    13
+   ]
+  },
+  {
+   "id": "rappie_pie",
+   "name": "Rappie pie",
+   "native": "Pâté à la râpure",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    4,
+    5,
+    10
+   ]
+  },
+  {
+   "id": "fish_and_brewis",
+   "name": "Fish and brewis",
+   "native": "Fish and brewis",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    4,
+    13
+   ]
+  },
+  {
+   "id": "oreilles_de_crisse",
+   "name": "Oreilles de crisse",
+   "native": "Oreilles de crisse",
+   "roman": null,
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    4,
+    12
+   ]
+  },
+  {
+   "id": "pemmican",
+   "name": "Pemmican",
+   "native": "Pemmican",
+   "roman": null,
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    3,
+    5,
+    13
+   ]
+  },
+  {
+   "id": "hawaiian_pizza",
+   "name": "Hawaiian pizza",
+   "native": "Hawaiian pizza",
+   "roman": null,
+   "tier": "core",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    14,
+    15
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "italian",
+     "dish": "pizza_napoletana",
+     "note": "Created by Greek-born Sam Panopoulos in Chatham, Ontario in 1962, inspired by Canadian Chinese sweet and sour dishes.",
+     "src": [
+      21,
+      15
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ginger_beef",
+   "name": "Ginger beef",
+   "native": "Ginger beef",
+   "roman": null,
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    16,
+    17
+   ],
+   "links": [
+    {
+     "type": "fusion",
+     "cuisine": "cantonese",
+     "dish": null,
+     "note": "Calgary Chinese Canadian dish of fried beef in a sweet sauce, developed at the Silver Inn by George Wong in the 1970s.",
+     "src": [
+      16,
+      17
+     ]
+    }
+   ]
+  }
+ ],
+ "pantry": [
+  {
+   "id": "maple_syrup",
+   "name": "Maple syrup",
+   "native": "Sirop d'érable",
+   "type": "sweetener",
+   "src": [
+    1,
+    4
+   ]
+  },
+  {
+   "id": "cheese_curds",
+   "name": "Cheese curds",
+   "native": "Fromage en grains",
+   "type": "cheese",
+   "src": [
+    1,
+    6
+   ]
+  },
+  {
+   "id": "gravy",
+   "name": "Brown gravy",
+   "native": "Sauce brune",
+   "type": "sauce",
+   "src": [
+    9,
+    12
+   ]
+  },
+  {
+   "id": "molasses",
+   "name": "Molasses",
+   "native": "Molasses",
+   "type": "sweetener",
+   "src": [
+    12,
+    4
+   ]
+  },
+  {
+   "id": "allspice",
+   "name": "Allspice",
+   "native": "Allspice",
+   "type": "spice",
+   "src": [
+    1,
+    4
+   ]
+  },
+  {
+   "id": "clove",
+   "name": "Clove",
+   "native": "Clove",
+   "type": "spice",
+   "src": [
+    1,
+    4
+   ]
+  },
+  {
+   "id": "cinnamon",
+   "name": "Cinnamon",
+   "native": "Cinnamon",
+   "type": "spice",
+   "src": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "summer_savory",
+   "name": "Summer savory",
+   "native": "Sarriette",
+   "type": "herb",
+   "src": [
+    4,
+    13
+   ]
+  }
+ ],
+ "sources": [
+  "https://globalnews.ca/news/3455194/18-delicious-classically-canadian-dishes-from-coast-to-coast",
+  "https://www.tastingtable.com/1139868/canadian-foods-you-need-to-try-at-least-once-in-your-lifetime/",
+  "https://www.tatlerasia.com/dining/food/canada-regional-dishes",
+  "https://www.aol.com/beloved-canadian-foods-every-american-110000049.html",
+  "https://thebanffblog.com/canadian-food/",
+  "https://matadornetwork.com/read/iconic-food-canadas-provinces-territories",
+  "https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-canada",
+  "https://www.finedininglovers.com/explore/articles/traditional-canadian-foods-and-dishes",
+  "https://www.insightvacations.com/blog/canadian-food/",
+  "https://www.kayak.com/news/canadian-dishes/",
+  "https://www.narcity.com/canadian-foods-provinces-trying-to-keep-secret-newcomers-to-canada-should-try/shaft-cocktail",
+  "https://www.worldnomads.com/explore/north-america/canada/must-try-food-in-canada",
+  "https://fifteen.net/dishes/canadian",
+  "https://en.wikipedia.org/wiki/Canadian_cuisine",
+  "https://thecanadianencyclopedia.ca/en/article/hawaiian-pizza",
+  "https://www.cbc.ca/1.4155044",
+  "https://www.thecanadianencyclopedia.ca/en/article/ginger-beef",
+  "https://en.wikipedia.org/wiki/Ginger_beef",
+  "https://en.wikipedia.org/wiki/Montreal-style_smoked_meat",
+  "https://en.wikipedia.org/wiki/Donair",
+  "https://en.wikipedia.org/wiki/P%C3%A2t%C3%A9_chinois",
+  "https://en.wikipedia.org/wiki/Hawaiian_pizza"
+ ],
+ "matches": {},
+ "notes": [
+  "Scope: baked goods are left out, so tourtière, butter tarts, Saskatoon berry pie, Montreal bagels, pouding chômeur, sugar pie, date squares and cipaille are not listed even though they are among the best-known Canadian foods. The Caesar cocktail and ice wine are drinks and are left out.",
+  "Uncertain: rappie_pie, pate_chinois and jiggs_dinner are oven or pot casseroles rather than baked goods, so they are kept. Nanaimo bars are a no-bake sweet and are kept.",
+  "Uncertain: cedar_plank_salmon rests on Tasting Table (cedar plank) plus Matador (BC salmon as the provincial dish), which names salmon but not the plank method.",
+  "Uncertain: fish_and_brewis, hodge_podge, bouilli and oreilles_de_crisse each have one travel or food list plus Wikipedia's Canadian cuisine page; bouilli and oreilles_de_crisse carry a citation-needed tag on Wikipedia.",
+  "Id: lobster_roll_canadian is the Maritime version of the lobster roll; the bare id lobster_roll belongs to American. pierogi_canadian suffixes the Polish and Ukrainian home dish. bannock keeps the bare id here and Inuit uses bannock_inuit. soupe_aux_pois uses the Quebec name to avoid clashing with generic pea soup ids.",
+  "Candidate: Calgary ginger beef, hot chicken sandwich, Quebec baked beans (fèves au lard), jellied moose nose, fish cakes, cod au gratin, Newfoundland cold plate, blueberry grunt, fries with the works, Kraft Dinner and pizza-ghetti each have only one usable source so far.",
+  "Uncertain: Canadian maple syrup, cheese curds and gravy are pantry entries because poutine and Quebec cooking depend on them; native names are Quebec French where a French name is used.",
+  "Scope: Inuit foods (muktuk, Arctic char and similar) are in the inuit cuisine, and pemmican is kept here because Wikipedia and the lists place it with Canadian Indigenous food generally.",
+  "Scope: hawaiian_pizza added in the 2026-12-15 links review (fusion or descended dish).",
+  "Scope: ginger_beef added in the 2026-12-15 links review (fusion or descended dish)."
+ ]
+}

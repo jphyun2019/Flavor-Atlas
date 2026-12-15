@@ -1,0 +1,714 @@
+{
+ "region": "africa",
+ "cuisine": "egyptian",
+ "dishes": [
+  {
+   "id": "koshari",
+   "name": "Koshari",
+   "native": "كشري",
+   "roman": "koshari",
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3,
+    7,
+    8,
+    9,
+    10,
+    12,
+    16
+   ],
+   "links": [
+    {
+     "type": "fusion",
+     "cuisine": "north_indian",
+     "dish": "khichdi",
+     "note": "Name and rice-lentil base come from Hindi khichri, reportedly brought by Indians with British soldiers in the early 1900s; the pasta is attributed to Italians living in Egypt (origin is disputed).",
+     "src": [
+      17,
+      18
+     ]
+    },
+    {
+     "type": "fusion",
+     "cuisine": "italian",
+     "dish": null,
+     "note": "Name and rice-lentil base come from Hindi khichri, reportedly brought by Indians with British soldiers in the early 1900s; the pasta is attributed to Italians living in Egypt (origin is disputed).",
+     "src": [
+      17,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ful_medames",
+   "name": "Ful medames",
+   "native": "فول مدمس",
+   "roman": "ful medammes",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    3,
+    4,
+    7,
+    9,
+    10,
+    12,
+    16
+   ]
+  },
+  {
+   "id": "taameya",
+   "name": "Taameya",
+   "native": "طعمية",
+   "roman": "taameya",
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    3,
+    4,
+    7,
+    10,
+    12
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "levantine",
+     "dish": "falafel",
+     "note": "Taameya is made with fava beans.",
+     "src": []
+    }
+   ]
+  },
+  {
+   "id": "molokhia",
+   "name": "Molokhia",
+   "native": "ملوخية",
+   "roman": "molokhiya",
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    3,
+    4,
+    7,
+    8,
+    9,
+    10,
+    12,
+    13
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "levantine",
+     "dish": "molokhia_levantine",
+     "note": "Levantine version keeps the leaves whole; Egyptian is minced into a soup.",
+     "src": []
+    }
+   ]
+  },
+  {
+   "id": "mahshi_egyptian",
+   "name": "Mahshi",
+   "native": "محشي",
+   "roman": "mahshi",
+   "tier": "core",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    3,
+    7,
+    9,
+    12,
+    13
+   ]
+  },
+  {
+   "id": "fattah",
+   "name": "Fattah",
+   "native": "فتة",
+   "roman": "fatta",
+   "tier": "core",
+   "category": "rice",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    2,
+    10,
+    12,
+    16
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "levantine",
+     "dish": "fatteh",
+     "note": "Egyptian fattah is rice, bread and meat with vinegar garlic sauce.",
+     "src": []
+    }
+   ]
+  },
+  {
+   "id": "kebda_eskandarani",
+   "name": "Kebda Eskandarani",
+   "native": "كبدة اسكندراني",
+   "roman": "kebda iskandarani",
+   "tier": "core",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    7,
+    9,
+    10,
+    15
+   ]
+  },
+  {
+   "id": "macarona_bechamel",
+   "name": "Macarona bechamel",
+   "native": "مكرونة بشاميل",
+   "roman": "makarona bishamil",
+   "tier": "core",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    3,
+    9,
+    13,
+    14
+   ],
+   "links": [
+    {
+     "type": "fusion",
+     "cuisine": "greek",
+     "dish": "pastitsio",
+     "note": "Egyptian baked pasta shaped by the Greek community's pastitsio, with bechamel brought by French-trained chefs of the khedivial palace and hotels.",
+     "src": [
+      2,
+      19
+     ]
+    },
+    {
+     "type": "fusion",
+     "cuisine": "french",
+     "dish": null,
+     "note": "Egyptian baked pasta shaped by the Greek community's pastitsio, with bechamel brought by French-trained chefs of the khedivial palace and hotels.",
+     "src": [
+      2,
+      19
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bamia",
+   "name": "Bamia (okra stew)",
+   "native": "بامية",
+   "roman": "bamya",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    9,
+    10,
+    12,
+    13,
+    16
+   ]
+  },
+  {
+   "id": "mesaqaa",
+   "name": "Mesaqa'a",
+   "native": "مسقعة",
+   "roman": "musaqqa'a",
+   "tier": "core",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    12,
+    16
+   ]
+  },
+  {
+   "id": "kofta_egyptian",
+   "name": "Kofta and kebab",
+   "native": "كفتة وكباب",
+   "roman": "kofta wa kabab",
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    9,
+    16
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "afghan",
+     "dish": "kofta_afghan",
+     "note": "Afghan kofta curry and Egyptian grilled kofta are different dishes of one family.",
+     "src": []
+    }
+   ]
+  },
+  {
+   "id": "mombar",
+   "name": "Mombar",
+   "native": "ممبار",
+   "roman": "mombar",
+   "tier": "extended",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "eggah",
+   "name": "Eggah",
+   "native": "عجة",
+   "roman": "egga",
+   "tier": "extended",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    9,
+    12
+   ]
+  },
+  {
+   "id": "bessara_egyptian",
+   "name": "Bessara",
+   "native": "بصارة",
+   "roman": "besara",
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    10,
+    16
+   ]
+  },
+  {
+   "id": "shorbet_ads",
+   "name": "Shorbet ads (lentil soup)",
+   "native": "شوربة عدس",
+   "roman": "shorbat 'ads",
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    12,
+    16
+   ]
+  },
+  {
+   "id": "sayadiya",
+   "name": "Sayadiya",
+   "native": "صيادية",
+   "roman": "sayyadiyya",
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    16
+   ]
+  },
+  {
+   "id": "kolkas",
+   "name": "Kolkas (taro stew)",
+   "native": "قلقاس",
+   "roman": "qulqas",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    12
+   ]
+  },
+  {
+   "id": "feseekh",
+   "name": "Feseekh",
+   "native": "فسيخ",
+   "roman": "fasikh",
+   "tier": "extended",
+   "category": "other",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    2,
+    10,
+    11
+   ]
+  },
+  {
+   "id": "hamam_mahshi",
+   "name": "Hamam mahshi",
+   "native": "حمام محشي",
+   "roman": "hamam mahshi",
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    1,
+    4,
+    7,
+    9,
+    11,
+    12,
+    13
+   ]
+  },
+  {
+   "id": "roz_bel_laban",
+   "name": "Roz bel laban",
+   "native": "رز بلبن",
+   "roman": "roz bi laban",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    7,
+    9,
+    10,
+    12
+   ]
+  },
+  {
+   "id": "atayef",
+   "name": "Atayef",
+   "native": "قطايف",
+   "roman": "qatayef",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    9,
+    11
+   ],
+   "shared": true
+  },
+  {
+   "id": "mahalabiya",
+   "name": "Mahalabiya",
+   "native": "مهلبية",
+   "roman": "muhallabiyya",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    16
+   ]
+  },
+  {
+   "id": "roz_meammar",
+   "name": "Roz me'ammar",
+   "native": "رز معمر",
+   "roman": "roz mu'ammar",
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    12
+   ]
+  },
+  {
+   "id": "loqmet_el_qadi",
+   "name": "Loqmet el qadi",
+   "native": "لقمة القاضي",
+   "roman": "luqmat al-qadi",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    12
+   ]
+  },
+  {
+   "id": "om_ali",
+   "name": "Om Ali",
+   "native": "أم علي",
+   "roman": "umm ʿali",
+   "tier": "core",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    9,
+    12,
+    2
+   ]
+  }
+ ],
+ "pantry": [
+  {
+   "id": "cumin",
+   "name": "Cumin",
+   "native": "كمون",
+   "type": "spice",
+   "src": [
+    2,
+    5,
+    6,
+    9,
+    16
+   ]
+  },
+  {
+   "id": "coriander_seed",
+   "name": "Ground coriander",
+   "native": "كزبرة ناشفة",
+   "type": "spice",
+   "src": [
+    2,
+    5,
+    6,
+    11
+   ]
+  },
+  {
+   "id": "dukkah",
+   "name": "Dukkah",
+   "native": "دقة",
+   "type": "spice",
+   "src": [
+    2,
+    5,
+    6,
+    11
+   ]
+  },
+  {
+   "id": "baharat",
+   "name": "Baharat (bohar)",
+   "native": "بهارات",
+   "type": "spice",
+   "src": [
+    5,
+    6,
+    10
+   ]
+  },
+  {
+   "id": "cardamom",
+   "name": "Cardamom",
+   "native": "هيل",
+   "type": "spice",
+   "src": [
+    2,
+    6,
+    9,
+    11
+   ]
+  },
+  {
+   "id": "cinnamon",
+   "name": "Cinnamon",
+   "native": "قرفة",
+   "type": "spice",
+   "src": [
+    2,
+    6,
+    9,
+    11
+   ]
+  },
+  {
+   "id": "clove",
+   "name": "Clove",
+   "native": "قرنفل",
+   "type": "spice",
+   "src": [
+    2,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "chili_flakes",
+   "name": "Chili powder (shatta)",
+   "native": "شطة",
+   "type": "spice",
+   "src": [
+    2,
+    6
+   ]
+  },
+  {
+   "id": "tahini",
+   "name": "Tahini",
+   "native": "طحينة",
+   "type": "paste",
+   "src": [
+    0,
+    1,
+    3,
+    4,
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "id": "ghee",
+   "name": "Samna (ghee)",
+   "native": "سمنة",
+   "type": "fat",
+   "src": [
+    1,
+    2,
+    5,
+    7
+   ]
+  },
+  {
+   "id": "mint",
+   "name": "Mint",
+   "native": "نعناع",
+   "type": "herb",
+   "src": [
+    2,
+    6,
+    11
+   ]
+  },
+  {
+   "id": "taqliya",
+   "name": "Taqliya (fried garlic and coriander)",
+   "native": "تقلية",
+   "type": "other",
+   "src": [
+    2,
+    8
+   ]
+  },
+  {
+   "id": "garlic_vinegar_sauce",
+   "name": "Garlic vinegar sauce (daqqa)",
+   "native": "دقة ثوم وخل",
+   "type": "sauce",
+   "src": [
+    3,
+    11
+   ]
+  },
+  {
+   "id": "mish",
+   "name": "Mish (aged salted cheese)",
+   "native": "مش",
+   "type": "cheese",
+   "src": [
+    2,
+    7
+   ]
+  },
+  {
+   "id": "bastirma",
+   "name": "Bastirma",
+   "native": "بسطرمة",
+   "type": "cured_meat",
+   "src": [
+    2,
+    5
+   ]
+  }
+ ],
+ "sources": [
+  "https://www.tastingtable.com/1513590/egyptian-dishes-you-need-to-try",
+  "https://thematbakh.com/traditional-egyptian-food-dishes/",
+  "https://en.wikipedia.org/wiki/Egyptian_cuisine",
+  "https://egyptianstreets.com/2026/10/16/best-egyptian-food-classics-to-try-on-your-culinary-journey/",
+  "https://www.intrepidtravel.com/il/egypt/things-to-eat-egypt",
+  "https://www.sbs.com.au/food/article/key-ingredients-egyptian/4wl0mf286",
+  "https://egyptianstreets.com/2022/02/21/all-spice-and-everything-nice-egypts-famous-herbs-and-spices/",
+  "https://www.lonelyplanet.com/articles/egypts-best-foods-and-where-to-find-them",
+  "https://artsandculture.google.com/story/2AVRB6RL5SDSFw",
+  "https://willflyforfood.net/food-in-egypt",
+  "https://storyteller.travel/?p=52049",
+  "https://fifteen.net/dishes/egyptian",
+  "https://www.chefspencil.com/foods-of-egypt/",
+  "https://cairoscene.com/Listicles/6-Egyptian-Dishes",
+  "https://egyptianstreets.com/2025/01/07/macarona-bechamel-egypts-superior-answer-to-lasagna/",
+  "https://mashed.com/910228/egyptian-dishes-you-probably-havent-tried-yet-but-should",
+  "https://www.lacademie.com/?p=11954",
+  "https://egyptianstreets.com/2021/09/21/the-history-of-koshari/",
+  "https://en.wikipedia.org/wiki/Koshary",
+  "https://en.wikipedia.org/wiki/Pastitsio"
+ ],
+ "matches": {},
+ "notes": [
+  "Scope: the map territory includes Sudan; no Sudanese dishes were added. Candidates: kisra, aseeda, ful sudani style dishes.",
+  "Uncertain: hawawshi, feteer meshaltet, basbousa, kunafa, ghorayeba and kahk are left out as baked goods. Hawawshi is very common, so it may deserve an exception. Om ali is in as an oven pudding.",
+  "Scope: shawarma (vertical spit) and aish baladi (oven bread) were left out; karkade, tea, sahlab and sobia were left out as thin drinks.",
+  "Uncertain: hamam mahshi (stuffed pigeon, grilled or fried) is kept as a small bird, not a whole-animal showpiece; marked legendary and extended.",
+  "Uncertain: feseekh (fermented mullet) is kept as a hard dish; only Wikipedia, Storyteller Travel and Fifteen.net name it, and it is very regional (Sham el-Nessim).",
+  "Uncertain: fattah is marked core and legendary (festive, Eid); roz me'ammar bakes rice in the oven but is a casserole, not a baked good.",
+  "Uncertain: sayadiya, mahalabiya, roz me'ammar and loqmet el qadi have exactly two sources.",
+  "Id: mahshi_egyptian is the Egyptian version of the stuffed vegetable family (dolma is Turkish). bessara_egyptian is separate from Moroccan bissara (a different, herb-free version). kofta_egyptian is the Egyptian kofta. falafel is Levantine; taameya is the Egyptian fava version.",
+  "Id: tahini is kept separate from the existing sesame_paste id (Chinese toasted sesame paste). chili_flakes is used for generic chili powder (shatta).",
+  "Candidate: hummus, baba ghanoush, shakshuka, sayadiya variants, fatet shawarma, torly and renga appear on lists but were left out (shared Levantine dishes, spit, or one source).",
+  "Candidate: nigella seed, aniseed, dill, bay leaf and rose water had one or no Egypt-specific pantry source among the pages that loaded.",
+  "Uncertain: mahshi is categorised as other (stuffed vegetables and vine leaves); macarona bechamel is categorised noodle (pasta bake)."
+ ]
+}

@@ -1,0 +1,705 @@
+{
+ "region": "east_asia",
+ "cuisine": "jiangnan",
+ "dishes": [
+  {
+   "id": "xiaolongbao",
+   "name": "Xiaolongbao",
+   "native": "小笼包",
+   "roman": "xiǎolóngbāo",
+   "tier": "core",
+   "category": "dumpling",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "shengjianbao",
+   "name": "Shengjianbao",
+   "native": "生煎包",
+   "roman": "shēngjiānbāo",
+   "tier": "core",
+   "category": "dumpling",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "lions_head_meatballs",
+   "name": "Lion's head meatballs",
+   "native": "狮子头",
+   "roman": "shīzitóu",
+   "tier": "core",
+   "category": "braise",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "hongshao_rou",
+   "name": "Red-braised pork belly",
+   "native": "红烧肉",
+   "roman": "hóngshāo ròu",
+   "tier": "core",
+   "category": "braise",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    6
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "hunan",
+     "dish": "maos_braised_pork",
+     "note": "Mao's braised pork is the Hunan red-braised pork belly, a different recipe.",
+     "src": []
+    }
+   ]
+  },
+  {
+   "id": "dongpo_pork",
+   "name": "Dongpo pork",
+   "native": "东坡肉",
+   "roman": "dōngpō ròu",
+   "tier": "core",
+   "category": "braise",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "west_lake_fish_in_vinegar",
+   "name": "West Lake fish in vinegar",
+   "native": "西湖醋鱼",
+   "roman": "xīhú cùyú",
+   "tier": "core",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "longjing_shrimp",
+   "name": "Longjing shrimp",
+   "native": "龙井虾仁",
+   "roman": "lóngjǐng xiārén",
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    6,
+    8,
+    9
+   ]
+  },
+  {
+   "id": "squirrel_mandarin_fish",
+   "name": "Squirrel-shaped mandarin fish",
+   "native": "松鼠鳜鱼",
+   "roman": "sōngshǔ guìyú",
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    4,
+    10
+   ]
+  },
+  {
+   "id": "yangzhou_fried_rice",
+   "name": "Yangzhou fried rice",
+   "native": "扬州炒饭",
+   "roman": "yángzhōu chǎofàn",
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    11,
+    12,
+    13
+   ]
+  },
+  {
+   "id": "nanjing_salted_duck",
+   "name": "Nanjing salted duck",
+   "native": "盐水鸭",
+   "roman": "yánshuǐ yā",
+   "tier": "core",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    12,
+    13,
+    14
+   ]
+  },
+  {
+   "id": "scallion_oil_noodles",
+   "name": "Scallion oil noodles",
+   "native": "葱油拌面",
+   "roman": "cōngyóu bànmiàn",
+   "tier": "core",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    15
+   ]
+  },
+  {
+   "id": "shanghai_wonton",
+   "name": "Shanghai wonton soup",
+   "native": "上海小馄饨",
+   "roman": "shànghǎi xiǎo húntún",
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    4
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "cantonese",
+     "dish": "wonton_noodle_soup",
+     "note": "Different wrapper, vegetable filling and plain broth versus Cantonese shrimp wonton in noodle soup.",
+     "src": []
+    }
+   ]
+  },
+  {
+   "id": "shanghai_fried_noodles",
+   "name": "Shanghai fried noodles",
+   "native": "上海粗炒面",
+   "roman": "shànghǎi cū chǎomiàn",
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    15,
+    16
+   ]
+  },
+  {
+   "id": "shanghai_fried_rice_cakes",
+   "name": "Shanghai stir-fried rice cakes",
+   "native": "炒年糕",
+   "roman": "chǎo niángāo",
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    4
+   ]
+  },
+  {
+   "id": "steamed_hairy_crab",
+   "name": "Steamed hairy crab",
+   "native": "清蒸大闸蟹",
+   "roman": "qīngzhēng dàzháxiè",
+   "tier": "core",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    4,
+    17
+   ]
+  },
+  {
+   "id": "beggars_chicken",
+   "name": "Beggar's chicken",
+   "native": "叫化鸡",
+   "roman": "jiàohuā jī",
+   "tier": "extended",
+   "category": "other",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    6,
+    7
+   ]
+  },
+  {
+   "id": "shanghai_smoked_fish",
+   "name": "Shanghai smoked fish",
+   "native": "熏鱼",
+   "roman": "xūn yú",
+   "tier": "extended",
+   "category": "side",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    17
+   ]
+  },
+  {
+   "id": "crystal_shrimp",
+   "name": "Crystal shrimp",
+   "native": "水晶虾仁",
+   "roman": "shuǐjīng xiārén",
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": "jiaxing_zongzi",
+   "name": "Zongzi (Jiaxing and Shanghai style)",
+   "native": "粽子",
+   "roman": "zòngzi",
+   "tier": "extended",
+   "category": "dumpling",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    4,
+    18
+   ]
+  },
+  {
+   "id": "ningbo_tangyuan",
+   "name": "Ningbo tangyuan",
+   "native": "宁波汤圆",
+   "roman": "níngbō tāngyuán",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    4,
+    18
+   ]
+  },
+  {
+   "id": "west_lake_water_shield_soup",
+   "name": "West Lake water shield soup",
+   "native": "西湖莼菜汤",
+   "roman": "xīhú chúncài tāng",
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    10,
+    18,
+    19
+   ]
+  },
+  {
+   "id": "song_sao_fish_soup",
+   "name": "Sister Song's fish soup",
+   "native": "宋嫂鱼羹",
+   "roman": "sòng sǎo yú gēng",
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    8,
+    20
+   ]
+  },
+  {
+   "id": "dazhu_gansi",
+   "name": "Boiled dried tofu shreds",
+   "native": "大煮干丝",
+   "roman": "dàzhǔ gānsī",
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    5,
+    21
+   ]
+  },
+  {
+   "id": "tangbao",
+   "name": "Jingjiang-style soup bun",
+   "native": "汤包",
+   "roman": "tāngbāo",
+   "tier": "extended",
+   "category": "dumpling",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    3,
+    22
+   ]
+  },
+  {
+   "id": "duck_blood_vermicelli_soup",
+   "name": "Duck blood and vermicelli soup",
+   "native": "鸭血粉丝汤",
+   "roman": "yāxuè fěnsī tāng",
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    14,
+    19
+   ]
+  },
+  {
+   "id": "yellow_croaker_noodle_soup",
+   "name": "Yellow croaker noodle soup",
+   "native": "黄鱼面",
+   "roman": "huángyú miàn",
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    17,
+    19
+   ]
+  },
+  {
+   "id": "fish_head_tofu_casserole",
+   "name": "Fish head and tofu casserole",
+   "native": "砂锅鱼头豆腐",
+   "roman": "shāguō yútóu dòufu",
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    8,
+    23
+   ]
+  },
+  {
+   "id": "youbao_shrimp",
+   "name": "Oil-burst river shrimp",
+   "native": "油爆虾",
+   "roman": "yóubào xiā",
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    6,
+    8,
+    9
+   ]
+  },
+  {
+   "id": "shanghai_shaomai",
+   "name": "Glutinous rice shaomai",
+   "native": "糯米烧卖",
+   "roman": "nuòmǐ shāomài",
+   "tier": "extended",
+   "category": "dumpling",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    4,
+    14,
+    21
+   ]
+  },
+  {
+   "id": "dried_vegetable_pork",
+   "name": "Braised pork with dried vegetables",
+   "native": "干菜焖肉",
+   "roman": "gāncài mènròu",
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    20,
+    24
+   ]
+  },
+  {
+   "id": "luo_song_tang",
+   "name": "Luo song tang (Shanghai-style borscht)",
+   "native": "罗宋汤",
+   "roman": "luó sòng tāng",
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    27,
+    28,
+    29
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "russian",
+     "dish": null,
+     "note": "Russian emigres brought borscht to Shanghai in the early 20th century; locals swapped beetroot for tomato. Also a Hong Kong cafe staple.",
+     "src": [
+      28,
+      30
+     ]
+    }
+   ]
+  }
+ ],
+ "pantry": [
+  {
+   "id": "shaoxing",
+   "name": "Shaoxing rice wine",
+   "native": "绍兴黄酒",
+   "type": "sauce",
+   "src": [
+    0,
+    6,
+    7
+   ]
+  },
+  {
+   "id": "black_vinegar",
+   "name": "Chinkiang black vinegar",
+   "native": "镇江香醋",
+   "type": "sauce",
+   "src": [
+    15,
+    17,
+    25
+   ]
+  },
+  {
+   "id": "soy_sauce",
+   "name": "Soy sauce",
+   "native": "酱油",
+   "type": "sauce",
+   "src": [
+    0,
+    1,
+    17
+   ]
+  },
+  {
+   "id": "dark_soy",
+   "name": "Dark soy sauce",
+   "native": "老抽",
+   "type": "sauce",
+   "src": [
+    0,
+    4,
+    15
+   ]
+  },
+  {
+   "id": "rock_sugar",
+   "name": "Rock sugar",
+   "native": "冰糖",
+   "type": "sweetener",
+   "src": [
+    18,
+    20,
+    25
+   ]
+  },
+  {
+   "id": "sesame_oil",
+   "name": "Sesame oil",
+   "native": "麻油",
+   "type": "fat",
+   "src": [
+    1,
+    17,
+    26
+   ]
+  },
+  {
+   "id": "white_pepper",
+   "name": "White pepper",
+   "native": "白胡椒",
+   "type": "spice",
+   "src": [
+    15,
+    19,
+    25
+   ]
+  },
+  {
+   "id": "ginger",
+   "name": "Ginger",
+   "native": "姜",
+   "type": "aromatic",
+   "src": [
+    1,
+    6,
+    10
+   ]
+  },
+  {
+   "id": "star_anise",
+   "name": "Star anise",
+   "native": "八角",
+   "type": "spice",
+   "src": [
+    22,
+    25
+   ]
+  },
+  {
+   "id": "jinhua_ham",
+   "name": "Jinhua ham",
+   "native": "金华火腿",
+   "type": "cured_meat",
+   "src": [
+    7,
+    9,
+    20
+   ]
+  },
+  {
+   "id": "osmanthus",
+   "name": "Sweet osmanthus flowers",
+   "native": "桂花",
+   "type": "other",
+   "src": [
+    0,
+    12,
+    17
+   ]
+  },
+  {
+   "id": "meigancai",
+   "name": "Dried preserved mustard greens",
+   "native": "梅干菜",
+   "type": "pickle",
+   "src": [
+    18,
+    19,
+    24
+   ]
+  },
+  {
+   "id": "dried_shrimp",
+   "name": "Dried shrimp",
+   "native": "虾米",
+   "type": "other",
+   "src": [
+    1,
+    4,
+    22
+   ]
+  },
+  {
+   "id": "scallion_oil",
+   "name": "Scallion oil",
+   "native": "葱油",
+   "type": "fat",
+   "src": [
+    2,
+    15
+   ]
+  },
+  {
+   "id": "longjing_tea",
+   "name": "Longjing tea",
+   "native": "龙井茶",
+   "type": "other",
+   "src": [
+    6,
+    8,
+    9
+   ]
+  }
+ ],
+ "sources": [
+  "https://www.chinahighlights.com/shanghai/food-restaurant.htm",
+  "https://amp.cnn.com/cnn/travel/article/shanghai-best-dishes",
+  "https://english.shanghai.gov.cn/en-SpecialtyFood/20260511/594d417a429d426e8442a47336c47574.html",
+  "https://www.trip.com/blog/best-cuisine-and-restaurants-in-shanghai",
+  "https://www.sbs.com.au/food/article/11-legendary-dishes-out-of-shanghai/zbi5gqcef",
+  "https://travelchinaguide.com/huaiyang-cuisine.htm",
+  "https://www.chinatours.com/chinese-food/zhejiang-cuisine/",
+  "https://zhejiang.chinadaily.com.cn/2016-08/08/c_55278.htm",
+  "https://www.chinahighlights.com/hangzhou/food-restaurant.htm",
+  "https://www.ehangzhou.gov.cn/2023-10/25/c_287424.htm",
+  "https://www.chinahighlights.com/suzhou/food-restaurant.htm",
+  "https://www.chinahighlights.com/travelguide/chinese-food/su-cuisine.htm",
+  "https://travelchinaguide.com/jiangsu-cuisine.htm",
+  "https://www.trip.com/blog/jiangsu-food",
+  "https://amp.cnn.com/cnn/travel/article/nanjing-dishes",
+  "https://omnivorescookbook.com/shanghai-fried-noodles/",
+  "https://thewoksoflife.com/shanghai-fried-noodles/",
+  "https://www.chinatours.com/chinese-food/shanghai-cuisine/",
+  "https://www.travelchinaguide.com/zhejiang-cuisine.htm",
+  "https://intotravelchina.com/chinese-cuisine/zhejiang-cuisine.html",
+  "https://en.wikipedia.org/wiki/Zhejiang_cuisine",
+  "https://en.wikipedia.org/wiki/Huaiyang_cuisine",
+  "https://www.travelchinaguide.com/cityguides/jiangsu/nanjing/dining.htm",
+  "https://en.wikipedia.org/wiki/Jiangsu_cuisine",
+  "https://thewoksoflife.com/shanghai-cai-fan-rice-salted-pork-greens/",
+  "https://thewoksoflife.com/shanghai-smoked-fish-xun-yu/",
+  "https://thewoksoflife.com/shrimp-stir-fry-shanghai/",
+  "https://en.wikipedia.org/wiki/Haipai_cuisine",
+  "https://www.sbs.com.au/food/article/luo-song-tang-the-ultimate-leftover-soup-whether-i-like-it-or-not/54yvr9mrw",
+  "https://www.madewithlau.com/recipes/cantonese-borscht-soup",
+  "https://www.goldthread2.com/food/how-russian-borscht-became-hong-kong-staple/article/3000268"
+ ],
+ "matches": {},
+ "notes": [
+  "Scope: Anhui is inside the map territory but has no dishes here. I found no readable list page for it. Candidates: stinky mandarin fish (臭鳜鱼), mao tofu (毛豆腐), Li Hongzhang hodgepodge (李鸿章杂碎).",
+  "Scope: left out as baked: Huangqiao baked cake, Jiangyan flaky pastry, multi-layer oil cake, crisp cakes (酥饼). Left out as a special oven roast: Nanjing roast duck and Shanghai hanging roast duck.",
+  "Scope: Yangzhou and Huaiyang dishes (fried rice, lion's head, dried tofu shreds, tangbao) are kept in this cuisine because Jiangsu is in the territory. Shaoxing, Ningbo and Hangzhou dishes are included.",
+  "Uncertain: Dongpo pork, red-braised pork and lion's head are also found in other Chinese regions. I kept them here as a core Jiangnan identity; ids are hongshao_rou (distinct from the Hunan maos_braised_pork) and lions_head_meatballs.",
+  "Id: shanghai_wonton is separate from the Cantonese wonton_noodle_soup (different wrapper, vegetable filling, served in plain broth).",
+  "Uncertain: ningbo_tangyuan is supported by a Travel China Guide list of Ningbo glutinous rice balls and an SBS Shanghai tangyuan article; jiaxing_zongzi by Travel China Guide (Jiaxing) and SBS (Shanghai zongzi). Rarity set to legendary for zongzi because of the festive, labour-heavy wrapping.",
+  "Uncertain: tangbao (汤包) is cited from lists that call it small steamed bun or tang bao in Nanjing and Shanghai; dishes with one thin source were kept out.",
+  "Candidate: yanduxian (腌笃鲜), yangchun noodles, drunken chicken, drunken crab, eight-treasure duck, osmanthus lotus root, Wuxi spare ribs, three-nested duck, Pingqiao tofu soup, Shanghai borscht, braised wheat gluten (kaofu), Shanghai vegetable rice (cai fan), jiuniang yuanzi. Each had only one publisher in what I could read.",
+  "Candidate pantry: wine lees (糟), fermented tofu, sweet bean sauce, pickled potherb mustard (xuecai); no second readable source.",
+  "Scope: no Jonny dishes are assigned to this cuisine, so matches is empty. Bubble-tea style drinks and tea are not listed; longjing_tea is a flavoring ingredient only.",
+  "Scope: luo_song_tang added in the 2026-12-15 links review (fusion or descended dish)."
+ ]
+}

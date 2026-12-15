@@ -1,0 +1,1156 @@
+{
+ "region": "africa",
+ "cuisine": "west_african",
+ "dishes": [
+  {
+   "id": "thieboudienne",
+   "name": "Thieboudienne",
+   "native": "Ceebu jën",
+   "roman": null,
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    8
+   ]
+  },
+  {
+   "id": "jollof_rice",
+   "name": "Jollof rice",
+   "native": "Jollof rice",
+   "roman": null,
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    9
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "nigerian",
+     "dish": "jollof_rice_nigerian",
+     "note": "Nigerian and Ghanaian jollof differ in rice and method.",
+     "src": []
+    }
+   ]
+  },
+  {
+   "id": "chicken_yassa",
+   "name": "Chicken yassa",
+   "native": "Yassa ginaar",
+   "roman": null,
+   "tier": "core",
+   "category": "braise",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    8
+   ]
+  },
+  {
+   "id": "maafe",
+   "name": "Maafe",
+   "native": "Mafé",
+   "roman": null,
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    8
+   ]
+  },
+  {
+   "id": "fufu",
+   "name": "Fufu",
+   "native": "Fufuo",
+   "roman": null,
+   "tier": "core",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    5
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "nigerian",
+     "dish": "fufu_nigerian",
+     "note": "Nigerian fufu is fermented cassava; Ghanaian is pounded cassava and plantain.",
+     "src": []
+    }
+   ]
+  },
+  {
+   "id": "waakye",
+   "name": "Waakye",
+   "native": "Waakye",
+   "roman": null,
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    4,
+    5,
+    6,
+    9
+   ]
+  },
+  {
+   "id": "kelewele",
+   "name": "Kelewele",
+   "native": "Kelewele",
+   "roman": null,
+   "tier": "core",
+   "category": "snack",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "banku",
+   "name": "Banku and tilapia",
+   "native": "Banku",
+   "roman": null,
+   "tier": "core",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "kenkey",
+   "name": "Kenkey",
+   "native": "Dokono / Komi",
+   "roman": null,
+   "tier": "core",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "red_red",
+   "name": "Red red",
+   "native": "Red red",
+   "roman": null,
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "light_soup",
+   "name": "Light soup",
+   "native": "Nkwan pa",
+   "roman": null,
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    6,
+    19
+   ]
+  },
+  {
+   "id": "groundnut_soup",
+   "name": "Groundnut soup",
+   "native": "Nkatenkwan",
+   "roman": null,
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    5,
+    6,
+    10
+   ]
+  },
+  {
+   "id": "palm_nut_soup",
+   "name": "Palm nut soup",
+   "native": "Abenkwan",
+   "roman": null,
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    7,
+    9,
+    12,
+    17
+   ]
+  },
+  {
+   "id": "okra_soup",
+   "name": "Okra soup",
+   "native": "Okro soup",
+   "roman": null,
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    4,
+    5,
+    6
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "nigerian",
+     "dish": "okra_soup_nigerian",
+     "note": "Nigerian okra soup differs (palm oil, assorted meats).",
+     "src": []
+    }
+   ]
+  },
+  {
+   "id": "ndole",
+   "name": "Ndole",
+   "native": "Ndolé",
+   "roman": null,
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "id": "poulet_dg",
+   "name": "Poulet DG",
+   "native": "Poulet DG",
+   "roman": null,
+   "tier": "core",
+   "category": "braise",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    10,
+    11
+   ]
+  },
+  {
+   "id": "attieke",
+   "name": "Attieke",
+   "native": "Attiéké",
+   "roman": null,
+   "tier": "core",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    7,
+    9
+   ]
+  },
+  {
+   "id": "alloco",
+   "name": "Alloco",
+   "native": "Alloco",
+   "roman": null,
+   "tier": "core",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    7,
+    9
+   ]
+  },
+  {
+   "id": "kedjenou",
+   "name": "Kedjenou",
+   "native": "Kédjénou",
+   "roman": null,
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    7
+   ]
+  },
+  {
+   "id": "cassava_leaf_stew",
+   "name": "Cassava leaf stew",
+   "native": "Plasas / Saka saka",
+   "roman": null,
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    16,
+    17
+   ]
+  },
+  {
+   "id": "puff_puff",
+   "name": "Puff-puff",
+   "native": "Puff-puff",
+   "roman": null,
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    10,
+    11
+   ],
+   "shared": true
+  },
+  {
+   "id": "domoda",
+   "name": "Domoda",
+   "native": "Domoda",
+   "roman": null,
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    8
+   ]
+  },
+  {
+   "id": "tuo_zaafi",
+   "name": "Tuo zaafi",
+   "native": "Tuo zaafi",
+   "roman": null,
+   "tier": "extended",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "kontomire_stew",
+   "name": "Kontomire stew",
+   "native": "Kontomire",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    5
+   ]
+  },
+  {
+   "id": "garden_egg_stew",
+   "name": "Garden egg stew",
+   "native": "Garden egg stew",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "omo_tuo",
+   "name": "Omo tuo",
+   "native": "Omo tuo",
+   "roman": null,
+   "tier": "extended",
+   "category": "side",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    5,
+    9
+   ]
+  },
+  {
+   "id": "ampesi",
+   "name": "Ampesi",
+   "native": "Ampesi",
+   "roman": null,
+   "tier": "extended",
+   "category": "side",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    5,
+    19
+   ]
+  },
+  {
+   "id": "caldou",
+   "name": "Caldou",
+   "native": "Caldou",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    8,
+    18
+   ]
+  },
+  {
+   "id": "ndambe",
+   "name": "Ndambe",
+   "native": "Ndambé",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    18
+   ]
+  },
+  {
+   "id": "soupou_kanja",
+   "name": "Soupou kanja",
+   "native": "Soupou kanja",
+   "roman": null,
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "dibi",
+   "name": "Dibi",
+   "native": "Dibi",
+   "roman": null,
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    18
+   ]
+  },
+  {
+   "id": "bassi_salte",
+   "name": "Bassi salte",
+   "native": "Bassi salté",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    8,
+    18
+   ]
+  },
+  {
+   "id": "cachupa",
+   "name": "Cachupa",
+   "native": "Cachupa",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    2,
+    9,
+    23
+   ]
+  },
+  {
+   "id": "eru",
+   "name": "Eru and fufu",
+   "native": "Eru",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    10,
+    11
+   ],
+   "aliases": [
+    "Okok",
+    "Koko"
+   ]
+  },
+  {
+   "id": "achu",
+   "name": "Achu and yellow soup",
+   "native": "Achu",
+   "roman": null,
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    10,
+    11
+   ]
+  },
+  {
+   "id": "koki",
+   "name": "Koki",
+   "native": "Koki",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    10,
+    11
+   ]
+  },
+  {
+   "id": "mbongo_tchobi",
+   "name": "Mbongo tchobi",
+   "native": "Mbongo tchobi",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    10,
+    11
+   ]
+  },
+  {
+   "id": "kondre",
+   "name": "Kondre",
+   "native": "Kondré",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    10,
+    11
+   ]
+  },
+  {
+   "id": "ekwang",
+   "name": "Ekwang",
+   "native": "Ekwang",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    10,
+    11
+   ]
+  },
+  {
+   "id": "bobolo",
+   "name": "Bobolo",
+   "native": "Bobolo",
+   "roman": null,
+   "tier": "extended",
+   "category": "side",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    10,
+    11
+   ]
+  },
+  {
+   "id": "sanga",
+   "name": "Sanga",
+   "native": "Sanga",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    10,
+    11
+   ]
+  },
+  {
+   "id": "njama_njama",
+   "name": "Njama njama",
+   "native": "Njama njama",
+   "roman": null,
+   "tier": "extended",
+   "category": "side",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    10,
+    21
+   ]
+  },
+  {
+   "id": "kwacoco",
+   "name": "Kwacoco",
+   "native": "Kwacoco",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    10,
+    21
+   ]
+  },
+  {
+   "id": "poisson_braise",
+   "name": "Poisson braise",
+   "native": "Poisson braisé",
+   "roman": null,
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    10,
+    11
+   ]
+  },
+  {
+   "id": "brochettes_west_african",
+   "name": "Brochettes",
+   "native": "Brochettes / Soya",
+   "roman": null,
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    10,
+    12,
+    13
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "moroccan",
+     "dish": "brochettes",
+     "note": "West African street brochettes differ from Moroccan.",
+     "src": []
+    }
+   ]
+  },
+  {
+   "id": "ayimolou",
+   "name": "Ayimolou",
+   "native": "Ayimolou",
+   "roman": null,
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    12,
+    13
+   ]
+  },
+  {
+   "id": "gboma_dessi",
+   "name": "Gboma dessi",
+   "native": "Gboma dessi",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    12,
+    13
+   ]
+  },
+  {
+   "id": "djenkoume",
+   "name": "Djenkoume",
+   "native": "Djenkoumé",
+   "roman": null,
+   "tier": "extended",
+   "category": "side",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    12,
+    13
+   ]
+  },
+  {
+   "id": "akume",
+   "name": "Akume",
+   "native": "Akoumé",
+   "roman": null,
+   "tier": "extended",
+   "category": "side",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    12,
+    13
+   ]
+  },
+  {
+   "id": "ablo",
+   "name": "Ablo",
+   "native": "Ablo",
+   "roman": null,
+   "tier": "extended",
+   "category": "side",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    12,
+    13,
+    15
+   ]
+  },
+  {
+   "id": "kom",
+   "name": "Kom",
+   "native": "Kom",
+   "roman": null,
+   "tier": "extended",
+   "category": "side",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    12,
+    13
+   ]
+  },
+  {
+   "id": "pinon",
+   "name": "Pinon",
+   "native": "Pinon",
+   "roman": null,
+   "tier": "extended",
+   "category": "side",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    12,
+    13
+   ]
+  },
+  {
+   "id": "koklo_meme",
+   "name": "Koklo meme",
+   "native": "Koklo meme",
+   "roman": null,
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    12,
+    13
+   ]
+  },
+  {
+   "id": "wassawassa",
+   "name": "Wassawassa",
+   "native": "Wasawasa",
+   "roman": null,
+   "tier": "extended",
+   "category": "side",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    6,
+    15
+   ]
+  },
+  {
+   "id": "to_porridge",
+   "name": "To (millet porridge)",
+   "native": "Tô",
+   "roman": null,
+   "tier": "extended",
+   "category": "side",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    14,
+    22
+   ]
+  },
+  {
+   "id": "dumboy",
+   "name": "Dumboy",
+   "native": "Dumboy",
+   "roman": null,
+   "tier": "extended",
+   "category": "side",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    17,
+    20
+   ]
+  },
+  {
+   "id": "canja_cape_verdean",
+   "name": "Canja (Cape Verdean chicken and rice soup)",
+   "native": "Canja de galinha",
+   "roman": null,
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    25,
+    26
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "portuguese",
+     "dish": "canja_de_galinha",
+     "note": "Chicken and rice soup from Portuguese rule of the islands (colonised 1462 to 1975), now a Cape Verdean comfort dish.",
+     "src": [
+      26,
+      25
+     ]
+    }
+   ]
+  },
+  {
+   "id": "feijoada_cape_verdean",
+   "name": "Cape Verdean feijoada",
+   "native": "Feijoada",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    25,
+    26
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "portuguese",
+     "dish": "feijoada_portuguese",
+     "note": "Bean and cured pork stew shared with Portugal and Brazil through Portuguese colonial rule; served with rice.",
+     "src": [
+      25
+     ]
+    }
+   ]
+  }
+ ],
+ "pantry": [
+  {
+   "id": "palm_oil",
+   "name": "Red palm oil",
+   "native": "Huile de palme / zomi",
+   "type": "fat",
+   "src": [
+    5,
+    6,
+    10,
+    17
+   ]
+  },
+  {
+   "id": "scotch_bonnet",
+   "name": "Scotch bonnet chili",
+   "native": "Piment",
+   "type": "spice",
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "locust_bean",
+   "name": "Fermented locust beans (soumbala, dawadawa)",
+   "native": "Soumbala / dawadawa",
+   "type": "paste",
+   "src": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "grains_of_paradise",
+   "name": "Grains of paradise",
+   "native": "Poivre de Guinée",
+   "type": "spice",
+   "src": [
+    3,
+    24
+   ]
+  },
+  {
+   "id": "grains_of_selim",
+   "name": "Grains of Selim",
+   "native": "Djar",
+   "type": "spice",
+   "src": [
+    3,
+    17
+   ]
+  },
+  {
+   "id": "dried_fish",
+   "name": "Smoked and dried fish",
+   "native": "Guedj / poisson fumé",
+   "type": "other",
+   "src": [
+    1,
+    10,
+    14
+   ]
+  },
+  {
+   "id": "crayfish",
+   "name": "Ground dried crayfish",
+   "native": "Écrevisses",
+   "type": "other",
+   "src": [
+    0,
+    7,
+    10
+   ]
+  },
+  {
+   "id": "curry_powder",
+   "name": "Curry powder",
+   "native": "Curry",
+   "type": "spice",
+   "src": [
+    0,
+    5,
+    11
+   ]
+  },
+  {
+   "id": "bouillon_cube",
+   "name": "Bouillon cube",
+   "native": "Maggi",
+   "type": "stock",
+   "src": [
+    6,
+    10,
+    17
+   ]
+  },
+  {
+   "id": "peanut_butter",
+   "name": "Peanut butter (groundnut paste)",
+   "native": "Pâte d'arachide",
+   "type": "nut",
+   "src": [
+    1,
+    7
+   ]
+  },
+  {
+   "id": "tomato_paste",
+   "name": "Tomato paste",
+   "native": "Pâte de tomate",
+   "type": "paste",
+   "src": [
+    1,
+    5,
+    8,
+    17
+   ]
+  },
+  {
+   "id": "thyme",
+   "name": "Thyme",
+   "native": "Thym",
+   "type": "herb",
+   "src": [
+    1,
+    5,
+    8,
+    17
+   ]
+  },
+  {
+   "id": "mustard",
+   "name": "Mustard",
+   "native": "Moutarde",
+   "type": "sauce",
+   "src": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": "lemon",
+   "name": "Lemon",
+   "native": "Citron",
+   "type": "citrus",
+   "src": [
+    2,
+    8
+   ]
+  },
+  {
+   "id": "ginger",
+   "name": "Ginger",
+   "native": "Gingembre",
+   "type": "aromatic",
+   "src": [
+    3,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "shito",
+   "name": "Shito (Ghanaian hot pepper sauce)",
+   "native": "Shito",
+   "type": "sauce",
+   "src": [
+    4,
+    5,
+    6,
+    9
+   ]
+  },
+  {
+   "id": "egusi",
+   "name": "Egusi (melon seeds)",
+   "native": "Egusi",
+   "type": "nut",
+   "src": [
+    2,
+    5,
+    11
+   ]
+  }
+ ],
+ "sources": [
+  "https://www.nationalgeographic.com/travel/article/essential-west-african-dishes-recipes",
+  "https://www.tastingtable.com/1216347/traditional-west-african-dishes-you-need-to-try-at-least-once/",
+  "https://www.chefspencil.com/20-must-try-west-african-foods/",
+  "https://en.wikipedia.org/wiki/West_African_cuisine",
+  "https://www.gadventures.com/blog/ghanaian-food/",
+  "https://www.remitly.com/blog/lifestyle-culture/delicious-ghanaian-food/",
+  "https://www.foodrepublic.com/1357953/iconic-ghanaian-dishes-must-taste-at-least-once",
+  "https://www.chefspencil.com/top-24-foods-from-ivory-coast/",
+  "https://www.finedininglovers.com/explore/articles/senegalese-food-10-traditional-dishes-try",
+  "https://www.okayafrica.com/african-countries-best-food-dishes-cuisine/",
+  "https://www.chefspencil.com/most-popular-foods-in-cameroon/",
+  "https://www.fifteen.net/dishes/cameroonian/",
+  "https://www.chefspencil.com/most-popular-food-in-togo/",
+  "https://www.fifteen.net/dishes/togolese",
+  "https://www.chefspencil.com/most-popular-foods-in-guinea/",
+  "https://www.chefspencil.com/most-popular-foods-in-benin/",
+  "https://www.nationalgeographic.com/travel/article/taste-of-sierra-leone-food-maria-bradford",
+  "https://sunheron.com/blog/cuisine/what-to-eat-in-liberia/",
+  "https://en.wikipedia.org/wiki/Senegalese_cuisine",
+  "https://en.wikipedia.org/wiki/Ghanaian_cuisine",
+  "https://en.wikipedia.org/wiki/Liberian_cuisine",
+  "https://en.wikipedia.org/wiki/Cameroonian_cuisine",
+  "https://en.wikipedia.org/wiki/Burkinabe_cuisine",
+  "https://en.wikipedia.org/wiki/Cuisine_of_Cape_Verde",
+  "https://www.salon.com/2021/03/09/the-seven-pantry-essentials-in-my-nigerian-kitchen_partner/",
+  "https://www.fifteen.net/dishes/cape-verdean",
+  "https://www.crumbsnatched.com/cape-verdean-food-recipes/"
+ ],
+ "matches": {},
+ "notes": [
+  "Scope: covers the whole map territory except Nigeria, so Senegambia, Mali, Guinea, Cote d'Ivoire, Ghana, Togo, Benin, Liberia, Sierra Leone, Cameroon, Cabo Verde and nearby. Central African countries in the territory (Chad, Congo, DR Congo, Gabon, Central African Republic) have no dishes because no readable source covered them; Cameroon is the only central country represented.",
+  "Id: jollof_rice is bare here because sources trace the dish to the Jolof (Wolof) Empire of Senegambia; the Nigerian list uses jollof_rice_nigerian. Benachin, riz gras and tigadeguena/domoda variants are not listed separately.",
+  "Id: fufu, puff_puff and okra_soup are bare here as pan-regional dishes; the Nigerian list adds fufu_nigerian, puff_puff_nigerian and okra_soup_nigerian. Bofrot (Ghanaian puff-puff) is merged into puff_puff.",
+  "Id: palm_nut_soup merges Ghanaian abenkwan, Liberian palm butter and Ivorian palm nut sauce; the Nigerian counterpart is banga_soup, listed there.",
+  "Id: brochettes_west_african (the bare brochettes id belongs to Moroccan) merges Togolese brochettes and Cameroonian soya; Nigerian suya is separate (bare suya in nigerian) and dibi is listed here for Senegal.",
+  "Id: cassava_leaf_stew merges Sierra Leonean plasas, Liberian cassava leaf and Congolese saka saka.",
+  "Id: locust_bean, palm_oil, scotch_bonnet, dried_fish, crayfish, curry_powder, bouillon_cube, egusi, ginger, thyme, mustard, lemon and peanut_butter reuse existing ids; shito is new.",
+  "Uncertain: banku and light soup have only two readable sources, and light soup's second source is Wikipedia (Ghanaian cuisine), so its weight is limited.",
+  "Uncertain: the Togolese staples (ayimolou, gboma dessi, djenkoume, akume, ablo, kom, pinon, koklo meme) rest on two list pages (Chef's Pencil and Fifteen) that may share material; rarity is a guess.",
+  "Uncertain: wassawassa (Benin and Ghana yam-flour dish), soupou kanja and ekwang are rated legendary only because they are deep cuts with two sources each.",
+  "Uncertain: to_porridge is given the id to_porridge because a bare 'to' is too short; sources are a Guinea list and Burkina Faso Wikipedia, and the same tô exists across the Sahel.",
+  "Uncertain: the Cameroonian block (eru, achu, koki, mbongo tchobi, kondre, ekwang, bobolo, sanga, okok, njama njama, kwacoco, poisson braise) relies mostly on Chef's Pencil and Fifteen; Cameroon may deserve a separate cuisine later.",
+  "Uncertain: grains_of_paradise cites a Salon essay by a Nigerian cook (alligator pepper as grains of paradise) next to Wikipedia; grains_of_selim cites Wikipedia and a Liberian travel guide.",
+  "Candidate: bourakhe, ketoun and yetisse (Guinea), garba, claclo, placali and foutou (Cote d'Ivoire), mokor and granat cake (Sierra Leone), akoumé-like watche/atassi, hankpete and telibo (Benin), thiakry, firire and pastels (Senegal), calulu (Cabo Verde), ebbeh, angwamo, yam pottage (asaro) and ayoyo soup (Ghana) each had only one readable source and are left out.",
+  "Candidate: Hausa koko and koose (Ghana) only had one source naming koko as a dish, and koose is covered by Nigerian akara; fonio and bissap are a grain and a drink and were left out. Dibi/suya-style grills are covered by brochettes and dibi.",
+  "Candidate: pantry items with one source only (ogiri, baobab leaf powder, kpakpo shito chili, prekese, tamarind, nutmeg) were left out; a Mali, Burkina Faso and Guinea sauce-and-to block is thin because Chef's Pencil pages for Mali and Burkina Faso did not load.",
+  "Scope: canja_cape_verdean added in the 2026-12-15 links review (fusion or descended dish).",
+  "Scope: feijoada_cape_verdean added in the 2026-12-15 links review (fusion or descended dish)."
+ ]
+}

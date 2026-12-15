@@ -1,0 +1,659 @@
+{
+ "region": "americas",
+ "cuisine": "cajun_creole",
+ "dishes": [
+  {
+   "id": "gumbo",
+   "name": "Gumbo",
+   "native": "Gumbo",
+   "roman": null,
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "links": [
+    {
+     "type": "fusion",
+     "cuisine": "west_african",
+     "dish": null,
+     "note": "Combines Central and West African okra (and the word gumbo), French roux and bouillabaisse, German, Spanish and Choctaw filé practices.",
+     "src": [
+      15
+     ]
+    },
+    {
+     "type": "fusion",
+     "cuisine": "french",
+     "dish": null,
+     "note": "Combines Central and West African okra (and the word gumbo), French roux and bouillabaisse, German, Spanish and Choctaw filé practices.",
+     "src": [
+      15
+     ]
+    }
+   ]
+  },
+  {
+   "id": "jambalaya",
+   "name": "Jambalaya",
+   "native": "Jambalaya",
+   "roman": null,
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "links": [
+    {
+     "type": "fusion",
+     "cuisine": "spanish",
+     "dish": null,
+     "note": "Louisiana rice dish fusing African, Spanish and French influences; West Africans and Spanish each had rice dishes (jollof, paella) that fed into it.",
+     "src": [
+      16
+     ]
+    },
+    {
+     "type": "fusion",
+     "cuisine": "west_african",
+     "dish": null,
+     "note": "Louisiana rice dish fusing African, Spanish and French influences; West Africans and Spanish each had rice dishes (jollof, paella) that fed into it.",
+     "src": [
+      16
+     ]
+    },
+    {
+     "type": "fusion",
+     "cuisine": "french",
+     "dish": null,
+     "note": "Louisiana rice dish fusing African, Spanish and French influences; West Africans and Spanish each had rice dishes (jollof, paella) that fed into it.",
+     "src": [
+      16
+     ]
+    }
+   ]
+  },
+  {
+   "id": "crawfish_etouffee",
+   "name": "Crawfish étouffée",
+   "native": "Étouffée d'écrevisses",
+   "roman": null,
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    4,
+    6,
+    9
+   ]
+  },
+  {
+   "id": "red_beans_and_rice",
+   "name": "Red beans and rice",
+   "native": "Red beans and rice",
+   "roman": null,
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    6
+   ]
+  },
+  {
+   "id": "po_boy",
+   "name": "Po' boy",
+   "native": "Po' boy",
+   "roman": null,
+   "tier": "core",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    4,
+    5,
+    9
+   ]
+  },
+  {
+   "id": "boudin",
+   "name": "Boudin",
+   "native": "Boudin",
+   "roman": null,
+   "tier": "core",
+   "category": "snack",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "french",
+     "dish": null,
+     "note": "Boudin is a French sausage category; Cajun and Louisiana Creole cooks make their own rice-filled variation of boudin blanc.",
+     "src": [
+      19
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beignets",
+   "name": "Beignets",
+   "native": "Beignets",
+   "roman": null,
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    4,
+    6,
+    9
+   ]
+  },
+  {
+   "id": "shrimp_creole",
+   "name": "Shrimp Creole",
+   "native": "Shrimp Creole",
+   "roman": null,
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    4,
+    6
+   ]
+  },
+  {
+   "id": "crawfish_boil",
+   "name": "Crawfish boil",
+   "native": "Crawfish boil",
+   "roman": null,
+   "tier": "core",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "dirty_rice",
+   "name": "Dirty rice",
+   "native": "Dirty rice",
+   "roman": null,
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    6,
+    0
+   ]
+  },
+  {
+   "id": "muffuletta",
+   "name": "Muffuletta",
+   "native": "Muffuletta",
+   "roman": null,
+   "tier": "extended",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    4,
+    6
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "italian",
+     "dish": null,
+     "note": "Sandwich created in 1906 at Central Grocery in New Orleans by Sicilian immigrant Salvatore Lupo on Sicilian sesame bread.",
+     "src": [
+      17
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bananas_foster",
+   "name": "Bananas Foster",
+   "native": "Bananas Foster",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "pralines",
+   "name": "Pralines",
+   "native": "Pralines",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    4,
+    8
+   ]
+  },
+  {
+   "id": "maque_choux",
+   "name": "Corn maque choux",
+   "native": "Corn maque choux",
+   "roman": null,
+   "tier": "extended",
+   "category": "side",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    0
+   ]
+  },
+  {
+   "id": "oysters_rockefeller",
+   "name": "Oysters Rockefeller",
+   "native": "Oysters Rockefeller",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    4,
+    6,
+    1
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "french",
+     "dish": null,
+     "note": "Created at Antoine's in 1889 as a replacement for escargot, so it is built on a French snail preparation.",
+     "src": [
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chargrilled_oysters",
+   "name": "Chargrilled oysters",
+   "native": "Chargrilled oysters",
+   "roman": null,
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    8
+   ]
+  },
+  {
+   "id": "barbecue_shrimp",
+   "name": "New Orleans barbecue shrimp",
+   "native": "New Orleans barbecue shrimp",
+   "roman": null,
+   "tier": "extended",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "shrimp_remoulade",
+   "name": "Shrimp rémoulade",
+   "native": "Rémoulade de crevettes",
+   "roman": null,
+   "tier": "extended",
+   "category": "salad",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    4,
+    1
+   ]
+  },
+  {
+   "id": "blackened_redfish",
+   "name": "Blackened redfish",
+   "native": "Blackened redfish",
+   "roman": null,
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    7,
+    0
+   ]
+  },
+  {
+   "id": "cracklins",
+   "name": "Cracklins (gratons)",
+   "native": "Gratons",
+   "roman": null,
+   "tier": "extended",
+   "category": "snack",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    7,
+    0
+   ]
+  },
+  {
+   "id": "gumbo_zherbes",
+   "name": "Gumbo z'herbes",
+   "native": "Gombo z'herbes",
+   "roman": null,
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    4,
+    10,
+    0
+   ]
+  },
+  {
+   "id": "turtle_soup",
+   "name": "Turtle soup",
+   "native": "Turtle soup",
+   "roman": null,
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    6,
+    1
+   ]
+  },
+  {
+   "id": "sauce_piquant",
+   "name": "Sauce piquante",
+   "native": "Sauce piquante",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    6
+   ]
+  },
+  {
+   "id": "courtbouillon",
+   "name": "Catfish courtbouillon",
+   "native": "Catfish courtbouillon",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    3,
+    0
+   ]
+  },
+  {
+   "id": "bread_pudding",
+   "name": "Bread pudding with whiskey sauce",
+   "native": "Bread pudding",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    6
+   ]
+  },
+  {
+   "id": "yaka_mein",
+   "name": "Yaka mein",
+   "native": "Yaka mein",
+   "roman": null,
+   "tier": "extended",
+   "category": "noodle",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    13,
+    14
+   ],
+   "links": [
+    {
+     "type": "fusion",
+     "cuisine": "cantonese",
+     "dish": null,
+     "note": "New Orleans beef noodle soup with egg in Creole-seasoned broth, likely introduced by Chinese immigrants in the 1800s.",
+     "src": [
+      13,
+      20
+     ]
+    }
+   ]
+  }
+ ],
+ "pantry": [
+  {
+   "id": "cayenne",
+   "name": "Cayenne pepper",
+   "native": "Cayenne pepper",
+   "type": "spice",
+   "src": [
+    12,
+    6
+   ]
+  },
+  {
+   "id": "cajun_seasoning",
+   "name": "Cajun or Creole seasoning",
+   "native": "Cajun seasoning",
+   "type": "spice",
+   "src": [
+    12,
+    3,
+    6
+   ]
+  },
+  {
+   "id": "file_powder",
+   "name": "Filé powder",
+   "native": "Filé",
+   "type": "spice",
+   "src": [
+    12,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "hot_sauce",
+   "name": "Louisiana hot sauce",
+   "native": "Hot sauce",
+   "type": "sauce",
+   "src": [
+    12,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "creole_mustard",
+   "name": "Creole mustard",
+   "native": "Creole mustard",
+   "type": "sauce",
+   "src": [
+    4,
+    8
+   ]
+  },
+  {
+   "id": "remoulade",
+   "name": "Rémoulade",
+   "native": "Rémoulade",
+   "type": "sauce",
+   "src": [
+    4,
+    6
+   ]
+  },
+  {
+   "id": "worcestershire_sauce",
+   "name": "Worcestershire sauce",
+   "native": "Worcestershire sauce",
+   "type": "sauce",
+   "src": [
+    3,
+    0
+   ]
+  },
+  {
+   "id": "andouille",
+   "name": "Andouille sausage",
+   "native": "Andouille",
+   "type": "cured_meat",
+   "src": [
+    12,
+    4,
+    2
+   ]
+  },
+  {
+   "id": "tasso",
+   "name": "Tasso ham",
+   "native": "Tasso",
+   "type": "cured_meat",
+   "src": [
+    12,
+    3
+   ]
+  },
+  {
+   "id": "bay_leaf",
+   "name": "Bay leaf",
+   "native": "Bay leaf",
+   "type": "herb",
+   "src": [
+    12,
+    0
+   ]
+  },
+  {
+   "id": "thyme",
+   "name": "Thyme",
+   "native": "Thyme",
+   "type": "herb",
+   "src": [
+    12,
+    0
+   ]
+  },
+  {
+   "id": "parsley",
+   "name": "Parsley",
+   "native": "Parsley",
+   "type": "herb",
+   "src": [
+    12,
+    3
+   ]
+  },
+  {
+   "id": "pecan",
+   "name": "Pecan",
+   "native": "Pecan",
+   "type": "nut",
+   "src": [
+    2,
+    4
+   ]
+  }
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Cajun_cuisine",
+  "https://en.wikipedia.org/wiki/Louisiana_Creole_cuisine",
+  "https://www.neworleans.com/blog/post/foods-that-are-worth-the-hype/",
+  "https://www.tastingtable.com/1629845/cajun-and-creole-dishes-need-to-try",
+  "https://www.frommers.com/destinations/new-orleans/in-depth/food--drink",
+  "https://www.lonelyplanet.com/articles/what-to-eat-in-louisiana",
+  "https://cookcleanrepeat.com/classic-louisiana-dishes",
+  "https://www.mashed.com/885557/iconic-cajun-foods-you-have-to-try-before-you-die",
+  "https://www.thetakeout.com/2228823/must-try-dishes-visit-louisiana/",
+  "https://www.nationalgeographic.com/travel/article/best-iconic-dishes-southern-states-louisiana-tennessee",
+  "https://www.2foodtrippers.com/american-food-favorites/",
+  "https://www.finedininglovers.com/index%2Ephp/explore/articles/top-iconic-american-foods-try",
+  "https://cookinglouisiana.com/Cooking/Seasonings.htm",
+  "https://www.museumofthenewsouth.org/southern-tables/yaka-mein",
+  "https://www.americastestkitchen.com/articles/5053-visiting-new-orleans-seek-out-yakamein-the-soul-food-chinese-noodle-soup-mash-up",
+  "https://en.wikipedia.org/wiki/Gumbo",
+  "https://en.wikipedia.org/wiki/Jambalaya",
+  "https://en.wikipedia.org/wiki/Muffuletta",
+  "https://en.wikipedia.org/wiki/Oysters_Rockefeller",
+  "https://en.wikipedia.org/wiki/Boudin",
+  "https://en.wikipedia.org/wiki/Yaka_mein"
+ ],
+ "matches": {},
+ "notes": [
+  "Scope: The territory is Louisiana only. Shrimp and grits stays with Southern & Soul; gumbo, jambalaya and po' boy are assigned here although national lists also name them as American.",
+  "Scope: left out as baked goods or drinks: king cake, Natchitoches meat pie, Sazerac, Hurricane, cafe brulot and cafe au lait. Bread pudding is in as an oven pudding. Cochon de lait (whole hog) is a pit feast and is not listed.",
+  "Uncertain: Tasting Table, Mashed and The Takeout belong to one publisher group, so no entry pairs them; Wikipedia counts at most once per entry. Turtle soup, sauce piquante and corn maque choux therefore rest on one non-Wikipedia page plus one Wikipedia page.",
+  "Uncertain: crawfish_boil is listed as a pot dish; it is a seasonal communal event, so it may deserve rare instead of common.",
+  "Candidate: Grillades and grits, crawfish pie, crawfish bisque, oysters Bienville, calas, pain perdu, trout meuniere, eggs Sardou, stuffed mirliton, chicken fricassee, yaka mein, head cheese and smothered turkey necks (Wikipedia or one other page only); fried alligator (Mashed, Cook Clean Repeat and Wikipedia mention it but not as a named staple dish); bread pudding with whiskey sauce (baked, left out); boudin balls are folded into boudin.",
+  "Scope: pantry leaves out the holy trinity vegetables (bell pepper, celery, onion), garlic and scallion as ordinary vegetables or near-universal aromatics, and leaves out rice, flour, okra, tomato and the proteins (crawfish, shrimp, oyster).",
+  "Uncertain: andouille and tasso are kept as cured meats used as seasoning (Cooking Louisiana calls them seasoning meats); crab boil seasoning is only on Wikipedia pages and is not listed.",
+  "Id: pecan, hot_sauce, cayenne, thyme, parsley and bay_leaf are shared ids with southern_soul and other regions. Gumbo z'herbes is a separate id from gumbo because sources name it as its own Good Friday dish.",
+  "Scope: yaka_mein added in the 2026-12-15 links review (fusion or descended dish)."
+ ]
+}

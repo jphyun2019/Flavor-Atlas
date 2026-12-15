@@ -1,0 +1,1311 @@
+{
+ "region": "west_central_asia",
+ "cuisine": "levantine",
+ "dishes": [
+  {
+   "id": "hummus",
+   "name": "Hummus",
+   "native": "حمص",
+   "roman": "ḥummuṣ",
+   "tier": "core",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "falafel",
+   "name": "Falafel",
+   "native": "فلافل",
+   "roman": "falāfil",
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "egyptian",
+     "dish": "taameya",
+     "note": "Taameya is made with fava beans.",
+     "src": []
+    }
+   ]
+  },
+  {
+   "id": "tabbouleh",
+   "name": "Tabbouleh",
+   "native": "تبولة",
+   "roman": "tabbūla",
+   "tier": "core",
+   "category": "salad",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "fattoush",
+   "name": "Fattoush",
+   "native": "فتوش",
+   "roman": "fattūsh",
+   "tier": "core",
+   "category": "salad",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "baba_ghanoush",
+   "name": "Baba ghanoush",
+   "native": "بابا غنوج",
+   "roman": "bābā ghannūj",
+   "tier": "core",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    6,
+    7
+   ]
+  },
+  {
+   "id": "moutabal",
+   "name": "Moutabal",
+   "native": "متبل",
+   "roman": "mutabbal",
+   "tier": "core",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    6,
+    8
+   ]
+  },
+  {
+   "id": "muhammara",
+   "name": "Muhammara",
+   "native": "محمرة",
+   "roman": "muḥammara",
+   "tier": "extended",
+   "category": "side",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    4,
+    5,
+    9
+   ]
+  },
+  {
+   "id": "labneh",
+   "name": "Labneh",
+   "native": "لبنة",
+   "roman": "labna",
+   "tier": "extended",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    5
+   ]
+  },
+  {
+   "id": "kibbeh",
+   "name": "Kibbeh",
+   "native": "كبة",
+   "roman": "kibba",
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "kibbeh_nayyeh",
+   "name": "Kibbeh nayyeh",
+   "native": "كبة نيئة",
+   "roman": "kibba nayya",
+   "tier": "extended",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "kibbeh_bil_sanieh",
+   "name": "Kibbeh bil sanieh",
+   "native": "كبة بالصينية",
+   "roman": "kibba bi-l-ṣīniyya",
+   "tier": "extended",
+   "category": "other",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    10
+   ]
+  },
+  {
+   "id": "warak_enab",
+   "name": "Warak enab",
+   "native": "ورق عنب",
+   "roman": "waraq ʿinab",
+   "tier": "core",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    4,
+    5
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "greek",
+     "dish": "dolmades_greek",
+     "note": "Stuffed vine leaves, versions of the dolma family.",
+     "src": []
+    },
+    {
+     "type": "version",
+     "cuisine": "turkish",
+     "dish": "yaprak_sarma",
+     "note": "Stuffed vine leaves, versions of the dolma family.",
+     "src": []
+    }
+   ]
+  },
+  {
+   "id": "kousa_mahshi",
+   "name": "Kousa mahshi",
+   "native": "كوسا محشي",
+   "roman": "kūsā maḥshī",
+   "tier": "core",
+   "category": "braise",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "batata_harra",
+   "name": "Batata harra",
+   "native": "بطاطا حرة",
+   "roman": "baṭāṭā ḥarra",
+   "tier": "extended",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    4
+   ]
+  },
+  {
+   "id": "sambousek",
+   "name": "Sambousek",
+   "native": "سمبوسك",
+   "roman": "sambūsak",
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    5,
+    6,
+    11
+   ]
+  },
+  {
+   "id": "fatteh",
+   "name": "Fatteh",
+   "native": "فتة",
+   "roman": "fatta",
+   "tier": "core",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    3,
+    4
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "egyptian",
+     "dish": "fattah",
+     "note": "Levantine fatteh layers toasted bread with chickpeas and yogurt; Egyptian fattah uses rice, broth and garlic-vinegar sauce.",
+     "src": []
+    }
+   ]
+  },
+  {
+   "id": "shish_taouk",
+   "name": "Shish taouk",
+   "native": "شيش طاووق",
+   "roman": "shīsh ṭāwūq",
+   "tier": "core",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    6
+   ]
+  },
+  {
+   "id": "kafta",
+   "name": "Kafta",
+   "native": "كفتة",
+   "roman": "kafta",
+   "tier": "core",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    5
+   ]
+  },
+  {
+   "id": "arayes",
+   "name": "Arayes",
+   "native": "عرايس",
+   "roman": "ʿarāyis",
+   "tier": "extended",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    4,
+    6
+   ]
+  },
+  {
+   "id": "mansaf",
+   "name": "Mansaf",
+   "native": "منسف",
+   "roman": "mansaf",
+   "tier": "core",
+   "category": "rice",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    7,
+    12,
+    11,
+    13
+   ]
+  },
+  {
+   "id": "maqluba",
+   "name": "Maqluba",
+   "native": "مقلوبة",
+   "roman": "maqlūba",
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    12,
+    11,
+    14
+   ]
+  },
+  {
+   "id": "musakhan",
+   "name": "Musakhan",
+   "native": "مسخن",
+   "roman": "musakhan",
+   "tier": "core",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    12,
+    13,
+    14,
+    15
+   ]
+  },
+  {
+   "id": "mujaddara",
+   "name": "Mujaddara",
+   "native": "مجدرة",
+   "roman": "mujaddara",
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "molokhia_levantine",
+   "name": "Mulukhiyah",
+   "native": "ملوخية",
+   "roman": "mulūkhiyya",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    11,
+    13
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "egyptian",
+     "dish": "molokhia",
+     "note": "Levantine mulukhiyah is cooked with whole or cut leaves, chicken and coriander-garlic, versus the finely chopped Egyptian soup.",
+     "src": []
+    }
+   ]
+  },
+  {
+   "id": "maftoul",
+   "name": "Maftoul",
+   "native": "مفتول",
+   "roman": "maftūl",
+   "tier": "extended",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    13,
+    14
+   ]
+  },
+  {
+   "id": "qidra",
+   "name": "Qidra",
+   "native": "قدرة",
+   "roman": "qidra",
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    13,
+    14
+   ]
+  },
+  {
+   "id": "sayadieh",
+   "name": "Sayadieh",
+   "native": "صيادية",
+   "roman": "ṣayyādiyya",
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    16
+   ]
+  },
+  {
+   "id": "shanklish",
+   "name": "Shanklish",
+   "native": "شنكليش",
+   "roman": "shanklīsh",
+   "tier": "extended",
+   "category": "side",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    5,
+    17
+   ]
+  },
+  {
+   "id": "makdous",
+   "name": "Makdous",
+   "native": "مكدوس",
+   "roman": "makdūs",
+   "tier": "extended",
+   "category": "side",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    4,
+    8
+   ]
+  },
+  {
+   "id": "toum",
+   "name": "Toum",
+   "native": "توم",
+   "roman": "tūm",
+   "tier": "extended",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "shakshuka_levantine",
+   "name": "Shakshuka",
+   "native": "شكشوكة",
+   "roman": "shakshūka",
+   "tier": "extended",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    9,
+    18,
+    19,
+    20
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "moroccan",
+     "dish": null,
+     "note": "Maghrebi egg-and-tomato dish brought to Israel by North African Jewish migrants in the 1950s; not previously part of Levantine cooking.",
+     "src": [
+      37
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sabich",
+   "name": "Sabich",
+   "native": "סביח",
+   "roman": "sabikh",
+   "tier": "extended",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    18,
+    19,
+    21,
+    20
+   ]
+  },
+  {
+   "id": "israeli_salad",
+   "name": "Israeli salad",
+   "native": "סלט ישראלי",
+   "roman": "salat yisraeli",
+   "tier": "core",
+   "category": "salad",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    19,
+    21,
+    20
+   ]
+  },
+  {
+   "id": "malawach",
+   "name": "Malawach",
+   "native": "מלאווח",
+   "roman": "malawakh",
+   "tier": "extended",
+   "category": "bread",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    20,
+    22
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "arabian",
+     "dish": null,
+     "note": "Yemenite Jewish laminated pan bread (same dough as jachnun) brought to Israel by Yemenite Jews.",
+     "src": [
+      38
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shish_barak",
+   "name": "Shish barak",
+   "native": "شيش برك",
+   "roman": "shīsh barak",
+   "tier": "extended",
+   "category": "dumpling",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    13,
+    23
+   ]
+  },
+  {
+   "id": "kebab_karaz",
+   "name": "Kebab karaz",
+   "native": "كباب كرز",
+   "roman": "kabāb karaz",
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    24,
+    25
+   ]
+  },
+  {
+   "id": "sheikh_al_mahshi",
+   "name": "Sheikh al mahshi",
+   "native": "شيخ المحشي",
+   "roman": "shaykh al-maḥshī",
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    23
+   ]
+  },
+  {
+   "id": "shakriyeh",
+   "name": "Shakriyeh",
+   "native": "شاكرية",
+   "roman": "shākiriyya",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    8,
+    26
+   ]
+  },
+  {
+   "id": "fasolia",
+   "name": "Fasolia",
+   "native": "فاصوليا",
+   "roman": "fāṣūliyā",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    8
+   ]
+  },
+  {
+   "id": "harak_osbao",
+   "name": "Harak osbao",
+   "native": "هرق إصبعه",
+   "roman": "ḥarraq iṣbaʿū",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    23,
+    27
+   ]
+  },
+  {
+   "id": "halawet_el_jibn",
+   "name": "Halawet el jibn",
+   "native": "حلاوة الجبن",
+   "roman": "ḥalāwat al-jibn",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    5,
+    27
+   ]
+  },
+  {
+   "id": "meghli",
+   "name": "Meghli",
+   "native": "مغلي",
+   "roman": "mughlī",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    24
+   ]
+  },
+  {
+   "id": "atayef",
+   "name": "Atayef",
+   "native": "قطايف",
+   "roman": "qaṭāʾif",
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    3,
+    4,
+    13
+   ],
+   "shared": true
+  },
+  {
+   "id": "salep",
+   "name": "Sahlab",
+   "native": "سحلب",
+   "roman": "saḥlab",
+   "tier": "extended",
+   "category": "drink",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    20,
+    16
+   ],
+   "shared": true
+  },
+  {
+   "id": "masgouf",
+   "name": "Masgouf",
+   "native": "مسكوف",
+   "roman": "masgūf",
+   "tier": "core",
+   "category": "grill",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    28,
+    29,
+    30,
+    31
+   ]
+  },
+  {
+   "id": "dolma_iraqi",
+   "name": "Iraqi dolma",
+   "native": "دولمة",
+   "roman": "dūlma",
+   "tier": "core",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    6,
+    29,
+    30
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "central_asian",
+     "dish": "dolma_central_asian",
+     "note": "Georgian tolma, Persian dolmeh and Iraqi dolma differ in filling and sauce; Turkish is the home.",
+     "src": []
+    },
+    {
+     "type": "version",
+     "cuisine": "georgian",
+     "dish": "dolma_georgian",
+     "note": "Georgian tolma, Persian dolmeh and Iraqi dolma differ in filling and sauce; Turkish is the home.",
+     "src": []
+    },
+    {
+     "type": "version",
+     "cuisine": "persian",
+     "dish": "dolma_persian",
+     "note": "Georgian tolma, Persian dolmeh and Iraqi dolma differ in filling and sauce; Turkish is the home.",
+     "src": []
+    },
+    {
+     "type": "version",
+     "cuisine": "turkish",
+     "dish": "dolma",
+     "note": "Georgian tolma, Persian dolmeh and Iraqi dolma differ in filling and sauce; Turkish is the home.",
+     "src": []
+    }
+   ]
+  },
+  {
+   "id": "kubba",
+   "name": "Kubba",
+   "native": "كبة موصلية",
+   "roman": "kubba mawṣiliyya",
+   "tier": "core",
+   "category": "fried",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    6,
+    29,
+    30,
+    32
+   ]
+  },
+  {
+   "id": "margat_bamia",
+   "name": "Margat bamia",
+   "native": "مرقة بامية",
+   "roman": "marqat bāmya",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    29,
+    31
+   ]
+  },
+  {
+   "id": "qeimeh",
+   "name": "Qeimeh",
+   "native": "قيمة",
+   "roman": "qayma",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    29,
+    30
+   ]
+  },
+  {
+   "id": "bagila_bil_dihin",
+   "name": "Bagila bil dihin",
+   "native": "باقلاء بالدهن",
+   "roman": "bāqilāʾ bi-l-dihn",
+   "tier": "extended",
+   "category": "rice",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    29,
+    30,
+    31
+   ]
+  },
+  {
+   "id": "makhlama",
+   "name": "Makhlama",
+   "native": "مخلمة",
+   "roman": "makhlama",
+   "tier": "extended",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    29,
+    30,
+    31
+   ]
+  },
+  {
+   "id": "tashreeb",
+   "name": "Tashreeb",
+   "native": "تشريب",
+   "roman": "tashrīb",
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    30,
+    31
+   ]
+  },
+  {
+   "id": "tepsi_baytinjan",
+   "name": "Tepsi baytinjan",
+   "native": "تبسي باذنجان",
+   "roman": "tabsī bādhinjān",
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    30,
+    33
+   ]
+  },
+  {
+   "id": "schnitzel_israeli",
+   "name": "Israeli schnitzel",
+   "native": "שניצל",
+   "roman": "shnitsel",
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    34,
+    35,
+    36
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "german_austrian",
+     "dish": "wiener_schnitzel",
+     "note": "Breaded chicken or turkey cutlet adapted from Wiener schnitzel by Central European immigrants.",
+     "src": [
+      35,
+      36
+     ]
+    }
+   ]
+  }
+ ],
+ "pantry": [
+  {
+   "id": "tahini",
+   "name": "Tahini",
+   "native": "طحينة",
+   "type": "paste",
+   "src": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "pomegranate_molasses",
+   "name": "Pomegranate molasses",
+   "native": "دبس الرمان",
+   "type": "sauce",
+   "src": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "za_atar",
+   "name": "Za'atar",
+   "native": "زعتر",
+   "type": "spice",
+   "src": [
+    0,
+    1,
+    2,
+    4
+   ]
+  },
+  {
+   "id": "sumac",
+   "name": "Sumac",
+   "native": "سماق",
+   "type": "spice",
+   "src": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "baharat",
+   "name": "Baharat (seven spice)",
+   "native": "بهارات",
+   "type": "spice",
+   "src": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "allspice",
+   "name": "Allspice",
+   "native": "بهار حلو",
+   "type": "spice",
+   "src": [
+    6,
+    13,
+    24
+   ]
+  },
+  {
+   "id": "cinnamon",
+   "name": "Cinnamon",
+   "native": "قرفة",
+   "type": "spice",
+   "src": [
+    1,
+    2,
+    4,
+    6
+   ]
+  },
+  {
+   "id": "cumin",
+   "name": "Cumin",
+   "native": "كمون",
+   "type": "spice",
+   "src": [
+    1,
+    2,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "coriander_seed",
+   "name": "Coriander seed",
+   "native": "كزبرة",
+   "type": "spice",
+   "src": [
+    1,
+    2,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "aleppo_pepper",
+   "name": "Aleppo pepper",
+   "native": "فلفل حلبي",
+   "type": "spice",
+   "src": [
+    1,
+    9,
+    17,
+    23
+   ]
+  },
+  {
+   "id": "caraway",
+   "name": "Caraway",
+   "native": "كراوية",
+   "type": "spice",
+   "src": [
+    2,
+    17,
+    24
+   ]
+  },
+  {
+   "id": "mastic",
+   "name": "Mastic",
+   "native": "مستكة",
+   "type": "spice",
+   "src": [
+    4,
+    13
+   ]
+  },
+  {
+   "id": "mint",
+   "name": "Mint",
+   "native": "نعناع",
+   "type": "herb",
+   "src": [
+    0,
+    1,
+    2,
+    4
+   ]
+  },
+  {
+   "id": "parsley",
+   "name": "Parsley",
+   "native": "بقدونس",
+   "type": "herb",
+   "src": [
+    0,
+    2,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "lemon",
+   "name": "Lemon",
+   "native": "ليمون",
+   "type": "citrus",
+   "src": [
+    0,
+    1,
+    2,
+    4
+   ]
+  },
+  {
+   "id": "olive_oil",
+   "name": "Olive oil",
+   "native": "زيت زيتون",
+   "type": "fat",
+   "src": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "ghee",
+   "name": "Ghee (samneh)",
+   "native": "سمنة",
+   "type": "fat",
+   "src": [
+    7,
+    12,
+    29,
+    30
+   ]
+  },
+  {
+   "id": "yogurt",
+   "name": "Yogurt",
+   "native": "لبن",
+   "type": "dairy",
+   "src": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "labneh",
+   "name": "Labneh",
+   "native": "لبنة",
+   "type": "dairy",
+   "src": [
+    0,
+    1,
+    2,
+    5
+   ]
+  },
+  {
+   "id": "jameed",
+   "name": "Jameed",
+   "native": "جميد",
+   "type": "dairy",
+   "src": [
+    12,
+    11,
+    15,
+    27
+   ]
+  },
+  {
+   "id": "kishk",
+   "name": "Kishk",
+   "native": "كشك",
+   "type": "dairy",
+   "src": [
+    4,
+    17,
+    27
+   ]
+  },
+  {
+   "id": "akkawi_cheese",
+   "name": "Akkawi cheese",
+   "native": "جبنة عكاوي",
+   "type": "cheese",
+   "src": [
+    2,
+    5,
+    6,
+    11
+   ]
+  },
+  {
+   "id": "pine_nut",
+   "name": "Pine nuts",
+   "native": "صنوبر",
+   "type": "nut",
+   "src": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "walnut",
+   "name": "Walnuts",
+   "native": "جوز",
+   "type": "nut",
+   "src": [
+    1,
+    2,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "sesame_seed",
+   "name": "Sesame seeds",
+   "native": "سمسم",
+   "type": "nut",
+   "src": [
+    0,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "rosewater",
+   "name": "Rose water",
+   "native": "ماء الورد",
+   "type": "other",
+   "src": [
+    0,
+    2,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "orange_blossom_water",
+   "name": "Orange blossom water",
+   "native": "ماء الزهر",
+   "type": "other",
+   "src": [
+    0,
+    2,
+    3,
+    6
+   ]
+  }
+ ],
+ "sources": [
+  "https://thematbakh.com/best-traditional-lebanese-food-dishes/",
+  "https://tastingtable.com/1590383/lebanese-mezze-dishes-try-once/",
+  "https://www.fifteen.net/dishes/lebanese",
+  "https://www.sbs.com.au/food/article/the-lowdown-lebanese-cuisine/53v8i01bk",
+  "https://travelfoodatlas.com/?p=64338",
+  "https://cookingchew.com/lebanese-foods.html",
+  "https://www.willflyforfood.net/food-in-lebanon",
+  "https://gulfnews.com/food/mansaf-hummus-and-more-11-middle-east-dishes-we-love-to-eat-1.69301954",
+  "https://theodehlicious.com/cuisines/levantine-recipes/",
+  "https://www.thetakeout.com/2100186/middle-eastern-foods-have-to-try-once/",
+  "https://worldtravelguide.net/guides/middle-east/syrian-arab-republic/food-and-drink",
+  "https://www.afar.com/magazine/best-food-and-drink-in-jordan",
+  "https://edutravel.visitjordan.com/en/page/79/Food-and-Drinks",
+  "https://fifteen.net/dishes/palestinian",
+  "https://www.outlooktraveller.com/explore/story/69152/8-palestinian-food-items-you-need-to-know-about",
+  "https://www.arabamerica.com/the-culinary-diversity-of-the-levant-comparing-traditional-dishes-across-jordan-lebanon-syria-and-palestine",
+  "https://en.wikipedia.org/wiki/Lebanese_cuisine",
+  "https://www.sbs.com.au/food/article/key-ingredients-syrian/xqprez9l3",
+  "https://aish.com/10-must-try-foods-in-israel/",
+  "https://www.royalcaribbean.com/guides/israeli-food-top-10-must-trys",
+  "https://lacademie.com/israeli-foods",
+  "https://www.chefspencil.com/most-popular-israeli-foods/",
+  "https://en.wikipedia.org/wiki/Israeli_cuisine",
+  "https://www.chefspencil.com/top-20-most-popular-syrian-foods/",
+  "https://thematbakh.com/?p=23251",
+  "https://en.wikipedia.org/wiki/Syrian_cuisine",
+  "https://en.wikipedia.org/wiki/Palestinian_cuisine",
+  "https://www.fifteen.net/dishes/syrian",
+  "https://www.middleeasteye.net/features/mad-masgouf-once-theyve-tried-it-they-cant-live-without-it",
+  "https://www.chefspencil.com/most-popular-iraqi-foods/",
+  "https://travelfoodatlas.com/iraqi-food",
+  "https://www.lacademie.com/iraqi-foods/",
+  "https://www.sbs.com.au/food/article/about-iraqi-food/x5wlj9a2k",
+  "https://en.wikipedia.org/wiki/Iraqi_cuisine",
+  "https://en.wikipedia.org/wiki/Schnitzel",
+  "https://www.myjewishlearning.com/the-nosher/how-schnitzel-became-an-israeli-staple/",
+  "https://jta.org/?p=1695550",
+  "https://en.wikipedia.org/wiki/Shakshouka",
+  "https://en.wikipedia.org/wiki/Malawach"
+ ],
+ "matches": {},
+ "notes": [
+  "Scope: the list covers Lebanon, Syria, Jordan and Palestine, plus a block of Iraqi dishes and a few Israeli ones, since Iraq and Israel are in the map territory. Israeli dishes (sabich, Israeli salad, malawach, shakshuka) rest on travel and wiki sources only.",
+  "Scope: shawarma is left out because it needs a vertical spit. Also left out as baked or oven bread and pastry: manakish, sfiha, fatayer, lahm bi ajeen, ka'ak, maamoul, knafeh (baked), jachnun and kleicha. Arak is left out as a drink.",
+  "Scope: kibbeh bil sanieh is an oven casserole, not a baked good, and is kept. Whole lamb quzi and pacha (head and trotters) were left out as showpiece or offal-heavy dishes.",
+  "Id: kubba is the Iraqi form of kibbeh (Mosul kubba); it is a separate entry because Iraqi kubba is rice-shell based and a different dish in cooking terms. A reviewer may merge it into kibbeh.",
+  "Id: warak_enab (stuffed vine leaves, also called yabrak or yalanji for the meatless version) is separate from Turkish dolma. dolma_iraqi is the Iraqi stuffed vegetable dish with its own spelling.",
+  "Id: molokhia_levantine, ful_medames_levantine, shakshuka_levantine, and atayef_levantine are suffixed because the Egyptian or Maghrebi version owns the bare id (molokhia, ful_medames, atayef). fatteh is a different dish from Egyptian fattah and keeps its own id.",
+  "Id: salep (sahlab) is a thick hot milk and orchid-root drink or pudding, allowed as a thick drink, and is shared with Turkish.",
+  "Uncertain: shakshuka is of Maghrebi origin; it is listed because Israeli and Palestinian sources treat it as a staple. The bare id was left free for a Maghrebi cuisine.",
+  "Uncertain: sayadieh, harak osbao, kebab karaz and sheikh al mahshi have only two publishers, one of them Wikipedia or a recipe-collection page.",
+  "Uncertain: the native Arabic and Hebrew spellings and the romanizations were written from general knowledge, not verified on each source page.",
+  "Uncertain: musakhan is served on taboon bread, which is baked; it is kept because the dish is a roast chicken and onion dish, with the bread as the base.",
+  "Candidate: kibbeh labanieh (one publisher), yalanji, kishk soup, ashta, znoud el sit, hindbeh, samke harra, rishta, farrouj meshwi, halloumi, galayet bandora, sumagiyyeh and hummus bil lahme appeared on only one publisher or only in passing.",
+  "Candidate: lentil soup (shorbat adas) had no solid second publisher. Bamia (okra stew) is cooked here too but lives under Egyptian.",
+  "Scope: schnitzel_israeli added in the 2026-12-15 links review (fusion or descended dish)."
+ ]
+}

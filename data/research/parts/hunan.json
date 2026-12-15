@@ -1,0 +1,313 @@
+{
+ "region": "east_asia",
+ "cuisine": "hunan",
+ "dishes": [
+  {
+   "id": "duojiao_yutou",
+   "name": "Steamed fish head with chopped chilies",
+   "native": "剁椒鱼头",
+   "roman": "duòjiāo yútóu",
+   "tier": "core",
+   "category": "braise",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "maos_braised_pork",
+   "name": "Mao's braised pork",
+   "native": "毛氏红烧肉",
+   "roman": "Máoshì hóngshāo ròu",
+   "tier": "core",
+   "category": "braise",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "xiaochao_rou",
+   "name": "Hunan stir-fried pork with chili",
+   "native": "农家小炒肉",
+   "roman": "nóngjiā xiǎochǎo ròu",
+   "tier": "core",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "kouwei_xia",
+   "name": "Kouwei xia (spicy crawfish)",
+   "native": "口味虾",
+   "roman": "kǒuwèi xiā",
+   "tier": "core",
+   "category": "braise",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    5
+   ]
+  },
+  {
+   "id": "lawei_hezheng",
+   "name": "Steamed smoked meats",
+   "native": "腊味合蒸",
+   "roman": "làwèi hézhēng",
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "dongan_chicken",
+   "name": "Dong'an chicken",
+   "native": "东安子鸡",
+   "roman": "Dōng'ān zǐjī",
+   "tier": "core",
+   "category": "braise",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "changsha_mifen",
+   "name": "Changsha rice noodles",
+   "native": "长沙米粉",
+   "roman": "Chángshā mǐfěn",
+   "tier": "core",
+   "category": "noodle",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "changsha_choudoufu",
+   "name": "Changsha stinky tofu",
+   "native": "长沙臭豆腐",
+   "roman": "Chángshā chòudòufu",
+   "tier": "extended",
+   "category": "street",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    4
+   ]
+  },
+  {
+   "id": "xiangxi_larou",
+   "name": "Hunan smoked pork stir-fry",
+   "native": "腊肉",
+   "roman": "làròu",
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "xue_ya",
+   "name": "Xue ya (duck in duck blood)",
+   "native": "血鸭",
+   "roman": "xuèyā",
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    2
+   ]
+  }
+ ],
+ "pantry": [
+  {
+   "id": "fresh_chili",
+   "name": "Fresh chilies",
+   "native": "鲜辣椒",
+   "type": "spice",
+   "src": [
+    0,
+    2,
+    5
+   ]
+  },
+  {
+   "id": "pickled_chili",
+   "name": "Chopped pickled chilies (duo la jiao)",
+   "native": "剁辣椒",
+   "type": "pickle",
+   "src": [
+    2,
+    3,
+    5
+   ]
+  },
+  {
+   "id": "dried_chili",
+   "name": "Dried red chilies",
+   "native": "干辣椒",
+   "type": "spice",
+   "src": [
+    2,
+    3,
+    5
+   ]
+  },
+  {
+   "id": "douchi",
+   "name": "Fermented black beans",
+   "native": "豆豉",
+   "type": "paste",
+   "src": [
+    0,
+    3,
+    5
+   ]
+  },
+  {
+   "id": "larou",
+   "name": "Hunan smoked cured pork",
+   "native": "腊肉",
+   "type": "cured_meat",
+   "src": [
+    0,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "pickled_vegetables",
+   "name": "Pickled vegetables",
+   "native": "酸菜",
+   "type": "pickle",
+   "src": [
+    0,
+    2,
+    5
+   ]
+  },
+  {
+   "id": "soy_sauce",
+   "name": "Soy sauce",
+   "native": "酱油",
+   "type": "sauce",
+   "src": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "shaoxing",
+   "name": "Rice wine",
+   "native": "料酒",
+   "type": "sauce",
+   "src": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "rice_vinegar",
+   "name": "Rice vinegar",
+   "native": "米醋",
+   "type": "sauce",
+   "src": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "ginger",
+   "name": "Ginger",
+   "native": "姜",
+   "type": "aromatic",
+   "src": [
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "star_anise",
+   "name": "Star anise",
+   "native": "八角",
+   "type": "spice",
+   "src": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "chili_flakes",
+   "name": "Dried chili flakes",
+   "native": "干辣椒粉",
+   "type": "spice",
+   "src": [
+    3,
+    5
+   ]
+  }
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Hunan_cuisine",
+  "https://www.travelchinaguide.com/hunan-food.htm",
+  "https://amp.scmp.com/lifestyle/food-drink/article/2183312/chinese-regional-cuisine-hunan-food-and-where-find-spicy-and",
+  "https://www.yahoo.com/lifestyle/song-spice-fire-real-deal-120000948.html",
+  "https://laist.com/news/food/hunan-food-is-hotter-than-sichuan-food",
+  "https://www.chinatravel.com/chinese-food/hunan-cuisine",
+  "https://thewoksoflife.com/general-tsos-chicken/",
+  "https://omnivorescookbook.com/general-tsos-chicken/"
+ ],
+ "matches": {},
+ "notes": [
+  "Uncertain: Pantry id shaoxing is reused for generic Hunan cooking rice wine (liaojiu); sources say rice wine or cooking wine, not Shaoxing specifically.",
+  "Uncertain: Xiangxi_larou is a general smoked-pork stir-fry (la rou with smoked tofu or leeks), not the Xiangxi regional product specifically.",
+  "Id: larou and fresh_chili reuse or create shared ids; fresh_chili already exists in other parts. Mao's braised pork has its own id (maos_braised_pork) because it differs from generic hong shao rou.",
+  "Candidate: Jiangbanya (one source), dry-wok chicken (one), home-style tofu (one), Changde beef rice noodles (one), bamboo-steamed ribs (one), sweet and sour ribs (one), smacked cucumber (one), duojiao fried cabbage (one), Gold fish playing lotus (one), frog dishes (one), Changsha shumai (one), General Tso's chicken (one; Hunan origin disputed), fermented tofu and rock sugar and oyster sauce (one source each).",
+  "Scope: Hunan territory also covers Jiangxi and Hubei; none of their dishes were researched.",
+  "Uncertain: General Tso's chicken is credited to a Hunanese chef (Peng Chang-kuei, in Taiwan) and is far more an American Chinese staple; it is listed with abroad true. The id carries the _hunan suffix because american.json already has general_tsos_chicken.",
+  "Id: general_tsos_chicken_hunan; chili_flakes is a shared id.",
+  "Candidate: sweet and sour spare ribs 糖醋排骨 (Dunlop via Yahoo only), steamed bacon with smoked tofu and la ba dou (Dunlop only), jiangbanya 酱板鸭 (travelchinaguide only), smacked cucumber (Dunlop only), duo jiao stir-fried cabbage (Dunlop only), Hunan beef and Hunan chicken (takeout style, Woks of Life and Omnivore's Cookbook, native name unclear), sanxiaguo 三下锅 (one), Tujia smoked pork with dried beans (one), Changsha tangyuan (one), fermented tofu (Dunlop only)."
+ ]
+}

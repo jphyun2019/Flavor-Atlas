@@ -1,0 +1,1162 @@
+{
+ "region": "europe",
+ "cuisine": "balkan",
+ "dishes": [
+  {
+   "id": "cevapi",
+   "name": "Ćevapi",
+   "native": "Ćevapi",
+   "roman": null,
+   "tier": "core",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "turkish",
+     "dish": null,
+     "note": "The word ćevap comes from Ottoman Turkish kebap; first mentioned in former Yugoslavia from the 1850s.",
+     "src": [
+      20
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pljeskavica",
+   "name": "Pljeskavica",
+   "native": "Pljeskavica",
+   "roman": null,
+   "tier": "core",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "sarma",
+   "name": "Sarma",
+   "native": "Sarma / Sarmale",
+   "roman": null,
+   "tier": "core",
+   "category": "braise",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    6
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "turkish",
+     "dish": "yaprak_sarma",
+     "note": "Sarma is the Ottoman dish of rolled leaves; the Balkan form uses sour cabbage.",
+     "src": [
+      19
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ajvar",
+   "name": "Ajvar",
+   "native": "Ajvar",
+   "roman": null,
+   "tier": "core",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "shopska_salad",
+   "name": "Shopska salad",
+   "native": "Шопска салата",
+   "roman": "shopska salata",
+   "tier": "core",
+   "category": "salad",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    6
+   ]
+  },
+  {
+   "id": "musaka_balkan",
+   "name": "Balkan moussaka (musaka)",
+   "native": "Musaka",
+   "roman": null,
+   "tier": "core",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    6,
+    7
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "greek",
+     "dish": "moussaka",
+     "note": "Balkan musaka is built on potatoes with minced meat and a yogurt-egg top; Greek moussaka uses aubergine and béchamel.",
+     "src": [
+      24
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tarator",
+   "name": "Tarator",
+   "native": "Таратор",
+   "roman": "tarator",
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    6
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "greek",
+     "dish": "tzatziki",
+     "note": "Cold cucumber and yogurt soup, same family as tzatziki and cacık.",
+     "src": [
+      25
+     ]
+    },
+    {
+     "type": "version",
+     "cuisine": "turkish",
+     "dish": null,
+     "note": "Cold cucumber and yogurt soup, same family as tzatziki and cacık.",
+     "src": [
+      25
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mici",
+   "name": "Mici (mititei)",
+   "native": "Mici",
+   "roman": null,
+   "tier": "core",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    6
+   ]
+  },
+  {
+   "id": "mamaliga",
+   "name": "Mămăligă",
+   "native": "Mămăligă",
+   "roman": null,
+   "tier": "core",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    6
+   ]
+  },
+  {
+   "id": "ciorba",
+   "name": "Ciorbă",
+   "native": "Ciorbă",
+   "roman": null,
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    6
+   ]
+  },
+  {
+   "id": "tavce_gravce",
+   "name": "Tavče gravče",
+   "native": "Тавче гравче",
+   "roman": "tavche gravche",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    9,
+    17
+   ]
+  },
+  {
+   "id": "pasulj",
+   "name": "Pasulj (bean stew)",
+   "native": "Pasulj",
+   "roman": null,
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    10
+   ]
+  },
+  {
+   "id": "kebapche",
+   "name": "Kebapche",
+   "native": "Кебапче",
+   "roman": "kebapche",
+   "tier": "core",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    6
+   ]
+  },
+  {
+   "id": "bob_chorba",
+   "name": "Bob chorba",
+   "native": "Боб чорба",
+   "roman": "bob chorba",
+   "tier": "core",
+   "category": "soup",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    6
+   ]
+  },
+  {
+   "id": "punjene_paprike",
+   "name": "Stuffed peppers (punjene paprike)",
+   "native": "Punjene paprike",
+   "roman": null,
+   "tier": "core",
+   "category": "braise",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    7
+   ]
+  },
+  {
+   "id": "djuvec",
+   "name": "Đuveč (gyuvech)",
+   "native": "Đuveč",
+   "roman": null,
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    2,
+    6,
+    8
+   ]
+  },
+  {
+   "id": "tave_kosi",
+   "name": "Tavë kosi",
+   "native": "Tavë kosi",
+   "roman": null,
+   "tier": "core",
+   "category": "other",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    15,
+    16
+   ]
+  },
+  {
+   "id": "black_risotto",
+   "name": "Black risotto (crni rižot)",
+   "native": "Crni rižot",
+   "roman": null,
+   "tier": "core",
+   "category": "rice",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    10,
+    12
+   ]
+  },
+  {
+   "id": "lyutenitsa",
+   "name": "Lyutenitsa",
+   "native": "Лютеница",
+   "roman": "lyutenitsa",
+   "tier": "core",
+   "category": "side",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "kavarma",
+   "name": "Kavarma",
+   "native": "Кавърма",
+   "roman": "kavarma",
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    6
+   ]
+  },
+  {
+   "id": "prebranac",
+   "name": "Prebranac",
+   "native": "Prebranac",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    6
+   ]
+  },
+  {
+   "id": "strukli",
+   "name": "Štrukli (štruklji)",
+   "native": "Štrukli",
+   "roman": null,
+   "tier": "extended",
+   "category": "dumpling",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    10,
+    12
+   ]
+  },
+  {
+   "id": "cufte",
+   "name": "Ćufte (qofte, kyufte)",
+   "native": "Ćufte / Qofte",
+   "roman": null,
+   "tier": "core",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    6
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "turkish",
+     "dish": "kofte",
+     "note": "Name comes from Turkish köfte; Bosnian and Serbian meatballs.",
+     "src": [
+      21
+     ]
+    }
+   ]
+  },
+  {
+   "id": "karadjordjeva_snicla",
+   "name": "Karađorđeva šnicla",
+   "native": "Karađorđeva šnicla",
+   "roman": null,
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    9
+   ],
+   "links": [
+    {
+     "type": "descends",
+     "cuisine": "russian",
+     "dish": "chicken_kiev",
+     "note": "Created in Belgrade in 1956 or 1957 by chef Mića Stojanović as an improvisation of chicken Kiev, using veal.",
+     "src": [
+      22
+     ]
+    }
+   ]
+  },
+  {
+   "id": "salata_de_boeuf",
+   "name": "Salată de boeuf",
+   "native": "Salată de boeuf",
+   "roman": null,
+   "tier": "extended",
+   "category": "salad",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    6
+   ],
+   "links": [
+    {
+     "type": "version",
+     "cuisine": "russian",
+     "dish": "olivier_salad",
+     "note": "Romanian version of Olivier salad; the page says it closely resembles it.",
+     "src": [
+      23
+     ]
+    }
+   ]
+  },
+  {
+   "id": "brodet",
+   "name": "Brodet",
+   "native": "Brodet",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "gulas_balkan",
+   "name": "Balkan gulaš",
+   "native": "Gulaš",
+   "roman": null,
+   "tier": "core",
+   "category": "stew",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "shkembe_chorba",
+   "name": "Shkembe chorba",
+   "native": "Шкембе чорба",
+   "roman": "shkembe chorba",
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    6
+   ],
+   "aliases": [
+    "Ciorbă de burtă",
+    "Tripe soup"
+   ]
+  },
+  {
+   "id": "snezhanka",
+   "name": "Snezhanka salad",
+   "native": "Снежанка",
+   "roman": "snezhanka",
+   "tier": "extended",
+   "category": "salad",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    6
+   ]
+  },
+  {
+   "id": "mish_mash",
+   "name": "Mish-mash",
+   "native": "Миш-маш",
+   "roman": "mish-mash",
+   "tier": "extended",
+   "category": "other",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "patatnik",
+   "name": "Patatnik",
+   "native": "Пататник",
+   "roman": "patatnik",
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    6
+   ]
+  },
+  {
+   "id": "razhnjici",
+   "name": "Ražnjići",
+   "native": "Ražnjići",
+   "roman": null,
+   "tier": "extended",
+   "category": "grill",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    14
+   ]
+  },
+  {
+   "id": "podvarak",
+   "name": "Podvarak",
+   "native": "Podvarak",
+   "roman": null,
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    9
+   ]
+  },
+  {
+   "id": "klepe",
+   "name": "Klepe",
+   "native": "Klepe",
+   "roman": null,
+   "tier": "extended",
+   "category": "dumpling",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    1,
+    4
+   ]
+  },
+  {
+   "id": "zganci",
+   "name": "Ajdovi žganci",
+   "native": "Ajdovi žganci",
+   "roman": null,
+   "tier": "extended",
+   "category": "side",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    17,
+    18
+   ]
+  },
+  {
+   "id": "jota",
+   "name": "Jota",
+   "native": "Jota",
+   "roman": null,
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    17,
+    18
+   ]
+  },
+  {
+   "id": "obara",
+   "name": "Obara",
+   "native": "Obara",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    17,
+    18
+   ]
+  },
+  {
+   "id": "zlikrofi",
+   "name": "Idrijski žlikrofi",
+   "native": "Idrijski žlikrofi",
+   "roman": null,
+   "tier": "extended",
+   "category": "dumpling",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    0,
+    17,
+    18
+   ]
+  },
+  {
+   "id": "pasticada",
+   "name": "Pašticada",
+   "native": "Pašticada",
+   "roman": null,
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    1,
+    12,
+    13
+   ]
+  },
+  {
+   "id": "fis_paprikas",
+   "name": "Fiš paprikaš",
+   "native": "Fiš paprikaš",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    3,
+    10
+   ]
+  },
+  {
+   "id": "zagrebacki_odrezak",
+   "name": "Zagrebački odrezak",
+   "native": "Zagrebački odrezak",
+   "roman": null,
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    14
+   ]
+  },
+  {
+   "id": "cobanac",
+   "name": "Čobanac",
+   "native": "Čobanac",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    1,
+    13
+   ]
+  },
+  {
+   "id": "buzara",
+   "name": "Buzara",
+   "native": "Buzara",
+   "roman": null,
+   "tier": "extended",
+   "category": "braise",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    5,
+    12
+   ]
+  },
+  {
+   "id": "octopus_salad",
+   "name": "Octopus salad (salata od hobotnice)",
+   "native": "Salata od hobotnice",
+   "roman": null,
+   "tier": "extended",
+   "category": "salad",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    5,
+    14
+   ]
+  },
+  {
+   "id": "ferges",
+   "name": "Fërgesë",
+   "native": "Fërgesë",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "legendary",
+   "abroad": false,
+   "src": [
+    14,
+    15,
+    16
+   ]
+  },
+  {
+   "id": "ciorba_de_perisoare",
+   "name": "Ciorbă de perișoare",
+   "native": "Ciorbă de perișoare",
+   "roman": null,
+   "tier": "extended",
+   "category": "soup",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "tochitura",
+   "name": "Tochitură",
+   "native": "Tochitură",
+   "roman": null,
+   "tier": "extended",
+   "category": "stew",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    7
+   ]
+  },
+  {
+   "id": "zacusca",
+   "name": "Zacuscă",
+   "native": "Zacuscă",
+   "roman": null,
+   "tier": "extended",
+   "category": "side",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "salata_de_vinete",
+   "name": "Salată de vinete",
+   "native": "Salată de vinete",
+   "roman": null,
+   "tier": "extended",
+   "category": "salad",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    6
+   ]
+  },
+  {
+   "id": "papanasi",
+   "name": "Papanași",
+   "native": "Papanași",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    6
+   ]
+  },
+  {
+   "id": "mekitsi",
+   "name": "Mekitsi",
+   "native": "Мекици",
+   "roman": "mekitsi",
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    2,
+    6
+   ]
+  },
+  {
+   "id": "fritule",
+   "name": "Fritule",
+   "native": "Fritule",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    10
+   ]
+  },
+  {
+   "id": "palacinke",
+   "name": "Palačinke",
+   "native": "Palačinke",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "common",
+   "abroad": false,
+   "src": [
+    1,
+    11,
+    14
+   ]
+  },
+  {
+   "id": "tufahija",
+   "name": "Tufahija",
+   "native": "Tufahija",
+   "roman": null,
+   "tier": "extended",
+   "category": "dessert",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": "ustipci",
+   "name": "Uštipci",
+   "native": "Uštipci",
+   "roman": null,
+   "tier": "extended",
+   "category": "fried",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    9
+   ]
+  },
+  {
+   "id": "pindjur",
+   "name": "Pindjur",
+   "native": "Пинџур",
+   "roman": "pindzhur",
+   "tier": "extended",
+   "category": "side",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    0,
+    2,
+    9
+   ]
+  },
+  {
+   "id": "boza",
+   "name": "Boza",
+   "native": "Боза",
+   "roman": "boza",
+   "tier": "extended",
+   "category": "drink",
+   "rarity": "rare",
+   "abroad": false,
+   "src": [
+    1,
+    6,
+    8
+   ]
+  }
+ ],
+ "pantry": [
+  {
+   "id": "paprika",
+   "name": "Paprika",
+   "native": "Paprika / Червен пипер",
+   "type": "spice",
+   "src": [
+    0,
+    2,
+    7
+   ]
+  },
+  {
+   "id": "white_cheese",
+   "name": "Brined white cheese (sirene, telemea)",
+   "native": "Сирене / Telemea",
+   "type": "cheese",
+   "src": [
+    0,
+    2,
+    7
+   ]
+  },
+  {
+   "id": "kaymak",
+   "name": "Kajmak",
+   "native": "Кајмак",
+   "type": "dairy",
+   "src": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "yogurt",
+   "name": "Yogurt",
+   "native": "Кисело мляко",
+   "type": "dairy",
+   "src": [
+    0,
+    2,
+    6
+   ]
+  },
+  {
+   "id": "sour_cream",
+   "name": "Sour cream",
+   "native": "Smântână / Vrhnje",
+   "type": "dairy",
+   "src": [
+    0,
+    2,
+    6
+   ]
+  },
+  {
+   "id": "dill",
+   "name": "Dill",
+   "native": "Копър / Mărar",
+   "type": "herb",
+   "src": [
+    0,
+    2,
+    6
+   ]
+  },
+  {
+   "id": "walnut",
+   "name": "Walnut",
+   "native": "Орех / Nucă",
+   "type": "nut",
+   "src": [
+    0,
+    2,
+    6
+   ]
+  },
+  {
+   "id": "kashkaval",
+   "name": "Kashkaval",
+   "native": "Кашкавал / Cașcaval",
+   "type": "cheese",
+   "src": [
+    1,
+    2,
+    8
+   ]
+  },
+  {
+   "id": "urda",
+   "name": "Urdă (whey cheese)",
+   "native": "Urdă",
+   "type": "cheese",
+   "src": [
+    0,
+    2,
+    8
+   ]
+  },
+  {
+   "id": "pag_cheese",
+   "name": "Pag cheese",
+   "native": "Paški sir",
+   "type": "cheese",
+   "src": [
+    1,
+    10,
+    12
+   ]
+  },
+  {
+   "id": "kulen",
+   "name": "Kulen",
+   "native": "Kulen",
+   "type": "cured_meat",
+   "src": [
+    0,
+    10,
+    11
+   ]
+  },
+  {
+   "id": "lukanka",
+   "name": "Lukanka",
+   "native": "Луканка",
+   "type": "cured_meat",
+   "src": [
+    0,
+    2,
+    6
+   ]
+  },
+  {
+   "id": "prosciutto",
+   "name": "Pršut",
+   "native": "Pršut",
+   "type": "cured_meat",
+   "src": [
+    2,
+    14,
+    17
+   ]
+  },
+  {
+   "id": "lovage",
+   "name": "Lovage",
+   "native": "Leuștean",
+   "type": "herb",
+   "src": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "tarragon",
+   "name": "Tarragon",
+   "native": "Pehtran / Tarhun",
+   "type": "herb",
+   "src": [
+    1,
+    17,
+    18
+   ]
+  },
+  {
+   "id": "pickled_vegetables",
+   "name": "Pickled vegetables (turshi, murături)",
+   "native": "Туршия / Turšija",
+   "type": "pickle",
+   "src": [
+    1,
+    2,
+    6
+   ]
+  },
+  {
+   "id": "pickled_cabbage",
+   "name": "Sauerkraut (pickled cabbage)",
+   "native": "Kiseli kupus / Varză murată",
+   "type": "pickle",
+   "src": [
+    0,
+    2,
+    7
+   ]
+  }
+ ],
+ "sources": [
+  "https://www.chefspencil.com/30-balkan-dishes-to-die-for/",
+  "https://www.chasingthedonkey.com/balkan-food-youll-wanna-try-in-the-balkans/",
+  "https://www.willflyforfood.net/balkan-food-guide/",
+  "https://mashed.com/1527827/balkan-dishes-to-try-once",
+  "https://www.insightvacations.com/blog/traditional-balkan-food/",
+  "https://travellingjezebel.com/balkan-food",
+  "https://www.inyourpocket.com/bulgaria/articles/bulgarian-cuisine",
+  "https://www.roughguides.com/destinations/europe/romania/food-drink",
+  "https://www.thebrokebackpacker.com/bulgarian-food-15-dishes-bucket-list/",
+  "https://www.gadventures.com/blog/serbian-food/",
+  "https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-croatia",
+  "https://matadornetwork.com/read/traditional-serbian-dishes",
+  "https://timeout.com/croatia/news/10-top-croatian-dishes-090522",
+  "https://www.greatbritishchefs.com/features/croatia-food-guide",
+  "https://www.contiki.com/six-two/article/traditional-croatian-food/",
+  "https://www.trafalgar.com/real-word/albanian-food-the-tastes-dishes-from-borek-to-byrek/",
+  "https://travelfoodatlas.com/albanian-food",
+  "https://www.fifteen.net/dishes/macedonian/",
+  "https://inghams.co.uk/walking-holidays/insider-guides/traditional-slovenian-food",
+  "https://en.wikipedia.org/wiki/Sarma_(food)",
+  "https://en.wikipedia.org/wiki/%C4%86evapi",
+  "https://en.wikipedia.org/wiki/Swedish_meatballs",
+  "https://en.wikipedia.org/wiki/Kara%C4%91or%C4%91eva_%C5%A1nicla",
+  "https://en.wikipedia.org/wiki/Salata_de_boeuf",
+  "https://en.wikipedia.org/wiki/Moussaka",
+  "https://en.wikipedia.org/wiki/Tzatziki"
+ ],
+ "matches": {},
+ "notes": [
+  "Id: musaka_balkan and gulas_balkan are suffixed because moussaka is the Greek id (europe.json) and goulash belongs to hungarian. Sarma also covers vine-leaf dolma (dolma belongs to turkish).",
+  "Scope: baked pastries and breads were left out under the no-baking rule: burek, banitsa, gibanica, zelnik, pogaca, lepinja, somun, flija (cooked under a sac dome), cozonac, strudel, baklava, trilece, krempita. Peka and lamb on a spit (janjetina) were left out as pit or spit cooking.",
+  "Uncertain: strukli (štruklji) can be boiled or baked and Croatian lists treat it as a pasta-like dumpling; kept as a dumpling. Boza is a thick fermented millet drink and was kept as the one allowed thick drink, but it is a judgement call.",
+  "Uncertain: musaka_balkan is the potato and minced meat version with egg-yogurt topping; it is listed separately from the Greek moussaka (eggplant, bechamel).",
+  "Uncertain: tier and rarity are judged from how often lists mention a dish; the territory spans eleven countries so Slovenian and Albanian dishes (zlikrofi, obara, ferges, tave kosi) rest on only a few travel lists each.",
+  "Candidate: mucalica, popara, urnebes salata, srpska salata, pastrmajlija, paca (trotter soup), sudzuk, sogan-dolma, kajmak-lamb dishes, kacamak, bosanski lonac had fewer than two clean sources, only list mentions, or were baked.",
+  "Candidate: Moldovan food (zeama, placinta, mamaliga) and Kosovo are only covered through shared Romanian and Albanian dishes; no stand-alone Moldovan source was found that could be opened.",
+  "Scope: fish roe, olive oil and onion left out of the pantry; ajvar, lyutenitsa and pindjur are listed as dishes, not as pantry items; rakija and wine are drinks and left out."
+ ]
+}
