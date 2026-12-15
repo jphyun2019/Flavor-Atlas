@@ -155,3 +155,13 @@ export function derive(dishes: Dish[], cooks: Cook[], data: RulesData): GameStat
 
   return state;
 }
+
+/** What a cuisine still needs for its next star, or null at 5 stars. */
+export function nextStar(size: Size, c: CuisineState): { star: number; points: number; staples: number } | null {
+  if (c.stars >= 5) return null;
+  return {
+    star: c.stars + 1,
+    points: Math.max(0, STAR_POINTS[size][c.stars] - c.points),
+    staples: Math.max(0, STAR_STAPLES[size][c.stars] - c.staples),
+  };
+}

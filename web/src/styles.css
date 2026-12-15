@@ -106,3 +106,12 @@ button.tag:hover{background:#ffeec8}
  #card:not([hidden])~#zoom{display:none}
  #sheet{inset:6px}
 }
+/* rank and region stars */
+.stat.rank .k{color:var(--ink)}
+.stat.rank em{font-size:12px}
+.bar.xp i{background:repeating-linear-gradient(90deg,#f2b632 0 6px,#d99a1e 6px 8px)}
+.stars{display:flex;align-items:center;gap:10px;margin:12px 0 2px}
+.stars .sr{font-size:24px;line-height:1;color:#f2b632;letter-spacing:2px;text-shadow:0 2px 0 #8a5a12}
+.stars .sr i{font-style:normal;color:#e6dcc6;text-shadow:0 2px 0 #b8aa90}
+.stars .pt{font:800 15px Nunito,sans-serif;color:var(--muted)}
+.nx{margin:2px 0 0;font-size:14px;color:var(--muted)}

@@ -5,6 +5,7 @@ import GEOJ from './generated/geo.json';
 import { st } from './state';
 import { $, D, REG, hash, hslRgb } from './core';
 import { DSPR, seedOf } from './sprites';
+import { currentState } from './game/fromData';
 /* ===== world ===== */
 const AR=ARTJ,GEO=GEOJ;
 if(AR.pb){const b=Uint8Array.from(atob(AR.pb),c=>c.charCodeAt(0)),u=new Uint16Array(b.buffer);AR.props=[];for(let i=0;i<u.length;i+=4)AR.props.push([u[i],u[i+1],AR.types[u[i+2]],u[i+3]])}
@@ -42,5 +43,9 @@ const discN=hubs.filter(H=>H.disc).length;
 $('#sDisc').textContent=discN;$('#sTot').textContent=hubs.length;$('#discBar').style.width=(discN/hubs.length*100)+'%';
 $('#sDish').textContent=dishes.length;$('#sStap').textContent=dishes.filter(o=>o.n>=3).length;
 $('#sIng').textContent=new Set(dishes.flatMap(o=>o.d.flavors)).size;
+const GS=currentState(),LV=GS.level;
+hubs.forEach(H=>{H.cs=GS.cuisines[H.id]||{points:0,staples:0,dishes:0,stars:0}});
+$('#sRank').textContent=LV.rank;$('#sLvl').textContent=LV.level;
+$('#xpBar').style.width=(LV.next?LV.into/LV.next*100:100)+'%';$('#sXp').textContent=LV.next?`${LV.into}/${LV.next}`:'max';
 
 export { AR, GEO, FS, FW, FH, WW, WH, MODE, byReg, hubs, HB, layoutHubs, DB, dishes, layoutDishes, discN };
