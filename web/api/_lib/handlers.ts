@@ -9,6 +9,7 @@ export interface Result { status: number; body: unknown }
 /** Cooks a player may log per rolling 24 hours: far above real use (rewards stop at 3 a day). */
 export const COOKS_PER_DAY = 20;
 const NOTE_MAX = 500;
+const BAD_NAME = /[\u0000-\u001f<>*%,()"\\]/;
 const ID = /^[a-z0-9_]{1,64}$/;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const NAME_MAX = 80;
@@ -25,8 +26,18 @@ const optStr = (x: unknown, max: number) => x === undefined || x === null || (ty
 const strList = (x: unknown, max: number): x is string[] =>
   Array.isArray(x) && x.length <= max && x.every(v => typeof v === 'string' && v.length <= 64);
 
-export async function getMe(s: Store, uid: string, now: string): Promise<Result> {
-  const profile = (await s.profile(uid)) ?? (await s.upsertProfile({ id: uid }));
+/** A chef name from the sign-in name, or null when it is unusable or taken. */
+async function defaultChefName(s: Store, name: string | undefined): Promise<string | null> {
+  let n = (name ?? '').trim().replace(/\s+/g, ' ');
+  // too long: keep whole words up to 24 characters
+  while (n.length > 24 && n.includes(' ')) n = n.slice(0, n.lastIndexOf(' '));
+  if (n.length < 2 || n.length > 24 || BAD_NAME.test(n) || (await s.profileByChefName(n))) return null;
+  return n;
+}
+
+/** `signInName` is the name from the Google account, used once as the chef name of a new profile. */
+export async function getMe(s: Store, uid: string, now: string, signInName?: string): Promise<Result> {
+  const profile = (await s.profile(uid)) ?? (await s.upsertProfile({ id: uid, chefName: await defaultChefName(s, signInName) }));
   let progress = await s.progress(uid);
   if (!progress || progress.rulesVersion < RULES_VERSION) progress = await recompute(s, uid, now);
   return ok({ profile, progress });
@@ -38,7 +49,7 @@ export async function patchProfile(s: Store, uid: string, body: unknown): Promis
   if (body.chefName !== undefined) {
     if (typeof body.chefName !== 'string') return err(400, 'chefName must be text');
     const name = body.chefName.trim().replace(/\s+/g, ' ');
-    if (name.length < 2 || name.length > 24 || /[\u0000-\u001f<>*%,()"\\]/.test(name)) return err(400, 'chefName must be 2 to 24 characters, without < > * % , ( ) " or \\');
+    if (name.length < 2 || name.length > 24 || BAD_NAME.test(name)) return err(400, 'chefName must be 2 to 24 characters, without < > * % , ( ) " or \\');
     const other = await s.profileByChefName(name);
     if (other && other.id !== uid) return err(409, 'that chef name is taken');
     patch.chefName = name;

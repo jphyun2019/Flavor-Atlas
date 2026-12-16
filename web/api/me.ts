@@ -2,4 +2,4 @@ import { getMe } from './_lib/handlers.js';
 import { route } from './_lib/http.js';
 import { supabaseStore } from './_lib/supabaseStore.js';
 
-export default route({ GET: (_req, uid) => getMe(supabaseStore(), uid, new Date().toISOString()) });
+export default route({ GET: (_req, uid, who) => getMe(supabaseStore(), uid, new Date().toISOString(), who.name) });
