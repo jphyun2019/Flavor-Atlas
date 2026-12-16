@@ -36,7 +36,6 @@ interface CuisineInfo { id: string; name: string; native: string; region: string
 const $ = <T extends HTMLElement = HTMLElement>(s: string): T => document.querySelector(s) as T;
 const pad = (n: number) => String(n).padStart(4, '0');
 const TALLY = [1, 2, 3].map(n => imgHtml(iTally(n)));
-const LOCK = imgHtml(iLock(), 'lock');
 const RARITY: Record<string, string> = { common: 'Common', rare: 'Rare', legendary: 'Legendary' };
 
 function entriesFor(dex: Dex): Map<string, Entry[]> {
@@ -63,95 +62,122 @@ function entriesFor(dex: Dex): Map<string, Entry[]> {
 let entries: Map<string, Entry[]> | null = null;
 let current = '';
 let picked: Entry | null = null;
+const byNo = new Map<number, Entry>();
 
 function entryHtml(e: Entry): string {
   const rim = RARITY[e.rarity] ? e.rarity : 'common';
-  // undiscovered entries stay dark and locked: number only, no name, no picture.
+  // undiscovered entries stay dark and locked: number only, no name, no picture, not clickable.
   // Cooked ones show the dish and one pip per cook, up to the staple.
-  const n = e.cooked ? Math.min(3, e.cooked.n) : 0;
-  const inner = e.cooked
-    ? `${imgHtml(up(DSPR[e.cooked.d.id]), 'spr up')}<span class="pips${n === 3 ? ' full' : ''}">${'<i></i>'.repeat(n)}</span>`
-    : LOCK;
-  return `<button class="ent r-${rim}${e.cooked ? ' got' : ' locked'}${picked === e ? ' on' : ''}" data-no="${e.no}" title="${e.cooked ? esc(e.name) : ''}" aria-label="${e.cooked ? esc(e.name) : 'Undiscovered'}">` +
-    `<span class="no">${e.no}</span>${inner}</button>`;
+  if (!e.cooked) return `<span class="ent r-${rim} locked" aria-label="Undiscovered"><span class="no">${e.no}</span><i class="lk"></i></span>`;
+  const n = Math.min(3, e.cooked.n);
+  return `<button class="ent r-${rim} got" data-no="${e.no}" aria-label="${esc(e.name)}">` +
+    `<span class="no">${e.no}</span>${imgHtml(up(DSPR[e.cooked.d.id]), 'spr up')}<span class="pips${n === 3 ? ' full' : ''}">${'<i></i>'.repeat(n)}</span></button>`;
 }
 
-function infoHtml(e: Entry | null): string {
-  if (!e) return '';
-  const o = e.cooked;
-  const art = o ? imgHtml(up(DSPR[o.d.id]), 'spr big') : `<span class="dark big">${LOCK}</span>`;
-  const lines = [
-    `<div class="pic">${art}</div>`,
-    `<p class="no">No.${pad(e.no)}${e.rarity !== 'common' && RARITY[e.rarity] ? ` <span class="rar ${esc(e.rarity)}">${esc(RARITY[e.rarity])}</span>` : ''}</p>`,
-    o ? `<h3>${esc(e.name)}</h3>` : `<h3 class="soft">Undiscovered</h3>`,
-    o && e.native && e.native !== e.name ? `<p class="nat">${esc(e.native)}</p>` : '',
-  ];
-  if (o) {
-    const n = Math.min(3, o.n);
-    lines.push(`<p class="cnt">${TALLY[n - 1]}</p>`);
-    const ings = o.d.flavors.filter(f => ISPR[f]);
-    if (ings.length) lines.push(`<div class="ings">${ings.map(f => imgHtml(ISPR[f], 'spr')).join('')}</div>`);
-  }
-  return lines.join('');
+/** The preview note for a cooked dish. */
+function infoHtml(e: Entry): string {
+  const o = e.cooked!;
+  const n = Math.min(3, o.n);
+  const ings = o.d.flavors.filter(f => ISPR[f]);
+  return `<aside class="bnote nb"><div class="pic">${imgHtml(up(DSPR[o.d.id]), 'spr big')}</div>` +
+    `<p class="no">No.${pad(e.no)}${e.rarity !== 'common' && RARITY[e.rarity] ? ` <span class="rar ${esc(e.rarity)}">${esc(RARITY[e.rarity])}</span>` : ''}</p>` +
+    `<h3>${esc(e.name)}</h3>` + (e.native && e.native !== e.name ? `<p class="nat">${esc(e.native)}</p>` : '') +
+    `<p class="cnt">${TALLY[n - 1]}</p>` +
+    (ings.length ? `<div class="ings">${ings.map(f => imgHtml(ISPR[f], 'spr')).join('')}</div>` : '') + `</aside>`;
 }
 
+/** Every cuisine's entries in one scroll, each under its own heading, in the side list's order. */
 function render(): void {
   if (!entries) return;
   const book = $('#book');
-  const cs = (D.cuisines as CuisineInfo[]).filter(c => entries!.has(c.id));
-  const c = cs.find(x => x.id === current) ?? cs[0];
-  const list = entries.get(c.id)!;
   const regions = D.regions as { id: string; name: string }[];
+  const cs = (D.cuisines as CuisineInfo[]).filter(c => entries!.has(c.id));
+  const ordered = regions.flatMap(r => cs.filter(x => x.region === r.id));
   const side = regions.map(r => {
     const mine = cs.filter(x => x.region === r.id);
     if (!mine.length) return '';
     return `<h4>${esc(r.name)}</h4>` + mine.map(x => {
       const got = entries!.get(x.id)!.filter(e => e.cooked).length;
-      return `<button class="cu${x.id === c.id ? ' on' : ''}${got ? '' : ' dim'}" data-cu="${esc(x.id)}"><span>${esc(x.name)}</span>${got ? `<b>${got}</b>` : ''}</button>`;
+      return `<button class="cu${got ? '' : ' dim'}" data-cu="${esc(x.id)}"><span>${esc(x.name)}</span>${got ? `<b>${got}</b>` : ''}</button>`;
     }).join('');
   }).join('');
-  const got = list.filter(e => e.cooked).length;
+  const sections = ordered.map(c => {
+    const list = entries!.get(c.id)!, got = list.filter(e => e.cooked).length;
+    return `<div class="dexh" data-sec="${esc(c.id)}"><h3>${esc(c.name)}</h3><span class="soft">${got} / ${list.length}</span></div>` + list.map(entryHtml).join('');
+  }).join('');
   book.innerHTML =
     `<div class="bh"><h2>Dish book</h2><button class="x" aria-label="Close">${imgHtml(closeX(), 'px')}</button></div>` +
-    `<div class="bb"><nav class="cus">${side}</nav>` +
-    `<section class="dex"><div class="dexh"><h3>${esc(c.name)}</h3><span class="soft">${got} / ${list.length}</span></div>` +
-    `<div class="ents">${list.map(entryHtml).join('')}</div></section>` +
-    `<aside class="info nb">${infoHtml(picked && list.includes(picked) ? picked : null)}</aside></div>`;
-  current = c.id;
+    `<div class="bb"><nav class="cus">${side}</nav><section class="dex"><div class="ents">${sections}</div></section></div>`;
+}
+
+/** Mark the cuisine whose section is at the top of the scroll. */
+function spy(): void {
+  const book = $('#book'), ents = book.querySelector<HTMLElement>('.ents');
+  if (!ents) return;
+  const top = ents.getBoundingClientRect().top + 8;
+  let id = '';
+  for (const h of ents.querySelectorAll<HTMLElement>('.dexh')) { if (h.getBoundingClientRect().top <= top) id = h.dataset.sec!; else break; }
+  if (!id) id = ents.querySelector<HTMLElement>('.dexh')?.dataset.sec ?? '';
+  if (id === current && book.querySelector('.cu.on')) return;
+  current = id;
+  book.querySelectorAll('.cu.on').forEach(b => b.classList.remove('on'));
+  const b = book.querySelector<HTMLElement>(`.cu[data-cu="${id}"]`);
+  if (b) { b.classList.add('on'); const nav = book.querySelector<HTMLElement>('.cus')!; if (b.offsetTop < nav.scrollTop || b.offsetTop > nav.scrollTop + nav.clientHeight - 28) nav.scrollTop = b.offsetTop - 60; }
+}
+
+function jumpTo(id: string): void {
+  const book = $('#book'), ents = book.querySelector<HTMLElement>('.ents'), h = book.querySelector<HTMLElement>(`.dexh[data-sec="${id}"]`);
+  if (ents && h) ents.scrollTop = h.offsetTop - ents.offsetTop;
+  spy();
+}
+
+function pick(e: Entry | null): void {
+  picked = e;
+  const book = $('#book');
+  book.querySelectorAll('.ent.on').forEach(x => x.classList.remove('on'));
+  book.querySelector('.bnote')?.remove();
+  if (!e) return;
+  book.querySelector(`.ent[data-no="${e.no}"]`)?.classList.add('on');
+  book.querySelector('.bb')!.insertAdjacentHTML('beforeend', infoHtml(e));
 }
 
 export async function openBook(cuisine?: string): Promise<void> {
   const book = $('#book');
   if (!book.hidden && !cuisine) { book.hidden = true; return; }
   const dex = await loadDex();
-  if (!entries) entries = entriesFor(dex);
-  if (cuisine) current = cuisine;
-  else if (!current) {
-    // start at the cuisine you have cooked the most dishes from
-    let best = '', bestN = -1;
-    for (const [id, l] of entries) { const n = l.filter(e => e.cooked).length; if (n > bestN) { best = id; bestN = n; } }
-    current = best;
+  if (!entries) {
+    entries = entriesFor(dex);
+    for (const l of entries.values()) for (const e of l) byNo.set(e.no, e);
+    render();
   }
-  picked = entries.get(current)?.find(e => e.cooked) ?? null;
-  render();
+  if (!cuisine && !current) {
+    // start at the cuisine you have cooked the most dishes from
+    let bestN = -1;
+    for (const [id, l] of entries) { const n = l.filter(e => e.cooked).length; if (n > bestN) { cuisine = id; bestN = n; } }
+  }
   book.hidden = false;
+  pick(null);
+  if (cuisine) jumpTo(cuisine);
 }
 
 export function initBook(): void {
   const book = $('#book');
+  document.documentElement.style.setProperty('--a-lock', `url(${iLock().toDataURL()})`);
   book.addEventListener('click', e => {
     const t = e.target as HTMLElement;
     if (t.closest('.x')) { book.hidden = true; return; }
     const cu = t.closest<HTMLElement>('[data-cu]');
-    const keep = () => { const n = book.querySelector('.cus')!.scrollTop, m = book.querySelector('.ents')!.scrollTop; return (sameCuisine: boolean) => { book.querySelector('.cus')!.scrollTop = n; if (sameCuisine) book.querySelector('.ents')!.scrollTop = m; }; };
-    if (cu) { const k = keep(); current = cu.dataset.cu!; picked = entries?.get(current)?.find(x => x.cooked) ?? null; render(); k(false); return; }
-    const en = t.closest<HTMLElement>('[data-no]');
-    if (en && entries) {
-      const no = Number(en.dataset.no);
-      picked = entries.get(current)!.find(x => x.no === no) ?? null;
-      const k = keep();
-      render();
-      k(true);
-    }
+    if (cu) { jumpTo(cu.dataset.cu!); return; }
+    const en = t.closest<HTMLElement>('.ent[data-no]');
+    if (en) { pick(byNo.get(Number(en.dataset.no)) ?? null); return; }
+    if (!t.closest('.bnote')) pick(null);
   });
+  // hovering a found dish previews it too
+  book.addEventListener('pointerover', e => {
+    const en = (e.target as HTMLElement).closest<HTMLElement>('.ent[data-no]');
+    if (en && Number(en.dataset.no) !== picked?.no) pick(byNo.get(Number(en.dataset.no)) ?? null);
+  });
+  book.addEventListener('scroll', spy, true);
+  // a click anywhere outside the book also clears the preview
+  document.addEventListener('click', e => { if (!book.hidden && !book.contains(e.target as Node)) pick(null); });
 }
