@@ -1,0 +1,90 @@
+// What the endpoints need from the database. supabaseStore.ts implements it against Supabase;
+// memStore.ts implements it in memory for tests.
+import type { CuisineState, DishState, IngredientState } from '../../src/game/rules';
+import type { Size } from '../../src/game/types';
+
+export interface CatalogDish {
+  id: string;
+  name: string;
+  cuisines: string[];
+  ingredients: string[];
+  status: 'live' | 'hidden';
+  source: 'research' | 'player';
+  addedBy: string | null;
+}
+
+export interface NewDish {
+  name: string;
+  native?: string;
+  roman?: string;
+  english?: string;
+  cuisines: string[];
+  ingredients: string[];
+  category: string;
+}
+
+export interface NewIngredient {
+  name: string;
+  native?: string;
+  type: string;
+  cuisines: string[];
+}
+
+export interface CookRow {
+  id: string;
+  player: string;
+  dish: string;
+  /** ISO instant (UTC) or null for imported cooks. */
+  cookedAt: string | null;
+  /** Minutes east of UTC where the cook happened, e.g. -300 for New York in winter. */
+  utcOffset: number | null;
+  loggedAt: string | null;
+  imported: boolean;
+  note: string | null;
+}
+
+export interface ProgressRow {
+  player: string;
+  xp: number;
+  level: number;
+  gold: number;
+  cuisines: Record<string, CuisineState>;
+  ingredients: Record<string, IngredientState>;
+  dishes: Record<string, DishState>;
+  quests: unknown[];
+  rulesVersion: number;
+  updatedAt: string;
+}
+
+export interface Profile {
+  id: string;
+  chefName: string | null;
+  avatarDish: string | null;
+  createdAt: string;
+}
+
+export interface Store {
+  cuisineSizes(): Promise<Record<string, Size>>;
+  /** Catalog rows for these ids, live or hidden. */
+  dishes(ids: string[]): Promise<CatalogDish[]>;
+  findDishByName(name: string, cuisine: string): Promise<CatalogDish | null>;
+  dishIdTaken(id: string): Promise<boolean>;
+  insertDish(id: string, d: NewDish, addedBy: string): Promise<CatalogDish>;
+  findIngredientByName(name: string): Promise<{ id: string } | null>;
+  ingredientIdTaken(id: string): Promise<boolean>;
+  /** The subset of these ids that exist and are live. */
+  ingredientIds(ids: string[]): Promise<string[]>;
+  insertIngredient(id: string, i: NewIngredient, addedBy: string): Promise<{ id: string }>;
+  cooks(player: string): Promise<CookRow[]>;
+  /** Cooks this player logged at or after `since` (for rate limits). */
+  cooksLoggedSince(player: string, since: string): Promise<number>;
+  insertCook(c: Omit<CookRow, 'id'>): Promise<CookRow>;
+  /** False when the cook does not exist or belongs to someone else. */
+  deleteCook(player: string, id: string): Promise<boolean>;
+  progress(player: string): Promise<ProgressRow | null>;
+  saveProgress(p: ProgressRow): Promise<void>;
+  players(): Promise<string[]>;
+  profile(player: string): Promise<Profile | null>;
+  profileByChefName(name: string): Promise<Profile | null>;
+  upsertProfile(p: Partial<Profile> & { id: string }): Promise<Profile>;
+}
