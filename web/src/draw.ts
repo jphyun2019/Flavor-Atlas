@@ -7,7 +7,7 @@ import { FB, FOAMB, LF, WSPR, boats, bugs, depthAtW, fish, flocks, glints, gulls
 import { AR, FH, FS, FW, HB, WW, dishes, hubs } from './world';
 import { T } from './physics';
 import { hover, sDish } from './input';
-import { badge, badgeBox, dishLabel, nameLabel, tierOf } from './landmark';
+import { badge, badgeBox, monogram, dishLabel, nameLabel, tierOf } from './landmark';
 function clearDishLabels(){}
 /* drawing */
 function label(c,txt,x,y,font,fill,stroke='rgba(255,250,238,.95)'){c.font=font;c.lineWidth=4;c.strokeStyle=stroke;c.lineJoin='round';c.strokeText(txt,x,y);c.fillStyle=fill;c.fillText(txt,x,y)}
@@ -98,8 +98,8 @@ function draw(){
  const BB=badgeBox(V.S>=.7?2:1);
  for(const H of bord){const rs=H.IR*V.S,force=H===st.sel||H===hover;if(V.S<BANNER_S&&!force)continue;
   const[ax,ay]=P2(H.bx??H.x,H.by??H.y),x=Math.round(ax),y=Math.round(ay);
-  const tier=tierOf(H.disc,H.cs.stars),top0=H.dishes[0];
-  const bg=badge(H.h,tier,top0?top0.spr:null,top0?top0.d.id:''),lb=nameLabel(H.c.name,H.h,H.disc),nat=H.disc&&H.c.native&&rs>=90?nameLabel(H.c.native,H.h,true,true):null;
+  const tier=tierOf(H.disc,H.cs.stars);
+  const bg=badge(H.h,tier,monogram(H.c.name,H.c.native)),lb=nameLabel(H.c.name,H.h,H.disc),nat=H.disc&&H.c.native&&rs>=90?nameLabel(H.c.native,H.h,true,true):null;
   const left=x-BB.ax,top=y-BB.ay,ly=y+4,w=Math.max(BB.w,lb.cssW),bottom=ly+lb.cssH+(nat?nat.cssH-4:0);
   const box=[x-w/2,top,x+w/2,bottom];
   if(x<-w||x>cw+w||bottom<-20||top>ch+20)continue;

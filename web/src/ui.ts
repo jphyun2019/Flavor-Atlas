@@ -7,7 +7,7 @@ import { $, CNT, D, ING, REG, esc } from './core';
 import { V, ch, clampS, cw, fly } from './view';
 import { DSPR, ISPR, dImg, iImg } from './sprites';
 import { nextStar } from './game/rules';
-import { TIER_NAMES, badge, tierOf } from './landmark';
+import { TIER_NAMES, badge, monogram, tierOf } from './landmark';
 import { imgHtml } from './pix';
 import { iClip, iTally } from './kit';
 import { buildHud, setSheetOpener } from './hud';
@@ -35,7 +35,7 @@ function tally(n){return `<span class="tl3" title="${esc(CNT[Math.min(3,n)]||'')
 const row=o=>`<button class="row" data-dish="${esc(o.d.id)}">${dImg(o.d.id)}<span class="nm"><b>${esc(o.d.name)}</b>${o.d.native&&o.d.native!==o.d.name?`<small>${esc(o.d.native)}</small>`:''}</span>${tally(o.n)}</button>`;
 const ingRow=f=>{const g=ING[f];return g?`<div class="row ing">${iImg(f)}<span class="nm"><b>${esc(g.name)}</b>${g.native?`<small>${esc(g.native)}</small>`:''}</span></div>`:''};
 const ingDot=f=>{const g=ING[f];return g?`<span class="ingd" title="${esc(g.name)}${g.native?' '+esc(g.native):''}">${iImg(f)}</span>`:''};
-function badgeImg(H){const t=tierOf(H.disc,H.cs.stars),top=H.dishes[0];return imgHtml(badge(H.h,t,top?top.spr:null,top?top.d.id:''),'badge').replace('alt=""',`alt="${esc(TIER[t])}" title="${esc(TIER[t])}"`)}
+function badgeImg(H){const t=tierOf(H.disc,H.cs.stars);return imgHtml(badge(H.h,t,monogram(H.c.name,H.c.native)),'badge').replace('alt=""',`alt="${esc(TIER[t])}" title="${esc(TIER[t])}"`)}
 function hubCard(H){const c=H.c,cs=H.cs,t=tierOf(H.disc,cs.stars);
  if(!H.disc)return head(c.name,c.native,REG[c.region].name,H.h,badgeImg(H))+`<p class="ink">Uncharted. Cook any ${esc(c.name)} dish to put it on the map.</p>`+
   (H.links.length?`<h3>Your dishes linked here</h3><div class="rows">${H.links.map(row).join('')}</div>`:'');
