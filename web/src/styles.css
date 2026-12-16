@@ -27,11 +27,10 @@ img.spr.up{width:96px;height:96px}
 .plate{border:6px solid transparent;border-image:var(--a-plate) 3 fill / 6px;image-rendering:pixelated;color:var(--cream)}
 .paper{border:18px solid transparent;border-image:var(--a-panel) 9 / 18px repeat;image-rendering:pixelated;border-radius:4px;
  background:var(--a-linen) 0 0/16px 16px;color:var(--cream);filter:drop-shadow(4px 4px 0 rgba(8,5,3,.45))}
-.nb{border:6px solid transparent;border-image:var(--f-note) 3 / 6px;border-radius:0;image-rendering:pixelated;color:var(--ink);
- background:repeating-linear-gradient(transparent 0 26px,var(--rule) 26px 28px) 0 0/100% 28px local,var(--a-paper) 0 0/32px 32px local;
- background-clip:padding-box;filter:none}
-.nb::before{content:"";position:absolute;top:0;bottom:0;left:38px;width:2px;background:var(--margin);pointer-events:none}
-.paper.nb{filter:drop-shadow(4px 4px 0 rgba(8,5,3,.45))}
+/* cards and notes: the same dark linen panel as the rooms, with light ink */
+.nb{--ink:var(--cream);--soft:var(--dsoft);--margin:var(--brass);--red:#e8735c;
+ border:18px solid transparent;border-image:var(--a-panel) 9 / 18px repeat;image-rendering:pixelated;border-radius:4px;
+ background:var(--a-linen) 0 0/16px 16px;color:var(--cream);filter:drop-shadow(4px 4px 0 rgba(8,5,3,.45))}
 
 /* ---------- HUD ---------- */
 #hud{position:absolute;inset:0;pointer-events:none;z-index:3}
@@ -65,18 +64,14 @@ img.spr.up{width:96px;height:96px}
    Ruled every 28px from the top of the page (a 2px rule at 26-28). Every block is a whole number
    of 28px lines, and text is nudged so each baseline sits 2px above its rule: at line-height 28
    the baselines fall at 24 (Galmuri11 24px), 23 (Galmuri9 20px) and 21 (Galmuri7 16px). */
-.nb{padding:0 12px 28px 46px!important;background-position:0 0!important}
-.nb *{line-height:28px!important}
+.nb{padding:0 4px 8px!important}
+.nb *{line-height:28px}
 .nb .pic{display:flow-root}
-.nb .t1,.nb h3,.nb .ph .nat,.row .nm b{position:relative;top:1px}
-.nb .t0,.nb p,.row .nm small,.nb .ph .sub{position:relative;top:3px}
-.nb .ph .nat{top:0}
 #card{position:absolute;top:calc(100px + env(safe-area-inset-top,0px));right:max(20px,env(safe-area-inset-right,0px));width:min(400px,calc(100% - 40px));max-height:calc(100% - 228px);overflow:auto;z-index:2;scrollbar-width:thin}
 .clip{position:absolute;top:0;left:8px;width:14px;height:36px;z-index:1}
-.ph{position:relative;display:flex;align-items:flex-start;gap:8px;min-height:112px;padding-bottom:28px;margin:0}
+.ph{position:relative;display:flex;align-items:flex-start;gap:8px;min-height:96px;padding-bottom:28px;margin:0}
 /* the red double rule closes the header on its own ruled line, however many lines the title takes */
-.ph::after{content:"";position:absolute;left:-46px;right:-12px;bottom:0;height:28px;
- background:linear-gradient(transparent 20px,var(--margin) 20px 22px,transparent 22px 26px,var(--margin) 26px 28px)}
+.ph::after{content:"";position:absolute;left:-4px;right:-4px;bottom:12px;height:4px;background:linear-gradient(#0d0907 0 2px,#5a4632 2px 4px)}
 .ph .tt{flex:1;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}
 .ph h2{margin:0;font:var(--t-title);line-height:28px}
 .ph .nat{font:var(--t-name);color:var(--soft)}
@@ -142,7 +137,6 @@ button.row:hover{background:rgba(242,182,50,.16)}
 /* ---------- phones ---------- */
 @media (max-width:640px){
  #me{top:calc(8px + env(safe-area-inset-top,0px));left:8px}
- #avatar,#avatar canvas{width:80px!important;height:80px!important}
  #me .who{margin-left:-20px;padding:2px 8px 4px 20px}
  #chefName{font:var(--t-body)}
  .xp{width:80px}

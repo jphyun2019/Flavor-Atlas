@@ -9,7 +9,7 @@ import { DSPR, ISPR, dImg, iImg } from './sprites';
 import { nextStar } from './game/rules';
 import { TIER_NAMES, badge, monogram, tierOf } from './landmark';
 import { imgHtml } from './pix';
-import { iClip, iTally } from './kit';
+import { iTally } from './kit';
 import { buildHud, setSheetOpener } from './hud';
 /* Earth mode: put each dish on its own cuisine's land, spread out (farthest-point picks) */
 function earthDishSlots(){hubs.forEach((H,hi)=>{H.dishes.forEach(o=>o.off=null);if(MODE!=='earth'||!H.disc)return;
@@ -26,8 +26,8 @@ function focusRegion(H){const b=H.tb||[H.x-H.IR,H.y-H.IR,H.x+H.IR,H.y+H.IR],w=b[
  let cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2;if(wide)cx+=220/S;else cy+=ch*.27/S;fly({cx,cy,S})}
 function focusOn(o){if(o&&o.kind==='hub'){focusRegion(o);return}const S=clampS(Math.max(V.S,2.4));let cx=o.x,cy=o.y;if(wideLayout())cx+=200/S;else cy+=ch*.25/S;fly({cx,cy,S})}
 const TIER=TIER_NAMES;
-/* Cards are notebook pages: blue rules, a red margin line, a paperclip, ink text. */
-const CLIP=imgHtml(iClip(),'clip');
+/* Cards use the dark linen panel of the rooms, with light ink. */
+const CLIP='';
 function head(title,nat,sub,hue,right=''){return `${CLIP}<div class="ph"><div class="tt"><h2>${esc(title)}</h2>${nat?`<span class="nat">${esc(nat)}</span>`:''}${sub?`<p class="sub">${esc(sub)}</p>`:''}</div>${right}<button class="x" aria-label="Close">×</button></div>`}
 /* tally marks for how often a dish was cooked (1 to 3; three is a staple, in red) */
 const TALLY=[1,2,3].map(n=>imgHtml(iTally(n),'tally'));

@@ -301,7 +301,7 @@ export const iClip = (): HTMLCanvasElement => {
 /** Tally marks, 1 to 3, 11 x 9; a staple's three marks are red. */
 export function iTally(n: number): HTMLCanvasElement {
   const { cv, c } = canvas(11, 9);
-  const col = n >= 3 ? K.red : K.ink;
+  const col = n >= 3 ? '#f2b632' : '#d8c8b4'; // drawn on the dark card panels
   for (let i = 0; i < Math.min(3, n); i++)
     for (let j = 0; j < 9; j++) put(c, i * 4 + Math.floor((8 - j) / 3), j, col);
   return cv;
