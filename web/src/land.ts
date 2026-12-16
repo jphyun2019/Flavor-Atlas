@@ -21,7 +21,7 @@ function* composeSteps(){
  for(let j=0;j<FH;j++){
   for(let i=0;i<FW;i++){const k=j*FW+i,p=k*4,o=OWNI[k];let r=s[p],g=s[p+1],b=s[p+2];
    if(o){const hi=idmap[o-1],H=hubs[hi];
-    if(mute[hi]){const l=r*.3+g*.59+b*.11;r=r*.38+(l*.92+24)*.62;g=g*.38+(l*.95+24)*.62;b=b*.38+(l*.86+20)*.62}
+    if(mute[hi]){const l=r*.3+g*.59+b*.11,f=l*.5+26;r=r*.1+f*.86;g=g*.1+f*.88;b=b*.1+f*.96+6}
     else{const t=H.tint;r+=(t[0]-r)*.1;g+=(t[1]-g)*.1;b+=(t[2]-b)*.1}
     // border: any 4-neighbour owned by another cuisine, so the line is 2px (one on each side)
     let ob=0;{const nb=[i+1<FW?OWNI[k+1]:o,j+1<FH?OWNI[k+FW]:o,i>0?OWNI[k-1]:o,j>0?OWNI[k-FW]:o];for(const v of nb)if(v&&v!==o){ob=v;break}}
@@ -47,7 +47,7 @@ function* composeSteps(){
    if(al===100){d[p]*=.86;d[p+1]*=.86;d[p+2]*=.88;continue}
    if(al===40){d[p]=G0*.72;d[p+1]=G1*.74;d[p+2]=G2*.72;continue}
    if(al===50){d[p]=Math.min(255,G0*1.12+10);d[p+1]=Math.min(255,G1*1.12+10);d[p+2]=Math.min(255,G2*1.06+6);continue}
-   let r=A[q],g=A[q+1],b=A[q+2];if(mu){const l=r*.3+g*.59+b*.11;r=r*.38+(l*.92+24)*.62;g=g*.38+(l*.95+24)*.62;b=b*.38+(l*.86+20)*.62}
+   let r=A[q],g=A[q+1],b=A[q+2];if(mu){const l=r*.3+g*.59+b*.11,f=l*.5+26;r=r*.1+f*.86;g=g*.1+f*.88;b=b*.1+f*.96+6}
    r+=(G0-r)*.08;g+=(G1-g)*.08;b+=(G2-b)*.08;
    d[p]=r;d[p+1]=g;d[p+2]=b}}
   if(++n%400===0)yield}
@@ -57,7 +57,27 @@ function recompose(){st.composeJob=composeSteps()}
 const WSPR={};
 {const g=G();for(let y=15;y<=19;y++)rc(g,3+(y-15),y,18-2*(y-15),1,y==15?'#c98a52':y==19?'#6e4526':'#a86a3a');rc(g,11,4,1,11,'#6e4526');for(let y=5;y<=13;y++)rc(g,12,y,Math.round((y-4)*.8),1,y%3?'#fbf6ea':'#e8dcc8');rc(g,4,14,16,1,'#e0aa6a');WSPR.boat=toCanvas(outline(g))}
 const boats=[];
-function placeBoats(){boats.length=0;for(let n=0;n<4000&&boats.length<10;n++){const x=hash(n,301)*WW,y=hash(307,n)*WH,dp=depthAtW(x,y);if(dp<20||dp>70)continue;if(boats.some(b=>Math.hypot(b.x-x,b.y-y)<900))continue;boats.push({x,y,p:hash(n,311)*6.28})}}
+/* fog of war: drifting pixel clouds over cuisines you have not cooked from yet */
+const CLOUDS=[],CLOUDSPR=[];
+{const mk=(w,h,blobs)=>{const cv=document.createElement('canvas');cv.width=w;cv.height=h;const x=cv.getContext('2d');
+  const inD=(r,X,Y)=>{const dy=Y+.5;if(dy<=-r||dy>=r)return false;const hh=Math.round(Math.sqrt(r*r-dy*dy));return X>=-hh&&X<hh};
+  const k=(X,Y)=>blobs.some(([cx,cy,r])=>inD(r,X-cx,Y-cy));
+  for(let Y=0;Y<h;Y++)for(let X=0;X<w;X++){if(!k(X,Y))continue;
+   const edge=!k(X,Y+1)||!k(X,Y+2),top=!k(X,Y-2)||!k(X-2,Y-1);
+   x.fillStyle=!k(X,Y+1)?'#9ea9bb':edge?'#c9d1de':top?'#ffffff':'#eef1f6';x.fillRect(X,Y,1,1)}
+  return cv};
+ // big cumulus banks: a flat base of overlapping puffs with taller ones on top
+ for(let v=0;v<4;v++){const n=5+v,W=110+v*16,bl=[];let x0=10;
+  for(let i=0;i<n;i++){const r=7+Math.floor(hash(v*17+i,5)*6),cx=Math.round(x0+r*.6);bl.push([cx,34-Math.floor(r*.45),r]);x0=cx+r*.9;
+   if(i>0&&i<n-1&&hash(v,i*3)>.35){const R=9+Math.floor(hash(i,v*7)*7);bl.push([cx,30-R*.7,R])}}
+  const Wd=Math.ceil(x0+12);const cv=mk(Math.max(W,Wd),44,bl),sh=document.createElement('canvas');sh.width=cv.width;sh.height=cv.height;
+  const sx=sh.getContext('2d');sx.drawImage(cv,0,0);sx.globalCompositeOperation='source-in';sx.fillStyle='#0c1420';sx.fillRect(0,0,sh.width,sh.height);cv.shadow=sh;CLOUDSPR.push(cv)}}
+function placeClouds(){CLOUDS.length=0;const G=330;
+ for(let gy=0;gy*G<WH;gy++)for(let gx=0;gx*G<WW;gx++){const h=hash(gx+911,gy+37);if(h<.4)continue;
+  const x=(gx+hash(gy,gx+5))*G,y=(gy+hash(gx+3,gy))*G,i=ownerAtW(x,y);if(i<0||hubs[i].disc)continue;
+  CLOUDS.push({x,y,s:CLOUDSPR[Math.floor(hash(gx,gy+77)*CLOUDSPR.length)],p:hash(gx+1,gy+1)*6.28,v:4+hash(gy+2,gx)*6})}
+ CLOUDS.sort((a,b)=>a.y-b.y)}
+function placeBoats(){placeClouds();boats.length=0;for(let n=0;n<4000&&boats.length<10;n++){const x=hash(n,301)*WW,y=hash(307,n)*WH,dp=depthAtW(x,y);if(dp<20||dp>70)continue;if(boats.some(b=>Math.hypot(b.x-x,b.y-y)<900))continue;boats.push({x,y,p:hash(n,311)*6.28})}}
 const swimmers=Array.from({length:170},(_,i)=>({x:hash(i,61)*WW,y:hash(67,i)*WH,r:60+hash(i,71)*120,sp:(.08+hash(73,i)*.12)*(i%2?1:-1),p:hash(i,79)*6.28,z:hash(83,i)<.25?2:1}));
 
 const glints=Array.from({length:1100},(_,i)=>({x:hash(i,11)*WW,y:hash(13,i)*WH,p:hash(i,17)*6.28,s:.6+hash(19,i)*1.4}));
@@ -68,4 +88,23 @@ const bugs=(AR.bugs||[]).map(([x,y],i)=>({x:x*FS,y:y*FS,r:(4+hash(i,401)*8)*FS,s
 const flocks=Array.from({length:22},(_,i)=>({y:300+hash(i,411)*(WH-600),v:(30+hash(413,i)*30)*(i%2?1:-1),o:hash(i,417)*WW,p:hash(419,i)*6.28,n:3+Math.floor(hash(i,421)*4)}));
 const gulls=Array.from({length:26},(_,i)=>({y:150+hash(i,23)*(WH-300),v:(18+hash(29,i)*22)*(i%2?1:-1),o:hash(i,31)*WW,p:hash(37,i)*6.28}));
 
-export { NPX, OWNI, DEP, INL, idmap, LF, landReady, ownerAtW, depthAtW, FOAMB, FB, loadImg, readPixels, composeSteps, recompose, WSPR, boats, placeBoats, swimmers, glints, fish, petals, BUGC, bugs, flocks, gulls };
+/* the selected cuisine's territory: its land lifted toward warm light, edged with a bright line
+   inside the border. Built once per cuisine over its bounding box, in art pixels. */
+let BOXES=null;const GLOWS=new Map();
+function regionGlow(H){
+ if(GLOWS.has(H))return GLOWS.get(H);
+ if(!BOXES){BOXES=new Map();for(let j=0;j<FH;j++)for(let i=0;i<FW;i++){const o=OWNI[j*FW+i];if(!o)continue;let b=BOXES.get(o);if(!b){b=[i,j,i,j];BOXES.set(o,b)}if(i<b[0])b[0]=i;if(i>b[2])b[2]=i;if(j<b[1])b[1]=j;if(j>b[3])b[3]=j}}
+ const hi=hubs.indexOf(H),own=idmap.indexOf(hi)+1,b=BOXES.get(own);
+ if(!own||!b){GLOWS.set(H,null);return null}
+ const M=3,X0=b[0]-M,Y0=b[1]-M,w=b[2]-b[0]+1+2*M,h=b[3]-b[1]+1+2*M,cv=document.createElement('canvas');cv.width=w;cv.height=h;
+ const x=cv.getContext('2d'),im=x.createImageData(w,h),d=im.data;
+ const at=(i,j)=>i>=0&&j>=0&&i<FW&&j<FH?OWNI[j*FW+i]:0,me=(i,j)=>at(i,j)===own;
+ const near=(I,J,r)=>{for(let v=-r;v<=r;v++)for(let u=-r;u<=r;u++)if(Math.abs(u)+Math.abs(v)<=r&&me(I+u,J+v))return true;return false};
+ for(let j=0;j<h;j++)for(let i=0;i<w;i++){const I=i+X0,J=j+Y0,p=(j*w+i)*4;
+  if(me(I,J)){const e=!me(I+1,J)||!me(I-1,J)||!me(I,J+1)||!me(I,J-1);
+   if(e){d[p]=255;d[p+1]=252;d[p+2]=232;d[p+3]=230}else{d[p]=255;d[p+1]=240;d[p+2]=190;d[p+3]=96}}
+  else if(near(I,J,1)){d[p]=255;d[p+1]=200;d[p+2]=64;d[p+3]=255}       // gold line just outside the border
+  else if(near(I,J,2)){d[p]=255;d[p+1]=200;d[p+2]=64;d[p+3]=255}
+  else if(near(I,J,3)){d[p]=58;d[p+1]=32;d[p+2]=12;d[p+3]=170}}        // dark edge so the gold reads on any ground
+ x.putImageData(im,0,0);const g={cv,x:X0*FS,y:Y0*FS,w:w*FS,h:h*FS};GLOWS.set(H,g);return g}
+export { CLOUDS, regionGlow, NPX, OWNI, DEP, INL, idmap, LF, landReady, ownerAtW, depthAtW, FOAMB, FB, loadImg, readPixels, composeSteps, recompose, WSPR, boats, placeBoats, swimmers, glints, fish, petals, BUGC, bugs, flocks, gulls };

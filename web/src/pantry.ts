@@ -74,8 +74,9 @@ function cubbies(): string {
     byType.get(t)!.push(id);
   }
   // one continuous cupboard, no labels: each type starts on a fresh shelf
-  const groups = Object.keys(TYPE_NAMES).filter(t => byType.has(t)).map(t => stock(byType.get(t)!, 8));
-  return `<div class="cub whole"><div class="stock">${groups.join('<i class="gap"></i>')}</div></div>`;
+  // each type is its own shelf, so only the shelf you point at swaps its rows
+  const groups = Object.keys(TYPE_NAMES).filter(t => byType.has(t)).map(t => `<div class="stock">${stock(byType.get(t)!, 8)}</div>`);
+  return `<div class="cub whole">${groups.join('')}</div>`;
 }
 
 function info(): string {
@@ -110,30 +111,44 @@ export async function openPantry(): Promise<void> {
   p.hidden = false;
 }
 
-/** Show one ingredient's note and outline it. If it stands in the back row, the two rows of its
- *  shelf trade places so it comes to the front. */
-function select(el: HTMLElement): void {
+let pinned = '';      // clicked: stays until a click elsewhere
+let swapTimer = 0;
+
+/** Show one ingredient's note and outline it (or clear when id is empty). */
+function show(id: string): void {
   const p = $('#pantry');
-  const id = el.dataset.ing!;
-  const st = el.closest<HTMLElement>('.stock');
-  p.querySelectorAll('.stock.swap').forEach(x => { if (x !== st) x.classList.remove('swap'); });
-  if (st && el.classList.contains('bk') !== st.classList.contains('swap')) st.classList.toggle('swap');
-  if (id === picked) return;
+  if (id === picked && (!id || p.querySelector('.pnote'))) return;
   picked = id;
   p.querySelectorAll('.it.on').forEach(x => x.classList.remove('on'));
-  el.classList.add('on');
   p.querySelector('.pnote')?.remove();
+  if (!id) return;
+  p.querySelector(`.it[data-ing="${CSS.escape(id)}"]`)?.classList.add('on');
   p.querySelector('.room')?.insertAdjacentHTML('beforeend', info());
 }
 
-/** Clear the note and put every shelf back the way it was. */
-function clear(): void {
-  const p = $('#pantry');
-  picked = '';
-  p.querySelectorAll('.it.on').forEach(x => x.classList.remove('on'));
-  p.querySelectorAll('.stock.swap').forEach(x => x.classList.remove('swap'));
-  p.querySelector('.pnote')?.remove();
+/** Bring a shelf's back row forward (or put every shelf back with null). */
+function swapTo(st: HTMLElement | null, on: boolean): void {
+  $('#pantry').querySelectorAll<HTMLElement>('.stock.swap').forEach(x => { if (x !== st) x.classList.remove('swap'); });
+  st?.classList.toggle('swap', on);
 }
+
+/** Whether an item currently stands in the back row of its shelf. */
+const behind = (el: HTMLElement) => el.classList.contains('bk') !== !!el.closest('.stock.swap');
+
+/** Where the pinned ingredient stands (its shelf keeps the swap that showed it). */
+const pinnedEl = () => pinned ? $('#pantry').querySelector<HTMLElement>(`.it[data-ing="${CSS.escape(pinned)}"]`) : null;
+
+/** Back to the pinned state, or to nothing. */
+function settle(): void {
+  clearTimeout(swapTimer);
+  show(pinned);
+  const el = pinnedEl();
+  if (!el) { swapTo(null, false); return; }
+  const st = el.closest<HTMLElement>('.stock')!;
+  swapTo(st, st.classList.contains('swap'));
+}
+
+function clear(): void { pinned = ''; settle(); swapTo(null, false); }
 
 export function initPantry(): void {
   const p = $('#pantry');
@@ -142,31 +157,62 @@ export function initPantry(): void {
     if (t.closest('.pnote .x')) { clear(); return; }
     if (t.closest('.x')) { p.hidden = true; clear(); return; }
     const m = t.closest<HTMLElement>('[data-mode]');
-    if (m) { mode = m.dataset.mode as 'cuisine' | 'type'; picked = ''; render(); p.querySelector('.shelves')!.scrollTop = 0; return; }
+    if (m) { mode = m.dataset.mode as 'cuisine' | 'type'; picked = pinned = ''; render(); p.querySelector('.shelves')!.scrollTop = 0; return; }
     const j = t.closest<HTMLElement>('.it.got');
-    if (j) { select(j); return; }
+    if (j) {
+      pinned = j.dataset.ing!;
+      clearTimeout(swapTimer);
+      if (behind(j)) { const st = j.closest<HTMLElement>('.stock')!; swapTo(st, !st.classList.contains('swap')); }
+      show(pinned);
+      return;
+    }
     if (!t.closest('.pnote')) clear();
   });
   // a click anywhere outside the pantry clears it too
-  document.addEventListener('click', e => { if (!p.hidden && picked && !p.contains(e.target as Node)) clear(); });
-  // hovering a known ingredient previews it; one name tag for the room sits under it
-  p.addEventListener('pointerover', e => {
-    const tg = p.querySelector<HTMLElement>('.ptag'), room = p.querySelector<HTMLElement>('.room');
-    const it = (e.target as HTMLElement).closest<HTMLElement>('.it.got');
+  document.addEventListener('click', e => { if (!p.hidden && pinned && !p.contains(e.target as Node)) clear(); });
+
+  // hovering previews; leaving puts things back. A back-row item brings its row forward only after
+  // the pointer rests on it, so the rows moving under the pointer can't make them flip back and forth.
+  const tag = () => p.querySelector<HTMLElement>('.ptag');
+  const placeTag = (it: HTMLElement) => {
+    const tg = tag(), room = p.querySelector<HTMLElement>('.room');
     if (!tg || !room) return;
-    if (!it) { tg.hidden = true; return; }
-    select(it);
-    // read the position after the swap has finished moving the item
-    const place = () => {
-      const r = it.getBoundingClientRect(), R = room.getBoundingClientRect();
-      tg.textContent = it.dataset.name!;
-      tg.hidden = false;
-      const half = tg.offsetWidth / 2, cx = r.left - R.left + r.width / 2;
-      tg.style.left = `${Math.round(Math.max(half + 4, Math.min(R.width - half - 4, cx)))}px`;
-      tg.style.top = `${Math.round(r.bottom - R.top + 4)}px`;
-    };
-    place();
-    setTimeout(() => { if (!tg.hidden && tg.textContent === it.dataset.name) place(); }, 260);
+    const r = it.getBoundingClientRect(), R = room.getBoundingClientRect();
+    tg.textContent = it.dataset.name!;
+    tg.hidden = false;
+    const half = tg.offsetWidth / 2, cx = r.left - R.left + r.width / 2;
+    tg.style.left = `${Math.round(Math.max(half + 4, Math.min(R.width - half - 4, cx)))}px`;
+    tg.style.top = `${Math.round(r.bottom - R.top + 4)}px`;
+  };
+  p.addEventListener('pointerover', e => {
+    const it = (e.target as HTMLElement).closest<HTMLElement>('.it.got');
+    if (!it) return;
+    clearTimeout(swapTimer);
+    show(it.dataset.ing!);
+    placeTag(it);
+    const st = it.closest<HTMLElement>('.stock')!;
+    // after a swap the shelf holds still until the pointer leaves it
+    if (behind(it) && !st.dataset.held) swapTimer = window.setTimeout(() => {
+      swapTo(st, !st.classList.contains('swap'));
+      st.dataset.held = '1';
+      setTimeout(() => { if (picked === it.dataset.ing) placeTag(it); }, 300);
+    }, 280);
   });
-  p.addEventListener('pointerleave', () => { const tg = p.querySelector<HTMLElement>('.ptag'); if (tg) tg.hidden = true; });
+  p.addEventListener('pointerout', e => {
+    const from = (e.target as HTMLElement).closest<HTMLElement>('.it.got');
+    if (!from) return;
+    const to = (e.relatedTarget as HTMLElement | null)?.closest?.('.it.got');
+    if (to) return;
+    const tg = tag(); if (tg) tg.hidden = true;
+    clearTimeout(swapTimer);
+    show(pinned);
+  });
+  // a shelf goes back to normal once the pointer leaves it (unless it holds the pinned item)
+  p.addEventListener('pointerout', e => {
+    const st = (e.target as HTMLElement).closest<HTMLElement>('.stock');
+    if (!st || st.contains(e.relatedTarget as Node)) return;
+    delete st.dataset.held;
+    if (st.classList.contains('swap') && pinnedEl()?.closest('.stock') !== st) st.classList.remove('swap');
+  });
+  p.addEventListener('pointerleave', () => { const tg = tag(); if (tg) tg.hidden = true; p.querySelectorAll<HTMLElement>('.stock[data-held]').forEach(x => delete x.dataset.held); settle(); });
 }
