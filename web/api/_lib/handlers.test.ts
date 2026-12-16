@@ -92,9 +92,10 @@ describe('me and profile', () => {
   });
   it('names a new chef after their Google name when it is free', async () => {
     const s = memStore();
-    expect(await getMe(s, A, NOW, '  Jonny   Hyun ')).toMatchObject({ body: { profile: { chefName: 'Jonny Hyun' } } });
-    expect(await getMe(s, B, NOW, 'jonny hyun')).toMatchObject({ body: { profile: { chefName: null } } });
-    expect(await getMe(s, B, NOW, 'Someone Else')).toMatchObject({ body: { profile: { chefName: null } } });
+    expect(await getMe(s, A, NOW, '  Jonny   Hyun ')).toMatchObject({ body: { profile: { chefName: 'Jonny Hyun', username: 'jonnyhyun' } } });
+    // names may repeat; usernames may not
+    expect(await getMe(s, B, NOW, 'jonny hyun')).toMatchObject({ body: { profile: { chefName: 'jonny hyun', username: null } } });
+    expect(await getMe(memStore(), B, NOW, 'Jö')).toMatchObject({ body: { profile: { chefName: 'Jö', username: null } } });
     expect(await getMe(memStore(), B, NOW, 'A name that is far too long for a chef')).toMatchObject({ body: { profile: { chefName: 'A name that is far too' } } });
   });
   it('recomputes an outdated snapshot', async () => {
@@ -108,12 +109,25 @@ describe('me and profile', () => {
   it('keeps chef names unique and avatars to cooked dishes', async () => {
     const s = memStore();
     expect((await patchProfile(s, A, { chefName: 'Jonny' }, NOW)).status).toBe(200);
-    expect((await patchProfile(s, B, { chefName: ' jonny ' }, NOW)).status).toBe(409);
+    expect((await patchProfile(s, B, { chefName: ' Jonny ' }, NOW)).status).toBe(200);
     expect((await patchProfile(s, B, { chefName: 'J' }, NOW)).status).toBe(400);
     expect((await patchProfile(s, B, { chefName: 'Jo*' }, NOW)).status).toBe(400);
     expect((await patchProfile(s, A, { avatarDish: 'bulgogi' }, NOW)).status).toBe(400);
     await postCook(s, A, { dish: 'bulgogi', at: AT }, NOW);
     expect((await patchProfile(s, A, { avatarDish: 'bulgogi' }, NOW)).status).toBe(200);
+  });
+  it('keeps usernames unique, lower case and plain', async () => {
+    const s = memStore();
+    expect(await patchProfile(s, A, { username: 'Jonny_1' }, NOW)).toMatchObject({ status: 200, body: { profile: { username: 'jonny_1' } } });
+    expect((await patchProfile(s, A, { username: 'jonny_1' }, NOW)).status).toBe(200);
+    expect((await patchProfile(s, B, { username: ' JONNY_1 ' }, NOW)).status).toBe(409);
+    for (const bad of ['jo', 'jo ny', 'jönny', 'a'.repeat(21), 5]) expect((await patchProfile(s, B, { username: bad }, NOW)).status).toBe(400);
+  });
+  it('answers 409, not 500, when two players claim a username at once', async () => {
+    const s = memStore();
+    await patchProfile(s, A, { username: 'jonny' }, NOW);
+    const racing = { ...s, profileByUsername: async () => null };
+    expect((await patchProfile(racing, B, { username: 'jonny' }, NOW)).status).toBe(409);
   });
   it('saves a home on the map and a known favorite cuisine', async () => {
     const s = memStore();
@@ -130,7 +144,8 @@ describe('me and profile', () => {
   it('finishes sign-up only with a chef name, and keeps the first time', async () => {
     const s = memStore();
     expect((await patchProfile(s, A, { onboarded: true }, NOW)).status).toBe(400);
-    expect(await patchProfile(s, A, { chefName: 'Jonny', onboarded: true }, NOW))
+    expect((await patchProfile(s, A, { chefName: 'Jonny', onboarded: true }, NOW)).status).toBe(400);
+    expect(await patchProfile(s, A, { chefName: 'Jonny', username: 'jonny', onboarded: true }, NOW))
       .toMatchObject({ status: 200, body: { profile: { onboardedAt: NOW } } });
     expect(await patchProfile(s, A, { onboarded: true }, '2026-12-20T00:00:00.000Z'))
       .toMatchObject({ body: { profile: { onboardedAt: NOW } } });

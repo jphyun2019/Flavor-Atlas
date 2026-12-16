@@ -58,7 +58,10 @@ export interface ProgressRow {
 
 export interface Profile {
   id: string;
+  /** Display name; may repeat between players. */
   chefName: string | null;
+  /** Unique handle: 3 to 20 of a-z, 0-9 and _. */
+  username: string | null;
   avatarDish: string | null;
   /** Home spot in map units (0 to 10200 across, 0 to 4541 down), or null. */
   homeX: number | null;
@@ -92,6 +95,10 @@ export interface Store {
   saveProgress(p: ProgressRow): Promise<void>;
   players(): Promise<string[]>;
   profile(player: string): Promise<Profile | null>;
-  profileByChefName(name: string): Promise<Profile | null>;
+  profileByUsername(username: string): Promise<Profile | null>;
+  /** Throws TakenError when the username belongs to another player. */
   upsertProfile(p: Partial<Profile> & { id: string }): Promise<Profile>;
 }
+
+/** A unique value (such as a username) another player already has. */
+export class TakenError extends Error {}

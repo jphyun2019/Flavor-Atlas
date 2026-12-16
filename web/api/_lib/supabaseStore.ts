@@ -1,7 +1,7 @@
 // Store backed by Supabase with the service role key (bypasses RLS; server only).
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type { Size } from '../../src/game/types.js';
-import type { CatalogDish, CookRow, Profile, ProgressRow, Store } from './store.js';
+import { TakenError, type CatalogDish, type CookRow, type Profile, type ProgressRow, type Store } from './store.js';
 import { normName } from './validate.js';
 
 type Row = Record<string, unknown>;
@@ -27,7 +27,7 @@ const cook = (r: Row): CookRow => ({
   note: (r.note as string) ?? null,
 });
 const profile = (r: Row): Profile => ({
-  id: r.id as string, chefName: (r.chef_name as string) ?? null, avatarDish: (r.avatar_dish as string) ?? null,
+  id: r.id as string, chefName: (r.chef_name as string) ?? null, username: (r.username as string) ?? null, avatarDish: (r.avatar_dish as string) ?? null,
   homeX: (r.home_x as number) ?? null, homeY: (r.home_y as number) ?? null, favoriteCuisine: (r.favorite_cuisine as string) ?? null,
   onboardedAt: (r.onboarded_at as string) ?? null, createdAt: r.created_at as string,
 });
@@ -139,19 +139,23 @@ export function supabaseStore(db: SupabaseClient = serviceClient()): Store {
       const rows = check(await db.from('profiles').select('*').eq('id', player));
       return rows.length ? profile(rows[0]) : null;
     },
-    async profileByChefName(name) {
-      const rows = check(await db.from('profiles').select('*').ilike('chef_name', like(normName(name))));
+    async profileByUsername(name) {
+      const rows = check(await db.from('profiles').select('*').eq('username', name));
       return rows.length ? profile(rows[0]) : null;
     },
     async upsertProfile(p) {
       const row: Row = { id: p.id };
       if (p.chefName !== undefined) row.chef_name = p.chefName;
+      if (p.username !== undefined) row.username = p.username;
       if (p.avatarDish !== undefined) row.avatar_dish = p.avatarDish;
       if (p.homeX !== undefined) row.home_x = p.homeX;
       if (p.homeY !== undefined) row.home_y = p.homeY;
       if (p.favoriteCuisine !== undefined) row.favorite_cuisine = p.favoriteCuisine;
       if (p.onboardedAt !== undefined) row.onboarded_at = p.onboardedAt;
-      return profile(check(await db.from('profiles').upsert(row).select('*').single()));
+      const r = await db.from('profiles').upsert(row).select('*').single();
+      // 23505: unique violation, when another player took the username a moment ago
+      if (r.error?.code === '23505') throw new TakenError('username taken');
+      return profile(check(r));
     },
   };
 }

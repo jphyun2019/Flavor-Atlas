@@ -50,7 +50,8 @@ export function showMenu(): void {
       + `<button class="mb" data-a="out">Sign out</button>`
     : `<button class="mb main" data-a="google">Sign in with Google</button>`
       + `<button class="mb" data-a="go">Explore the map</button>`;
-  const foot = p.signedIn ? (name ? `Signed in as ${esc(name)}` : '') : 'A world map of every dish you cook.';
+  const user = p.profile?.username;
+  const foot = p.signedIn ? (name ? `Signed in as ${esc(name)}${user ? ` <span class="un">@${esc(user)}</span>` : ''}` : '') : 'A world map of every dish you cook.';
   m.innerHTML = `<div class="ttl">${imgHtml(titleArt(), 'logo')}</div>`
     + `<nav class="mp paper" aria-label="Main menu">${buttons}</nav>`
     + (foot ? `<p class="mf">${foot}</p>` : '');
@@ -73,6 +74,8 @@ function hideMenu(): void {
 }
 
 /* ---------- chef form: name, home, favorite cuisine ---------- */
+const USER_OK = (u: string) => /^[a-z0-9_]{3,20}$/.test(u);
+const suggestUsername = (name: string) => name.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 20);
 const NAME_OK = (n: string) => n.length >= 2 && n.length <= 24 && !/[\u0000-\u001f<>*%,()"\\]/.test(n);
 
 /** A flag slot, filled in by fillFlags once that flag has loaded. */
@@ -106,7 +109,8 @@ export function showChefForm(fresh: boolean): void {
   f.innerHTML = `<div class="bh"><h2>${fresh ? 'New chef' : 'Edit chef'}</h2>`
     + (fresh ? '' : `<button class="x" type="button" aria-label="Close">${imgHtml(closeX(), 'px')}</button>`) + `</div>`
     + `<form class="cf" novalidate>`
-    + `<label class="fr"><span class="fl1">Chef name</span><input name="n" maxlength="24" autocomplete="nickname" spellcheck="false" value="${esc(prof?.chefName ?? '')}"></label>`
+    + `<div class="names"><label class="fr"><span class="fl1">Name</span><input name="n" maxlength="24" autocomplete="name" spellcheck="false" value="${esc(prof?.chefName ?? '')}"></label>`
+    + `<label class="fr"><span class="fl1">Username</span><span class="at"><i>@</i><input name="u" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" value="${esc(prof?.username ?? suggestUsername(prof?.chefName ?? ''))}"></span></label></div>`
     + `<div class="fr"><span class="fl1">Home</span><b class="pickd" id="homeName"></b></div>`
     + `<div class="mapw"><p class="mload">Loading map</p><span class="mtag" hidden></span></div>`
     + `<div class="fr"><span class="fl1">Favorite cuisine</span><b class="pickd" id="favName"></b></div>`
@@ -115,7 +119,7 @@ export function showChefForm(fresh: boolean): void {
     + (fresh ? `<button type="button" class="mb sm" data-a="out">Sign out</button>` : `<button type="button" class="mb sm" data-a="cancel">Cancel</button>`)
     + `<button type="submit" class="mb main sm">${fresh ? 'Start cooking' : 'Save'}</button></div>`
     + `</form>`;
-  const form = f.querySelector('form')!, input = form.querySelector('input')!, errEl = form.querySelector('.ferr')!;
+  const form = f.querySelector('form')!, input = form.querySelector<HTMLInputElement>('input[name=n]')!, uInput = form.querySelector<HTMLInputElement>('input[name=u]')!, errEl = form.querySelector('.ferr')!;
   const homeName = f.querySelector('#homeName')!, favName = f.querySelector('#favName')!, tag = f.querySelector<HTMLElement>('.mtag')!;
   const showHome = () => { homeName.textContent = home ? (cuisineAt(home.x, home.y)?.name ?? 'At sea') : 'Click the map'; };
   const showFav = () => { favName.textContent = fav ? CUISINES.find(c => c.id === fav)?.name ?? '' : 'Pick one'; };
@@ -159,15 +163,21 @@ export function showChefForm(fresh: boolean): void {
       input.focus();
       return;
     }
+    const u = uInput.value.trim().toLowerCase();
+    if (!USER_OK(u)) {
+      errEl.textContent = 'Usernames are 3 to 20 letters, numbers or _.';
+      uInput.focus();
+      return;
+    }
     busy = true;
     errEl.textContent = '';
     try {
-      const saved = await saveProfile({ chefName: n, home, favoriteCuisine: fav, ...(fresh ? { onboarded: true as const } : {}) });
+      const saved = await saveProfile({ chefName: n, username: u, home, favoriteCuisine: fav, ...(fresh ? { onboarded: true as const } : {}) });
       afterSave(saved);
       close();
       if (fresh) toastFn(`Welcome, ${saved.chefName}.`);
     } catch (x) {
-      errEl.textContent = x instanceof ApiError && x.status === 409 ? 'Another chef has that name. Try another.' : 'Could not save. Try again.';
+      errEl.textContent = x instanceof ApiError && x.status === 409 ? 'That username is taken. Try another.' : 'Could not save. Try again.';
     } finally {
       busy = false;
     }

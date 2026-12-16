@@ -49,7 +49,7 @@ export async function openProfile(): Promise<void> {
   const favStars = fav ? currentState().cuisines[fav.id] : undefined;
   const since = prof?.createdAt ? new Date(prof.createdAt).toLocaleString('en-US', { month: 'long', year: 'numeric' }) : '';
   const hasHome = prof?.homeX != null && prof.homeY != null;
-  el.innerHTML = `<div class="bh"><h2>${esc(prof?.chefName ?? 'Chef')}</h2>`
+  el.innerHTML = `<div class="bh"><h2>${esc(prof?.chefName ?? 'Chef')}${prof?.username ? ` <small>@${esc(prof.username)}</small>` : ''}</h2>`
     + `<button class="mb sm" data-a="edit">Edit</button>`
     + `<button class="x" aria-label="Close">${imgHtml(closeX(), 'px')}</button></div>`
     + `<div class="pf">`

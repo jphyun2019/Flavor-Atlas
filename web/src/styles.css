@@ -315,6 +315,12 @@ button.row:hover{background:rgba(242,182,50,.16)}
 .cf{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:8px;padding:16px;scrollbar-width:thin;scrollbar-color:#4a3f37 transparent}
 .fr{display:flex;align-items:center;gap:12px;min-height:28px}
 .fl1{font:var(--t-name);color:var(--cream);flex:none}
+.names{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px}
+.at{flex:1;display:flex;align-items:center;position:relative}
+.at i{position:absolute;left:14px;font-style:normal;font:var(--t-name);color:var(--dsoft);pointer-events:none;z-index:1}
+.cf .at input{padding-left:30px}
+.un{color:var(--brassL)}
+.bh h2 small{font:var(--t-body);color:var(--brassL);text-shadow:0 2px 0 #24130b;margin-left:8px}
 .pickd{margin-left:auto;font-weight:400;color:var(--brassL)}
 .cf input{flex:1;height:44px;padding:0 8px;font:var(--t-name);color:var(--cream);background:#16110e;caret-color:var(--brassL);
  border:6px solid transparent;border-image:var(--a-btn-dark) 4 fill / 8px;image-rendering:pixelated;outline:none}
@@ -373,6 +379,7 @@ button.row:hover{background:rgba(242,182,50,.16)}
  #signup{width:calc(100% - 16px);max-height:calc(100% - 16px)}
  .cf{padding:12px 8px}
  .czs{flex-basis:160px}
+ .names{grid-template-columns:1fr}
  #profile{top:calc(112px + env(safe-area-inset-top,0px));width:calc(100% - 16px);max-height:calc(100% - 200px)}
  .pst{grid-template-columns:repeat(2,1fr)}
  .pcards{grid-template-columns:1fr}
