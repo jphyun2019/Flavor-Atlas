@@ -171,7 +171,7 @@ export function initPantry(): void {
   // a click anywhere outside the pantry clears it too
   document.addEventListener('click', e => { if (!p.hidden && pinned && !p.contains(e.target as Node)) clear(); });
 
-  // hovering previews; leaving puts things back. A back-row item brings its row forward only after
+  // hovering shows the name tag only; leaving puts the shelf back. A back-row item brings its row forward only after
   // the pointer rests on it, so the rows moving under the pointer can't make them flip back and forth.
   const tag = () => p.querySelector<HTMLElement>('.ptag');
   const placeTag = (it: HTMLElement) => {
@@ -188,14 +188,13 @@ export function initPantry(): void {
     const it = (e.target as HTMLElement).closest<HTMLElement>('.it.got');
     if (!it) return;
     clearTimeout(swapTimer);
-    show(it.dataset.ing!);
-    placeTag(it);
+    placeTag(it);   // hover names it; only a click opens the note
     const st = it.closest<HTMLElement>('.stock')!;
     // after a swap the shelf holds still until the pointer leaves it
     if (behind(it) && !st.dataset.held) swapTimer = window.setTimeout(() => {
       swapTo(st, !st.classList.contains('swap'));
       st.dataset.held = '1';
-      setTimeout(() => { if (picked === it.dataset.ing) placeTag(it); }, 300);
+      setTimeout(() => { if (tag()?.textContent === it.dataset.name && !tag()!.hidden) placeTag(it); }, 300);
     }, 280);
   });
   p.addEventListener('pointerout', e => {
@@ -205,7 +204,6 @@ export function initPantry(): void {
     if (to) return;
     const tg = tag(); if (tg) tg.hidden = true;
     clearTimeout(swapTimer);
-    show(pinned);
   });
   // a shelf goes back to normal once the pointer leaves it (unless it holds the pinned item)
   p.addEventListener('pointerout', e => {

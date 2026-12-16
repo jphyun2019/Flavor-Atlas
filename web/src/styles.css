@@ -76,7 +76,7 @@ img.spr.up{width:96px;height:96px}
 .ph h2{margin:0;font:var(--t-title);line-height:28px}
 .ph .nat{font:var(--t-name);color:var(--soft)}
 .ph .sub{flex-basis:100%;margin:0;color:var(--soft)}
-.ph img.badge{flex:none;width:72px;height:80px;margin:0 0 4px}
+.ph img.badge{flex:none;width:64px;height:80px;margin:0 0 4px;image-rendering:auto}
 .x{flex:none;width:28px;height:28px;font:var(--t-title);line-height:28px;color:var(--soft)}
 .x:hover{color:var(--red)}
 .nb h3{margin:28px 0 0;font:var(--t-name);color:var(--ink)}
