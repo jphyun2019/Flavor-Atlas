@@ -1,7 +1,6 @@
 // Inputs shared by the game modules. Scores are never stored: they are derived from these.
 
 export type Size = 1 | 2 | 3;
-export type Reach = 'local' | 'regional' | 'global';
 
 /** A dish Jonny has made real. `cuisines` is its home, or several for a truly shared dish. */
 export interface Dish {
@@ -22,8 +21,7 @@ export interface Cook {
   imported: boolean;
 }
 
-/** Static data the rules read. `reach` = how many cuisines' pantry lists name the ingredient. */
+/** Static data the rules read. */
 export interface RulesData {
   size: Record<string, Size>;
-  reach: Record<string, number>;
 }

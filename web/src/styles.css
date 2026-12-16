@@ -76,7 +76,7 @@ img.spr.up{width:96px;height:96px}
 .ph h2{margin:0;font:var(--t-title);line-height:28px}
 .ph .nat{font:var(--t-name);color:var(--soft)}
 .ph .sub{flex-basis:100%;margin:0;color:var(--soft)}
-.ph img.badge{flex:none;width:64px;height:80px;margin:0 0 4px;image-rendering:auto}
+.ph img.badge{flex:none;width:64px;height:86px;margin:0 0 4px;image-rendering:auto}
 .x{flex:none;width:28px;height:28px;font:var(--t-title);line-height:28px;color:var(--soft)}
 .x:hover{color:var(--red)}
 .nb h3{margin:28px 0 0;font:var(--t-name);color:var(--ink)}
@@ -243,7 +243,7 @@ button.row:hover{background:rgba(242,182,50,.16)}
  background:radial-gradient(circle at 50% 30px,rgba(255,200,120,.13) 0 64px,rgba(255,200,120,.10) 64px 128px,rgba(255,200,120,.07) 128px 208px,rgba(255,200,120,.04) 208px 304px,transparent 304px),
  radial-gradient(ellipse 80% 95% at 50% 20%,transparent 60%,rgba(0,0,0,.25) 78%,rgba(0,0,0,.45))}
 .room .lamp{position:absolute;top:-8px;left:50%;margin-left:-14px;width:28px;height:52px;z-index:3;pointer-events:none}
-.room .ptag{position:absolute;z-index:6;transform:translateX(-50%);padding:0 4px;white-space:nowrap;pointer-events:none;font:var(--t-body);line-height:16px;color:var(--ink);
+.room .ptag{position:absolute;z-index:8;transform:translateX(-50%);padding:0 4px;white-space:nowrap;pointer-events:none;font:var(--t-body);line-height:16px;color:var(--ink);
  border:6px solid transparent;border-image:var(--a-tag) 3 fill / 6px;image-rendering:pixelated}
 /* the picked ingredient: a small note pinned in the corner of the cupboard */
 .pnote{position:absolute;right:12px;bottom:12px;z-index:7;width:248px;max-height:calc(100% - 24px);overflow:auto;filter:drop-shadow(4px 4px 0 rgba(0,0,0,.5))}
@@ -252,10 +252,21 @@ button.row:hover{background:rgba(242,182,50,.16)}
 .pnote h3{margin:0;font:var(--t-name)}
 .pnote .nat{color:var(--soft)}
 .pnote .x{position:absolute;top:0;right:4px;color:var(--soft);font:var(--t-title)}
-.lvl{display:flex;align-items:center;height:28px}
-.lvl .bar{display:flex;gap:4px}
-.lvl .bar i{width:14px;height:10px;background:#d8ccb4;box-shadow:0 0 0 2px #7d6a52}
-.lvl .bar i.on{background:#6fae4a;box-shadow:0 0 0 2px #3f6a26,inset 0 2px 0 #9fd07a}
+.lvl{display:flex;align-items:center;gap:8px;height:28px}
+.lvl b{font-weight:400;color:var(--brassL)}
+.lvl .bar{flex:1;height:8px;background:#16110e;box-shadow:0 0 0 2px #0b0806}
+.lvl .bar i{display:block;height:100%;background:#6fae4a;box-shadow:inset 0 2px 0 #9fd07a;min-width:2px}
+/* the pantry note's frame follows the ingredient level: wood, copper, silver, gold, glowing gold */
+.pnote.band1{box-shadow:0 0 0 2px #120c08,0 0 0 4px #d9a066,0 0 0 6px #8a5a32,0 0 0 8px #120c08}
+.pnote.band2{box-shadow:0 0 0 2px #120c08,0 0 0 4px #ffc59a,0 0 0 6px #b5683a,0 0 0 8px #120c08}
+.pnote.band3{box-shadow:0 0 0 2px #120c08,0 0 0 4px #ffffff,0 0 0 6px #a9b2c2,0 0 0 8px #120c08}
+.pnote.band4{box-shadow:0 0 0 2px #120c08,0 0 0 4px #fff0a6,0 0 0 6px #e0a42a,0 0 0 8px #120c08}
+.pnote.band5{box-shadow:0 0 0 2px #120c08,0 0 0 4px #fffbe0,0 0 0 6px #f2b632,0 0 0 8px #120c08,0 0 12px 8px rgba(255,210,90,.35)}
+.pnote .dsh{display:inline-block;border-radius:2px}
+.pnote .dsh:hover{background:rgba(242,212,142,.14)}
+.bnote .tg{display:inline-block}
+#book .btag{position:absolute;z-index:8;transform:translateX(-50%);padding:0 4px;white-space:nowrap;pointer-events:none;font:var(--t-body);line-height:16px;color:var(--ink);
+ border:6px solid transparent;border-image:var(--a-tag) 3 fill / 6px;image-rendering:pixelated}
 
 @media (max-width:760px){
  #book,#pantry{top:calc(96px + env(safe-area-inset-top,0px));width:calc(100% - 16px);bottom:calc(76px + env(safe-area-inset-bottom,0px))}

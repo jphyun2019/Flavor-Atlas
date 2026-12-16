@@ -19,11 +19,11 @@ describe("Jonny's current standing", () => {
     expect(s.level.level).toBe(EXPECTED_LEVEL);
   });
 
-  it('has soy sauce at 3 stars and no chicken stock', () => {
-    expect(s.ingredients.soy_sauce.stars).toBe(3);
+  it('has soy sauce levelled up and no chicken stock', () => {
+    expect(s.ingredients.soy_sauce.level).toBeGreaterThanOrEqual(5);
     expect(s.ingredients.chicken_stock).toBeUndefined();
   });
 });
 
-const EXPECTED_XP = 4200;
-const EXPECTED_LEVEL = 20;
+const EXPECTED_XP = 4120;
+const EXPECTED_LEVEL = 19;
