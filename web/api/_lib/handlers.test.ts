@@ -90,6 +90,13 @@ describe('me and profile', () => {
     expect(r.status).toBe(200);
     expect(r.body).toMatchObject({ profile: { id: A, chefName: null }, progress: { xp: 0, level: 1, rulesVersion: RULES_VERSION } });
   });
+  it('names a new chef after their Google name when it is free', async () => {
+    const s = memStore();
+    expect(await getMe(s, A, NOW, '  Jonny   Hyun ')).toMatchObject({ body: { profile: { chefName: 'Jonny Hyun' } } });
+    expect(await getMe(s, B, NOW, 'jonny hyun')).toMatchObject({ body: { profile: { chefName: null } } });
+    expect(await getMe(s, B, NOW, 'Someone Else')).toMatchObject({ body: { profile: { chefName: null } } });
+    expect(await getMe(memStore(), B, NOW, 'A name that is far too long for a chef')).toMatchObject({ body: { profile: { chefName: 'A name that is far too' } } });
+  });
   it('recomputes an outdated snapshot', async () => {
     const s = memStore();
     await postCook(s, A, { dish: 'bulgogi', at: AT }, NOW);

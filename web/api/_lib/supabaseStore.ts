@@ -6,9 +6,15 @@ import { normName } from './validate.js';
 
 type Row = Record<string, unknown>;
 
-function check<T>(r: { data: T | null; error: { message: string } | null }): T {
+/** A read's rows; throws on an error or missing data. */
+export function check<T>(r: { data: T | null; error: { message: string } | null }): T {
   if (r.error || r.data === null) throw new Error(r.error?.message ?? 'no data');
   return r.data;
+}
+
+/** A write that returns no rows: throws only on an error. */
+export function checkWrite(r: { data?: unknown; error: { message: string } | null }): void {
+  if (r.error) throw new Error(r.error.message);
 }
 
 const dish = (r: Row): CatalogDish => ({
@@ -80,7 +86,7 @@ export function supabaseStore(db: SupabaseClient = serviceClient()): Store {
       return check(await db.from('ingredients').select('id').in('id', ids).eq('status', 'live')).map(r => r.id as string);
     },
     async insertIngredient(id, i, addedBy) {
-      check(await db.from('ingredients').insert({ id, name: i.name, native: i.native ?? null, type: i.type, cuisines: i.cuisines, source: 'player', added_by: addedBy }));
+      checkWrite(await db.from('ingredients').insert({ id, name: i.name, native: i.native ?? null, type: i.type, cuisines: i.cuisines, source: 'player', added_by: addedBy }));
       return { id };
     },
     async cooks(player) {
@@ -110,7 +116,7 @@ export function supabaseStore(db: SupabaseClient = serviceClient()): Store {
       return rows.length ? progress(rows[0]) : null;
     },
     async saveProgress(p) {
-      check(await db.from('progress').upsert({
+      checkWrite(await db.from('progress').upsert({
         player: p.player, xp: p.xp, level: p.level, gold: p.gold, cuisines: p.cuisines, ingredients: p.ingredients,
         dishes: p.dishes, quests: p.quests, rules_version: p.rulesVersion, updated_at: p.updatedAt,
       }));
