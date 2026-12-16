@@ -93,6 +93,7 @@ function info(): string {
   return `<aside class="pnote nb band${band}">${x}<div class="pic">${imgHtml(up(ISPR[picked]), 'spr big')}</div><h3>${esc(name)}</h3>` +
     (native && native !== name ? `<p class="nat">${esc(native)}</p>` : '') +
     `<p class="lvl"><b>Lv ${lvl}</b><span class="bar"><i style="width:${pct}%"></i></span></p>` +
+    (st ? `<p class="lxp">${st.into} / ${st.next} XP to Lv ${lvl + 1}</p>` : '') +
     `<div class="ings">${mine.map(o => `<button class="dsh" data-dish="${esc(o.d.id)}" data-name="${esc(o.d.name)}" aria-label="${esc(o.d.name)}">${imgHtml(DSPR[o.d.id], 'spr')}</button>`).join('')}</div></aside>`;
 }
 

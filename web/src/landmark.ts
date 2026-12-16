@@ -169,17 +169,28 @@ export const FBW = 40, FBH = 54, FBAX = 20, FBAY = 51;
 export function flagBox(k: number): { w: number; h: number; ax: number; ay: number } {
   return { w: FBW * k, h: FBH * k, ax: FBAX * k, ay: FBAY * k };
 }
-const FRAME: Record<number, [string, string, string]> = {   // light, mid, dark
-  1: ['#e0b07a', '#a8703e', '#5e3a1c'],
-  2: ['#ffc59a', '#cc7a48', '#6e3418'],
-  3: ['#ffffff', '#bfc7d4', '#5c6574'],
-  4: ['#fff3b0', '#f0b232', '#8a5a0a'],
-  5: ['#fff3b0', '#f0b232', '#8a5a0a'],
-  6: ['#fffbe0', '#ffcc3a', '#9a6608'],
+interface Mat { L: string; M: string; D: string; K: string }
+const MAT: Record<string, Mat> = {
+  wood: { L: '#c9955e', M: '#8f5d33', D: '#5a371b', K: '#2e1a0c' },
+  copper: { L: '#ffd0a8', M: '#e0844a', D: '#9a4520', K: '#4a1e0a' },
+  silver: { L: '#ffffff', M: '#c3cad6', D: '#6f7888', K: '#2c313a' },
+  gold: { L: '#fff6c0', M: '#f2b632', D: '#a8700f', K: '#4e3206' },
 };
+const matOf = (tier: number): Mat => MAT[tier <= 1 ? 'wood' : tier === 2 ? 'copper' : tier === 3 ? 'silver' : 'gold'];
 const fcache = new Map<string, HTMLCanvasElement>();
 onFlagLoad(() => fcache.clear());
 
+/** A five-pointed star path. */
+function starPath(c: CanvasRenderingContext2D, x: number, y: number, rr: number): void {
+  c.beginPath();
+  for (let i = 0; i < 10; i++) {
+    const a = -Math.PI / 2 + (i * Math.PI) / 5, q = i % 2 ? rr * 0.45 : rr;
+    c.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q);
+  }
+  c.closePath();
+}
+
+/** Tier 0 uncharted; 1 wood (charted); 2 copper (1 star); 3 silver; 4 gold; 5 gold with laurels; 6 radiant. */
 export function flagBadge(id: string, tier: number, k = 1): HTMLCanvasElement {
   const dpr = Math.min(2, window.devicePixelRatio || 1), s = k * dpr, key = `${id}:${tier}:${s}`;
   const hit = fcache.get(key);
@@ -188,40 +199,87 @@ export function flagBadge(id: string, tier: number, k = 1): HTMLCanvasElement {
   cv.width = Math.ceil(FBW * s); cv.height = Math.ceil(FBH * s);
   const c = cv.getContext('2d')!;
   c.scale(s, s);
-  const cx = 20, cy = 23, charted = tier > 0, R = charted ? 17 : 15, r = charted ? 13.5 : 14;
-  const [L, M, D] = FRAME[tier] ?? ['#d8d8d8', '#9a9a9a', '#3a3a3a'];
-  // glow for radiant
+  const cx = 20, cy = 23, charted = tier > 0, R = charted ? 16.5 : 14, r = charted ? 11.5 : 13;
+  const m = matOf(tier), TAU = Math.PI * 2;
+  const ringPath = () => { c.beginPath(); c.arc(cx, cy, R, 0, TAU); c.arc(cx, cy, r, 0, TAU, true); };
+
+  // radiant: soft sunburst behind everything
   if (tier >= 6) {
-    const g = c.createRadialGradient(cx, cy, R - 2, cx, cy, R + 6);
-    g.addColorStop(0, 'rgba(255,220,110,.7)'); g.addColorStop(1, 'rgba(255,220,110,0)');
-    c.fillStyle = g; c.beginPath(); c.arc(cx, cy, R + 6, 0, 7); c.fill();
+    c.save();
+    c.translate(cx, cy);
+    for (let i = 0; i < 12; i++) {
+      c.rotate(TAU / 12);
+      const g = c.createLinearGradient(0, 0, 0, -R - 8);
+      g.addColorStop(0, 'rgba(255,214,90,.0)'); g.addColorStop(0.55, 'rgba(255,214,90,.75)'); g.addColorStop(1, 'rgba(255,214,90,0)');
+      c.fillStyle = g;
+      c.beginPath(); c.moveTo(-2.4, 0); c.lineTo(0, -R - 8); c.lineTo(2.4, 0); c.fill();
+    }
+    c.restore();
   }
   // ground shadow
-  c.fillStyle = 'rgba(20,12,4,.3)';
-  c.beginPath(); c.ellipse(cx, FBAY + 0.5, 6, 2, 0, 0, 7); c.fill();
-  // pin: circle with a tip, filled with the frame
-  const pin = () => {
-    c.beginPath();
-    c.arc(cx, cy, R, Math.PI * 0.5 + 0.42, Math.PI * 2.5 - 0.42);
-    c.lineTo(cx, FBAY);
-    c.closePath();
-  };
+  c.fillStyle = 'rgba(20,12,4,.32)';
+  c.beginPath(); c.ellipse(cx, FBAY + 0.5, 5.5, 1.8, 0, 0, TAU); c.fill();
+
+  // pin tip, with a ridge down the middle lit on the left
+  const tip = () => { c.beginPath(); c.moveTo(cx - 7, cy + R - 5); c.quadraticCurveTo(cx - 2, cy + R + 4, cx, FBAY); c.quadraticCurveTo(cx + 2, cy + R + 4, cx + 7, cy + R - 5); c.closePath(); };
+  tip();
   if (charted) {
-    pin();
+    const g = c.createLinearGradient(cx - 7, 0, cx + 7, 0);
+    g.addColorStop(0, m.L); g.addColorStop(0.5, m.M); g.addColorStop(1, m.D);
+    c.fillStyle = g;
+  } else c.fillStyle = '#4a4744';
+  c.fill(); c.lineWidth = 1; c.strokeStyle = charted ? m.K : '#1e1c1a'; c.stroke();
+  if (charted) { c.beginPath(); c.moveTo(cx, cy + R); c.lineTo(cx, FBAY - 1.5); c.strokeStyle = 'rgba(255,255,255,.35)'; c.lineWidth = 0.7; c.stroke(); }
+
+  if (charted) {
+    // laurel wreath behind the ring
+    if (tier >= 5) {
+      for (const sd of [-1, 1]) {
+        c.strokeStyle = '#3c5a1a'; c.lineWidth = 1;
+        c.beginPath(); c.arc(cx, cy, R + 1.5, Math.PI / 2 + sd * 0.5, Math.PI / 2 + sd * 2.5, sd < 0); c.stroke();
+        for (let i = 0; i < 6; i++) {
+          const a = Math.PI / 2 + sd * (0.65 + i * 0.36), x = cx + Math.cos(a) * (R + 2.2), y = cy + Math.sin(a) * (R + 2.2);
+          c.beginPath(); c.ellipse(x, y, 3.4, 1.5, a + sd * 1.1, 0, TAU);
+          c.fillStyle = i % 2 ? '#6f9e34' : '#88b84a'; c.fill(); c.strokeStyle = '#2f4a14'; c.lineWidth = 0.6; c.stroke();
+        }
+      }
+    }
+    // ring body: metal or wood, lit from the upper left
+    ringPath();
     const g = c.createLinearGradient(cx - R, cy - R, cx + R, cy + R);
-    g.addColorStop(0, L); g.addColorStop(0.45, M); g.addColorStop(1, D);
-    c.fillStyle = g; c.fill();
-    c.lineWidth = 1.5; c.strokeStyle = D; c.stroke();
-    // inner bevel: dark ring right inside the frame
-    c.beginPath(); c.arc(cx, cy, r + 1.2, 0, 7); c.fillStyle = D; c.fill();
-  } else {
-    pin();
-    c.fillStyle = '#3a3836'; c.fill();
+    g.addColorStop(0, m.L); g.addColorStop(0.42, m.M); g.addColorStop(1, m.D);
+    c.fillStyle = g; c.fill('evenodd');
+    c.save(); ringPath(); c.clip('evenodd');
+    if (tier === 1) {
+      // wood: grain rings and two knots, matte
+      c.strokeStyle = 'rgba(46,26,12,.45)'; c.lineWidth = 0.6;
+      for (const [rr, a0, a1] of [[15.2, 0.3, 2.4], [14.1, 2.9, 5.1], [13.0, 4.4, 6.6], [12.4, 1.1, 3.0], [15.6, 3.6, 5.6]] as const) { c.beginPath(); c.arc(cx, cy, rr, a0, a1); c.stroke(); }
+      for (const a of [0.9, 4.2]) { const x = cx + Math.cos(a) * 14, y = cy + Math.sin(a) * 14; c.fillStyle = '#4a2c14'; c.beginPath(); c.ellipse(x, y, 1.6, 1, a, 0, TAU); c.fill(); }
+    } else if (tier === 2) {
+      // copper: hammered dimples and green patina low on the right
+      for (let i = 0; i < 18; i++) { const a = i * 0.349 + 0.2, rr = 13.2 + (i % 3) * 1.1, x = cx + Math.cos(a) * rr, y = cy + Math.sin(a) * rr; c.fillStyle = 'rgba(255,230,200,.35)'; c.beginPath(); c.arc(x - 0.3, y - 0.3, 0.6, 0, TAU); c.fill(); c.fillStyle = 'rgba(90,30,8,.35)'; c.beginPath(); c.arc(x + 0.3, y + 0.3, 0.6, 0, TAU); c.fill(); }
+      for (const [a, rr, z] of [[0.5, 15, 1.8], [0.9, 12.8, 1.3], [1.3, 15.3, 1.2], [5.9, 13.5, 1.1]] as const) { c.fillStyle = 'rgba(64,170,140,.7)'; c.beginPath(); c.arc(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr, z, 0, TAU); c.fill(); }
+    } else if (tier === 3) {
+      // silver: engraved ticks all round
+      c.strokeStyle = 'rgba(44,49,58,.55)'; c.lineWidth = 0.6;
+      for (let i = 0; i < 32; i++) { const a = (i / 32) * TAU; c.beginPath(); c.moveTo(cx + Math.cos(a) * (r + 1.2), cy + Math.sin(a) * (r + 1.2)); c.lineTo(cx + Math.cos(a) * (r + (i % 4 ? 2.4 : 3.6)), cy + Math.sin(a) * (r + (i % 4 ? 2.4 : 3.6))); c.stroke(); }
+    } else {
+      // gold: a beaded band
+      for (let i = 0; i < 22; i++) { const a = (i / 22) * TAU, x = cx + Math.cos(a) * ((R + r) / 2), y = cy + Math.sin(a) * ((R + r) / 2); c.fillStyle = m.D; c.beginPath(); c.arc(x + 0.35, y + 0.35, 1.25, 0, TAU); c.fill(); c.fillStyle = m.L; c.beginPath(); c.arc(x - 0.2, y - 0.2, 1, 0, TAU); c.fill(); }
+    }
+    c.restore();
+    // rivets at the four corners for metals
+    if (tier >= 2 && tier <= 3) for (const a of [0.785, 2.356, 3.927, 5.498]) { const x = cx + Math.cos(a) * ((R + r) / 2), y = cy + Math.sin(a) * ((R + r) / 2); c.fillStyle = m.K; c.beginPath(); c.arc(x + 0.3, y + 0.4, 1.4, 0, TAU); c.fill(); c.fillStyle = m.M; c.beginPath(); c.arc(x, y, 1.2, 0, TAU); c.fill(); c.fillStyle = m.L; c.beginPath(); c.arc(x - 0.4, y - 0.4, 0.5, 0, TAU); c.fill(); }
+    // shine along the upper left, edges
+    c.beginPath(); c.arc(cx, cy, R - 0.9, Math.PI * 1.05, Math.PI * 1.6); c.strokeStyle = 'rgba(255,255,255,.6)'; c.lineWidth = 0.9; c.stroke();
+    c.beginPath(); c.arc(cx, cy, R, 0, TAU); c.strokeStyle = m.K; c.lineWidth = 1.1; c.stroke();
+    c.beginPath(); c.arc(cx, cy, r + 0.5, 0, TAU); c.strokeStyle = m.K; c.lineWidth = 1.4; c.stroke();
   }
-  // flags
+
+  // flags behind glass
   const codes = FLAGS[id] ?? [], ims = codes.map(flagImg);
   c.save();
-  c.beginPath(); c.arc(cx, cy, r, 0, 7); c.clip();
+  c.beginPath(); c.arc(cx, cy, r, 0, TAU); c.clip();
   c.fillStyle = '#ddd'; c.fillRect(cx - r, cy - r, r * 2, r * 2);
   if (!charted) c.filter = 'grayscale(1) brightness(.9)';
   const n = ims.length, x0 = cx - r, y0 = cy - r, S = r * 2;
@@ -232,47 +290,32 @@ export function flagBadge(id: string, tier: number, k = 1): HTMLCanvasElement {
     else { const w = S / n; c.drawImage(im, im.width * (0.5 - 0.5 / n), 0, im.width / n, im.height, x0 + i * w, y0, w, S); }
   });
   c.filter = 'none';
-  // dividers between slices
-  c.strokeStyle = 'rgba(20,14,8,.55)'; c.lineWidth = 1;
+  c.strokeStyle = 'rgba(20,14,8,.55)'; c.lineWidth = 0.8;
   c.beginPath();
   if (n === 4) { c.moveTo(cx, y0); c.lineTo(cx, y0 + S); c.moveTo(x0, cy); c.lineTo(x0 + S, cy); }
   else for (let i = 1; i < n; i++) { const x = x0 + (S / n) * i; c.moveTo(x, y0); c.lineTo(x, y0 + S); }
   c.stroke();
-  // glass: soft light from the upper left, shade lower right
-  const gl = c.createLinearGradient(cx - r, cy - r, cx + r, cy + r);
-  gl.addColorStop(0, 'rgba(255,255,255,.28)'); gl.addColorStop(0.5, 'rgba(255,255,255,0)'); gl.addColorStop(1, 'rgba(0,0,0,.22)');
-  c.fillStyle = gl; c.fillRect(x0, y0, S, S);
+  // inner shadow under the rim, then a glass glint
+  const sh = c.createRadialGradient(cx, cy, r - 3, cx, cy, r);
+  sh.addColorStop(0, 'rgba(0,0,0,0)'); sh.addColorStop(1, 'rgba(0,0,0,.35)');
+  c.fillStyle = sh; c.fillRect(x0, y0, S, S);
+  c.beginPath(); c.ellipse(cx - r * 0.35, cy - r * 0.45, r * 0.55, r * 0.22, -0.6, 0, TAU); c.fillStyle = 'rgba(255,255,255,.28)'; c.fill();
   c.restore();
-  // thin outline around the flags
-  c.beginPath(); c.arc(cx, cy, r, 0, 7);
-  c.lineWidth = charted ? 1 : 1.5; c.strokeStyle = charted ? 'rgba(0,0,0,.45)' : '#1e1c1a'; c.stroke();
-  // laurels
-  if (tier >= 5) {
-    c.fillStyle = '#5f8f2e'; c.strokeStyle = '#2f4a14'; c.lineWidth = 0.8;
-    for (const sd of [-1, 1]) for (let i = 0; i < 4; i++) {
-      const a = Math.PI / 2 + sd * (1.0 + i * 0.42), x = cx + Math.cos(a) * (R + 1.5), y = cy + Math.sin(a) * (R + 1.5);
-      c.beginPath(); c.ellipse(x, y, 3.2, 1.6, a + sd * 0.9, 0, 7); c.fill(); c.stroke();
-    }
+  if (!charted) { c.beginPath(); c.arc(cx, cy, r, 0, TAU); c.lineWidth = 1.4; c.strokeStyle = '#1e1c1a'; c.stroke(); }
+
+  // radiant: a cut gem set at the top of the ring
+  if (tier >= 6) {
+    const gx = cx, gy = cy + R - 0.5;   // hangs where the ring meets the tip
+    c.beginPath(); c.moveTo(gx, gy - 3.2); c.lineTo(gx + 3, gy); c.lineTo(gx, gy + 3.2); c.lineTo(gx - 3, gy); c.closePath();
+    c.fillStyle = '#e0465a'; c.fill(); c.strokeStyle = '#5a0e18'; c.lineWidth = 0.8; c.stroke();
+    c.beginPath(); c.moveTo(gx, gy - 3.2); c.lineTo(gx - 3, gy); c.lineTo(gx, gy); c.closePath(); c.fillStyle = '#ffb0bc'; c.fill();
   }
-  // stars earned (tier 1 = charted with 0 stars), five sockets along the top of the frame
-  if (charted) {
-    const earned = tier - 1;
-    const star = (x: number, y: number, rr: number) => {
-      c.beginPath();
-      for (let i = 0; i < 10; i++) {
-        const a = -Math.PI / 2 + (i * Math.PI) / 5, q = i % 2 ? rr * 0.45 : rr;
-        c.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q);
-      }
-      c.closePath();
-    };
-    for (let i = 0; i < 5; i++) {
-      const a = Math.PI * (-0.5 + (i - 2) * 0.2), x = cx + Math.cos(a) * (R + 0.5), y = cy + Math.sin(a) * (R + 0.5);
-      star(x, y, 3.6);
-      c.fillStyle = i < earned ? '#ffd23a' : '#2a201a';
-      c.fill();
-      c.lineWidth = 1; c.strokeStyle = i < earned ? '#6a4206' : '#120c08'; c.stroke();
-      if (i < earned) { star(x - 0.4, y - 0.4, 1.4); c.fillStyle = '#fff6c4'; c.fill(); }
-    }
+  // earned stars only, fanned over the top of the badge
+  const earned = Math.max(0, tier - 1);
+  for (let i = 0; i < earned; i++) {
+    const a = -Math.PI / 2 + (i - (earned - 1) / 2) * 0.36, x = cx + Math.cos(a) * (R + 0.5), y = cy + Math.sin(a) * (R + 0.5);
+    starPath(c, x, y, 3.6); c.fillStyle = '#ffd23a'; c.fill(); c.lineWidth = 0.9; c.strokeStyle = '#6a4206'; c.stroke();
+    starPath(c, x - 0.5, y - 0.5, 1.4); c.fillStyle = '#fff6c4'; c.fill();
   }
   fcache.set(key, cv);
   return cv;

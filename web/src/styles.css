@@ -91,8 +91,10 @@ button.row:hover{background:rgba(242,182,50,.16)}
 .row .nm{flex:1;display:flex;flex-direction:column;justify-content:center}
 .nb .row .nm b{font:var(--t-name);font-weight:400;line-height:24px}
 .nb .row .nm small{color:var(--soft);font:var(--t-body);line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tl3{margin-top:8px}
+.tl3{display:inline-flex;align-items:center;vertical-align:middle;height:18px}
 .tl3 img{width:22px;height:18px}
+.cnt{display:flex;align-items:center;gap:8px}
+.pnote .lxp{color:var(--soft);font:var(--t-body)}
 .ings{display:flex;flex-wrap:wrap;gap:0 4px}
 .ings img,.ingd img{width:48px;height:48px;margin:6px 0 2px}
 .dh{display:flex;gap:16px;align-items:flex-start;height:112px}
