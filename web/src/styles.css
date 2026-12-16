@@ -24,7 +24,7 @@ img.spr{width:48px;height:48px}
 
 /* ---------- surfaces ---------- */
 .plate{border:6px solid transparent;border-image:var(--a-plate) 3 fill / 6px;image-rendering:pixelated;color:var(--cream)}
-.paper{border:14px solid transparent;border-image:var(--a-panel) 7 / 14px;image-rendering:pixelated;border-radius:4px;
+.paper{border:18px solid transparent;border-image:var(--a-panel) 9 / 18px repeat;image-rendering:pixelated;border-radius:4px;
  background:var(--a-linen) 0 0/16px 16px;color:var(--cream);filter:drop-shadow(4px 4px 0 rgba(8,5,3,.45))}
 .nb{border:6px solid transparent;border-image:var(--f-note) 3 / 6px;border-radius:0;image-rendering:pixelated;color:var(--ink);
  background:repeating-linear-gradient(transparent 0 26px,var(--rule) 26px 28px) 0 0/100% 28px local,var(--a-paper) 0 0/32px 32px local;
@@ -112,7 +112,7 @@ button.row:hover{background:rgba(242,182,50,.16)}
 #picker{position:absolute;left:max(24px,env(safe-area-inset-left,0px));top:calc(124px + env(safe-area-inset-top,0px));width:min(352px,calc(100% - 48px));padding:2px 4px 6px;z-index:5}
 #picker h3,#travel h3{margin:0 0 8px;font:var(--t-name)}
 .pick{display:flex;flex-wrap:wrap;gap:4px}
-.pick button{border:8px solid transparent;border-image:var(--a-tile) 4 fill / 8px;image-rendering:pixelated;padding:0}
+.pick button{border:10px solid transparent;border-image:var(--a-tile) 5 fill / 10px;image-rendering:pixelated;padding:0}
 .pick button canvas{width:48px!important;height:48px!important}
 #travel{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(112px + env(safe-area-inset-bottom,0px));width:min(336px,calc(100% - 48px));padding:2px 4px 4px;z-index:5}
 .tl{display:flex;flex-direction:column}
@@ -127,7 +127,7 @@ button.row:hover{background:rgba(242,182,50,.16)}
 
 /* ---------- toolbar ---------- */
 #dock{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;gap:4px;padding:0;z-index:3;
- border:14px solid transparent;border-image:var(--a-panel) 7 / 14px;border-radius:4px;background:var(--a-linen) 0 0/16px 16px;image-rendering:pixelated;filter:drop-shadow(4px 4px 0 rgba(8,5,3,.45))}
+ border:18px solid transparent;border-image:var(--a-panel) 9 / 18px repeat;border-radius:4px;background:var(--a-linen) 0 0/16px 16px;image-rendering:pixelated;filter:drop-shadow(4px 4px 0 rgba(8,5,3,.45))}
 .dk{position:relative;display:block}
 .dk canvas{width:52px!important;height:52px!important}
 .dk:hover canvas{filter:brightness(1.08)}
@@ -162,8 +162,8 @@ button.row:hover{background:rgba(242,182,50,.16)}
 #stage:has(#book:not([hidden])) #quests,#stage:has(#pantry:not([hidden])) #quests,#stage:has(#sheet:not([hidden])) #quests{visibility:hidden}
 /* header band: indigo cloth with a steam-curl pattern, edged in dark and brass */
 .bh{display:flex;align-items:center;gap:12px;height:52px;padding:0 8px 0 16px;flex:none;
- background:var(--a-band) 0 0/32px 32px;box-shadow:inset 0 -2px 0 #1d2645,0 2px 0 var(--brass),0 4px 0 #120e0c}
-.bh h2{margin:0;font:var(--t-title);color:var(--cream);text-shadow:2px 2px 0 #1d2645;flex:1}
+ background:var(--a-band) 0 0/32px 52px repeat-x;box-shadow:0 2px 0 rgba(8,5,3,.6)}
+.bh h2{margin:0;font:var(--t-title);color:var(--cream);text-shadow:0 2px 0 #24130b;flex:1}
 .bh .x{width:36px;height:36px;display:grid;place-items:center;border:6px solid transparent;border-image:var(--a-btn-dark) 4 fill / 8px;image-rendering:pixelated}
 .bh .x img{width:20px;height:20px}
 .bh .x:hover{filter:brightness(1.25)}
@@ -176,7 +176,7 @@ button.row:hover{background:rgba(242,182,50,.16)}
 .info{width:296px;flex:none;overflow:auto;position:relative;scrollbar-width:thin}
 .info .pic{height:112px}
 .info .pic img.big,.info .pic .dark.big{width:96px;height:96px;margin-top:14px}
-.info .dark{display:grid;place-items:center;border:8px solid transparent;border-image:var(--a-tile-lock) 4 fill / 8px;image-rendering:pixelated}
+.info .dark{display:grid;place-items:center;border:10px solid transparent;border-image:var(--a-tile-lock) 5 fill / 10px;image-rendering:pixelated}
 .info .dark img.spr{width:48px;height:48px}
 .info h3{margin:0;font:var(--t-name)}
 .info .nat,.info .no{color:var(--soft)}
@@ -186,24 +186,25 @@ button.row:hover{background:rgba(242,182,50,.16)}
 .rar.common{background:#7d736c}.rar.rare{background:#3f62a0}.rar.legendary{background:#a8700f}
 
 /* dish book: cuisine list */
-.cus{width:200px;flex:none;overflow:auto;padding-right:4px;scrollbar-width:thin;scrollbar-color:#4a3f37 transparent}
+.cus{width:212px;flex:none;overflow:auto;padding:0 4px 0 12px;scrollbar-width:thin;scrollbar-color:#4a3f37 transparent}
 .cus h4{margin:16px 0 4px 8px;font:var(--t-body);color:var(--dsoft)}
 .cus h4:first-child{margin-top:0}
-.cu{display:flex;width:100%;align-items:center;gap:8px;height:28px;padding:0 8px;text-align:left;color:var(--cream)}
+.cu{position:relative;display:flex;width:100%;align-items:center;gap:8px;height:28px;padding:0 8px;text-align:left;color:var(--cream)}
 .cu span{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .cu b{font-weight:400;color:var(--brassL)}
 .cu.dim{color:#7d6f64}
 .cu:hover{background:rgba(255,240,220,.06)}
-.cu.on{background:rgba(201,154,74,.22);box-shadow:inset 4px 0 0 var(--brass)}
+.cu.on{background:rgba(255,240,220,.07)}
+.cu.on::before{content:"";position:absolute;left:-12px;top:0;width:12px;height:28px;background:var(--a-ribbon) 0 0/12px 28px;image-rendering:pixelated}
 /* dish book: entries */
 .dex{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column}
 .dexh{display:flex;align-items:baseline;gap:12px;height:28px;margin:0 0 12px}
 .dexh h3{margin:0;font:var(--t-name);color:var(--cream)}
 .dexh .soft{color:var(--dsoft)}
 .ents{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;align-content:start;padding:4px;scrollbar-width:thin;scrollbar-color:#4a3f37 transparent}
-.ent{--b:8px;position:relative;height:100px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;padding:0 0 4px;
- border:var(--b) solid transparent;border-image:var(--a-tile) 4 fill / 8px;image-rendering:pixelated}
-.ent.locked{border-image:var(--a-tile-lock) 4 fill / 8px;justify-content:center;padding:16px 0 0}
+.ent{--b:10px;position:relative;height:100px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;padding:0 0 4px;
+ border:var(--b) solid transparent;border-image:var(--a-tile) 5 fill / 10px;image-rendering:pixelated}
+.ent.locked{border-image:var(--a-tile-lock) 5 fill / 10px;justify-content:center;padding:16px 0 0}
 .ent.r-rare,.ent.r-legendary{--b:12px;padding-bottom:0}
 .ent.r-rare.got{border-image:var(--a-rare) 6 fill / 12px}
 .ent.r-rare.locked{border-image:var(--a-rare-lock) 6 fill / 12px;padding-top:12px}
@@ -211,35 +212,43 @@ button.row:hover{background:rgba(242,182,50,.16)}
 .ent.r-legendary.locked{border-image:var(--a-leg-lock) 6 fill / 12px;padding-top:12px}
 .ent .no{position:absolute;top:0;left:0;padding:0 2px;font:var(--t-body);line-height:12px;color:var(--cream);
  border:4px solid transparent;border-image:var(--a-tab) 2 fill / 4px;image-rendering:pixelated}
-.ent.locked .no{color:#857a70}
+.ent.locked .no{color:#7a716b}
 .ent .pips{display:flex;gap:4px;height:6px}
-.ent .pips i{width:6px;height:6px;background:var(--cream);box-shadow:0 0 0 2px #3a332f}
+.ent .pips i{width:6px;height:6px;background:#b5503a;box-shadow:0 0 0 2px #4a3c30}
 .ent .pips.full i{background:#f2b632}
 .ent:hover{filter:brightness(1.08)}
 .ent.locked:hover{filter:brightness(1.2)}
 .ent.on::after{content:"";position:absolute;inset:calc(-2px - var(--b));box-shadow:0 0 0 2px var(--brassL),0 0 0 4px #120e0c;pointer-events:none}
 
 /* pantry: a dark cupboard lit by one lantern */
-.room{flex:1;min-width:0;position:relative;overflow:hidden;isolation:isolate;background:var(--a-planks) 0 0/32px 64px;box-shadow:inset 0 0 0 2px #0b0705;image-rendering:pixelated}
-.shelves{position:absolute;inset:0;overflow:auto;padding:68px 16px 16px;display:flex;flex-wrap:wrap;gap:28px 12px;align-content:flex-start;scrollbar-width:thin;scrollbar-color:#4a3020 transparent}
-.cub{position:relative;border:10px solid transparent;border-image:var(--a-cubby) 5 / 10px;image-rendering:pixelated;
- background:linear-gradient(rgba(0,0,0,.55),transparent 28px),#140c08;background-clip:padding-box;padding-top:16px}
-.cub{flex:1 1 auto;max-width:100%}
+#pantry .bb{padding:0}
+.room{flex:1;min-width:0;position:relative;overflow:hidden;isolation:isolate;background:var(--a-planks) 0 0/32px 64px;image-rendering:pixelated}
+.shelves{position:absolute;inset:0;overflow:auto;padding:44px 8px 8px;display:flex;flex-wrap:wrap;gap:22px 6px;align-content:flex-start;scrollbar-width:thin;scrollbar-color:#4a3020 transparent}
+.cub{flex:1 1 auto;max-width:100%;position:relative;border:10px solid transparent;border-image:var(--a-cubby) 5 / 10px;image-rendering:pixelated;
+ background:linear-gradient(rgba(0,0,0,.55),transparent 28px),#140c08;background-clip:padding-box;padding-top:18px}
 .cub .lab{position:absolute;top:-18px;left:6px;z-index:3;padding:0 4px;font:var(--t-body);line-height:16px;color:var(--ink);
  border:6px solid transparent;border-image:var(--a-tag) 3 fill / 6px;image-rendering:pixelated}
-.stock{display:flex;flex-wrap:wrap;padding:8px 0 0 22px;background:var(--a-board) 0 0/32px 72px repeat;image-rendering:pixelated}
-.it{position:relative;z-index:2;width:48px;height:48px;margin:0 0 24px -20px;flex:none}
-.it.bk{z-index:1;transform:translateY(-18px);filter:brightness(.6) saturate(.75)}
+.stock{display:flex;flex-wrap:wrap;padding:8px 4px 0 40px;background:var(--a-board) 0 0/32px 96px repeat;image-rendering:pixelated}
+.it{position:relative;z-index:2;width:72px;height:72px;margin:0 0 24px -36px;flex:none}
+.it img.spr{width:72px;height:72px}
+.it.bk{z-index:1;transform:translateY(-24px);filter:brightness(.6) saturate(.75)}
 .it:hover{z-index:5;transform:translateY(-4px);filter:brightness(1.15)}
-.it.bk:hover{transform:translateY(-22px)}
+.it.bk:hover{transform:translateY(-28px)}
 .it.on{z-index:4;filter:drop-shadow(2px 0 0 var(--brassL)) drop-shadow(-2px 0 0 var(--brassL)) drop-shadow(0 2px 0 var(--brassL)) drop-shadow(0 -2px 0 var(--brassL))}
 .room .glow{position:absolute;inset:0;z-index:2;pointer-events:none;
- background:radial-gradient(circle at 50% 44px,rgba(255,200,120,.13) 0 64px,rgba(255,200,120,.10) 64px 128px,rgba(255,200,120,.07) 128px 208px,rgba(255,200,120,.04) 208px 304px,transparent 304px),
- radial-gradient(ellipse 75% 95% at 50% 20%,transparent 55%,rgba(0,0,0,.28) 72%,rgba(0,0,0,.5))}
-.room .lamp{position:absolute;top:0;left:50%;margin-left:-14px;width:28px;height:52px;z-index:3;pointer-events:none}
+ background:radial-gradient(circle at 50% 30px,rgba(255,200,120,.13) 0 64px,rgba(255,200,120,.10) 64px 128px,rgba(255,200,120,.07) 128px 208px,rgba(255,200,120,.04) 208px 304px,transparent 304px),
+ radial-gradient(ellipse 80% 95% at 50% 20%,transparent 60%,rgba(0,0,0,.25) 78%,rgba(0,0,0,.45))}
+.room .lamp{position:absolute;top:-8px;left:50%;margin-left:-14px;width:28px;height:52px;z-index:3;pointer-events:none}
 .room .ptag{position:absolute;z-index:6;transform:translateX(-50%);padding:0 4px;white-space:nowrap;pointer-events:none;font:var(--t-body);line-height:16px;color:var(--ink);
  border:6px solid transparent;border-image:var(--a-tag) 3 fill / 6px;image-rendering:pixelated}
-.lvl{display:flex;align-items:center;gap:8px}
+/* the picked ingredient: a small note pinned in the corner of the cupboard */
+.pnote{position:absolute;right:12px;bottom:12px;z-index:7;width:248px;max-height:calc(100% - 24px);overflow:auto;filter:drop-shadow(4px 4px 0 rgba(0,0,0,.5))}
+.pnote .pic{height:84px}
+.pnote .pic img.big{width:72px;height:72px;margin-top:6px}
+.pnote h3{margin:0;font:var(--t-name)}
+.pnote .nat{color:var(--soft)}
+.pnote .x{position:absolute;top:0;right:4px;color:var(--soft);font:var(--t-title)}
+.lvl{display:flex;align-items:center;height:28px}
 .lvl .bar{display:flex;gap:4px}
 .lvl .bar i{width:14px;height:10px;background:#d8ccb4;box-shadow:0 0 0 2px #7d6a52}
 .lvl .bar i.on{background:#6fae4a;box-shadow:0 0 0 2px #3f6a26,inset 0 2px 0 #9fd07a}
@@ -251,5 +260,6 @@ button.row:hover{background:rgba(242,182,50,.16)}
  .cus h4{display:none}
  .cu{width:auto}
  .info{width:auto;max-height:36%}
+ .pnote{left:8px;right:8px;width:auto;max-height:50%}
  .ents{grid-template-columns:repeat(auto-fill,minmax(80px,1fr))}
 }
