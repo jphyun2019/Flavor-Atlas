@@ -68,6 +68,9 @@ module (they start with `// @ts-nocheck`; new modules must be strict TypeScript)
 | `draw.ts` | Per-frame drawing: sea life, birds, butterflies, lineage lines, dishes, banners |
 | `boot.ts` | Frame loop and asset loading |
 | `state.ts` | Mutable values shared across modules (`st.sel`, `st.anim`, ...) |
+| `menu.ts` | Title screen and the chef form (sign-up after first Google sign-in, and editing) |
+| `profile.ts` | Profile page from the avatar: rank, stats, favorite cuisine, home, icon picker |
+| `minimap.ts` | Small world map for picking and showing a home (map units, same as the endpoint) |
 
 `window.__fa` (a debug hook used by test scripts) exists only in dev or with `?debug` in the URL.
 
