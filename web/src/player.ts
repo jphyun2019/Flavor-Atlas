@@ -16,10 +16,10 @@ export interface MapDish {
 export interface PlayerProfile { id: string; chefName: string | null; avatarDish: string | null }
 interface SavedProgress { xp: number; cuisines: GameState['cuisines']; ingredients: GameState['ingredients']; dishes: GameState['dishes'] }
 
-interface Player { signedIn: boolean; profile: PlayerProfile | null; dishes: MapDish[]; state: GameState }
+interface Player { signedIn: boolean; profile: PlayerProfile | null; dishes: MapDish[]; state: GameState; loadFailed: boolean }
 
 const EMPTY = (): GameState => derive([], [], inputsFromData(CD).data);
-let P: Player = { signedIn: false, profile: null, dishes: [], state: EMPTY() };
+let P: Player = { signedIn: false, profile: null, dishes: [], state: EMPTY(), loadFailed: false };
 let sb: SupabaseClient | null = null;
 let session: Session | null = null;
 
@@ -39,9 +39,10 @@ async function api(path: string, init: RequestInit = {}): Promise<unknown> {
     ...init, headers: { ...(init.headers ?? {}), Authorization: `Bearer ${session?.access_token ?? ''}`, 'Content-Type': 'application/json' },
   });
   const body = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error((body as { error?: string }).error ?? `HTTP ${r.status}`);
+  if (!r.ok) throw new ApiError(r.status, (body as { error?: string }).error ?? `HTTP ${r.status}`);
   return body;
 }
+class ApiError extends Error { constructor(readonly status: number, msg: string) { super(msg); } }
 
 export async function loadPlayer(): Promise<void> {
   const db = client();
@@ -50,15 +51,19 @@ export async function loadPlayer(): Promise<void> {
     session = (await db.auth.getSession()).data.session;
     if (!session) return;
     const me = (await api('/api/me')) as { profile: PlayerProfile; progress: SavedProgress };
-    const cooks = await db.from('cooks').select('dish').eq('player', session.user.id).limit(10000);
+    const cooks = await db.from('cooks').select('dish').eq('player', session.user.id).is('deleted_at', null).limit(10000);
     if (cooks.error) throw cooks.error;
     const count = new Map<string, number>();
     for (const c of cooks.data as { dish: string }[]) count.set(c.dish, (count.get(c.dish) ?? 0) + 1);
-    const rows = count.size
-      ? await db.from('dishes').select('id, name, native, english, roman, cuisines, ingredients, lineage, lineage_type, lineage_note, also, note').in('id', [...count.keys()])
-      : { data: [], error: null };
-    if (rows.error) throw rows.error;
-    const dishes = (rows.data as Record<string, unknown>[]).map((r): MapDish => ({
+    const ids = [...count.keys()], found: Record<string, unknown>[] = [];
+    // batches keep the request URL short however many dishes the player has cooked
+    for (let i = 0; i < ids.length; i += 150) {
+      const rows = await db.from('dishes').select('id, name, native, english, roman, cuisines, ingredients, lineage, lineage_type, lineage_note, also, note')
+        .in('id', ids.slice(i, i + 150));
+      if (rows.error) throw rows.error;
+      found.push(...(rows.data as Record<string, unknown>[]));
+    }
+    const dishes = found.map((r): MapDish => ({
       id: r.id as string, name: r.name as string, native: (r.native as string) ?? null, english: (r.english as string) ?? null,
       roman: (r.roman as string) ?? null, cuisine: (r.cuisines as string[])[0], count: count.get(r.id as string) ?? 0,
       flavors: r.ingredients as string[], lineage: r.lineage as string[], lineageType: (r.lineage_type as string) ?? null,
@@ -66,12 +71,19 @@ export async function loadPlayer(): Promise<void> {
     }));
     const pr = me.progress;
     P = {
-      signedIn: true, profile: me.profile, dishes,
+      signedIn: true, profile: me.profile, dishes, loadFailed: false,
       state: { xp: pr.xp, level: levelFor(pr.xp), cuisines: pr.cuisines, ingredients: pr.ingredients, dishes: pr.dishes, events: [] },
     };
   } catch (e) {
     console.warn('could not load your save', e);
-    P = { signedIn: Boolean(session), profile: null, dishes: [], state: EMPTY() };
+    if (e instanceof ApiError && e.status === 401) {
+      // the session was revoked or expired: forget it here so the Sign in button comes back
+      await db.auth.signOut({ scope: 'local' }).catch(() => {});
+      session = null;
+      P = { signedIn: false, profile: null, dishes: [], state: EMPTY(), loadFailed: false };
+    } else {
+      P = { signedIn: Boolean(session), profile: null, dishes: [], state: EMPTY(), loadFailed: true };
+    }
   }
 }
 

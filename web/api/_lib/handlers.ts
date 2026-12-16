@@ -9,6 +9,8 @@ export interface Result { status: number; body: unknown }
 /** Cooks a player may log per rolling 24 hours: far above real use (rewards stop at 3 a day). */
 export const COOKS_PER_DAY = 20;
 const NOTE_MAX = 500;
+const ID = /^[a-z0-9_]{1,64}$/;
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const NAME_MAX = 80;
 const CATEGORIES = ['soup', 'stew', 'noodle', 'rice', 'dumpling', 'bread', 'grill', 'fried', 'braise', 'salad',
   'street', 'snack', 'side', 'dessert', 'drink', 'other'];
@@ -36,14 +38,14 @@ export async function patchProfile(s: Store, uid: string, body: unknown): Promis
   if (body.chefName !== undefined) {
     if (typeof body.chefName !== 'string') return err(400, 'chefName must be text');
     const name = body.chefName.trim().replace(/\s+/g, ' ');
-    if (name.length < 2 || name.length > 24 || /[\u0000-\u001f<>]/.test(name)) return err(400, 'chefName must be 2 to 24 characters');
+    if (name.length < 2 || name.length > 24 || /[\u0000-\u001f<>*%,()"\\]/.test(name)) return err(400, 'chefName must be 2 to 24 characters, without < > * % , ( ) " or \\');
     const other = await s.profileByChefName(name);
     if (other && other.id !== uid) return err(409, 'that chef name is taken');
     patch.chefName = name;
   }
   if (body.avatarDish !== undefined) {
     if (body.avatarDish !== null) {
-      if (typeof body.avatarDish !== 'string') return err(400, 'avatarDish must be a dish id');
+      if (typeof body.avatarDish !== 'string' || !ID.test(body.avatarDish)) return err(400, 'avatarDish must be a dish id');
       const cooked = (await s.cooks(uid)).some(c => c.dish === body.avatarDish);
       if (!cooked) return err(400, 'avatar must be a dish you have cooked');
     }
@@ -54,11 +56,11 @@ export async function patchProfile(s: Store, uid: string, body: unknown): Promis
 }
 
 export async function postCook(s: Store, uid: string, body: unknown, now: string): Promise<Result> {
-  if (!isObj(body) || typeof body.dish !== 'string' || typeof body.at !== 'string') return err(400, 'expected { dish, at }');
+  if (!isObj(body) || typeof body.dish !== 'string' || !ID.test(body.dish) || typeof body.at !== 'string') return err(400, 'expected { dish, at }');
   if (!optStr(body.note, NOTE_MAX)) return err(400, `note must be at most ${NOTE_MAX} characters`);
   const since = new Date(Date.parse(now) - 24 * 3600_000).toISOString();
   if ((await s.cooksLoggedSince(uid, since)) >= COOKS_PER_DAY) return err(429, 'too many cooks logged today');
-  const [dish] = await s.dishes([body.dish]);
+  const dish = (await s.dishes([body.dish])).find(d => d.id === body.dish);
   const problem = checkCook({ dish: body.dish, at: body.at }, dish, now);
   if (problem) return err(400, problem);
   const cook = await s.insertCook({
@@ -69,7 +71,7 @@ export async function postCook(s: Store, uid: string, body: unknown, now: string
 }
 
 export async function deleteCook(s: Store, uid: string, id: string, now: string): Promise<Result> {
-  if (!/^[0-9a-z-]{1,64}$/i.test(id) || !(await s.deleteCook(uid, id))) return err(404, 'no such cook');
+  if (!UUID.test(id) || !(await s.deleteCook(uid, id))) return err(404, 'no such cook');
   return ok({ progress: await recompute(s, uid, now) });
 }
 
