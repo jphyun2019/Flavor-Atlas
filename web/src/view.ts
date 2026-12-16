@@ -17,7 +17,7 @@ function clampTo(v){const S=clampS(v.S),vw=cw/S,vh=ch/S,m=.06;let cx=v.cx,cy=v.c
  cx=vw>=WW?WW/2:Math.max(vw/2-vw*m,Math.min(WW-vw/2+vw*m,cx));cy=vh>=WH?WH/2:Math.max(vh/2-vh*m,Math.min(WH-vh/2+vh*m,cy));return{cx,cy,S}}
 function fly(v){const to=clampTo(v),d=Math.hypot(to.cx-V.cx,to.cy-V.cy)*Math.min(V.S,to.S),z=Math.abs(Math.log(to.S/V.S));
  st.anim={from:{cx:V.cx,cy:V.cy,S:V.S},to,t0:performance.now(),dur:Math.min(1600,650+d*.35+z*260)};st.zt=null;st.inert=null}
-function homeView(){return viewFor(boxOf(hubs.filter(H=>H.disc&&(cw>=700||H.c.region!=='europe')),cw<700?0:20))}
+function homeView(){const L=hubs.filter(H=>H.disc&&(cw>=700||H.c.region!=='europe'));return viewFor(boxOf(L.length?L:hubs,cw<700?0:20))}
 let sized=false;
 const ro=new ResizeObserver(()=>{const r=stage.getBoundingClientRect();cw=Math.max(1,r.width);ch=Math.max(1,r.height);dpr=Math.min(2,devicePixelRatio||1);cv.width=cw*dpr;cv.height=ch*dpr;if(!sized){Object.assign(V,homeView());sized=true}V.S=clampS(V.S)});
 ro.observe(stage);

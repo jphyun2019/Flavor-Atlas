@@ -2,7 +2,8 @@
 // Ported from the single-file page; types are added module by module (see PLAN.md).
 import DATA from '../../data/cuisine_data.json';
 import { st } from './state';
-const D=DATA;
+import { player } from './player';
+const D={...DATA,dishes:player().dishes};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const hsl=(h,s,l,a=1)=>`hsla(${h},${s}%,${l}%,${a})`;

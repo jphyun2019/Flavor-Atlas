@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { currentState } from './fromData';
+import { dataFileState } from './fromData';
 
 // Pins where Jonny stands from his 35 imported dishes, under the agreed rules.
 describe("Jonny's current standing", () => {
-  const s = currentState();
+  const s = dataFileState();
 
   it('has the expected region stars', () => {
     expect(s.cuisines.korean).toMatchObject({ points: 36, stars: 3 });
