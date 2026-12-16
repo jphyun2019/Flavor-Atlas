@@ -107,13 +107,34 @@ describe('me and profile', () => {
   });
   it('keeps chef names unique and avatars to cooked dishes', async () => {
     const s = memStore();
-    expect((await patchProfile(s, A, { chefName: 'Jonny' })).status).toBe(200);
-    expect((await patchProfile(s, B, { chefName: ' jonny ' })).status).toBe(409);
-    expect((await patchProfile(s, B, { chefName: 'J' })).status).toBe(400);
-    expect((await patchProfile(s, B, { chefName: 'Jo*' })).status).toBe(400);
-    expect((await patchProfile(s, A, { avatarDish: 'bulgogi' })).status).toBe(400);
+    expect((await patchProfile(s, A, { chefName: 'Jonny' }, NOW)).status).toBe(200);
+    expect((await patchProfile(s, B, { chefName: ' jonny ' }, NOW)).status).toBe(409);
+    expect((await patchProfile(s, B, { chefName: 'J' }, NOW)).status).toBe(400);
+    expect((await patchProfile(s, B, { chefName: 'Jo*' }, NOW)).status).toBe(400);
+    expect((await patchProfile(s, A, { avatarDish: 'bulgogi' }, NOW)).status).toBe(400);
     await postCook(s, A, { dish: 'bulgogi', at: AT }, NOW);
-    expect((await patchProfile(s, A, { avatarDish: 'bulgogi' })).status).toBe(200);
+    expect((await patchProfile(s, A, { avatarDish: 'bulgogi' }, NOW)).status).toBe(200);
+  });
+  it('saves a home on the map and a known favorite cuisine', async () => {
+    const s = memStore();
+    const r = await patchProfile(s, A, { home: { x: 8100.5, y: 1500 }, favoriteCuisine: 'korean' }, NOW);
+    expect(r).toMatchObject({ status: 200, body: { profile: { homeX: 8100.5, homeY: 1500, favoriteCuisine: 'korean' } } });
+    expect((await patchProfile(s, A, { home: { x: -1, y: 10 } }, NOW)).status).toBe(400);
+    expect((await patchProfile(s, A, { home: { x: 10, y: 5000 } }, NOW)).status).toBe(400);
+    expect((await patchProfile(s, A, { home: { x: '10', y: 10 } }, NOW)).status).toBe(400);
+    expect((await patchProfile(s, A, { home: { x: Number.NaN, y: 10 } }, NOW)).status).toBe(400);
+    expect((await patchProfile(s, A, { favoriteCuisine: 'atlantean' }, NOW)).status).toBe(400);
+    expect(await patchProfile(s, A, { home: null, favoriteCuisine: null }, NOW))
+      .toMatchObject({ body: { profile: { homeX: null, homeY: null, favoriteCuisine: null } } });
+  });
+  it('finishes sign-up only with a chef name, and keeps the first time', async () => {
+    const s = memStore();
+    expect((await patchProfile(s, A, { onboarded: true }, NOW)).status).toBe(400);
+    expect(await patchProfile(s, A, { chefName: 'Jonny', onboarded: true }, NOW))
+      .toMatchObject({ status: 200, body: { profile: { onboardedAt: NOW } } });
+    expect(await patchProfile(s, A, { onboarded: true }, '2026-12-20T00:00:00.000Z'))
+      .toMatchObject({ body: { profile: { onboardedAt: NOW } } });
+    expect((await patchProfile(s, A, { onboarded: 'yes' }, NOW)).status).toBe(400);
   });
 });
 

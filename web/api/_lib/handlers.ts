@@ -1,7 +1,7 @@
 // Endpoint logic, independent of HTTP and of Supabase so it can be tested with memStore.
 import { RULES_VERSION } from '../../src/game/tables.js';
 import { recompute } from './progress.js';
-import type { Store } from './store.js';
+import type { Profile, Store } from './store.js';
 import { checkCook, normName, parseOffset, slugId } from './validate.js';
 
 export interface Result { status: number; body: unknown }
@@ -43,9 +43,13 @@ export async function getMe(s: Store, uid: string, now: string, signInName?: str
   return ok({ profile, progress });
 }
 
-export async function patchProfile(s: Store, uid: string, body: unknown): Promise<Result> {
+/** The map's size in its own units (the Patterson world in geo.json); a home must lie inside it. */
+export const MAP_W = 10200, MAP_H = 4541;
+const coord = (v: unknown, max: number): v is number => typeof v === 'number' && Number.isFinite(v) && v >= 0 && v <= max;
+
+export async function patchProfile(s: Store, uid: string, body: unknown, now: string): Promise<Result> {
   if (!isObj(body)) return err(400, 'expected an object');
-  const patch: { id: string; chefName?: string; avatarDish?: string | null } = { id: uid };
+  const patch: Partial<Profile> & { id: string } = { id: uid };
   if (body.chefName !== undefined) {
     if (typeof body.chefName !== 'string') return err(400, 'chefName must be text');
     const name = body.chefName.trim().replace(/\s+/g, ' ');
@@ -62,7 +66,22 @@ export async function patchProfile(s: Store, uid: string, body: unknown): Promis
     }
     patch.avatarDish = body.avatarDish as string | null;
   }
-  if (!(await s.profile(uid))) await s.upsertProfile({ id: uid });
+  if (body.home !== undefined) {
+    if (body.home === null) { patch.homeX = null; patch.homeY = null; }
+    else if (!isObj(body.home) || !coord(body.home.x, MAP_W) || !coord(body.home.y, MAP_H)) return err(400, `home must be { x, y } inside the ${MAP_W} x ${MAP_H} map`);
+    else { patch.homeX = body.home.x; patch.homeY = body.home.y; }
+  }
+  if (body.favoriteCuisine !== undefined) {
+    if (body.favoriteCuisine !== null && (typeof body.favoriteCuisine !== 'string' || !ID.test(body.favoriteCuisine)
+      || !(body.favoriteCuisine in (await s.cuisineSizes())))) return err(400, 'favoriteCuisine must be a known cuisine');
+    patch.favoriteCuisine = body.favoriteCuisine as string | null;
+  }
+  const old = (await s.profile(uid)) ?? (await s.upsertProfile({ id: uid }));
+  if (body.onboarded !== undefined) {
+    if (body.onboarded !== true) return err(400, 'onboarded can only be true');
+    if (!(patch.chefName ?? old.chefName)) return err(400, 'choose a chef name first');
+    if (!old.onboardedAt) patch.onboardedAt = now;
+  }
   return ok({ profile: await s.upsertProfile(patch) });
 }
 
