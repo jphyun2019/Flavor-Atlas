@@ -24,7 +24,7 @@ const wideLayout=()=>cw>700;
 function focusRegion(H){const b=H.tb||[H.x-H.IR,H.y-H.IR,H.x+H.IR,H.y+H.IR],w=b[2]-b[0],h=b[3]-b[1],wide=wideLayout();
  const aw=wide?cw-460:cw,ah=wide?ch-120:ch*.4,S=clampS(Math.min(aw/(w*1.45),ah/(h*1.45)));
  let cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2;if(wide)cx+=220/S;else cy+=ch*.27/S;fly({cx,cy,S})}
-function focusOn(o){if(o&&o.kind==='hub'){focusRegion(o);return}const S=clampS(Math.max(V.S*1.15,2.4));let cx=o.x,cy=o.y;if(wideLayout())cx+=200/S;else cy+=ch*.25/S;fly({cx,cy,S})}
+function focusOn(o){if(o&&o.kind==='hub'){focusRegion(o);return}const S=clampS(Math.max(V.S,2.4));let cx=o.x,cy=o.y;if(wideLayout())cx+=200/S;else cy+=ch*.25/S;fly({cx,cy,S})}
 const TIER=TIER_NAMES;
 /* Cards are notebook pages: blue rules, a red margin line, a paperclip, ink text. */
 const CLIP=imgHtml(iClip(),'clip');

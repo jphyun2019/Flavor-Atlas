@@ -31,6 +31,11 @@ function banner(c,H,x,y){
  if(H.disc){const bx=x0+bw-28;c.fillStyle='#fff4dc';c.fillRect(bx,y0+4,22,bh-8);c.strokeRect(bx,y0+4,22,bh-8);c.font="800 13px Nunito,sans-serif";c.fillStyle='#2c2116';c.textAlign='center';c.fillText(String(H.dishes.length),bx+11,y0+bh/2+1)}
  c.textAlign='center';H.bb=[x0-8,y0,x0+bw+8,y0+bh];
 }
+// selection highlight: a one-pixel light rim around the sprite's own shape (26 x 26, drawn behind it)
+const glows=new WeakMap();
+function glowOf(spr){let g=glows.get(spr);if(g)return g;g=document.createElement('canvas');g.width=g.height=26;const gc=g.getContext('2d'),d=spr.getContext('2d').getImageData(0,0,24,24).data,on=(x,y)=>x>=0&&y>=0&&x<24&&y<24&&d[(y*24+x)*4+3]>0;
+ for(let y=-1;y<25;y++)for(let x=-1;x<25;x++)if(!on(x,y)&&(on(x-1,y)||on(x+1,y)||on(x,y-1)||on(x,y+1))){gc.fillStyle='#fff6d0';gc.fillRect(x+1,y+1,1,1)}
+ glows.set(spr,g);return g}
 function corners(c,x,y,s){const k=Math.max(6,s*.18);[[3,'#2a1a10'],[1.5,'#f2b632']].forEach(([lw,col])=>{c.lineWidth=lw;c.strokeStyle=col;[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([sx,sy])=>{const X=x+sx*s/2,Y=y+sy*s/2;c.beginPath();c.moveTo(X,Y-sy*k);c.lineTo(X,Y);c.lineTo(X-sx*k,Y);c.stroke()})})}
 function draw(){
  const c=ctx;c.setTransform(dpr*V.S,0,0,dpr*V.S,dpr*(cw/2-V.cx*V.S),dpr*(ch/2-V.cy*V.S));c.imageSmoothingEnabled=false;
@@ -86,8 +91,9 @@ function draw(){
   const[x,y]=P2(o.x,o.y),s=sDish(o),base=fH&&o.H!==fH&&!(o.d.lineage||[]).includes(fH.id)?.4:1;c.globalAlpha=base;
   c.fillStyle='rgba(40,25,10,.25)';c.beginPath();c.ellipse(x,y+s*.4,s*.36,s*.1,0,0,7);c.fill();
   if(o.n>=3&&!RM){for(let k=0;k<2;k++){const a=T*.9+k*3.14+o.ph,sx=x+Math.cos(a)*s*.55,sy=y+Math.sin(a)*s*.4-s*.05,al=.5+.5*Math.sin(T*3+k+o.ph),z=Math.max(2,s*.05);c.fillStyle=`rgba(255,214,80,${al})`;c.fillRect(sx-z/2,sy-z*1.5,z,z*3);c.fillRect(sx-z*1.5,sy-z/2,z*3,z)}}
-  c.imageSmoothingEnabled=false;c.drawImage(o.spr,Math.round(x-s/2),Math.round(y-s/2),Math.round(s),Math.round(s));
-  if(o===st.sel)corners(c,x,y,s*1.08);
+  c.imageSmoothingEnabled=false;
+  if(o===st.sel){const k=s/24,g=glowOf(o.spr);c.fillStyle='rgba(255,236,170,.35)';c.beginPath();c.ellipse(x,y+s*.4,s*.5,s*.14,0,0,7);c.fill();c.drawImage(g,Math.round(x-s/2-k),Math.round(y-s/2-k),Math.round(s+2*k),Math.round(s+2*k))}
+  c.drawImage(o.spr,Math.round(x-s/2),Math.round(y-s/2),Math.round(s),Math.round(s));
   let ly=y+s/2+4;
   
   if(s>=64||o===hover||(o.H===fH&&s>=40)){const lb=dishLabel(o.d.name);dl.push({lb,x:Math.round(x-lb.cssW/2),y:Math.round(ly-6),a:base,pri:o===hover||o===st.sel})}
@@ -95,12 +101,12 @@ function draw(){
  const placed=[],bord=[...hubs].sort((p,q)=>(q===st.sel||q===hover)-(p===st.sel||p===hover)||q.dishes.length-p.dishes.length||(q.c.size||0)-(p.c.size||0));
  const hitR=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];
  hubs.forEach(H=>H.bb=null);
- const BB=badgeBox(V.S>=.7?2:1);
- for(const H of bord){const rs=H.IR*V.S,force=H===st.sel||H===hover;if(V.S<BANNER_S&&!force)continue;
+ const BB=badgeBox(2); // one steady size at every zoom
+ for(const H of bord){const force=H===st.sel||H===hover;if(V.S<BANNER_S&&!force)continue;
   const[ax,ay]=P2(H.bx??H.x,H.by??H.y),x=Math.round(ax),y=Math.round(ay);
   const tier=tierOf(H.disc,H.cs.stars);
-  const bg=badge(H.h,tier,monogram(H.c.name,H.c.native)),lb=nameLabel(H.c.name,H.h,H.disc),nat=H.disc&&H.c.native&&rs>=90?nameLabel(H.c.native,H.h,true,true):null;
-  const left=x-BB.ax,top=y-BB.ay,ly=y+4,w=Math.max(BB.w,lb.cssW),bottom=ly+lb.cssH+(nat?nat.cssH-4:0);
+  const bg=badge(H.h,tier,monogram(H.c.name,H.c.native)),lb=nameLabel(H.c.name,H.h,H.disc);
+  const left=x-BB.ax,top=y-BB.ay,ly=y+4,w=Math.max(BB.w,lb.cssW),bottom=ly+lb.cssH;
   const box=[x-w/2,top,x+w/2,bottom];
   if(x<-w||x>cw+w||bottom<-20||top>ch+20)continue;
   if(!force&&placed.some(q=>hitR(box,q)))continue;
@@ -108,8 +114,7 @@ function draw(){
   if(force){c.fillStyle='rgba(255,236,170,.45)';c.beginPath();c.ellipse(x,y,BB.w*.4,BB.w*.12,0,0,7);c.fill()}
   c.imageSmoothingEnabled=false;
   c.drawImage(bg,left,top,BB.w,BB.h);
-  c.drawImage(lb,Math.round(x-lb.cssW/2),ly,lb.cssW,lb.cssH);
-  if(nat)c.drawImage(nat,Math.round(x-nat.cssW/2),ly+lb.cssH-4,nat.cssW,nat.cssH)}
+  c.drawImage(lb,Math.round(x-lb.cssW/2),ly,lb.cssW,lb.cssH);}
  // dish names last, skipping any that would cover a landmark or another name
  dl.sort((a,b)=>b.pri-a.pri);
  for(const L of dl){let box=[L.x+2,L.y+2,L.x+L.lb.cssW-2,L.y+L.lb.cssH-2];if(!L.pri&&placed.some(q=>hitR(box,q)))continue;
