@@ -4,8 +4,8 @@ import {
   BACKDATE_DAYS, COOK_XP, DAILY_CAP, DUPLICATE_HOURS, ingredientLevel, ingredientLevelXp, NEW_CUISINE_XP, REGION_POINTS, REGION_STAR_XP,
   REPEAT_XP, STAPLE_BONUS_XP, STAPLE_COOKS, STAR_POINTS, STAR_STAPLES,
   LEVEL_COST, levelFor, type Level,
-} from './tables';
-import type { Cook, Dish, RulesData, Size } from './types';
+} from './tables.js';
+import type { Cook, Dish, RulesData, Size } from './types.js';
 
 export interface DishState {
   /** Every cook logged, rewarded or not. */

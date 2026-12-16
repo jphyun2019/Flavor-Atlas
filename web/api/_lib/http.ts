@@ -1,6 +1,6 @@
 // HTTP glue for the route files: auth, body limits, JSON responses.
-import type { Result } from './handlers';
-import { serviceClient } from './supabaseStore';
+import type { Result } from './handlers.js';
+import { serviceClient } from './supabaseStore.js';
 
 const MAX_BODY = 8 * 1024;
 

@@ -1,9 +1,9 @@
 // Progress snapshots: the server reruns the rules module over a player's cook log and saves the
 // result. Players can read their snapshot but never write it.
-import { derive, type GameState } from '../../src/game/rules';
-import { levelFor, RULES_VERSION } from '../../src/game/tables';
-import type { Cook, Dish } from '../../src/game/types';
-import type { CookRow, ProgressRow, Store } from './store';
+import { derive, type GameState } from '../../src/game/rules.js';
+import { levelFor, RULES_VERSION } from '../../src/game/tables.js';
+import type { Cook, Dish } from '../../src/game/types.js';
+import type { CookRow, ProgressRow, Store } from './store.js';
 
 const pad = (n: number) => String(n).padStart(2, '0');
 

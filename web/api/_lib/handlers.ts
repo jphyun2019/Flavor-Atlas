@@ -1,8 +1,8 @@
 // Endpoint logic, independent of HTTP and of Supabase so it can be tested with memStore.
-import { RULES_VERSION } from '../../src/game/tables';
-import { recompute } from './progress';
-import type { Store } from './store';
-import { checkCook, normName, parseOffset, slugId } from './validate';
+import { RULES_VERSION } from '../../src/game/tables.js';
+import { recompute } from './progress.js';
+import type { Store } from './store.js';
+import { checkCook, normName, parseOffset, slugId } from './validate.js';
 
 export interface Result { status: number; body: unknown }
 

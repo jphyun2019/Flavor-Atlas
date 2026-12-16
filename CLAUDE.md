@@ -120,3 +120,5 @@ Spec: `docs/superpowers/specs/2026-12-16-accounts-and-saves-design.md`. Supabase
   American); archipelagos add the nearest islands until 70% of the territory is in view.
 - Detroit sits on the US and Canada border; `check_places.py` may report it at some pixel sizes.
 - Map changes need `npm run export` before the site sees them.
+- Vercel runs `web/api` as plain Node ESM without bundling, so relative imports in `web/api` and
+  `web/src/game` must end in `.js` (TypeScript and Vite map them to the `.ts` files).

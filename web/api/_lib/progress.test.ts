@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { derive } from '../../src/game/rules';
-import { RULES_VERSION } from '../../src/game/tables';
-import { memStore } from './memStore';
-import { recompute, toGameState, toRulesCook } from './progress';
-import type { CookRow } from './store';
+import { derive } from '../../src/game/rules.js';
+import { RULES_VERSION } from '../../src/game/tables.js';
+import { memStore } from './memStore.js';
+import { recompute, toGameState, toRulesCook } from './progress.js';
+import type { CookRow } from './store.js';
 
 const P = '00000000-0000-0000-0000-00000000000a';
 const cook = (over: Partial<CookRow>): CookRow => ({

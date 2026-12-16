@@ -1,8 +1,8 @@
 // Store backed by Supabase with the service role key (bypasses RLS; server only).
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
-import type { Size } from '../../src/game/types';
-import type { CatalogDish, CookRow, Profile, ProgressRow, Store } from './store';
-import { normName } from './validate';
+import type { Size } from '../../src/game/types.js';
+import type { CatalogDish, CookRow, Profile, ProgressRow, Store } from './store.js';
+import { normName } from './validate.js';
 
 type Row = Record<string, unknown>;
 

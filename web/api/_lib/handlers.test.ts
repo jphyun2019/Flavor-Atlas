@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { RULES_VERSION } from '../../src/game/tables';
-import { memStore } from './memStore';
-import { COOKS_PER_DAY, deleteCook, getMe, patchProfile, postCook, postDish, postIngredient, postRecompute } from './handlers';
+import { RULES_VERSION } from '../../src/game/tables.js';
+import { memStore } from './memStore.js';
+import { COOKS_PER_DAY, deleteCook, getMe, patchProfile, postCook, postDish, postIngredient, postRecompute } from './handlers.js';
 
 const A = '00000000-0000-0000-0000-00000000000a';
 const B = '00000000-0000-0000-0000-00000000000b';

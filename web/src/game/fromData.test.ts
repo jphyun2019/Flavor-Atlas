@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { dataFileState } from './fromData';
+import { dataFileState } from './fromData.js';
 
 // Pins where Jonny stands from his 35 imported dishes, under the agreed rules.
 describe("Jonny's current standing", () => {

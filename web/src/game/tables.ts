@@ -1,6 +1,6 @@
 // Every scoring constant, from docs/superpowers/specs/2026-12-15-rules-module-design.md.
 // These numbers are final by design; do not retune them.
-import type { Size } from './types';
+import type { Size } from './types.js';
 
 /** Region points for a dish's 1st, 2nd and 3rd rewarded cook. Nothing after it is a staple. */
 export const REGION_POINTS = [2, 1, 2] as const;
