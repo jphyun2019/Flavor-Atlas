@@ -178,6 +178,7 @@ export function buildHud(): void {
   initBook();
   initPantry();
   $('#rank').textContent = LV.rank;
+  $('#xpTxt').textContent = LV.next ? `${LV.into.toLocaleString('en-US')} / ${LV.next.toLocaleString('en-US')} XP` : 'Max level';
   $('#xpFill').style.width = (LV.next ? (LV.into / LV.next) * 100 : 100) + '%';
   $('#me').title = LV.next ? `Level ${LV.level}: ${LV.into} of ${LV.next} XP` : `Level ${LV.level}`;
   $('#goldIcon').replaceChildren(asEl(iCoin()));
