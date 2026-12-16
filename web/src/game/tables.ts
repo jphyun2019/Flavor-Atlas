@@ -51,6 +51,9 @@ export const RANKS = [
 export const MAX_LEVEL = 40;
 
 /** LEVEL_COST[n - 1] is the XP to go from level n to n + 1. */
+/** Bump when any scoring rule or number changes: saved progress with an older version is recomputed. */
+export const RULES_VERSION = 1;
+
 export const LEVEL_COST: readonly number[] = Array.from(
   { length: MAX_LEVEL - 1 },
   (_, i) => Math.round((100 * 1.08 ** i) / 10) * 10,
