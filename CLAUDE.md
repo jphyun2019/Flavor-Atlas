@@ -26,6 +26,9 @@ new sprites, but it never controls points. See PLAN.md for the roadmap and curre
 | `tools/screenshot.js` | Playwright screenshots of the site at fixed views; reports page errors |
 | `web/` | The site: Vite + TypeScript |
 | `legacy/` | The old single-file Claude artifact page and its build script, kept for reference only |
+| `supabase/migrations/` | Database schema and row-level security (apply with the Supabase connector) |
+| `web/api/` | Vercel functions: every database write (`_lib/handlers.ts` holds the logic, tested with `memStore`) |
+| `tools/seed.py` | Upserts the shared catalog into Supabase; `--player <id>` rewrites a player's imported cooks |
 
 ## Commands
 
@@ -70,14 +73,17 @@ module (they start with `// @ts-nocheck`; new modules must be strict TypeScript)
 
 ## The rule that matters most: the LLM writes content, the game keeps score
 
-- Points (XP, stars, percentages, Coin, quest progress, proficiency) are never stored. They are
-  recomputed from the cook log by one pure rules module, so no entry, prompt or edit can set them.
+- Points (XP, stars, percentages, Coin, quest progress, proficiency) are derived from the cook log
+  by one pure rules module (`web/src/game/rules.ts`). The only stored copy is each player's
+  `progress` snapshot, written by the server right after it reruns the rules over that player's log;
+  clients can read it and never write it. No entry, prompt or edit can set points.
 - The model may only: search the signature lists, propose a cook-log entry, propose a new dish or
   ingredient (names, native script, ingredients, category), and propose a sprite. The rules module
   validates every proposal (daily cap of 3 rewarded cooks, same dish within 12 hours counts once,
   backdating at most 7 days, known cuisines and ingredients only, no duplicates).
-- In dev mode Claude has full write access; the boundary is a convention until the server exists.
-  Do not add stored point values anywhere, ever, even for convenience.
+- Never store point values anywhere else, and never let a client write `progress`, even for
+  convenience. Bump `RULES_VERSION` in `tables.ts` when any rule or number changes; outdated
+  snapshots are recomputed on the player's next load (or all at once via `POST /api/admin/recompute`).
 
 ## Art conventions
 
@@ -90,6 +96,19 @@ module (they start with `// @ts-nocheck`; new modules must be strict TypeScript)
   plus per-dish details). A new dish gets its sprite only when Jonny first cooks it.
 - Stardew Valley is the reference (see PLAN.md for what that means in practice). Check every visual
   change with `npm run shots` and look at the images before reporting it done.
+
+## Accounts and saves
+
+Spec: `docs/superpowers/specs/2026-12-16-accounts-and-saves-design.md`. Supabase project
+`ktdpboebplopievogazj` (free plan). Google sign-in through Supabase Auth.
+
+- Catalog tables (`cuisines`, `dishes`, `ingredients`) are public read; `profiles`, `cooks`,
+  `progress` are readable only by their owner. Clients have no write grants at all; the endpoints
+  write with `SUPABASE_SERVICE_ROLE_KEY`, which must never get a `VITE_` prefix.
+- Abuse limits live in `web/api/_lib/handlers.ts` (`COOKS_PER_DAY`, body and note size). Adding
+  dishes and ingredients is admin-only (`ADMIN_USER_IDS`) until the AI check exists.
+- The site loads the session and save in `web/src/player.ts` before the map modules import.
+  `npm run dev` has no `/api`; use `vercel dev` or mock the API (signed out works without it).
 
 ## Gotchas
 
