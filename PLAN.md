@@ -14,7 +14,9 @@ Last updated 2026-12-15. Work top to bottom; stop after each step for Jonny's re
 | Yes | Phase 0: deployed on Vercel from GitHub main (https://flavor-atlas-taupe.vercel.app); real-phone check still open |
 | Yes | Phase 1 research: 67 cuisines, about 2,670 dishes and 493 ingredients in `data/signatures.json`, with links between cuisines |
 | Yes | Rules design agreed: stars, XP, rank, ingredient levels, cuisine sizes 1 to 3 (`docs/superpowers/specs/2026-12-15-rules-module-design.md`) |
-| Next | Build the rules module, then Phase 2 |
+| Yes | Rules module (`web/src/game/`) and the game UI redesign |
+| Yes | Accounts and saves: Supabase schema, Google sign-in, shared catalog, endpoints (`docs/superpowers/specs/2026-12-16-accounts-and-saves-design.md`) |
+| Next | Cook logging UI with the AI checks (rest of Phase 2) |
 
 ## Decisions already made
 
@@ -108,7 +110,9 @@ Jonny approves or edits each before it is locked.
 
 ## Phase 2: Data layer and logging
 
-Supabase tables (row-level security: only Jonny writes; public profile reads go through a view):
+Built 2026-12-16 as accounts for every player (see the accounts and saves spec): tables `cuisines`,
+`dishes` (shared catalog), `ingredients`, `profiles`, `cooks`, `progress` (server-written snapshot).
+The original plan below is kept for the parts still to build (logging UI, photos, cosmetics, quests):
 
 | Table | Holds |
 |---|---|
