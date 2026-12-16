@@ -71,7 +71,7 @@ function cubbies(): string {
     if (!byType.has(t)) byType.set(t, []);
     byType.get(t)!.push(id);
   }
-  // one continuous cupboard; a little open space divides each type from the next, no labels
+  // one continuous cupboard, no labels: each type starts on a fresh shelf
   const groups = Object.keys(TYPE_NAMES).filter(t => byType.has(t)).map(t => stock(byType.get(t)!, 8));
   return `<div class="cub whole"><div class="stock">${groups.join('<i class="gap"></i>')}</div></div>`;
 }
