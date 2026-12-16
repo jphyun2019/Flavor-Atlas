@@ -58906,7 +58906,7 @@
      ]
     },
     {
-     "id": "summer_savory",
+     "id": "savory",
      "native": "Sarriette",
      "src": [
       4,
@@ -66736,12 +66736,14 @@
    "id": "savory",
    "name": "Summer savory",
    "type": "herb",
-   "native": "ქონდარი",
+   "native": "ქონდარი / Sarriette",
    "nativeBy": {
-    "georgian": "ქონდარი"
+    "georgian": "ქონდარი",
+    "canadian": "Sarriette"
    },
    "cuisines": [
-    "georgian"
+    "georgian",
+    "canadian"
    ]
   },
   {
@@ -67274,18 +67276,6 @@
     "turkish",
     "levantine",
     "persian"
-   ]
-  },
-  {
-   "id": "summer_savory",
-   "name": "Summer savory",
-   "type": "herb",
-   "native": "Sarriette",
-   "nativeBy": {
-    "canadian": "Sarriette"
-   },
-   "cuisines": [
-    "canadian"
    ]
   },
   {
