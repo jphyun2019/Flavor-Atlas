@@ -312,19 +312,21 @@ button.row:hover{background:rgba(242,182,50,.16)}
 .mf{margin:0;color:var(--cream);text-shadow:0 2px 0 #0b0806;text-align:center}
 #signup{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:21;box-shadow:0 0 0 100vmax rgba(14,9,6,.55);width:min(720px,calc(100% - 32px));max-height:calc(100% - 32px);display:flex;flex-direction:column;padding:0}
 #signup .bh h2{flex:1}
-.cf{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:16px;scrollbar-width:thin;scrollbar-color:#4a3f37 transparent}
+.cf{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:8px;padding:16px;scrollbar-width:thin;scrollbar-color:#4a3f37 transparent}
 .fr{display:flex;align-items:center;gap:12px;min-height:28px}
 .fl1{font:var(--t-name);color:var(--cream);flex:none}
 .pickd{margin-left:auto;font-weight:400;color:var(--brassL)}
 .cf input{flex:1;height:44px;padding:0 8px;font:var(--t-name);color:var(--cream);background:#16110e;caret-color:var(--brassL);
  border:6px solid transparent;border-image:var(--a-btn-dark) 4 fill / 8px;image-rendering:pixelated;outline:none}
 .cf input:focus{border-image:var(--a-btn) 4 fill / 8px}
-.mapw{position:relative;line-height:0;box-shadow:0 0 0 2px #0b0806,0 0 0 4px var(--bD,#7a5a24),0 0 0 6px #0b0806;margin:6px 6px 12px}
+.mapw{position:relative;flex:none;line-height:0;box-shadow:0 0 0 2px #0b0806,0 0 0 4px var(--bD,#7a5a24),0 0 0 6px #0b0806;margin:6px auto 12px;
+ /* on short screens the map shrinks so the whole form fits without scrolling */
+ width:min(calc(100% - 12px),max(240px,calc((100dvh - 480px) * 2.246)))}
 .mini{width:100%;height:auto;cursor:crosshair;display:block}
 .mload{position:absolute;inset:0;margin:0;display:grid;place-items:center;line-height:20px;color:var(--dsoft)}
 .mtag{position:absolute;transform:translateX(-50%);padding:0 4px;white-space:nowrap;pointer-events:none;line-height:16px;color:var(--ink);
  border:6px solid transparent;border-image:var(--a-tag) 3 fill / 6px;image-rendering:pixelated}
-.czs{display:grid;grid-template-columns:repeat(auto-fill,minmax(184px,1fr));gap:0 8px;height:192px;flex:none;overflow:auto;padding:4px;background:#1d1815;box-shadow:inset 0 2px 0 #0b0806;
+.czs{display:grid;grid-template-columns:repeat(auto-fill,minmax(184px,1fr));gap:0 8px;flex:1 1 192px;min-height:96px;overflow:auto;overscroll-behavior:contain;padding:4px;background:#1d1815;box-shadow:inset 0 2px 0 #0b0806;
  scrollbar-width:thin;scrollbar-color:#4a3f37 transparent}
 .czs h4{grid-column:1/-1;margin:12px 4px 4px;font:var(--t-body);color:var(--dsoft)}
 .czs h4:first-child{margin-top:4px}
@@ -370,7 +372,7 @@ button.row:hover{background:rgba(242,182,50,.16)}
 @media (max-width:640px){
  #signup{width:calc(100% - 16px);max-height:calc(100% - 16px)}
  .cf{padding:12px 8px}
- .czs{height:160px}
+ .czs{flex-basis:160px}
  #profile{top:calc(112px + env(safe-area-inset-top,0px));width:calc(100% - 16px);max-height:calc(100% - 200px)}
  .pst{grid-template-columns:repeat(2,1fr)}
  .pcards{grid-template-columns:1fr}
