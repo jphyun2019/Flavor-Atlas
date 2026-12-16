@@ -15,6 +15,9 @@ list for everyone.
 - One shared catalog of cuisines, ingredients and dishes, seeded from the research.
 - Server endpoints for every write, so the database works end to end before any UI uses it.
 - Jonny's current 35 dishes and counts become imported cooks on his account.
+- The site switches to the server now (Jonny, 2026-12-16: nobody uses production yet): a Sign in
+  button in the HUD; signed in, the map, HUD, book and pantry show the player's saved progress;
+  signed out, a fresh empty map.
 
 ## Non-goals (this step)
 
@@ -70,7 +73,8 @@ Map data (seeds, x, y, lat, lon) stays in the repo files the map is built from.
 
 **`dishes`**: `id text pk`, `name`, `native`, `roman`, `english`, `cuisines text[]`,
 `ingredients text[]` (tracked ingredient ids; drives ingredient levels), `category`, `tier`,
-`rarity`, `abroad bool`, `links jsonb`, `sprite jsonb null` (null means a hand-made sprite in
+`rarity`, `abroad bool`, `links jsonb`, `note text`, and the map's lineage fields from
+`cuisine_data.json` (`lineage text[]`, `lineage_type text`, `lineage_note text`, `also text[]`), `sprite jsonb null` (null means a hand-made sprite in
 `sprites.ts` or none yet), `source` (`research` or `player`), `added_by uuid null`,
 `status text default 'live'` (`live` or `hidden`), `created_at`.
 Unique index on `(lower(name), cuisines[1])` to stop plain duplicates.
@@ -131,4 +135,16 @@ his progress is computed. Re-running the script is safe.
 - Env vars on Vercel: `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `ADMIN_USER_IDS`; in the browser
   `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`.
 - Schema goes in as Supabase migrations checked into `supabase/migrations/`.
-- The site keeps reading `fromData.ts` until the logging UI step switches it to the server.
+- The site loads the session and the player's data before the map modules start (they read data at
+  import time today), then renders from the saved snapshot. If the snapshot's `rules_version` is
+  older than the code's, `GET /api/me` recomputes it first.
+- Dish ids stay as they are: Jonny's 31 matched dishes already use the signature ids, and his 4
+  off-list dishes keep theirs, so hand-made sprites keep working.
+
+## Needs Jonny
+
+- A Supabase secret key pasted into Vercel as `SUPABASE_SERVICE_ROLE_KEY` (the connector cannot
+  read secret keys).
+- Google sign-in needs an OAuth client from Google Cloud pasted into Supabase; email link works
+  without it.
+- Turning off Vercel Authentication on production when he wants others in.
