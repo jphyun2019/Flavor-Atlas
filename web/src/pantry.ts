@@ -38,7 +38,7 @@ function item(id: string, back: boolean): string {
 }
 
 /** Two rows deep: used ingredients go to the front first, the rest fill in behind. With a cap, only
- *  that many unknown ingredients stand on the shelf and a tag counts the rest. */
+ *  that many unknown ingredients stand on the shelf. */
 function stock(ids: string[], cap = Infinity): string {
   let sorted = [...ids].sort((a, b) => Number(used.has(b)) - Number(used.has(a)) || (GS.ingredients[b]?.score ?? 0) - (GS.ingredients[a]?.score ?? 0));
   const known = sorted.filter(i => used.has(i) && ISPR[i]).length, hidden = Math.max(0, sorted.length - known - cap);
@@ -49,7 +49,6 @@ function stock(ids: string[], cap = Infinity): string {
     out.push(item(front[i], false));
     if (back[i]) out.push(item(back[i], true));
   }
-  if (hidden) out.push(`<span class="more">+${hidden}</span>`);
   return out.join('');
 }
 
@@ -72,9 +71,9 @@ function cubbies(): string {
     if (!byType.has(t)) byType.set(t, []);
     byType.get(t)!.push(id);
   }
-  // one continuous cupboard; a post divides each type from the next, no labels
+  // one continuous cupboard; a little open space divides each type from the next, no labels
   const groups = Object.keys(TYPE_NAMES).filter(t => byType.has(t)).map(t => stock(byType.get(t)!, 8));
-  return `<div class="cub whole"><div class="stock">${groups.join('<i class="post"></i>')}</div></div>`;
+  return `<div class="cub whole"><div class="stock">${groups.join('<i class="gap"></i>')}</div></div>`;
 }
 
 function info(): string {
@@ -99,13 +98,6 @@ function render(): void {
     `<div class="bb"><div class="room"><div class="shelves">${cubbies()}</div><div class="glow"></div>${imgHtml(lantern(), 'px lamp')}<span class="ptag" hidden></span>${info()}</div></div>`;
   const sh = p.querySelector('.shelves');
   if (sh) sh.scrollTop = keep;
-  // a post that wrapped to the start or end of a shelf divides nothing: hide it
-  for (const post of p.querySelectorAll<HTMLElement>('.post')) {
-    const prev = post.previousElementSibling as HTMLElement | null, next = post.nextElementSibling as HTMLElement | null;
-    const wrappedBefore = !!prev && prev.offsetLeft > post.offsetLeft;
-    const wrappedAfter = !!next && next.offsetLeft < post.offsetLeft;
-    if (wrappedBefore || wrappedAfter) post.style.visibility = 'hidden';
-  }
 }
 
 export async function openPantry(): Promise<void> {
