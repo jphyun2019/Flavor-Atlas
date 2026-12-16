@@ -105,19 +105,26 @@ function draw(){
  const placed=[],bord=[...hubs].sort((p,q)=>(q===st.sel||q===hover)-(p===st.sel||p===hover)||q.dishes.length-p.dishes.length||(q.c.size||0)-(p.c.size||0));
  const hitR=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];
  hubs.forEach(H=>H.bb=null);
- const BB=flagBox(1.5); // one steady size at every zoom, drawn at screen resolution
- for(const H of bord){const force=H===st.sel||H===hover;if(V.S<BANNER_S&&!force)continue;
+ const BK=1.25,BB=flagBox(BK); // one steady size at every zoom, drawn at screen resolution
+ for(const H of bord){const force=H===st.sel||H===hover;
   const[ax,ay]=P2(H.bx??H.x,H.by??H.y),x=Math.round(ax),y=Math.round(ay);
   const tier=tierOf(H.disc,H.cs.stars);
-  const bg=flagBadge(H.id,tier,1.5),lb=nameLabel(H.c.name,H.h,H.disc);
+  const lb=nameLabel(H.c.name,H.h,H.disc);
   const left=x-BB.ax,top=y-BB.ay,ly=y+4,w=Math.max(BB.w,lb.cssW),bottom=ly+lb.cssH;
   const box=[x-w/2,top,x+w/2,bottom];
-  if(x<-w||x>cw+w||bottom<-20||top>ch+20)continue;
-  if(!force&&placed.some(q=>hitR(box,q)))continue;
-  placed.push(box);H.bb=box;H.bpx=w/2+6;H.btp=y-top;H.bbp=bottom-y;
+  const onScreen=!(x<-w||x>cw+w||bottom<-20||top>ch+20);
+  // shown unless zoomed out too far or crowded out by a badge placed before it
+  const show=onScreen&&(force||(V.S>=BANNER_S&&!placed.some(q=>hitR(box,q))));
+  // ease in and out instead of popping (no easing with reduced motion)
+  H.va=RM?(show?1:0):(H.va??0)+((show?1:0)-(H.va??0))*.2;
+  if(!onScreen||H.va<.02){if(!show)H.va=onScreen?H.va:0;continue}
+  if(show){placed.push(box);H.bb=box;H.bpx=w/2+6;H.btp=y-top;H.bbp=bottom-y}
+  const e=H.va*H.va*(3-2*H.va),sc=.6+.4*e;
+  c.globalAlpha=e;
   if(force){c.fillStyle='rgba(255,236,170,.45)';c.beginPath();c.ellipse(x,y,BB.w*.4,BB.w*.12,0,0,7);c.fill()}
-  c.imageSmoothingEnabled=true;c.drawImage(bg,left,top,BB.w,BB.h);c.imageSmoothingEnabled=false;
-  c.drawImage(lb,Math.round(x-lb.cssW/2),ly,lb.cssW,lb.cssH);}
+  const bg=flagBadge(H.id,tier,BK);
+  c.imageSmoothingEnabled=true;c.drawImage(bg,x-BB.ax*sc,y-BB.ay*sc,BB.w*sc,BB.h*sc);c.imageSmoothingEnabled=false;
+  c.drawImage(lb,Math.round(x-lb.cssW/2),ly,lb.cssW,lb.cssH);c.globalAlpha=1}
  // dish names last, skipping any that would cover a landmark or another name
  dl.sort((a,b)=>b.pri-a.pri);
  for(const L of dl){let box=[L.x+2,L.y+2,L.x+L.lb.cssW-2,L.y+L.lb.cssH-2];if(!L.pri&&placed.some(q=>hitR(box,q)))continue;

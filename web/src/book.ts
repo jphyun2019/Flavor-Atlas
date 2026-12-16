@@ -67,9 +67,9 @@ const byNo = new Map<number, Entry>();
 
 function entryHtml(e: Entry): string {
   const rim = RARITY[e.rarity] ? e.rarity : 'common';
-  // undiscovered entries stay dark and locked: number only, no name, no picture, not clickable.
+  // undiscovered entries stay dark and locked: number only, no name, rarity or picture, not clickable.
   // Cooked ones show the dish and one pip per cook, up to the staple.
-  if (!e.cooked) return `<span class="ent r-${rim} locked" aria-label="Undiscovered"><span class="no">${e.no}</span><i class="lk"></i></span>`;
+  if (!e.cooked) return `<span class="ent locked" aria-label="Undiscovered"><span class="no">${e.no}</span><i class="lk"></i></span>`;
   const n = Math.min(3, e.cooked.n);
   return `<button class="ent r-${rim} got" data-no="${e.no}" aria-label="${esc(e.name)}">` +
     `<span class="no">${e.no}</span>${imgHtml(up(DSPR[e.cooked.d.id]), 'spr up')}<span class="pips${n === 3 ? ' full' : ''}">${'<i></i>'.repeat(n)}</span></button>`;
