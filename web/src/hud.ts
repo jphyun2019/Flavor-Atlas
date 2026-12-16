@@ -6,6 +6,8 @@ import { dishes, hubs as hubs_ } from './world';
 import { boxOf, fly, viewFor } from './view';
 import { currentState } from './game/fromData';
 import { clearLabels } from './landmark';
+import { initBook, openBook } from './book';
+import { initPantry, openPantry } from './pantry';
 import { RED, asEl, canvas, disc, discShadow, outlinedText, put } from './pix';
 import { K, installKit, iBasket, iBook, iCoin, iJar, iLetter, iMap, iPot, iScroll, slotCanvas } from './kit';
 
@@ -131,6 +133,10 @@ export function setSheetOpener(f: () => void): void {
   openSheet = f;
 }
 const popups = ['#picker', '#travel'];
+/** Only one full-size room (dish book, pantry) at a time. */
+function closeRooms(keep: string): void {
+  for (const r of ['#book', '#pantry', '#sheet']) if (r !== keep) $(r).hidden = true;
+}
 function only(sel: string | null): void {
   for (const p of popups) if (p !== sel) $(p).hidden = true;
   if (sel) $(sel).hidden = !$(sel).hidden;
@@ -138,8 +144,8 @@ function only(sel: string | null): void {
 const ITEMS: DockItem[] = [
   { key: 'E', label: 'Log a cook', icon: iPot, act: () => toast('Logging cooks arrives in Phase 2.'), main: true },
   { key: '1', label: 'Quests', icon: iScroll, act: () => $('#questChip').click() },
-  { key: '2', label: 'Recipes', icon: iBook, act: () => openSheet() },
-  { key: '3', label: 'Pantry', icon: iJar, act: () => toast('The pantry arrives in Phase 4.') },
+  { key: '2', label: 'Dish book', icon: iBook, act: () => { closeRooms('#book'); void openBook(); } },
+  { key: '3', label: 'Pantry', icon: iJar, act: () => { closeRooms('#pantry'); void openPantry(); } },
   { key: '4', label: 'Travel', icon: iMap, act: () => only('#travel') },
   { key: '5', label: 'Share', icon: iLetter, act: () => toast('Share cards arrive in Phase 8.') },
   { key: '6', label: 'Market', icon: iBasket, act: () => toast('The market opens with gold in Phase 6.') },
@@ -160,13 +166,15 @@ function buildDock(): void {
     if (e.target instanceof HTMLInputElement || e.metaKey || e.ctrlKey || e.altKey) return;
     const it = ITEMS.find(i => i.key.toLowerCase() === e.key.toLowerCase());
     if (it) it.act();
-    if (e.key === 'Escape') only(null);
+    if (e.key === 'Escape') { only(null); closeRooms(''); }
   });
 }
 
 /* ---------- build ---------- */
 export function buildHud(): void {
   installKit();
+  initBook();
+  initPantry();
   $('#rank').textContent = LV.rank;
   $('#xpFill').style.width = (LV.next ? (LV.into / LV.next) * 100 : 100) + '%';
   $('#me').title = LV.next ? `Level ${LV.level}: ${LV.into} of ${LV.next} XP` : `Level ${LV.level}`;

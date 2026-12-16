@@ -99,6 +99,9 @@ export function installKit(): void {
   r.setProperty('--f-gold', `url(${slotGold()})`);
   r.setProperty('--f-plate', `url(${plateFrame()})`);
   r.setProperty('--f-note', `url(${noteFrame()})`);
+  r.setProperty('--f-rare', `url(${slotRare()})`);
+  r.setProperty('--f-wall', `url(${wallTile()})`);
+  r.setProperty('--f-plank', `url(${plank()})`);
 }
 
 /* ---------- icons, 16 x 16 ---------- */
@@ -337,3 +340,106 @@ export function slotCanvas(ic: HTMLCanvasElement, key: string, gold = false): HT
   if (g) sprite(c, g, { k: gold ? K.goldK : K.inkSoft }, 3, 3);
   return cv;
 }
+
+/* ---------- dish book and pantry pieces ---------- */
+
+/** Slot with a rarity rim: rare is blue, legendary is gold. 12 x 12, slice 5. */
+export const slotRare = (): string => memo('slotRare', () => nine(12, 12, (x, y, w, h) => {
+  const d = depth(x, y, w, h);
+  if (d < 0) return null;
+  if (d === 0) return '#1f3a6e';
+  if (d === 1) return x === 1 || y === 1 ? '#9cc4f2' : '#3f6fb8';
+  if (d === 2) return x === 2 || y === 2 ? K.slotS : K.slotL;
+  return K.slot;
+}));
+
+/** Pantry wall: plaster with a faint tile grid, 16 x 16 repeat. */
+export const wallTile = (): string => memo('wall', () => nine(16, 16, (x, y) => {
+  if (y === 15 || x === 15) return '#d9b98a';
+  if ((x + y * 3) % 11 === 0) return '#ecd2a8';
+  return '#f0dab4';
+}));
+
+/** Shelf plank: lit top edge, wood body, dark underside and a shadow; 12 x 8, slice 3 left/right. */
+export const plank = (): string => memo('plank', () => nine(12, 8, (x, y, w) => {
+  if (y === 0) return K.out;
+  if (y === 1) return K.woodH;
+  if (y === 2 || y === 3) return x % 5 === 2 && y === 3 ? K.woodD : K.wood;
+  if (y === 4) return K.woodD;
+  if (y === 5) return K.out;
+  if (y === 6) return x === 0 || x === w - 1 ? null : 'rgba(60,30,10,.35)';
+  return x === 0 || x === w - 1 ? null : 'rgba(60,30,10,.15)';
+}));
+
+/** An empty jar outline for an ingredient not used yet, 24 x 24. */
+export function iJarOutline(): HTMLCanvasElement {
+  const { cv, c } = canvas(24, 24);
+  sprite(c, [
+    '........................',
+    '........................',
+    '.......kkkkkkkkkk.......',
+    '.......k........k.......',
+    '.......kkkkkkkkkk.......',
+    '........k......k........',
+    '......kk........kk......',
+    '.....k............k.....',
+    '....k..............k....',
+    '....k..............k....',
+    '....k..kkkkkkkkkk..k....',
+    '....k..k........k..k....',
+    '....k..k........k..k....',
+    '....k..k........k..k....',
+    '....k..kkkkkkkkkk..k....',
+    '....k..............k....',
+    '....k..............k....',
+    '....k..............k....',
+    '.....k............k.....',
+    '......kkkkkkkkkkkk......',
+    '........................',
+    '........................',
+    '........................',
+    '........................',
+  ], { k: 'rgba(110,80,50,.55)' }, 0, 0);
+  return cv;
+}
+
+/** A string of dried chilies, 9 x 26. */
+export const iChilies = (): HTMLCanvasElement => {
+  const { cv, c } = canvas(9, 26);
+  put(c, 4, 0, '#7a5a3a', 1, 26);
+  for (let i = 0; i < 6; i++) {
+    const y = 3 + i * 4, left = i % 2 === 0;
+    const x = left ? 0 : 5;
+    put(c, x, y, '#5a1410', 4, 3);
+    put(c, x + (left ? 1 : 0), y, '#c8322a', 3, 2);
+    put(c, x + (left ? 1 : 1), y, '#e86a52', 1, 1);
+    put(c, left ? 3 : 4, y, '#3f6a22', 2, 1);
+  }
+  return cv;
+};
+
+/** A garlic braid, 11 x 22. */
+export const iGarlic = (): HTMLCanvasElement => {
+  const { cv, c } = canvas(11, 22);
+  put(c, 5, 0, '#a08050', 1, 6);
+  for (let i = 0; i < 4; i++) {
+    const y = 5 + i * 4, x = i % 2 ? 4 : 1;
+    sprite(c, ['.kkkk.', 'kWWWLk', 'kWWLLk', '.kkkk.'], { k: '#8a7a60', W: '#fbf6ea', L: '#e2d6bc' }, x, y);
+  }
+  return cv;
+};
+
+/** A small window with a sky and a plant, 30 x 24. */
+export const iWindow = (): HTMLCanvasElement => {
+  const { cv, c } = canvas(30, 24);
+  put(c, 0, 0, K.out, 30, 22);
+  put(c, 1, 1, K.wood, 28, 20);
+  put(c, 3, 3, '#8fd0f0', 24, 14);
+  put(c, 3, 3, '#bfe6f8', 24, 4);
+  put(c, 14, 3, K.wood, 2, 14);
+  put(c, 3, 9, K.wood, 24, 2);
+  put(c, 6, 5, '#ffffff', 4, 1); put(c, 19, 13, '#ffffff', 5, 1);
+  put(c, 0, 19, K.out, 30, 4); put(c, 1, 20, K.woodH, 28, 1); put(c, 1, 21, K.wood, 28, 1);
+  sprite(c, ['..g.g..', '.gGgGg.', '..gGg..', '.kkkkk.', '.kTTTk.'], { g: '#3f7a2a', G: '#7fbf4a', k: '#5a2a10', T: '#c06a3a' }, 20, 14);
+  return cv;
+};
