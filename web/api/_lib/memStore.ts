@@ -69,7 +69,7 @@ export function memStore(seed: Partial<MemSeed> = {}): Store & { cookRows: (Cook
       return clone([...profiles.values()].find(p => p.chefName !== null && normName(p.chefName) === normName(name)) ?? null);
     },
     async upsertProfile(p) {
-      const old = profiles.get(p.id) ?? { id: p.id, chefName: null, avatarDish: null, createdAt: '2026-12-16T00:00:00.000Z' };
+      const old = profiles.get(p.id) ?? { id: p.id, chefName: null, avatarDish: null, homeX: null, homeY: null, favoriteCuisine: null, onboardedAt: null, createdAt: '2026-12-16T00:00:00.000Z' };
       const row = { ...old, ...p };
       profiles.set(p.id, row);
       return clone(row);

@@ -60,6 +60,12 @@ export interface Profile {
   id: string;
   chefName: string | null;
   avatarDish: string | null;
+  /** Home spot in map units (0 to 10200 across, 0 to 4541 down), or null. */
+  homeX: number | null;
+  homeY: number | null;
+  favoriteCuisine: string | null;
+  /** When the player finished sign-up; null until then. */
+  onboardedAt: string | null;
   createdAt: string;
 }
 

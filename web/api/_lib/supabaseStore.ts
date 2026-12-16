@@ -27,7 +27,9 @@ const cook = (r: Row): CookRow => ({
   note: (r.note as string) ?? null,
 });
 const profile = (r: Row): Profile => ({
-  id: r.id as string, chefName: (r.chef_name as string) ?? null, avatarDish: (r.avatar_dish as string) ?? null, createdAt: r.created_at as string,
+  id: r.id as string, chefName: (r.chef_name as string) ?? null, avatarDish: (r.avatar_dish as string) ?? null,
+  homeX: (r.home_x as number) ?? null, homeY: (r.home_y as number) ?? null, favoriteCuisine: (r.favorite_cuisine as string) ?? null,
+  onboardedAt: (r.onboarded_at as string) ?? null, createdAt: r.created_at as string,
 });
 const progress = (r: Row): ProgressRow => ({
   player: r.player as string, xp: r.xp as number, level: r.level as number, gold: r.gold as number,
@@ -145,6 +147,10 @@ export function supabaseStore(db: SupabaseClient = serviceClient()): Store {
       const row: Row = { id: p.id };
       if (p.chefName !== undefined) row.chef_name = p.chefName;
       if (p.avatarDish !== undefined) row.avatar_dish = p.avatarDish;
+      if (p.homeX !== undefined) row.home_x = p.homeX;
+      if (p.homeY !== undefined) row.home_y = p.homeY;
+      if (p.favoriteCuisine !== undefined) row.favorite_cuisine = p.favoriteCuisine;
+      if (p.onboardedAt !== undefined) row.onboarded_at = p.onboardedAt;
       return profile(check(await db.from('profiles').upsert(row).select('*').single()));
     },
   };
