@@ -1,7 +1,7 @@
 // What the endpoints need from the database. supabaseStore.ts implements it against Supabase;
 // memStore.ts implements it in memory for tests.
-import type { CuisineState, DishState, IngredientState } from '../../src/game/rules';
-import type { Size } from '../../src/game/types';
+import type { CuisineState, DishState, IngredientState } from '../../src/game/rules.js';
+import type { Size } from '../../src/game/types.js';
 
 export interface CatalogDish {
   id: string;

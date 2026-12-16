@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { checkCook, normName, slugId } from './validate';
-import type { CatalogDish } from './store';
+import { checkCook, normName, slugId } from './validate.js';
+import type { CatalogDish } from './store.js';
 
 const NOW = '2026-12-16T20:00:00.000Z';
 const dish: CatalogDish = { id: 'bulgogi', name: 'Bulgogi', cuisines: ['korean'], ingredients: [], status: 'live', source: 'research', addedBy: null };

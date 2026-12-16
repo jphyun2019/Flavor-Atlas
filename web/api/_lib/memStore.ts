@@ -1,7 +1,7 @@
 // In-memory Store for tests.
-import type { Size } from '../../src/game/types';
-import type { CatalogDish, CookRow, Profile, ProgressRow, Store } from './store';
-import { normName } from './validate';
+import type { Size } from '../../src/game/types.js';
+import type { CatalogDish, CookRow, Profile, ProgressRow, Store } from './store.js';
+import { normName } from './validate.js';
 
 export interface MemSeed {
   sizes: Record<string, Size>;

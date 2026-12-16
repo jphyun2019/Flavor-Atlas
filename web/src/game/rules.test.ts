@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { derive, nextStar } from './rules';
-import type { Cook, Dish, RulesData } from './types';
+import { derive, nextStar } from './rules.js';
+import type { Cook, Dish, RulesData } from './types.js';
 
 const data: RulesData = { size: { s: 1, m: 2, l: 3 } };
 

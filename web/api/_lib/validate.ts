@@ -1,7 +1,7 @@
 // Input checks for writes. Rewards (daily cap, 12-hour repeats) are applied by the rules module,
 // not here: a cook past the cap is saved and earns nothing.
-import { BACKDATE_DAYS } from '../../src/game/tables';
-import type { CatalogDish } from './store';
+import { BACKDATE_DAYS } from '../../src/game/tables.js';
+import type { CatalogDish } from './store.js';
 
 const FUTURE_SLACK_MINUTES = 10;
 /** Local time with an explicit offset, e.g. 2026-12-16T20:00:00-05:00 (Z is not accepted). */

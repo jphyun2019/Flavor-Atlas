@@ -2,8 +2,8 @@
 // cooks (no real dates). The site now reads the player's save (player.ts); this stays for the tests and as
 // the reference for Jonny's import.
 import CD from '../../../data/cuisine_data.json';
-import { derive, type GameState } from './rules';
-import type { Cook, Dish, RulesData, Size } from './types';
+import { derive, type GameState } from './rules.js';
+import type { Cook, Dish, RulesData, Size } from './types.js';
 
 interface CuisineData {
   cuisines: { id: string; size: number }[];

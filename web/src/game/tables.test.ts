@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { LEVEL_COST, ingredientLevel, ingredientLevelXp, levelFor } from './tables';
+import { LEVEL_COST, ingredientLevel, ingredientLevelXp, levelFor } from './tables.js';
 
 describe('rank curve', () => {
   it('has 39 level costs rounded to 10s, totalling 23,900', () => {
