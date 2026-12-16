@@ -131,7 +131,10 @@ function jumpTo(id: string): void {
   spy();
 }
 
+let pinned: Entry | null = null;   // clicked: stays until a click elsewhere
+
 function pick(e: Entry | null): void {
+  if (e === picked && (!e || $('#book').querySelector('.bnote'))) return;
   picked = e;
   const book = $('#book');
   book.querySelectorAll('.ent.on').forEach(x => x.classList.remove('on'));
@@ -156,6 +159,7 @@ export async function openBook(cuisine?: string): Promise<void> {
     for (const [id, l] of entries) { const n = l.filter(e => e.cooked).length; if (n > bestN) { cuisine = id; bestN = n; } }
   }
   book.hidden = false;
+  pinned = null;
   pick(null);
   if (cuisine) jumpTo(cuisine);
 }
@@ -169,15 +173,20 @@ export function initBook(): void {
     const cu = t.closest<HTMLElement>('[data-cu]');
     if (cu) { jumpTo(cu.dataset.cu!); return; }
     const en = t.closest<HTMLElement>('.ent[data-no]');
-    if (en) { pick(byNo.get(Number(en.dataset.no)) ?? null); return; }
-    if (!t.closest('.bnote')) pick(null);
+    if (en) { pinned = byNo.get(Number(en.dataset.no)) ?? null; pick(pinned); return; }
+    if (!t.closest('.bnote')) { pinned = null; pick(null); }
   });
-  // hovering a found dish previews it too
+  // hovering a found dish previews it; moving off it goes back to the clicked one, if any
   book.addEventListener('pointerover', e => {
     const en = (e.target as HTMLElement).closest<HTMLElement>('.ent[data-no]');
-    if (en && Number(en.dataset.no) !== picked?.no) pick(byNo.get(Number(en.dataset.no)) ?? null);
+    if (en) pick(byNo.get(Number(en.dataset.no)) ?? null);
+  });
+  book.addEventListener('pointerout', e => {
+    if (!(e.target as HTMLElement).closest('.ent[data-no]')) return;
+    if ((e.relatedTarget as HTMLElement | null)?.closest?.('.ent[data-no]')) return;
+    pick(pinned);
   });
   book.addEventListener('scroll', spy, true);
   // a click anywhere outside the book also clears the preview
-  document.addEventListener('click', e => { if (!book.hidden && !book.contains(e.target as Node)) pick(null); });
+  document.addEventListener('click', e => { if (!book.hidden && !book.contains(e.target as Node)) { pinned = null; pick(null); } });
 }

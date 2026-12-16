@@ -5,7 +5,7 @@ import { computeTD, step, target } from './physics';
 import { U, V, boxOf, ch, clampS, cw, fly, viewFor } from './view';
 import { clampView } from './input';
 import { draw } from './draw';
-import { DEP, FB, FOAMB, INL, LF, NPX, OWNI, idmap, landReady, loadImg, placeBoats, readPixels, recompose } from './land';
+import { DEP, FB, FOAMB, INL, LF, NPX, OWNI, idmap, landReady, loadImg, placeBoats, readPixels, recompose, regionGlow } from './land';
 import { AR, DB, FH, FS, FW, HB, dishes, hubs } from './world';
 import { earthDishSlots, focusOn, openSheet, select } from './ui';
 import { $ } from './core';
@@ -32,5 +32,5 @@ Promise.all([loadImg(AR.terrain||'terrain.png'),loadImg(AR.info||'info.png'),loa
  for(let j=0;j<FH;j+=1)for(let i=(j*3)%5;i<FW;i+=5){const k=j*FW+i;if(!OWNI[k]&&DEP[k]===1){const key=Math.floor(i/FB)+','+Math.floor(j/FB);let A=FOAMB.get(key);if(!A)FOAMB.set(key,A=[]);A.push(i,j)}}
  computeTD();earthDishSlots();dishes.forEach(o=>{[o.x,o.y]=target(o)});placeBoats();recompose();
 }).catch(e=>{console.error(e);const h=$('#hint');if(h){h.textContent='Map image failed to load.';h.hidden=false}});
-if(import.meta.env.DEV||location.search.includes("debug"))window.__fa={select,DB,HB,openSheet,fly,viewFor,boxOf,ready:()=>landReady,view:()=>({...V}),focusOn};
+if(import.meta.env.DEV||location.search.includes("debug"))window.__fa={select,regionGlow,DB,HB,openSheet,fly,viewFor,boxOf,ready:()=>landReady,view:()=>({...V}),focusOn};
 export { last, acc, tick, frame };

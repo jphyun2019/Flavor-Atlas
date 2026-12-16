@@ -3,7 +3,7 @@
 import { st } from './state';
 import { RM, hash, hsl } from './core';
 import { BANNER_S, P2, U, V, ch, ctx, cw, dpr } from './view';
-import { FB, FOAMB, LF, WSPR, boats, bugs, depthAtW, fish, flocks, glints, gulls, swimmers } from './land';
+import { CLOUDS, FB, FOAMB, LF, regionGlow, WSPR, boats, bugs, depthAtW, fish, flocks, glints, gulls, swimmers } from './land';
 import { AR, FH, FS, FW, HB, WW, dishes, hubs } from './world';
 import { T } from './physics';
 import { hover, sDish } from './input';
@@ -41,6 +41,8 @@ function draw(){
  const c=ctx;c.setTransform(dpr*V.S,0,0,dpr*V.S,dpr*(cw/2-V.cx*V.S),dpr*(ch/2-V.cy*V.S));c.imageSmoothingEnabled=false;
  c.fillStyle='#1c5cb8';{const[x0,y0]=U(0,0),[x1,y1]=U(cw,ch);c.fillRect(x0-10,y0-10,x1-x0+20,y1-y0+20)}
  if(st.mapLoaded)c.drawImage(LF.cv,0,0,FW*FS,FH*FS);
+ // the selected cuisine's land is lit up (other cuisines stay as they are)
+ {const sH=st.sel?(st.sel.kind==='hub'?st.sel:st.sel.H):null,g=st.mapLoaded&&sH?regionGlow(sH):null;if(g){c.globalAlpha=RM?1:.8+.2*Math.sin(T*2.2);c.drawImage(g.cv,g.x,g.y,g.w,g.h);c.globalAlpha=1}}
  const [vx0,vy0]=U(0,0),[vx1,vy1]=U(cw,ch),inV=(x,y,m=40)=>x>vx0-m&&x<vx1+m&&y>vy0-m&&y<vy1+m;
  if(st.mapLoaded){
  // fish shadows gliding under the surface
@@ -76,6 +78,8 @@ function draw(){
    c.fillStyle=b.c;if(f){c.fillRect(x-u,y,u,u);c.fillRect(x+u,y,u,u)}else{c.fillRect(x-u,y,u,u);c.fillRect(x+u,y,u,u);c.fillRect(x-u,y-u,u,u);c.fillRect(x+u,y-u,u,u)}c.fillStyle='#3a2a20';c.fillRect(x,y,u,u)}
  }
  }
+ // fog of war clouds, snapped to the art-pixel grid
+ if(st.mapLoaded){for(const o of CLOUDS){const w=o.s.width*FS,h=o.s.height*FS,x=Math.round((o.x+(RM?0:Math.sin(T*.04*o.v/6+o.p)*40))/FS)*FS,y=Math.round(o.y/FS)*FS;if(!inV(x,y,w))continue;c.globalAlpha=.2;c.drawImage(o.s.shadow,x-w/2+6*FS,y-h/2+14*FS,w,h);c.globalAlpha=.9;c.drawImage(o.s,x-w/2,y-h/2,w,h)}c.globalAlpha=1}
  c.setTransform(dpr,0,0,dpr,0,0);c.textAlign='center';c.textBaseline='middle';
  const fH=st.sel?(st.sel.kind==='hub'?st.sel:st.sel.H):null,hH=hover?(hover.kind==='hub'?hover:hover.H):null;
  c.setLineDash([6,6]);c.lineDashOffset=-T*14;
@@ -88,7 +92,7 @@ function draw(){
  const order=[...dishes].sort((a,b)=>(a.y-b.y)+((a===st.sel||a===hover)-(b===st.sel||b===hover))*1e5);
  for(const o of order){
   o.sc+=((o===st.sel?1.2:o===hover?1.14:1)-o.sc)*.2;
-  const[x,y]=P2(o.x,o.y),s=sDish(o),base=fH&&o.H!==fH&&!(o.d.lineage||[]).includes(fH.id)?.4:1;c.globalAlpha=base;
+  const[x,y]=P2(o.x,o.y),s=sDish(o),base=1;c.globalAlpha=base;
   c.fillStyle='rgba(40,25,10,.25)';c.beginPath();c.ellipse(x,y+s*.4,s*.36,s*.1,0,0,7);c.fill();
   if(o.n>=3&&!RM){for(let k=0;k<2;k++){const a=T*.9+k*3.14+o.ph,sx=x+Math.cos(a)*s*.55,sy=y+Math.sin(a)*s*.4-s*.05,al=.5+.5*Math.sin(T*3+k+o.ph),z=Math.max(2,s*.05);c.fillStyle=`rgba(255,214,80,${al})`;c.fillRect(sx-z/2,sy-z*1.5,z,z*3);c.fillRect(sx-z*1.5,sy-z/2,z*3,z)}}
   c.imageSmoothingEnabled=false;
