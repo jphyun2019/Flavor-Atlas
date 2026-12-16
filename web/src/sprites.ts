@@ -84,7 +84,16 @@ const DA={
  curry_udon(g,R){const C=bowl(g,{fill:'#a8672a',band:'#3b5c8e'});for(let y=0;y<SZ;y++)for(let x=0;x<SZ;x++)if(C(x,y)&&swirl(x,y)>.9)px(g,x,y,'#c48541');strands(g,R,C,2,['#f8f1de'],8,12);scat(g,R,C,2,K.meat,3,2);scat(g,R,C,3,K.green,2)},
  yakisoba(g,R){plate(g);mound(g,12,12.4,8,4,'#9a5a2c',swirl);const M=inE(12,12.4,7.4,3.6);scat(g,R,M,4,(g,x,y)=>{px(g,x,y,'#d2e8a2');px(g,x+1,y,'#b2d27a')},2);scat(g,R,M,4,dot('#e3405c'));scat(g,R,M,8,dot('#3f8f3a'));scat(g,R,M,2,(g,x,y)=>rc(g,x,y,2,1,'#e9b9a0'),2)},
  miso_salmon(g,R){plate(g);el(g,12,12.6,8,3.4,(x,y)=>(x+y)%3==0?'#f8c3a2':'#ef8a58');el(g,12,11,7.6,1.9,'#b9612b',(x,y)=>y<=11);scat(g,R,inE(12,11,7,1.6),4,dot('#6f3416'));K.green(g,10,10);K.green(g,14,10)},
- bun_cha(g,R){const C=bowl(g,{fill:'#d79b55',band:'#2f8a5a'});scat(g,R,C,3,(g,x,y)=>{el(g,x+1.5,y+1,2.3,1.5,'#5c3218');px(g,x+1,y,'#8a4e2a')},3,2);scat(g,R,C,3,(g,x,y)=>rc(g,x,y,2,1,'#f4b66a'),2);scat(g,R,C,2,dot('#d8261a'));scat(g,R,C,3,dot('#f3e3b0'));K.leaf(g,17,4);K.leaf(g,18,6)},
+ bun_cha(g,R){
+  // a woven bamboo tray so the white noodles stand out
+  plate(g,{body:'#d2a564'});for(let y=10;y<20;y++)for(let x=1;x<23;x++){const c=at(g,x,y);if(c&&(x+y*2)%4===0)px(g,x,y,sh(c,-.1))}
+  // lettuce and herbs at the back
+  el(g,6,11,3.8,1.8,'#4f9e35');K.leaf(g,3,10);K.leaf(g,7,9);K.leaf(g,5,12);
+  // bundles of white rice vermicelli, strands running across, shadow under each
+  [[3,13],[8,15],[2,16]].forEach(([x,y])=>{rc(g,x,y,6,3,(i,j)=>j===y?'#fffdf6':(i+j)%2?'#f6f1e6':'#e2dac8');rc(g,x,y+3,6,1,'#9a7444');px(g,x,y,'#efe8d8');px(g,x+5,y,'#efe8d8')});
+  // the dipping bowl: grilled pork patties in nuoc cham with pickled papaya
+  el(g,17,13.6,5.6,3.4,'#cfc8b8',(x,y)=>y>=12);el(g,17,11.8,5.6,2.6,'#f4efe4');el(g,17,11.8,4.5,1.9,'#d48f48');
+  el(g,15.6,11.8,1.9,1.1,'#5c3218');px(g,15,11,'#8e5530');el(g,18.8,12.2,1.8,1,'#6a3a1e');px(g,18,11,'#94552e');px(g,17,10,'#f4a040');px(g,18,10,'#f7c070');px(g,20,11,'#f4a040')},
  bo_luc_lac(g,R){plate(g);const M=inE(12,13,8,3.6);scat(g,R,M,7,K.leaf,2,2);[[7,10],[11,9],[15,10],[9,12],[13,12]].forEach(([x,y])=>{rc(g,x,y,3,3,'#6a3a22');rc(g,x,y,3,1,'#9a5a32')});scat(g,R,M,2,K.tom,2,2);scat(g,R,M,2,dot('#e9d2e2'))},
  lugaw(g,R){const C=bowl(g,{fill:'#f2ead8',band:'#6aa0c8'});scat(g,R,C,6,dot('#e5a93a'));scat(g,R,C,4,K.green,2);K.egg(g,11,8);K.lime(g,17,5)},
  hainanese_chicken_rice(g,R){plate(g);el(g,8,12,4.6,3.4,(x,y)=>y>13?'#e4dfd2':'#fdfaf2');el(g,15.5,12.4,4.6,2.6,(x,y)=>y<11?'#f0cf7a':'#f6e6bf');[13,15,17].forEach(x=>{px(g,x,12,'#e2c88f');px(g,x,13,'#e2c88f')});K.cuke(g,6,15);K.cuke(g,9,15);K.cuke(g,12,16);el(g,19,15.4,1.6,1,'#e2532a')},
