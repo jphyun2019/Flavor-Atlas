@@ -172,7 +172,7 @@ List length is shown for reference only and was not used.
 | Northern Chinese | **3** | 4 | 32 | Beijing, Shandong, Shaanxi, Henan, Dongbei; dumplings and wheat noodles everywhere |
 | Sichuan & Chongqing | **3** | 4 | 29 | Huge flavour range from one region; popular worldwide |
 | Cantonese | **3** | 4 | 44 | Dim sum, roast meats, soups, seafood; the classic Chinese food abroad |
-| Jiangnan (Shanghai, Zhejiang) | **2** | 3 | 31 | Shanghai, Hangzhou, Suzhou, Ningbo styles; moderate reach abroad |
+| Jiangnan | **2** | 3 | 31 | Shanghai, Hangzhou, Suzhou, Ningbo styles; moderate reach abroad |
 | Hunan | **2** | 3 | 15 | Distinct and broad at home, less known abroad |
 | Fujian | **2** | 2 | 30 | Fuzhou, Minnan and Hakka styles; low reach abroad (borderline 1) |
 | Yunnan | **2** | 3 | 20 | Very diverse (many ethnic cuisines, mushrooms, cheeses); low reach abroad |
@@ -189,7 +189,7 @@ List length is shown for reference only and was not used.
 | Vietnamese | **3** | 3 | 58 | North, central and south styles; pho and banh mi everywhere |
 | Thai | **3** | 4 | 65 | Four regional styles; one of the most cooked cuisines abroad |
 | Lao | **1** | 1 | 22 | Close to Isan Thai; little reach abroad |
-| Cambodian (Khmer) | **1** | 1 | 29 | Moderate range, little reach abroad |
+| Cambodian | **1** | 1 | 29 | Moderate range, little reach abroad |
 | Burmese | **1** | 2 | 34 | Shan, Mon, Rakhine variety but low reach abroad (borderline 2) |
 | Malaysian & Singaporean | **2** | 3 | 67 | Malay, Chinese, Indian, Nyonya layers; moderate reach |
 | Indonesian | **2** | 3 | 86 | Very diverse across islands; moderate reach abroad (borderline 3) |
