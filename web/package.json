@@ -4,18 +4,20 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && tsc --noEmit -p api && vite build",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p api",
     "test": "vitest run"
   },
   "devDependencies": {
+    "@types/node": "^22.20.8",
     "flag-icons": "^7.8.0",
     "typescript": "5.6.3",
     "vite": "5.4.11",
     "vitest": "2.1.9"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.120.1",
     "galmuri": "^2.40.3"
   }
 }

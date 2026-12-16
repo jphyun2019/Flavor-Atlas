@@ -1,0 +1,119 @@
+// Endpoint logic, independent of HTTP and of Supabase so it can be tested with memStore.
+import { RULES_VERSION } from '../../src/game/tables';
+import { recompute } from './progress';
+import type { Store } from './store';
+import { checkCook, normName, parseOffset, slugId } from './validate';
+
+export interface Result { status: number; body: unknown }
+
+/** Cooks a player may log per rolling 24 hours: far above real use (rewards stop at 3 a day). */
+export const COOKS_PER_DAY = 20;
+const NOTE_MAX = 500;
+const NAME_MAX = 80;
+const CATEGORIES = ['soup', 'stew', 'noodle', 'rice', 'dumpling', 'bread', 'grill', 'fried', 'braise', 'salad',
+  'street', 'snack', 'side', 'dessert', 'drink', 'other'];
+const ING_TYPES = ['spice', 'sauce', 'paste', 'fat', 'stock', 'herb', 'aromatic', 'citrus', 'pickle', 'sweetener', 'nut',
+  'cheese', 'dairy', 'cured_meat', 'garnish', 'other'];
+
+const ok = (body: unknown, status = 200): Result => ({ status, body });
+const err = (status: number, error: string): Result => ({ status, body: { error } });
+const isObj = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x);
+const str = (x: unknown, max: number): x is string => typeof x === 'string' && x.trim().length > 0 && x.length <= max;
+const optStr = (x: unknown, max: number) => x === undefined || x === null || (typeof x === 'string' && x.length <= max);
+const strList = (x: unknown, max: number): x is string[] =>
+  Array.isArray(x) && x.length <= max && x.every(v => typeof v === 'string' && v.length <= 64);
+
+export async function getMe(s: Store, uid: string, now: string): Promise<Result> {
+  const profile = (await s.profile(uid)) ?? (await s.upsertProfile({ id: uid }));
+  let progress = await s.progress(uid);
+  if (!progress || progress.rulesVersion < RULES_VERSION) progress = await recompute(s, uid, now);
+  return ok({ profile, progress });
+}
+
+export async function patchProfile(s: Store, uid: string, body: unknown): Promise<Result> {
+  if (!isObj(body)) return err(400, 'expected an object');
+  const patch: { id: string; chefName?: string; avatarDish?: string | null } = { id: uid };
+  if (body.chefName !== undefined) {
+    if (typeof body.chefName !== 'string') return err(400, 'chefName must be text');
+    const name = body.chefName.trim().replace(/\s+/g, ' ');
+    if (name.length < 2 || name.length > 24 || /[\u0000-\u001f<>]/.test(name)) return err(400, 'chefName must be 2 to 24 characters');
+    const other = await s.profileByChefName(name);
+    if (other && other.id !== uid) return err(409, 'that chef name is taken');
+    patch.chefName = name;
+  }
+  if (body.avatarDish !== undefined) {
+    if (body.avatarDish !== null) {
+      if (typeof body.avatarDish !== 'string') return err(400, 'avatarDish must be a dish id');
+      const cooked = (await s.cooks(uid)).some(c => c.dish === body.avatarDish);
+      if (!cooked) return err(400, 'avatar must be a dish you have cooked');
+    }
+    patch.avatarDish = body.avatarDish as string | null;
+  }
+  if (!(await s.profile(uid))) await s.upsertProfile({ id: uid });
+  return ok({ profile: await s.upsertProfile(patch) });
+}
+
+export async function postCook(s: Store, uid: string, body: unknown, now: string): Promise<Result> {
+  if (!isObj(body) || typeof body.dish !== 'string' || typeof body.at !== 'string') return err(400, 'expected { dish, at }');
+  if (!optStr(body.note, NOTE_MAX)) return err(400, `note must be at most ${NOTE_MAX} characters`);
+  const since = new Date(Date.parse(now) - 24 * 3600_000).toISOString();
+  if ((await s.cooksLoggedSince(uid, since)) >= COOKS_PER_DAY) return err(429, 'too many cooks logged today');
+  const [dish] = await s.dishes([body.dish]);
+  const problem = checkCook({ dish: body.dish, at: body.at }, dish, now);
+  if (problem) return err(400, problem);
+  const cook = await s.insertCook({
+    player: uid, dish: body.dish, cookedAt: new Date(Date.parse(body.at)).toISOString(), utcOffset: parseOffset(body.at),
+    loggedAt: now, imported: false, note: typeof body.note === 'string' && body.note.trim() ? body.note.trim() : null,
+  });
+  return ok({ cook, progress: await recompute(s, uid, now) }, 201);
+}
+
+export async function deleteCook(s: Store, uid: string, id: string, now: string): Promise<Result> {
+  if (!/^[0-9a-z-]{1,64}$/i.test(id) || !(await s.deleteCook(uid, id))) return err(404, 'no such cook');
+  return ok({ progress: await recompute(s, uid, now) });
+}
+
+export async function postDish(s: Store, uid: string, body: unknown, isAdmin: boolean): Promise<Result> {
+  if (!isAdmin) return err(403, 'adding dishes is not open yet');
+  if (!isObj(body) || !str(body.name, NAME_MAX) || !strList(body.cuisines, 3) || body.cuisines.length === 0
+    || !strList(body.ingredients, 40) || typeof body.category !== 'string' || !CATEGORIES.includes(body.category)
+    || !optStr(body.native, NAME_MAX) || !optStr(body.roman, NAME_MAX) || !optStr(body.english, NAME_MAX)) {
+    return err(400, 'expected { name, cuisines, ingredients, category, native?, roman?, english? }');
+  }
+  const sizes = await s.cuisineSizes();
+  const badC = body.cuisines.filter(c => !(c in sizes));
+  if (badC.length) return err(400, `unknown cuisines: ${badC.join(', ')}`);
+  const known = new Set(await s.ingredientIds(body.ingredients));
+  const badI = body.ingredients.filter(i => !known.has(i));
+  if (badI.length) return err(400, `unknown ingredients: ${badI.join(', ')}`);
+  const name = body.name.trim().replace(/\s+/g, ' ');
+  if (await s.findDishByName(name, body.cuisines[0])) return err(409, 'that dish is already on the list');
+  const id = await slugId(name, x => s.dishIdTaken(x));
+  const dish = await s.insertDish(id, {
+    name, cuisines: body.cuisines, ingredients: [...new Set(body.ingredients)], category: body.category,
+    native: body.native as string | undefined, roman: body.roman as string | undefined, english: body.english as string | undefined,
+  }, uid);
+  return ok({ dish }, 201);
+}
+
+export async function postIngredient(s: Store, uid: string, body: unknown, isAdmin: boolean): Promise<Result> {
+  if (!isAdmin) return err(403, 'adding ingredients is not open yet');
+  if (!isObj(body) || !str(body.name, NAME_MAX) || typeof body.type !== 'string' || !ING_TYPES.includes(body.type)
+    || !strList(body.cuisines, 20) || !optStr(body.native, NAME_MAX)) {
+    return err(400, 'expected { name, type, cuisines, native? }');
+  }
+  const sizes = await s.cuisineSizes();
+  const badC = body.cuisines.filter(c => !(c in sizes));
+  if (badC.length) return err(400, `unknown cuisines: ${badC.join(', ')}`);
+  const name = body.name.trim().replace(/\s+/g, ' ');
+  if (await s.findIngredientByName(normName(name))) return err(409, 'that ingredient already exists');
+  const id = await slugId(name, x => s.ingredientIdTaken(x));
+  return ok({ ingredient: await s.insertIngredient(id, { name, type: body.type, cuisines: body.cuisines, native: body.native as string | undefined }, uid) }, 201);
+}
+
+export async function postRecompute(s: Store, isAdmin: boolean, now: string): Promise<Result> {
+  if (!isAdmin) return err(403, 'admin only');
+  const players = await s.players();
+  for (const p of players) await recompute(s, p, now);
+  return ok({ players: players.length });
+}
