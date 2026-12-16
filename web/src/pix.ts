@@ -51,19 +51,36 @@ export function sprite(c: Ctx, rows: string[], pal: Pal, x: number, y: number): 
 export interface Tones { k: string; d: string; m: string; l: string; h: string }
 
 /** Filled circle lit from the upper left: rim, shade, base, light, highlight. */
+/** Whether pixel (x, y), counted from a centre on a pixel corner, is inside a circle of radius r.
+ *  Each row is a whole run of pixels, rounded once, so edges step evenly with no lone pixels and
+ *  every smaller circle sits inside every larger one (rings come out an even width). */
+export function inDisc(r: number, x: number, y: number): boolean {
+  const dy = y + 0.5;
+  if (dy <= -r || dy >= r) return false;
+  const h = Math.round(Math.sqrt(r * r - dy * dy));
+  return x >= -h && x < h;
+}
+
+/** How many pixels in from the edge of a circle of radius r a pixel sits (0 = outline), or -1 outside. */
+export function ringOf(r: number, x: number, y: number): number {
+  if (!inDisc(r, x, y)) return -1;
+  let k = 0;
+  while (k < r && inDisc(r - k - 1, x, y)) k++;
+  return k;
+}
+
 export function disc(c: Ctx, cx: number, cy: number, r: number, P: Tones): void {
   for (let y = -r; y < r; y++)
     for (let x = -r; x < r; x++) {
-      const d = Math.hypot(x + 0.5, y + 0.5);
-      if (d > r) continue;
+      const k = ringOf(r, x, y);
+      if (k < 0) continue;
       let col = P.m;
-      if (d > r - 1.2) col = P.k;
-      else {
-        const l = (x + y + 1) / (r * 1.4);
-        if (d < r - 2.2 && l < -0.55) col = P.h;
-        else if (l < -0.2) col = P.l;
-        else if (l > 0.5) col = P.d;
-      }
+      const s = x + y + 1;
+      if (k === 0) col = P.k;
+      else if (k === 1) col = s < 0 ? P.l : s > r * 0.6 ? P.d : P.m;
+      else if (s < -r * 0.9 && k >= 2) col = P.h;
+      else if (s < -r * 0.3) col = P.l;
+      else if (s > r * 0.7) col = P.d;
       put(c, cx + x, cy + y, col);
     }
 }
@@ -72,7 +89,7 @@ export function disc(c: Ctx, cx: number, cy: number, r: number, P: Tones): void 
 export function discShadow(c: Ctx, cx: number, cy: number, r: number): void {
   c.fillStyle = 'rgba(20,12,6,.32)';
   for (let y = -r; y < r; y++)
-    for (let x = -r; x < r; x++) if (Math.hypot(x + 0.5, y + 0.5) <= r) c.fillRect(cx + x + 1, cy + y + 2, 1, 1);
+    for (let x = -r; x < r; x++) if (inDisc(r, x, y)) c.fillRect(cx + x + 1, cy + y + 2, 1, 1);
 }
 
 /** Pixel text: draw with a pixel font at its native size, then snap alpha to fully on or off. */

@@ -9,7 +9,7 @@ import { clearLabels } from './landmark';
 import { installArt } from './art';
 import { initBook, openBook } from './book';
 import { initPantry, openPantry } from './pantry';
-import { RED, asEl, canvas, disc, discShadow, outlinedText, put } from './pix';
+import { RED, asEl, canvas, disc, discShadow, outlinedText, put, ringOf } from './pix';
 import { K, installKit, iBasket, iBook, iCoin, iJar, iLetter, iMap, iPot, iScroll, slotCanvas } from './kit';
 
 // sprites.ts and world.ts are still untyped; give their exports the shapes used here.
@@ -47,17 +47,20 @@ function drawAvatar(): void {
   discShadow(c, cx, cy, R);
   for (let y = -R; y < R; y++)
     for (let x = -R; x < R; x++) {
-      const d = Math.hypot(x + 0.5, y + 0.5);
-      if (d > R) continue;
+      const k = ringOf(R, x, y);
+      if (k < 0 || k > 6) continue;
       const a = (Math.atan2(x + 0.5, -(y + 0.5)) + Math.PI * 2) % (Math.PI * 2), si = Math.floor((a / (Math.PI * 2)) * seg);
-      let col: string | null = null;
-      if (d > R - 1.2) col = K.out;
-      else if (d > R - 2.2) col = x + y < 0 ? K.woodH : K.woodD;
-      else if (d > R - 5.2) col = si < lit ? (d > R - 3.4 ? K.goldL : K.gold) : d > R - 3.4 ? K.wood : K.woodD;
-      else if (d > R - 6.2) col = K.out;
-      if (col) put(c, cx + x, cy + y, col);
+      const s = x + y + 1, on = si < lit;
+      // outline, wood bevel, a three-pixel XP trough (gold where earned), wood lip, dark inner line
+      const col = k === 0 || k === 6 ? K.out
+        : k === 1 ? (s < 0 ? K.woodH : K.woodD)
+        : k === 2 ? (on ? K.goldL : '#5c3a20')
+        : k === 3 ? (on ? K.gold : '#4a2c18')
+        : k === 4 ? (on ? '#d08a1c' : '#3c2312')
+        : (s < 0 ? K.woodH : K.wood);
+      put(c, cx + x, cy + y, col);
     }
-  disc(c, cx, cy, R - 6, { k: K.out, d: K.paperS, m: K.paper, l: K.paperL, h: '#fff8e0' });
+  disc(c, cx, cy, R - 7, { k: K.out, d: K.paperS, m: K.paper, l: K.paperL, h: '#fff8e0' });
   c.drawImage(DSPR[chosenIcon()], cx - 12, cy - 13);
   const bx = cx + 16, by = cy + 16;
   discShadow(c, bx, by, 8);

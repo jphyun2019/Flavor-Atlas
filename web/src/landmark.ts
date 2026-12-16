@@ -2,7 +2,7 @@
 // The frame upgrades as the cuisine's stars (from the rules module) go up: wood, copper, silver,
 // gold, gold with laurels, radiant gold. Uncharted cuisines show a faded stone badge.
 // Pixel art at 36 x 40, shown at 1x or 2x like every other sprite.
-import { crop, outlinedText } from './pix';
+import { crop, inDisc, outlinedText, ringOf } from './pix';
 
 export interface Material { k: string; d: string; m: string; l: string }
 const STONE: Material = { k: '#4a4650', d: '#7d7886', m: '#a8a3b0', l: '#d4d0d8' };
@@ -63,34 +63,38 @@ export function badge(hue: number, tier: number, glyph: string): HTMLCanvasEleme
   const c = cv.getContext('2d')!;
   const M = MATERIALS[tier], cx = 18, cy = 17, R = 15, charted = tier > 0;
   
-  // radiant: banded glow
+  // radiant: two even halo rings
   if (tier >= 6)
-    for (let y = 0; y < BH; y++) for (let x = 0; x < BW; x++) {
-      const d = Math.hypot(x - cx + 0.5, y - cy + 0.5);
-      if (d > R && d <= R + 3) P(c, x, y, d <= R + 1.5 ? 'rgba(255,228,120,.7)' : 'rgba(255,228,120,.35)');
+    for (let y = -R - 3; y < R + 3; y++) for (let x = -R - 3; x < R + 3; x++) {
+      if (inDisc(R, x, y)) continue;
+      if (inDisc(R + 1, x, y)) P(c, cx + x, cy + y, 'rgba(255,228,120,.75)');
+      else if (inDisc(R + 3, x, y)) P(c, cx + x, cy + y, 'rgba(255,228,120,.35)');
     }
   // ground shadow under the tip
   P(c, cx - 4, BAY + 1, 'rgba(30,20,8,.3)', 8, 1);
   P(c, cx - 3, BAY + 2, 'rgba(30,20,8,.18)', 6, 1);
-  // pin tip
-  for (let j = 0; j < 7; j++) {
-    const half = 5 - Math.floor(j * 0.8), y = cy + R - 2 + j;
-    if (half < 0) continue;
+  // pin tip: straight 45-degree sides, outlined, lit on the left
+  for (let j = 0; j < 8; j++) {
+    const y = cy + R - 2 + j, half = 6 - j;
+    if (half < 1) { P(c, cx - 1, y, M.k, 2, 1); continue; }
     P(c, cx - half - 1, y, M.k, half * 2 + 2, 1);
-    if (half > 0) P(c, cx - half, y, M.d, half * 2, 1);
+    P(c, cx - half, y, M.d, half * 2, 1);
+    P(c, cx - half, y, M.m, Math.max(1, half - 1), 1);
   }
-  P(c, cx - 1, BAY, M.k, 2, 1);
-  // ring
-  for (let y = cy - R - 1; y <= cy + R; y++) for (let x = cx - R - 1; x <= cx + R; x++) {
-    const d = Math.hypot(x - cx + 0.5, y - cy + 0.5);
-    if (d > R) continue;
+  // ring: outline, a three-pixel bevelled metal band, a dark inner line, then the face
+  for (let y = -R; y < R; y++) for (let x = -R; x < R; x++) {
+    const k = ringOf(R, x, y);
+    if (k < 0) continue;
+    const s = x + y + 1;
     let col: string;
-    if (d > R - 1) col = M.k;
-    else if (d > R - 2) col = x + y < cx + cy - 1 ? M.l : M.d;
-    else if (d > R - 3.2) col = x + y < cx + cy - 6 ? M.l : x + y > cx + cy + 6 ? M.d : M.m;
-    else if (d > R - 4.2) col = M.k;
-    else col = charted ? (x + y < cx + cy - 8 ? `hsl(${hue} 45% 90%)` : `hsl(${hue} 40% 80%)`) : (x + y < cx + cy - 8 ? '#e2dccf' : '#c9c1b2');
-    P(c, x, y, col);
+    if (k === 0) col = M.k;
+    else if (k === 1) col = s < 2 ? M.l : M.m;
+    else if (k === 2) col = s < -R ? M.l : M.m;
+    else if (k === 3) col = s > -2 ? M.d : M.m;
+    else if (k === 4) col = M.k;
+    else if (charted) col = k === 5 && s < -4 ? `hsl(${hue} 50% 95%)` : `hsl(${hue} 42% 84%)`;
+    else col = k === 5 && s < -4 ? '#ebe6da' : '#d2cbbd';
+    P(c, cx + x, cy + y, col);
   }
   // the monogram, engraved: dark letter with a light edge below it
   const g = glyphPixels(glyph);
