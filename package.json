@@ -15,7 +15,8 @@
     "preview": "python3 tools/preview_territories.py",
     "shots": "node tools/screenshot.js",
     "all": "npm run geo && npm run sprites && npm run paint && npm run export && npm run check",
-    "export": "python3 tools/export_web.py",
+    "export": "python3 tools/export_web.py && python3 tools/export_dex.py",
+    "dex": "python3 tools/export_dex.py",
     "dev": "npm --prefix web run dev",
     "site": "npm --prefix web run build",
     "test": "npm --prefix web test"

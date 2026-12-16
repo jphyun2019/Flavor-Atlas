@@ -1,0 +1,41 @@
+"""Compact signature lists for the site's dish book and pantry -> web/src/generated/dex.json.
+
+Per cuisine: its signature dishes as [id, name, native, roman, rarity, category] in list order,
+the cooked-dish matches (cuisine_data id -> signature id), and its typical pantry as ingredient ids.
+Ingredients (shared across cuisines) as id -> [name, native, type], merged from the research parts.
+"""
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sig = json.loads((ROOT / 'data/signatures.json').read_text())['cuisines']
+ings = {}
+for part in sorted((ROOT / 'data/research/parts').glob('*.json')):
+    doc = json.loads(part.read_text())
+    # a part holds one cuisine at the top level, or several under 'cuisines'
+    for c in ([doc] if 'pantry' in doc else list(doc.get('cuisines', {}).values())):
+        for p in c.get('pantry', []):
+            ings.setdefault(p['id'], [p.get('name', p['id']), p.get('native', ''), p.get('type', 'other')])
+for i in json.loads((ROOT / 'data/cuisine_data.json').read_text())['ingredients']:
+    ings[i['id']] = [i['name'], i.get('native', ''), i.get('type', 'other')]
+
+out = {'cuisines': {}, 'ingredients': ings}
+for cid, c in sig.items():
+    out['cuisines'][cid] = {
+        'dishes': [[d['id'], d['name'], d.get('native', ''), d.get('roman', ''), d.get('rarity', 'common'), d.get('category', 'other')]
+                   for d in c['dishes']],
+        'matches': c.get('matches', {}),
+        'pantry': [p['id'] for p in c['pantry']],
+    }
+MERGED_TYPE = {'sesame_seeds': 'nut', 'curry_leaves': 'herb', 'pul_biber': 'spice'}
+# ids merged after the research (near-duplicates) have no part entry: name them from the id
+for c in sig.values():
+    for p in c['pantry']:
+        if p['id'] not in ings:
+            ings[p['id']] = [p['id'].replace('_', ' ').capitalize(), p.get('native', ''), MERGED_TYPE.get(p['id'], 'other')]
+            print('named from id:', p['id'])
+dest = ROOT / 'web/src/generated/dex.json'
+dest.write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')))
+print(f'{dest.relative_to(ROOT)}: {len(out["cuisines"])} cuisines, '
+      f'{sum(len(c["dishes"]) for c in out["cuisines"].values())} dishes, {len(ings)} ingredients, '
+      f'{dest.stat().st_size // 1024} KB')
