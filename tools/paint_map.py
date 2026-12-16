@@ -400,6 +400,25 @@ def typ(bb, rg, rr, lt, mediterranean):
 for y, x, bb, rg, rr, v, lt, md, k in zip(jy[ok], jx[ok], b[ok], reg[ok], r[ok], rv[ok], latj[ok], lon_ok_med[ok], own[jy[ok], jx[ok]]):
     t = typ(bb, rg, rr, lt, md)
     if t: cand.append([int(x), int(y), t + str(int(v * NV.get(t, 4))), int(k)])
+# spacing: candidates sit on a 12px grid but canopies are 20 to 56px wide, so thin them in hash order.
+# Two props keep apart by a share of their half widths (y counts 1.5x, since rows behind may tuck in a little);
+# the share varies per prop so groves stay irregular. Rocks keep the same rule as trees.
+PW = {k: v[2] for k, v in json.load(open('build/props.json')).items()}
+pr = hsh(np.array([c[0] for c in cand]), np.array([c[1] for c in cand]), 85)
+BK = 64; grid = {}; kept = []
+for i in np.argsort(pr):
+    x, y, t, _ = cand[i]; ra = PW.get(t, 24) * .5; sa = .5 + pr[i] * .14
+    gx, gy = x // BK, y // BK; ok_ = True
+    for yy in (gy - 1, gy, gy + 1):
+        for xx in (gx - 1, gx, gx + 1):
+            for (x2, y2, rb, sb) in grid.get((xx, yy), ()):
+                need = (ra + rb) * (sa + sb) * .5
+                if (x - x2) ** 2 + ((y - y2) * 1.5) ** 2 < need * need: ok_ = False; break
+            if not ok_: break
+        if not ok_: break
+    if ok_: grid.setdefault((gx, gy), []).append((x, y, ra, sa)); kept.append(cand[i])
+print('props kept', len(kept), 'of', len(cand))
+cand = kept
 cand.sort(key=lambda c: c[1])
 
 for _n in ('up', 'dn', 'below', 'cl', 'above_bio', 'over_cliff', 'shore', 'under', 'sandw', 'GREEN', 'tall', 'fl_ok', 'forest', 'niy4', 'nix4'):
