@@ -4,7 +4,7 @@
 import { D, esc } from './core';
 import { DSPR as DSPR_, ISPR as ISPR_ } from './sprites';
 import { dishes as dishes_ } from './world';
-import { currentState } from './game/fromData';
+import { currentState } from './player';
 import { imgHtml, up } from './pix';
 import { closeX, lantern, silhouette } from './art';
 import { loadDex, openBookAt, type Dex } from './book';

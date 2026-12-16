@@ -121,6 +121,9 @@ button.row:hover{background:rgba(242,182,50,.16)}
 .pick{display:flex;flex-wrap:wrap;gap:4px}
 .pick button{border:10px solid transparent;border-image:var(--a-tile) 5 fill / 10px;image-rendering:pixelated;padding:0}
 .pick button canvas{width:48px!important;height:48px!important}
+.signin-note{margin:0 0 10px;font:var(--t-body);color:var(--dsoft)}
+.signin,.signout{display:block;font:var(--t-name);color:#3a2e26;background:none;cursor:pointer;border:10px solid transparent;border-image:var(--a-tile) 5 fill / 10px;image-rendering:pixelated;padding:2px 8px}
+.signout{margin-top:8px;font:var(--t-body)}
 #travel{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(112px + env(safe-area-inset-bottom,0px));width:min(336px,calc(100% - 48px));padding:2px 4px 4px;z-index:5}
 .tl{display:flex;flex-direction:column}
 .tl button{display:flex;align-items:center;gap:8px;padding:4px;text-align:left}

@@ -6,7 +6,7 @@ import { D, ING, esc } from './core';
 const ingName = (f: string): string => (ING as Record<string, { name: string }>)[f]?.name ?? f;
 import { DSPR as DSPR_, ISPR as ISPR_ } from './sprites';
 import { dishes as dishes_ } from './world';
-import { currentState } from './game/fromData';
+import { currentState } from './player';
 import { imgHtml, up } from './pix';
 import { iLock, iTally } from './kit';
 import { closeX } from './art';

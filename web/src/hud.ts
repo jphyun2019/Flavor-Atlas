@@ -5,7 +5,7 @@ import { st } from './state';
 import { DSPR as DSPR_, ISPR as ISPR_ } from './sprites';
 import { dishes, hubs as hubs_ } from './world';
 import { boxOf, fly, viewFor } from './view';
-import { currentState } from './game/fromData';
+import { currentState, player, setAvatar, signInGoogle, signOut } from './player';
 import { clearLabels } from './landmark';
 import { installArt } from './art';
 import { initBook, openBook } from './book';
@@ -32,13 +32,14 @@ export function toast(msg: string): void {
 }
 
 /* ---------- profile: chosen icon in a circle, XP as a ring, level in a badge ---------- */
-const ICON_KEY = 'fa.icon';
 const cooked = dishes.filter((o: { n: number }) => o.n > 0);
-function chosenIcon(): string {
-  const saved = localStorage.getItem(ICON_KEY);
+let icon: string | null = null;
+function chosenIcon(): string | null {
+  if (icon && DSPR[icon]) return icon;
+  const saved = player().profile?.avatarDish;
   if (saved && DSPR[saved]) return saved;
   const top = [...cooked].sort((a: { n: number }, b: { n: number }) => b.n - a.n)[0];
-  return top ? top.d.id : D.dishes[0].id;
+  return top ? top.d.id : null;
 }
 
 function drawAvatar(): void {
@@ -62,7 +63,8 @@ function drawAvatar(): void {
       put(c, cx + x, cy + y, col);
     }
   disc(c, cx, cy, R - 7, { k: K.out, d: K.paperS, m: K.paper, l: K.paperL, h: '#fff8e0' });
-  c.drawImage(DSPR[chosenIcon()], cx - 12, cy - 13);
+  const ic = chosenIcon();
+  if (ic) c.drawImage(DSPR[ic], cx - 12, cy - 13);
   const bx = cx + 16, by = cy + 16;
   discShadow(c, bx, by, 8);
   disc(c, bx, by, 8, RED);
@@ -73,8 +75,14 @@ function drawAvatar(): void {
 
 function buildPicker(): void {
   const p = $('#picker');
-  p.innerHTML = `<h3>Choose your icon</h3><div class="pick"></div>`;
-  const grid = p.querySelector('.pick')!;
+  if (!player().signedIn) {
+    p.innerHTML = `<h3>Save your progress</h3><p class="signin-note">Sign in to keep your cooks, levels and map on every device.</p>`
+      + `<button class="signin" id="google">Sign in with Google</button>`;
+    p.querySelector<HTMLButtonElement>('#google')!.onclick = () => signInGoogle().catch(() => toast('Could not reach sign in. Try again.'));
+    return;
+  }
+  p.innerHTML = cooked.length ? `<h3>Choose your icon</h3><div class="pick"></div>` : `<h3>Your icon</h3><p class="signin-note">Cook a dish to pick it as your icon.</p>`;
+  const grid = p.querySelector('.pick');
   for (const o of cooked) {
     const b = document.createElement('button');
     b.title = o.d.name;
@@ -83,12 +91,19 @@ function buildPicker(): void {
     c.drawImage(DSPR[o.d.id], 0, 0);
     b.append(asEl(cv));
     b.onclick = () => {
-      localStorage.setItem(ICON_KEY, o.d.id);
+      const was = icon;
+      icon = o.d.id;
       drawAvatar();
       p.hidden = true;
+      setAvatar(o.d.id).catch(() => { icon = was; drawAvatar(); toast('Could not save your icon. Try again.'); });
     };
-    grid.append(b);
+    grid!.append(b);
   }
+  const out = document.createElement('button');
+  out.className = 'signout';
+  out.textContent = 'Sign out';
+  out.onclick = () => void signOut();
+  p.append(out);
 }
 
 /* ---------- quests: a small chip that opens a short list ---------- */
@@ -212,6 +227,8 @@ export function buildHud(): void {
   installArt();
   initBook();
   initPantry();
+  $('#chefName').textContent = player().signedIn ? (player().profile?.chefName ?? 'Chef') : 'Sign in';
+  $('#avatar').setAttribute('aria-label', player().signedIn ? 'Change your icon' : 'Sign in');
   $('#rank').textContent = LV.rank;
   $('#xpTxt').textContent = LV.next ? `${LV.into.toLocaleString('en-US')} / ${LV.next.toLocaleString('en-US')} XP` : 'Max level';
   $('#xpFill').style.width = (LV.next ? (LV.into / LV.next) * 100 : 100) + '%';

@@ -5,7 +5,7 @@ import GEOJ from './generated/geo.json';
 import { st } from './state';
 import { $, D, REG, hash, hslRgb } from './core';
 import { DSPR, seedOf } from './sprites';
-import { currentState } from './game/fromData';
+import { currentState } from './player';
 /* ===== world ===== */
 const AR=ARTJ,GEO=GEOJ;
 if(AR.pb){const b=Uint8Array.from(atob(AR.pb),c=>c.charCodeAt(0)),u=new Uint16Array(b.buffer);AR.props=[];for(let i=0;i<u.length;i+=4)AR.props.push([u[i],u[i+1],AR.types[u[i+2]],u[i+3]])}

@@ -1,5 +1,6 @@
 // Builds rules inputs from today's data files. Each dish's `count` becomes that many imported
-// cooks (no real dates). In Phase 2 the cook log comes from Supabase instead, and only this file changes.
+// cooks (no real dates). The site now reads the player's save (player.ts); this stays for the tests and as
+// the reference for Jonny's import.
 import CD from '../../../data/cuisine_data.json';
 import { derive, type GameState } from './rules';
 import type { Cook, Dish, RulesData, Size } from './types';
@@ -21,13 +22,9 @@ export function inputsFromData(cd: CuisineData): { dishes: Dish[]; cooks: Cook[]
   return { dishes, cooks, data: { size } };
 }
 
-let cached: GameState | null = null;
 
-/** The game state from the data files, computed once. */
-export function currentState(): GameState {
-  if (!cached) {
-    const { dishes, cooks, data } = inputsFromData(CD);
-    cached = derive(dishes, cooks, data);
-  }
-  return cached;
+/** Jonny's standing from the data files alone (what his imported cooks must reproduce). */
+export function dataFileState(): GameState {
+  const { dishes, cooks, data } = inputsFromData(CD);
+  return derive(dishes, cooks, data);
 }
