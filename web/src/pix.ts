@@ -225,3 +225,29 @@ export function star(c: Ctx, x: number, y: number, on: boolean): void {
   sprite(c, ['....k....', '...kYk...', '...kYk...', 'kkkkYYkkk', 'kYYYYYYMk', '.kYYYYMk.', '..kYMYk..', '.kYk.kMk.', '.kk...kk.'],
     on ? { k: '#5a3d12', Y: '#ffd23a', M: '#d99a1e' } : { k: '#b8a888', Y: '#ece2cc', M: '#ddd0b4' }, x, y);
 }
+
+const ups = new WeakMap<HTMLCanvasElement, HTMLCanvasElement>();
+/** Scale2x (EPX): doubles a sprite's resolution by rounding stair-step corners. A fixed rule, so the
+ *  result is the same every time; shown at 2x it keeps the UI's 2 px grid. Cached per source. */
+export function up(src: HTMLCanvasElement): HTMLCanvasElement {
+  const hit = ups.get(src);
+  if (hit) return hit;
+  const w = src.width, h = src.height;
+  const s = src.getContext('2d')!.getImageData(0, 0, w, h).data;
+  const { cv, c } = canvas(w * 2, h * 2);
+  const out = c.createImageData(w * 2, h * 2), o = out.data;
+  const at = (x: number, y: number) => ((Math.min(Math.max(y, 0), h - 1) * w + Math.min(Math.max(x, 0), w - 1)) * 4);
+  const eq = (a: number, b: number) => s[a] === s[b] && s[a + 1] === s[b + 1] && s[a + 2] === s[b + 2] && s[a + 3] === s[b + 3];
+  const copy = (to: number, from: number) => { o[to] = s[from]; o[to + 1] = s[from + 1]; o[to + 2] = s[from + 2]; o[to + 3] = s[from + 3]; };
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const P = at(x, y), A = at(x, y - 1), B = at(x + 1, y), C = at(x - 1, y), D = at(x, y + 1);
+    const i0 = ((2 * y) * w * 2 + 2 * x) * 4, i1 = i0 + 4, i2 = i0 + w * 8, i3 = i2 + 4;
+    copy(i0, eq(C, A) && !eq(C, D) && !eq(A, B) ? A : P);
+    copy(i1, eq(A, B) && !eq(A, C) && !eq(B, D) ? B : P);
+    copy(i2, eq(D, C) && !eq(D, B) && !eq(C, A) ? C : P);
+    copy(i3, eq(B, D) && !eq(B, A) && !eq(D, C) ? D : P);
+  }
+  c.putImageData(out, 0, 0);
+  ups.set(src, cv);
+  return cv;
+}
