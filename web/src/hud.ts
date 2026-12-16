@@ -6,6 +6,7 @@ import { dishes, hubs as hubs_ } from './world';
 import { boxOf, fly, viewFor } from './view';
 import { currentState } from './game/fromData';
 import { clearLabels } from './landmark';
+import { installArt } from './art';
 import { initBook, openBook } from './book';
 import { initPantry, openPantry } from './pantry';
 import { RED, asEl, canvas, disc, discShadow, outlinedText, put } from './pix';
@@ -173,6 +174,7 @@ function buildDock(): void {
 /* ---------- build ---------- */
 export function buildHud(): void {
   installKit();
+  installArt();
   initBook();
   initPantry();
   $('#rank').textContent = LV.rank;

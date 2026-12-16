@@ -1,13 +1,14 @@
 // The dish book: every signature dish of every cuisine as a numbered entry, like a field guide.
-// Cooked dishes show their sprite; dishes not cooked yet show a blank frame with the name (their
-// sprite is drawn only when first cooked). Rarity shows as the rim of the entry: plain, blue, gold.
+// Cooked dishes show their sprite; dishes not cooked yet stay dark and locked (their sprite is drawn
+// only when first cooked). Rarity shows as the rim of the entry: plain, silver-blue, or gold, with gems.
 // No completion percentage: stars already measure progress. All counts come from the rules module.
 import { D, esc } from './core';
 import { DSPR as DSPR_, ISPR as ISPR_ } from './sprites';
 import { dishes as dishes_ } from './world';
 import { currentState } from './game/fromData';
 import { imgHtml } from './pix';
-import { iTally } from './kit';
+import { iLock, iTally } from './kit';
+import { closeX } from './art';
 
 const DSPR = DSPR_ as Record<string, HTMLCanvasElement>;
 const ISPR = ISPR_ as Record<string, HTMLCanvasElement>;
@@ -35,6 +36,7 @@ interface CuisineInfo { id: string; name: string; native: string; region: string
 const $ = <T extends HTMLElement = HTMLElement>(s: string): T => document.querySelector(s) as T;
 const pad = (n: number) => String(n).padStart(4, '0');
 const TALLY = [1, 2, 3].map(n => imgHtml(iTally(n)));
+const LOCK = imgHtml(iLock(), 'lock');
 const RARITY: Record<string, string> = { common: 'Common', rare: 'Rare', legendary: 'Legendary' };
 const COUNT = ['', 'Cooked once', 'Cooked twice', 'Staple'];
 
@@ -64,29 +66,34 @@ let current = '';
 let picked: Entry | null = null;
 
 function entryHtml(e: Entry): string {
-  const rim = e.rarity === 'legendary' ? ' leg' : e.rarity === 'rare' ? ' rare' : '';
-  const art = e.cooked ? imgHtml(DSPR[e.cooked.d.id], 'spr') : '<span class="blank"></span>';
-  return `<button class="ent${rim}${e.cooked ? ' got' : ''}${picked === e ? ' on' : ''}" data-no="${e.no}">` +
-    `<span class="no">No.${pad(e.no)}</span>${art}<span class="nm">${esc(e.name)}</span></button>`;
+  const rim = RARITY[e.rarity] ? e.rarity : 'common';
+  // undiscovered entries stay dark and locked: number only, no name, no picture.
+  // Cooked ones show the dish and one pip per cook, up to the staple.
+  const n = e.cooked ? Math.min(3, e.cooked.n) : 0;
+  const inner = e.cooked
+    ? `${imgHtml(DSPR[e.cooked.d.id], 'spr')}<span class="pips${n === 3 ? ' full' : ''}">${'<i></i>'.repeat(n)}</span>`
+    : LOCK;
+  return `<button class="ent r-${rim}${e.cooked ? ' got' : ' locked'}${picked === e ? ' on' : ''}" data-no="${e.no}" title="${e.cooked ? esc(e.name) : ''}" aria-label="${e.cooked ? esc(e.name) : 'Undiscovered'}">` +
+    `<span class="no">${e.no}</span>${inner}</button>`;
 }
 
-function infoHtml(e: Entry | null, c: CuisineInfo): string {
-  if (!e) return `<p class="hint">Pick an entry to read about it.</p>`;
-  const o = e.cooked, ds = o ? GS.dishes[o.d.id] : null;
-  const art = o ? imgHtml(DSPR[o.d.id], 'spr big') : '<span class="blank big"></span>';
-  const rows: string[] = [];
+function infoHtml(e: Entry | null): string {
+  if (!e) return '';
+  const o = e.cooked;
+  const art = o ? imgHtml(DSPR[o.d.id], 'spr big') : `<span class="dark big">${LOCK}</span>`;
+  const lines = [
+    `<div class="pic">${art}</div>`,
+    `<p class="no">No.${pad(e.no)} <span class="rar ${esc(e.rarity)}">${esc(RARITY[e.rarity] ?? e.rarity)}</span></p>`,
+    o ? `<h3>${esc(e.name)}</h3>` : `<h3 class="soft">Undiscovered</h3>`,
+    o && e.native && e.native !== e.name ? `<p class="nat">${esc(e.native)}</p>` : '',
+  ];
   if (o) {
     const n = Math.min(3, o.n);
-    rows.push(`<p class="cnt">${TALLY[n - 1]} ${COUNT[n]}</p>`);
-    rows.push(`<p class="soft">${ds && ds.first ? `First cooked ${esc(new Date(ds.first).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }))}` : 'Cooked before the log began'}</p>`);
-    if (o.d.flavors.length)
-      rows.push(`<h4>Flavor ingredients</h4><div class="ings">${o.d.flavors.map(f => ISPR[f] ? `<span title="${esc(f)}">${imgHtml(ISPR[f], 'spr')}</span>` : '').join('')}</div>`);
-  } else rows.push(`<p class="soft">Not cooked yet. Its picture appears here the first time you cook it.</p>`);
-  return `<div class="pic">${art}</div><p class="no">No.${pad(e.no)}${e.offList ? ' (your own)' : ''}</p>` +
-    `<h3>${esc(e.name)}</h3>${e.native && e.native !== e.name ? `<p class="nat">${esc(e.native)}</p>` : ''}` +
-    `${e.roman && e.roman.toLowerCase() !== e.name.toLowerCase() ? `<p class="soft">${esc(e.roman)}</p>` : ''}` +
-    `<p class="meta"><span class="rar ${esc(e.rarity)}">${esc(RARITY[e.rarity] ?? e.rarity)}</span>${e.category ? ` ${esc(e.category)}` : ''} from ${esc(c.name)}</p>` +
-    rows.join('');
+    lines.push(`<p class="cnt">${TALLY[n - 1]} ${COUNT[n]}</p>`);
+    const ings = o.d.flavors.filter(f => ISPR[f]);
+    if (ings.length) lines.push(`<div class="ings">${ings.map(f => imgHtml(ISPR[f], 'spr')).join('')}</div>`);
+  }
+  return lines.join('');
 }
 
 function render(): void {
@@ -106,11 +113,11 @@ function render(): void {
   }).join('');
   const got = list.filter(e => e.cooked).length;
   book.innerHTML =
-    `<div class="bh"><h2>Dish book</h2><button class="x" aria-label="Close">×</button></div>` +
+    `<div class="bh"><h2>Dish book</h2><button class="x" aria-label="Close">${imgHtml(closeX(), 'px')}</button></div>` +
     `<div class="bb"><nav class="cus">${side}</nav>` +
-    `<section class="dex"><div class="dexh"><h3>${esc(c.name)} <span class="nat">${esc(c.native)}</span></h3><span class="soft">${list.length} dishes, ${got} cooked</span></div>` +
+    `<section class="dex"><div class="dexh"><h3>${esc(c.name)}</h3><span class="soft">${got} / ${list.length}</span></div>` +
     `<div class="ents">${list.map(entryHtml).join('')}</div></section>` +
-    `<aside class="info nb">${infoHtml(picked && list.includes(picked) ? picked : null, c)}</aside></div>`;
+    `<aside class="info nb">${infoHtml(picked && list.includes(picked) ? picked : null)}</aside></div>`;
   current = c.id;
 }
 

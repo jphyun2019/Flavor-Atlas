@@ -100,6 +100,7 @@ export function installKit(): void {
   r.setProperty('--f-plate', `url(${plateFrame()})`);
   r.setProperty('--f-note', `url(${noteFrame()})`);
   r.setProperty('--f-rare', `url(${slotRare()})`);
+  for (const k of ['common', 'rare', 'legendary']) r.setProperty('--e-' + k, `url(${entryFrame(k)})`);
   r.setProperty('--f-wall', `url(${wallTile()})`);
   r.setProperty('--f-plank', `url(${plank()})`);
 }
@@ -321,23 +322,26 @@ function drawNine(c: Ctx, src: (x: number, y: number, w: number, h: number) => s
 
 /** A toolbar slot, 26 x 26: inset box (gold rim for the main action), the icon, and its key. */
 export function slotCanvas(ic: HTMLCanvasElement, key: string, gold = false): HTMLCanvasElement {
+  // warm grey tile (the same as the dish book's), brass rim for the main action
   const { cv, c } = canvas(26, 26);
   drawNine(c, (x, y, w, h) => {
     const d = depth(x, y, w, h);
     if (d < 0) return null;
     if (gold) {
-      if (d === 0) return K.goldK;
-      if (d === 1) return x === 1 || y === 1 ? K.goldL : K.goldD;
-      if (d === 2) return x === 2 || y === 2 ? K.slotS : K.slotL;
-      return K.slot;
+      if (d === 0) return '#3a2a10';
+      if (d === 1) return x === 1 || y === 1 ? '#f2d48e' : '#7a5a24';
+      if (d === 2) return x === 2 || y === 2 ? '#c99a4a' : '#a07a36';
+      if (d === 3) return '#3a332f';
+      if (d === 4) return y === 4 ? '#bbb1a9' : '#9c928b';
+      return '#9c928b';
     }
-    if (d === 0) return K.slotO;
-    if (d === 1) return x === 1 || y === 1 ? K.slotS : K.slotL;
-    return K.slot;
+    if (d === 0) return '#1a1614';
+    if (d === 1) return y === 1 ? '#bbb1a9' : y === h - 2 ? '#7d736c' : '#9c928b';
+    return '#9c928b';
   }, 26, 26);
-  c.drawImage(ic, 6, 6);
+  c.drawImage(ic, 5, gold ? 6 : 5);
   const g = GLYPH[key];
-  if (g) sprite(c, g, { k: gold ? K.goldK : K.inkSoft }, 3, 3);
+  if (g) sprite(c, g, { k: gold ? '#3a2a10' : '#3a332f' }, gold ? 4 : 2, gold ? 4 : 2);
   return cv;
 }
 
@@ -443,3 +447,54 @@ export const iWindow = (): HTMLCanvasElement => {
   sprite(c, ['..g.g..', '.gGgGg.', '..gGg..', '.kkkkk.', '.kTTTk.'], { g: '#3f7a2a', G: '#7fbf4a', k: '#5a2a10', T: '#c06a3a' }, 20, 14);
   return cv;
 };
+
+/* ---------- dish book entry frames (14 x 14, slice 6; the middle is left clear for CSS) ---------- */
+type Rim = { o: string; hi: string; lo: string; band: string; band2: string; line: string; gem?: [string, string, string] };
+const RIMS: Record<string, Rim> = {
+  common: { o: '#6a3a14', hi: '#e9b26a', lo: '#a8622a', band: '#d08a42', band2: '#d08a42', line: '#4a260c' },
+  rare: { o: '#16264a', hi: '#dcebff', lo: '#4f72b0', band: '#8fb2e6', band2: '#6f94d0', line: '#16264a', gem: ['#16264a', '#5fd0f0', '#e8fbff'] },
+  legendary: { o: '#4a2a06', hi: '#fff2a8', lo: '#b87a12', band: '#f2b632', band2: '#ffd86a', line: '#4a2a06', gem: ['#4a1010', '#e2483a', '#ffc4b8'] },
+};
+export function entryFrame(kind: string): string {
+  return memo('entry' + kind, () => {
+    const R = RIMS[kind] ?? RIMS.common;
+    const { cv, c } = canvas(14, 14);
+    drawNine(c, (x, y, w, h) => {
+      const d = depth(x, y, w, h);
+      if (d < 0) return null;
+      if (d === 0) return R.o;
+      if (d === 1) return x === 1 || y === 1 ? R.hi : R.lo;
+      if (d === 2) return (x + y) % 2 ? R.band2 : R.band;
+      if (d === 3) return R.line;
+      return null;
+    }, 14, 14);
+    if (R.gem) {
+      // a cut gem on each corner: dark rim, colour, a lit facet
+      const [k, m, l] = R.gem;
+      for (const [gx, gy] of [[0, 0], [10, 0], [0, 10], [10, 10]]) {
+        sprite(c, ['.kk.', 'kmlk', 'kmmk', '.kk.'], { k, m, l }, gx, gy);
+      }
+    }
+    return cv.toDataURL();
+  });
+}
+
+/** A small padlock for undiscovered entries, 10 x 12. */
+export function iLock(): HTMLCanvasElement {
+  const { cv, c } = canvas(10, 12);
+  sprite(c, [
+    '..kkkkkk..',
+    '.kLLLLLLk.',
+    '.kL....Lk.',
+    '.kL....Lk.',
+    'kkkkkkkkkk',
+    'kHMMMMMMDk',
+    'kMMMkkMMDk',
+    'kMMMkkMMDk',
+    'kMMMMkMMDk',
+    'kMMMMMMMDk',
+    'kDDDDDDDDk',
+    'kkkkkkkkkk',
+  ], { k: '#0c0806', L: '#5a4a40', H: '#7a6a5c', M: '#4a3c32', D: '#2e241e' }, 0, 0);
+  return cv;
+}
