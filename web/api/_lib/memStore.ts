@@ -1,6 +1,7 @@
 // In-memory Store for tests.
 import type { Size } from '../../src/game/types.js';
 import type { CatalogDish, CookRow, Profile, ProgressRow, Store } from './store.js';
+import { TakenError } from './store.js';
 import { normName } from './validate.js';
 
 export interface MemSeed {
@@ -65,12 +66,13 @@ export function memStore(seed: Partial<MemSeed> = {}): Store & { cookRows: (Cook
     async saveProgress(p) { progress.set(p.player, clone(p)); },
     async players() { return [...new Set([...cookRows.map(c => c.player), ...profiles.keys()])]; },
     async profile(player) { return clone(profiles.get(player) ?? null); },
-    async profileByChefName(name) {
-      return clone([...profiles.values()].find(p => p.chefName !== null && normName(p.chefName) === normName(name)) ?? null);
+    async profileByUsername(name) {
+      return clone([...profiles.values()].find(p => p.username === name) ?? null);
     },
     async upsertProfile(p) {
-      const old = profiles.get(p.id) ?? { id: p.id, chefName: null, avatarDish: null, homeX: null, homeY: null, favoriteCuisine: null, onboardedAt: null, createdAt: '2026-12-16T00:00:00.000Z' };
+      const old = profiles.get(p.id) ?? { id: p.id, chefName: null, username: null, avatarDish: null, homeX: null, homeY: null, favoriteCuisine: null, onboardedAt: null, createdAt: '2026-12-16T00:00:00.000Z' };
       const row = { ...old, ...p };
+      if (row.username && [...profiles.values()].some(o => o.id !== p.id && o.username === row.username)) throw new TakenError('username taken');
       profiles.set(p.id, row);
       return clone(row);
     },

@@ -36,6 +36,11 @@ export async function body(req: Request): Promise<unknown> {
   try { return JSON.parse(text); } catch { return undefined; }
 }
 
+/** The last part of the request path, decoded; '' when its percent escapes are broken. */
+export function lastSegment(req: Request): string {
+  try { return decodeURIComponent(new URL(req.url).pathname.split('/').pop() ?? ''); } catch { return ''; }
+}
+
 type Handler = (req: Request, uid: string, who: Caller) => Promise<Result>;
 
 /** One route file: methods it allows, each run only for a signed-in user. Errors never leak details. */

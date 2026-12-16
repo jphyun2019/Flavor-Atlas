@@ -14,14 +14,14 @@ export interface MapDish {
   also: string[]; note: string | null;
 }
 export interface PlayerProfile {
-  id: string; chefName: string | null; avatarDish: string | null;
+  id: string; chefName: string | null; username: string | null; avatarDish: string | null;
   /** Home spot in map units, or null. */
   homeX: number | null; homeY: number | null;
   favoriteCuisine: string | null; onboardedAt: string | null; createdAt: string;
 }
 /** What the profile endpoint accepts; the server checks every field. */
 export interface ProfilePatch {
-  chefName?: string; avatarDish?: string | null; home?: { x: number; y: number } | null;
+  chefName?: string; username?: string; avatarDish?: string | null; home?: { x: number; y: number } | null;
   favoriteCuisine?: string | null; onboarded?: true;
 }
 interface SavedProgress { xp: number; cuisines: GameState['cuisines']; ingredients: GameState['ingredients']; dishes: GameState['dishes'] }

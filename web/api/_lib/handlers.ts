@@ -1,7 +1,7 @@
 // Endpoint logic, independent of HTTP and of Supabase so it can be tested with memStore.
 import { RULES_VERSION } from '../../src/game/tables.js';
 import { recompute } from './progress.js';
-import type { Profile, Store } from './store.js';
+import { TakenError, type Profile, type Store } from './store.js';
 import { checkCook, normName, parseOffset, slugId } from './validate.js';
 
 export interface Result { status: number; body: unknown }
@@ -26,18 +26,28 @@ const optStr = (x: unknown, max: number) => x === undefined || x === null || (ty
 const strList = (x: unknown, max: number): x is string[] =>
   Array.isArray(x) && x.length <= max && x.every(v => typeof v === 'string' && v.length <= 64);
 
-/** A chef name from the sign-in name, or null when it is unusable or taken. */
-async function defaultChefName(s: Store, name: string | undefined): Promise<string | null> {
+const USERNAME = /^[a-z0-9_]{3,20}$/;
+
+/** A chef name from the sign-in name, or null when it is unusable. */
+function defaultChefName(name: string | undefined): string | null {
   let n = (name ?? '').trim().replace(/\s+/g, ' ');
   // too long: keep whole words up to 24 characters
   while (n.length > 24 && n.includes(' ')) n = n.slice(0, n.lastIndexOf(' '));
-  if (n.length < 2 || n.length > 24 || BAD_NAME.test(n) || (await s.profileByChefName(n))) return null;
+  if (n.length < 2 || n.length > 24 || BAD_NAME.test(n)) return null;
   return n;
+}
+/** A username from the sign-in name (letters and digits run together), or null when unusable or taken. */
+async function defaultUsername(s: Store, name: string | undefined): Promise<string | null> {
+  const u = (name ?? '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 20);
+  return USERNAME.test(u) && !(await s.profileByUsername(u)) ? u : null;
 }
 
 /** `signInName` is the name from the Google account, used once as the chef name of a new profile. */
 export async function getMe(s: Store, uid: string, now: string, signInName?: string): Promise<Result> {
-  const profile = (await s.profile(uid)) ?? (await s.upsertProfile({ id: uid, chefName: await defaultChefName(s, signInName) }));
+  const profile = (await s.profile(uid)) ?? (await s.upsertProfile({ id: uid, chefName: defaultChefName(signInName), username: await defaultUsername(s, signInName) }).catch(e => {
+      if (e instanceof TakenError) return s.upsertProfile({ id: uid, chefName: defaultChefName(signInName) });
+      throw e;
+    }));
   let progress = await s.progress(uid);
   if (!progress || progress.rulesVersion < RULES_VERSION) progress = await recompute(s, uid, now);
   return ok({ profile, progress });
@@ -54,9 +64,14 @@ export async function patchProfile(s: Store, uid: string, body: unknown, now: st
     if (typeof body.chefName !== 'string') return err(400, 'chefName must be text');
     const name = body.chefName.trim().replace(/\s+/g, ' ');
     if (name.length < 2 || name.length > 24 || BAD_NAME.test(name)) return err(400, 'chefName must be 2 to 24 characters, without < > * % , ( ) " or \\');
-    const other = await s.profileByChefName(name);
-    if (other && other.id !== uid) return err(409, 'that chef name is taken');
     patch.chefName = name;
+  }
+  if (body.username !== undefined) {
+    const u = typeof body.username === 'string' ? body.username.trim().toLowerCase() : '';
+    if (!USERNAME.test(u)) return err(400, 'username must be 3 to 20 of a-z, 0-9 and _');
+    const other = await s.profileByUsername(u);
+    if (other && other.id !== uid) return err(409, 'that username is taken');
+    patch.username = u;
   }
   if (body.avatarDish !== undefined) {
     if (body.avatarDish !== null) {
@@ -79,10 +94,15 @@ export async function patchProfile(s: Store, uid: string, body: unknown, now: st
   const old = (await s.profile(uid)) ?? (await s.upsertProfile({ id: uid }));
   if (body.onboarded !== undefined) {
     if (body.onboarded !== true) return err(400, 'onboarded can only be true');
-    if (!(patch.chefName ?? old.chefName)) return err(400, 'choose a chef name first');
+    if (!(patch.chefName ?? old.chefName) || !(patch.username ?? old.username)) return err(400, 'choose a name and a username first');
     if (!old.onboardedAt) patch.onboardedAt = now;
   }
-  return ok({ profile: await s.upsertProfile(patch) });
+  try {
+    return ok({ profile: await s.upsertProfile(patch) });
+  } catch (e) {
+    if (e instanceof TakenError) return err(409, 'that username is taken');
+    throw e;
+  }
 }
 
 export async function postCook(s: Store, uid: string, body: unknown, now: string): Promise<Result> {
