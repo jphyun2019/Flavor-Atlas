@@ -248,15 +248,31 @@ const SIL: Record<string, string[]> = {
     '...kHkkkkkkkkkkk....', '...kHkkkkkkkkkkk....', '...kHkkkkkkkkkkk....', '...kHkkkkkkkkkkk....', '....kkkkkkkkkkkk....', '.....kkkkkkkkkk.....'],
   bundle: ['.....k...k...k......', '.....kH..kH..k......', '......kH.kH.k.......', '......kHkkHkk.......', '.......kkkkk........', '.......kBBBk........',
     '.......kkkkk........', '........kkk.........', '........kkk.........', '........kkk.........', '........kkk.........', '.........k..........'],
+  tin: ['....................', '....................', '....................', '....................', '....kkkkkkkkkkkk....', '...kHHHHHHHHHHHHk...',
+    '...kkkkkkkkkkkkkk...', '...kHkkkkkkkkkkkk...', '...kHkBBBBBBBBkkk...', '...kHkkkkkkkkkkkk...', '...kHkkkkkkkkkkkk...', '...kkkkkkkkkkkkkk...'],
+  tall: ['.......kkkkkk.......', '.......kHHHHk.......', '.......kkkkkk.......', '......kHkkkkkk......', '......kHkkkkkk......', '......kHkkkkkk......',
+    '......kHkkkkkk......', '......kHkkkkkk......', '......kHkkkkkk......', '......kHkkkkkk......', '......kHkkkkkk......', '......kHkkkkkk......',
+    '......kHkkkkkk......', '......kHkkkkkk......', '......kHkkkkkk......', '......kkkkkkkk......'],
+  box: ['....................', '....................', '....................', '...kkkkkkkkkkkkkk...', '...kHHHHHHHHHHHHk...', '...kkkkkkkkkkkkkk...',
+    '...kHkkkkkkkkkkkk...', '...kHkkkkkkkkkkkk...', '...kHkkkkkkkkkkkk...', '...kHkkkkkkkkkkkk...', '...kkkkkkkkkkkkkk...'],
+  short: ['....................', '....................', '....................', '....................', '.....kkkkkkkkk......', '.....kHHHHHHHk......',
+    '.....kkkkkkkkk......', '....kHkkkkkkkkk.....', '....kHkkkkkkkkk.....', '....kHkkkkkkkkk.....', '....kkkkkkkkkkk.....'],
 };
-const SHAPE_FOR: Record<string, string> = {
-  sauce: 'bottle', fat: 'bottle', citrus: 'bottle', dairy: 'bottle', stock: 'crock', paste: 'crock', pickle: 'jar', spice: 'jar',
-  sweetener: 'jar', nut: 'sack', herb: 'bundle', aromatic: 'bundle', garnish: 'bundle', cheese: 'crock', cured_meat: 'bundle', other: 'jar',
+/** Shapes an unknown ingredient of each type may take; one is picked per ingredient so shelves vary. */
+const SHAPE_FOR: Record<string, string[]> = {
+  spice: ['jar', 'tin', 'short', 'sack'], sauce: ['bottle', 'tall', 'jar'], paste: ['crock', 'jar', 'short'],
+  fat: ['bottle', 'tall', 'tin'], stock: ['crock', 'box'], herb: ['bundle', 'short'], aromatic: ['bundle', 'sack'],
+  garnish: ['bundle', 'short'], citrus: ['sack', 'bottle'], pickle: ['jar', 'crock', 'tall'], sweetener: ['jar', 'sack', 'box'],
+  nut: ['sack', 'jar', 'tin'], cheese: ['box', 'crock'], dairy: ['bottle', 'box'], cured_meat: ['bundle', 'box'],
+  other: ['jar', 'box', 'tin', 'sack'],
 };
 const silCache = new Map<string, HTMLCanvasElement>();
 /** A dark silhouette for an ingredient of this type, with a faint rim of light on the upper left. */
-export function silhouette(type: string): HTMLCanvasElement {
-  const s = SHAPE_FOR[type] ?? 'jar';
+export function silhouette(type: string, id = ''): HTMLCanvasElement {
+  const opts = SHAPE_FOR[type] ?? SHAPE_FOR.other;
+  let h = 0;
+  for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  const s = opts[h % opts.length];
   let cv = silCache.get(s);
   if (!cv) {
     const r = SIL[s];
