@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { derive, nextStar } from './rules';
 import type { Cook, Dish, RulesData } from './types';
 
-const data: RulesData = { size: { s: 1, m: 2, l: 3 }, reach: { soy: 15, sumac: 1, shaoxing: 4 } };
+const data: RulesData = { size: { s: 1, m: 2, l: 3 } };
 
 const dish = (id: string, cuisine: string | string[], flavors: string[] = []): Dish => ({
   id, cuisines: Array.isArray(cuisine) ? cuisine : [cuisine], flavors,
@@ -142,30 +142,24 @@ describe('XP and level', () => {
   });
 });
 
-describe('ingredient stars', () => {
+describe('ingredient levels', () => {
   it('scores cooks + 3 per dish + 3 per cuisine', () => {
     const s = derive([dish('a', 'm', ['soy'])], [cook('a', 0)], data);
-    expect(s.ingredients.soy).toEqual({ score: 7, tier: 'global', stars: 0 });
+    expect(s.ingredients.soy).toEqual({ score: 7, level: 0, into: 7, next: 10 });
   });
 
-  it('uses thresholds by reach tier', () => {
+  it('uses one scale for every ingredient', () => {
     const ds = [dish('a', 'm', ['soy', 'sumac']), dish('b', 'l', ['soy', 'sumac'])];
     const s = derive(ds, [cook('a', 0), cook('b', 1)], data);
-    expect(s.ingredients.soy).toEqual({ score: 14, tier: 'global', stars: 0 });
-    expect(s.ingredients.sumac).toEqual({ score: 14, tier: 'local', stars: 1 });
-    expect(s.events).toContainEqual({ kind: 'ingredient_star', ingredient: 'sumac', stars: 1, cook: 1 });
+    expect(s.ingredients.soy).toEqual({ score: 14, level: 1, into: 4, next: 15 });
+    expect(s.ingredients.sumac).toEqual(s.ingredients.soy);
+    expect(s.events).toContainEqual({ kind: 'ingredient_level', ingredient: 'sumac', level: 1, cook: 1 });
   });
 
-  it('gives 20 x star number XP', () => {
-    const ds = [dish('a', 'm', ['soy', 'sumac']), dish('b', 'l', ['soy', 'sumac'])];
-    const withStar = derive(ds, [cook('a', 0), cook('b', 1)], data).xp;
-    const ds2 = [dish('a', 'm', ['soy']), dish('b', 'l', ['soy'])];
-    expect(withStar - derive(ds2, [cook('a', 0), cook('b', 1)], data).xp).toBe(20);
-  });
-
-  it('treats an ingredient missing from the pantry lists as local', () => {
-    const s = derive([dish('a', 'm', ['mystery'])], [cook('a', 0)], data);
-    expect(s.ingredients.mystery.tier).toBe('local');
+  it('gives 10 XP per level reached', () => {
+    const ds = [dish('a', 'm', ['soy']), dish('b', 'l', ['soy'])], cs = [cook('a', 0), cook('b', 1)];
+    const without = [dish('a', 'm', []), dish('b', 'l', [])];
+    expect(derive(ds, cs, data).xp - derive(without, cs, data).xp).toBe(10);
   });
 
   it('handles a dish with no flavors', () => {

@@ -261,11 +261,6 @@ def main():
                'cuisines': merged_c, 'ingredients': ingredients, 'offList': off_list}
         json.dump(out, open(os.path.join(ROOT, 'data/signatures.json'), 'w'), ensure_ascii=False, indent=1)
         print('wrote data/signatures.json')
-        # The site only needs how many pantry lists name each ingredient (its reach tier), not the
-        # 1.4 MB list file, so write that small table for the rules module.
-        reach = {i['id']: len(i['cuisines']) for i in sorted(ingredients, key=lambda i: i['id'])}
-        json.dump(reach, open(os.path.join(ROOT, 'web/src/generated/reach.json'), 'w'), indent=0)
-        print('wrote web/src/generated/reach.json')
     elif write:
         print('not written (errors)')
     return 1 if errors else 0

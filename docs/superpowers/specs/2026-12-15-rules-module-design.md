@@ -6,14 +6,14 @@ all scoring numbers. Module: `web/src/game/rules.ts` (strict TypeScript, unit te
 ## Intent
 
 One pure module derives every score in the game from the cook log: region stars, XP and chef
-rank, ingredient stars, and later quest progress and Coin. Nothing it computes is stored, and no
+rank, ingredient levels, and later quest progress and Coin. Nothing it computes is stored, and no
 entry, prompt or edit can set a score directly (see CLAUDE.md).
 
 The design aims for two different kinds of progress:
 
 - **Region stars reward exploration.** You move up by cooking new dishes in a cuisine; repeats
   help only until a dish becomes a staple.
-- **XP, rank and ingredient stars reward proficiency.** Every cook earns something, forever.
+- **XP, rank and ingredient levels reward proficiency.** Every cook earns something, forever.
 
 Pace: 5 stars in a favourite cuisine takes several months to about a year; 5 stars on the whole
 map is a lifetime goal; Executive Chef takes about 5 years, so a seasoned home cook ends up close
@@ -73,7 +73,7 @@ about 23, 35 and 45 for sizes 1, 2 and 3. Stars never go down unless a cook is d
 | Every later cook | 5, always |
 | New cuisine charted (first cook in it) | 50 |
 | Region star | 25 x star number |
-| Ingredient star | 20 x star number |
+| Ingredient level | 10 x level number, at most 50 |
 | Monthly quest | 60 to 150 (Phase 6) |
 | Seasonal event | 100 to 250 (Phase 7) |
 
@@ -93,20 +93,18 @@ XP: 100, 110, 120, 130, 140, 150, 160, 170, 190, 200, 220 ... 1,860. Total to le
 | Chef de Cuisine | 31 to 35 | 11,330 | about 3.4 years |
 | Executive Chef | 36 to 40 | 17,240 | about 5 years (level 40 at about 7) |
 
-## Ingredient stars
+## Ingredient levels
+
+Changed from stars to levels by Jonny on 2026-12-16: one open-ended scale, the same for every
+ingredient, with XP at every level.
 
 **Score** = 1 per cook using it + 3 per distinct dish using it + 3 per distinct cuisine it was
 used in. Repeat cooks count (this is about proficiency). No breadth gate.
 
-**Reach tier** from how many cuisines' pantry lists include the ingredient in
-`data/signatures.json`: local (1 to 2, or not on any list), regional (3 to 6), global (7+).
-No hand overrides.
-
-| Reach | 1 star | 2 stars | 3 stars | 4 stars | 5 stars |
-|---|---|---|---|---|---|
-| Local | 10 | 25 | 50 | 80 | 120 |
-| Regional | 15 | 40 | 75 | 120 | 180 |
-| Global | 20 | 50 | 100 | 170 | 260 |
+**Levels** have no top. Going from level n to n + 1 costs 5 x (n + 2) score: level 1 at 10 (one
+dish on its own does not reach it), then 25, 45, 70, 100, 135, 175, 220, 270, 325 for level 10.
+**XP** for reaching level n is 10 x n, at most 50. With the imported dishes this puts Jonny at
+4,120 XP, level 19 (Line Cook); soy sauce is level 5.
 
 Which ingredients a cook used comes from the `flavors` of Jonny's own dish record (signature
 dishes are names only). Plain basics are not tracked: chicken stock is removed from tracked
@@ -131,11 +129,9 @@ card too. Rarity is shown by border. It carries no rewards.
 
 ## Where Jonny stands today (test fixture)
 
-From the 35 imported dishes: about 3,200 XP, level 17 (Line Cook). Korean 36 region points,
-3 stars; Sichuan 19 and Japanese 20, 2 stars each; no other cuisine starred. Soy sauce 3 ingredient
-stars; ginger, sesame oil, black pepper, Shaoxing wine, mirin and anchovy stock 2 stars (numbers
-computed before chicken stock was removed). Unit tests should pin these once the data change is
-made.
+From the 35 imported dishes: 4,120 XP, level 19 (Line Cook). Korean 36 region points, 3 stars;
+Sichuan 19 and Japanese 20, 2 stars each; no other cuisine starred. Soy sauce ingredient level 5,
+ginger 4, sesame oil and black pepper 3. `web/src/game/fromData.test.ts` pins these.
 
 ## Approaches
 

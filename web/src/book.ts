@@ -2,7 +2,8 @@
 // Cooked dishes show their sprite; dishes not cooked yet stay dark and locked (their sprite is drawn
 // only when first cooked). Rarity shows as the rim of the entry: plain, silver-blue, or gold, with gems.
 // No completion percentage: stars already measure progress. All counts come from the rules module.
-import { D, esc } from './core';
+import { D, ING, esc } from './core';
+const ingName = (f: string): string => (ING as Record<string, { name: string }>)[f]?.name ?? f;
 import { DSPR as DSPR_, ISPR as ISPR_ } from './sprites';
 import { dishes as dishes_ } from './world';
 import { currentState } from './game/fromData';
@@ -83,7 +84,7 @@ function infoHtml(e: Entry): string {
     `<p class="no">No.${pad(e.no)}${e.rarity !== 'common' && RARITY[e.rarity] ? ` <span class="rar ${esc(e.rarity)}">${esc(RARITY[e.rarity])}</span>` : ''}</p>` +
     `<h3>${esc(e.name)}</h3>` + (e.native && e.native !== e.name ? `<p class="nat">${esc(e.native)}</p>` : '') +
     `<p class="cnt">${TALLY[n - 1]}</p>` +
-    (ings.length ? `<div class="ings">${ings.map(f => imgHtml(ISPR[f], 'spr')).join('')}</div>` : '') + `</aside>`;
+    (ings.length ? `<div class="ings">${ings.map(f => `<span class="tg" data-tag="${esc(ingName(f))}">${imgHtml(ISPR[f], 'spr')}</span>`).join('')}</div>` : '') + `</aside>`;
 }
 
 /** Every cuisine's entries in one scroll, each under its own heading, in the side list's order. */
@@ -107,7 +108,7 @@ function render(): void {
   }).join('');
   book.innerHTML =
     `<div class="bh"><h2>Dish book</h2><button class="x" aria-label="Close">${imgHtml(closeX(), 'px')}</button></div>` +
-    `<div class="bb"><nav class="cus">${side}</nav><section class="dex"><div class="ents">${sections}</div></section></div>`;
+    `<div class="bb"><nav class="cus">${side}</nav><section class="dex"><div class="ents">${sections}</div></section><span class="btag" hidden></span></div>`;
 }
 
 /** Mark the cuisine whose section is at the top of the scroll. */
@@ -144,6 +145,19 @@ function pick(e: Entry | null): void {
   book.querySelector('.bb')!.insertAdjacentHTML('beforeend', infoHtml(e));
 }
 
+/** Open the book on one cooked dish, with its note open. */
+export async function openBookAt(dishId: string): Promise<void> {
+  const book = $('#book');
+  book.hidden = true;
+  await openBook();
+  const e = [...byNo.values()].find(x => x.cooked?.d.id === dishId);
+  if (!e) return;
+  const el = book.querySelector<HTMLElement>(`.ent[data-no="${e.no}"]`), ents = book.querySelector<HTMLElement>('.ents');
+  if (el && ents) ents.scrollTop = el.offsetTop - ents.offsetTop - 60;
+  pinned = e;
+  pick(e);
+}
+
 export async function openBook(cuisine?: string): Promise<void> {
   const book = $('#book');
   if (!book.hidden && !cuisine) { book.hidden = true; return; }
@@ -176,16 +190,19 @@ export function initBook(): void {
     if (en) { pinned = byNo.get(Number(en.dataset.no)) ?? null; pick(pinned); return; }
     if (!t.closest('.bnote')) { pinned = null; pick(null); }
   });
-  // hovering a found dish previews it; moving off it goes back to the clicked one, if any
+  // hovering a found dish (or an ingredient in the note) shows a name tag; only a click opens the note
   book.addEventListener('pointerover', e => {
-    const en = (e.target as HTMLElement).closest<HTMLElement>('.ent[data-no]');
-    if (en) pick(byNo.get(Number(en.dataset.no)) ?? null);
+    const t = e.target as HTMLElement, tg = book.querySelector<HTMLElement>('.btag'), bb = book.querySelector<HTMLElement>('.bb');
+    if (!tg || !bb) return;
+    const en = t.closest<HTMLElement>('.ent[data-no], .bnote .tg');
+    if (!en) { tg.hidden = true; return; }
+    tg.textContent = en.dataset.tag ?? byNo.get(Number(en.dataset.no))?.name ?? '';
+    tg.hidden = false;
+    const r = en.getBoundingClientRect(), R = bb.getBoundingClientRect(), half = tg.offsetWidth / 2, cx = r.left - R.left + r.width / 2;
+    tg.style.left = `${Math.round(Math.max(half + 4, Math.min(R.width - half - 4, cx)))}px`;
+    tg.style.top = `${Math.round(r.bottom - R.top + 4)}px`;
   });
-  book.addEventListener('pointerout', e => {
-    if (!(e.target as HTMLElement).closest('.ent[data-no]')) return;
-    if ((e.relatedTarget as HTMLElement | null)?.closest?.('.ent[data-no]')) return;
-    pick(pinned);
-  });
+  book.addEventListener('pointerleave', () => { const tg = book.querySelector<HTMLElement>('.btag'); if (tg) tg.hidden = true; });
   book.addEventListener('scroll', spy, true);
   // a click anywhere outside the book also clears the preview
   document.addEventListener('click', e => { if (!book.hidden && !book.contains(e.target as Node)) { pinned = null; pick(null); } });

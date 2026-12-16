@@ -1,6 +1,6 @@
 // Every scoring constant, from docs/superpowers/specs/2026-12-15-rules-module-design.md.
 // These numbers are final by design; do not retune them.
-import type { Reach, Size } from './types';
+import type { Size } from './types';
 
 /** Region points for a dish's 1st, 2nd and 3rd rewarded cook. Nothing after it is a staple. */
 export const REGION_POINTS = [2, 1, 2] as const;
@@ -26,14 +26,19 @@ export const STAPLE_BONUS_XP = 40;
 export const REPEAT_XP = 5;
 export const NEW_CUISINE_XP = 50;
 export const REGION_STAR_XP = 25;
-export const INGREDIENT_STAR_XP = 20;
+/** Ingredient levels have no top. Going from level n to n + 1 costs INGREDIENT_LEVEL_STEP x (n + 2)
+ *  score, so level 1 is at 10 (one dish alone does not reach it), then 25, 45, 70, 100, 135 ...
+ *  The same for every ingredient. */
+export const INGREDIENT_LEVEL_STEP = 5;
+/** XP for reaching ingredient level n: 10 x n, at most 50 per level. */
+export const ingredientLevelXp = (n: number): number => Math.min(50, 10 * n);
 
-/** Ingredient score needed for stars 1 to 5, by reach tier. */
-export const INGREDIENT_STARS: Record<Reach, readonly number[]> = {
-  local: [10, 25, 50, 80, 120],
-  regional: [15, 40, 75, 120, 180],
-  global: [20, 50, 100, 170, 260],
-};
+export interface IngredientLevel { level: number; into: number; next: number }
+export function ingredientLevel(score: number): IngredientLevel {
+  let level = 0, left = score;
+  while (left >= INGREDIENT_LEVEL_STEP * (level + 2)) { left -= INGREDIENT_LEVEL_STEP * (level + 2); level++; }
+  return { level, into: left, next: INGREDIENT_LEVEL_STEP * (level + 2) };
+}
 
 export const DAILY_CAP = 3;
 export const DUPLICATE_HOURS = 12;
@@ -50,10 +55,6 @@ export const LEVEL_COST: readonly number[] = Array.from(
   { length: MAX_LEVEL - 1 },
   (_, i) => Math.round((100 * 1.08 ** i) / 10) * 10,
 );
-
-export function reachTier(lists: number): Reach {
-  return lists >= 7 ? 'global' : lists >= 3 ? 'regional' : 'local';
-}
 
 export interface Level {
   level: number;

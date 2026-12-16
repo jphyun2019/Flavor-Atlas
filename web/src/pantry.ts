@@ -7,7 +7,7 @@ import { dishes as dishes_ } from './world';
 import { currentState } from './game/fromData';
 import { imgHtml, up } from './pix';
 import { closeX, lantern, silhouette } from './art';
-import { loadDex, type Dex } from './book';
+import { loadDex, openBookAt, type Dex } from './book';
 
 const ISPR = ISPR_ as Record<string, HTMLCanvasElement>;
 const DSPR = DSPR_ as Record<string, HTMLCanvasElement>;
@@ -86,11 +86,14 @@ function info(): string {
   const mine = cookedList.filter(o => o.d.flavors.includes(picked));
   if (!mine.length || !ISPR[picked])
     return '';
-  const lvl = GS.ingredients[picked]?.stars ?? 0;
-  return `<aside class="pnote nb">${x}<div class="pic">${imgHtml(up(ISPR[picked]), 'spr big')}</div><h3>${esc(name)}</h3>` +
+  const st = GS.ingredients[picked], lvl = st?.level ?? 0;
+  // the note's frame shows the level band: wood, copper, silver, gold, then glowing gold from level 10
+  const band = lvl >= 10 ? 5 : lvl >= 7 ? 4 : lvl >= 5 ? 3 : lvl >= 3 ? 2 : lvl >= 1 ? 1 : 0;
+  const pct = st ? Math.round((st.into / st.next) * 100) : 0;
+  return `<aside class="pnote nb band${band}">${x}<div class="pic">${imgHtml(up(ISPR[picked]), 'spr big')}</div><h3>${esc(name)}</h3>` +
     (native && native !== name ? `<p class="nat">${esc(native)}</p>` : '') +
-    `<p class="lvl"><span class="bar">${[0, 1, 2, 3, 4].map(i => `<i class="${i < lvl ? 'on' : ''}"></i>`).join('')}</span></p>` +
-    `<div class="ings">${mine.map(o => imgHtml(DSPR[o.d.id], 'spr').replace('alt=""', `alt="${esc(o.d.name)}" title="${esc(o.d.name)}"`)).join('')}</div></aside>`;
+    `<p class="lvl"><b>Lv ${lvl}</b><span class="bar"><i style="width:${pct}%"></i></span></p>` +
+    `<div class="ings">${mine.map(o => `<button class="dsh" data-dish="${esc(o.d.id)}" data-name="${esc(o.d.name)}" aria-label="${esc(o.d.name)}">${imgHtml(DSPR[o.d.id], 'spr')}</button>`).join('')}</div></aside>`;
 }
 
 function render(): void {
@@ -155,6 +158,9 @@ export function initPantry(): void {
   p.addEventListener('click', e => {
     const t = e.target as HTMLElement;
     if (t.closest('.pnote .x')) { clear(); return; }
+    const dsh = t.closest<HTMLElement>('.pnote .dsh');
+    // stop here so the book's own click-outside handler does not close the note it opens
+    if (dsh) { e.stopPropagation(); p.hidden = true; clear(); void openBookAt(dsh.dataset.dish!); return; }
     if (t.closest('.x')) { p.hidden = true; clear(); return; }
     const m = t.closest<HTMLElement>('[data-mode]');
     if (m) { mode = m.dataset.mode as 'cuisine' | 'type'; picked = pinned = ''; render(); p.querySelector('.shelves')!.scrollTop = 0; return; }
@@ -185,6 +191,8 @@ export function initPantry(): void {
     tg.style.top = `${Math.round(r.bottom - R.top + 4)}px`;
   };
   p.addEventListener('pointerover', e => {
+    const dsh = (e.target as HTMLElement).closest<HTMLElement>('.pnote .dsh');
+    if (dsh) { placeTag(dsh); return; }
     const it = (e.target as HTMLElement).closest<HTMLElement>('.it.got');
     if (!it) return;
     clearTimeout(swapTimer);
@@ -198,9 +206,9 @@ export function initPantry(): void {
     }, 280);
   });
   p.addEventListener('pointerout', e => {
-    const from = (e.target as HTMLElement).closest<HTMLElement>('.it.got');
+    const from = (e.target as HTMLElement).closest<HTMLElement>('.it.got, .pnote .dsh');
     if (!from) return;
-    const to = (e.relatedTarget as HTMLElement | null)?.closest?.('.it.got');
+    const to = (e.relatedTarget as HTMLElement | null)?.closest?.('.it.got, .pnote .dsh');
     if (to) return;
     const tg = tag(); if (tg) tg.hidden = true;
     clearTimeout(swapTimer);

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { LEVEL_COST, levelFor, reachTier } from './tables';
+import { LEVEL_COST, ingredientLevel, ingredientLevelXp, levelFor } from './tables';
 
 describe('rank curve', () => {
   it('has 39 level costs rounded to 10s, totalling 23,900', () => {
@@ -23,12 +23,15 @@ describe('rank curve', () => {
   });
 });
 
-describe('reach tiers', () => {
-  it('splits at 3 and 7 pantry lists', () => {
-    expect(reachTier(0)).toBe('local');
-    expect(reachTier(2)).toBe('local');
-    expect(reachTier(3)).toBe('regional');
-    expect(reachTier(6)).toBe('regional');
-    expect(reachTier(7)).toBe('global');
+describe('ingredient levels', () => {
+  it('starts at 10 and costs 5 more score for each level', () => {
+    expect(ingredientLevel(0)).toEqual({ level: 0, into: 0, next: 10 });
+    expect(ingredientLevel(10)).toEqual({ level: 1, into: 0, next: 15 });
+    expect(ingredientLevel(14)).toEqual({ level: 1, into: 4, next: 15 });
+    expect(ingredientLevel(100)).toEqual({ level: 5, into: 0, next: 35 });
+    expect(ingredientLevel(325).level).toBe(10);
+  });
+  it('gives 10 XP per level number, at most 50', () => {
+    expect([1, 2, 5, 6, 30].map(ingredientLevelXp)).toEqual([10, 20, 50, 50, 50]);
   });
 });

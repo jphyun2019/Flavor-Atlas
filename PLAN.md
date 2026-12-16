@@ -13,7 +13,7 @@ Last updated 2026-12-15. Work top to bottom; stop after each step for Jonny's re
 | Yes | Port from the single-file Claude artifact to Vite + TypeScript (`web/`); renders and behaves the same |
 | Yes | Phase 0: deployed on Vercel from GitHub main (https://flavor-atlas-taupe.vercel.app); real-phone check still open |
 | Yes | Phase 1 research: 67 cuisines, about 2,670 dishes and 493 ingredients in `data/signatures.json`, with links between cuisines |
-| Yes | Rules design agreed: stars, XP, rank, ingredient stars, cuisine sizes 1 to 3 (`docs/superpowers/specs/2026-12-15-rules-module-design.md`) |
+| Yes | Rules design agreed: stars, XP, rank, ingredient levels, cuisine sizes 1 to 3 (`docs/superpowers/specs/2026-12-15-rules-module-design.md`) |
 | Next | Build the rules module, then Phase 2 |
 
 ## Decisions already made
@@ -144,8 +144,8 @@ A pixel-art pantry room (shelves, spice rack, hanging garlic and chilies, sacks,
 Sort by type or by region (each cuisine's typical pantry on its own shelf). Unused ingredients are
 labelled outline jars until first used, when they get real art.
 
-Ingredient stars: score = cooks x 1 + distinct dishes x 3 + distinct cuisines x 3, with thresholds
-by reach tier (see the rules design). Ingredient card: description, taste, use per cuisine, substitutes, your dishes,
+Ingredient levels: score = cooks x 1 + distinct dishes x 3 + distinct cuisines x 3, one open-ended
+level scale for every ingredient, XP at each level (see the rules design). Ingredient card: description, taste, use per cuisine, substitutes, your dishes,
 listed dishes that would use it next.
 
 ## Phase 5: Collection book
@@ -161,8 +161,8 @@ dishes you cook get cards too. No stamps or completion percentage: stars already
 written specifically: "Cook a noodle dish from Southeast Asia", "Cook 2 Peruvian dishes", "Use sumac
 for the first time", "Make bulgogi a staple". Unfinished quests expire with no penalty.
 
-**Coin** (derived from the log, cosmetics only): new dish 10, region star 20 x star, ingredient star
-5 x star, quests 30 to 100, events. Amounts get set together with cosmetic prices.
+**Coin** (derived from the log, cosmetics only): new dish 10, region star 20 x star, ingredient level
+5 x level, quests 30 to 100, events. Amounts get set together with cosmetic prices.
 
 **Cosmetics to build first:**
 - Map: restaurant styles for landmarks (noodle bar, trattoria, taco truck, hanok tea house), boats

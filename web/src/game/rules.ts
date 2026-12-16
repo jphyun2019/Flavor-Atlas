@@ -1,11 +1,11 @@
 // The rules module: derives every score from the cook log. Pure: no DOM, no clock, no UI imports,
 // so the same code can run on a server later. Spec: docs/superpowers/specs/2026-12-15-rules-module-design.md
 import {
-  BACKDATE_DAYS, COOK_XP, DAILY_CAP, DUPLICATE_HOURS, INGREDIENT_STARS, INGREDIENT_STAR_XP, NEW_CUISINE_XP, REGION_POINTS, REGION_STAR_XP,
+  BACKDATE_DAYS, COOK_XP, DAILY_CAP, DUPLICATE_HOURS, ingredientLevel, ingredientLevelXp, NEW_CUISINE_XP, REGION_POINTS, REGION_STAR_XP,
   REPEAT_XP, STAPLE_BONUS_XP, STAPLE_COOKS, STAR_POINTS, STAR_STAPLES,
-  LEVEL_COST, levelFor, reachTier, type Level,
+  LEVEL_COST, levelFor, type Level,
 } from './tables';
-import type { Cook, Dish, Reach, RulesData, Size } from './types';
+import type { Cook, Dish, RulesData, Size } from './types';
 
 export interface DishState {
   /** Every cook logged, rewarded or not. */
@@ -27,15 +27,18 @@ export interface CuisineState {
 
 export interface IngredientState {
   score: number;
-  tier: Reach;
-  stars: number;
+  /** Open-ended level, the same scale for every ingredient. */
+  level: number;
+  /** Score into the current level, and the score the next level costs. */
+  into: number;
+  next: number;
 }
 
 export type GameEvent =
   | { kind: 'new_dish' | 'staple'; dishId: string; cook: number }
   | { kind: 'new_cuisine'; cuisine: string; cook: number }
   | { kind: 'region_star'; cuisine: string; stars: number; cook: number }
-  | { kind: 'ingredient_star'; ingredient: string; stars: number; cook: number }
+  | { kind: 'ingredient_level'; ingredient: string; level: number; cook: number }
   | { kind: 'level_up'; level: number; rank: string; cook: number };
 
 export interface GameState {
@@ -144,16 +147,14 @@ export function derive(dishes: Dish[], cooks: Cook[], data: RulesData): GameStat
       u.cooks++;
       u.dishes.add(d.id);
       for (const cid of d.cuisines) u.cuisines.add(cid);
-      const tier = reachTier(data.reach[ing] ?? 0);
       const score = u.cooks + 3 * u.dishes.size + 3 * u.cuisines.size;
-      let stars = 0;
-      while (stars < 5 && score >= INGREDIENT_STARS[tier][stars]) stars++;
-      const before = state.ingredients[ing]?.stars ?? 0;
-      for (let k = before + 1; k <= stars; k++) {
-        state.xp += INGREDIENT_STAR_XP * k;
-        state.events.push({ kind: 'ingredient_star', ingredient: ing, stars: k, cook: n });
+      const lv = ingredientLevel(score);
+      const before = state.ingredients[ing]?.level ?? 0;
+      for (let k = before + 1; k <= lv.level; k++) {
+        state.xp += ingredientLevelXp(k);
+        state.events.push({ kind: 'ingredient_level', ingredient: ing, level: k, cook: n });
       }
-      state.ingredients[ing] = { score, tier, stars };
+      state.ingredients[ing] = { score, ...lv };
     }
 
     const level = levelFor(state.xp);

@@ -165,7 +165,7 @@ export function clearLabels(): void {
    material. Uncharted cuisines show grey flags inside a thin dark outline only. */
 
 /** Badge size in CSS pixels at scale 1; the anchor is the pin tip. */
-export const FBW = 40, FBH = 50, FBAX = 20, FBAY = 47;
+export const FBW = 40, FBH = 54, FBAX = 20, FBAY = 51;
 export function flagBox(k: number): { w: number; h: number; ax: number; ay: number } {
   return { w: FBW * k, h: FBH * k, ax: FBAX * k, ay: FBAY * k };
 }
@@ -188,7 +188,7 @@ export function flagBadge(id: string, tier: number, k = 1): HTMLCanvasElement {
   cv.width = Math.ceil(FBW * s); cv.height = Math.ceil(FBH * s);
   const c = cv.getContext('2d')!;
   c.scale(s, s);
-  const cx = 20, cy = 19, charted = tier > 0, R = charted ? 17 : 15, r = charted ? 13.5 : 14;
+  const cx = 20, cy = 23, charted = tier > 0, R = charted ? 17 : 15, r = charted ? 13.5 : 14;
   const [L, M, D] = FRAME[tier] ?? ['#d8d8d8', '#9a9a9a', '#3a3a3a'];
   // glow for radiant
   if (tier >= 6) {
@@ -252,6 +252,26 @@ export function flagBadge(id: string, tier: number, k = 1): HTMLCanvasElement {
     for (const sd of [-1, 1]) for (let i = 0; i < 4; i++) {
       const a = Math.PI / 2 + sd * (1.0 + i * 0.42), x = cx + Math.cos(a) * (R + 1.5), y = cy + Math.sin(a) * (R + 1.5);
       c.beginPath(); c.ellipse(x, y, 3.2, 1.6, a + sd * 0.9, 0, 7); c.fill(); c.stroke();
+    }
+  }
+  // stars earned (tier 1 = charted with 0 stars), five sockets along the top of the frame
+  if (charted) {
+    const earned = tier - 1;
+    const star = (x: number, y: number, rr: number) => {
+      c.beginPath();
+      for (let i = 0; i < 10; i++) {
+        const a = -Math.PI / 2 + (i * Math.PI) / 5, q = i % 2 ? rr * 0.45 : rr;
+        c.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q);
+      }
+      c.closePath();
+    };
+    for (let i = 0; i < 5; i++) {
+      const a = Math.PI * (-0.5 + (i - 2) * 0.2), x = cx + Math.cos(a) * (R + 0.5), y = cy + Math.sin(a) * (R + 0.5);
+      star(x, y, 3.6);
+      c.fillStyle = i < earned ? '#ffd23a' : '#2a201a';
+      c.fill();
+      c.lineWidth = 1; c.strokeStyle = i < earned ? '#6a4206' : '#120c08'; c.stroke();
+      if (i < earned) { star(x - 0.4, y - 0.4, 1.4); c.fillStyle = '#fff6c4'; c.fill(); }
     }
   }
   fcache.set(key, cv);
