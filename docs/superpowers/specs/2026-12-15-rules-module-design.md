@@ -178,7 +178,7 @@ List length is shown for reference only and was not used.
 | Yunnan | **2** | 3 | 20 | Very diverse (many ethnic cuisines, mushrooms, cheeses); low reach abroad |
 | Hainanese | **1** | 1 | 14 | Small island cuisine; chicken rice is the one global dish |
 | Taiwanese | **2** | 2 | 35 | Night-market range plus Hakka and Indigenous; growing reach |
-| Xinjiang (Uyghur) | **1** | 2 | 17 | Narrow core of lamb, noodles, naan and rice |
+| Uyghur | **1** | 2 | 17 | Narrow core of lamb, noodles, naan and rice |
 | Tibetan | **1** | 1 | 25 | Narrow by climate: barley, dairy, momo, thukpa |
 | Mongolian | **1** | 1 | 22 | Narrow by climate: meat, dairy, dumplings |
 
@@ -189,7 +189,7 @@ List length is shown for reference only and was not used.
 | Vietnamese | **3** | 3 | 58 | North, central and south styles; pho and banh mi everywhere |
 | Thai | **3** | 4 | 65 | Four regional styles; one of the most cooked cuisines abroad |
 | Lao | **1** | 1 | 22 | Close to Isan Thai; little reach abroad |
-| Cambodian | **1** | 1 | 29 | Moderate range, little reach abroad |
+| Khmer | **1** | 1 | 29 | Moderate range, little reach abroad |
 | Burmese | **1** | 2 | 34 | Shan, Mon, Rakhine variety but low reach abroad (borderline 2) |
 | Malaysian & Singaporean | **2** | 3 | 67 | Malay, Chinese, Indian, Nyonya layers; moderate reach |
 | Indonesian | **2** | 3 | 86 | Very diverse across islands; moderate reach abroad (borderline 3) |

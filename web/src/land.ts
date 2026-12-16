@@ -55,7 +55,9 @@ function* composeSteps(){
 }
 function recompose(){st.composeJob=composeSteps()}
 const WSPR={};
-{const g=G();for(let y=15;y<=19;y++)rc(g,3+(y-15),y,18-2*(y-15),1,y==15?'#c98a52':y==19?'#6e4526':'#a86a3a');rc(g,11,4,1,11,'#6e4526');for(let y=5;y<=13;y++)rc(g,12,y,Math.round((y-4)*.8),1,y%3?'#fbf6ea':'#e8dcc8');rc(g,4,14,16,1,'#e0aa6a');WSPR.boat=toCanvas(outline(g))}
+{const g=G();for(let y=15;y<=19;y++)rc(g,3+(y-15),y,18-2*(y-15),1,y==15?'#c98a52':y==19?'#6e4526':'#a86a3a');rc(g,11,4,1,11,'#6e4526');for(let y=5;y<=13;y++)rc(g,12,y,Math.round((y-4)*.8),1,y%3?'#fbf6ea':'#e8dcc8');rc(g,4,14,16,1,'#e0aa6a');WSPR.boat=toCanvas(outline(g));
+ // mirrored copy for boats sailing left
+ const m=document.createElement('canvas');m.width=WSPR.boat.width;m.height=WSPR.boat.height;const mx=m.getContext('2d');mx.translate(m.width,0);mx.scale(-1,1);mx.drawImage(WSPR.boat,0,0);WSPR.boatL=m}
 const boats=[];
 /* fog of war: drifting pixel clouds over cuisines you have not cooked from yet */
 const CLOUDS=[],CLOUDSPR=[];
@@ -77,11 +79,20 @@ function placeClouds(){CLOUDS.length=0;const G=330;
   const x=(gx+hash(gy,gx+5))*G,y=(gy+hash(gx+3,gy))*G,i=ownerAtW(x,y);if(i<0||hubs[i].disc)continue;
   CLOUDS.push({x,y,s:CLOUDSPR[Math.floor(hash(gx,gy+77)*CLOUDSPR.length)],p:hash(gx+1,gy+1)*6.28,v:4+hash(gy+2,gx)*6})}
  CLOUDS.sort((a,b)=>a.y-b.y)}
-function placeBoats(){placeClouds();boats.length=0;for(let n=0;n<4000&&boats.length<10;n++){const x=hash(n,301)*WW,y=hash(307,n)*WH,dp=depthAtW(x,y);if(dp<20||dp>70)continue;if(boats.some(b=>Math.hypot(b.x-x,b.y-y)<900))continue;boats.push({x,y,p:hash(n,311)*6.28})}}
-const swimmers=Array.from({length:170},(_,i)=>({x:hash(i,61)*WW,y:hash(67,i)*WH,r:60+hash(i,71)*120,sp:(.08+hash(73,i)*.12)*(i%2?1:-1),p:hash(i,79)*6.28,z:hash(83,i)<.25?2:1}));
+// boats sail open water between depth 18 and 80, turning away from shallows and the deep ocean
+const BOAT_D0=18,BOAT_D1=80,boatOk=(x,y)=>{if(x<40||y<40||x>WW-40||y>WH-40)return false;const d=depthAtW(x,y);return d>=BOAT_D0&&d<=BOAT_D1};
+function placeBoats(){placeClouds();boats.length=0;for(let n=0;n<8000&&boats.length<28;n++){const x=hash(n,301)*WW,y=hash(307,n)*WH,dp=depthAtW(x,y);if(dp<22||dp>70)continue;if(boats.some(b=>Math.hypot(b.x-x,b.y-y)<520))continue;boats.push({x,y,p:hash(n,311)*6.28,h:hash(n,313)*6.28,v:8+hash(317,n)*6,w:hash(n,319)*100})}}
+function sailBoats(dt){if(dt<=0)return;dt=Math.min(dt,.1);
+ for(const b of boats){b.w+=dt;b.h+=Math.sin(b.w*.23+b.p)*.12*dt; // slow wander
+  const step=b.v*dt,ahead=b.v*2.5;
+  if(!boatOk(b.x+Math.cos(b.h)*ahead,b.y+Math.sin(b.h)*ahead*.6)){ // look ahead; turn toward the side that is open
+   let t=0;for(let k=1;k<=12&&!t;k++)for(const sg of [1,-1]){const h=b.h+sg*k*.26;if(boatOk(b.x+Math.cos(h)*ahead,b.y+Math.sin(h)*ahead*.6)){t=sg*k*.26;break}}
+   b.h+=t?Math.sign(t)*Math.min(Math.abs(t),1.6*dt):1.6*dt}
+  const nx=b.x+Math.cos(b.h)*step,ny=b.y+Math.sin(b.h)*step*.6;if(boatOk(nx,ny)){b.x=nx;b.y=ny}}}
+const swimmers=Array.from({length:230},(_,i)=>({x:hash(i,61)*WW,y:hash(67,i)*WH,r:60+hash(i,71)*120,sp:(.08+hash(73,i)*.12)*(i%2?1:-1),p:hash(i,79)*6.28,z:hash(83,i)<.25?2:1}));
 
 const glints=Array.from({length:1100},(_,i)=>({x:hash(i,11)*WW,y:hash(13,i)*WH,p:hash(i,17)*6.28,s:.6+hash(19,i)*1.4}));
-const fish=Array.from({length:80},(_,i)=>({x:hash(i,41)*WW,y:hash(43,i)*WH,per:5+hash(i,47)*8,p:hash(53,i)*10,dir:i%2?1:-1}));
+const fish=Array.from({length:120},(_,i)=>({x:hash(i,41)*WW,y:hash(43,i)*WH,per:5+hash(i,47)*8,p:hash(53,i)*10,dir:i%2?1:-1}));
 const petals=[];
 const BUGC=['#ffffff','#ffd84a','#ff9ac0','#b8a0ff','#ff9d4d'];
 const bugs=(AR.bugs||[]).map(([x,y],i)=>({x:x*FS,y:y*FS,r:(4+hash(i,401)*8)*FS,sp:.3+hash(403,i)*.5,p:hash(i,407)*6.28,c:BUGC[i%5]}));
@@ -107,4 +118,4 @@ function regionGlow(H){
   else if(near(I,J,2)){d[p]=255;d[p+1]=200;d[p+2]=64;d[p+3]=255}
   else if(near(I,J,3)){d[p]=58;d[p+1]=32;d[p+2]=12;d[p+3]=170}}        // dark edge so the gold reads on any ground
  x.putImageData(im,0,0);const g={cv,x:X0*FS,y:Y0*FS,w:w*FS,h:h*FS};GLOWS.set(H,g);return g}
-export { CLOUDS, regionGlow, NPX, OWNI, DEP, INL, idmap, LF, landReady, ownerAtW, depthAtW, FOAMB, FB, loadImg, readPixels, composeSteps, recompose, WSPR, boats, placeBoats, swimmers, glints, fish, petals, BUGC, bugs, flocks, gulls };
+export { CLOUDS, regionGlow, NPX, OWNI, DEP, INL, idmap, LF, landReady, ownerAtW, depthAtW, FOAMB, FB, loadImg, readPixels, composeSteps, recompose, WSPR, boats, placeBoats, sailBoats, swimmers, glints, fish, petals, BUGC, bugs, flocks, gulls };
