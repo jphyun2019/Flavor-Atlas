@@ -58,6 +58,12 @@ function pot(g,o,R){const b=o.body||'#4a3127',cy=10,rim=sh(b,-.32);
 function plate(g,o={}){const p=o.body||'#f6f2ea';
  el(g,12,16.2,11.5,5.5,sh(p,-.3));el(g,12,15.2,11.5,5.5,sh(p,-.08));el(g,12,15,9,4,p);
  return inE(12,14.4,8,3.4)}
+/** Thai curry served at home: jasmine rice on one side of a plate, the curry pooled beside it. */
+function curryPlate(g,fill,hi){plate(g);
+ el(g,14.8,15,7.6,3.6,sh(fill,-.22));el(g,14.8,14.6,7.2,3.2,(x,y)=>swirl(x,y)>.8?hi:fill);
+ // a domed scoop of jasmine rice resting on the curry's edge, with its own shadow
+ el(g,7.6,13.6,5,3,'#b9b09c');el(g,7.6,11.8,4.8,3.6,(x,y)=>y>13.4?'#e2dbc9':x<6&&y<11?'#ffffff':(x*3+y*2)%7==0?'#e9e3d4':'#f8f5ec');
+ return inE(16,14.6,5.6,2.6)}
 function tray(g,fill){rc(g,1,9,22,11,'#8f979c');rc(g,1,9,22,1,'#c9d0d3');rc(g,1,19,22,1,'#6d7478');rc(g,2,10,20,8,fill);[[1,9],[22,9],[1,19],[22,19]].forEach(([x,y])=>g[y*SZ+x]=null);return inE(12,14,9.6,4)}
 
 const DA={
@@ -97,8 +103,8 @@ const DA={
  bo_luc_lac(g,R){plate(g);const M=inE(12,13,8,3.6);scat(g,R,M,7,K.leaf,2,2);[[7,10],[11,9],[15,10],[9,12],[13,12]].forEach(([x,y])=>{rc(g,x,y,3,3,'#6a3a22');rc(g,x,y,3,1,'#9a5a32')});scat(g,R,M,2,K.tom,2,2);scat(g,R,M,2,dot('#e9d2e2'))},
  lugaw(g,R){const C=bowl(g,{fill:'#f2ead8',band:'#6aa0c8'});scat(g,R,C,6,dot('#e5a93a'));scat(g,R,C,4,K.green,2);K.egg(g,11,8);K.lime(g,17,5)},
  hainanese_chicken_rice(g,R){plate(g);el(g,8,12,4.6,3.4,(x,y)=>y>13?'#e4dfd2':'#fdfaf2');el(g,15.5,12.4,4.6,2.6,(x,y)=>y<11?'#f0cf7a':'#f6e6bf');[13,15,17].forEach(x=>{px(g,x,12,'#e2c88f');px(g,x,13,'#e2c88f')});K.cuke(g,6,15);K.cuke(g,9,15);K.cuke(g,12,16);el(g,19,15.4,1.6,1,'#e2532a')},
- gaeng_phet(g,R){const C=bowl(g,{fill:'#d4532c',band:'#c99a2a'});for(let y=0;y<SZ;y++)for(let x=0;x<SZ;x++)if(C(x,y)&&swirl(x,y)>.8)px(g,x,y,'#ee8a5c');scat(g,R,C,3,(g,x,y)=>rc(g,x,y,3,2,'#f4dfb8'),3,2);scat(g,R,C,2,K.leaf,2,2);scat(g,R,C,3,dot('#a8140e'))},
- gaeng_kari(g,R){const C=bowl(g,{fill:'#e6ab2e',band:'#c99a2a'});for(let y=0;y<SZ;y++)for(let x=0;x<SZ;x++)if(C(x,y)&&swirl(x,y)>.8)px(g,x,y,'#f6d27a');scat(g,R,C,3,K.potato,3,2);scat(g,R,C,2,(g,x,y)=>rc(g,x,y,3,2,'#f6e6c4'),3,2);scat(g,R,C,2,K.green,2)},
+ gaeng_phet(g,R){const C=curryPlate(g,'#d4532c','#ee8a5c');scat(g,R,C,3,(g,x,y)=>rc(g,x,y,3,2,'#f4dfb8'),3,2);scat(g,R,C,2,K.leaf,2,2);scat(g,R,C,3,dot('#a8140e'))},
+ gaeng_kari(g,R){const C=curryPlate(g,'#e6ab2e','#f6d27a');scat(g,R,C,3,K.potato,3,2);scat(g,R,C,2,(g,x,y)=>rc(g,x,y,3,2,'#f6e6c4'),3,2);scat(g,R,C,2,K.green,2)},
  nasi_goreng(g,R){plate(g);mound(g,11.5,12.6,7.6,4,'#a96a33',(x,y)=>hash(x,y)*3-1.5);el(g,11.5,8.8,4.6,2.3,(x,y)=>x<8||x>15?'#ecd2a0':'#fffbf0');el(g,11.5,8.6,1.5,1,'#f7a71e');K.cuke(g,17,14);K.tom(g,18,11);el(g,19.6,8.6,2.6,1.8,(x,y)=>(x+y)%3?'#f6e9c8':'#e6cf9a')},
  soto_ayam(g,R){const C=bowl(g,{fill:'#e7b732',band:'#2f8a5a'});strands(g,R,C,2,['#f6f2e6'],8,12);scat(g,R,C,3,(g,x,y)=>rc(g,x,y,2,1,'#f5e3b8'),2);K.egg(g,7,8);scat(g,R,C,3,K.green,2);K.lime(g,17,6)},
  spaghetti_marinara(g,R){plate(g);mound(g,12,12.4,7.8,4,'#f1c86a',swirl);el(g,12,11,4,2.2,(x,y)=>(x+y)%4==0?'#e2553a':'#c4301d');K.leaf(g,12,9)},
