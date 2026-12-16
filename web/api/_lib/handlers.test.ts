@@ -30,6 +30,19 @@ describe('cooks', () => {
     expect((await postCook(s, A, { dish: 'bulgogi', at: AT }, NOW)).status).toBe(429);
     expect((await postCook(s, B, { dish: 'bulgogi', at: AT }, NOW)).status).toBe(201);
   });
+  it('counts deleted cooks toward the daily limit', async () => {
+    const s = memStore();
+    for (let i = 0; i < COOKS_PER_DAY; i++) {
+      const r = await postCook(s, A, { dish: 'bulgogi', at: AT }, NOW);
+      expect(r.status).toBe(201);
+      expect((await deleteCook(s, A, (r.body as { cook: { id: string } }).cook.id, NOW)).status).toBe(200);
+    }
+    expect((await postCook(s, A, { dish: 'bulgogi', at: AT }, NOW)).status).toBe(429);
+  });
+  it('rejects malformed dish and cook ids', async () => {
+    expect((await postCook(memStore(), A, { dish: 'bulgogi","japchae', at: AT }, NOW)).status).toBe(400);
+    expect((await deleteCook(memStore(), A, 'not-a-uuid', NOW)).status).toBe(404);
+  });
   it('rejects long notes', async () => {
     expect((await postCook(memStore(), A, { dish: 'bulgogi', at: AT, note: 'x'.repeat(501) }, NOW)).status).toBe(400);
   });
@@ -90,6 +103,7 @@ describe('me and profile', () => {
     expect((await patchProfile(s, A, { chefName: 'Jonny' })).status).toBe(200);
     expect((await patchProfile(s, B, { chefName: ' jonny ' })).status).toBe(409);
     expect((await patchProfile(s, B, { chefName: 'J' })).status).toBe(400);
+    expect((await patchProfile(s, B, { chefName: 'Jo*' })).status).toBe(400);
     expect((await patchProfile(s, A, { avatarDish: 'bulgogi' })).status).toBe(400);
     await postCook(s, A, { dish: 'bulgogi', at: AT }, NOW);
     expect((await patchProfile(s, A, { avatarDish: 'bulgogi' })).status).toBe(200);

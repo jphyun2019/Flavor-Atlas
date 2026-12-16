@@ -76,10 +76,11 @@ export interface Store {
   ingredientIds(ids: string[]): Promise<string[]>;
   insertIngredient(id: string, i: NewIngredient, addedBy: string): Promise<{ id: string }>;
   cooks(player: string): Promise<CookRow[]>;
-  /** Cooks this player logged at or after `since` (for rate limits). */
+  /** Cooks this player logged at or after `since`, deleted ones included (for rate limits). */
+  /** Live (not deleted) cooks of this player. */
   cooksLoggedSince(player: string, since: string): Promise<number>;
   insertCook(c: Omit<CookRow, 'id'>): Promise<CookRow>;
-  /** False when the cook does not exist or belongs to someone else. */
+  /** Soft delete (kept for rate limits). False when the cook does not exist, is gone or belongs to someone else. */
   deleteCook(player: string, id: string): Promise<boolean>;
   progress(player: string): Promise<ProgressRow | null>;
   saveProgress(p: ProgressRow): Promise<void>;

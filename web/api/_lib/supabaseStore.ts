@@ -31,7 +31,7 @@ const progress = (r: Row): ProgressRow => ({
 });
 const DISH_COLS = 'id, name, cuisines, ingredients, status, source, added_by';
 /** Escape for a PostgREST ilike pattern: names are compared case-insensitively, then normalized here. */
-const like = (s: string) => s.replace(/[\\%_]/g, c => `\\${c}`);
+const like = (s: string) => s.replace(/[\\%_*]/g, c => `\\${c}`);
 
 let client: SupabaseClient | null = null;
 export function serviceClient(): SupabaseClient {
@@ -49,8 +49,12 @@ export function supabaseStore(db: SupabaseClient = serviceClient()): Store {
       return sizes;
     },
     async dishes(ids) {
-      if (!ids.length) return [];
-      return check(await db.from('dishes').select(DISH_COLS).in('id', ids)).map(dish);
+      const out: CatalogDish[] = [];
+      // batches keep the request URL short however many dishes a player has cooked
+      for (let i = 0; i < ids.length; i += 150) {
+        out.push(...check(await db.from('dishes').select(DISH_COLS).in('id', ids.slice(i, i + 150))).map(dish));
+      }
+      return out;
     },
     async findDishByName(name, cuisine) {
       const n = normName(name);
@@ -82,7 +86,7 @@ export function supabaseStore(db: SupabaseClient = serviceClient()): Store {
     async cooks(player) {
       const out: CookRow[] = [];
       for (let from = 0; ; from += 1000) {
-        const page = check(await db.from('cooks').select('*').eq('player', player).order('id').range(from, from + 999));
+        const page = check(await db.from('cooks').select('*').eq('player', player).is('deleted_at', null).order('id').range(from, from + 999));
         out.push(...page.map(cook));
         if (page.length < 1000) return out;
       }
@@ -98,7 +102,8 @@ export function supabaseStore(db: SupabaseClient = serviceClient()): Store {
       }).select('*').single()));
     },
     async deleteCook(player, id) {
-      return check(await db.from('cooks').delete().eq('id', id).eq('player', player).select('id')).length > 0;
+      return check(await db.from('cooks').update({ deleted_at: new Date().toISOString() }).eq('id', id).eq('player', player)
+        .is('deleted_at', null).select('id')).length > 0;
     },
     async progress(player) {
       const rows = check(await db.from('progress').select('*').eq('player', player));

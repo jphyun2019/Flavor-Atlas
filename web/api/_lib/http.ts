@@ -15,8 +15,12 @@ export function isAdmin(uid: string): boolean {
 async function userId(req: Request): Promise<string | null> {
   const m = /^Bearer ([\w.-]{20,4096})$/.exec(req.headers.get('authorization') ?? '');
   if (!m) return null;
-  const { data, error } = await serviceClient().auth.getUser(m[1]);
-  return error || !data.user ? null : data.user.id;
+  // getClaims verifies the JWT locally against the project's published signing keys (no Auth
+  // request per call) and falls back to asking Auth only for legacy symmetric keys.
+  const { data, error } = await serviceClient().auth.getClaims(m[1]);
+  const c = data?.claims;
+  if (error || !c || c.role !== 'authenticated' || c.is_anonymous === true || typeof c.sub !== 'string') return null;
+  return c.sub;
 }
 
 /** Parsed JSON body, or undefined when it is missing, too big or not JSON. */

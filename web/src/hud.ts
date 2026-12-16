@@ -238,6 +238,7 @@ export function buildHud(): void {
   $('#dateTxt').textContent = `${d.toLocaleString('en-US', { weekday: 'short' })} ${d.getMonth() + 1}.${String(d.getDate()).padStart(2, '0')}`;
   drawAvatar();
   buildPicker();
+  if (player().loadFailed) toast('Could not load your save. Reload to try again.');
   $('#avatar').onclick = () => only('#picker');
   buildQuests();
   buildTravel();

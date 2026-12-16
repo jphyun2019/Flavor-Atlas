@@ -22,14 +22,13 @@ const DEFAULT: MemSeed = {
   ],
 };
 
-export function memStore(seed: Partial<MemSeed> = {}): Store & { cookRows: CookRow[]; catalog: CatalogDish[] } {
+export function memStore(seed: Partial<MemSeed> = {}): Store & { cookRows: (CookRow & { deleted?: boolean })[]; catalog: CatalogDish[] } {
   const s = { ...DEFAULT, ...seed };
   const catalog = s.dishes.map(d => ({ ...d }));
   const ings = s.ingredients.map(i => ({ ...i }));
-  const cookRows: CookRow[] = [];
+  const cookRows: (CookRow & { deleted?: boolean })[] = [];
   const progress = new Map<string, ProgressRow>();
   const profiles = new Map<string, Profile>();
-  let nextId = 1;
   const clone = <T>(x: T): T => structuredClone(x);
   return {
     cookRows, catalog,
@@ -51,15 +50,15 @@ export function memStore(seed: Partial<MemSeed> = {}): Store & { cookRows: CookR
     async ingredientIdTaken(id) { return ings.some(i => i.id === id); },
     async ingredientIds(ids) { return ings.filter(i => i.status === 'live' && ids.includes(i.id)).map(i => i.id); },
     async insertIngredient(id, i) { ings.push({ id, name: i.name, status: 'live' }); return { id }; },
-    async cooks(player) { return cookRows.filter(c => c.player === player).map(clone); },
+    async cooks(player) { return cookRows.filter(c => c.player === player && !c.deleted).map(({ deleted: _d, ...c }) => clone(c)); },
     async cooksLoggedSince(player, since) {
       return cookRows.filter(c => c.player === player && c.loggedAt !== null && c.loggedAt >= since).length;
     },
-    async insertCook(c) { const row = { ...c, id: `cook-${nextId++}` }; cookRows.push(row); return clone(row); },
+    async insertCook(c) { const row = { ...c, id: crypto.randomUUID() }; cookRows.push(row); return clone(row); },
     async deleteCook(player, id) {
-      const i = cookRows.findIndex(c => c.id === id && c.player === player);
-      if (i < 0) return false;
-      cookRows.splice(i, 1);
+      const c = cookRows.find(x => x.id === id && x.player === player && !x.deleted);
+      if (!c) return false;
+      c.deleted = true;
       return true;
     },
     async progress(player) { return clone(progress.get(player) ?? null); },
