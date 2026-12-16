@@ -34,15 +34,16 @@ const TALLY=[1,2,3].map(n=>imgHtml(iTally(n),'tally'));
 function tally(n){return `<span class="tl3" title="${esc(CNT[Math.min(3,n)]||'')}">${TALLY[Math.min(3,Math.max(1,n))-1]}</span>`}
 const row=o=>`<button class="row" data-dish="${esc(o.d.id)}">${dImg(o.d.id)}<span class="nm"><b>${esc(o.d.name)}</b>${o.d.native&&o.d.native!==o.d.name?`<small>${esc(o.d.native)}</small>`:''}</span>${tally(o.n)}</button>`;
 const ingRow=f=>{const g=ING[f];return g?`<div class="row ing">${iImg(f)}<span class="nm"><b>${esc(g.name)}</b>${g.native?`<small>${esc(g.native)}</small>`:''}</span></div>`:''};
-const ingDot=f=>{const g=ING[f];return g?`<span class="ingd" title="${esc(g.name)}${g.native?' '+esc(g.native):''}">${iImg(f)}</span>`:''};
+const ingDot=f=>{const g=ING[f];return g?`<span class="ingd" data-tip="${esc(g.name)}">${iImg(f)}</span>`:''};
 function badgeImg(H){const t=tierOf(H.disc,H.cs.stars);return imgHtml(flagBadge(H.id,t,1.6),'badge').replace('alt=""',`alt="${esc(TIER[t])}" title="${esc(TIER[t])}"`)}
 function hubCard(H){const c=H.c,cs=H.cs,t=tierOf(H.disc,cs.stars);
  if(!H.disc)return head(c.name,c.native,REG[c.region].name,H.h,badgeImg(H))+`<p class="ink">Uncharted. Cook any ${esc(c.name)} dish to put it on the map.</p>`+
   (H.links.length?`<h3>Your dishes linked here</h3><div class="rows">${H.links.map(row).join('')}</div>`:'');
- const nx=nextStar(c.size,cs),need=nx?[nx.points?`${nx.points} more point${nx.points==1?'':'s'}`:'',nx.staples?`${nx.staples} more staple${nx.staples==1?'':'s'}`:''].filter(Boolean).join(' and '):'';
+ // progress toward the next star: region points on a bar, plus any staples still needed
+ const nx=nextStar(c.size,cs),goal=nx?cs.points+nx.points:0;
  return head(c.name,c.native,REG[c.region].name,H.h,badgeImg(H))+
  `<div class="rows">${H.dishes.map(row).join('')}</div>`+
- `<p class="red">${cs.points} points. ${nx?`${esc(need)} for the ${esc(TIER[t+1].toLowerCase())}.`:'The badge is fully upgraded.'}</p>`+
+ (nx?`<div class="rprog"><span class="bar"><i style="width:${Math.round(goal?cs.points/goal*100:100)}%"></i></span><p>${cs.points} / ${goal} points to ${nx.star} ★${nx.staples?` <span class="soft">and ${nx.staples} more staple${nx.staples==1?'':'s'}</span>`:''}</p></div>`:`<p class="rprog">All 5 ★</p>`)+
  (c.pantryOwned.length?`<h3>Pantry</h3><div class="ings">${c.pantryOwned.map(ingDot).join('')}</div>`:'')+
  (H.links.length?`<h3>Linked from other cuisines</h3><div class="rows">${H.links.map(row).join('')}</div>`:'')}
 function dishCard(o){const d=o.d,H=o.H;
@@ -53,6 +54,13 @@ function dishCard(o){const d=o.d,H=o.H;
  ((d.lineage||[]).length?`<h3>Lineage</h3><p class="ink">${esc(d.lineageNote||'')}</p><div class="tags">${d.lineage.map(id=>`<button class="tag" data-hub="${esc(id)}">${esc(HB[id].c.name)}${HB[id].disc?'':' (uncharted)'}</button>`).join('')}</div>`:'')+
  (d.note?`<p class="ink">${esc(d.note)}</p>`:'')}
 function select(o){st.sel=o;if(!o){card.hidden=true;return}card.innerHTML=o.kind==='dish'?dishCard(o):hubCard(o);card.hidden=false;card.scrollTop=0}
+// one name tag for things in the card that only show an icon
+const tip=document.createElement('span');tip.className='ctag';tip.hidden=true;document.getElementById('stage').append(tip);
+card.addEventListener('pointerover',e=>{const t=e.target.closest('[data-tip]');if(!t){tip.hidden=true;return}
+ tip.textContent=t.dataset.tip;tip.hidden=false;const r=t.getBoundingClientRect(),S=document.getElementById('stage').getBoundingClientRect();
+ tip.style.left=`${Math.round(r.left-S.left+r.width/2)}px`;tip.style.top=`${Math.round(r.bottom-S.top+2)}px`});
+card.addEventListener('pointerleave',()=>{tip.hidden=true});
+card.addEventListener('scroll',()=>{tip.hidden=true});
 card.addEventListener('click',e=>{
  if(e.target.closest('.x')){select(null);return}
  const h=e.target.closest('[data-hub]');if(h){const H=HB[h.dataset.hub];select(H);focusOn(H);return}
