@@ -50,7 +50,7 @@ export function showMenu(): void {
       + `<button class="mb" data-a="out">Sign out</button>`
     : `<button class="mb main" data-a="google">Sign in with Google</button>`
       + `<button class="mb" data-a="go">Explore the map</button>`;
-  const foot = p.signedIn ? (name ? `Signed in as ${esc(name)}` : '') : 'Exploring saves nothing. Sign in to keep your cooks.';
+  const foot = p.signedIn ? (name ? `Signed in as ${esc(name)}` : '') : 'A world map of every dish you cook.';
   m.innerHTML = `<div class="ttl">${imgHtml(titleArt(), 'logo')}</div>`
     + `<nav class="mp paper" aria-label="Main menu">${buttons}</nav>`
     + (foot ? `<p class="mf">${foot}</p>` : '');
