@@ -5,7 +5,9 @@ import { st } from './state';
 import { DSPR as DSPR_, ISPR as ISPR_ } from './sprites';
 import { dishes, hubs as hubs_ } from './world';
 import { boxOf, fly, viewFor } from './view';
-import { currentState, player, setAvatar, signInGoogle, signOut } from './player';
+import { currentState, player } from './player';
+import { initMenu, menuOpen, showMenu, startScreens } from './menu';
+import { initProfile, openProfile } from './profile';
 import { clearLabels } from './landmark';
 import { installArt } from './art';
 import { initBook, openBook } from './book';
@@ -42,7 +44,8 @@ function chosenIcon(): string | null {
   return top ? top.d.id : null;
 }
 
-function drawAvatar(): void {
+/** The avatar as a fresh 50 x 50 canvas shown at 2x. */
+function avatarCanvas(): HTMLCanvasElement {
   // a wood ring with the XP filling it in gold, the chosen dish inside, the level in a red badge
   const R = 22, cx = 24, cy = 24, frac = LV.next ? LV.into / LV.next : 1, seg = 36, lit = Math.round(frac * seg);
   const { cv, c } = canvas(50, 50);
@@ -70,40 +73,10 @@ function drawAvatar(): void {
   disc(c, bx, by, 8, RED);
   const t = outlinedText(String(LV.level), '8px Galmuri7', '#ffffff', '#3a1010');
   c.drawImage(t, bx - Math.floor(t.width / 2), by - Math.floor(t.height / 2));
-  $('#avatar').replaceChildren(asEl(cv));
+  return asEl(cv);
 }
-
-function buildPicker(): void {
-  const p = $('#picker');
-  if (!player().signedIn) {
-    p.innerHTML = `<h3>Save your progress</h3><p class="signin-note">Sign in to keep your cooks, levels and map on every device.</p>`
-      + `<button class="signin" id="google">Sign in with Google</button>`;
-    p.querySelector<HTMLButtonElement>('#google')!.onclick = () => signInGoogle().catch(() => toast('Could not reach sign in. Try again.'));
-    return;
-  }
-  p.innerHTML = cooked.length ? `<h3>Choose your icon</h3><div class="pick"></div>` : `<h3>Your icon</h3><p class="signin-note">Cook a dish to pick it as your icon.</p>`;
-  const grid = p.querySelector('.pick');
-  for (const o of cooked) {
-    const b = document.createElement('button');
-    b.title = o.d.name;
-    b.setAttribute('aria-label', o.d.name);
-    const { cv, c } = canvas(24, 24);
-    c.drawImage(DSPR[o.d.id], 0, 0);
-    b.append(asEl(cv));
-    b.onclick = () => {
-      const was = icon;
-      icon = o.d.id;
-      drawAvatar();
-      p.hidden = true;
-      setAvatar(o.d.id).catch(() => { icon = was; drawAvatar(); toast('Could not save your icon. Try again.'); });
-    };
-    grid!.append(b);
-  }
-  const out = document.createElement('button');
-  out.className = 'signout';
-  out.textContent = 'Sign out';
-  out.onclick = () => void signOut();
-  p.append(out);
+function drawAvatar(): void {
+  $('#avatar').replaceChildren(avatarCanvas());
 }
 
 /* ---------- quests: a small chip that opens a short list ---------- */
@@ -152,16 +125,16 @@ let openSheet: () => void = () => {};
 export function setSheetOpener(f: () => void): void {
   openSheet = f;
 }
-const popups = ['#picker', '#travel'];
+const popups = ['#travel'];
+const ROOMS = ['#book', '#pantry', '#sheet', '#profile'];
 /** Only one full-size room (dish book, pantry) at a time. */
 function closeRooms(keep: string): void {
-  for (const r of ['#book', '#pantry', '#sheet']) if (r !== keep) $(r).hidden = true;
+  for (const r of ROOMS) if (r !== keep) $(r).hidden = true;
 }
 function only(sel: string | null): void {
   for (const p of popups) if (p !== sel) $(p).hidden = true;
   if (sel) $(sel).hidden = !$(sel).hidden;
 }
-const ROOMS = ['#book', '#pantry', '#sheet'];
 /** Open a room with a short rise-in, or flip over from the room already open (like turning a page).
  *  Opening a room closes the map card; the same key again closes the room. */
 function room(sel: string, open: () => Promise<void>): void {
@@ -214,7 +187,7 @@ function buildDock(): void {
   const mo = new MutationObserver(syncDock);
   for (const r of ROOMS) mo.observe($(r), { attributes: true, attributeFilter: ['hidden'] });
   addEventListener('keydown', e => {
-    if (e.target instanceof HTMLInputElement || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (menuOpen() || e.target instanceof HTMLInputElement || e.metaKey || e.ctrlKey || e.altKey) return;
     const it = ITEMS.find(i => i.key.toLowerCase() === e.key.toLowerCase());
     if (it) it.act();
     if (e.key === 'Escape') { only(null); closeRooms(''); }
@@ -227,8 +200,9 @@ export function buildHud(): void {
   installArt();
   initBook();
   initPantry();
-  $('#chefName').textContent = player().signedIn ? (player().profile?.chefName ?? 'Chef') : 'Sign in';
-  $('#avatar').setAttribute('aria-label', player().signedIn ? 'Change your icon' : 'Sign in');
+  const showName = () => { $('#chefName').textContent = player().signedIn ? (player().profile?.chefName ?? 'Chef') : 'Sign in'; };
+  showName();
+  $('#avatar').setAttribute('aria-label', player().signedIn ? 'Your profile' : 'Main menu');
   $('#rank').textContent = LV.rank;
   $('#xpTxt').textContent = LV.next ? `${LV.into.toLocaleString('en-US')} / ${LV.next.toLocaleString('en-US')} XP` : 'Max level';
   $('#xpFill').style.width = (LV.next ? (LV.into / LV.next) * 100 : 100) + '%';
@@ -237,13 +211,20 @@ export function buildHud(): void {
   const d = new Date();
   $('#dateTxt').textContent = `${d.toLocaleString('en-US', { weekday: 'short' })} ${d.getMonth() + 1}.${String(d.getDate()).padStart(2, '0')}`;
   drawAvatar();
-  buildPicker();
-  if (player().loadFailed) toast('Could not load your save. Reload to try again.');
-  $('#avatar').onclick = () => only('#picker');
+  initMenu(toast, () => { showName(); drawAvatar(); });
+  initProfile({
+    avatar: avatarCanvas, cooked, sprites: DSPR, toast,
+    pickIcon: id => { const was = icon; icon = id; drawAvatar(); return () => { icon = was; drawAvatar(); }; },
+  });
+  $('#avatar').onclick = () => (player().signedIn ? room('#profile', openProfile) : showMenu());
   buildQuests();
   buildTravel();
   buildDock();
   // Canvas text needs the pixel font loaded; redraw anything drawn before it arrived.
   Promise.all(['12px Galmuri11', 'bold 12px Galmuri11', '10px Galmuri9', '8px Galmuri7'].map(f => document.fonts.load(f)))
-    .then(() => { drawAvatar(); clearLabels(); }, () => {});
+    .then(() => { drawAvatar(); clearLabels(); }, () => {})
+    .then(() => {
+      startScreens();
+      if (player().loadFailed) toast('Could not load your save. Reload to try again.');
+    });
 }

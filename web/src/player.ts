@@ -13,7 +13,17 @@ export interface MapDish {
   count: number; flavors: string[]; lineage: string[]; lineageType: string | null; lineageNote: string | null;
   also: string[]; note: string | null;
 }
-export interface PlayerProfile { id: string; chefName: string | null; avatarDish: string | null }
+export interface PlayerProfile {
+  id: string; chefName: string | null; avatarDish: string | null;
+  /** Home spot in map units, or null. */
+  homeX: number | null; homeY: number | null;
+  favoriteCuisine: string | null; onboardedAt: string | null; createdAt: string;
+}
+/** What the profile endpoint accepts; the server checks every field. */
+export interface ProfilePatch {
+  chefName?: string; avatarDish?: string | null; home?: { x: number; y: number } | null;
+  favoriteCuisine?: string | null; onboarded?: true;
+}
 interface SavedProgress { xp: number; cuisines: GameState['cuisines']; ingredients: GameState['ingredients']; dishes: GameState['dishes'] }
 
 interface Player { signedIn: boolean; profile: PlayerProfile | null; dishes: MapDish[]; state: GameState; loadFailed: boolean }
@@ -42,7 +52,7 @@ async function api(path: string, init: RequestInit = {}): Promise<unknown> {
   if (!r.ok) throw new ApiError(r.status, (body as { error?: string }).error ?? `HTTP ${r.status}`);
   return body;
 }
-class ApiError extends Error { constructor(readonly status: number, msg: string) { super(msg); } }
+export class ApiError extends Error { constructor(readonly status: number, msg: string) { super(msg); } }
 
 export async function loadPlayer(): Promise<void> {
   const db = client();
@@ -101,7 +111,16 @@ export async function signOut(): Promise<void> {
   location.reload();
 }
 
-export async function setAvatar(dishId: string): Promise<void> {
-  await api('/api/profile', { method: 'PATCH', body: JSON.stringify({ avatarDish: dishId }) });
-  if (P.profile) P.profile.avatarDish = dishId;
+/** Save profile changes; resolves to the saved profile, or rejects with the server's message. */
+export async function saveProfile(patch: ProfilePatch): Promise<PlayerProfile> {
+  const r = (await api('/api/profile', { method: 'PATCH', body: JSON.stringify(patch) })) as { profile: PlayerProfile };
+  P.profile = r.profile;
+  return r.profile;
 }
+
+export async function setAvatar(dishId: string): Promise<void> {
+  await saveProfile({ avatarDish: dishId });
+}
+
+/** True for a signed-in player who has not finished sign-up yet. */
+export const needsSignup = (): boolean => P.signedIn && !P.loadFailed && !!P.profile && !P.profile.onboardedAt;
