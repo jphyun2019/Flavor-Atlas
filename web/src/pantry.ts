@@ -5,7 +5,7 @@ import { D, esc } from './core';
 import { DSPR as DSPR_, ISPR as ISPR_ } from './sprites';
 import { dishes as dishes_ } from './world';
 import { currentState } from './game/fromData';
-import { imgHtml } from './pix';
+import { imgHtml, up } from './pix';
 import { closeX, lantern, silhouette } from './art';
 import { loadDex, type Dex } from './book';
 
@@ -33,7 +33,7 @@ const typeOf = (id: string) => {
 
 function item(id: string, back: boolean): string {
   const name = dex!.ingredients[id]?.[0] ?? id, on = used.has(id) && ISPR[id];
-  const pic = on ? imgHtml(ISPR[id], 'spr') : imgHtml(silhouette(typeOf(id)), 'spr');
+  const pic = imgHtml(up(on ? ISPR[id] : silhouette(typeOf(id))), 'spr up');
   return `<button class="it${on ? ' got' : ''}${back ? ' bk' : ''}${picked === id ? ' on' : ''}" data-ing="${esc(id)}" data-name="${esc(on ? name : '?')}" aria-label="${esc(on ? name : 'Unknown ingredient')}">${pic}</button>`;
 }
 
@@ -79,7 +79,7 @@ function info(): string {
   if (!mine.length || !ISPR[picked])
     return '';
   const lvl = GS.ingredients[picked]?.stars ?? 0;
-  return `<aside class="pnote nb">${x}<div class="pic">${imgHtml(ISPR[picked], 'spr big')}</div><h3>${esc(name)}</h3>` +
+  return `<aside class="pnote nb">${x}<div class="pic">${imgHtml(up(ISPR[picked]), 'spr big')}</div><h3>${esc(name)}</h3>` +
     (native && native !== name ? `<p class="nat">${esc(native)}</p>` : '') +
     `<p class="lvl"><span class="bar">${[0, 1, 2, 3, 4].map(i => `<i class="${i < lvl ? 'on' : ''}"></i>`).join('')}</span></p>` +
     `<div class="ings">${mine.map(o => imgHtml(DSPR[o.d.id], 'spr').replace('alt=""', `alt="${esc(o.d.name)}" title="${esc(o.d.name)}"`)).join('')}</div></aside>`;

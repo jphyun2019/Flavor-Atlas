@@ -207,10 +207,10 @@ export const tab = () => memo('tab', () => grid(6, 6, (x, y) => {
   return C.d2;
 }));
 
-/** One shelf level: 40 rows of open space, then a board seen from the front (lit top edge, grain,
- *  dark lip, shadow). 16 x 48 repeat, so shelves fall every 96 css px. */
-export const board = () => memo('board', () => grid(16, 48, (x, y) => {
-  y -= 40;
+/** One shelf level: 56 rows of open space, then a board seen from the front (lit top edge, grain,
+ *  dark lip, shadow). 16 x 64 repeat, so shelves fall every 128 css px. */
+export const board = () => memo('board', () => grid(16, 64, (x, y) => {
+  y -= 56;
   if (y < 0) return null;
   if (y === 0) return '#9a6c46';
   if (y === 1) return '#6e4a30';

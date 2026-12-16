@@ -6,7 +6,7 @@ import { D, esc } from './core';
 import { DSPR as DSPR_, ISPR as ISPR_ } from './sprites';
 import { dishes as dishes_ } from './world';
 import { currentState } from './game/fromData';
-import { imgHtml } from './pix';
+import { imgHtml, up } from './pix';
 import { iLock, iTally } from './kit';
 import { closeX } from './art';
 
@@ -70,7 +70,7 @@ function entryHtml(e: Entry): string {
   // Cooked ones show the dish and one pip per cook, up to the staple.
   const n = e.cooked ? Math.min(3, e.cooked.n) : 0;
   const inner = e.cooked
-    ? `${imgHtml(DSPR[e.cooked.d.id], 'spr')}<span class="pips${n === 3 ? ' full' : ''}">${'<i></i>'.repeat(n)}</span>`
+    ? `${imgHtml(up(DSPR[e.cooked.d.id]), 'spr up')}<span class="pips${n === 3 ? ' full' : ''}">${'<i></i>'.repeat(n)}</span>`
     : LOCK;
   return `<button class="ent r-${rim}${e.cooked ? ' got' : ' locked'}${picked === e ? ' on' : ''}" data-no="${e.no}" title="${e.cooked ? esc(e.name) : ''}" aria-label="${e.cooked ? esc(e.name) : 'Undiscovered'}">` +
     `<span class="no">${e.no}</span>${inner}</button>`;
@@ -79,7 +79,7 @@ function entryHtml(e: Entry): string {
 function infoHtml(e: Entry | null): string {
   if (!e) return '';
   const o = e.cooked;
-  const art = o ? imgHtml(DSPR[o.d.id], 'spr big') : `<span class="dark big">${LOCK}</span>`;
+  const art = o ? imgHtml(up(DSPR[o.d.id]), 'spr big') : `<span class="dark big">${LOCK}</span>`;
   const lines = [
     `<div class="pic">${art}</div>`,
     `<p class="no">No.${pad(e.no)}${e.rarity !== 'common' && RARITY[e.rarity] ? ` <span class="rar ${esc(e.rarity)}">${esc(RARITY[e.rarity])}</span>` : ''}</p>`,
