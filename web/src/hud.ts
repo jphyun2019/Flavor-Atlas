@@ -1,6 +1,7 @@
 // The game HUD: level circle with a chosen icon, name, rank and XP, gold, the date, a small
 // quest tracker, and the bottom dock. Every number shown here comes from the rules module.
-import { D, esc } from './core';
+import { D, RM, esc } from './core';
+import { st } from './state';
 import { DSPR as DSPR_, ISPR as ISPR_ } from './sprites';
 import { dishes, hubs as hubs_ } from './world';
 import { boxOf, fly, viewFor } from './view';
@@ -131,7 +132,7 @@ function buildTravel(): void {
 }
 
 /* ---------- dock ---------- */
-interface DockItem { key: string; label: string; icon: () => HTMLCanvasElement; act: () => void; main?: boolean; badge?: string }
+interface DockItem { key: string; label: string; icon: () => HTMLCanvasElement; act: () => void; main?: boolean; badge?: string; room?: string }
 let openSheet: () => void = () => {};
 export function setSheetOpener(f: () => void): void {
   openSheet = f;
@@ -145,11 +146,38 @@ function only(sel: string | null): void {
   for (const p of popups) if (p !== sel) $(p).hidden = true;
   if (sel) $(sel).hidden = !$(sel).hidden;
 }
+const ROOMS = ['#book', '#pantry', '#sheet'];
+/** Open a room with a short rise-in, or flip over from the room already open (like turning a page).
+ *  Opening a room closes the map card; the same key again closes the room. */
+function room(sel: string, open: () => Promise<void>): void {
+  const cur = ROOMS.find(r => !$(r).hidden);
+  st.sel = null;
+  $('#card').hidden = true;
+  if (cur === sel) { $(sel).hidden = true; return; }
+  const show = (cls: string) => void open().then(() => play($(sel), cls));
+  if (!cur) { show('rise-in'); return; }
+  if (RM) { $(cur).hidden = true; show(''); return; }
+  play($(cur), 'flip-out').then(() => { $(cur).hidden = true; show('flip-in'); });
+}
+function play(el: HTMLElement, cls: string): Promise<void> {
+  return new Promise(res => {
+    if (!cls || RM) { res(); return; }
+    el.classList.remove('rise-in', 'flip-in', 'flip-out');
+    void el.offsetWidth;
+    el.classList.add(cls);
+    el.addEventListener('animationend', () => { el.classList.remove(cls); res(); }, { once: true });
+  });
+}
+/** Press the toolbar button of whichever room is open. */
+function syncDock(): void {
+  document.querySelectorAll<HTMLElement>('.dk[data-room]').forEach(b => b.classList.toggle('on', !$(b.dataset.room!).hidden));
+}
+
 const ITEMS: DockItem[] = [
   { key: 'E', label: 'Log a cook', icon: iPot, act: () => toast('Logging cooks arrives in Phase 2.'), main: true },
   { key: '1', label: 'Quests', icon: iScroll, act: () => $('#questChip').click() },
-  { key: '2', label: 'Dish book', icon: iBook, act: () => { closeRooms('#book'); void openBook(); } },
-  { key: '3', label: 'Pantry', icon: iJar, act: () => { closeRooms('#pantry'); void openPantry(); } },
+  { key: '2', label: 'Dish book', icon: iBook, act: () => room('#book', () => openBook()), room: '#book' },
+  { key: '3', label: 'Pantry', icon: iJar, act: () => room('#pantry', () => openPantry()), room: '#pantry' },
   { key: '4', label: 'Travel', icon: iMap, act: () => only('#travel') },
   { key: '5', label: 'Share', icon: iLetter, act: () => toast('Share cards arrive in Phase 8.') },
   { key: '6', label: 'Market', icon: iBasket, act: () => toast('The market opens with gold in Phase 6.') },
@@ -164,8 +192,12 @@ function buildDock(): void {
     b.innerHTML = `<span class="lb">${esc(it.label)}</span>`;
     b.prepend(asEl(slotCanvas(it.icon(), it.key, it.main)));
     b.onclick = it.act;
+    if (it.room) b.dataset.room = it.room;
     dock.append(b);
   }
+  // rooms can also close from their own X or Escape, so watch them
+  const mo = new MutationObserver(syncDock);
+  for (const r of ROOMS) mo.observe($(r), { attributes: true, attributeFilter: ['hidden'] });
   addEventListener('keydown', e => {
     if (e.target instanceof HTMLInputElement || e.metaKey || e.ctrlKey || e.altKey) return;
     const it = ITEMS.find(i => i.key.toLowerCase() === e.key.toLowerCase());

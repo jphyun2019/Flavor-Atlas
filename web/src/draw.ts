@@ -94,7 +94,10 @@ function draw(){
   o.sc+=((o===st.sel?1.2:o===hover?1.14:1)-o.sc)*.2;
   const[x,y]=P2(o.x,o.y),s=sDish(o),base=1;c.globalAlpha=base;
   c.fillStyle='rgba(40,25,10,.25)';c.beginPath();c.ellipse(x,y+s*.4,s*.36,s*.1,0,0,7);c.fill();
-  if(o.n>=3&&!RM){for(let k=0;k<2;k++){const a=T*.9+k*3.14+o.ph,sx=x+Math.cos(a)*s*.55,sy=y+Math.sin(a)*s*.4-s*.05,al=.5+.5*Math.sin(T*3+k+o.ph),z=Math.max(2,s*.05);c.fillStyle=`rgba(255,214,80,${al})`;c.fillRect(sx-z/2,sy-z*1.5,z,z*3);c.fillRect(sx-z*1.5,sy-z/2,z*3,z)}}
+  // staples: a warm glow pulsing under the dish, a twinkle on top, and three sparkles circling
+  if(o.n>=3){const pu=RM?.5:.5+.5*Math.sin(T*2+o.ph);c.fillStyle=`rgba(255,214,90,${.18+.14*pu})`;c.beginPath();c.ellipse(x,y+s*.4,s*(.5+.06*pu),s*(.15+.02*pu),0,0,7);c.fill()}
+  if(o.n>=3&&!RM){{const tw=Math.max(0,Math.sin(T*1.7+o.ph*2)),z=Math.max(2,s*.05)*tw;if(tw>.2){const tx=x+s*.3,ty=y-s*.42;c.fillStyle=`rgba(255,250,220,${tw})`;c.fillRect(tx-z/2,ty-z*2,z,z*4);c.fillRect(tx-z*2,ty-z/2,z*4,z)}}
+   for(let k=0;k<3;k++){const a=T*.9+k*2.09+o.ph,sx=x+Math.cos(a)*s*.55,sy=y+Math.sin(a)*s*.4-s*.05,al=.5+.5*Math.sin(T*3+k+o.ph),z=Math.max(2,s*.05);c.fillStyle=`rgba(255,214,80,${al})`;c.fillRect(sx-z/2,sy-z*1.5,z,z*3);c.fillRect(sx-z*1.5,sy-z/2,z*3,z)}}
   c.imageSmoothingEnabled=false;
   if(o===st.sel){const k=s/24,g=glowOf(o.spr);c.fillStyle='rgba(255,236,170,.35)';c.beginPath();c.ellipse(x,y+s*.4,s*.5,s*.14,0,0,7);c.fill();c.drawImage(g,Math.round(x-s/2-k),Math.round(y-s/2-k),Math.round(s+2*k),Math.round(s+2*k))}
   c.drawImage(o.spr,Math.round(x-s/2),Math.round(y-s/2),Math.round(s),Math.round(s));
