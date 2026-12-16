@@ -38,7 +38,6 @@ const pad = (n: number) => String(n).padStart(4, '0');
 const TALLY = [1, 2, 3].map(n => imgHtml(iTally(n)));
 const LOCK = imgHtml(iLock(), 'lock');
 const RARITY: Record<string, string> = { common: 'Common', rare: 'Rare', legendary: 'Legendary' };
-const COUNT = ['', 'Cooked once', 'Cooked twice', 'Staple'];
 
 function entriesFor(dex: Dex): Map<string, Entry[]> {
   const out = new Map<string, Entry[]>();
@@ -83,13 +82,13 @@ function infoHtml(e: Entry | null): string {
   const art = o ? imgHtml(DSPR[o.d.id], 'spr big') : `<span class="dark big">${LOCK}</span>`;
   const lines = [
     `<div class="pic">${art}</div>`,
-    `<p class="no">No.${pad(e.no)} <span class="rar ${esc(e.rarity)}">${esc(RARITY[e.rarity] ?? e.rarity)}</span></p>`,
+    `<p class="no">No.${pad(e.no)}${e.rarity !== 'common' && RARITY[e.rarity] ? ` <span class="rar ${esc(e.rarity)}">${esc(RARITY[e.rarity])}</span>` : ''}</p>`,
     o ? `<h3>${esc(e.name)}</h3>` : `<h3 class="soft">Undiscovered</h3>`,
     o && e.native && e.native !== e.name ? `<p class="nat">${esc(e.native)}</p>` : '',
   ];
   if (o) {
     const n = Math.min(3, o.n);
-    lines.push(`<p class="cnt">${TALLY[n - 1]} ${COUNT[n]}</p>`);
+    lines.push(`<p class="cnt">${TALLY[n - 1]}</p>`);
     const ings = o.d.flavors.filter(f => ISPR[f]);
     if (ings.length) lines.push(`<div class="ings">${ings.map(f => imgHtml(ISPR[f], 'spr')).join('')}</div>`);
   }

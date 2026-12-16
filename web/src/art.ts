@@ -54,17 +54,6 @@ export const paper = () => memo('paper', () => {
   return cv;
 });
 
-/** Header band: indigo with a steam-curl motif on a half-drop grid. 16 x 16. */
-export const band = () => memo('band', () => {
-  const { cv, c } = canvas(16, 16);
-  put(c, 0, 0, C.i0, 16, 16);
-  const curl = ['.mm.', 'm..m', '..m.', '.m..', 'm...'];
-  sprite(c, curl, { m: C.i1 }, 2, 1);
-  sprite(c, curl, { m: C.i1 }, 10, 9);
-  put(c, 9, 3, C.i2); put(c, 1, 11, C.i2); put(c, 13, 14, C.i2); put(c, 6, 7, C.i2);
-  return cv;
-});
-
 /** Dark pantry wall: vertical planks with seams and grain. 16 x 32. */
 export const planks = () => memo('planks', () => grid(16, 32, (x, y) => {
   if (x === 0) return '#120c09';
@@ -76,26 +65,53 @@ export const planks = () => memo('planks', () => grid(16, 32, (x, y) => {
 
 /* ---------- 9-slice frames ---------- */
 
-/** Dark panel: black outline, lit top-left edge, brass corner brackets. 16 x 16, slice 7, no fill. */
-export const panel = () => memo('panel', () => {
-  const cv = grid(16, 16, (x, y) => {
-    const d = depth(x, y, 16, 16);
-    if (d < 0) return null;
-    if (d === 0) return C.dLine;
-    if (d === 1) return x === 1 || y === 1 ? C.dHi : C.dLo;
-    return null;
-  });
-  const c = cv.getContext('2d')!;
-  // brass L brackets, light from the upper left
-  const L = ['kkkkkk', 'kHHHBk', 'kHBBkk', 'kHBk..', 'kBk...', 'kk....'];
-  const pal = { k: C.bK, H: C.bH, B: C.b0 };
-  const flip = (rows: string[], fx: boolean, fy: boolean) => (fy ? [...rows].reverse() : rows).map(r => (fx ? [...r].reverse().join('') : r));
-  sprite(c, L, pal, 0, 0);
-  sprite(c, flip(L, true, false), { ...pal, H: C.b0, B: C.bD }, 10, 0);
-  sprite(c, flip(L, false, true), { ...pal, H: C.b0, B: C.bD }, 0, 10);
-  sprite(c, flip(L, true, true), { ...pal, H: C.bD, B: C.bD }, 10, 10);
-  return cv;
-});
+/** Dark panel, bound like a cook's journal: lit edge, a stitched seam all round, and leather corner
+ *  patches held by brass rivets. 26 x 26, slice 9 (middles repeat every 4 px), no fill. */
+export const panel = () => memo('panel', () => grid(26, 26, (x, y) => {
+  const W = 26, d = depth(x, y, W, W);
+  if (d < 0) return null;
+  if (d === 0) return C.dLine;
+  if (d === 1) return x === 1 || y === 1 ? C.dHi : C.dLo;
+  const u = Math.min(x, W - 1 - x), v = Math.min(y, W - 1 - y), s = u + v;
+  const tl = x < 13 && y < 13, br = x >= 13 && y >= 13;
+  if (u < 9 && v < 9 && s <= 12) {
+    // leather corner patch with a stitched hem and a brass rivet
+    if ((u === 3 || u === 4) && (v === 3 || v === 4)) return u === 3 && v === 3 ? C.bH : u === 4 && v === 4 ? C.bK : tl ? C.b0 : C.bD;
+    if (s === 12) return '#1a0d07';
+    if (s === 11) return tl ? '#a06a44' : '#5a3422';
+    if (s === 10 && u % 2 === 0) return '#e0c090';
+    return br ? '#5a3422' : '#7a4a30';
+  }
+  if (d === 3) {
+    // stitched seam: 2 px dashes, 2 px gaps, running along each edge
+    const along = u === 3 ? y : x;
+    return (along - 1) % 4 < 2 ? '#7a6a5c' : null;
+  }
+  return null;
+}));
+
+/** Header strap: tooled leather with a stitch row along each edge. 16 x 26 tile (repeat-x). */
+export const band = () => memo('band', () => grid(16, 26, (x, y) => {
+  if (y === 0 || y === 25) return '#1e0f08';
+  if (y === 1) return '#9a6a46';
+  if (y === 24) return '#3a2016';
+  if ((y === 3 || y === 22) && x % 4 < 2) return '#d8b48a';
+  if (y === 2 || y === 23) return '#4e2c1e';
+  // tooled diamond lattice, pressed (dark) with a lit lower edge
+  const a = (x + y) % 8, b = (x - y + 64) % 8;
+  if (y > 5 && y < 20 && (a === 0 || b === 0)) return '#4a2a1c';
+  if (y > 5 && y < 20 && (a === 1 || b === 7)) return '#704634';
+  return y < 13 ? '#62402c' : '#5a3826';
+}));
+
+/** A red ribbon bookmark marking the open cuisine, 6 x 14. */
+export const ribbon = () => memo('ribbon', () => grid(6, 14, (x, y) => {
+  if (x === 5) return y === 0 || y === 13 ? null : '#4a120c';
+  if (y === 0 || y === 13) return x < 2 ? null : '#4a120c';
+  if (x < 2 && Math.abs(y - 6.5) > 4.5 - x) return null; // notch on the left end
+  if (x < 2 && Math.abs(y - 6.5) > 3.5 - x) return '#4a120c';
+  return y === 1 ? '#ef7a62' : y > 10 ? '#8e2a1e' : '#c23a2c';
+}));
 
 /** Small dark plate for HUD counters and labels. 8 x 8, slice 3, fill. */
 export const plate = () => memo('plate', () => grid(8, 8, (x, y) => {
@@ -106,14 +122,17 @@ export const plate = () => memo('plate', () => grid(8, 8, (x, y) => {
   return C.d0;
 }));
 
-/** Item tile: rounded, lit top edge, shaded bottom. Open (warm grey) or locked (dark). 10 x 10, slice 4, fill. */
-export const tile = (locked = false) => memo('tile' + locked, () => grid(10, 10, (x, y) => {
-  const d = depth(x, y, 10, 10, 2);
+/** Glazed kitchen tile: grout outline, bevel, a gloss glint in the top-left corner. Cream when found,
+ *  dark slate when locked. 12 x 12, slice 5, fill. */
+const GLAZE = { k: '#4a3c30', hi: '#fffaf0', lo: '#c4b394', f: '#ece0c6', f2: '#e4d6b8', g: '#ffffff' };
+const SLATE = { k: '#0f0c0b', hi: '#4a4542', lo: '#191615', f: '#2d2927', f2: '#292523', g: '#57514d' };
+export const tile = (locked = false) => memo('tile' + locked, () => grid(12, 12, (x, y) => {
+  const T = locked ? SLATE : GLAZE, d = depth(x, y, 12, 12, 2);
   if (d < 0) return null;
-  const [o, hi, lo, f] = locked ? [C.lOut, C.lHi, C.lLo, C.lFace] : [C.tOut, C.tHi, C.tLo, C.tFace];
-  if (d === 0) return o;
-  if (d === 1) return y === 1 ? hi : y === 8 ? lo : f;
-  return f;
+  if (d === 0) return T.k;
+  if (d === 1) return x === 1 || y === 1 ? T.hi : T.lo;
+  if ((x === 2 && y === 3) || (x === 3 && y === 2) || (x === 2 && y === 4) || (x === 4 && y === 2)) return T.g;
+  return y > 8 ? T.f2 : T.f;
 }));
 
 /** Rarity tiles: the tile with a metal rim and cut gems on the corners. 14 x 14, slice 6, fill. */
@@ -122,7 +141,7 @@ const RIM = {
   legendary: { k: '#3a2206', hi: '#fff2a8', m: '#f2b632', m2: '#ffd86a', lo: '#a8700f', gem: ['#3a0c0c', '#e2483a', '#ffc4b8'] },
 };
 export const rarityTile = (kind: 'rare' | 'legendary', locked = false) => memo(`rt${kind}${locked}`, () => {
-  const R = RIM[kind], f = locked ? C.lFace : C.tFace, hi = locked ? C.lHi : C.tHi, lo = locked ? C.lLo : C.tLo;
+  const R = RIM[kind], T = locked ? SLATE : GLAZE, f = T.f, hi = T.hi, lo = T.lo;
   const cv = grid(14, 14, (x, y) => {
     const d = depth(x, y, 14, 14, 2);
     if (d < 0) return null;
@@ -188,10 +207,10 @@ export const tab = () => memo('tab', () => grid(6, 6, (x, y) => {
   return C.d2;
 }));
 
-/** One shelf level: 28 rows of open space, then a board seen from the front (lit top edge, grain,
- *  dark lip, shadow). 16 x 36 repeat, so shelves fall every 72 css px. */
-export const board = () => memo('board', () => grid(16, 36, (x, y) => {
-  y -= 28;
+/** One shelf level: 40 rows of open space, then a board seen from the front (lit top edge, grain,
+ *  dark lip, shadow). 16 x 48 repeat, so shelves fall every 96 css px. */
+export const board = () => memo('board', () => grid(16, 48, (x, y) => {
+  y -= 40;
   if (y < 0) return null;
   if (y === 0) return '#9a6c46';
   if (y === 1) return '#6e4a30';
@@ -211,7 +230,7 @@ export function installArt(): void {
   set('--a-leg', rarityTile('legendary')); set('--a-leg-lock', rarityTile('legendary', true));
   set('--a-page', pageEdge());
   set('--a-btn', button('#c9563c', '#e8836a', '#8a3020', '#3a1408'));
-  set('--a-cubby', cubby()); set('--a-tag', tag()); set('--a-tab', tab()); set('--a-board', board());
+  set('--a-cubby', cubby()); set('--a-ribbon', ribbon()); set('--a-tag', tag()); set('--a-tab', tab()); set('--a-board', board());
   set('--a-btn-dark', button('#4a3f37', '#62554b', '#2a231f', C.dLine));
 }
 

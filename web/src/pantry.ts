@@ -1,6 +1,6 @@
 // The pantry: a dark cupboard lit by one lantern. Each cuisine (or ingredient type) has a cubby,
 // packed two deep: what you have cooked with stands lit in front, and everything else waits as a
-// dark silhouette until its first use. Proficiency comes from the rules module (never stored).
+// dark silhouette until its first use. Picking an ingredient pins a small note in the corner. Proficiency comes from the rules module (never stored).
 import { D, esc } from './core';
 import { DSPR as DSPR_, ISPR as ISPR_ } from './sprites';
 import { dishes as dishes_ } from './world';
@@ -21,7 +21,6 @@ const TYPE_NAMES: Record<string, string> = {
   aromatic: 'Aromatics', citrus: 'Sour', pickle: 'Pickles', sweetener: 'Sweet', nut: 'Nuts',
   cheese: 'Cheese', dairy: 'Dairy', cured_meat: 'Cured', garnish: 'Garnish', other: 'Other',
 };
-const LEVELS = ['New', 'Familiar', 'Regular', 'Trusted', 'Well known', 'Signature'];
 
 let dex: Dex | null = null;
 let mode: 'cuisine' | 'type' = 'cuisine';
@@ -74,15 +73,16 @@ function cubbies(): string {
 
 function info(): string {
   if (!dex || !picked) return '';
-  const [name, native, type] = dex.ingredients[picked] ?? [picked, '', 'other'];
+  const x = `<button class="x" aria-label="Close">×</button>`;
+  const [name, native] = dex.ingredients[picked] ?? [picked, ''];
   const mine = cookedList.filter(o => o.d.flavors.includes(picked));
   if (!mine.length || !ISPR[picked])
-    return `<div class="pic"><span class="dark big">${imgHtml(silhouette(type), 'spr')}</span></div><h3 class="soft">Not found yet</h3>`;
+    return '';
   const lvl = GS.ingredients[picked]?.stars ?? 0;
-  return `<div class="pic">${imgHtml(ISPR[picked], 'spr big')}</div><h3>${esc(name)}</h3>` +
+  return `<aside class="pnote nb">${x}<div class="pic">${imgHtml(ISPR[picked], 'spr big')}</div><h3>${esc(name)}</h3>` +
     (native && native !== name ? `<p class="nat">${esc(native)}</p>` : '') +
-    `<p class="lvl"><span class="bar">${[0, 1, 2, 3, 4].map(i => `<i class="${i < lvl ? 'on' : ''}"></i>`).join('')}</span>${esc(LEVELS[lvl])}</p>` +
-    `<div class="ings">${mine.map(o => imgHtml(DSPR[o.d.id], 'spr').replace('alt=""', `alt="${esc(o.d.name)}" title="${esc(o.d.name)}"`)).join('')}</div>`;
+    `<p class="lvl"><span class="bar">${[0, 1, 2, 3, 4].map(i => `<i class="${i < lvl ? 'on' : ''}"></i>`).join('')}</span></p>` +
+    `<div class="ings">${mine.map(o => imgHtml(DSPR[o.d.id], 'spr').replace('alt=""', `alt="${esc(o.d.name)}" title="${esc(o.d.name)}"`)).join('')}</div></aside>`;
 }
 
 function render(): void {
@@ -90,8 +90,7 @@ function render(): void {
   const keep = p.querySelector('.shelves')?.scrollTop ?? 0;
   p.innerHTML =
     `<div class="bh"><h2>Pantry</h2><div class="seg"><button class="${mode === 'cuisine' ? 'on' : ''}" data-mode="cuisine">Cuisine</button><button class="${mode === 'type' ? 'on' : ''}" data-mode="type">Type</button></div><button class="x" aria-label="Close">${imgHtml(closeX(), 'px')}</button></div>` +
-    `<div class="bb"><div class="room"><div class="shelves">${cubbies()}</div><div class="glow"></div>${imgHtml(lantern(), 'px lamp')}<span class="ptag" hidden></span></div>` +
-    `<aside class="info nb">${info()}</aside></div>`;
+    `<div class="bb"><div class="room"><div class="shelves">${cubbies()}</div><div class="glow"></div>${imgHtml(lantern(), 'px lamp')}<span class="ptag" hidden></span>${info()}</div></div>`;
   const sh = p.querySelector('.shelves');
   if (sh) sh.scrollTop = keep;
 }
@@ -100,7 +99,6 @@ export async function openPantry(): Promise<void> {
   const p = $('#pantry');
   if (!p.hidden) { p.hidden = true; return; }
   dex = await loadDex();
-  if (!picked) picked = [...used].filter(i => ISPR[i]).sort((a, b) => (GS.ingredients[b]?.score ?? 0) - (GS.ingredients[a]?.score ?? 0))[0] ?? '';
   render();
   p.hidden = false;
 }
@@ -109,11 +107,12 @@ export function initPantry(): void {
   const p = $('#pantry');
   p.addEventListener('click', e => {
     const t = e.target as HTMLElement;
+    if (t.closest('.pnote .x')) { picked = ''; render(); return; }
     if (t.closest('.x')) { p.hidden = true; return; }
     const m = t.closest<HTMLElement>('[data-mode]');
     if (m) { mode = m.dataset.mode as 'cuisine' | 'type'; render(); p.querySelector('.shelves')!.scrollTop = 0; return; }
     const j = t.closest<HTMLElement>('[data-ing]');
-    if (j) { picked = j.dataset.ing!; render(); }
+    if (j) { picked = j.dataset.name === '?' ? '' : j.dataset.ing!; render(); }
   });
   // one name tag for the room, placed over the hovered item (above the lantern light)
   p.addEventListener('pointerover', e => {
