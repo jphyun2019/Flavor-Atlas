@@ -41,6 +41,7 @@ img.spr.up{width:96px;height:96px}
 #me .who{display:flex;flex-direction:column;gap:4px;margin-left:-24px;padding:4px 12px 6px 24px}
 #chefName{font:var(--t-name)}
 #rank{color:var(--dsoft)}
+#xpTxt{color:var(--brassL);line-height:16px}
 .xp{width:128px;height:8px;margin-top:2px;background:#16110e;box-shadow:0 0 0 2px #0b0806}
 .xp i{display:block;height:100%;background:#f2b632;box-shadow:inset 0 2px 0 #ffe48a;min-width:4px}
 #gold,#today{position:absolute;top:calc(32px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:8px;padding:2px 8px;white-space:nowrap;font:var(--t-name)}
@@ -48,7 +49,7 @@ img.spr.up{width:96px;height:96px}
 #gold{right:calc(max(16px,env(safe-area-inset-right,0px)) + 136px)}
 #goldN{font-weight:400}
 
-#quests{position:absolute;left:max(28px,env(safe-area-inset-left,0px));top:calc(124px + env(safe-area-inset-top,0px));display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+#quests{position:absolute;left:max(28px,env(safe-area-inset-left,0px));top:calc(132px + env(safe-area-inset-top,0px));display:flex;flex-direction:column;align-items:flex-start;gap:8px}
 #questChip{display:flex;align-items:center;gap:8px;padding:0 6px}
 #questChip b{font-weight:400;color:var(--dsoft)}
 #questList{width:300px;padding:4px 6px 8px}
@@ -145,7 +146,7 @@ button.row:hover{background:rgba(242,182,50,.16)}
  .xp{width:80px}
  #today{display:none}
  #gold{right:12px;top:calc(20px + env(safe-area-inset-top,0px))}
- #quests{top:calc(96px + env(safe-area-inset-top,0px));left:16px}
+ #quests{top:calc(116px + env(safe-area-inset-top,0px));left:16px}
  #dock{left:4px;right:4px;transform:none;bottom:calc(4px + env(safe-area-inset-bottom,0px));justify-content:space-between;gap:0;border-width:10px;border-image-width:10px}
  .dk canvas{width:44px!important;height:44px!important}
  .dk.main{margin-right:0}
