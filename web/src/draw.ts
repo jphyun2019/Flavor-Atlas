@@ -3,7 +3,7 @@
 import { st } from './state';
 import { RM, hash, hsl } from './core';
 import { BANNER_S, P2, U, V, ch, ctx, cw, dpr } from './view';
-import { CLOUDS, FB, FOAMB, LF, regionGlow, WSPR, boats, bugs, depthAtW, fish, flocks, glints, gulls, swimmers } from './land';
+import { CLOUDS, FB, FOAMB, LF, regionGlow, WSPR, boats, sailBoats, bugs, depthAtW, fish, flocks, glints, gulls, swimmers } from './land';
 import { AR, FH, FS, FW, HB, WW, dishes, hubs } from './world';
 import { T } from './physics';
 import { hover, sDish } from './input';
@@ -37,6 +37,7 @@ function glowOf(spr){let g=glows.get(spr);if(g)return g;g=document.createElement
  for(let y=-1;y<25;y++)for(let x=-1;x<25;x++)if(!on(x,y)&&(on(x-1,y)||on(x+1,y)||on(x,y-1)||on(x,y+1))){gc.fillStyle='#fff6d0';gc.fillRect(x+1,y+1,1,1)}
  glows.set(spr,g);return g}
 function corners(c,x,y,s){const k=Math.max(6,s*.18);[[3,'#2a1a10'],[1.5,'#f2b632']].forEach(([lw,col])=>{c.lineWidth=lw;c.strokeStyle=col;[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([sx,sy])=>{const X=x+sx*s/2,Y=y+sy*s/2;c.beginPath();c.moveTo(X,Y-sy*k);c.lineTo(X,Y);c.lineTo(X-sx*k,Y);c.stroke()})})}
+let lastT=0;
 function draw(){
  const c=ctx;c.setTransform(dpr*V.S,0,0,dpr*V.S,dpr*(cw/2-V.cx*V.S),dpr*(ch/2-V.cy*V.S));c.imageSmoothingEnabled=false;
  c.fillStyle='#1c5cb8';{const[x0,y0]=U(0,0),[x1,y1]=U(cw,ch);c.fillRect(x0-10,y0-10,x1-x0+20,y1-y0+20)}
@@ -53,7 +54,11 @@ function draw(){
   c.fillStyle='rgba(255,255,255,.45)';const rr=Math.round((w*.5+(RM?0:(T*.9+ph)%2)*FS*2)/FS)*FS;c.fillRect(x-rr,y+h*.5,rr*2,FS);
   {const sx=Math.round(x/FS)*FS,sy=Math.round((y+h*.5+4*FS)/FS)*FS,rw=Math.max(2,Math.round(w*.5/FS))*FS;c.fillStyle='rgba(6,34,78,.2)';c.fillRect(sx-rw,sy-FS,rw*2,FS*2);c.fillRect(sx-rw+FS,sy-2*FS,rw*2-2*FS,FS*4);c.fillRect(sx-rw+3*FS,sy-3*FS,rw*2-6*FS,FS*6)}
   c.drawImage(st.ATLI,m[0],m[1],m[2],m[3],x-w/2,y-h/2+bob,w,h)}
- for(const o of boats){if(!inV(o.x,o.y,60))continue;const s_=24*FS,bob=RM?0:Math.round(Math.sin(T*1.4+o.p)*1.5)*FS;c.drawImage(WSPR.boat,o.x-s_/2,o.y-s_/2+bob,s_,s_);const ph=RM?0:(T*1.2+o.p)%2,rr=Math.round((s_*.3+ph*FS*3)/FS)*FS;c.fillStyle=`rgba(255,255,255,${.6-ph*.28})`;c.fillRect(o.x-rr,o.y+s_*.22+bob,rr*2,FS)}
+ if(!RM){sailBoats(T-lastT)}lastT=T;
+ for(const o of boats){if(!inV(o.x,o.y,60))continue;const s_=24*FS,bob=RM?0:Math.round(Math.sin(T*1.4+o.p)*1.5)*FS,cx=Math.cos(o.h),sy=Math.sin(o.h)*.6,X=Math.round(o.x/FS)*FS,Y=Math.round(o.y/FS)*FS;
+  // wake: a fading trail of pixels behind the stern
+  for(let k=1;k<=6;k++){const d=(6+k*5)*FS,a=.62-k*.08,wx=Math.round((o.x-cx*d)/FS)*FS,wy=Math.round((o.y+s_*.22-sy*d)/FS)*FS,sp=Math.round(k*.6+1)*FS;c.fillStyle=`rgba(255,255,255,${a})`;c.fillRect(wx-sp,wy-sp*.5,FS*2,FS);c.fillRect(wx+sp,wy+sp*.5,FS*2,FS)}
+  c.drawImage(cx<0?WSPR.boatL:WSPR.boat,X-s_/2,Y-s_/2+bob,s_,s_);const ph=RM?0:(T*1.2+o.p)%2,rr=Math.round((s_*.3+ph*FS*3)/FS)*FS;c.fillStyle=`rgba(255,255,255,${.6-ph*.28})`;c.fillRect(X-rr,Y+s_*.22+bob,rr*2,FS)}
  // surface strokes: designed 4-frame shimmer, one per jittered cell, tinted by depth
  {const Gs=46,st=V.S<.22?3:V.S<.4?2:1,gx0=Math.floor(vx0/Gs)-1,gx1=Math.ceil(vx1/Gs)+1,gy0=Math.floor(vy0/Gs)-1,gy1=Math.ceil(vy1/Gs)+1;
   for(let gy=gy0;gy<=gy1;gy+=st)for(let gx=gx0;gx<=gx1;gx+=st){const h=hash(gx+500,gy+500);if(h<.3)continue;const x=gx*Gs+hash(gy+9,gx+3)*Gs,y=gy*Gs+hash(gx+7,gy+11)*Gs;const dp=depthAtW(x,y);if(dp<6)continue;

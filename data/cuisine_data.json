@@ -436,7 +436,7 @@
   },
   {
    "id": "xinjiang",
-   "name": "Xinjiang (Uyghur)",
+   "name": "Uyghur",
    "native": "",
    "region": "east_asia",
    "x": 760,
@@ -663,7 +663,7 @@
   },
   {
    "id": "cambodian",
-   "name": "Cambodian",
+   "name": "Khmer",
    "native": "",
    "region": "southeast_asia",
    "x": 855,
