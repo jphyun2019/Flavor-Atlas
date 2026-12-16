@@ -3,6 +3,7 @@
 // gold, gold with laurels, radiant gold. Uncharted cuisines show a faded stone badge.
 // Pixel art at 36 x 40, shown at 1x or 2x like every other sprite.
 import { crop, inDisc, outlinedText, ringOf } from './pix';
+import { FLAGS, flagImg, onFlagLoad } from './flags';
 
 export interface Material { k: string; d: string; m: string; l: string }
 const STONE: Material = { k: '#4a4650', d: '#7d7886', m: '#a8a3b0', l: '#d4d0d8' };
@@ -156,4 +157,103 @@ export function clearLabels(): void {
   labels.clear();
   glyphs.clear();
   cache.clear();
+}
+
+/* ---------- flag badges ----------
+   Drawn smooth at the screen's own resolution (not pixel art), so they stay crisp at every zoom.
+   A round pin holding the cuisine's flags (one whole, or split into slices), framed by the tier's
+   material. Uncharted cuisines show grey flags inside a thin dark outline only. */
+
+/** Badge size in CSS pixels at scale 1; the anchor is the pin tip. */
+export const FBW = 40, FBH = 50, FBAX = 20, FBAY = 47;
+export function flagBox(k: number): { w: number; h: number; ax: number; ay: number } {
+  return { w: FBW * k, h: FBH * k, ax: FBAX * k, ay: FBAY * k };
+}
+const FRAME: Record<number, [string, string, string]> = {   // light, mid, dark
+  1: ['#e0b07a', '#a8703e', '#5e3a1c'],
+  2: ['#ffc59a', '#cc7a48', '#6e3418'],
+  3: ['#ffffff', '#bfc7d4', '#5c6574'],
+  4: ['#fff3b0', '#f0b232', '#8a5a0a'],
+  5: ['#fff3b0', '#f0b232', '#8a5a0a'],
+  6: ['#fffbe0', '#ffcc3a', '#9a6608'],
+};
+const fcache = new Map<string, HTMLCanvasElement>();
+onFlagLoad(() => fcache.clear());
+
+export function flagBadge(id: string, tier: number, k = 1): HTMLCanvasElement {
+  const dpr = Math.min(2, window.devicePixelRatio || 1), s = k * dpr, key = `${id}:${tier}:${s}`;
+  const hit = fcache.get(key);
+  if (hit) return hit;
+  const cv = document.createElement('canvas');
+  cv.width = Math.ceil(FBW * s); cv.height = Math.ceil(FBH * s);
+  const c = cv.getContext('2d')!;
+  c.scale(s, s);
+  const cx = 20, cy = 19, charted = tier > 0, R = charted ? 17 : 15, r = charted ? 13.5 : 14;
+  const [L, M, D] = FRAME[tier] ?? ['#d8d8d8', '#9a9a9a', '#3a3a3a'];
+  // glow for radiant
+  if (tier >= 6) {
+    const g = c.createRadialGradient(cx, cy, R - 2, cx, cy, R + 6);
+    g.addColorStop(0, 'rgba(255,220,110,.7)'); g.addColorStop(1, 'rgba(255,220,110,0)');
+    c.fillStyle = g; c.beginPath(); c.arc(cx, cy, R + 6, 0, 7); c.fill();
+  }
+  // ground shadow
+  c.fillStyle = 'rgba(20,12,4,.3)';
+  c.beginPath(); c.ellipse(cx, FBAY + 0.5, 6, 2, 0, 0, 7); c.fill();
+  // pin: circle with a tip, filled with the frame
+  const pin = () => {
+    c.beginPath();
+    c.arc(cx, cy, R, Math.PI * 0.5 + 0.42, Math.PI * 2.5 - 0.42);
+    c.lineTo(cx, FBAY);
+    c.closePath();
+  };
+  if (charted) {
+    pin();
+    const g = c.createLinearGradient(cx - R, cy - R, cx + R, cy + R);
+    g.addColorStop(0, L); g.addColorStop(0.45, M); g.addColorStop(1, D);
+    c.fillStyle = g; c.fill();
+    c.lineWidth = 1.5; c.strokeStyle = D; c.stroke();
+    // inner bevel: dark ring right inside the frame
+    c.beginPath(); c.arc(cx, cy, r + 1.2, 0, 7); c.fillStyle = D; c.fill();
+  } else {
+    pin();
+    c.fillStyle = '#3a3836'; c.fill();
+  }
+  // flags
+  const codes = FLAGS[id] ?? [], ims = codes.map(flagImg);
+  c.save();
+  c.beginPath(); c.arc(cx, cy, r, 0, 7); c.clip();
+  c.fillStyle = '#ddd'; c.fillRect(cx - r, cy - r, r * 2, r * 2);
+  if (!charted) c.filter = 'grayscale(1) brightness(.9)';
+  const n = ims.length, x0 = cx - r, y0 = cy - r, S = r * 2;
+  ims.forEach((im, i) => {
+    if (!im) return;
+    if (n <= 1) c.drawImage(im, x0, y0, S, S);
+    else if (n === 4) c.drawImage(im, x0 + (i % 2) * r, y0 + Math.floor(i / 2) * r, r, r);
+    else { const w = S / n; c.drawImage(im, im.width * (0.5 - 0.5 / n), 0, im.width / n, im.height, x0 + i * w, y0, w, S); }
+  });
+  c.filter = 'none';
+  // dividers between slices
+  c.strokeStyle = 'rgba(20,14,8,.55)'; c.lineWidth = 1;
+  c.beginPath();
+  if (n === 4) { c.moveTo(cx, y0); c.lineTo(cx, y0 + S); c.moveTo(x0, cy); c.lineTo(x0 + S, cy); }
+  else for (let i = 1; i < n; i++) { const x = x0 + (S / n) * i; c.moveTo(x, y0); c.lineTo(x, y0 + S); }
+  c.stroke();
+  // glass: soft light from the upper left, shade lower right
+  const gl = c.createLinearGradient(cx - r, cy - r, cx + r, cy + r);
+  gl.addColorStop(0, 'rgba(255,255,255,.28)'); gl.addColorStop(0.5, 'rgba(255,255,255,0)'); gl.addColorStop(1, 'rgba(0,0,0,.22)');
+  c.fillStyle = gl; c.fillRect(x0, y0, S, S);
+  c.restore();
+  // thin outline around the flags
+  c.beginPath(); c.arc(cx, cy, r, 0, 7);
+  c.lineWidth = charted ? 1 : 1.5; c.strokeStyle = charted ? 'rgba(0,0,0,.45)' : '#1e1c1a'; c.stroke();
+  // laurels
+  if (tier >= 5) {
+    c.fillStyle = '#5f8f2e'; c.strokeStyle = '#2f4a14'; c.lineWidth = 0.8;
+    for (const sd of [-1, 1]) for (let i = 0; i < 4; i++) {
+      const a = Math.PI / 2 + sd * (1.0 + i * 0.42), x = cx + Math.cos(a) * (R + 1.5), y = cy + Math.sin(a) * (R + 1.5);
+      c.beginPath(); c.ellipse(x, y, 3.2, 1.6, a + sd * 0.9, 0, 7); c.fill(); c.stroke();
+    }
+  }
+  fcache.set(key, cv);
+  return cv;
 }

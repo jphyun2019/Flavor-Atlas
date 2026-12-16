@@ -7,7 +7,7 @@ import { CLOUDS, FB, FOAMB, LF, regionGlow, WSPR, boats, bugs, depthAtW, fish, f
 import { AR, FH, FS, FW, HB, WW, dishes, hubs } from './world';
 import { T } from './physics';
 import { hover, sDish } from './input';
-import { badge, badgeBox, monogram, dishLabel, nameLabel, tierOf } from './landmark';
+import { flagBadge, flagBox, dishLabel, nameLabel, tierOf } from './landmark';
 function clearDishLabels(){}
 /* drawing */
 function label(c,txt,x,y,font,fill,stroke='rgba(255,250,238,.95)'){c.font=font;c.lineWidth=4;c.strokeStyle=stroke;c.lineJoin='round';c.strokeText(txt,x,y);c.fillStyle=fill;c.fillText(txt,x,y)}
@@ -105,19 +105,18 @@ function draw(){
  const placed=[],bord=[...hubs].sort((p,q)=>(q===st.sel||q===hover)-(p===st.sel||p===hover)||q.dishes.length-p.dishes.length||(q.c.size||0)-(p.c.size||0));
  const hitR=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];
  hubs.forEach(H=>H.bb=null);
- const BB=badgeBox(2); // one steady size at every zoom
+ const BB=flagBox(1.5); // one steady size at every zoom, drawn at screen resolution
  for(const H of bord){const force=H===st.sel||H===hover;if(V.S<BANNER_S&&!force)continue;
   const[ax,ay]=P2(H.bx??H.x,H.by??H.y),x=Math.round(ax),y=Math.round(ay);
   const tier=tierOf(H.disc,H.cs.stars);
-  const bg=badge(H.h,tier,monogram(H.c.name,H.c.native)),lb=nameLabel(H.c.name,H.h,H.disc);
+  const bg=flagBadge(H.id,tier,1.5),lb=nameLabel(H.c.name,H.h,H.disc);
   const left=x-BB.ax,top=y-BB.ay,ly=y+4,w=Math.max(BB.w,lb.cssW),bottom=ly+lb.cssH;
   const box=[x-w/2,top,x+w/2,bottom];
   if(x<-w||x>cw+w||bottom<-20||top>ch+20)continue;
   if(!force&&placed.some(q=>hitR(box,q)))continue;
   placed.push(box);H.bb=box;H.bpx=w/2+6;H.btp=y-top;H.bbp=bottom-y;
   if(force){c.fillStyle='rgba(255,236,170,.45)';c.beginPath();c.ellipse(x,y,BB.w*.4,BB.w*.12,0,0,7);c.fill()}
-  c.imageSmoothingEnabled=false;
-  c.drawImage(bg,left,top,BB.w,BB.h);
+  c.imageSmoothingEnabled=true;c.drawImage(bg,left,top,BB.w,BB.h);c.imageSmoothingEnabled=false;
   c.drawImage(lb,Math.round(x-lb.cssW/2),ly,lb.cssW,lb.cssH);}
  // dish names last, skipping any that would cover a landmark or another name
  dl.sort((a,b)=>b.pri-a.pri);
