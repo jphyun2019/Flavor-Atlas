@@ -9,6 +9,8 @@ import type { DishCheck } from './store.js';
 const P = '00000000-0000-4000-8000-00000000000a';
 const NOW = '2026-12-17T12:00:00.000Z';
 const opt = (fill: string): Step[] => [{ op: 'bowl', fill }, { op: 'scatter', n: 3, motif: 'green' }];
+const ONE = (steps: Step[]) => ({ options: [{ idea: 'x', steps }] });
+const A = ONE(opt('#aa3322')), B = ONE(opt('#2233aa')), C = ONE([{ op: 'plate' }, { op: 'mound', cx: 12, cy: 12, rx: 7, ry: 4, color: '#ddaa33' }]);
 const THREE = { options: [{ idea: 'a', steps: opt('#aa3322') }, { idea: 'b', steps: opt('#2233aa') }, { idea: 'c', steps: [{ op: 'plate' }, { op: 'mound', cx: 12, cy: 12, rx: 7, ry: 4, color: '#ddaa33' }] }] };
 
 function fake(answers: unknown[]): Model & { reqs: AiRequest[] } {
@@ -31,28 +33,30 @@ const store = () => memStore({
 const texts = (r: AiRequest) => r.content.flatMap(c => (c.type === 'text' ? [c.text] : [])).join('\n') + r.system;
 
 describe('spriteDraft', () => {
-  it('returns three checked options and holds them', async () => {
-    const s = store(), m = fake([THREE]);
+  it('returns three checked options from three single-sprite calls and holds them', async () => {
+    const s = store(), m = fake([A, B, C]);
     const r = await spriteDraft(s, m, P, { dish: 'japchae' }, NOW);
     expect(r.status).toBe(200);
     const body = r.body as { draftId: string; options: Step[][] };
     expect(body.options).toHaveLength(3);
-    expect(m.reqs).toHaveLength(2); // drawing, then one fix pass
+    expect(m.reqs).toHaveLength(3); // three independent calls, no fix pass
+    expect(s.aiRows.filter(a => a.kind === 'sprite')).toHaveLength(1); // one set of the player's allowance
     expect(texts(m.reqs[0])).toContain('Japchae');
     expect(m.reqs[0].content.some(c => c.type === 'image')).toBe(true);
     expect((await s.draftFor(P, 'japchae', NOW))?.id).toBe(body.draftId);
   });
   it('drops an option that copies a stored sprite', async () => {
-    const copy = { options: [...THREE.options.slice(0, 2), { idea: 'copy', steps: EXAMPLES.pajeon }] };
-    const r = await spriteDraft(store(), fake([copy]), P, { dish: 'japchae' }, NOW);
+    const m = fake([A, B, ONE(EXAMPLES.pajeon), ONE(EXAMPLES.pajeon)]);
+    const r = await spriteDraft(store(), m, P, { dish: 'japchae' }, NOW);
     expect((r.body as { options: Step[][] }).options).toHaveLength(2);
+    expect(m.reqs).toHaveLength(3); // two good options: no retry
   });
   it('gives the held draft back without a model call', async () => {
-    const s = store(), m = fake([THREE]);
+    const s = store(), m = fake([A, B, C]);
     const a = await spriteDraft(s, m, P, { dish: 'japchae' }, NOW);
     const b = await spriteDraft(s, m, P, { dish: 'japchae' }, '2026-12-18T11:00:00.000Z');
     expect(b.body).toEqual(a.body);
-    expect(m.reqs).toHaveLength(2);
+    expect(m.reqs).toHaveLength(3);
   });
   it('refuses a dish that already has a sprite', async () => {
     expect((await spriteDraft(store(), fake([THREE]), P, { dish: 'pajeon' }, NOW)).status).toBe(409);
@@ -105,14 +109,15 @@ describe('POST /api/sprites/draft', () => {
     expect((await postSpriteDraft(s, m, P, { checkId: joinId }, NOW, false)).status).toBe(404);
     expect((await postSpriteDraft(s, m, P, { checkId: id }, '2026-12-17T13:30:00.000Z', false)).status).toBe(404);
   });
-  it('skips the fix pass and the retry when the first call ran long (functions stop at 300 s)', async () => {
+  it('skips the retry when the calls ran long (functions stop at 300 s)', async () => {
     let t = 0;
-    const m = fake([{ options: [{ idea: 'a', steps: opt('#aa3322') }] }]);
+    const m = fake([A, { options: [] }, { options: [] }, B]);
     const slow: Model = { async call(r) { t += 160_000; return m.call(r); } };
     const s = store();
     const r = await spriteDraft(s, slow, P, { dish: 'japchae' }, NOW, false, () => t);
     expect(r.status).toBe(200);
-    expect(m.reqs).toHaveLength(1);
+    expect((r.body as { options: Step[][] }).options).toHaveLength(1);
+    expect(m.reqs).toHaveLength(3);
   });
 });
 

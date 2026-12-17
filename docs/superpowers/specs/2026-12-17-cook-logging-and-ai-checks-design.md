@@ -182,12 +182,16 @@ of a pending dish):
 
 1. Server builds the prompt: a style guide (Jonny's art rules from CLAUDE.md: light from the upper left,
    outlines from the darkest tone, no lone pixels), the step vocabulary, 8 existing sprites as step
-   lists with their rendered pictures (style references), and the renders of the 6 nearest dishes (same
-   cuisine or category) marked "don't copy these", plus the dish's catalog entry or the AI-checked
+   lists with their rendered pictures (style references), a house-style sheet of every drawn sprite
+   ("must look like it belongs in this set"), and the renders of the 6 nearest dishes (same cuisine or
+   category) marked "match their style, don't copy", plus the dish's catalog entry or the AI-checked
    draft (name, native name, category, ingredients). Player-typed text is never included.
-2. One call returns three step lists that differ from each other.
-3. Server draws all three, rejects any that are near-copies of an existing sprite (pixel comparison),
-   and sends the three renders back to the model once to fix visible problems.
+2. Three independent calls with that same prompt run in parallel, each asked for the one best sprite;
+   sampling makes them differ (Jonny's idea, 2026-12-17: asking one call for three different options
+   pushed the second and third toward odd vessels). The first call counts as the player's sprite set.
+3. Server draws all three and drops any that fail the step checks, have no vessel first, or are
+   near-copies of an existing sprite (pixel comparison). Fewer than two left: one more call.
+   (The earlier fix pass, where the model reviewed its own renders, was dropped with this change.)
 4. The three are stored as a draft; the player picks one; it is saved to `dishes.sprite`
    (`{ v: 1, steps, model, chosen_by, created_at }`) and every player sees it.
 
@@ -222,7 +226,7 @@ of a pending dish):
   - global caps: `AI_DAILY_USD` (default $2, Jonny 2026-12-17) and `AI_MONTHLY_USD` (default $10), from env;
   - per-player AI allowance per day, counted **when a call starts**, whether or not the player
     finishes (Jonny, 2026-12-17: abandoning must not be a way around the limits): 3 dish checks and
-    5 sprite sets (Jonny, 2026-12-17). Resuming a held result is free. So one player can cost at most about $0.90 a day,
+    5 sprite sets (Jonny, 2026-12-17). Resuming a held result is free. So one player can cost at most about $0.60 a day,
     and the global $2 a day cap bounds everyone together;
   - `AI_ENABLED` env switch to turn everything off at once.
   - Days: a player's allowance is a rolling 24 hours; the global daily cap resets at midnight UTC
@@ -259,13 +263,15 @@ Measured sprite calls (Opus 5.5, medium effort):
 Round 2 added the house-style sheet (every drawn sprite, about 1k more input tokens): japchae $0.12,
 tacos $0.17, kimchi jjigae $0.09, pad thai $0.09 (after one malformed answer, now retried once).
 Round 3 added the `noodles` and `fold` shapes: five dishes $0.53 ($0.09 to $0.13 a set).
+Round 4 switched to three parallel single-sprite calls, no fix pass: five dishes $0.35, $0.06 to $0.10 a set,
+4 to 12 s instead of 30 to 60 s.
 
 | Item | Model | Tokens per call (in / out incl. thinking) | Cost |
 |---|---|---|---|
 | Alias lists, all 2,780 dishes, one time | Sonnet 5.5, batch, 50 dishes per request | 56 requests x 3k / 4k | about $1.50 (about $3 on Opus 5.5) |
 | Aliases for one approved dish | Sonnet 5.5 | 1k / 0.5k | under $0.01 |
 | New-dish check | Sonnet 5.5 (Opus 5.5) | 5k / 1.5k | about $0.03 (about $0.05) |
-| Sprite set: 3 options plus one fix pass | Opus 5.5 | measured 10k / 4k over two calls | about $0.12 (up to $0.17) |
+| Sprite set: 3 parallel single-sprite calls | Opus 5.5 | measured 3 x 5k / 0.3k to 1.1k | about $0.07 (up to $0.10) |
 | Searching, logging and deleting cooks | none | 0 | $0 |
 
 Monthly, by scenario:
@@ -273,13 +279,13 @@ Monthly, by scenario:
 | Scenario | AI | Vercel and Supabase |
 |---|---|---|
 | Jonny alone: ~3 cooks a week, ~5 dishes a month new to the map | under $1 | free tiers |
-| 20 active players: ~100 first cooks of catalog dishes and ~30 proposals a month | about $15 to $20 (sprites for 100 first cooks and 30 proposals, plus the checks), so the $10 default cap would pause sprites partway through the month | free tiers |
-| Worst case, every catalog dish sprited once | about $310 in total, spread over time and capped monthly | free tiers |
+| 20 active players: ~100 first cooks of catalog dishes and ~30 proposals a month | about $10 to $12 (sprites for 100 first cooks and 30 proposals, plus the checks), so the $10 default cap would pause sprites partway through the month | free tiers |
+| Worst case, every catalog dish sprited once | about $200 in total, spread over time and capped monthly | free tiers |
 
 Vercel: a cook is one short function call; AI calls wait on the network (Fluid Compute bills active CPU,
 not waiting). Supabase: a few small rows per cook. Both stay inside the free plans at these numbers.
 
-Alternative not chosen: drawing all 2,780 sprites up front in a batch job (about $155 on Opus 5.5 at batch prices)
+Alternative not chosen: drawing all 2,780 sprites up front in a batch job (about $100 on Opus 5.5 at batch prices)
 would remove the per-player choice and spend on dishes nobody cooks.
 
 ## Approaches considered

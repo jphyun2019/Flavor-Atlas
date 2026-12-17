@@ -50,4 +50,8 @@ describe('drawing steps', () => {
     expect(similarity(g, g)).toBe(1);
     expect(similarity(g, drawSteps(AS_STEPS.miyeokguk, 1))).toBeLessThan(0.9);
   });
+  it('takes the main colour when a one-colour field gets a fill object', () => {
+    const st = validSteps([{ op: 'pot', fill: { kind: 'swirl', a: '#e2552e', b: '#c4361f', t: .8 } }, { op: 'fold', cx: 9, cy: 12, rx: 5, ry: 4, shell: '#e8c97a', fill: { kind: 'pattern', a: '#d9632a', b: '#b8441c', ax: 1, by: 2, mod: 4 } }]);
+    expect(st).toEqual([{ op: 'pot', fill: '#c4361f' }, { op: 'fold', cx: 9, cy: 12, rx: 5, ry: 4, shell: '#e8c97a', fill: '#b8441c' }]);
+  });
 });

@@ -6,11 +6,11 @@ import { EXAMPLES } from '../../src/sprite/examples.js';
 import { DA } from '../../src/sprite/hand.js';
 import { drawSteps, similarity, validSteps } from '../../src/sprite/steps.js';
 import type { Step } from '../../src/sprite/types.js';
-import { runAi, type AiContent, type AiKind, type AiRequest, type Model } from './ai.js';
+import { allowance, runAi, type AiContent, type AiKind, type AiRequest, type Model } from './ai.js';
 import { draftOf, type DishDraft } from './dishDraft.js';
 import type { Result } from './handlers.js';
 import { encodePng } from './png.js';
-import { FIX_SYSTEM, SPRITE_SYSTEM } from './spritePrompt.js';
+import { SPRITE_SYSTEM } from './spritePrompt.js';
 import type { CatalogDish, DishCheck, Store } from './store.js';
 import { normName } from './validate.js';
 
@@ -109,42 +109,36 @@ export async function spriteDraft(s: Store, m: Model, player: string, target: Sp
       { type: 'image', png: encodePng(near.map(x => x.g), 4, 8, '#f3ead6') },
     );
   }
-  content.push({ type: 'text', text: `${describe(subject)}\n\nDraw three different options for this dish (for example a different vessel, angle or garnish), each one clearly this dish.` });
-  const req: AiRequest = { model: SPRITE_MODEL, system: SPRITE_SYSTEM, content, schema: null, maxTokens: 16000 };
+  content.push({ type: 'text', text: `${describe(subject)}\n\nDraw the one sprite that shows this dish best. Answer with exactly one option.` });
+  const req: AiRequest = { model: SPRITE_MODEL, system: SPRITE_SYSTEM, content, schema: null, maxTokens: 8000 };
 
   const fresh = (opts: Step[][]) => opts.filter(o => {
     const g = drawSteps(o, seed);
     return !drawn.some(x => similarity(g, x.g) >= NEAR_COPY);
   });
 
-  let first = await runAi(s, m, { player, kind, dish: dishId, admin, now, req, parse: options });
-  // sprite answers are plain JSON (no schema), so a malformed answer gets one more try
-  if (first.ok === false && first.reason === 'failed' && inTime()) first = await runAi(s, m, { player, kind: 'fix', dish: dishId, admin, now, req, parse: options });
-  if (first.ok === false) return first.reason === 'player_limit' ? { status: 429, body: { error: 'player_limit' } } : { status: 503, body: { error: 'ai_unavailable', reason: first.reason } };
-  let picks = fresh(first.value);
-
-  if (picks.length && inTime()) {
-    // one fix pass: the model sees its own renders
-    const fix = await runAi(s, m, {
-      player, kind: 'fix', dish: dishId, admin, now, parse: options,
-      req: {
-        ...req, system: FIX_SYSTEM, content: [
-          ...content,
-          { type: 'text', text: `Your options rendered (left to right):\n${picks.map((o, i) => `option ${i + 1}: ${JSON.stringify(o)}`).join('\n')}` },
-          { type: 'image', png: encodePng(picks.map(o => drawSteps(o, seed)), 8, 16, '#f3ead6') },
-        ],
-      },
-    });
-    if (fix.ok) {
-      const fixed = fresh(fix.value);
-      if (fixed.length >= picks.length) picks = fixed;
-    }
-  }
+  // Three independent calls with the same prompt, in parallel: each aims for the best sprite, and
+  // sampling alone makes them differ (asking one call for three different options pushed the
+  // second and third toward odd vessels). The first call counts as the player's sprite set; the
+  // other two are logged as 'fix' so they do not use more of the player's allowance.
+  const ok = await allowance(s, player, kind, now, admin);
+  if (ok !== 'ok') return ok === 'player_limit' ? { status: 429, body: { error: 'player_limit' } } : { status: 503, body: { error: 'ai_unavailable', reason: ok } };
+  const call = (k: AiKind) => runAi(s, m, { player, kind: k, dish: dishId, admin, now, req, parse: options });
+  const runs = await Promise.all([call(kind), call('fix'), call('fix')]);
+  const first = runs[0];
+  if (first.ok === false && first.reason === 'player_limit') return { status: 429, body: { error: 'player_limit' } };
+  let picks = fresh(runs.flatMap(r => (r.ok ? r.value.slice(0, 1) : [])));
+  // a malformed answer or a near copy gets one more try
   if (picks.length < 2 && inTime()) {
-    const again = await runAi(s, m, { player, kind: 'fix', dish: dishId, admin, now, req, parse: options });
-    if (again.ok) picks = [...picks, ...fresh(again.value)].slice(0, 3);
+    const again = await call('fix');
+    if (again.ok) picks = [...picks, ...fresh(again.value.slice(0, 1))];
   }
-  if (!picks.length) return { status: 503, body: { error: 'ai_unavailable', reason: 'failed' } };
+  if (!picks.length) {
+    const r = runs.find(x => x.ok === false);
+    return { status: 503, body: { error: 'ai_unavailable', reason: r && r.ok === false ? r.reason : 'failed' } };
+  }
+  picks = picks.slice(0, 3);
+
 
   const id = crypto.randomUUID();
   await s.putDraft({ id, player, key, options: picks, status: 'held', createdAt: now, expiresAt: new Date(Date.parse(now) + HOLD_MS).toISOString() });
