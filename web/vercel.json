@@ -31,8 +31,14 @@
     "api/dishes/*.ts": {
       "maxDuration": 300
     },
-    "api/admin/**/*.ts": {
+    "api/admin.ts": {
       "maxDuration": 300
     }
-  }
+  },
+  "rewrites": [
+    {
+      "source": "/api/admin/:path*",
+      "destination": "/api/admin?route=:path*"
+    }
+  ]
 }
