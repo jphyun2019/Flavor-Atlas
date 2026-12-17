@@ -285,8 +285,11 @@ export function supabaseStore(db: SupabaseClient = serviceClient()): Store {
     async addNotice(player, kind, id, into, now) {
       checkWrite(await db.from('notices').insert({ player, kind, dish: id, into, created_at: now }));
     },
-    async takeNotices(player, now) {
-      const rows = check(await db.from('notices').update({ seen_at: now }).eq('player', player).is('seen_at', null).select('*'));
+    async markNoticesSeen(player, ids, now) {
+      if (ids.length) checkWrite(await db.from('notices').update({ seen_at: now }).eq('player', player).in('id', ids).is('seen_at', null));
+    },
+    async notices(player) {
+      const rows = check(await db.from('notices').select('*').eq('player', player).is('seen_at', null).order('created_at').limit(50));
       return rows.map((r): Notice => ({
         id: r.id as string, kind: r.kind as Notice['kind'], dish: r.dish as string, into: (r.into as string) ?? null, createdAt: r.created_at as string,
       })).sort((a, b) => a.createdAt.localeCompare(b.createdAt));
