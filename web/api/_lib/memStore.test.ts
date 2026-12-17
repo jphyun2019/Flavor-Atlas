@@ -48,11 +48,14 @@ describe('memStore additions', () => {
     expect(await s.aiCount(P, 'sprite', '2026-12-16T12:00:00.000Z', '2026-12-16T12:00:00.000Z')).toBe(1);
     expect(await s.aiSpend('2026-12-17T00:00:00.000Z')).toBe(500);
   });
-  it('hands notices out once', async () => {
+  it('keeps notices until the player marks them seen', async () => {
     const s = memStore();
     await s.addNotice(P, 'approved', 'japchae', null, NOW);
-    expect((await s.takeNotices(P, NOW)).map(n => n.kind)).toEqual(['approved']);
-    expect(await s.takeNotices(P, NOW)).toEqual([]);
+    const [n] = await s.notices(P);
+    expect(n.kind).toBe('approved');
+    expect(await s.notices(P)).toHaveLength(1);
+    await s.markNoticesSeen(P, [n.id], NOW);
+    expect(await s.notices(P)).toEqual([]);
   });
   it('checks expire after an hour', async () => {
     const s = memStore();

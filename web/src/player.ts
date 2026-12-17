@@ -131,6 +131,12 @@ export async function saveProfile(patch: ProfilePatch): Promise<PlayerProfile> {
   return r.profile;
 }
 
+/** Tell the server the player has seen these queue notices, so they stop coming back. */
+export async function markNoticesSeen(ids: string[]): Promise<void> {
+  if (!ids.length) return;
+  await api('/api/profile', { method: 'PATCH', body: JSON.stringify({ seenNotices: ids.slice(0, 50) }) }).catch(() => {});
+}
+
 export async function setAvatar(dishId: string): Promise<void> {
   await saveProfile({ avatarDish: dishId });
 }

@@ -40,5 +40,5 @@ export type Step =
   | { op: 'pixels'; points: [number, number, Hex][]; clip?: boolean };
 
 export type SpriteData =
-  | { v: 1; steps: Step[]; model: string; chosenBy: string; createdAt: string }
+  | { v: 1; steps: Step[]; model: string; chosenBy: string; createdAt: string; /** Scatter seed; absent means seedOf(dish id). */ seed?: number }
   | { v: 0; handmade: true };

@@ -5,7 +5,7 @@ import { st } from './state';
 import { DSPR as DSPR_, ISPR as ISPR_ } from './sprites';
 import { dishes, hubs as hubs_ } from './world';
 import { boxOf, fly, viewFor } from './view';
-import { currentState, isAdmin, player } from './player';
+import { currentState, isAdmin, markNoticesSeen, player } from './player';
 import { initCook, openCook, rewardNote, showNote, takeReward } from './cook';
 import { initQueue, openQueue } from './queue';
 import { spriteCanvas } from './spriteCanvas';
@@ -264,4 +264,5 @@ function afterSave(): void {
     const mine = player().dishes.find(d => d.id === r.id);
     showNote(title, [...lines, ...news], mine ? spriteCanvas(mine.id, mine.sprite) : undefined);
   } else if (news.length) showNote('From the dish queue', news);
+  void markNoticesSeen(player().notices.map(n => n.id));
 }

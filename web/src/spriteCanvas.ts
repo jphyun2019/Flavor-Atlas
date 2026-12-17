@@ -31,7 +31,7 @@ export const stepsCanvas = (steps: Step[], id: string): HTMLCanvasElement => gri
 
 /** The dish's sprite: AI steps, its hand sprite, or a plain plate. */
 export function spriteCanvas(id: string, s: SpriteData | null): HTMLCanvasElement {
-  if (s?.v === 1) return stepsCanvas(s.steps, id);
+  if (s?.v === 1) return gridCanvas(drawSteps(s.steps, s.seed ?? seedOf(id)));
   const f = (DA as Record<string, Fn>)[id];
   if (!f) return plateCanvas();
   const g = G();

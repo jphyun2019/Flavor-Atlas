@@ -5,6 +5,7 @@ describe('cook screen errors', () => {
   it('tells the pending limit apart from the daily check limit', () => {
     expect(checkFailure(429, { error: 'pending_limit' })).toMatch(/five dishes waiting/);
     expect(checkFailure(429, { error: 'player_limit' })).toMatch(/three checks/);
+    expect(checkFailure(429, { error: 'sprite_limit' })).toMatch(/five sprite sets/);
     expect(checkFailure(503, { error: 'proposals_closed' })).toMatch(/closed/);
     expect(checkFailure(0, {})).toMatch(/reach the kitchen/);
   });

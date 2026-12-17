@@ -31,7 +31,7 @@ type Fn = (g: Grid, R: () => number) => void;
 /** The grid a stored sprite draws, or null when the dish has none. */
 export function gridOf(d: Pick<CatalogDish, 'id' | 'sprite'>): Grid | null {
   if (!d.sprite) return null;
-  if (d.sprite.v === 1) return drawSteps(d.sprite.steps, seedOf(d.id));
+  if (d.sprite.v === 1) return drawSteps(d.sprite.steps, d.sprite.seed ?? seedOf(d.id));
   const f = (DA as Record<string, Fn>)[d.id];
   if (!f) return null;
   const g = G();
