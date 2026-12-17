@@ -59,9 +59,10 @@ We copy the alias lists and the matching, and show suggestions to tap instead of
    Note is optional, up to 500 characters.
 4. **Save** calls the existing `POST /api/cooks`. A reward pop-up shows what changed (XP, level up,
    stars, staple, ingredient levels) from the before and after progress the endpoint returns.
-5. **First cook of a dish with no sprite**: the pop-up says the dish needs a sprite, generation
-   starts, and three options appear to choose from (see Sprites). The chosen one is the dish's sprite
-   for every player.
+5. **First cook of a dish with no sprite** (Jonny, 2026-12-17): the cook is saved only once a sprite is
+   picked. Save opens the picker with three options; picking one saves the sprite for every player and
+   then the cook. Closing the picker, going back or closing the tab saves nothing; the three pictures
+   are kept for that player for 24 hours, so trying again shows the same three at no new cost.
 6. **Nothing matches**: a "It's not on the list" row at the bottom of the suggestions opens the
    new-dish form (see New dishes).
 7. Each dish card gets a history of the player's cooks of it, with delete (existing
@@ -191,15 +192,15 @@ of a pending dish):
 - One draft per dish at a time (a lock with a timeout, so two first cooks at once cost one call).
 - The first pick is final; players never redraw. Only Jonny can redraw, from the admin panel. Sprites
   of listed dishes publish without review (their prompt contains no player text).
-- Listed dish, picker closed without choosing: the cook is already saved (the dish exists), so it shows
-  the plain plate for now. The three pictures are kept for that player for 24 hours and offered again
-  when they open the dish; after that they are discarded and the next player to cook it starts a new set.
+- Listed dish, two players at once: the first one's generation holds a lock. The second player is told
+  another chef is drawing this dish; their cook saves straight away and shows the sprite once the first
+  player picks (or the second gets their own set if the first gives up and the lock times out).
+- If the AI budget is used up, the cook saves with the plain plate ("sprite coming soon") rather than
+  blocking the player from logging; the next cook of that dish offers the picker again.
 - Kept pictures live in the `sprite_drafts` table with an `expires_at`, not in Vercel's runtime cache:
   that cache is per region and can drop entries early, and a miss would mean paying twice.
 - Calls finish inside one request: Vercel's default function timeout is 300 seconds on every plan,
   and a sprite set should take well under that. Set `maxDuration` on the AI endpoints explicitly.
-- If the AI budget is used up, the dish keeps the plain plate and says "sprite coming soon"; Jonny can
-  run a backfill later.
 
 ## Security and cost caps
 
