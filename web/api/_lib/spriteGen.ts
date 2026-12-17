@@ -11,7 +11,6 @@ import { draftOf, type DishDraft } from './dishDraft.js';
 import type { Result } from './handlers.js';
 import { encodePng } from './png.js';
 import { FIX_SYSTEM, SPRITE_SYSTEM } from './spritePrompt.js';
-import { SPRITE_SCHEMA } from './spriteSchema.js';
 import type { CatalogDish, DishCheck, Store } from './store.js';
 import { normName } from './validate.js';
 
@@ -101,7 +100,7 @@ export async function spriteDraft(s: Store, m: Model, player: string, target: Sp
     );
   }
   content.push({ type: 'text', text: `${describe(subject)}\n\nDraw three different options for this dish (for example a different vessel, angle or garnish), each one clearly this dish.` });
-  const req: AiRequest = { model: SPRITE_MODEL, system: SPRITE_SYSTEM, content, schema: SPRITE_SCHEMA, maxTokens: 16000 };
+  const req: AiRequest = { model: SPRITE_MODEL, system: SPRITE_SYSTEM, content, schema: null, maxTokens: 16000 };
 
   const fresh = (opts: Step[][]) => opts.filter(o => {
     const g = drawSteps(o, seed);

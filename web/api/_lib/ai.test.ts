@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { allowance, costMicros, runAi, type AiRequest, type Model } from './ai.js';
+import { allowance, costMicros, jsonPart, runAi, type AiRequest, type Model } from './ai.js';
 import { memStore } from './memStore.js';
 
 const P = '00000000-0000-4000-8000-00000000000a';
@@ -17,6 +17,10 @@ describe('AI caps', () => {
   beforeEach(() => { delete process.env.AI_ENABLED; delete process.env.AI_DAILY_USD; delete process.env.AI_MONTHLY_USD; });
   afterEach(() => { process.env = { ...env }; });
 
+  it('takes the JSON object out of a plain-text answer', () => {
+    expect(JSON.parse(jsonPart('```json\n{"options": []}\n```'))).toEqual({ options: [] });
+    expect(JSON.parse(jsonPart('{"a": {"b": 1}}'))).toEqual({ a: { b: 1 } });
+  });
   it('prices tokens', () => {
     expect(costMicros('claude-opus-5-5', 1e6, 1e6, 0)).toBe(24_000_000);
     expect(costMicros('claude-sonnet-5-5', 1e6, 0, 1e6)).toBe(2_100_000);
