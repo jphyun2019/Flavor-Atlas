@@ -1,10 +1,44 @@
-// Stored sprite data. The step vocabulary is defined and validated in steps.ts; these are the shapes
-// the database and the server pass around. Spec: docs/superpowers/specs/2026-12-17-cook-logging-and-ai-checks-design.md
+// Sprites as data: an AI (or a person) describes a dish sprite as a list of drawing steps, which
+// steps.ts checks and draws with the engine. Steps are never code.
+import type { MotifName } from './engine.js';
 
-/** One drawing step: plain data, never code. See steps.ts for the vocabulary. */
-export interface Step { op: string; [k: string]: unknown }
+export type Hex = string;
 
-/** A dish's sprite: AI-drawn steps chosen by a player, or a marker for a hand-made sprite in sprites.ts. */
+/** How an ellipse or rectangle is coloured, cell by cell. */
+export type Fill =
+  | Hex
+  /** Lit left side (x < x0), shaded right side (x > x1). */
+  | { kind: 'lr'; left: Hex; mid: Hex; right: Hex; x0: number; x1: number }
+  /** Top colour above row y, bottom colour from row y down. */
+  | { kind: 'tb'; top: Hex; bottom: Hex; y: number }
+  /** Repeating flecks: a where (x*ax + y*by) % mod == 0, else b. */
+  | { kind: 'pattern'; a: Hex; b: Hex; ax: number; by: number; mod: number }
+  /** Soft marbling (curry, sauce): a where swirl(x, y) > t, else b. */
+  | { kind: 'swirl'; a: Hex; b: Hex; t: number };
+
+/** Rows and columns a shape may cover (inclusive). */
+export interface Bounds { x0?: number; x1?: number; y0?: number; y1?: number }
+
+export type MotifRef = MotifName | { dot: Hex } | { patch: (Hex | null)[][] };
+
+export type Step =
+  | { op: 'bowl'; fill: Hex; body?: Hex; rim?: Hex; band?: Hex }
+  | { op: 'pot'; fill: Hex; body?: Hex; specks?: boolean }
+  | { op: 'plate'; body?: Hex }
+  | { op: 'curryPlate'; fill: Hex; hi: Hex }
+  | { op: 'tray'; fill: Hex }
+  /** Sets the area later scatter, strands and clipped pixels use (templates set it too). */
+  | { op: 'area'; cx: number; cy: number; rx: number; ry: number }
+  | { op: 'ellipse'; cx: number; cy: number; rx: number; ry: number; fill: Fill; bounds?: Bounds }
+  | { op: 'rect'; x: number; y: number; w: number; h: number; fill: Fill }
+  | { op: 'mound'; cx: number; cy: number; rx: number; ry: number; color: Hex; texture?: 'swirl' | 'grain' }
+  | { op: 'strands'; n: number; colors: Hex[]; y0: number; y1: number; thick?: boolean }
+  | { op: 'scatter'; n: number; motif: MotifRef; w?: number; h?: number }
+  | { op: 'motif'; motif: MotifRef; x: number; y: number }
+  | { op: 'pixel'; x: number; y: number; color: Hex }
+  /** Single pixels; with clip, only those inside the current area. */
+  | { op: 'pixels'; points: [number, number, Hex][]; clip?: boolean };
+
 export type SpriteData =
   | { v: 1; steps: Step[]; model: string; chosenBy: string; createdAt: string }
   | { v: 0; handmade: true };
