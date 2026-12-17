@@ -1,7 +1,7 @@
 // The rules module: derives every score from the cook log. Pure: no DOM, no clock, no UI imports,
 // so the same code can run on a server later. Spec: docs/superpowers/specs/2026-12-15-rules-module-design.md
 import {
-  BACKDATE_DAYS, COOK_XP, DAILY_CAP, DUPLICATE_HOURS, ingredientLevel, ingredientLevelXp, NEW_CUISINE_XP, REGION_POINTS, REGION_STAR_XP,
+  BACKDATE_DAYS, COOK_XP, DAILY_CAP, ingredientLevel, ingredientLevelXp, NEW_CUISINE_XP, REGION_POINTS, REGION_STAR_XP,
   REPEAT_XP, STAPLE_BONUS_XP, STAPLE_COOKS, STAR_POINTS, STAR_STAPLES,
   LEVEL_COST, levelFor, type Level,
 } from './tables.js';
@@ -49,6 +49,32 @@ export interface GameState {
   ingredients: Record<string, IngredientState>;
   /** In replay order; `cook` is the index into the replay order of the log. */
   events: GameEvent[];
+  /**
+   * Keys of every award this log earns, each paid once per player ever: `cook:<dish>:<n>`,
+   * `staple:<dish>`, `cuisine:<cuisine>`, `star:<cuisine>:<k>`, `inglevel:<ingredient>:<k>`.
+   * The server keeps keys already paid when a later log no longer earns them (see keptXp).
+   */
+  awards: string[];
+}
+
+/** XP an award key is worth at today's table values; 0 for an unknown key. */
+export function awardXp(key: string): number {
+  const [kind, a, b] = key.split(':');
+  const n = Number(b);
+  switch (kind) {
+    case 'cook': return Number.isInteger(n) && n >= 1 ? (n <= STAPLE_COOKS ? COOK_XP[n - 1] : REPEAT_XP) : 0;
+    case 'staple': return a ? STAPLE_BONUS_XP : 0;
+    case 'cuisine': return a ? NEW_CUISINE_XP : 0;
+    case 'star': return Number.isInteger(n) && n >= 1 && n <= 5 ? REGION_STAR_XP * n : 0;
+    case 'inglevel': return Number.isInteger(n) && n >= 1 ? ingredientLevelXp(n) : 0;
+    default: return 0;
+  }
+}
+
+/** Earned XP is never taken back: the union of keys already paid and keys the log earns now. */
+export function keptXp(stored: string[], derived: string[]): { awards: string[]; xp: number } {
+  const awards = [...new Set([...stored, ...derived])].sort();
+  return { awards, xp: awards.reduce((t, k) => t + awardXp(k), 0) };
 }
 
 const HOUR = 3600_000;
@@ -81,12 +107,12 @@ function starsFor(size: Size, points: number, staples: number): number {
 
 export function derive(dishes: Dish[], cooks: Cook[], data: RulesData): GameState {
   const dishById = new Map(dishes.map(d => [d.id, d]));
-  const state: GameState = { xp: 0, level: levelFor(0), dishes: {}, cuisines: {}, ingredients: {}, events: [] };
+  const state: GameState = { xp: 0, level: levelFor(0), dishes: {}, cuisines: {}, ingredients: {}, events: [], awards: [] };
+  const earn = (key: string) => { state.awards.push(key); state.xp += awardXp(key); };
   for (const d of dishes) state.dishes[d.id] = { cooks: 0, rewarded: 0, staple: false, first: null };
   for (const id of Object.keys(data.size)) state.cuisines[id] = { points: 0, staples: 0, dishes: 0, stars: 0 };
 
   const perDay = new Map<string, number>();
-  const lastRewarded = new Map<string, number>();
   const use = new Map<string, { cooks: number; dishes: Set<string>; cuisines: Set<string> }>();
 
   replayOrder(cooks).forEach((c, n) => {
@@ -103,17 +129,15 @@ export function derive(dishes: Dish[], cooks: Cook[], data: RulesData): GameStat
       if (t - logged > FUTURE_SLACK_MINUTES * 60_000) return;
       const day = c.at.slice(0, 10);
       if ((perDay.get(day) ?? 0) >= DAILY_CAP) return;
-      const last = lastRewarded.get(d.id);
-      if (last !== undefined && t - last < DUPLICATE_HOURS * HOUR) return;
       if (logged - t > BACKDATE_DAYS * DAY) return;
       perDay.set(day, (perDay.get(day) ?? 0) + 1);
-      lastRewarded.set(d.id, t);
     }
+    if (c.pays === false) return;
 
     ds.rewarded++;
     const nth = ds.rewarded;
-    state.xp += nth <= STAPLE_COOKS ? COOK_XP[nth - 1] : REPEAT_XP;
-    if (nth === STAPLE_COOKS) state.xp += STAPLE_BONUS_XP;
+    earn(`cook:${d.id}:${nth}`);
+    if (nth === STAPLE_COOKS) earn(`staple:${d.id}`);
     if (nth === 1) {
       ds.first = c.at;
       state.events.push({ kind: 'new_dish', dishId: d.id, cook: n });
@@ -128,14 +152,14 @@ export function derive(dishes: Dish[], cooks: Cook[], data: RulesData): GameStat
       const size = data.size[cid];
       if (!cs || !size) continue;
       if (nth === 1 && cs.dishes++ === 0) {
-        state.xp += NEW_CUISINE_XP;
+        earn(`cuisine:${cid}`);
         state.events.push({ kind: 'new_cuisine', cuisine: cid, cook: n });
       }
       if (nth <= STAPLE_COOKS) cs.points += REGION_POINTS[nth - 1];
       if (nth === STAPLE_COOKS) cs.staples++;
       const stars = starsFor(size, cs.points, cs.staples);
       for (let k = cs.stars + 1; k <= stars; k++) {
-        state.xp += REGION_STAR_XP * k;
+        earn(`star:${cid}:${k}`);
         state.events.push({ kind: 'region_star', cuisine: cid, stars: k, cook: n });
       }
       cs.stars = stars;
@@ -151,7 +175,7 @@ export function derive(dishes: Dish[], cooks: Cook[], data: RulesData): GameStat
       const lv = ingredientLevel(score);
       const before = state.ingredients[ing]?.level ?? 0;
       for (let k = before + 1; k <= lv.level; k++) {
-        state.xp += ingredientLevelXp(k);
+        earn(`inglevel:${ing}:${k}`);
         state.events.push({ kind: 'ingredient_level', ingredient: ing, level: k, cook: n });
       }
       state.ingredients[ing] = { score, ...lv };

@@ -40,8 +40,8 @@ export function ingredientLevel(score: number): IngredientLevel {
   return { level, into: left, next: INGREDIENT_LEVEL_STEP * (level + 2) };
 }
 
-export const DAILY_CAP = 3;
-export const DUPLICATE_HOURS = 12;
+/** Rewarded cooks per local calendar day (Jonny, 2026-12-17). */
+export const DAILY_CAP = 5;
 export const BACKDATE_DAYS = 7;
 
 export const RANKS = [
@@ -52,7 +52,7 @@ export const MAX_LEVEL = 40;
 
 /** LEVEL_COST[n - 1] is the XP to go from level n to n + 1. */
 /** Bump when any scoring rule or number changes: saved progress with an older version is recomputed. */
-export const RULES_VERSION = 1;
+export const RULES_VERSION = 2;
 
 export const LEVEL_COST: readonly number[] = Array.from(
   { length: MAX_LEVEL - 1 },

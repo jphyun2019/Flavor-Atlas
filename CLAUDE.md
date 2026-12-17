@@ -76,13 +76,16 @@ module (they start with `// @ts-nocheck`; new modules must be strict TypeScript)
 
 ## The rule that matters most: the LLM writes content, the game keeps score
 
-- Points (XP, stars, percentages, Coin, quest progress, proficiency) are derived from the cook log
-  by one pure rules module (`web/src/game/rules.ts`). The only stored copy is each player's
-  `progress` snapshot, written by the server right after it reruns the rules over that player's log;
-  clients can read it and never write it. No entry, prompt or edit can set points.
+- Points (XP, stars, percentages, Coin, quest progress, proficiency) come from the cook log through
+  one pure rules module (`web/src/game/rules.ts`). Stars, staples and levels of ingredients follow the
+  log; XP (and later Coin) is earned once per award key (`cook:<dish>:<n>`, `star:<cuisine>:<k>`...)
+  and kept even if a cook is later deleted (`keptXp`). The only stored copy is each player's
+  `progress` snapshot (with its paid `awards`), written by the server right after it reruns the
+  rules over that player's log; clients can read it and never write it. No entry, prompt or edit can
+  set points.
 - The model may only: search the signature lists, propose a cook-log entry, propose a new dish or
   ingredient (names, native script, ingredients, category), and propose a sprite. The rules module
-  validates every proposal (daily cap of 3 rewarded cooks, same dish within 12 hours counts once,
+  validates every proposal (daily cap of 5 rewarded cooks, cooks of pending dishes pay nothing,
   backdating at most 7 days, known cuisines and ingredients only, no duplicates).
 - Never store point values anywhere else, and never let a client write `progress`, even for
   convenience. Bump `RULES_VERSION` in `tables.ts` when any rule or number changes; outdated
