@@ -189,12 +189,12 @@ of a pending dish):
 
 - Hand-made sprites in `sprites.ts` win over a stored one. The engine is split so the step interpreter
   runs in Node without a DOM (the server renders PNGs for the model and for the near-copy check).
-- One draft per dish at a time (a lock with a timeout, so two first cooks at once cost one call).
 - The first pick is final; players never redraw. Only Jonny can redraw, from the admin panel. Sprites
   of listed dishes publish without review (their prompt contains no player text).
-- Listed dish, two players at once: the first one's generation holds a lock. The second player is told
-  another chef is drawing this dish; their cook saves straight away and shows the sprite once the first
-  player picks (or the second gets their own set if the first gives up and the lock times out).
+- Two players at once (Jonny, 2026-12-17): no lock; each gets their own three options (each uses their
+  own allowance). The first pick to reach the server wins. When the other submits, their pick does not
+  go through: they see "Another chef picked first" with the winning sprite and a button to log their
+  cook with it. (Builder's call: the cook is not saved until they press that button.)
 - If the AI budget is used up, the cook saves with the plain plate ("sprite coming soon") rather than
   blocking the player from logging; the next cook of that dish offers the picker again.
 - Kept pictures live in the `sprite_drafts` table with an `expires_at`, not in Vercel's runtime cache:
@@ -277,7 +277,7 @@ would remove the per-player choice and spend on dishes nobody cooks.
   `pending` and `rejected`; read policy
   becomes live, or pending and proposed or joined by the reader (a `dish_followers` link or a check on
   the reader's cooks).
-- `sprite_drafts`: `dish` (or, for a proposal not yet created, the normalized name and cuisine), `player`, `options jsonb` (three step lists), `status` (`held`, `picked`, `expired`), `created_at`, `expires_at` (24 hours), `locked_until`.
+- `sprite_drafts`: `dish` (or, for a proposal not yet created, the normalized name and cuisine), `player`, `options jsonb` (three step lists), `status` (`held`, `picked`, `expired`), `created_at`, `expires_at` (24 hours).
 - `ai_calls`: as above. No client access.
 - `recompute` passes each cook's dish status to `derive` (see Rules changes).
 
