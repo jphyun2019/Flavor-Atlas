@@ -91,32 +91,35 @@ after the map.
 
 ## New dishes
 
-**Form.** Name as the player knows it, cuisine (picked from the list), and an optional short
-description of what is in it (up to 200 characters).
+**Form.** Name as the player knows it and an optional short description of what is in it (up to 200
+characters). The player does not pick the cuisine; the AI decides it (Jonny, 2026-12-17).
 
 **AI check** (`POST /api/dishes/propose`, one AI call):
 
-- Server first gathers candidates without AI: every dish in the chosen cuisine and in its lineage
-  cuisines, plus the 30 best name and alias matches across the whole catalog.
+- Server first gathers candidates without AI: the 40 best name and alias matches across the whole
+  catalog, plus every dish in the cuisines those matches belong to (capped), and the list of cuisines.
 - The model gets the player's text as data (clearly fenced, never as instructions) and the candidate
   list, and answers through a strict JSON schema:
   - `same_as`: a candidate dish id, or null.
   - `close_to`: up to 3 candidate ids that are related but different.
   - `real_dish`: true or false, with a one-line reason.
-  - `draft`: name, native, roman, English, category (from the fixed list), ingredient ids (only
+  - `draft`: cuisine (one known cuisine id, or none if it fits no cuisine on the map), name, native,
+    roman, English, category (from the fixed list), ingredient ids (only
     from the known ingredient list), and any flavour ingredients we do not track, as plain text.
 - The server checks every id in the answer against the database and drops anything it does not know.
 - Candidates also include other players' pending and rejected proposals (server reads with the service
   key). A `same_as` pointing at a pending one lets the player join it (see Joining a proposal); one
-  pointing at a rejected one is refused. A "No, it's different" override is flagged
-  in the queue. Nobody can propose a name Jonny rejected for that cuisine again (Jonny, 2026-12-17).
+  pointing at a rejected one is refused. Nobody can propose a name Jonny rejected for that cuisine again (Jonny, 2026-12-17).
 
-**What the player sees.**
+**What the player sees** (Jonny, 2026-12-17: the check gates everything; no overrides).
 
-- `same_as` set: "This looks like Sundubu jjigae", with a button to log that instead, and "No, it's
-  different", which queues it anyway with the AI's note.
-- `real_dish` false: "This doesn't look like a dish", and the player can still send it to Jonny.
-- Otherwise the player confirms, then three sprite options are generated and the player picks one.
+- `same_as` a live dish: "This is Sundubu jjigae", with a button to log that instead. The proposal stops.
+- `same_as` a pending dish: they join it (see Joining a proposal).
+- `same_as` a rejected dish, `real_dish` false, or no cuisine fits: "Can't add this dish", with the
+  AI's one-line reason. The proposal stops.
+- Otherwise: the AI's draft (name, cuisine, ingredients) is shown, the player confirms, and only then
+  are the three sprite options generated from the **draft** (its cleaned name, category and
+  ingredients), never from the player's raw text, so player wording never reaches the drawing prompt.
 
 **A proposal is all or nothing (Jonny, 2026-12-17).** The dish is created (`status = 'pending'`, in
 Jonny's queue) only when every step is done: check, confirm, sprite picked. Players cannot hold a
@@ -177,8 +180,8 @@ of a pending dish):
 1. Server builds the prompt: a style guide (Jonny's art rules from CLAUDE.md: light from the upper left,
    outlines from the darkest tone, no lone pixels), the step vocabulary, 8 existing sprites as step
    lists with their rendered pictures (style references), and the renders of the 6 nearest dishes (same
-   cuisine or category) marked "don't copy these", plus the dish's name, category, ingredients and
-   description.
+   cuisine or category) marked "don't copy these", plus the dish's catalog entry or the AI-checked
+   draft (name, native name, category, ingredients). Player-typed text is never included.
 2. One call returns three step lists that differ from each other.
 3. Server draws all three, rejects any that are near-copies of an existing sprite (pixel comparison),
    and sends the three renders back to the model once to fix visible problems.
@@ -220,7 +223,7 @@ of a pending dish):
   the cheap checks keep working. If the cap is fully used, a proposal still goes to Jonny's queue
   without the AI check, marked "not checked".
 - Only signed-in, onboarded players can call AI endpoints. The existing Vercel firewall rate limit applies.
-- Prompt injection: player text goes in as quoted data; answers come back through strict JSON schemas;
+- Prompt injection: player text reaches only the dish check, as quoted data, never the sprite prompt; answers come back through strict JSON schemas;
   ids are checked against the database; drawings are data with bounds. The worst an injected prompt can
   do is waste one capped call or put junk in Jonny's queue.
 - Points: AI endpoints never write `cooks` or `progress` except through the existing recompute after
