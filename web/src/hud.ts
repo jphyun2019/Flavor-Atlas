@@ -220,6 +220,7 @@ export function buildHud(): void {
   initPantry();
   initCook(toast);
   initQueue(setBadge);
+  if (isAdmin() && new URLSearchParams(location.search).has('spike')) void import('./spike').then(m => m.openSpike());
   const showName = () => { $('#chefName').textContent = player().signedIn ? (player().profile?.chefName ?? 'Chef') : 'Sign in'; };
   showName();
   $('#avatar').setAttribute('aria-label', player().signedIn ? 'Your profile' : 'Main menu');

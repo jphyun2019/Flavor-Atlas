@@ -51,7 +51,7 @@ const QUEUE = {
   ],
 };
 
-async function page(b: any, w: number, h: number, opts: { pending?: number | null; reward?: unknown } = {}): Promise<any> {
+async function page(b: any, w: number, h: number, opts: { pending?: number | null; reward?: unknown; spike?: boolean } = {}): Promise<any> {
   const p = await b.newPage({ viewport: { width: w, height: h } });
   p.on('pageerror', (e: Error) => errs.push(e.message));
   await p.addInitScript(([uid, reward]: [string, unknown]) => {
@@ -84,9 +84,9 @@ async function page(b: any, w: number, h: number, opts: { pending?: number | nul
       '/api/dishes/check': { verdict: 'new', checkId: 'k1', reason: 'A Korean home side dish of potatoes braised with soy and garlic; not on the list yet.', close: [{ id: 'gamja_jorim', name: 'Gamja jorim', native: '감자조림', cuisines: ['korean'], sprite: null }],
         draft: { cuisine: 'korean', name: 'Gamja bokkeum', native: '감자볶음', roman: 'gamja bokkeum', english: 'Stir-fried potato strips', category: 'side', ingredients: ['sesame_oil', 'garlic'] } },
     };
-    await r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(map[path] ?? {}) });
+    await r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(map[path] ?? (path.startsWith('/api/admin/sprites/') ? OPTIONS : {})) });
   });
-  await p.goto(URL0);
+  await p.goto(URL0 + (opts.spike ? '&spike' : ''));
   await p.waitForFunction(() => (window as any).__fa && (window as any).__fa.ready(), null, { timeout: 90000 });
   await p.waitForTimeout(800);
   return p;
@@ -123,6 +123,11 @@ const shot = async (p: any, n: string) => { await p.waitForTimeout(400); await p
   p = await page(b, 1280, 800, { pending: 3 });
   await shot(p, 'admin_badge');
   await p.keyboard.press('q'); await p.waitForSelector('.qd'); await shot(p, 'queue');
+  await p.close();
+
+  p = await page(b, 1280, 800, { pending: 0, spike: true });
+  await p.waitForSelector('#spike .qd'); await p.click('#spike .qd [data-a="draw"]'); await p.waitForFunction(() => document.querySelectorAll('#spike .qd')[0]?.querySelectorAll('img').length > 1);
+  await shot(p, 'spike');
   await p.close();
 
   p = await page(b, 390, 844);
