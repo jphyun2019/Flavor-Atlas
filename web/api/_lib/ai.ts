@@ -15,8 +15,9 @@ export interface AiRequest {
   model: string;
   system: string;
   content: AiContent[];
-  /** JSON schema the answer must follow. */
-  schema: Record<string, unknown>;
+  /** JSON schema the answer must follow, or null to take plain JSON text (the sprite step vocabulary
+   *  compiles to a grammar the API refuses as too large, so sprites are checked by validSteps instead). */
+  schema: Record<string, unknown> | null;
   maxTokens: number;
   effort?: 'low' | 'medium' | 'high';
 }
@@ -120,6 +121,12 @@ export async function runAi<T>(s: Store, m: Model, o: RunOpts<T>): Promise<{ ok:
   return value === null ? { ok: false, reason: 'failed' } : { ok: true, value };
 }
 
+/** The JSON object in a plain-text answer: drops a code fence or any words around it. */
+export function jsonPart(text: string): string {
+  const a = text.indexOf('{'), b = text.lastIndexOf('}');
+  return a >= 0 && b > a ? text.slice(a, b + 1) : text;
+}
+
 /** The real model: structured JSON output, adaptive thinking, server-side fallback on refusals. */
 export function anthropicModel(apiKey = process.env.ANTHROPIC_API_KEY): Model {
   if (!apiKey) throw new Error('ANTHROPIC_API_KEY is not set');
@@ -136,7 +143,7 @@ export function anthropicModel(apiKey = process.env.ANTHROPIC_API_KEY): Model {
         betas: ['server-side-fallback-2026-07-01'],
         fallbacks: 'default',
         thinking: { type: 'adaptive' },
-        output_config: { effort: req.effort ?? 'medium', format: { type: 'json_schema', schema: req.schema } },
+        output_config: { effort: req.effort ?? 'medium', ...(req.schema ? { format: { type: 'json_schema' as const, schema: req.schema } } : {}) },
         system: [{ type: 'text', text: req.system, cache_control: { type: 'ephemeral' } }],
         messages: [{ role: 'user', content }],
       }).finalMessage();
@@ -147,7 +154,7 @@ export function anthropicModel(apiKey = process.env.ANTHROPIC_API_KEY): Model {
       if (msg.stop_reason !== 'end_turn') return { ...base, json: null };
       const text = msg.content.flatMap(b => (b.type === 'text' ? [b.text] : [])).join('');
       let json: unknown = null;
-      try { json = JSON.parse(text); } catch { json = null; }
+      try { json = JSON.parse(req.schema ? text : jsonPart(text)); } catch { json = null; }
       return { ...base, json };
     },
   };
