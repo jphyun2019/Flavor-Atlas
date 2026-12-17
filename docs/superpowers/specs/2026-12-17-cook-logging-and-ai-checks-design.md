@@ -174,10 +174,12 @@ of a pending dish):
   runs in Node without a DOM (the server renders PNGs for the model and for the near-copy check).
 - One draft per dish at a time (a lock with a timeout, so two first cooks at once cost one call).
 - At most 2 generation rounds per dish ever by players (the first set and one redraw); more only by Jonny.
-- If the player closes without picking, the draft waits for them for 24 hours; after that any player
-  who has cooked the dish can pick from it. The first pick is final; only Jonny can redraw after that.
-  Sprites of live catalog dishes publish without review (their prompt contains no player text);
-  Jonny can redraw any dish from the admin panel. (Builder's call, confirm in review.)
+- If the player closes the picker without choosing, the draft is set aside (Jonny, 2026-12-17): it is
+  kept in `sprite_drafts` with status `abandoned` for reference but never used or offered again. The
+  dish keeps the plain plate, and the next first cook of it starts a fresh generation. Abandoned rounds
+  do not count toward the 2-round limit per dish; the per-player and global caps still apply.
+- The first pick is final; only Jonny can redraw after that. Sprites of live catalog dishes publish
+  without review (their prompt contains no player text); Jonny can redraw any dish from the admin panel.
 - Calls finish inside one request: Vercel's default function timeout is 300 seconds on every plan,
   and a sprite set should take well under that. Set `maxDuration` on the AI endpoints explicitly.
 - If the AI budget is used up, the dish keeps the plain plate and says "sprite coming soon"; Jonny can
@@ -256,7 +258,7 @@ would remove the per-player choice and spend on dishes nobody cooks.
   `pending` and `rejected`; read policy
   becomes `status = 'live' or added_by = auth.uid()`.
 - `sprite_drafts`: `dish`, `player`, `options jsonb` (three step lists), `round smallint`,
-  `created_at`, `locked_until`.
+  `status` (`open`, `picked`, `abandoned`), `created_at`, `locked_until`.
 - `ai_calls`: as above. No client access.
 - `recompute` passes each cook's dish status to `derive` (see Rules changes).
 
