@@ -11,6 +11,7 @@ import {
   ApiError, checkDish, dishRow, drawSprites, logCook, player, playerDishes, submitDish,
   type BriefDish, type CookBody, type DishDraft, type SavedProgress, type SpriteSet, type Verdict,
 } from './player';
+import { checkFailure, submitFailure } from './cookErrors';
 import { asEl, imgHtml, up } from './pix';
 import { closeX } from './art';
 import { plateCanvas, spriteCanvas, stepsCanvas } from './spriteCanvas';
@@ -270,8 +271,9 @@ async function save(t: Target): Promise<void> {
     const b = (e instanceof ApiError ? e.body : {}) as { error?: string; sprite?: SpriteData };
     if (e instanceof ApiError && b.error === 'picked_first' && b.sprite) { go({ k: 'taken', t: { ...t, pick: undefined }, winner: b.sprite }); return; }
     if (e instanceof ApiError && b.error === 'needs_sprite') { await draw(t, { dish: t.dish.id }); return; }
-    const msg = e instanceof ApiError ? (e.status === 429 ? 'That is a lot of cooking today. Try again tomorrow.' : e.message) : 'Could not reach the kitchen. Try again.';
-    go({ k: 'details', t, err: msg });
+    const f = submitFailure(e instanceof ApiError ? e.status : 0, e instanceof ApiError ? e.body : {});
+    if ('verdict' in f) { go({ k: 'verdict', v: f.verdict, name: t.draft?.name ?? t.dish.name }); return; }
+    go({ k: 'details', t, err: f.message });
   }
 }
 
@@ -292,11 +294,7 @@ async function runCheck(): Promise<void> {
   try {
     go({ k: 'verdict', v: await checkDish(name, newDesc.trim() || undefined), name });
   } catch (e) {
-    const s = e instanceof ApiError ? e.status : 0;
-    const msg = s === 429 ? 'You have used your three checks today. Try again tomorrow.'
-      : s === 503 ? 'New dishes are closed for now. You can still log listed dishes.'
-      : s === 409 ? 'You have five dishes waiting for approval. Wait until they are looked at.'
-      : e instanceof ApiError ? e.message : 'Could not reach the kitchen. Try again.';
+    const msg = checkFailure(e instanceof ApiError ? e.status : 0, e instanceof ApiError ? e.body : {});
     screen = { k: 'new' };
     $('#cook').innerHTML = newHtml(msg);
   }
