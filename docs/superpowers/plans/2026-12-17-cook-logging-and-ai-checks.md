@@ -132,8 +132,8 @@ Supabase Postgres, `@anthropic-ai/sdk`, Python seed tools.
 
 ### Task 6: Checkpoint: sprite spike with real calls
 
-- [ ] **Step 1:** Ask Jonny for the API key for local use (or set it in Vercel and run on a preview). Run `node tools/sprite_spike.mjs kimchi_jjigae japchae pho_bo pad_thai tacos_al_pastor` (create this script: calls `spriteDraft` with the real model against memStore seeded from `dex.json`, writes `build/spike/<dish>.png` contact sheets with the three options next to hand sprites at 8x).
-- [ ] **Step 2:** Record real token use per call and update the spec's cost table.
+- [x] **Step 1:** Ask Jonny for the API key for local use (or set it in Vercel and run on a preview). Run `node tools/sprite_spike.mjs kimchi_jjigae japchae pho pad_thai tacos_al_pastor` (create this script: calls `spriteDraft` with the real model against memStore seeded from `dex.json`, writes `build/spike/<dish>.png` contact sheets with the three options next to hand sprites at 8x).
+- [x] **Step 2:** Record real token use per call and update the spec's cost table.
 - [ ] **Step 3:** Show Jonny the sheets and costs. Stop. Tune the prompt or vocabulary on his feedback before Task 7.
 
 ### Task 7: Logging endpoint with sprite pick

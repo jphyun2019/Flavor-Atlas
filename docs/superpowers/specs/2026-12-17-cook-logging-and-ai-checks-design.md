@@ -222,7 +222,7 @@ of a pending dish):
   - global caps: `AI_DAILY_USD` (default $2, Jonny 2026-12-17) and `AI_MONTHLY_USD` (default $10), from env;
   - per-player AI allowance per day, counted **when a call starts**, whether or not the player
     finishes (Jonny, 2026-12-17: abandoning must not be a way around the limits): 3 dish checks and
-    5 sprite sets (Jonny, 2026-12-17). Resuming a held result is free. So one player can cost at most about $1.10 a day,
+    5 sprite sets (Jonny, 2026-12-17). Resuming a held result is free. So one player can cost at most about $0.90 a day,
     and the global $2 a day cap bounds everyone together;
   - `AI_ENABLED` env switch to turn everything off at once.
   - Days: a player's allowance is a rolling 24 hours; the global daily cap resets at midnight UTC
@@ -231,7 +231,8 @@ of a pending dish):
   the cheap checks keep working. If the cap is fully used, proposing is closed for the day ("try again
   tomorrow"): a proposal cannot finish without its check and sprite. Logging listed dishes still works.
 - Only signed-in, onboarded players can call AI endpoints. The existing Vercel firewall rate limit applies.
-- Prompt injection: player text reaches only the dish check, as quoted data, never the sprite prompt; answers come back through strict JSON schemas;
+- Prompt injection: player text reaches only the dish check, as quoted data, never the sprite prompt; answers come back as JSON (strict schemas for checks; sprite steps are plain JSON because their
+  schema compiles to a grammar the API refuses as too large, and every step is checked by `validSteps`);
   ids are checked against the database; drawings are data with bounds. The worst an injected prompt can
   do is waste one capped call or put junk in Jonny's queue.
 - Points: AI endpoints never write `cooks` or `progress` except through the existing recompute after
@@ -240,29 +241,41 @@ of a pending dish):
 ## Expected costs
 
 Prices from Anthropic's current list (per million tokens): Claude Opus 5.5 $4 in / $20 out,
-Claude Sonnet 5.5 $2 / $10, Claude Haiku 5.5 $0.10 / $0.50. Batch jobs are half price. Token counts
-below are estimates; the first real calls will be measured and this table updated.
+Claude Sonnet 5.5 $2 / $10, Claude Haiku 5.5 $0.10 / $0.50. Batch jobs are half price. Sprite rows
+are measured (spike on 2026-12-17, five dishes, input includes the reference images and the cache write);
+the other rows are still estimates.
+
+Measured sprite calls (Opus 5.5, medium effort):
+
+| Dish | Draw call (in / out, cost) | Fix call (in / out, cost) | Set |
+|---|---|---|---|
+| kimchi jjigae | 4,276 / 1,532, $0.048 | 5,356 / 1,582, $0.053 | $0.10 |
+| japchae | 3,898 / 1,772, $0.045 | 5,363 / 1,986, $0.055 | $0.10 |
+| pho | 3,888 / 1,445, $0.039 | 5,067 / 1,729, $0.049 | $0.09 |
+| pad thai | 3,905 / 2,384, $0.058 | 4,886 / 2,095, $0.055 | $0.11 |
+| tacos al pastor | 3,741 / 3,198, $0.073 | 6,271 / 2,985, $0.079 | $0.15 |
+| **Total** | | | **$0.55, about $0.11 a set, 27 to 51 s** |
 
 | Item | Model | Tokens per call (in / out incl. thinking) | Cost |
 |---|---|---|---|
 | Alias lists, all 2,780 dishes, one time | Sonnet 5.5, batch, 50 dishes per request | 56 requests x 3k / 4k | about $1.50 (about $3 on Opus 5.5) |
 | Aliases for one approved dish | Sonnet 5.5 | 1k / 0.5k | under $0.01 |
 | New-dish check | Sonnet 5.5 (Opus 5.5) | 5k / 1.5k | about $0.03 (about $0.05) |
-| Sprite set: 3 options plus one fix pass | Opus 5.5 | 11k / 7k over two calls | about $0.20 |
+| Sprite set: 3 options plus one fix pass | Opus 5.5 | measured 9k / 4k over two calls | about $0.11 (up to $0.15) |
 | Searching, logging and deleting cooks | none | 0 | $0 |
 
 Monthly, by scenario:
 
 | Scenario | AI | Vercel and Supabase |
 |---|---|---|
-| Jonny alone: ~3 cooks a week, ~5 dishes a month new to the map | about $1 | free tiers |
-| 20 active players: ~100 first cooks of catalog dishes and ~30 proposals a month | about $25 to $30 (sprites for 100 first cooks and 30 proposals, plus the checks), so the $10 default cap would pause sprites partway through the month | free tiers |
-| Worst case, every catalog dish sprited once | about $560 in total, spread over time and capped monthly | free tiers |
+| Jonny alone: ~3 cooks a week, ~5 dishes a month new to the map | under $1 | free tiers |
+| 20 active players: ~100 first cooks of catalog dishes and ~30 proposals a month | about $15 to $20 (sprites for 100 first cooks and 30 proposals, plus the checks), so the $10 default cap would pause sprites partway through the month | free tiers |
+| Worst case, every catalog dish sprited once | about $310 in total, spread over time and capped monthly | free tiers |
 
 Vercel: a cook is one short function call; AI calls wait on the network (Fluid Compute bills active CPU,
 not waiting). Supabase: a few small rows per cook. Both stay inside the free plans at these numbers.
 
-Alternative not chosen: drawing all 2,780 sprites up front in a batch job (about $280 on Opus 5.5)
+Alternative not chosen: drawing all 2,780 sprites up front in a batch job (about $155 on Opus 5.5 at batch prices)
 would remove the per-player choice and spend on dishes nobody cooks.
 
 ## Approaches considered

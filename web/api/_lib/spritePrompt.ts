@@ -29,7 +29,11 @@ Style rules:
 - No lone single pixels of noise and no one-pixel spurs; texture comes from motifs and patterns.
 - Recognisable at 24 x 24: show the one or two features that make this dish this dish (its noodles, its garnish, its sauce colour, its vessel). Fewer, bigger shapes beat many small ones.
 - Use the dish's real colours. Keep everything inside the grid; leave a margin of at least one pixel for the outline.
-- At most 40 steps per option.`;
+- At most 40 steps per option.
+
+Answer with only a JSON object, no other text:
+{"options": [{"idea": "one line on how this option shows the dish", "steps": [{"op": "bowl", "fill": "#c8431e"}, {"op": "scatter", "n": 6, "motif": {"dot": "#f4e3b0"}}]}]}
+Each step is an object whose "op" is the step name above, with that step's fields beside it.`;
 
 export const FIX_SYSTEM = `${SPRITE_SYSTEM}
 
