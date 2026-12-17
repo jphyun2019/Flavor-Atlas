@@ -60,7 +60,8 @@ export interface SpriteDraft {
   expiresAt: string;
 }
 
-export type AiKind = 'check' | 'sprite' | 'alias' | 'redraw';
+/** fix: the follow-up calls of a sprite set (fix pass, retry); they count toward the $ caps only. */
+export type AiKind = 'check' | 'sprite' | 'fix' | 'alias' | 'redraw';
 
 export interface AiCallStart {
   player: string | null;
