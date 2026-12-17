@@ -63,10 +63,12 @@ export const HAND_DRAFTS: Record<string, Step[]> = {
   ],
 };
 
-/** Jonny's picks, 2026-12-17: kimchi jjigae and pho by hand, japchae and pad thai from the AI. */
+/** Jonny's picks, 2026-12-17: kimchi jjigae, pho and tacos al pastor by hand, japchae and pad thai from the AI.
+ *  Saved to the live catalog (dishes.sprite) the same day. */
 export const PICKED: Record<string, Step[]> = {
   kimchi_jjigae: HAND_DRAFTS.kimchi_jjigae,
   japchae: [{'op': 'plate'}, {'op': 'noodles', 'cx': 12, 'cy': 12.4, 'rx': 7.8, 'ry': 4, 'color': '#8a5a34', 'hi': '#c79a66'}, {'op': 'scatter', 'n': 4, 'motif': {'patch': [['#f08a2c', '#f08a2c']]}}, {'op': 'scatter', 'n': 4, 'motif': {'patch': [['#3f8f3a', '#5fb04a']]}}, {'op': 'scatter', 'n': 3, 'motif': {'patch': [['#f6d65a', '#f6d65a']]}}, {'op': 'scatter', 'n': 2, 'motif': 'mush'}, {'op': 'scatter', 'n': 2, 'motif': 'meat'}, {'op': 'scatter', 'n': 6, 'motif': {'dot': '#fbf3dc'}}],
   pho: HAND_DRAFTS.pho,
+  tacos_al_pastor: HAND_DRAFTS.tacos_al_pastor,
   pad_thai: [{'op': 'plate'}, {'op': 'noodles', 'cx': 11.5, 'cy': 12.2, 'rx': 7.6, 'ry': 4, 'color': '#d9884a', 'hi': '#f2b777'}, {'op': 'scatter', 'n': 3, 'motif': 'shrimp'}, {'op': 'scatter', 'n': 3, 'motif': {'patch': [['#f7e07a', '#f2c94c']]}}, {'op': 'scatter', 'n': 5, 'motif': {'patch': [['#c98a4e', '#e8c08a']]}}, {'op': 'scatter', 'n': 3, 'motif': {'patch': [['#f6f1dc', '#e8e2c4', '#f6f1dc']]}}, {'op': 'scatter', 'n': 4, 'motif': 'green'}, {'op': 'motif', 'motif': 'lime', 'x': 17, 'y': 12}],
 };
