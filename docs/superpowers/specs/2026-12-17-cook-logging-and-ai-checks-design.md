@@ -1,0 +1,274 @@
+# Cook logging and AI dish checks
+
+Agreed with Jonny on 2026-12-17. Builds on the accounts and saves spec
+(`2026-12-16-accounts-and-saves-design.md`): the endpoints, tables and rules module there stay as
+they are unless this document says otherwise.
+
+## Why
+
+Players need to log what they cook from inside the game, and the shared dish list has to grow
+without Jonny typing every dish in. Today only Jonny (admin) can add dishes, and only ~35 of the
+2,780 catalog dishes have sprites; every other dish shows an empty plate. This step gives players a
+fast way to find and log a dish, lets them propose a dish the list is missing, and has AI draw a
+sprite the first time any dish is cooked. Jonny still approves every new dish.
+
+## Goals
+
+- A "Cooked it" flow: find a dish by typing, pick a date and an optional note, save, see the reward.
+- Instant, forgiving search (Krillion-style aliases and typo tolerance) that costs nothing per search.
+- Proposing a missing dish: AI checks it is not an existing dish under another name, judges whether
+  it is a real dish, drafts its entry, and it waits in a queue for Jonny.
+- AI-drawn sprites in the style of the current ones, three options to choose from, drawn the first
+  time anyone cooks a dish without a sprite.
+- Hard cost caps and no way for a player or a prompt to touch points.
+
+## Non-goals (this step)
+
+- Photos (Phase 8), quests and Coin (Phase 6).
+- Sprites for ingredients (same machinery later).
+- New cuisines (a new territory needs a map rebuild; Jonny does that offline).
+- Parsing free sentences ("made kimchi jjigae tonight"): the search box replaces it.
+
+## Anti-goals
+
+- AI output that runs as code anywhere.
+- AI or players setting XP, stars, levels or proficiency. The rules module stays the only scorer.
+- Silent autocorrect that turns junk into a real (and possibly rare) dish, Krillion's known exploit.
+- An AI bill that can grow without a hard stop.
+
+## How Krillion does its autocorrect (research)
+
+From a [reverse-engineering writeup](https://hn.today/s/reverse-engineering-krillions-autocorrect)
+and a [fan site's explanation](https://krilliontoday.com/how-krillion-ai-works) (neither official):
+
+- No AI at play time. Each answer has a display name and up to about 10 aliases, built ahead of time
+  with an LLM pass plus hand review.
+- Input is normalized: spaces ignored, a leading "The" dropped, a final "s" dropped.
+- Typo tolerance by length: exact up to 4 letters, 1 edit for 5 to 7, 2 edits for longer.
+- It corrects silently, so players type the same junk into every prompt and get corrected into rare
+  answers; the creator [considered pulling it back](https://www.dexerto.com/twitch/krillion-creator-considers-scrapping-autocorrect-as-ludwig-gets-best-score-blindfolded-3431914/).
+
+We copy the alias lists and the matching, and show suggestions to tap instead of correcting silently.
+
+## The flow, as a player sees it
+
+1. **Cooked it** opens from a dock slot and from any dish card ("Cooked it again", dish prefilled).
+2. **Search box.** Each keystroke matches in the browser against names, aliases, native script and
+   romanizations. Up to 6 suggestions show with sprite, name and cuisine flag. Tapping one selects it.
+3. **Date and note.** Date defaults to now; the picker allows up to 7 days back (the existing rule).
+   Note is optional, up to 500 characters.
+4. **Save** calls the existing `POST /api/cooks`. A reward pop-up shows what changed (XP, level up,
+   stars, staple, ingredient levels) from the before and after progress the endpoint returns.
+5. **First cook of a dish with no sprite**: the pop-up says the dish needs a sprite, generation
+   starts, and three options appear to choose from (see Sprites). The chosen one is the dish's sprite
+   for every player.
+6. **Nothing matches**: a "It's not on the list" row at the bottom of the suggestions opens the
+   new-dish form (see New dishes).
+7. Each dish card gets a history of the player's cooks of it, with delete (existing
+   `DELETE /api/cooks/:id`).
+
+## Search
+
+**Aliases.** A one-time job asks AI for each catalog dish's other names: alternate spellings and
+romanizations, common English names ("spicy soft tofu stew" for sundubu jjigae), regional names, and
+common misspellings. Up to 10 per dish, stored in a new `dishes.aliases text[]` column. It runs as a
+local script (`tools/`, with the API key from the environment) that writes `data/aliases.json` in the
+repo; Jonny spot-checks it in the PR, then `tools/seed.py` loads it. No admin UI needed. New dishes get aliases when Jonny approves them.
+
+**Matching**, in a strict TypeScript module shared by the browser and the server:
+
+- Normalize both sides: lower case, strip accents and punctuation, ignore spaces, drop a leading
+  "the", drop a final "s" or "es".
+- Rank: exact match on any name or alias, then prefix match (for typing as you go), then all typed
+  words found in a name or alias ("tofu stew"), then typo matches with Krillion's length rule using
+  Damerau-Levenshtein distance.
+- Native-script input (Korean, Japanese, Chinese, Thai...) matches native names by prefix.
+- Never auto-select. An empty result shows only the "not on the list" row.
+
+**Data size.** The catalog with aliases is about 300 KB as JSON, about 80 KB compressed, loaded once
+after the map.
+
+## New dishes
+
+**Form.** Name as the player knows it, cuisine (picked from the list), and an optional short
+description of what is in it (up to 200 characters).
+
+**AI check** (`POST /api/dishes/propose`, one AI call):
+
+- Server first gathers candidates without AI: every dish in the chosen cuisine and in its lineage
+  cuisines, plus the 30 best name and alias matches across the whole catalog.
+- The model gets the player's text as data (clearly fenced, never as instructions) and the candidate
+  list, and answers through a strict JSON schema:
+  - `same_as`: a candidate dish id, or null.
+  - `close_to`: up to 3 candidate ids that are related but different.
+  - `real_dish`: true or false, with a one-line reason.
+  - `draft`: name, native, roman, English, category (from the fixed list), ingredient ids (only
+    from the known ingredient list), and any flavour ingredients we do not track, as plain text.
+- The server checks every id in the answer against the database and drops anything it does not know.
+- Candidates also include other players' pending and rejected proposals (server reads with the service
+  key). A `same_as` pointing at one of those is not shown to the player; it goes to Jonny as a note
+  ("same as a pending proposal") so his queue groups them. A "No, it's different" override is flagged
+  in the queue. A player cannot re-propose a name Jonny rejected for that cuisine.
+
+**What the player sees.**
+
+- `same_as` set: "This looks like Sundubu jjigae", with a button to log that instead, and "No, it's
+  different", which queues it anyway with the AI's note.
+- `real_dish` false: "This doesn't look like a dish", and the player can still send it to Jonny.
+- Otherwise: "Sent to Jonny for review." The dish is created with `status = 'pending'`, and its sprite
+  is generated straight away (three options, the player picks).
+
+**While pending** the dish is visible only to the player who proposed it (and to admins). They can log
+cooks against it; those cooks are saved but earn nothing (no XP, stars or levels) until approval.
+
+**Daily slots (Jonny, 2026-12-17).** A cook of a pending dish uses one of that day's rewarded slots,
+in cooking order, exactly like a cook of a listed dish; it just pays nothing while pending. So
+approving, merging or rejecting it never moves points between other cooks: on approval (or merge)
+that slot starts paying the dish's points, on rejection it stays used and pays nothing.
+
+**Jonny's queue** (admin only, a panel in the game behind an admin check in the HUD): each pending dish
+with its sprite, the player's text, the AI's verdict and reason, the close candidates, and its draft.
+Actions:
+
+| Action | Effect |
+|---|---|
+| Approve | Optionally edit names, cuisine, category, ingredients first; status becomes `live`; aliases are generated; the proposer's progress is recomputed |
+| Merge into a dish | The proposer's cooks move to the chosen existing dish; the pending dish is deleted; progress is recomputed |
+| Reject | Status becomes `rejected`; its cooks stay saved but never count |
+| Redraw sprite | One new set of three options, which Jonny picks from |
+
+Limits: at most 3 proposals per player per day and 5 pending per player at once.
+
+## Sprites
+
+**Format.** Today's sprites are drawing code in `sprites.ts` (pot, bowl, plate, tray templates; ellipses,
+rectangles, scattered topping motifs, noodle strands). The AI writes the same kind of drawing as **data**:
+a JSON list of steps from a fixed vocabulary, which a strict TypeScript interpreter draws on the 24 x 24
+grid, followed by the engine's usual outline. Nothing the model writes is executed.
+
+- Vocabulary (final list is the builder's call): the existing templates with their options, ellipse,
+  rectangle, single pixels, mound, strands, scatter of a named motif (the `K` motifs) or of a small
+  custom patch, and shade (lighter or darker of a colour) as a colour helper.
+- Bounds checked before drawing: at most 80 steps, coordinates on the grid, colours as `#rrggbb`,
+  counts small, motifs from the known list. A step list that fails is dropped.
+- Acceptance test: at least 5 of the existing hand-made sprites re-expressed as step lists draw
+  pixel-identical to today.
+
+**Generation** (`POST /api/sprites/:dish`, signed-in player who has a cook of that dish, or the proposer
+of a pending dish):
+
+1. Server builds the prompt: a style guide (Jonny's art rules from CLAUDE.md: light from the upper left,
+   outlines from the darkest tone, no lone pixels), the step vocabulary, 8 existing sprites as step
+   lists with their rendered pictures (style references), and the renders of the 6 nearest dishes (same
+   cuisine or category) marked "don't copy these", plus the dish's name, category, ingredients and
+   description.
+2. One call returns three step lists that differ from each other.
+3. Server draws all three, rejects any that are near-copies of an existing sprite (pixel comparison),
+   and sends the three renders back to the model once to fix visible problems.
+4. The three are stored as a draft; the player picks one; it is saved to `dishes.sprite`
+   (`{ v: 1, steps, model, chosen_by, created_at }`) and every player sees it.
+
+**Rules.**
+
+- Hand-made sprites in `sprites.ts` win over a stored one. The engine is split so the step interpreter
+  runs in Node without a DOM (the server renders PNGs for the model and for the near-copy check).
+- One draft per dish at a time (a lock with a timeout, so two first cooks at once cost one call).
+- At most 2 generation rounds per dish ever by players (the first set and one redraw); more only by Jonny.
+- If the player closes without picking, the draft waits for them for 24 hours; after that any player
+  who has cooked the dish can pick from it. The first pick is final; only Jonny can redraw after that.
+  Sprites of live catalog dishes publish without review (their prompt contains no player text);
+  Jonny can redraw any dish from the admin panel. (Builder's call, confirm in review.)
+- Calls finish inside one request: Vercel's default function timeout is 300 seconds on every plan,
+  and a sprite set should take well under that. Set `maxDuration` on the AI endpoints explicitly.
+- If the AI budget is used up, the dish keeps the plain plate and says "sprite coming soon"; Jonny can
+  run a backfill later.
+
+## Security and cost caps
+
+- `ANTHROPIC_API_KEY` lives only in Vercel's server env (never `VITE_`). Jonny creates it in its own
+  Anthropic Console workspace with a **monthly spend limit** set there, which is the hard stop even if
+  our code is wrong.
+- Every AI call is written to a new `ai_calls` table (player, kind, dish, model, input and output tokens,
+  cost in micro-dollars, time) before and after the call. Before each call the server checks:
+  - global caps: `AI_DAILY_USD` (default $1) and `AI_MONTHLY_USD` (default $10), from env;
+  - per-player per-day: 3 proposals, 5 sprite generations;
+  - per-dish sprite rounds (above);
+  - `AI_ENABLED` env switch to turn everything off at once.
+- When the budget runs short, new-dish checks win: sprites stop at 80% of the daily or monthly cap so
+  the cheap checks keep working. If the cap is fully used, a proposal still goes to Jonny's queue
+  without the AI check, marked "not checked".
+- Only signed-in, onboarded players can call AI endpoints. The existing Vercel firewall rate limit applies.
+- Prompt injection: player text goes in as quoted data; answers come back through strict JSON schemas;
+  ids are checked against the database; drawings are data with bounds. The worst an injected prompt can
+  do is waste one capped call or put junk in Jonny's queue.
+- Points: AI endpoints never write `cooks` or `progress` except through the existing recompute after
+  Jonny's approve or merge.
+
+## Expected costs
+
+Prices from Anthropic's current list (per million tokens): Claude Opus 5.5 $4 in / $20 out,
+Claude Sonnet 5.5 $2 / $10, Claude Haiku 5.5 $0.10 / $0.50. Batch jobs are half price. Token counts
+below are estimates; the first real calls will be measured and this table updated.
+
+| Item | Model | Tokens per call (in / out incl. thinking) | Cost |
+|---|---|---|---|
+| Alias lists, all 2,780 dishes, one time | Sonnet 5.5, batch, 50 dishes per request | 56 requests x 3k / 4k | about $1.50 (about $3 on Opus 5.5) |
+| Aliases for one approved dish | Sonnet 5.5 | 1k / 0.5k | under $0.01 |
+| New-dish check | Sonnet 5.5 (Opus 5.5) | 5k / 1.5k | about $0.03 (about $0.05) |
+| Sprite set: 3 options plus one fix pass | Opus 5.5 | 11k / 7k over two calls | about $0.20 |
+| Searching, logging and deleting cooks | none | 0 | $0 |
+
+Monthly, by scenario:
+
+| Scenario | AI | Vercel and Supabase |
+|---|---|---|
+| Jonny alone: ~3 cooks a week, ~5 dishes a month new to the map | about $1 | free tiers |
+| 20 active players: ~100 first cooks of catalog dishes and ~30 proposals a month | about $25 to $30 (sprites for 100 first cooks and 30 proposals, plus the checks), so the $10 default cap would pause sprites partway through the month | free tiers |
+| Worst case, every catalog dish sprited once | about $560 in total, spread over time and capped monthly | free tiers |
+
+Vercel: a cook is one short function call; AI calls wait on the network (Fluid Compute bills active CPU,
+not waiting). Supabase: a few small rows per cook. Both stay inside the free plans at these numbers.
+
+Alternative not chosen: drawing all 2,780 sprites up front in a batch job (about $280 on Opus 5.5)
+would remove the per-player choice and spend on dishes nobody cooks.
+
+## Approaches considered
+
+| Part | Options | Picked |
+|---|---|---|
+| Logging input | Free sentence read by AI on every cook; search box with AI only for missing dishes | Search box: free per cook, instant |
+| Search | Plain fuzzy match; Krillion aliases + length-scaled typos with silent correction; same with tap-to-pick suggestions | Aliases with tap-to-pick (Jonny) |
+| Duplicate check | Fuzzy names only; AI judge over gathered candidates | AI judge (Jonny: different names for the same dish need AI) |
+| Sprite | Drawing steps as data; raw 24 x 24 pixel grid; image model shrunk down | Drawing steps (Jonny): closest to the current sprites, which Opus 5.5 also wrote as drawing code |
+| Sprite choice | One result; three to pick from | Three (Jonny) |
+| New dish visibility | Live at once; queue for Jonny | Queue; no points or stars until approved (Jonny) |
+
+## Rules changes (Jonny, 2026-12-17)
+
+- Daily cap of rewarded cooks goes from 3 to 5 (`DAILY_CAP` in `web/src/game/tables.ts`; also the
+  rules spec and CLAUDE.md). Bump `RULES_VERSION`; every snapshot is recomputed on next load.
+- `derive` takes each cook's dish status: pending and rejected cooks take a daily slot (and count for
+  the 12-hour same-dish rule) but award nothing.
+
+## Schema changes
+
+- `dishes`: add `aliases text[] default '{}'`; `status` allows `live`, `hidden` (kept, as today),
+  `pending` and `rejected`; read policy
+  becomes `status = 'live' or added_by = auth.uid()`.
+- `sprite_drafts`: `dish`, `player`, `options jsonb` (three step lists), `round smallint`,
+  `created_at`, `locked_until`.
+- `ai_calls`: as above. No client access.
+- `recompute` passes each cook's dish status to `derive` (see Rules changes).
+
+## Left to the builder
+
+- Exact step vocabulary and prompt wording, tuned on a spike of about 5 dishes compared side by side
+  with the hand-made sprites (shown to Jonny before building the rest).
+- Where the dock slot goes and how the pop-ups look, checked with `npm run shots`.
+- The near-copy threshold.
+- Where the catalog with aliases is loaded from (Supabase read or a generated file).
+
+## Needs Jonny
+
+- An Anthropic API key in Vercel as `ANTHROPIC_API_KEY`, with a monthly limit set in the Console.
+- Production is still behind Vercel Authentication; turn it off when others should play.
