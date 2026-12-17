@@ -1,6 +1,6 @@
 // Progress snapshots: the server reruns the rules module over a player's cook log and saves the
 // result. Players can read their snapshot but never write it.
-import { derive, type GameState } from '../../src/game/rules.js';
+import { derive, keptXp, type GameState } from '../../src/game/rules.js';
 import { levelFor, RULES_VERSION } from '../../src/game/tables.js';
 import type { Cook, Dish } from '../../src/game/types.js';
 import type { CookRow, ProgressRow, Store } from './store.js';
@@ -26,12 +26,16 @@ export async function recompute(store: Store, player: string, now: string): Prom
   const ids = [...new Set(cooks.map(c => c.dish))];
   const [catalog, size] = await Promise.all([store.dishes(ids), store.cuisineSizes()]);
   const dishes: Dish[] = catalog.map(d => ({ id: d.id, cuisines: d.cuisines, flavors: d.ingredients }));
-  const gs = derive(dishes, cooks.map(toRulesCook), { size });
+  // only cooks of live dishes pay; pending, rejected and hidden ones still take a daily slot
+  const live = new Set(catalog.filter(d => d.status === 'live').map(d => d.id));
+  const gs = derive(dishes, cooks.map(c => ({ ...toRulesCook(c), pays: live.has(c.dish) })), { size });
   const old = await store.progress(player);
+  // XP is earned once per award key and kept, even if the cook behind it is later deleted
+  const kept = keptXp(old?.awards ?? [], gs.awards);
   const row: ProgressRow = {
-    player, xp: gs.xp, level: gs.level.level, gold: 0,
+    player, xp: kept.xp, level: levelFor(kept.xp).level, gold: 0,
     cuisines: gs.cuisines, ingredients: gs.ingredients, dishes: gs.dishes,
-    quests: old?.quests ?? [], awards: old?.awards ?? [], rulesVersion: RULES_VERSION, updatedAt: now,
+    quests: old?.quests ?? [], awards: kept.awards, rulesVersion: RULES_VERSION, updatedAt: now,
   };
   await store.saveProgress(row);
   return row;

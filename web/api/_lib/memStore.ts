@@ -15,7 +15,7 @@ export interface MemSeed {
 const DEFAULT: MemSeed = {
   sizes: { korean: 3, japanese: 3, peruvian: 2 },
   dishes: [
-    { id: 'bulgogi', name: 'Bulgogi', cuisines: ['korean'], ingredients: ['soy_sauce'], status: 'live', source: 'research', addedBy: null },
+    { id: 'bulgogi', name: 'Bulgogi', cuisines: ['korean'], ingredients: ['soy_sauce'], status: 'live', source: 'research', addedBy: null, sprite: { v: 0, handmade: true } },
     { id: 'japchae', name: 'Japchae', cuisines: ['korean'], ingredients: ['soy_sauce', 'sesame_oil'], status: 'live', source: 'research', addedBy: null },
     { id: 'old_dish', name: 'Old dish', cuisines: ['korean'], ingredients: [], status: 'hidden', source: 'player', addedBy: null },
   ],

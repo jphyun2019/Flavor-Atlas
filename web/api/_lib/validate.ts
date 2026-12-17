@@ -1,4 +1,4 @@
-// Input checks for writes. Rewards (daily cap, 12-hour repeats) are applied by the rules module,
+// Input checks for writes. Rewards (daily cap) are applied by the rules module,
 // not here: a cook past the cap is saved and earns nothing.
 import { BACKDATE_DAYS } from '../../src/game/tables.js';
 import type { CatalogDish } from './store.js';
@@ -17,7 +17,7 @@ export function parseOffset(at: string): number | null {
 
 /** An error message, or null when the cook can be saved. */
 export function checkCook(input: { dish: string; at: string }, dish: CatalogDish | undefined, now: string): string | null {
-  if (!dish || dish.status !== 'live') return 'unknown dish';
+  if (!dish || (dish.status !== 'live' && dish.status !== 'pending')) return 'unknown dish';
   if (typeof input.at !== 'string' || parseOffset(input.at) === null) return 'at must be a local time with its UTC offset';
   const t = Date.parse(input.at), n = Date.parse(now);
   if (t - n > FUTURE_SLACK_MINUTES * 60_000) return 'that time is in the future';

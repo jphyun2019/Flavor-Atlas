@@ -1,12 +1,14 @@
 // Endpoint logic, independent of HTTP and of Supabase so it can be tested with memStore.
 import { RULES_VERSION } from '../../src/game/tables.js';
+import { allowance } from './ai.js';
 import { recompute } from './progress.js';
+import { SPRITE_MODEL } from './spriteGen.js';
 import { TakenError, type Profile, type Store } from './store.js';
 import { checkCook, normName, parseOffset, slugId } from './validate.js';
 
 export interface Result { status: number; body: unknown }
 
-/** Cooks a player may log per rolling 24 hours: far above real use (rewards stop at 3 a day). */
+/** Cooks a player may log per rolling 24 hours: far above real use (rewards stop at 5 a day). */
 export const COOKS_PER_DAY = 20;
 const NOTE_MAX = 500;
 const BAD_NAME = /[\u0000-\u001f<>*%,()"\\]/;
@@ -77,7 +79,8 @@ export async function patchProfile(s: Store, uid: string, body: unknown, now: st
     if (body.avatarDish !== null) {
       if (typeof body.avatarDish !== 'string' || !ID.test(body.avatarDish)) return err(400, 'avatarDish must be a dish id');
       const cooked = (await s.cooks(uid)).some(c => c.dish === body.avatarDish);
-      if (!cooked) return err(400, 'avatar must be a dish you have cooked');
+      const live = (await s.dishes([body.avatarDish])).some(d => d.status === 'live');
+      if (!cooked || !live) return err(400, 'avatar must be a listed dish you have cooked');
     }
     patch.avatarDish = body.avatarDish as string | null;
   }
@@ -105,24 +108,67 @@ export async function patchProfile(s: Store, uid: string, body: unknown, now: st
   }
 }
 
+/**
+ * POST /api/cooks { dish, at, note?, clientId, pick?: { draftId, option }, plate?: true }.
+ * A dish with no sprite yet needs one of the player's held options (pick); the plain plate is allowed
+ * only when no sprite set can be drawn for them right now. The first pick to land wins.
+ */
 export async function postCook(s: Store, uid: string, body: unknown, now: string): Promise<Result> {
-  if (!isObj(body) || typeof body.dish !== 'string' || !ID.test(body.dish) || typeof body.at !== 'string') return err(400, 'expected { dish, at }');
+  if (!isObj(body) || typeof body.dish !== 'string' || !ID.test(body.dish) || typeof body.at !== 'string'
+    || typeof body.clientId !== 'string' || !UUID.test(body.clientId)) return err(400, 'expected { dish, at, clientId }');
   if (!optStr(body.note, NOTE_MAX)) return err(400, `note must be at most ${NOTE_MAX} characters`);
+  const clientId = body.clientId.toLowerCase();
+  const earlier = await s.cookByClientId(uid, clientId);
+  if (earlier) return ok({ cook: earlier, progress: await s.progress(uid) });
   const since = new Date(Date.parse(now) - 24 * 3600_000).toISOString();
   if ((await s.cooksLoggedSince(uid, since)) >= COOKS_PER_DAY) return err(429, 'too many cooks logged today');
-  const dish = (await s.dishes([body.dish])).find(d => d.id === body.dish);
+  let dish = (await s.dishes([body.dish])).find(d => d.id === body.dish);
+  // a pending dish is open only to the player who proposed it and players who already joined it
+  if (dish?.status === 'pending' && dish.addedBy !== uid && !(await s.cooks(uid)).some(c => c.dish === dish!.id)) dish = undefined;
   const problem = checkCook({ dish: body.dish, at: body.at }, dish, now);
-  if (problem) return err(400, problem);
-  const cook = await s.insertCook({
-    player: uid, dish: body.dish, cookedAt: new Date(Date.parse(body.at)).toISOString(), utcOffset: parseOffset(body.at),
-    loggedAt: now, imported: false, note: typeof body.note === 'string' && body.note.trim() ? body.note.trim() : null,
-    clientId: null,
-  });
-  return ok({ cook, progress: await recompute(s, uid, now) }, 201);
+  if (problem || !dish) return err(400, problem ?? 'unknown dish');
+
+  // a pick for a dish someone else drew first: show them the winner, save nothing
+  if (dish.sprite && isObj(body.pick)) return { status: 409, body: { error: 'picked_first', sprite: dish.sprite } };
+  if (!dish.sprite) {
+    if (isObj(body.pick)) {
+      const { draftId, option } = body.pick;
+      const draft = await s.draftFor(uid, dish.id, now);
+      if (!draft || draft.id !== draftId || !Number.isInteger(option) || (option as number) < 0 || (option as number) >= draft.options.length) {
+        return err(400, 'that sprite choice has expired; draw again');
+      }
+      const winner = await s.setSpriteIfEmpty(dish.id, { v: 1, steps: draft.options[option as number], model: SPRITE_MODEL, chosenBy: uid, createdAt: now });
+      if (winner) return { status: 409, body: { error: 'picked_first', sprite: winner } };
+      await s.markDraft(draft.id, 'picked');
+    } else if (!(body.plate === true && (await allowance(s, uid, 'sprite', now, false)) !== 'ok')) {
+      return err(409, 'needs_sprite');
+    }
+  }
+
+  const before = await s.progress(uid);
+  let cook;
+  try {
+    cook = await s.insertCook({
+      player: uid, dish: body.dish, cookedAt: new Date(Date.parse(body.at)).toISOString(), utcOffset: parseOffset(body.at),
+      loggedAt: now, imported: false, note: typeof body.note === 'string' && body.note.trim() ? body.note.trim() : null, clientId,
+    });
+  } catch (e) {
+    // the same request twice at once: answer with the one that landed
+    if (!(e instanceof TakenError)) throw e;
+    return ok({ cook: await s.cookByClientId(uid, clientId), progress: await s.progress(uid) });
+  }
+  return ok({ cook, before, progress: await recompute(s, uid, now) }, 201);
 }
 
 export async function deleteCook(s: Store, uid: string, id: string, now: string): Promise<Result> {
-  if (!UUID.test(id) || !(await s.deleteCook(uid, id))) return err(404, 'no such cook');
+  if (!UUID.test(id)) return err(404, 'no such cook');
+  const mine = await s.cooks(uid);
+  const gone = mine.find(c => c.id === id);
+  if (!gone || !(await s.deleteCook(uid, id))) return err(404, 'no such cook');
+  // the avatar must stay a dish they have cooked
+  if (!mine.some(c => c.id !== id && c.dish === gone.dish) && (await s.profile(uid))?.avatarDish === gone.dish) {
+    await s.upsertProfile({ id: uid, avatarDish: null });
+  }
   return ok({ progress: await recompute(s, uid, now) });
 }
 
