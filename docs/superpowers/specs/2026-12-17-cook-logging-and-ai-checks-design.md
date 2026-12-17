@@ -143,7 +143,7 @@ in cooking order, exactly like a cook of a listed dish; it just pays nothing whi
 approving, merging or rejecting it never moves points between other cooks: on approval (or merge)
 that slot starts paying the dish's points, on rejection it stays used and pays nothing.
 
-**Jonny's queue** (admin only, a panel in the game behind an admin check in the HUD): each pending dish
+**Jonny's queue** (admin only, a panel in the game behind an admin check in the HUD, with a count badge; no email, Jonny 2026-12-17): each pending dish
 with its sprite, the player's text, the AI's verdict and reason, the close candidates, and its draft.
 Actions:
 
@@ -152,7 +152,7 @@ Actions:
 | Approve | Optionally edit names, cuisine, category, ingredients first; status becomes `live`; aliases are generated; the proposer's progress is recomputed |
 | Merge into a dish | Into a live dish or another pending one: the cooks move to that dish, this one is deleted, progress is recomputed for everyone affected |
 | Reject | Status becomes `rejected`; its cooks stay saved but never count |
-| Redraw sprite | One new set of three options, which Jonny picks from |
+| Redraw sprite | A new set of three options, which Jonny picks from; as many times as he likes (no per-player allowance, but each set counts toward the $ caps) |
 
 Limits: the AI allowance below, and at most 5 pending dishes per player at once.
 
@@ -189,7 +189,8 @@ of a pending dish):
 
 - Hand-made sprites in `sprites.ts` win over a stored one. The engine is split so the step interpreter
   runs in Node without a DOM (the server renders PNGs for the model and for the near-copy check).
-- The first pick is final; players never redraw. Only Jonny can redraw, from the admin panel. Sprites
+- The first pick is final; players never redraw. Only Jonny can redraw, any dish, any number of times,
+  from the admin panel. Sprites
   of listed dishes publish without review (their prompt contains no player text).
 - Two players at once (Jonny, 2026-12-17): no lock; each gets their own three options (each uses their
   own allowance). The first pick to reach the server wins. When the other submits, their pick does not
