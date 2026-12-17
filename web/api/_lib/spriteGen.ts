@@ -54,7 +54,7 @@ export async function spriteDraft(s: Store, m: Model, player: string, target: Sp
   const all = await s.allDishes();
   let subject: DishDraft, key: string, dishId: string | null, kind: AiKind = 'sprite';
   if ('dish' in target) {
-    const d = all.find(x => x.id === target.dish && x.status === 'live');
+    const d = all.find(x => x.id === target.dish && (x.status === 'live' || (admin && x.status === 'pending')));
     if (!d) return { status: 404, body: { error: 'no such dish' } };
     if (d.sprite) {
       if (!admin) return { status: 409, body: { error: 'has_sprite' } };

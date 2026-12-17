@@ -30,6 +30,9 @@
     },
     "api/dishes/*.ts": {
       "maxDuration": 300
+    },
+    "api/admin/**/*.ts": {
+      "maxDuration": 300
     }
   }
 }
