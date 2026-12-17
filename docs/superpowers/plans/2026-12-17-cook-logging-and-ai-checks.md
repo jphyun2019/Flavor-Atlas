@@ -20,7 +20,7 @@ Supabase Postgres, `@anthropic-ai/sdk`, Python seed tools.
 - Relative imports in `web/api` and `web/src/game` end in `.js`. New modules are strict TypeScript (no `@ts-nocheck`).
 - Points only from `web/src/game/rules.ts`; `progress` is written only by `recompute`. Bump `RULES_VERSION` (to 2) in Task 1.
 - `ANTHROPIC_API_KEY` server only, never `VITE_`. Models: sprites `claude-opus-5-5`, dish check and aliases `claude-sonnet-5-5`, both with adaptive thinking and `fallbacks: "default"` (beta `server-side-fallback-2026-07-01`).
-- Caps (env, with defaults): `AI_ENABLED` (`1`), `AI_DAILY_USD` (`1`), `AI_MONTHLY_USD` (`10`). Per player per day: 3 dish checks, 3 sprite sets, counted when a call starts. Sprites stop at 80% of either cap. Admin redraws skip the per-player allowance, not the $ caps.
+- Caps (env, with defaults): `AI_ENABLED` (`1`), `AI_DAILY_USD` (`1`), `AI_MONTHLY_USD` (`10`). Per player per day: 3 dish checks, 5 sprite sets, counted when a call starts. Sprites stop at 80% of either cap. Admin redraws skip the per-player allowance, not the $ caps.
 - Prices per million tokens: Opus 5.5 $4 in / $20 out, Sonnet 5.5 $2 / $10, cache reads 10% of input.
 - `DAILY_CAP = 5` rewarded cooks per local day; `DUPLICATE_HOURS` removed; `COOKS_PER_DAY = 20` logs per 24 h stays.
 - Player text (dish name up to 80 chars, description up to 200) reaches only the dish-check prompt, fenced as data. Never the sprite prompt.
@@ -114,7 +114,7 @@ Supabase Postgres, `@anthropic-ai/sdk`, Python seed tools.
 - `runAi<T>(s: Store, m: Model, opts: { player; kind; dish?; admin; now; req: AiRequest; parse: (j: unknown) => T | null }): Promise<{ ok: true; value: T } | { ok: false; reason: 'player_limit' | 'budget' | 'off' | 'failed' }>`: checks `allowance`, writes the ledger row first (counts toward the player's limit), calls, prices the tokens, finishes the row; on throw or `parse` null the row is marked `ok = false` and does not count toward the player's limit (refund), but its cost counts toward the $ caps.
 - `costMicros(model: string, inTok: number, outTok: number, cacheRead: number): number`.
 
-- [ ] **Step 1: Failing tests**: 4th sprite call in a day is `player_limit`; sprite refused at 80% of `AI_DAILY_USD` while a check still runs; `AI_ENABLED=0` gives `off`; a throwing model refunds the allowance; admin redraw ignores the per-player limit but not the $ cap; `costMicros('claude-opus-5-5', 1e6, 1e6, 0) === 24_000_000`.
+- [ ] **Step 1: Failing tests**: 6th sprite call in a day is `player_limit`; sprite refused at 80% of `AI_DAILY_USD` while a check still runs; `AI_ENABLED=0` gives `off`; a throwing model refunds the allowance; admin redraw ignores the per-player limit but not the $ cap; `costMicros('claude-opus-5-5', 1e6, 1e6, 0) === 24_000_000`.
 - [ ] **Steps 2 to 4:** fail, implement, pass. **Step 5:** Commit.
 
 ### Task 5: Sprite generation
@@ -149,7 +149,7 @@ Supabase Postgres, `@anthropic-ai/sdk`, Python seed tools.
 - `patchProfile`: `avatarDish` must be a live dish the player has cooked.
 - `checkDish` and `submitDish` return 503 `proposals_closed` when the AI cap is fully used.
 
-- [ ] **Step 1: Failing tests**: double submit with one clientId makes one cook; `needs_sprite`; `picked_first` saves no cook; plate allowed only when the sprite allowance is refused; deleting the only cook keeps XP and lowers stars; avatar reset; avatar cannot be a pending dish; a sprite-less dish logs with the plate when the player's 3 sets are used.
+- [ ] **Step 1: Failing tests**: double submit with one clientId makes one cook; `needs_sprite`; `picked_first` saves no cook; plate allowed only when the sprite allowance is refused; deleting the only cook keeps XP and lowers stars; avatar reset; avatar cannot be a pending dish; a sprite-less dish logs with the plate when the player's 5 sets are used.
 - [ ] **Steps 2 to 4:** fail, implement, pass. **Step 5:** Commit.
 
 ### Task 8: Aliases and search

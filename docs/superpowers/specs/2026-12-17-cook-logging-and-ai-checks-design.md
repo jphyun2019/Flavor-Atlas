@@ -205,7 +205,7 @@ of a pending dish):
   blocking the player from logging; the next cook of that dish offers the picker again.
 - Kept pictures live in the `sprite_drafts` table with an `expires_at`, not in Vercel's runtime cache:
   that cache is per region and can drop entries early, and a miss would mean paying twice.
-- A player whose 3 sprite sets for the day are used up logs a sprite-less listed dish with the plain
+- A player whose 5 sprite sets for the day are used up logs a sprite-less listed dish with the plain
   plate, the same as when the budget is out; the next cook of it offers the picker again.
 - If a set comes back with fewer than three usable options, the player picks from those shown.
 - Calls finish inside one request: Vercel's default function timeout is 300 seconds on every plan,
@@ -221,7 +221,7 @@ of a pending dish):
   - global caps: `AI_DAILY_USD` (default $1) and `AI_MONTHLY_USD` (default $10), from env;
   - per-player AI allowance per day, counted **when a call starts**, whether or not the player
     finishes (Jonny, 2026-12-17: abandoning must not be a way around the limits): 3 dish checks and
-    3 sprite sets. Resuming a held result is free. So one player can cost at most about $0.70 a day,
+    5 sprite sets (Jonny, 2026-12-17). Resuming a held result is free. So one player can cost at most about $1.10 a day,
     and the global $1 a day cap bounds everyone together;
   - `AI_ENABLED` env switch to turn everything off at once.
   - Days: a player's allowance is a rolling 24 hours; the global daily cap resets at midnight UTC
