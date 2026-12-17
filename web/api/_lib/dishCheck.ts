@@ -91,7 +91,8 @@ function candidates(all: CatalogDish[], name: string, description?: string): Cat
 }
 
 /** POST /api/dishes/check { name, description? } */
-export async function checkDish(s: Store, m: Model, uid: string, body: unknown, now: string): Promise<Result> {
+/** Admins skip the per-player limits (pending proposals, checks a day) but never the $ caps. */
+export async function checkDish(s: Store, m: Model, uid: string, body: unknown, now: string, admin = false): Promise<Result> {
   if (!isObj(body) || typeof body.name !== 'string') return err(400, 'expected { name, description? }');
   const name = body.name.trim().replace(/\s+/g, ' ');
   if (name.length < 2 || name.length > NAME_MAX || BAD_NAME.test(name)) return err(400, `name must be 2 to ${NAME_MAX} characters, without < > * % " or \\`);
@@ -105,9 +106,9 @@ export async function checkDish(s: Store, m: Model, uid: string, body: unknown, 
   const exact = all.filter(d => [d.name, d.roman ?? '', ...d.aliases].some(x => x && norm(x) === n));
   const live = exact.find(d => d.status === 'live');
   if (live) return { status: 200, body: { verdict: 'listed', dish: brief(live) } };
-  if ((await s.pendingCount(uid)) >= PENDING_MAX) return err(429, 'pending_limit');
+  if (!admin && (await s.pendingCount(uid)) >= PENDING_MAX) return err(429, 'pending_limit');
   // a proposal needs its check and a sprite set, so it closes once either can no longer run
-  const [a, b] = await Promise.all([allowance(s, uid, 'check', now, false), allowance(s, uid, 'sprite', now, false)]);
+  const [a, b] = await Promise.all([allowance(s, uid, 'check', now, admin), allowance(s, uid, 'sprite', now, admin)]);
   if (a === 'off' || a === 'budget' || b === 'budget' || b === 'off') return err(503, 'proposals_closed');
   if (a === 'player_limit') return err(429, 'player_limit');
 
@@ -121,7 +122,7 @@ export async function checkDish(s: Store, m: Model, uid: string, body: unknown, 
     { type: 'text' as const, text: `<player_text>\n${JSON.stringify({ name, description: description ?? null })}\n</player_text>` },
   ];
   const r = await runAi(s, m, {
-    player: uid, kind: 'check', admin: false, now, parse: parseAnswer,
+    player: uid, kind: 'check', admin, now, parse: parseAnswer,
     req: { model: CHECK_MODEL, system: CHECK_SYSTEM, content, schema: ANSWER_SCHEMA, maxTokens: 6000, effort: 'medium' },
   });
   if (!r.ok) return r.reason === 'player_limit' ? err(429, 'player_limit') : err(503, r.reason === 'failed' ? 'ai_unavailable' : 'proposals_closed');
@@ -157,7 +158,7 @@ export async function checkDish(s: Store, m: Model, uid: string, body: unknown, 
 }
 
 /** POST /api/dishes/submit { checkId, pick: { draftId, option }, at, note?, clientId } */
-export async function submitDish(s: Store, uid: string, body: unknown, now: string): Promise<Result> {
+export async function submitDish(s: Store, uid: string, body: unknown, now: string, admin = false): Promise<Result> {
   if (!isObj(body) || typeof body.checkId !== 'string' || !UUID.test(body.checkId) || !isObj(body.pick) || typeof body.at !== 'string'
     || typeof body.clientId !== 'string' || !UUID.test(body.clientId)) return err(400, 'expected { checkId, pick, at, clientId }');
   if (body.note !== undefined && body.note !== null && (typeof body.note !== 'string' || body.note.length > NOTE_MAX)) return err(400, `note must be at most ${NOTE_MAX} characters`);
@@ -178,7 +179,7 @@ export async function submitDish(s: Store, uid: string, body: unknown, now: stri
     return { status: 409, body: { verdict: 'join', dish: brief(twin), checkId: await s.putCheck({ player: uid, input: chk.input, verdict: { join: twin.id }, createdAt: now }) } };
   }
   if (twin || (await s.rejectedName(draft.name, draft.cuisine))) return { status: 409, body: { verdict: 'stop', reason: 'This dish was turned down for the atlas.' } };
-  if ((await s.pendingCount(uid)) >= PENDING_MAX) return err(429, 'pending_limit');
+  if (!admin && (await s.pendingCount(uid)) >= PENDING_MAX) return err(429, 'pending_limit');
 
   const held = await s.draftFor(uid, proposalKey(draft), now);
   const { draftId, option } = body.pick;
