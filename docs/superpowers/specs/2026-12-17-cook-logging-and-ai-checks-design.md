@@ -60,8 +60,8 @@ We copy the alias lists and the matching, and show suggestions to tap instead of
 4. **Save** calls the existing `POST /api/cooks`. A reward pop-up shows what changed (XP, level up,
    stars, staple, ingredient levels) from the before and after progress the endpoint returns.
 5. **First cook of a dish with no sprite** (Jonny, 2026-12-17): the cook is saved only once a sprite is
-   picked. Save opens the picker with three options; picking one saves the sprite for every player and
-   then the cook. Closing the picker, going back or closing the tab saves nothing; the three pictures
+   picked. Save opens the picker with three options; the player must pick one of the three (no redraw,
+   Jonny 2026-12-17). Picking saves the sprite for every player and then the cook. Closing the picker, going back or closing the tab saves nothing; the three pictures
    are kept for that player for 24 hours, so trying again shows the same three at no new cost.
 6. **Nothing matches**: a "It's not on the list" row at the bottom of the suggestions opens the
    new-dish form (see New dishes).
@@ -268,8 +268,24 @@ would remove the per-player choice and spend on dishes nobody cooks.
 
 - Daily cap of rewarded cooks goes from 3 to 5 (`DAILY_CAP` in `web/src/game/tables.ts`; also the
   rules spec and CLAUDE.md). Bump `RULES_VERSION`; every snapshot is recomputed on next load.
-- `derive` takes each cook's dish status: pending and rejected cooks take a daily slot (and count for
-  the 12-hour same-dish rule) but award nothing.
+- The 12-hour same-dish rule is removed (`DUPLICATE_HOURS`); the 5-a-day cap is the only limit.
+  A dish can now become a staple in one day.
+- `derive` takes each cook's dish status: pending, rejected and hidden-dish cooks take a daily slot
+  but award nothing.
+- **Earned XP and gold are kept (Jonny, 2026-12-17).** Deleting a cook (or a rejection or hiding)
+  lowers what is derived from the log, such as stars, staples, points and ingredient levels, but never
+  takes back XP or gold already earned, so a player's level never drops. To stop the same award being
+  paid twice, every award has a key, and each key pays once per player, ever:
+  - `cook:<dish>:<n>` for the nth cook of a dish (30, 25, 25, then 5 each), so delete-and-relog of
+    the same dish pays nothing new;
+  - `staple:<dish>`, `cuisine:<cuisine>` (first cook in a cuisine), `star:<cuisine>:<k>`,
+    `inglevel:<ingredient>:<k>`, and later the Phase 6 gold awards the same way.
+  The server stores the set of paid keys per player (`progress.awards`, server-written like the rest
+  of `progress`). XP = sum of the paid keys' amounts at today's table values (so a `RULES_VERSION`
+  number change still applies to everyone). Recompute = derive from the log, add any new keys, keep old
+  ones. Initial backfill: every player's current derived keys.
+- This changes the CLAUDE.md rule "points are derived from the cook log" to "earned once from the cook
+  log, kept after"; update CLAUDE.md and the rules spec to match.
 
 ## Schema changes
 
@@ -280,6 +296,7 @@ would remove the per-player choice and spend on dishes nobody cooks.
 - `sprite_drafts`: `dish` (or, for a proposal not yet created, the normalized name and cuisine), `player`, `options jsonb` (three step lists), `status` (`held`, `picked`, `expired`), `created_at`, `expires_at` (24 hours).
 - `ai_calls`: as above. No client access.
 - `recompute` passes each cook's dish status to `derive` (see Rules changes).
+- `progress`: add `awards jsonb` (the paid award keys).
 
 ## Left to the builder
 
