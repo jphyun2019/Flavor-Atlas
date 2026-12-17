@@ -6,7 +6,7 @@ import { D, ING, esc } from './core';
 const ingName = (f: string): string => (ING as Record<string, { name: string }>)[f]?.name ?? f;
 import { DSPR as DSPR_, ISPR as ISPR_ } from './sprites';
 import { dishes as dishes_ } from './world';
-import { currentState } from './player';
+import { currentState, playerDishes, type CatalogRow } from './player';
 import { imgHtml, up } from './pix';
 import { iLock, iTally } from './kit';
 import { closeX } from './art';
@@ -39,7 +39,7 @@ const pad = (n: number) => String(n).padStart(4, '0');
 const TALLY = [1, 2, 3].map(n => imgHtml(iTally(n)));
 const RARITY: Record<string, string> = { common: 'Common', rare: 'Rare', legendary: 'Legendary' };
 
-function entriesFor(dex: Dex): Map<string, Entry[]> {
+function entriesFor(dex: Dex, added: CatalogRow[] = []): Map<string, Entry[]> {
   const out = new Map<string, Entry[]>();
   let no = 0;
   const byId = new Map(cookedList.map(o => [o.d.id, o]));
@@ -55,6 +55,10 @@ function entriesFor(dex: Dex): Map<string, Entry[]> {
     for (const o of cookedList)
       if (o.d.cuisine === c.id && !s.matches[o.d.id])
         list.push({ no: ++no, id: o.d.id, name: o.d.name, native: o.d.native, roman: o.d.roman ?? '', rarity: 'common', category: '', cooked: o, offList: true });
+    // dishes other chefs added and Jonny approved, still to be cooked here
+    for (const d of added)
+      if (d.cuisine === c.id && d.status === 'live' && !byId.has(d.id))
+        list.push({ no: ++no, id: d.id, name: d.name, native: d.native ?? '', roman: d.roman ?? '', rarity: 'common', category: d.category ?? '', cooked: null, offList: true });
     out.set(c.id, list);
   }
   return out;
@@ -163,7 +167,7 @@ export async function openBook(cuisine?: string): Promise<void> {
   if (!book.hidden && !cuisine) { book.hidden = true; return; }
   const dex = await loadDex();
   if (!entries) {
-    entries = entriesFor(dex);
+    entries = entriesFor(dex, await playerDishes().catch(() => []));
     for (const l of entries.values()) for (const e of l) byNo.set(e.no, e);
     render();
   }

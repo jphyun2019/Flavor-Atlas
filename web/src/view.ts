@@ -19,7 +19,7 @@ function fly(v){const to=clampTo(v),d=Math.hypot(to.cx-V.cx,to.cy-V.cy)*Math.min
  st.anim={from:{cx:V.cx,cy:V.cy,S:V.S},to,t0:performance.now(),dur:Math.min(1600,650+d*.35+z*260)};st.zt=null;st.inert=null}
 function homeView(){const L=hubs.filter(H=>H.disc&&(cw>=700||H.c.region!=='europe'));return viewFor(boxOf(L.length?L:hubs,cw<700?0:20))}
 let sized=false;
-const ro=new ResizeObserver(()=>{const r=stage.getBoundingClientRect();cw=Math.max(1,r.width);ch=Math.max(1,r.height);dpr=Math.min(2,devicePixelRatio||1);cv.width=cw*dpr;cv.height=ch*dpr;if(!sized){Object.assign(V,homeView());sized=true}V.S=clampS(V.S)});
+const ro=new ResizeObserver(()=>{const r=stage.getBoundingClientRect();cw=Math.max(1,r.width);ch=Math.max(1,r.height);dpr=Math.min(2,devicePixelRatio||1);cv.width=cw*dpr;cv.height=ch*dpr;if(!sized){let kept=null;try{kept=JSON.parse(sessionStorage.getItem('fa.view')||'null');sessionStorage.removeItem('fa.view')}catch{}Object.assign(V,kept&&Number.isFinite(kept.S)?kept:homeView());sized=true}V.S=clampS(V.S)});
 ro.observe(stage);
 
 export { cv, ctx, stage, BANNER_S, cw, ch, dpr, V, minS, maxS, clampS, P2, U, boxOf, viewFor, clampTo, fly, homeView, sized, ro };

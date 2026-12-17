@@ -79,7 +79,7 @@ const suggestUsername = (name: string) => name.toLowerCase().replace(/[^a-z0-9]/
 const NAME_OK = (n: string) => n.length >= 2 && n.length <= 24 && !/[\u0000-\u001f<>*%,()"\\]/.test(n);
 
 /** A flag slot, filled in by fillFlags once that flag has loaded. */
-function flagIcon(id: string): string {
+export function flagIcon(id: string): string {
   const code = FLAGS[id]?.[0];
   return code ? `<i class="fl" data-f="${code}"></i>` : '<i class="fl"></i>';
 }
