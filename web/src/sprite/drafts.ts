@@ -1,5 +1,5 @@
-// Hand-drawn sprites written as drawing steps, waiting for Jonny's review. Once approved they move
-// into the game as each dish's sprite (and can serve as worked examples for the AI).
+// Sprites drawn as steps during the sprite tests. HAND_DRAFTS are hand-drawn; PICKED are the ones
+// Jonny chose (2026-12-17) for each dish, hand-drawn or AI, waiting to be saved to the catalog.
 import type { Step } from './types.js';
 
 const kimchi: Step = { op: 'motif', motif: { patch: [['#fbe9c4', '#f2cf96', '#e0532a'], ['#e0532a', '#c93a1e', '#a82a16']] }, x: 0, y: 0 };
@@ -47,13 +47,26 @@ export const HAND_DRAFTS: Record<string, Step[]> = {
   ],
   tacos_al_pastor: [
     { op: 'plate' },
-    { op: 'fold', cx: 7.6, cy: 11.4, rx: 5.2, ry: 5, shell: '#e6b45a', fill: '#c8562a' },
-    { op: 'scatter', n: 2, motif: { dot: '#f6d24a' } },
-    { op: 'scatter', n: 2, motif: { dot: '#3f8f3a' } },
-    { op: 'fold', cx: 16, cy: 12.6, rx: 5.2, ry: 5, shell: '#e6b45a', fill: '#c8562a' },
-    { op: 'scatter', n: 2, motif: { dot: '#f6d24a' } },
-    { op: 'scatter', n: 2, motif: { dot: '#3f8f3a' } },
-    { op: 'scatter', n: 2, motif: { dot: '#fbf6ea' } },
-    { op: 'motif', motif: 'lime', x: 18, y: 18 },
+    { op: 'flatbread', cx: 8, cy: 11, rx: 6, ry: 3.8, color: '#f0e4c0' },
+    { op: 'mound', cx: 8, cy: 10.5, rx: 4, ry: 2.2, color: '#a8421c', texture: 'grain' },
+    { op: 'motif', motif: { patch: [['#fbd35a', '#f2b632'], ['#e8a628', '#d8901e']] }, x: 5, y: 9 },
+    { op: 'motif', motif: { patch: [['#fbd35a', '#f2b632'], ['#e8a628', '#d8901e']] }, x: 9, y: 10 },
+    { op: 'pixels', points: [[8, 9, '#fbf8f0'], [7, 11, '#fbf8f0'], [11, 9, '#fbf8f0']] },
+    { op: 'motif', motif: 'green', x: 7, y: 10 },
+    { op: 'flatbread', cx: 15.6, cy: 14.2, rx: 6, ry: 3.8, color: '#f0e4c0' },
+    { op: 'mound', cx: 15.6, cy: 13.7, rx: 4, ry: 2.2, color: '#a8421c', texture: 'grain' },
+    { op: 'motif', motif: { patch: [['#fbd35a', '#f2b632'], ['#e8a628', '#d8901e']] }, x: 12, y: 12 },
+    { op: 'motif', motif: { patch: [['#fbd35a', '#f2b632'], ['#e8a628', '#d8901e']] }, x: 16, y: 13 },
+    { op: 'pixels', points: [[15, 12, '#fbf8f0'], [14, 14, '#fbf8f0'], [18, 12, '#fbf8f0']] },
+    { op: 'motif', motif: 'green', x: 14, y: 13 },
+    { op: 'motif', motif: 'lime', x: 3, y: 16 },
   ],
+};
+
+/** Jonny's picks, 2026-12-17: kimchi jjigae and pho by hand, japchae and pad thai from the AI. */
+export const PICKED: Record<string, Step[]> = {
+  kimchi_jjigae: HAND_DRAFTS.kimchi_jjigae,
+  japchae: [{'op': 'plate'}, {'op': 'noodles', 'cx': 12, 'cy': 12.4, 'rx': 7.8, 'ry': 4, 'color': '#8a5a34', 'hi': '#c79a66'}, {'op': 'scatter', 'n': 4, 'motif': {'patch': [['#f08a2c', '#f08a2c']]}}, {'op': 'scatter', 'n': 4, 'motif': {'patch': [['#3f8f3a', '#5fb04a']]}}, {'op': 'scatter', 'n': 3, 'motif': {'patch': [['#f6d65a', '#f6d65a']]}}, {'op': 'scatter', 'n': 2, 'motif': 'mush'}, {'op': 'scatter', 'n': 2, 'motif': 'meat'}, {'op': 'scatter', 'n': 6, 'motif': {'dot': '#fbf3dc'}}],
+  pho: HAND_DRAFTS.pho,
+  pad_thai: [{'op': 'plate'}, {'op': 'noodles', 'cx': 11.5, 'cy': 12.2, 'rx': 7.6, 'ry': 4, 'color': '#d9884a', 'hi': '#f2b777'}, {'op': 'scatter', 'n': 3, 'motif': 'shrimp'}, {'op': 'scatter', 'n': 3, 'motif': {'patch': [['#f7e07a', '#f2c94c']]}}, {'op': 'scatter', 'n': 5, 'motif': {'patch': [['#c98a4e', '#e8c08a']]}}, {'op': 'scatter', 'n': 3, 'motif': {'patch': [['#f6f1dc', '#e8e2c4', '#f6f1dc']]}}, {'op': 'scatter', 'n': 4, 'motif': 'green'}, {'op': 'motif', 'motif': 'lime', 'x': 17, 'y': 12}],
 };

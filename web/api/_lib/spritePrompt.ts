@@ -18,7 +18,8 @@ Steps, drawn in order (later steps paint over earlier ones):
 - rect {x, y, w, h, fill}.
 - mound {cx, cy, rx, ry, color, texture?}: heaped food with a lit top and shaded base; texture "swirl" for noodles or saucy food, "grain" for rice or crumbly food.
 - noodles {cx, cy, rx, ry, color, hi?}: a heap of noodles with visible strands (lit upper left, shaded underside, darker edge); hi is the strand highlight. Sets the area to the top of the heap for toppings. Use it for any noodle dish served as a heap (stir-fried, dressed or sauced noodles).
-- fold {cx, cy, rx, ry, shell, fill}: a folded half-moon seen from the side (taco, dumpling, empanada, wrap, gyoza): the shell curves under, the filling shows along its open top. Sets the area to the filling. Overlap two or three for a serving.
+- fold {cx, cy, rx, ry, shell, fill}: a folded half-moon seen from the side (dumpling, empanada, gyoza, hard-shell taco): the shell curves under, the filling shows along its open top. Sets the area to the filling. Overlap two or three for a serving.
+- flatbread {cx, cy, rx, ry, color}: an open flatbread seen at an angle (soft taco, tostada, flatbread with toppings): a round with a toasted rim, its back edge curled up and a few char spots. Sets the area to its middle; heap the filling there with mound and motifs. Overlap two for a serving.
 - strands {n, colors, y0, y1, thick?}: n wavy noodle or seaweed strands across the area between rows y0 and y1.
 - scatter {n, motif, w?, h?}: n copies of a motif at random spots inside the area.
 - motif {motif, x, y}: one motif with its top-left at x, y.
@@ -32,7 +33,7 @@ Style rules:
 - Recognisable at 24 x 24: show the one or two features that make this dish this dish (its noodles, its garnish, its sauce colour, its vessel). Fewer, bigger shapes beat many small ones.
 - Use the dish's real colours. Keep everything inside the grid; leave a margin of at least one pixel for the outline.
 - Every option starts with a vessel step (bowl, pot, plate, curryPlate or tray); food never floats on nothing.
-- Shape first: the food's silhouette must say what it is before any garnish. Noodles show as strands: noodles for a heap, strands in a soup; a smooth pale mound reads as rice, so never put one under noodles or meat unless the dish is served on rice. Folded foods (tacos, dumplings, wraps) use fold. Other food that is not a heap or a soup (sandwiches, skewers, buns) keeps its real outline: draw it with ellipse, rect and patch pieces.
+- Shape first: the food's silhouette must say what it is before any garnish. Noodles show as strands: noodles for a heap, strands in a soup; a smooth pale mound reads as rice, so never put one under noodles or meat unless the dish is served on rice. Soft tacos are served open with the filling heaped on top: use flatbread, not fold. Folded foods (dumplings, empanadas, closed wraps) use fold. Other food that is not a heap or a soup (sandwiches, skewers, buns) keeps its real outline: draw it with ellipse, rect and patch pieces.
 - Let the main shape show: a few large toppings beat many small ones, and toppings should cover less than half of the food.
 - At most 40 steps per option.
 

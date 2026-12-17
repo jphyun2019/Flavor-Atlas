@@ -114,6 +114,30 @@ export function fold(g: Grid, cx: number, cy: number, rx: number, ry: number, sh
   return inE(cx, cy - 1, rx - 1.8, 1.4);
 }
 
+/** An open flatbread seen at an angle (soft taco, tostada, flatbread): a round with its back edge
+ *  curled up, a darker rim, light on the upper left and a few char spots. Returns its middle,
+ *  where the filling goes. */
+export function flatbread(g: Grid, cx: number, cy: number, rx: number, ry: number, c: string): Cond {
+  // toasted tones lean brown, not grey: mix the dough colour with a toast brown
+  const toast = (t: number) => '#' + hx(c).map((v, i) => Math.round(v * (1 - t) + [138, 88, 42][i] * t).toString(16).padStart(2, '0')).join('');
+  const edge = toast(.6), char = toast(.85);
+  el(g, cx, cy + .5, rx + .5, ry + .5, edge);
+  el(g, cx, cy, rx, ry, (x, y) => {
+    const t = (x + .5 - cx) / rx, v = (y + .5 - cy) / ry;
+    if (t * .7 + v < -.55) return sh(c, .18);
+    if (v > .6 || t > .7) return toast(.22);
+    return c;
+  });
+  // the back edge curls up: a lit lip just above the round
+  el(g, cx, cy - ry + .9, rx * .78, 1.3, (_x, y) => (y + .5 < cy - ry + .9 ? sh(c, .22) : toast(.3)), (_x, y) => y + .5 <= cy - ry + 1.6);
+  // char spots near the rim, from a hash so they never clump
+  for (let y = 0; y < SZ; y++) for (let x = 0; x < SZ; x++) {
+    const dx = (x + .5 - cx) / rx, dy = (y + .5 - cy) / ry, d = dx * dx + dy * dy;
+    if (d > .45 && d < .9 && hash(x, y) > .86) px(g, x, y, char);
+  }
+  return inE(cx, cy - .2, rx * .55, ry * .5);
+}
+
 /** Small food motifs, each drawn with its top-left at (x, y). */
 export const K = {
   tofu: (g: Grid, x: number, y: number) => { rc(g, x, y, 3, 2, '#fbf7ea'); rc(g, x, y + 2, 3, 1, '#d8cfb6'); },

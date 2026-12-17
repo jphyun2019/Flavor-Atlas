@@ -36,6 +36,8 @@ export type Step =
   | { op: 'noodles'; cx: number; cy: number; rx: number; ry: number; color: Hex; hi?: Hex }
   /** A folded half-moon (taco, dumpling, wrap) seen from the side; sets the area to its filling. */
   | { op: 'fold'; cx: number; cy: number; rx: number; ry: number; shell: Hex; fill: Hex }
+  /** An open flatbread (soft taco, tostada) seen at an angle; sets the area to its middle. */
+  | { op: 'flatbread'; cx: number; cy: number; rx: number; ry: number; color: Hex }
   | { op: 'strands'; n: number; colors: Hex[]; y0: number; y1: number; thick?: boolean }
   | { op: 'scatter'; n: number; motif: MotifRef; w?: number; h?: number }
   | { op: 'motif'; motif: MotifRef; x: number; y: number }

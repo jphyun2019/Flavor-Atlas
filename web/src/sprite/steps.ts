@@ -1,7 +1,7 @@
 // Checks and draws sprite steps (see types.ts). validSteps is the only gate between model output
 // and the engine: anything it does not recognise is dropped.
 import {
-  G, K, K_SIZE, SZ, bowl, curryPlate, el, fold, hash, inE, mound, noodles, outline, plate, pot, px, rc, rng, scat, strands, swirl, tray,
+  G, K, K_SIZE, SZ, bowl, curryPlate, el, flatbread, fold, hash, inE, mound, noodles, outline, plate, pot, px, rc, rng, scat, strands, swirl, tray,
   type Col, type Cond, type Grid, type Motif, type MotifName,
 } from './engine.js';
 import type { Bounds, Fill, MotifRef, Step } from './types.js';
@@ -105,6 +105,9 @@ function step(raw: unknown): Step | null {
     case 'fold':
       return coord(x.cx) && coord(x.cy) && num(x.rx, 2.5, 11) && num(x.ry, 1.5, 8) && hex(x.shell) && hex(x.fill)
         ? { op: 'fold', cx: x.cx, cy: x.cy, rx: x.rx, ry: x.ry, shell: x.shell, fill: x.fill } : null;
+    case 'flatbread':
+      return coord(x.cx) && coord(x.cy) && num(x.rx, 2.5, 11) && num(x.ry, 1.5, 8) && hex(x.color)
+        ? { op: 'flatbread', cx: x.cx, cy: x.cy, rx: x.rx, ry: x.ry, color: x.color } : null;
     case 'strands':
       return int(x.n, 1, 8) && Array.isArray(x.colors) && x.colors.length >= 1 && x.colors.length <= 4 && x.colors.every(hex) &&
         coord(x.y0) && coord(x.y1) && (x.thick === undefined || typeof x.thick === 'boolean')
@@ -175,6 +178,7 @@ export function drawSteps(steps: Step[], seed: number): Grid {
         s.texture === 'swirl' ? swirl : s.texture === 'grain' ? (x, y) => hash(x, y) * 3 - 1.5 : undefined); break;
       case 'noodles': area = noodles(g, s.cx, s.cy, s.rx, s.ry, s.color, s.hi); break;
       case 'fold': area = fold(g, s.cx, s.cy, s.rx, s.ry, s.shell, s.fill); break;
+      case 'flatbread': area = flatbread(g, s.cx, s.cy, s.rx, s.ry, s.color); break;
       case 'strands': strands(g, R, area, s.n, s.colors, s.y0, s.y1, s.thick); break;
       case 'scatter': { const m = motifFn(s.motif); scat(g, R, area, s.n, m.f, s.w ?? m.w, s.h ?? m.h); break; }
       case 'motif': motifFn(s.motif).f(g, s.x, s.y, R); break;
