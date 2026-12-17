@@ -87,7 +87,8 @@ repo; Jonny spot-checks it in the PR, then `tools/seed.py` loads it. No admin UI
 - Never auto-select. An empty result shows only the "not on the list" row.
 
 **Data size.** The catalog with aliases is about 300 KB as JSON, about 80 KB compressed, loaded once
-after the map.
+after the map. Live player-made dishes are not in the generated file, so the site also reads them
+(with the player's own pending and joined dishes) from Supabase at load and adds them to the index.
 
 ## New dishes
 
@@ -138,7 +139,8 @@ pays once approved). So a pending dish is visible to its proposer and to anyone 
 both land in Jonny's queue, grouped as likely copies. Jonny approves one and merges the other into
 it: the second player's cooks move over and their sprite is dropped.
 
-**While pending** the dish is visible only to the player who proposed it (and to admins). They can log
+**While pending** the dish is visible only to the player who proposed it, players who joined it, and
+admins. It cannot be chosen as an avatar (profiles will be public later). They can log
 cooks against it; those cooks are saved but earn nothing (no XP, stars or levels) until approval.
 
 **Daily slots (Jonny, 2026-12-17).** A cook of a pending dish uses one of that day's rewarded slots,
@@ -152,7 +154,7 @@ Actions:
 
 | Action | Effect |
 |---|---|
-| Approve | Optionally edit names, cuisine, category, ingredients first; status becomes `live`; aliases are generated; the proposer's progress is recomputed |
+| Approve | Optionally edit names, cuisine, category, ingredients first; status becomes `live`; aliases are generated (skipped if the budget is out, filled in later by the alias script); everyone with cooks of it is recomputed and notified; it joins every player's search and dish book |
 | Merge into a dish | Into a live dish or another pending one: the cooks move to that dish, this one is deleted, progress is recomputed for everyone affected |
 | Reject | Status becomes `rejected`; its cooks stay saved but never count |
 | Redraw sprite | A new set of three options, which Jonny picks from; as many times as he likes (no per-player allowance, but each set counts toward the $ caps) |
@@ -203,6 +205,9 @@ of a pending dish):
   blocking the player from logging; the next cook of that dish offers the picker again.
 - Kept pictures live in the `sprite_drafts` table with an `expires_at`, not in Vercel's runtime cache:
   that cache is per region and can drop entries early, and a miss would mean paying twice.
+- A player whose 3 sprite sets for the day are used up logs a sprite-less listed dish with the plain
+  plate, the same as when the budget is out; the next cook of it offers the picker again.
+- If a set comes back with fewer than three usable options, the player picks from those shown.
 - Calls finish inside one request: Vercel's default function timeout is 300 seconds on every plan,
   and a sprite set should take well under that. Set `maxDuration` on the AI endpoints explicitly.
 
@@ -219,9 +224,11 @@ of a pending dish):
     3 sprite sets. Resuming a held result is free. So one player can cost at most about $0.70 a day,
     and the global $1 a day cap bounds everyone together;
   - `AI_ENABLED` env switch to turn everything off at once.
+  - Days: a player's allowance is a rolling 24 hours; the global daily cap resets at midnight UTC
+    (7 PM in New York), the monthly cap on the 1st (UTC).
 - When the budget runs short, new-dish checks win: sprites stop at 80% of the daily or monthly cap so
-  the cheap checks keep working. If the cap is fully used, a proposal still goes to Jonny's queue
-  without the AI check, marked "not checked".
+  the cheap checks keep working. If the cap is fully used, proposing is closed for the day ("try again
+  tomorrow"): a proposal cannot finish without its check and sprite. Logging listed dishes still works.
 - Only signed-in, onboarded players can call AI endpoints. The existing Vercel firewall rate limit applies.
 - Prompt injection: player text reaches only the dish check, as quoted data, never the sprite prompt; answers come back through strict JSON schemas;
   ids are checked against the database; drawings are data with bounds. The worst an injected prompt can

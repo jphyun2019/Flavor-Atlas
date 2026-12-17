@@ -146,8 +146,10 @@ Supabase Postgres, `@anthropic-ai/sdk`, Python seed tools.
 - Response 201 `{ cook, before: ProgressSummary, progress }` so the client can show what changed.
 - `recompute` passes `pays: status === 'live'`, merges `awards` with `keptXp`, stores `xp` from `keptXp`.
 - `deleteCook`: if the deleted cook was the player's last cook of their `avatarDish`, set it to null.
+- `patchProfile`: `avatarDish` must be a live dish the player has cooked.
+- `checkDish` and `submitDish` return 503 `proposals_closed` when the AI cap is fully used.
 
-- [ ] **Step 1: Failing tests**: double submit with one clientId makes one cook; `needs_sprite`; `picked_first` saves no cook; plate allowed only when the sprite allowance is refused; deleting the only cook keeps XP and lowers stars; avatar reset.
+- [ ] **Step 1: Failing tests**: double submit with one clientId makes one cook; `needs_sprite`; `picked_first` saves no cook; plate allowed only when the sprite allowance is refused; deleting the only cook keeps XP and lowers stars; avatar reset; avatar cannot be a pending dish; a sprite-less dish logs with the plate when the player's 3 sets are used.
 - [ ] **Steps 2 to 4:** fail, implement, pass. **Step 5:** Commit.
 
 ### Task 8: Aliases and search
@@ -202,11 +204,11 @@ Supabase Postgres, `@anthropic-ai/sdk`, Python seed tools.
 - Create: `web/src/cook.ts` (cooked-it panel, picker, reward pop-up, new-dish flow), `web/src/queue.ts` (admin panel), styles in the existing kit
 - Modify: `web/src/hud.ts` (dock slot "Cooked it", admin badge), `web/src/ui.ts` (dish card: "Cooked it again", history with delete), `web/src/player.ts` (`logCook`, `checkDish`, `submitDish`, `spriteDraft`, `deleteCook`, notices), `tools/screenshot.js` (new views)
 
-- [ ] **Step 1:** Panel: search box (Task 8 index, built from `dex.json` plus the player's visible player-made dishes), up to 6 rows with sprite and flag, last row "It's not on the list"; date (now, back to 7 days), note (500); save. Unsprited dish: picker of 1 to 3 options; closing saves nothing. `picked_first`: "Another chef picked first" with the winner and "Log my cook". `ai_unavailable`: save with `plate: true` and "sprite coming soon".
+- [ ] **Step 1:** Panel: search box (Task 8 index, built from `dex.json` plus every live player-made dish and the player's own pending and joined dishes, read from Supabase at load), up to 6 rows with sprite and flag, last row "It's not on the list"; date (now, back to 7 days), note (500); save. Unsprited dish: picker of 1 to 3 options; closing saves nothing. `picked_first`: "Another chef picked first" with the winner and "Log my cook". `ai_unavailable`: save with `plate: true` and "sprite coming soon".
 - [ ] **Step 2:** Reward pop-up from `before` and `progress`: XP gained, level up, new stars, staple, ingredient levels, "5 of 5 rewarded today" when nothing paid.
 - [ ] **Step 3:** New dish: name and description, then the verdict screens (listed: log that; join: "Already proposed, waiting for approval"; stop: the reason; new: draft card with name, cuisine, ingredients, confirm, then picker), then date and note, then submit.
 - [ ] **Step 4:** After a save the page reloads its player state and keeps the camera (store `V` in `sessionStorage`, restore on boot). Notices show once on load.
-- [ ] **Step 5:** Dish card: history (date, note, delete with confirm). Admin: queue panel with the actions from Task 10 and redraw.
+- [ ] **Step 5:** Dish book (`book.ts`) lists live player-made dishes in their cuisine. Dish card: history (date, note, delete with confirm; cooks of rejected dishes marked "not approved"). Admin: queue panel with the actions from Task 10 and redraw.
 - [ ] **Step 6:** `npm run site`, `npm run shots` with new views (panel, picker, reward, new dish, queue, phone width); look at every image. Commit.
 
 ### Task 12: Checkpoint: deploy and hand-over
