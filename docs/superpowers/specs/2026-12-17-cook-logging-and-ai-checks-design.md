@@ -256,12 +256,15 @@ Measured sprite calls (Opus 5.5, medium effort):
 | tacos al pastor | 3,741 / 3,198, $0.073 | 6,271 / 2,985, $0.079 | $0.15 |
 | **Total** | | | **$0.55, about $0.11 a set, 27 to 51 s** |
 
+Round 2 added the house-style sheet (every drawn sprite, about 1k more input tokens): japchae $0.12,
+tacos $0.17, kimchi jjigae $0.09, pad thai $0.09 (after one malformed answer, now retried once).
+
 | Item | Model | Tokens per call (in / out incl. thinking) | Cost |
 |---|---|---|---|
 | Alias lists, all 2,780 dishes, one time | Sonnet 5.5, batch, 50 dishes per request | 56 requests x 3k / 4k | about $1.50 (about $3 on Opus 5.5) |
 | Aliases for one approved dish | Sonnet 5.5 | 1k / 0.5k | under $0.01 |
 | New-dish check | Sonnet 5.5 (Opus 5.5) | 5k / 1.5k | about $0.03 (about $0.05) |
-| Sprite set: 3 options plus one fix pass | Opus 5.5 | measured 9k / 4k over two calls | about $0.11 (up to $0.15) |
+| Sprite set: 3 options plus one fix pass | Opus 5.5 | measured 10k / 4k over two calls | about $0.12 (up to $0.17) |
 | Searching, logging and deleting cooks | none | 0 | $0 |
 
 Monthly, by scenario:

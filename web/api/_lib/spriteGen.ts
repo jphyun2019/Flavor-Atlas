@@ -19,6 +19,9 @@ export const SPRITE_MODEL = 'claude-opus-5-5';
 export const NEAR_COPY = 0.9;
 const HOLD_MS = 24 * 3600_000;
 const NEIGHBOURS = 6;
+/** Most sprites shown as the house style sheet. */
+const STYLE_MAX = 40;
+const VESSELS = new Set(['bowl', 'pot', 'plate', 'curryPlate', 'tray']);
 
 export type SpriteTarget = { dish: string } | { proposal: DishCheck };
 
@@ -45,7 +48,8 @@ function describe(d: DishDraft): string {
 function options(j: unknown): Step[][] | null {
   const list = (j as { options?: unknown } | null)?.options;
   if (!Array.isArray(list)) return null;
-  const out = list.slice(0, 3).map(o => validSteps((o as { steps?: unknown } | null)?.steps)).filter((x): x is Step[] => x !== null);
+  // an option must open with a vessel: without one the food floats on nothing
+  const out = list.slice(0, 3).map(o => validSteps((o as { steps?: unknown } | null)?.steps)).filter((x): x is Step[] => x !== null && VESSELS.has(x[0].op));
   return out.length ? out : null;
 }
 
@@ -93,9 +97,15 @@ export async function spriteDraft(s: Store, m: Model, player: string, target: Sp
     { type: 'text', text: `Worked examples: these step lists draw the sprites in the first image, left to right.\n${examples.map(([id, st]) => `${words(id)}: ${JSON.stringify(st)}`).join('\n')}` },
     { type: 'image', png: encodePng(examples.map(([, st]) => drawSteps(st, 1)), 4, 8, '#f3ead6') },
   ];
+  // the house style: every drawn sprite, in rows of 10 so the images stay sharp
+  const style = drawn.slice(0, STYLE_MAX);
+  if (style.length) {
+    content.push({ type: 'text', text: `House style: these are the sprites already in the game (rows left to right: ${style.map(x => x.d.name).join(', ')}). Your options must look exactly like they belong in this set, even for a kind of food the set does not have yet: the same vessels, palette and saturation, outline, proportions, size on the grid and amount of detail.` });
+    for (let i = 0; i < style.length; i += 10) content.push({ type: 'image', png: encodePng(style.slice(i, i + 10).map(x => x.g), 4, 8, '#f3ead6') });
+  }
   if (near.length) {
     content.push(
-      { type: 'text', text: `Already in the game, do not copy (left to right): ${near.map(x => x.d.name).join(', ')}.` },
+      { type: 'text', text: `Closest dishes already in the game (left to right): ${near.map(x => x.d.name).join(', ')}. Match their style; do not copy their drawings.` },
       { type: 'image', png: encodePng(near.map(x => x.g), 4, 8, '#f3ead6') },
     );
   }
@@ -107,7 +117,9 @@ export async function spriteDraft(s: Store, m: Model, player: string, target: Sp
     return !drawn.some(x => similarity(g, x.g) >= NEAR_COPY);
   });
 
-  const first = await runAi(s, m, { player, kind, dish: dishId, admin, now, req, parse: options });
+  let first = await runAi(s, m, { player, kind, dish: dishId, admin, now, req, parse: options });
+  // sprite answers are plain JSON (no schema), so a malformed answer gets one more try
+  if (first.ok === false && first.reason === 'failed' && inTime()) first = await runAi(s, m, { player, kind: 'fix', dish: dishId, admin, now, req, parse: options });
   if (first.ok === false) return first.reason === 'player_limit' ? { status: 429, body: { error: 'player_limit' } } : { status: 503, body: { error: 'ai_unavailable', reason: first.reason } };
   let picks = fresh(first.value);
 

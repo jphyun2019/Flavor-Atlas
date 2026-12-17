@@ -29,6 +29,8 @@ Style rules:
 - No lone single pixels of noise and no one-pixel spurs; texture comes from motifs and patterns.
 - Recognisable at 24 x 24: show the one or two features that make this dish this dish (its noodles, its garnish, its sauce colour, its vessel). Fewer, bigger shapes beat many small ones.
 - Use the dish's real colours. Keep everything inside the grid; leave a margin of at least one pixel for the outline.
+- Every option starts with a vessel step (bowl, pot, plate, curryPlate or tray); food never floats on nothing.
+- Shape first: the food's silhouette must say what it is before any garnish. Noodles show as strands (strands, or a mound with texture "swirl"); a smooth pale mound reads as rice, so never put one under noodles or meat unless the dish is served on rice. Food that is not a heap or a soup (tacos, sandwiches, skewers, dumplings, wraps, buns) keeps its real outline: draw it with ellipse, rect and patch pieces, for example a taco as a folded half-moon tortilla seen from the side with the filling along its open top edge.
 - At most 40 steps per option.
 
 Answer with only a JSON object, no other text:
