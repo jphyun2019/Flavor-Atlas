@@ -116,6 +116,7 @@ export async function postCook(s: Store, uid: string, body: unknown, now: string
   const cook = await s.insertCook({
     player: uid, dish: body.dish, cookedAt: new Date(Date.parse(body.at)).toISOString(), utcOffset: parseOffset(body.at),
     loggedAt: now, imported: false, note: typeof body.note === 'string' && body.note.trim() ? body.note.trim() : null,
+    clientId: null,
   });
   return ok({ cook, progress: await recompute(s, uid, now) }, 201);
 }

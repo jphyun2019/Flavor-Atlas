@@ -1,7 +1,11 @@
 // Store backed by Supabase with the service role key (bypasses RLS; server only).
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type { Size } from '../../src/game/types.js';
-import { TakenError, type CatalogDish, type CookRow, type Profile, type ProgressRow, type Store } from './store.js';
+import {
+  TakenError, type CatalogDish, type CookRow, type DishCheck, type Notice, type PendingDish, type Profile, type ProgressRow,
+  type SpriteDraft, type Store,
+} from './store.js';
+import type { SpriteData } from '../../src/sprite/types.js';
 import { normName } from './validate.js';
 
 type Row = Record<string, unknown>;
@@ -20,11 +24,17 @@ export function checkWrite(r: { data?: unknown; error: { message: string } | nul
 const dish = (r: Row): CatalogDish => ({
   id: r.id as string, name: r.name as string, cuisines: r.cuisines as string[], ingredients: r.ingredients as string[],
   status: r.status as CatalogDish['status'], source: r.source as CatalogDish['source'], addedBy: (r.added_by as string) ?? null,
+  sprite: (r.sprite as SpriteData) ?? null, aliases: (r.aliases as string[]) ?? [], category: (r.category as string) ?? null,
+  native: (r.native as string) ?? null, roman: (r.roman as string) ?? null, english: (r.english as string) ?? null,
+});
+const draft = (r: Row): SpriteDraft => ({
+  id: r.id as string, player: r.player as string, key: r.key as string, options: r.options as SpriteDraft['options'],
+  status: r.status as SpriteDraft['status'], createdAt: r.created_at as string, expiresAt: r.expires_at as string,
 });
 const cook = (r: Row): CookRow => ({
   id: r.id as string, player: r.player as string, dish: r.dish as string, cookedAt: (r.cooked_at as string) ?? null,
   utcOffset: (r.utc_offset as number) ?? null, loggedAt: (r.logged_at as string) ?? null, imported: r.imported as boolean,
-  note: (r.note as string) ?? null,
+  note: (r.note as string) ?? null, clientId: (r.client_id as string) ?? null,
 });
 const profile = (r: Row): Profile => ({
   id: r.id as string, chefName: (r.chef_name as string) ?? null, username: (r.username as string) ?? null, avatarDish: (r.avatar_dish as string) ?? null,
@@ -34,10 +44,12 @@ const profile = (r: Row): Profile => ({
 const progress = (r: Row): ProgressRow => ({
   player: r.player as string, xp: r.xp as number, level: r.level as number, gold: r.gold as number,
   cuisines: r.cuisines as ProgressRow['cuisines'], ingredients: r.ingredients as ProgressRow['ingredients'],
-  dishes: r.dishes as ProgressRow['dishes'], quests: r.quests as unknown[], rulesVersion: r.rules_version as number,
+  dishes: r.dishes as ProgressRow['dishes'], quests: r.quests as unknown[], awards: (r.awards as string[]) ?? [], rulesVersion: r.rules_version as number,
   updatedAt: r.updated_at as string,
 });
-const DISH_COLS = 'id, name, cuisines, ingredients, status, source, added_by';
+const DISH_COLS = 'id, name, cuisines, ingredients, status, source, added_by, sprite, aliases, category, native, roman, english';
+/** Postgres unique violation. */
+const UNIQUE = '23505';
 /** Escape for a PostgREST ilike pattern: names are compared case-insensitively, then normalized here. */
 const like = (s: string) => s.replace(/[\\%_*]/g, c => `\\${c}`);
 
@@ -105,9 +117,16 @@ export function supabaseStore(db: SupabaseClient = serviceClient()): Store {
       return r.count ?? 0;
     },
     async insertCook(c) {
-      return cook(check(await db.from('cooks').insert({
+      const r = await db.from('cooks').insert({
         player: c.player, dish: c.dish, cooked_at: c.cookedAt, utc_offset: c.utcOffset, logged_at: c.loggedAt, imported: c.imported, note: c.note,
-      }).select('*').single()));
+        client_id: c.clientId,
+      }).select('*').single();
+      if (r.error?.code === UNIQUE) throw new TakenError('client id used');
+      return cook(check(r));
+    },
+    async cookByClientId(player, clientId) {
+      const rows = check(await db.from('cooks').select('*').eq('player', player).eq('client_id', clientId));
+      return rows.length ? cook(rows[0]) : null;
     },
     async deleteCook(player, id) {
       return check(await db.from('cooks').update({ deleted_at: new Date().toISOString() }).eq('id', id).eq('player', player)
@@ -120,7 +139,7 @@ export function supabaseStore(db: SupabaseClient = serviceClient()): Store {
     async saveProgress(p) {
       checkWrite(await db.from('progress').upsert({
         player: p.player, xp: p.xp, level: p.level, gold: p.gold, cuisines: p.cuisines, ingredients: p.ingredients,
-        dishes: p.dishes, quests: p.quests, rules_version: p.rulesVersion, updated_at: p.updatedAt,
+        dishes: p.dishes, quests: p.quests, awards: p.awards, rules_version: p.rulesVersion, updated_at: p.updatedAt,
       }));
     },
     async players() {
@@ -154,8 +173,122 @@ export function supabaseStore(db: SupabaseClient = serviceClient()): Store {
       if (p.onboardedAt !== undefined) row.onboarded_at = p.onboardedAt;
       const r = await db.from('profiles').upsert(row).select('*').single();
       // 23505: unique violation, when another player took the username a moment ago
-      if (r.error?.code === '23505') throw new TakenError('username taken');
+      if (r.error?.code === UNIQUE) throw new TakenError('username taken');
       return profile(check(r));
+    },
+
+    async allDishes() {
+      const out: CatalogDish[] = [];
+      for (let from = 0; ; from += 1000) {
+        const page = check(await db.from('dishes').select(DISH_COLS).order('id').range(from, from + 999));
+        out.push(...page.map(dish));
+        if (page.length < 1000) return out;
+      }
+    },
+    async setSpriteIfEmpty(id, sp) {
+      // one conditional update: whoever's request lands first sets it
+      const set = check(await db.from('dishes').update({ sprite: sp }).eq('id', id).is('sprite', null).select('id'));
+      if (set.length) return null;
+      const rows = check(await db.from('dishes').select('sprite').eq('id', id));
+      if (!rows.length) throw new Error(`no dish ${id}`);
+      return rows[0].sprite as SpriteData;
+    },
+    async setSprite(id, sp) { checkWrite(await db.from('dishes').update({ sprite: sp }).eq('id', id)); },
+    async insertPendingDish(id, d, addedBy) {
+      const r = await db.from('dishes').insert({
+        id, name: d.name, native: d.native ?? null, roman: d.roman ?? null, english: d.english ?? null, cuisines: d.cuisines,
+        ingredients: d.ingredients, category: d.category, source: 'player', added_by: addedBy, status: 'pending',
+        proposal: d.proposal, sprite: d.sprite,
+      }).select(DISH_COLS).single();
+      if (r.error?.code === UNIQUE) throw new TakenError('dish exists');
+      return dish(check(r));
+    },
+    async pendingDishes() {
+      return check(await db.from('dishes').select(`${DISH_COLS}, proposal, created_at`).eq('status', 'pending').order('created_at'))
+        .map(r => ({ ...dish(r), proposal: r.proposal as PendingDish['proposal'], createdAt: r.created_at as string }));
+    },
+    async updateDish(id, patch) {
+      const row: Row = {};
+      for (const [k, v] of Object.entries(patch)) if (v !== undefined) row[k] = v;
+      if (Object.keys(row).length) checkWrite(await db.from('dishes').update(row).eq('id', id));
+    },
+    async moveCooks(from, to) {
+      const rows = check(await db.from('cooks').update({ dish: to }).eq('dish', from).select('player'));
+      return [...new Set(rows.map(r => r.player as string))];
+    },
+    async rejectedName(n, cuisine) {
+      const rows = check(await db.from('dishes').select('name, cuisines').eq('status', 'rejected').contains('cuisines', [cuisine]));
+      return rows.some(r => normName(r.name as string) === normName(n) && (r.cuisines as string[])[0] === cuisine);
+    },
+    async pendingCount(player) {
+      const r = await db.from('dishes').select('id', { count: 'exact', head: true }).eq('status', 'pending').eq('added_by', player);
+      if (r.error) throw new Error(r.error.message);
+      return r.count ?? 0;
+    },
+    async playersWithCooksOf(id) {
+      const out = new Set<string>();
+      for (let from = 0; ; from += 1000) {
+        const page = check(await db.from('cooks').select('player').eq('dish', id).is('deleted_at', null).order('id').range(from, from + 999));
+        page.forEach(r => out.add(r.player as string));
+        if (page.length < 1000) return [...out];
+      }
+    },
+    async putDraft(d) {
+      checkWrite(await db.from('sprite_drafts').upsert({
+        id: d.id, player: d.player, key: d.key, options: d.options, status: d.status, created_at: d.createdAt, expires_at: d.expiresAt,
+      }));
+    },
+    async draftFor(player, key, now) {
+      const rows = check(await db.from('sprite_drafts').select('*').eq('player', player).eq('key', key).eq('status', 'held')
+        .gt('expires_at', now).order('created_at', { ascending: false }).limit(1));
+      return rows.length ? draft(rows[0]) : null;
+    },
+    async markDraft(id, status) { checkWrite(await db.from('sprite_drafts').update({ status }).eq('id', id)); },
+    async aiSpend(since) {
+      let total = 0;
+      for (let from = 0; ; from += 1000) {
+        const page = check(await db.from('ai_calls').select('cost_micros').gte('started_at', since).order('id').range(from, from + 999));
+        page.forEach(r => { total += (r.cost_micros as number) ?? 0; });
+        if (page.length < 1000) return total;
+      }
+    },
+    async aiCount(player, kind, since) {
+      const r = await db.from('ai_calls').select('id', { count: 'exact', head: true }).eq('player', player).eq('kind', kind)
+        .gte('started_at', since).or('ok.is.null,ok.eq.true');
+      if (r.error) throw new Error(r.error.message);
+      return r.count ?? 0;
+    },
+    async aiStart(row) {
+      const r = check(await db.from('ai_calls').insert({
+        player: row.player, kind: row.kind, dish: row.dish, model: row.model, started_at: row.startedAt,
+      }).select('id').single());
+      return (r as unknown as Row).id as string;
+    },
+    async aiFinish(id, e) {
+      checkWrite(await db.from('ai_calls').update({
+        input_tokens: e.inputTokens, output_tokens: e.outputTokens, cost_micros: e.costMicros, ok: e.ok, finished_at: e.finishedAt,
+      }).eq('id', id));
+    },
+    async addNotice(player, kind, id, into, now) {
+      checkWrite(await db.from('notices').insert({ player, kind, dish: id, into, created_at: now }));
+    },
+    async takeNotices(player, now) {
+      const rows = check(await db.from('notices').update({ seen_at: now }).eq('player', player).is('seen_at', null).select('*'));
+      return rows.map((r): Notice => ({
+        id: r.id as string, kind: r.kind as Notice['kind'], dish: r.dish as string, into: (r.into as string) ?? null, createdAt: r.created_at as string,
+      })).sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+    },
+    async putCheck(c) {
+      const r = check(await db.from('dish_checks').insert({ player: c.player, input: c.input, verdict: c.verdict, created_at: c.createdAt })
+        .select('id').single());
+      return (r as unknown as Row).id as string;
+    },
+    async check(id, player, now) {
+      const since = new Date(Date.parse(now) - 3600_000).toISOString();
+      const rows = check(await db.from('dish_checks').select('*').eq('id', id).eq('player', player).gte('created_at', since));
+      if (!rows.length) return null;
+      const r = rows[0];
+      return { id: r.id as string, player: r.player as string, input: r.input as DishCheck['input'], verdict: r.verdict, createdAt: r.created_at as string };
     },
   };
 }
