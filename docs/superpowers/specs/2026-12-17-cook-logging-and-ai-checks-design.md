@@ -106,8 +106,8 @@ description of what is in it (up to 200 characters).
     from the known ingredient list), and any flavour ingredients we do not track, as plain text.
 - The server checks every id in the answer against the database and drops anything it does not know.
 - Candidates also include other players' pending and rejected proposals (server reads with the service
-  key). A `same_as` pointing at one of those is not shown to the player; it goes to Jonny as a note
-  ("same as a pending proposal") so his queue groups them. A "No, it's different" override is flagged
+  key). A `same_as` pointing at a pending one lets the player join it (see Joining a proposal); one
+  pointing at a rejected one is refused. A "No, it's different" override is flagged
   in the queue. A player cannot re-propose a name Jonny rejected for that cuisine.
 
 **What the player sees.**
@@ -118,11 +118,21 @@ description of what is in it (up to 200 characters).
 - Otherwise the player confirms, then three sprite options are generated and the player picks one.
 
 **A proposal is all or nothing (Jonny, 2026-12-17).** The dish is created (`status = 'pending'`, in
-Jonny's queue) only when every step is done: check, confirm, sprite picked. If the player leaves
-partway, nothing is created. What the AI already produced (its verdict and draft, and the three
-sprite options if it got that far) is held for 24 hours for that player and that dish name, so
-proposing the same dish again within the day resumes from there at no new AI cost. After 24 hours it
-is discarded.
+Jonny's queue) only when every step is done: check, confirm, sprite picked. Players cannot hold a
+draft: if they leave partway, nothing is created and they start again from the search box. The new
+attempt reruns the check, so if another player's proposal of the same dish went in meanwhile, it shows
+up (see Joining a proposal). Only the three sprite pictures are kept, for 24 hours, for that player and
+that dish name: if they start over and reach the sprite step again, they pick from the same three
+instead of paying for new ones. The rerun check uses one more check from their daily allowance.
+
+**Joining a proposal.** When the check finds someone else's pending proposal of the same dish, the
+player sees "Already proposed, waiting for approval" with its sprite, and logs their cook on that
+pending dish instead of making a copy. Their cook follows the same pending rules (takes a daily slot,
+pays once approved). So a pending dish is visible to its proposer and to anyone who joined it.
+
+**Two proposals at once.** If two players finish the same dish before either check sees the other,
+both land in Jonny's queue, grouped as likely copies. Jonny approves one and merges the other into
+it: the second player's cooks move over and their sprite is dropped.
 
 **While pending** the dish is visible only to the player who proposed it (and to admins). They can log
 cooks against it; those cooks are saved but earn nothing (no XP, stars or levels) until approval.
@@ -139,7 +149,7 @@ Actions:
 | Action | Effect |
 |---|---|
 | Approve | Optionally edit names, cuisine, category, ingredients first; status becomes `live`; aliases are generated; the proposer's progress is recomputed |
-| Merge into a dish | The proposer's cooks move to the chosen existing dish; the pending dish is deleted; progress is recomputed |
+| Merge into a dish | Into a live dish or another pending one: the cooks move to that dish, this one is deleted, progress is recomputed for everyone affected |
 | Reject | Status becomes `rejected`; its cooks stay saved but never count |
 | Redraw sprite | One new set of three options, which Jonny picks from |
 
@@ -182,11 +192,10 @@ of a pending dish):
 - The first pick is final; players never redraw. Only Jonny can redraw, from the admin panel. Sprites
   of listed dishes publish without review (their prompt contains no player text).
 - Listed dish, picker closed without choosing: the cook is already saved (the dish exists), so it shows
-  the plain plate for now. The three options are held for that player for 24 hours and offered again
+  the plain plate for now. The three pictures are kept for that player for 24 hours and offered again
   when they open the dish; after that they are discarded and the next player to cook it starts a new set.
-- Held results (24 hours, for proposals and listed dishes) live in the `sprite_drafts` table with an
-  `expires_at`, not in Vercel's runtime cache: that cache is per region and can drop entries early, and
-  a miss would mean paying for the same AI call twice.
+- Kept pictures live in the `sprite_drafts` table with an `expires_at`, not in Vercel's runtime cache:
+  that cache is per region and can drop entries early, and a miss would mean paying twice.
 - Calls finish inside one request: Vercel's default function timeout is 300 seconds on every plan,
   and a sprite set should take well under that. Set `maxDuration` on the AI endpoints explicitly.
 - If the AI budget is used up, the dish keeps the plain plate and says "sprite coming soon"; Jonny can
@@ -265,10 +274,9 @@ would remove the per-player choice and spend on dishes nobody cooks.
 
 - `dishes`: add `aliases text[] default '{}'`; `status` allows `live`, `hidden` (kept, as today),
   `pending` and `rejected`; read policy
-  becomes `status = 'live' or added_by = auth.uid()`.
-- `sprite_drafts`: `dish` (or, for a proposal not yet created, the normalized name and cuisine), `player`, `check jsonb`
-  (the AI verdict and draft, proposals only), `options jsonb` (three step lists), `status` (`held`,
-  `picked`, `expired`), `created_at`, `expires_at` (24 hours), `locked_until`.
+  becomes live, or pending and proposed or joined by the reader (a `dish_followers` link or a check on
+  the reader's cooks).
+- `sprite_drafts`: `dish` (or, for a proposal not yet created, the normalized name and cuisine), `player`, `options jsonb` (three step lists), `status` (`held`, `picked`, `expired`), `created_at`, `expires_at` (24 hours), `locked_until`.
 - `ai_calls`: as above. No client access.
 - `recompute` passes each cook's dish status to `derive` (see Rules changes).
 
