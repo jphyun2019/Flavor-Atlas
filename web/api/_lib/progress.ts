@@ -22,13 +22,18 @@ export function toRulesCook(c: CookRow): Cook {
 
 /** Rerun the rules over the player's whole log and save the snapshot. */
 export async function recompute(store: Store, player: string, now: string): Promise<ProgressRow> {
-  const cooks = await store.cooks(player);
+  const [cooks, gone] = await Promise.all([store.cooks(player), store.deletedCooks(player)]);
   const ids = [...new Set(cooks.map(c => c.dish))];
   const [catalog, size] = await Promise.all([store.dishes(ids), store.cuisineSizes()]);
   const dishes: Dish[] = catalog.map(d => ({ id: d.id, cuisines: d.cuisines, flavors: d.ingredients }));
   // only cooks of live dishes pay; pending, rejected and hidden ones still take a daily slot
   const live = new Set(catalog.filter(d => d.status === 'live').map(d => d.id));
-  const gs = derive(dishes, cooks.map(c => ({ ...toRulesCook(c), pays: live.has(c.dish) })), { size });
+  // deleted cooks first: on a tie in log time they keep their slots
+  const log = [
+    ...gone.filter(c => c.cookedAt !== null).map(c => ({ ...toRulesCook(c), pays: false, deleted: true })),
+    ...cooks.map(c => ({ ...toRulesCook(c), pays: live.has(c.dish) })),
+  ];
+  const gs = derive(dishes, log, { size });
   const old = await store.progress(player);
   // XP is earned once per award key and kept, even if the cook behind it is later deleted
   const kept = keptXp(old?.awards ?? [], gs.awards);

@@ -243,6 +243,21 @@ describe('cook logging with sprites', () => {
     const again = await postCook(s, A, { dish: 'bulgogi', at: AT }, NOW);
     expect((again.body as { progress: { xp: number } }).progress.xp).toBe(xp);
   });
+  it('does not free a daily slot when a cook is deleted', async () => {
+    const extra = Array.from({ length: 6 }, (_, i) => ({
+      id: `dish_${i}`, name: `Dish ${i}`, cuisines: ['korean'], ingredients: [], status: 'live' as const, source: 'research' as const,
+      addedBy: null, sprite: { v: 0 as const, handmade: true as const },
+    }));
+    const s = memStore({ dishes: extra });
+    const ids: string[] = [];
+    for (let i = 0; i < 5; i++) ids.push(((await postCook(s, A, { dish: `dish_${i}`, at: AT }, NOW)).body as { cook: { id: string } }).cook.id);
+    const before = (await deleteCook(s, A, ids[4], NOW)).body as { progress: { xp: number } };
+    const sixth = await postCook(s, A, { dish: 'dish_5', at: '2026-12-16T09:00:00-05:00' }, NOW);
+    expect(sixth.status).toBe(201);
+    const p = (sixth.body as { progress: { xp: number; dishes: Record<string, { rewarded: number }> } }).progress;
+    expect(p.dishes.dish_5.rewarded).toBe(0);
+    expect(p.xp).toBe(before.progress.xp);
+  });
   it('does not take a pending dish as an avatar', async () => {
     const s = memStore({ dishes: [PENDING] });
     await postCook(s, A, { dish: 'kimchi_pancake', at: AT }, NOW);

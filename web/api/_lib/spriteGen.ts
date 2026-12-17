@@ -50,7 +50,12 @@ function options(j: unknown): Step[][] | null {
   return out.length ? out : null;
 }
 
-export async function spriteDraft(s: Store, m: Model, player: string, target: SpriteTarget, now: string, admin = false): Promise<Result> {
+/** Follow-up calls start only this soon after the first began, so all calls end before the 300 s limit. */
+const FOLLOW_UP_MS = 150_000;
+
+export async function spriteDraft(s: Store, m: Model, player: string, target: SpriteTarget, now: string, admin = false, clock: () => number = Date.now): Promise<Result> {
+  const t0 = clock();
+  const inTime = () => clock() - t0 <= FOLLOW_UP_MS;
   const all = await s.allDishes();
   let subject: DishDraft, key: string, dishId: string | null, kind: AiKind = 'sprite';
   if ('dish' in target) {
@@ -107,7 +112,7 @@ export async function spriteDraft(s: Store, m: Model, player: string, target: Sp
   if (!first.ok) return first.reason === 'player_limit' ? { status: 429, body: { error: 'player_limit' } } : { status: 503, body: { error: 'ai_unavailable', reason: first.reason } };
   let picks = fresh(first.value);
 
-  if (picks.length) {
+  if (picks.length && inTime()) {
     // one fix pass: the model sees its own renders
     const fix = await runAi(s, m, {
       player, kind: 'fix', dish: dishId, admin, now, parse: options,
@@ -124,7 +129,7 @@ export async function spriteDraft(s: Store, m: Model, player: string, target: Sp
       if (fixed.length >= picks.length) picks = fixed;
     }
   }
-  if (picks.length < 2) {
+  if (picks.length < 2 && inTime()) {
     const again = await runAi(s, m, { player, kind: 'fix', dish: dishId, admin, now, req, parse: options });
     if (again.ok) picks = [...picks, ...fresh(again.value)].slice(0, 3);
   }

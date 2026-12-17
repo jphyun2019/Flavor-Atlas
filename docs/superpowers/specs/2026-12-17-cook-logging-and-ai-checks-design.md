@@ -144,9 +144,10 @@ admins. It cannot be chosen as an avatar (profiles will be public later). They c
 cooks against it; those cooks are saved but earn nothing (no XP, stars or levels) until approval.
 
 **Daily slots (Jonny, 2026-12-17).** A cook of a pending dish uses one of that day's rewarded slots,
-in cooking order, exactly like a cook of a listed dish; it just pays nothing while pending. So
+first logged, first served, exactly like a cook of a listed dish; it just pays nothing while pending. So
 approving, merging or rejecting it never moves points between other cooks: on approval (or merge)
-that slot starts paying the dish's points, on rejection it stays used and pays nothing.
+that slot starts paying the dish's points, on rejection it stays used and pays nothing. A deleted
+cook keeps its slot too, so deleting and relogging (even dated earlier that day) never frees one.
 
 **Jonny's queue** (admin only, a panel in the game behind an admin check in the HUD, with a count badge; no email, Jonny 2026-12-17): each pending dish
 with its sprite, the player's text, the AI's verdict and reason, the close candidates, and its draft.

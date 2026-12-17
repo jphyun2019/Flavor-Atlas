@@ -123,7 +123,8 @@ card too. Rarity is shown by border. It carries no rewards.
   call: whether a capped cook still advances the staple count was not discussed; this is the
   stricter reading.)*
 - (Removed 2026-12-17: the same dish within 12 hours used to count once.)
-- A cook of a pending, rejected or hidden dish takes a daily slot and earns nothing.
+- A cook of a pending, rejected or hidden dish takes a daily slot and earns nothing. Slots go to cooks
+  in the order they were logged; a deleted cook keeps its slot.
 - Earned XP is kept: every award has a key paid once per player ever (see
   `2026-12-17-cook-logging-and-ai-checks-design.md`, Rules changes).
 - Backdating at most 7 days.

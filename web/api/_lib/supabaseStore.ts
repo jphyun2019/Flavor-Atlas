@@ -111,6 +111,14 @@ export function supabaseStore(db: SupabaseClient = serviceClient()): Store {
         if (page.length < 1000) return out;
       }
     },
+    async deletedCooks(player) {
+      const out: CookRow[] = [];
+      for (let from = 0; ; from += 1000) {
+        const page = check(await db.from('cooks').select('*').eq('player', player).not('deleted_at', 'is', null).eq('imported', false).order('id').range(from, from + 999));
+        out.push(...page.map(cook));
+        if (page.length < 1000) return out;
+      }
+    },
     async cooksLoggedSince(player, since) {
       const r = await db.from('cooks').select('id', { count: 'exact', head: true }).eq('player', player).gte('logged_at', since);
       if (r.error) throw new Error(r.error.message);
@@ -257,15 +265,15 @@ export function supabaseStore(db: SupabaseClient = serviceClient()): Store {
         if (page.length < 1000) return total;
       }
     },
-    async aiCount(player, kind, since) {
+    async aiCount(player, kind, since, staleBefore) {
       const r = await db.from('ai_calls').select('id', { count: 'exact', head: true }).eq('player', player).eq('kind', kind)
-        .gte('started_at', since).or('ok.is.null,ok.eq.true');
+        .gte('started_at', since).or(`ok.eq.true,and(ok.is.null,started_at.gte.${staleBefore})`);
       if (r.error) throw new Error(r.error.message);
       return r.count ?? 0;
     },
     async aiStart(row) {
       const r = check(await db.from('ai_calls').insert({
-        player: row.player, kind: row.kind, dish: row.dish, model: row.model, started_at: row.startedAt,
+        player: row.player, kind: row.kind, dish: row.dish, model: row.model, started_at: row.startedAt, cost_micros: row.reserveMicros ?? 0,
       }).select('id').single());
       return (r as unknown as Row).id as string;
     },

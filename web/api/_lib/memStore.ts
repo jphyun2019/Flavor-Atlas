@@ -65,6 +65,7 @@ export function memStore(seed: Partial<MemSeed> = {}): Store & {
     async ingredientIdTaken(id) { return ings.some(i => i.id === id); },
     async ingredientIds(ids) { return ings.filter(i => i.status === 'live' && ids.includes(i.id)).map(i => i.id); },
     async insertIngredient(id, i) { ings.push({ id, name: i.name, status: 'live' }); return { id }; },
+    async deletedCooks(player) { return cookRows.filter(c => c.player === player && c.deleted && !c.imported).map(({ deleted: _d, ...c }) => clone(c)); },
     async cooks(player) { return cookRows.filter(c => c.player === player && !c.deleted).map(({ deleted: _d, ...c }) => clone(c)); },
     async cooksLoggedSince(player, since) {
       return cookRows.filter(c => c.player === player && c.loggedAt !== null && c.loggedAt >= since).length;
@@ -160,10 +161,10 @@ export function memStore(seed: Partial<MemSeed> = {}): Store & {
       if (d) d.status = status;
     },
     async aiSpend(since) { return ai.filter(r => r.startedAt >= since).reduce((n, r) => n + (r.costMicros ?? 0), 0); },
-    async aiCount(player, kind, since) {
-      return ai.filter(r => r.player === player && r.kind === kind && r.startedAt >= since && r.ok !== false).length;
+    async aiCount(player, kind, since, staleBefore) {
+      return ai.filter(r => r.player === player && r.kind === kind && r.startedAt >= since && (r.ok === true || (r.ok === undefined && r.startedAt >= staleBefore))).length;
     },
-    async aiStart(row) { const id = crypto.randomUUID(); ai.push({ ...row, id }); return id; },
+    async aiStart({ reserveMicros, ...row }) { const id = crypto.randomUUID(); ai.push({ ...row, id, costMicros: reserveMicros ?? 0 }); return id; },
     async aiFinish(id, end) { const r = ai.find(x => x.id === id); if (r) Object.assign(r, end); },
     async addNotice(player, kind, dish, into, now) {
       notices.push({ id: crypto.randomUUID(), player, kind, dish, into, createdAt: now, seenAt: null });

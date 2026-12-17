@@ -72,6 +72,8 @@ export interface AiCallStart {
   dish: string | null;
   model: string;
   startedAt: string;
+  /** Worst-case cost held against the caps until the call finishes (or forever, if it never does). */
+  reserveMicros?: number;
 }
 
 export interface AiCallEnd {
@@ -168,6 +170,8 @@ export interface Store {
   insertIngredient(id: string, i: NewIngredient, addedBy: string): Promise<{ id: string }>;
   /** Live (not deleted) cooks of this player. */
   cooks(player: string): Promise<CookRow[]>;
+  /** This player's deleted, non-imported cooks (they keep their daily slots in the rules). */
+  deletedCooks(player: string): Promise<CookRow[]>;
   /** Cooks this player logged at or after `since`, deleted ones included (for rate limits). */
   cooksLoggedSince(player: string, since: string): Promise<number>;
   insertCook(c: Omit<CookRow, 'id'>): Promise<CookRow>;
@@ -213,8 +217,9 @@ export interface Store {
 
   /** Micro-dollars spent on AI calls started at or after `since`. */
   aiSpend(since: string): Promise<number>;
-  /** This player's calls of this kind since `since` that did not fail (failed ones are refunded). */
-  aiCount(player: string, kind: AiKind, since: string): Promise<number>;
+  /** This player's calls of this kind since `since` that succeeded or are still running (started at or after
+   *  `staleBefore`); failed calls and calls that never finished are refunded. */
+  aiCount(player: string, kind: AiKind, since: string, staleBefore: string): Promise<number>;
   aiStart(row: AiCallStart): Promise<string>;
   aiFinish(id: string, end: AiCallEnd): Promise<void>;
 
