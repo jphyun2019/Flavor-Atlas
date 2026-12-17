@@ -152,7 +152,7 @@ export async function adminDish(s: Store, model: () => Model, uid: string, id: s
     return { status: 200, body: { ok: true, players: players.length } };
   }
 
-  await s.updateDish(id, { status: 'rejected' });
+  await s.updateDish(id, { status: 'rejected', proposal: null });
   await settle(s, await s.playersWithCooksOf(id), 'rejected', id, null, now);
   return { status: 200, body: { ok: true } };
 }

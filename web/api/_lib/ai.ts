@@ -56,8 +56,19 @@ export type Refusal = 'player_limit' | 'budget' | 'off';
 
 /** A call that has not finished after this long was killed (functions stop at 300 s); it is refunded. */
 const STALE_MS = 6 * 60_000;
-/** Input tokens assumed when reserving a call's worst-case cost (prompt with images and catalog). */
-const RESERVE_INPUT = 40_000;
+/** Input tokens of a request, estimated on the high side: text at 3 characters a token, images by size. */
+export function estimateInput(req: AiRequest): number {
+  let n = Math.ceil(req.system.length / 3);
+  for (const c of req.content) {
+    if (c.type === 'text') n += Math.ceil(c.text.length / 3);
+    else {
+      // PNG width and height sit at bytes 16 to 23; the API counts about one token per 750 pixels
+      const dv = new DataView(c.png.buffer, c.png.byteOffset, c.png.byteLength);
+      n += c.png.byteLength >= 24 ? Math.ceil((dv.getUint32(16) * dv.getUint32(20)) / 750) + 100 : 1600;
+    }
+  }
+  return n;
+}
 
 /** `mine`: the caller's own call is already in the ledger (reserved), so it may meet but not pass the limits. */
 export async function allowance(s: Store, player: string, kind: AiKind, now: string, admin: boolean, mine = false): Promise<'ok' | Refusal> {
@@ -71,7 +82,8 @@ export async function allowance(s: Store, player: string, kind: AiKind, now: str
   const d = new Date(now);
   const day = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate())).toISOString();
   const month = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1)).toISOString();
-  const share = kind === 'sprite' || kind === 'redraw' ? SPRITE_SHARE : 1;
+  // sprite sets, their redraws and their extra calls ('fix') all stop at the sprite share
+  const share = kind === 'sprite' || kind === 'redraw' || kind === 'fix' ? SPRITE_SHARE : 1;
   const [daySpent, monthSpent] = await Promise.all([s.aiSpend(day), s.aiSpend(month)]);
   const over = (spent: number, cap: number) => (mine ? spent > cap : spent >= cap);
   if (over(daySpent, usd('AI_DAILY_USD', 2) * 1e6 * share) || over(monthSpent, usd('AI_MONTHLY_USD', 10) * 1e6 * share)) return 'budget';
@@ -89,12 +101,30 @@ export interface RunOpts<T> {
   parse: (j: unknown) => T | null;
 }
 
+/**
+ * Takes one unit of a player's allowance (a sprite set, say) before any model call is made: a ledger
+ * row of this kind that costs nothing itself, checked again once written so parallel requests cannot
+ * pass the limit together. Finish it with `finishUnit`: delivered counts it, otherwise it is refunded.
+ */
+export async function reserveUnit(s: Store, o: { player: string; kind: AiKind; dish?: string | null; model: string; now: string; admin: boolean }): Promise<{ ok: true; id: string } | { ok: false; reason: Refusal }> {
+  const a = await allowance(s, o.player, o.kind, o.now, o.admin);
+  if (a !== 'ok') return { ok: false, reason: a };
+  const id = await s.aiStart({ player: o.player, kind: o.kind, dish: o.dish ?? null, model: o.model, startedAt: o.now, reserveMicros: 0 });
+  const again = await allowance(s, o.player, o.kind, o.now, o.admin, true);
+  if (again !== 'ok') { await finishUnit(s, id, false); return { ok: false, reason: again }; }
+  return { ok: true, id };
+}
+
+export async function finishUnit(s: Store, id: string, delivered: boolean): Promise<void> {
+  await s.aiFinish(id, { inputTokens: 0, outputTokens: 0, costMicros: 0, ok: delivered, finishedAt: new Date().toISOString() });
+}
+
 export async function runAi<T>(s: Store, m: Model, o: RunOpts<T>): Promise<{ ok: true; value: T } | { ok: false; reason: Refusal | 'failed' }> {
   const a = await allowance(s, o.player, o.kind, o.now, o.admin);
   if (a !== 'ok') return { ok: false, reason: a };
   // Reserve the worst case first, then check again with the reservation counted: parallel requests
   // all see each other's rows, so together they cannot pass a limit (some may be refused early).
-  const reserveMicros = costMicros(o.req.model, RESERVE_INPUT, o.req.maxTokens, 0);
+  const reserveMicros = costMicros(o.req.model, estimateInput(o.req), o.req.maxTokens, 0);
   const id = await s.aiStart({ player: o.player, kind: o.kind, dish: o.dish ?? null, model: o.req.model, startedAt: o.now, reserveMicros });
   const again = await allowance(s, o.player, o.kind, o.now, o.admin, true);
   if (again !== 'ok') {

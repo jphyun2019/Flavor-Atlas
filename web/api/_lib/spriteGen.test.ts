@@ -13,12 +13,13 @@ const ONE = (steps: Step[]) => ({ options: [{ idea: 'x', steps }] });
 const A = ONE(opt('#aa3322')), B = ONE(opt('#2233aa')), C = ONE([{ op: 'plate' }, { op: 'mound', cx: 12, cy: 12, rx: 7, ry: 4, color: '#ddaa33' }]);
 const THREE = { options: [{ idea: 'a', steps: opt('#aa3322') }, { idea: 'b', steps: opt('#2233aa') }, { idea: 'c', steps: [{ op: 'plate' }, { op: 'mound', cx: 12, cy: 12, rx: 7, ry: 4, color: '#ddaa33' }] }] };
 
-function fake(answers: unknown[]): Model & { reqs: AiRequest[] } {
+function fake(answers: unknown[], delayMs = 0): Model & { reqs: AiRequest[] } {
   const m = {
     reqs: [] as AiRequest[],
     async call(req: AiRequest) {
       m.reqs.push(req);
       const json = answers[Math.min(m.reqs.length - 1, answers.length - 1)];
+      if (delayMs) await new Promise(r => setTimeout(r, delayMs));
       return { json, inputTokens: 1000, outputTokens: 1000, cacheReadTokens: 0, model: 'claude-opus-5-5' };
     },
   };
@@ -66,6 +67,53 @@ describe('spriteDraft', () => {
     const m = fake([one, one, THREE, THREE]);
     const r = await spriteDraft(store(), m, P, { dish: 'japchae' }, NOW);
     expect((r.body as { options: Step[][] }).options.length).toBeGreaterThanOrEqual(2);
+  });
+  it('reserves the set once: parallel requests past the limit make no model calls', async () => {
+    const s = store(), m = fake([A, B, C], 20);
+    for (let i = 0; i < 4; i++) {
+      const id = await s.aiStart({ player: P, kind: 'sprite', dish: null, model: 'm', startedAt: NOW });
+      await s.aiFinish(id, { inputTokens: 0, outputTokens: 0, costMicros: 0, ok: true, finishedAt: NOW });
+    }
+    const t = memStore({ dishes: [
+      ...['a', 'b', 'c'].map(x => ({ id: `dish_${x}`, name: `Dish ${x}`, cuisines: ['korean'], ingredients: [], status: 'live' as const, source: 'research' as const, addedBy: null })),
+    ] });
+    for (const r of s.aiRows) await t.aiStart({ player: r.player, kind: r.kind, dish: null, model: 'm', startedAt: NOW }).then(id => t.aiFinish(id, { inputTokens: 0, outputTokens: 0, costMicros: 0, ok: true, finishedAt: NOW }));
+    const rs = await Promise.all(['a', 'b', 'c'].map(x => spriteDraft(t, m, P, { dish: `dish_${x}` }, NOW)));
+    // at most one set gets through (racing requests may all be refused, never more let in)
+    const done = rs.filter(r => r.status === 200).length;
+    expect(done).toBeLessThanOrEqual(1);
+    expect(rs.filter(r => r.status === 429)).toHaveLength(3 - done);
+    expect(m.reqs).toHaveLength(3 * done);
+    // a refused request asks again and gets the last set
+    if (!done) expect((await spriteDraft(t, m, P, { dish: 'dish_a' }, NOW)).status).toBe(200);
+  });
+  it('counts a set as soon as any of its calls delivered', async () => {
+    for (const bad of [0, 1, 2]) {
+      const s = store();
+      const m = { reqs: [] as AiRequest[], async call(req: AiRequest) {
+        const n = m.reqs.push(req) - 1;
+        return { json: n === bad ? { nope: 1 } : [A, B, C][n % 3], inputTokens: 1, outputTokens: 1, cacheReadTokens: 0, model: 'claude-opus-5-5' };
+      } };
+      expect((await spriteDraft(s, m, P, { dish: 'japchae' }, NOW)).status).toBe(200);
+      expect(await s.aiCount(P, 'sprite', '2026-12-16T12:00:00.000Z', '2026-12-17T11:00:00.000Z')).toBe(1);
+    }
+  });
+  it('makes no calls once sprites are over their budget share', async () => {
+    const s = store(), m = fake([A, B, C]);
+    const id = await s.aiStart({ player: null, kind: 'check', dish: null, model: 'm', startedAt: NOW });
+    await s.aiFinish(id, { inputTokens: 0, outputTokens: 0, costMicros: 1_650_000, ok: true, finishedAt: NOW });
+    expect((await spriteDraft(s, m, P, { dish: 'japchae' }, NOW)).status).toBe(503);
+    expect(m.reqs).toHaveLength(0);
+  });
+  it('reserves close to a real set, so two players can draw at once', async () => {
+    const s = store(), m = fake([A, B, C], 20);
+    const t2 = '00000000-0000-4000-8000-00000000000b';
+    const peak = { n: 0 };
+    const start = s.aiStart.bind(s);
+    s.aiStart = async row => { peak.n = Math.max(peak.n, row.reserveMicros ?? 0); return start(row); };
+    const rs = await Promise.all([spriteDraft(s, m, P, { dish: 'japchae' }, NOW), spriteDraft(s, m, t2, { dish: 'japchae' }, NOW)]);
+    expect(rs.map(r => r.status)).toEqual([200, 200]);
+    expect(peak.n).toBeLessThan(150_000);
   });
   it('says when the player is out of sprite sets', async () => {
     const s = store(), m = fake([THREE]);

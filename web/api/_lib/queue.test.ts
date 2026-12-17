@@ -116,6 +116,7 @@ describe('admin queue', () => {
     const s = await store(), m = () => fake({ aliases: [] });
     expect((await adminDish(s, m, ADMIN, 'kimchi_pancake', { action: 'reject' }, NOW, true)).status).toBe(200);
     expect(s.catalog.find(x => x.id === 'kimchi_pancake')!.status).toBe('rejected');
+    expect((s.catalog.find(x => x.id === 'kimchi_pancake') as { proposal?: unknown }).proposal ?? null).toBeNull();
     expect(s.cookRows.filter(c => c.player === P)).toHaveLength(1);
     expect(await points(s, P, 'korean')).toBe(0);
     expect(body(await getMe(s, P, NOW)).notices).toEqual([expect.objectContaining({ kind: 'rejected' })]);
