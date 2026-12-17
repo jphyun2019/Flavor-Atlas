@@ -44,7 +44,7 @@ create index sprite_drafts_player_key on public.sprite_drafts (player, key, crea
 create table public.ai_calls (
   id uuid primary key default gen_random_uuid(),
   player uuid references auth.users (id) on delete set null,
-  kind text not null check (kind in ('check', 'sprite', 'alias', 'redraw')),
+  kind text not null check (kind in ('check', 'sprite', 'fix', 'alias', 'redraw')),
   dish text,
   model text not null,
   input_tokens integer,
