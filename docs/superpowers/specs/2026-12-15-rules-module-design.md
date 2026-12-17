@@ -118,14 +118,17 @@ card too. Rarity is shown by border. It carries no rewards.
 
 ## Guards on rewarded cooks
 
-- At most 3 rewarded cooks per calendar day; further cooks are kept in the log but earn nothing
+- At most 5 rewarded cooks per calendar day (3 until 2026-12-17); further cooks are kept in the log but earn nothing
   (no XP, no region or ingredient points) and do not advance the dish toward staple. *(builder
   call: whether a capped cook still advances the staple count was not discussed; this is the
   stricter reading.)*
-- The same dish twice within 12 hours counts once.
+- (Removed 2026-12-17: the same dish within 12 hours used to count once.)
+- A cook of a pending, rejected or hidden dish takes a daily slot and earns nothing. Slots go to cooks
+  in the order they were logged; a deleted cook keeps its slot.
+- Earned XP is kept: every award has a key paid once per player ever (see
+  `2026-12-17-cook-logging-and-ai-checks-design.md`, Rules changes).
 - Backdating at most 7 days.
-- Imported cooks (the 35 original dishes, marked `imported`, no real dates) are exempt from all
-  three guards and earn full XP and points.
+- Imported cooks (the 35 original dishes, marked `imported`, no real dates) are exempt from the guards and earn full XP and points.
 
 ## Where Jonny stands today (test fixture)
 

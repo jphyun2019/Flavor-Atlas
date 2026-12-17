@@ -1,7 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { RULES_VERSION } from '../../src/game/tables.js';
 import { memStore } from './memStore.js';
-import { COOKS_PER_DAY, deleteCook, getMe, patchProfile, postCook, postDish, postIngredient, postRecompute } from './handlers.js';
+import { COOKS_PER_DAY, deleteCook, getMe, patchProfile, postCook as postCookRaw, postDish, postIngredient, postRecompute } from './handlers.js';
+import type { Store } from './store.js';
+
+/** postCook with a fresh client id unless the body names one. */
+const postCook = (s: Store, uid: string, body: unknown, now: string) =>
+  postCookRaw(s, uid, typeof body === 'object' && body !== null && !('clientId' in body) ? { clientId: crypto.randomUUID(), ...body } : body, now);
 
 const A = '00000000-0000-0000-0000-00000000000a';
 const B = '00000000-0000-0000-0000-00000000000b';
@@ -76,7 +81,8 @@ describe('catalog', () => {
     const r = await postDish(s, A, dish, true);
     expect(r.status).toBe(201);
     expect(r.body).toMatchObject({ dish: { id: 'dakgalbi', source: 'player', addedBy: A } });
-    expect((await postCook(s, B, { dish: 'dakgalbi', at: AT }, NOW)).status).toBe(201);
+    // a new dish has no sprite: the first cook must pick one
+    expect((await postCook(s, B, { dish: 'dakgalbi', at: AT }, NOW)).body).toEqual({ error: 'needs_sprite' });
   });
   it('adds an ingredient', async () => {
     const r = await postIngredient(memStore(), A, { name: 'Perilla oil', type: 'fat', cuisines: ['korean'] }, true);
@@ -159,5 +165,110 @@ describe('recompute all', () => {
     const s = memStore();
     await postCook(s, A, { dish: 'bulgogi', at: AT }, NOW);
     expect(await postRecompute(s, true, NOW)).toEqual({ status: 200, body: { players: 1 } });
+  });
+});
+
+describe('cook logging with sprites', () => {
+  const PENDING = {
+    id: 'kimchi_pancake', name: 'Kimchi pancake', cuisines: ['korean'], ingredients: [], status: 'pending' as const, source: 'player' as const,
+    addedBy: A, sprite: { v: 0 as const, handmade: true as const },
+  };
+  const held = async (s: Store, player = A) => {
+    const id = crypto.randomUUID();
+    await s.putDraft({ id, player, key: 'japchae', options: [[{ op: 'plate' }], [{ op: 'bowl', fill: '#aa2211' }]], status: 'held', createdAt: NOW, expiresAt: '2026-12-17T20:00:00.000Z' });
+    return id;
+  };
+  it('logs one cook for a repeated client id', async () => {
+    const s = memStore(), clientId = crypto.randomUUID();
+    expect((await postCookRaw(s, A, { dish: 'bulgogi', at: AT, clientId }, NOW)).status).toBe(201);
+    const again = await postCookRaw(s, A, { dish: 'bulgogi', at: AT, clientId }, NOW);
+    expect(again.status).toBe(200);
+    expect((await s.cooks(A))).toHaveLength(1);
+    expect((await postCookRaw(s, A, { dish: 'bulgogi', at: AT }, NOW)).status).toBe(400);
+  });
+  it('needs a sprite pick for a dish with no sprite', async () => {
+    const s = memStore();
+    expect(await postCook(s, A, { dish: 'japchae', at: AT }, NOW)).toEqual({ status: 409, body: { error: 'needs_sprite' } });
+    const draftId = await held(s);
+    const r = await postCook(s, A, { dish: 'japchae', at: AT, pick: { draftId, option: 1 } }, NOW);
+    expect(r.status).toBe(201);
+    const d = (await s.dishes(['japchae']))[0];
+    expect(d.sprite).toMatchObject({ v: 1, steps: [{ op: 'bowl', fill: '#aa2211' }], chosenBy: A });
+    expect(await s.draftFor(A, 'japchae', NOW)).toBeNull();
+    expect((await postCook(s, A, { dish: 'japchae', at: AT }, NOW)).status).toBe(201);
+  });
+  it('refuses a pick from someone else\'s draft or a bad option', async () => {
+    const s = memStore();
+    const draftId = await held(s, B);
+    expect((await postCook(s, A, { dish: 'japchae', at: AT, pick: { draftId, option: 0 } }, NOW)).status).toBe(400);
+    const mine = await held(s);
+    expect((await postCook(s, A, { dish: 'japchae', at: AT, pick: { draftId: mine, option: 3 } }, NOW)).status).toBe(400);
+  });
+  it('first pick wins; the second chef saves nothing and sees the winner', async () => {
+    const s = memStore();
+    const a = await held(s, A), b = await held(s, B);
+    expect((await postCook(s, A, { dish: 'japchae', at: AT, pick: { draftId: a, option: 0 } }, NOW)).status).toBe(201);
+    const r = await postCook(s, B, { dish: 'japchae', at: AT, pick: { draftId: b, option: 1 } }, NOW);
+    expect(r.status).toBe(409);
+    expect(r.body).toMatchObject({ error: 'picked_first', sprite: { v: 1, steps: [{ op: 'plate' }] } });
+    expect(await s.cooks(B)).toEqual([]);
+  });
+  it('allows the plain plate only when no sprite set can be drawn', async () => {
+    const s = memStore();
+    expect((await postCook(s, A, { dish: 'japchae', at: AT, plate: true }, NOW)).status).toBe(409);
+    for (let i = 0; i < 5; i++) await s.aiStart({ player: A, kind: 'sprite', dish: null, model: 'm', startedAt: NOW });
+    expect((await postCook(s, A, { dish: 'japchae', at: AT, plate: true }, NOW)).status).toBe(201);
+    expect((await s.dishes(['japchae']))[0].sprite).toBeNull();
+  });
+  it('logs your own pending dish, pays nothing, and fills a daily slot', async () => {
+    const s = memStore({ dishes: [PENDING, { id: 'bulgogi', name: 'Bulgogi', cuisines: ['korean'], ingredients: [], status: 'live', source: 'research', addedBy: null, sprite: { v: 0, handmade: true } }] });
+    expect((await postCook(s, B, { dish: 'kimchi_pancake', at: AT }, NOW)).status).toBe(400);
+    const r = await postCook(s, A, { dish: 'kimchi_pancake', at: AT }, NOW);
+    expect(r.status).toBe(201);
+    expect((r.body as { progress: { xp: number } }).progress.xp).toBe(0);
+  });
+  it('keeps earned XP when the only cook is deleted, but drops stars and the avatar', async () => {
+    const s = memStore();
+    const r = await postCook(s, A, { dish: 'bulgogi', at: AT }, NOW);
+    const xp = (r.body as { progress: { xp: number } }).progress.xp;
+    expect(xp).toBeGreaterThan(0);
+    expect((await patchProfile(s, A, { avatarDish: 'bulgogi' }, NOW)).status).toBe(200);
+    const d = await deleteCook(s, A, (r.body as { cook: { id: string } }).cook.id, NOW);
+    const p = (d.body as { progress: { xp: number; cuisines: Record<string, { points: number }>; awards: string[] } }).progress;
+    expect(p.xp).toBe(xp);
+    expect(p.cuisines.korean?.points ?? 0).toBe(0);
+    expect(p.awards).toContain('cook:bulgogi:1');
+    expect((await s.profile(A))?.avatarDish).toBeNull();
+    // cooking it again earns nothing for the same first-cook award
+    const again = await postCook(s, A, { dish: 'bulgogi', at: AT }, NOW);
+    expect((again.body as { progress: { xp: number } }).progress.xp).toBe(xp);
+  });
+  it('does not free a daily slot when a cook is deleted', async () => {
+    const extra = Array.from({ length: 6 }, (_, i) => ({
+      id: `dish_${i}`, name: `Dish ${i}`, cuisines: ['korean'], ingredients: [], status: 'live' as const, source: 'research' as const,
+      addedBy: null, sprite: { v: 0 as const, handmade: true as const },
+    }));
+    const s = memStore({ dishes: extra });
+    const ids: string[] = [];
+    for (let i = 0; i < 5; i++) ids.push(((await postCook(s, A, { dish: `dish_${i}`, at: AT }, NOW)).body as { cook: { id: string } }).cook.id);
+    const before = (await deleteCook(s, A, ids[4], NOW)).body as { progress: { xp: number } };
+    const sixth = await postCook(s, A, { dish: 'dish_5', at: '2026-12-16T09:00:00-05:00' }, NOW);
+    expect(sixth.status).toBe(201);
+    const p = (sixth.body as { progress: { xp: number; dishes: Record<string, { rewarded: number }> } }).progress;
+    expect(p.dishes.dish_5.rewarded).toBe(0);
+    expect(p.xp).toBe(before.progress.xp);
+  });
+  it('does not take a pending dish as an avatar', async () => {
+    const s = memStore({ dishes: [PENDING] });
+    await postCook(s, A, { dish: 'kimchi_pancake', at: AT }, NOW);
+    expect((await patchProfile(s, A, { avatarDish: 'kimchi_pancake' }, NOW)).status).toBe(400);
+  });
+  it('answers with the progress before the cook', async () => {
+    const s = memStore();
+    await postCook(s, A, { dish: 'bulgogi', at: AT }, NOW);
+    const r = await postCook(s, A, { dish: 'japchae', at: AT, plate: true }, NOW);
+    expect(r.status).toBe(409);
+    const r2 = await postCook(s, A, { dish: 'bulgogi', at: AT }, NOW);
+    expect((r2.body as { before: { dishes: Record<string, { cooks: number }> } }).before.dishes.bulgogi.cooks).toBe(1);
   });
 });

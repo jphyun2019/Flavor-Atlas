@@ -1,0 +1,26 @@
+pelmeni|sour_cream black_pepper|pelmeni; russian dumplings; siberian pelmeni
+blini|sour_cream fish_roe|blini; bliny; russian pancakes; blinchiki
+shchi|sour_cream dill|shchi; cabbage soup russian; sauerkraut soup
+solyanka|pickled_cucumber capers olive|solyanka; selyanka; meat solyanka
+olivier_salad|mayonnaise pickled_cucumber|olivier salad; russian salad; salat olivye
+beef_stroganoff|sour_cream mustard|beef stroganoff; stroganoff; befstroganov
+buckwheat_kasha|butter|grechka; buckwheat kasha; kasha
+syrniki|sour_cream|syrniki; cottage cheese pancakes; tvorog pancakes
+okroshka|kefir dill|okroshka; cold kvass soup; kefir okroshka
+golubtsy|sour_cream|golubtsy; russian cabbage rolls
+ukha|dill bay_leaf|ukha; russian fish soup
+rassolnik|pickled_cucumber|rassolnik; pickle soup
+chicken_kiev|butter dill|chicken kiev; chicken kyiv; kotleta po kievski
+pozharsky_cutlets|butter|pozharsky cutlets; chicken cutlets russian
+kotlety||kotlety; russian meat patties; kotleti
+vinegret|pickled_cucumber dill|vinegret; beet salad russian; vinaigrette salad
+chebureki||chebureki; cheburek; fried meat turnovers
+mimosa_salad|mayonnaise|mimosa salad; salat mimoza
+crab_stick_salad|mayonnaise|crab salad russian; krabovy salat
+eggplant_ikra||eggplant caviar; ikra; baklazhannaya ikra
+draniki|sour_cream|draniki; belarusian potato pancakes
+mushroom_julienne|sour_cream|mushroom julienne; zhyulyen
+lazy_vareniki|sour_cream quark|lazy vareniki; lenivye vareniki
+paskha|quark vanilla|paskha; easter cheese dessert
+pastila||pastila; apple pastila; kolomna pastila
+kissel|cranberry|kissel; kisel; berry jelly drink

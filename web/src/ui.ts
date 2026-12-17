@@ -10,7 +10,8 @@ import { nextStar } from './game/rules';
 import { TIER_NAMES, flagBadge, tierOf } from './landmark';
 import { imgHtml } from './pix';
 import { iTally } from './kit';
-import { buildHud, setSheetOpener } from './hud';
+import { buildHud, cookAgain, setSheetOpener } from './hud';
+import { cookHistory, player, reloadKeepingView, removeCook } from './player';
 /* Earth mode: put each dish on its own cuisine's land, spread out (farthest-point picks) */
 function earthDishSlots(){hubs.forEach((H,hi)=>{H.dishes.forEach(o=>o.off=null);if(MODE!=='earth'||!H.disc)return;
  const r=H.IR*2.4,cand=[];const i0=Math.max(0,Math.floor((H.x-r)/FS)),i1=Math.min(FW,Math.ceil((H.x+r)/FS)),j0=Math.max(0,Math.floor((H.y-r)/FS)),j1=Math.min(FH,Math.ceil((H.y+r)/FS));
@@ -48,12 +49,18 @@ function hubCard(H){const c=H.c,cs=H.cs,t=tierOf(H.disc,cs.stars);
  (H.links.length?`<h3>Linked from other cuisines</h3><div class="rows">${H.links.map(row).join('')}</div>`:'')}
 function dishCard(o){const d=o.d,H=o.H;
  return head(d.name,d.native&&d.native!==d.name?d.native:'',d.roman?`${d.roman}, ${d.english}`:d.english,H.h)+
- `<div class="dh"><span class="big">${dImg(d.id)}</span><div><button class="tag" data-hub="${esc(H.id)}">${esc(H.c.name)} <span class="nat">${esc(H.c.native)}</span></button><p class="cnt">${tally(o.n)} ${esc(CNT[Math.min(3,o.n)]||'')}</p></div></div>`+
+ `<div class="dh"><span class="big">${dImg(d.id)}</span><div><button class="tag" data-hub="${esc(H.id)}">${esc(H.c.name)} <span class="nat">${esc(H.c.native)}</span></button><p class="cnt">${tally(o.n)} ${esc(CNT[Math.min(3,o.n)]||'')}</p>${player().signedIn&&d.status!=='rejected'?`<button class="mb sm main" data-again="${esc(d.id)}">Cooked it again</button>`:''}</div></div>`+
  `<h3>Flavor ingredients</h3><div class="rows">${d.flavors.map(ingRow).join('')}</div>`+
  ((d.also||[]).length?`<h3>Also in it</h3><p class="ink">${esc(d.also.join(', '))}</p>`:'')+
  ((d.lineage||[]).length?`<h3>Lineage</h3><p class="ink">${esc(d.lineageNote||'')}</p><div class="tags">${d.lineage.map(id=>`<button class="tag" data-hub="${esc(id)}">${esc(HB[id].c.name)}${HB[id].disc?'':' (uncharted)'}</button>`).join('')}</div>`:'')+
- (d.note?`<p class="ink">${esc(d.note)}</p>`:'')}
-function select(o){st.sel=o;if(!o){card.hidden=true;return}card.innerHTML=o.kind==='dish'?dishCard(o):hubCard(o);card.hidden=false;card.scrollTop=0}
+ (d.note?`<p class="ink">${esc(d.note)}</p>`:'')+
+ (player().signedIn?`<h3>Your cooks</h3>${d.status==='rejected'?'<p class="soft">Not approved: these cooks stay here but never count.</p>':d.status==='pending'?'<p class="soft">Waiting for approval: these cooks count once it is approved.</p>':''}<div class="hist" data-hist="${esc(d.id)}"><p class="soft">Loading...</p></div>`:'')}
+const day=s=>s?new Date(s).toLocaleString('en-US',{month:'short',day:'numeric',year:'numeric'}):'Imported';
+function fillHistory(id){const el=card.querySelector(`[data-hist="${CSS.escape(id)}"]`);if(!el)return;
+ cookHistory(id).then(rows=>{if(!el.isConnected)return;
+  el.innerHTML=rows.length?rows.map(c=>`<div class="hrow"><span class="hd">${esc(day(c.cookedAt))}</span><span class="hnote">${esc(c.note||'')}</span>${c.imported?'':`<button class="mb sm hdel" data-del="${esc(c.id)}">Delete</button>`}</div>`).join(''):'<p class="soft">No cooks yet.</p>'},
+  ()=>{el.innerHTML='<p class="soft">Could not load your cooks.</p>'})}
+function select(o){st.sel=o;if(!o){card.hidden=true;return}card.innerHTML=o.kind==='dish'?dishCard(o):hubCard(o);card.hidden=false;card.scrollTop=0;if(o.kind==='dish'&&player().signedIn)fillHistory(o.d.id)}
 // one name tag for things in the card that only show an icon
 const tip=document.createElement('span');tip.className='ctag';tip.hidden=true;document.getElementById('stage').append(tip);
 card.addEventListener('pointerover',e=>{const t=e.target.closest('[data-tip]');if(!t){tip.hidden=true;return}
@@ -63,6 +70,11 @@ card.addEventListener('pointerleave',()=>{tip.hidden=true});
 card.addEventListener('scroll',()=>{tip.hidden=true});
 card.addEventListener('click',e=>{
  if(e.target.closest('.x')){select(null);return}
+ const ag=e.target.closest('[data-again]');if(ag){cookAgain(ag.dataset.again);return}
+ const del=e.target.closest('[data-del]');if(del){
+  // first click asks, second deletes; points follow the log, earned XP stays
+  if(!del.classList.contains('sure')){del.classList.add('sure');del.textContent='Delete?';return}
+  del.disabled=true;removeCook(del.dataset.del).then(()=>reloadKeepingView(V),()=>{del.disabled=false;del.textContent='Try again'});return}
  const h=e.target.closest('[data-hub]');if(h){const H=HB[h.dataset.hub];select(H);focusOn(H);return}
  const d=e.target.closest('[data-dish]');if(d){const o=DB[d.dataset.dish];select(o);focusOn(o)}
 });

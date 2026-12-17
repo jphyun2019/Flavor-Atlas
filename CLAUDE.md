@@ -29,6 +29,8 @@ new sprites, but it never controls points. See PLAN.md for the roadmap and curre
 | `supabase/migrations/` | Database schema and row-level security (apply with the Supabase connector) |
 | `web/api/` | Vercel functions: every database write (`_lib/handlers.ts` holds the logic, tested with `memStore`) |
 | `tools/seed.py` | Upserts the shared catalog into Supabase; `--player <id>` rewrites a player's imported cooks |
+| `data/research/dish_facts/` | Hand-written per-cuisine dish ingredients and search aliases (`id|ingredients|aliases`); `tools/merge_dish_facts.py` turns them into `data/dish_ingredients.json` and `data/aliases.json` |
+| `data/extra_ingredients.json` | Pantry ingredients added after the research pass (amchur, Old Bay, sage) |
 
 ## Commands
 
@@ -38,6 +40,7 @@ npm run dev                                   # Vite dev server on http://localh
 npm run site                                  # typecheck + production build into web/dist
 npm test                                      # rules module unit tests (Vitest)
 npm run shots [url]                           # screenshots into build/shot_*.png (default url: dev server with ?debug)
+npx --prefix web vite-node tools/shots_cook.ts # cook, new-dish and queue screens against a mocked backend (see the file for the dev server line)
 npm run sprites && npm run paint && npm run export   # after changing tree sprites or map painting
 npm run all                                   # full map rebuild: geo + sprites + paint + export + check (about 4 minutes)
 npm run check                                 # place and enclosed-patch checks
@@ -76,13 +79,16 @@ module (they start with `// @ts-nocheck`; new modules must be strict TypeScript)
 
 ## The rule that matters most: the LLM writes content, the game keeps score
 
-- Points (XP, stars, percentages, Coin, quest progress, proficiency) are derived from the cook log
-  by one pure rules module (`web/src/game/rules.ts`). The only stored copy is each player's
-  `progress` snapshot, written by the server right after it reruns the rules over that player's log;
-  clients can read it and never write it. No entry, prompt or edit can set points.
+- Points (XP, stars, percentages, Coin, quest progress, proficiency) come from the cook log through
+  one pure rules module (`web/src/game/rules.ts`). Stars, staples and levels of ingredients follow the
+  log; XP (and later Coin) is earned once per award key (`cook:<dish>:<n>`, `star:<cuisine>:<k>`...)
+  and kept even if a cook is later deleted (`keptXp`). The only stored copy is each player's
+  `progress` snapshot (with its paid `awards`), written by the server right after it reruns the
+  rules over that player's log; clients can read it and never write it. No entry, prompt or edit can
+  set points.
 - The model may only: search the signature lists, propose a cook-log entry, propose a new dish or
   ingredient (names, native script, ingredients, category), and propose a sprite. The rules module
-  validates every proposal (daily cap of 3 rewarded cooks, same dish within 12 hours counts once,
+  validates every proposal (daily cap of 5 rewarded cooks, cooks of pending dishes pay nothing,
   backdating at most 7 days, known cuisines and ingredients only, no duplicates).
 - Never store point values anywhere else, and never let a client write `progress`, even for
   convenience. Bump `RULES_VERSION` in `tables.ts` when any rule or number changes; outdated

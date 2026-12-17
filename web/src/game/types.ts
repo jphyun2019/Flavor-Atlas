@@ -19,6 +19,10 @@ export interface Cook {
   at: string | null;
   loggedAt: string | null;
   imported: boolean;
+  /** False for a cook of a pending, rejected or hidden dish: it takes a daily slot but earns nothing. */
+  pays?: boolean;
+  /** A cook the player deleted: it still holds its daily slot (taken ahead of live cooks) and counts for nothing else. */
+  deleted?: boolean;
 }
 
 /** Static data the rules read. */

@@ -1,0 +1,59 @@
+coq_au_vin|red_wine lardon bouquet_garni|coq au vin; chicken in red wine; coq au vin rouge
+boeuf_bourguignon|red_wine lardon bouquet_garni|beef bourguignon; boeuf bourguignon; beef burgundy
+french_onion_soup|gruyere butter white_wine thyme|french onion soup; soupe a l'oignon; onion soup gratinee
+ratatouille|herbes_de_provence olive_oil|ratatouille; provencal vegetable stew
+crepe|butter|crepes; crepe; french pancakes; crepe sucree
+cassoulet|thyme bay_leaf|cassoulet; bean stew toulouse; cassoulet de castelnaudary
+bouillabaisse|saffron olive_oil|bouillabaisse; marseille fish stew; rouille
+steak_frites|butter shallot|steak frites; steak and fries; steak au frites
+confit_de_canard|thyme|duck confit; confit de canard; confit duck legs
+croque_monsieur|gruyere dijon_mustard nutmeg|croque monsieur; croque madame; ham cheese toastie
+pot_au_feu|bouquet_garni dijon_mustard|pot au feu; french boiled beef
+steak_tartare|dijon_mustard capers worcestershire_sauce|steak tartare; beef tartare; tartare de boeuf
+escargots|butter parsley|escargots; escargots de bourgogne; snails garlic butter
+moules_marinieres|white_wine shallot parsley|moules marinieres; mussels white wine; moules frites
+salade_nicoise|anchovy olive_oil|salade nicoise; nicoise salad
+gratin_dauphinois|nutmeg|gratin dauphinois; potato gratin; dauphinoise potatoes
+souffle|gruyere nutmeg|souffle; cheese souffle
+blanquette_de_veau|creme_fraiche bouquet_garni|blanquette de veau; veal blanquette
+tartiflette|lardon white_wine|tartiflette; reblochon potato
+sole_meuniere|butter parsley|sole meuniere; sole in brown butter
+omelette|butter|french omelette; omelette baveuse
+jambon_beurre|butter|jambon beurre; parisien sandwich; ham butter baguette
+poulet_roti|butter thyme|roast chicken; poulet roti; french roast chicken
+magret_de_canard||magret de canard; duck breast; magret
+raclette||raclette; melted cheese potatoes
+aligot||aligot; cheese mashed potatoes
+galette_complete|butter|galette complete; buckwheat crepe; galette bretonne
+coquilles_saint_jacques|gruyere white_wine|coquilles saint jacques; scallops gratin
+lobster_bisque|cognac creme_fraiche|lobster bisque; bisque de homard
+rillettes|thyme|rillettes; pork rillettes; rillettes du mans
+terrine|cognac|terrine; pate en terrine; country pate
+tapenade|capers anchovy olive_oil|tapenade; olive spread
+creme_brulee|vanilla|creme brulee; burnt cream
+cuisses_de_grenouille|butter parsley|frog legs; cuisses de grenouille
+foie_gras|fleur_de_sel|foie gras; duck liver
+choucroute_garnie|juniper_berry white_wine|choucroute garnie; alsatian sauerkraut
+fondue_savoyarde|gruyere white_wine|cheese fondue; fondue savoyarde; swiss fondue
+poulet_basquaise|paprika|poulet basquaise; basque chicken
+piperade|paprika olive_oil|piperade; basque peppers eggs
+pan_bagnat|anchovy olive_oil|pan bagnat; nicoise sandwich
+quenelles|nutmeg|quenelles; quenelles de brochet; lyon quenelles
+andouillette|dijon_mustard|andouillette; tripe sausage
+brandade_de_morue|olive_oil|brandade; salt cod brandade
+soupe_au_pistou|basil olive_oil|soupe au pistou; pistou soup
+baeckeoffe|white_wine juniper_berry|baeckeoffe; alsatian casserole
+jambon_persille|parsley white_wine|jambon persille; parsley ham terrine
+carbonnade_flamande|stout dijon_mustard|carbonnade flamande; flemish beef stew
+lapin_a_la_moutarde|dijon_mustard white_wine|lapin a la moutarde; rabbit in mustard
+hachis_parmentier|nutmeg|hachis parmentier; french shepherd's pie
+mousse_au_chocolat||chocolate mousse; mousse au chocolat
+steak_au_poivre|cognac black_pepper|steak au poivre; pepper steak
+poulet_chasseur|white_wine tarragon|poulet chasseur; hunter's chicken
+salade_lyonnaise|lardon wine_vinegar|salade lyonnaise; frisee lardons
+vichyssoise|creme_fraiche|vichyssoise; cold leek potato soup
+crepes_suzette|butter|crepes suzette; flambeed crepes orange
+riz_au_lait||riz au lait; french rice pudding
+lobster_thermidor|cognac dijon_mustard gruyere|lobster thermidor; homard thermidor
+veal_marengo|white_wine|veal marengo; chicken marengo
+couscous_royal|ras_el_hanout harissa|couscous royal; couscous merguez

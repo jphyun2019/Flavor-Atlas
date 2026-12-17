@@ -17,6 +17,7 @@
     "vitest": "2.1.9"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.22.0",
     "@supabase/supabase-js": "^2.120.1",
     "galmuri": "^2.40.3"
   }

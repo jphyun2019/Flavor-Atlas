@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { derive, nextStar } from './rules.js';
+import { awardXp, derive, keptXp, nextStar } from './rules.js';
 import type { Cook, Dish, RulesData } from './types.js';
 
 const data: RulesData = { size: { s: 1, m: 2, l: 3 } };
@@ -58,18 +58,47 @@ describe('region points and stars', () => {
 });
 
 describe('cook guards', () => {
-  it('rewards at most 3 cooks a day', () => {
-    const ds = many('d', 'm', 4);
+  it('five rewarded cooks a day', () => {
+    const ds = many('d', 'm', 6);
     const s = derive(ds, ds.map((d, i) => cook(d.id, 0, 8 + i)), data);
-    expect(s.cuisines.m.dishes).toBe(3);
-    expect(s.dishes.d3).toMatchObject({ cooks: 1, rewarded: 0 });
+    expect(s.cuisines.m.dishes).toBe(5);
+    expect(s.dishes.d5).toMatchObject({ cooks: 1, rewarded: 0 });
   });
 
-  it('counts the same dish within 12 hours once', () => {
+  it('same dish twice in an hour both count', () => {
     const a = [dish('a', 'm')];
-    expect(derive(a, [cook('a', 0, 6), cook('a', 0, 17)], data).dishes.a.rewarded).toBe(1);
-    expect(derive(a, [cook('a', 0, 6), cook('a', 0, 18)], data).dishes.a.rewarded).toBe(2);
-    expect(derive(a, [cook('a', 0, 6), cook('a', 0, 6)], data).dishes.a.rewarded).toBe(1);
+    const one = derive(a, [cook('a', 0, 6)], data).xp;
+    const two = derive(a, [cook('a', 0, 6), cook('a', 0, 6)], data);
+    expect(two.dishes.a.rewarded).toBe(2);
+    expect(two.xp - one).toBe(25);
+  });
+
+  it('pending cook takes a slot and pays nothing', () => {
+    const ds = [...many('d', 'm', 5), dish('p', 'm')];
+    const log: Cook[] = [
+      ...ds.slice(0, 4).map((d, i) => cook(d.id, 0, 8 + i)),
+      { ...cook('p', 0, 12), pays: false },
+      cook('d4', 0, 13),
+    ];
+    const s = derive(ds, log, data);
+    expect(s.dishes.p).toMatchObject({ cooks: 1, rewarded: 0 });
+    expect(s.dishes.d4.rewarded).toBe(0);
+    expect(s.cuisines.m.dishes).toBe(4);
+  });
+
+  it('slots go first logged, first served; a deleted cook keeps its slot', () => {
+    const ds = many('d', 'm', 6);
+    const log: Cook[] = [
+      ...ds.slice(0, 4).map((d, i) => cook(d.id, 0, 12 + i)),
+      { ...cook('d4', 0, 18), deleted: true },
+      // logged after the others, dated earlier that day
+      { ...cook('d5', 0, 8), loggedAt: new Date(Date.UTC(2026, 0, 1, 20)).toISOString() },
+    ];
+    const s = derive(ds, log, data);
+    expect(s.dishes.d4).toMatchObject({ cooks: 0, rewarded: 0 });
+    expect(s.dishes.d5).toMatchObject({ cooks: 1, rewarded: 0 });
+    expect(s.dishes.d3.rewarded).toBe(1);
+    expect(s.cuisines.m.dishes).toBe(4);
   });
 
   it('allows backdating up to 7 days', () => {
@@ -196,5 +225,35 @@ describe('guards against bad entries', () => {
     const times = ['2026-01-01T20:00:00-05:00', '2026-01-01T21:00:00-05:00', '2026-01-01T22:00:00-05:00', '2026-01-02T08:00:00-05:00'];
     const log: Cook[] = ds.map((d, i) => ({ dishId: d.id, at: times[i], loggedAt: times[i], imported: false }));
     expect(derive(ds, log, data).cuisines.m.dishes).toBe(4);
+  });
+});
+
+describe('award keys', () => {
+  it('awards list keys', () => {
+    const s = derive([dish('kimchi_jjigae', 'korean')], [cook('kimchi_jjigae', 0)], { size: { korean: 2 } });
+    expect(s.awards).toContain('cook:kimchi_jjigae:1');
+    expect(s.awards).toContain('cuisine:korean');
+    expect(s.awards.reduce((t, k) => t + awardXp(k), 0)).toBe(s.xp);
+  });
+
+  it('prices every key kind', () => {
+    expect([awardXp('cook:a:1'), awardXp('cook:a:2'), awardXp('cook:a:3'), awardXp('cook:a:9')]).toEqual([30, 25, 25, 5]);
+    expect(awardXp('staple:a')).toBe(40);
+    expect(awardXp('cuisine:m')).toBe(50);
+    expect(awardXp('star:m:3')).toBe(75);
+    expect(awardXp('inglevel:x:2')).toBe(20);
+    expect(awardXp('nonsense')).toBe(0);
+  });
+
+  it('keptXp keeps lost awards and never double pays', () => {
+    const k = keptXp(['cook:a:1', 'star:korean:1'], ['cook:a:1']);
+    expect(k.xp).toBe(30 + 25);
+    expect(k.awards).toEqual(['cook:a:1', 'star:korean:1']);
+  });
+
+  it('pending cooks earn no keys', () => {
+    const s = derive([dish('p', 'm')], [{ ...cook('p', 0), pays: false }], data);
+    expect(s.awards).toEqual([]);
+    expect(s.xp).toBe(0);
   });
 });

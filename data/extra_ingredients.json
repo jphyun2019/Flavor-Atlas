@@ -1,0 +1,5 @@
+[
+ {"id": "amchur", "name": "Amchur (dried mango powder)", "type": "spice", "native": "آمچور / अमचूर", "nativeBy": {"pakistani": "آمچور", "north_indian": "अमचूर"}, "cuisines": ["north_indian", "pakistani"]},
+ {"id": "old_bay", "name": "Old Bay seasoning", "type": "spice", "native": "", "nativeBy": {}, "cuisines": ["american"]},
+ {"id": "sage", "name": "Sage", "type": "herb", "native": "Salvia", "nativeBy": {"italian": "Salvia"}, "cuisines": ["italian", "american"]}
+]

@@ -1,0 +1,58 @@
+pho|fish_sauce star_anise cinnamon ginger thai_basil lime|pho bo; pho ga; vietnamese noodle soup; beef pho; pho noodle soup
+banh_mi|do_chua cilantro soy_sauce birds_eye_chili|banh mi sandwich; vietnamese sandwich; bahn mi; banh mi thit; viet baguette
+bun_cha|=|bun cha hanoi; grilled pork with noodles; hanoi bun cha; bun cha ha noi
+goi_cuon|hoisin_sauce peanuts mint rau_thom|fresh spring rolls; summer rolls; salad rolls; rice paper rolls; nem cuon
+com_tam|fish_sauce nuoc_mau do_chua|broken rice; com tam suon; com tam saigon; broken rice pork chop
+bun_bo_hue|lemongrass mam_tom annatto_oil chili_sauce fish_sauce|hue beef noodle soup; bun bo; spicy beef noodle soup; hue noodles
+banh_xeo|fish_sauce turmeric coconut_milk perilla|vietnamese crepe; sizzling pancake; banh xeo crepe; vietnamese pancake
+cha_gio|fish_sauce|nem ran; vietnamese egg rolls; fried spring rolls; imperial rolls; cha gio
+banh_cuon|fish_sauce fried_shallot|steamed rice rolls; banh cuon nong; rice crepe rolls
+ca_kho_to|nuoc_mau fish_sauce black_pepper|caramelized fish; clay pot fish; ca kho; braised fish
+canh_chua|tamarind fish_sauce rice_paddy_herb|sour fish soup; vietnamese sour soup; canh chua ca
+bun_rieu|fish_sauce mam_tom perilla|crab noodle soup; bun rieu cua; tomato crab soup
+mi_quang|turmeric fish_sauce peanuts rau_thom|quang noodles; my quang; mi quang ga
+cao_lau|soy_sauce five_spice mint|cao lau hoi an; hoi an noodles; cao lau noodles
+cha_ca_la_vong|turmeric dill mam_tom galangal|cha ca hanoi; turmeric fish with dill; cha ca; la vong fish
+thit_kho|nuoc_mau fish_sauce coconut_water|thit kho tau; caramelized pork; braised pork and eggs; thit kho trung
+bo_kho|lemongrass star_anise annatto_oil cinnamon|vietnamese beef stew; bo kho banh mi; beef stew lemongrass
+hu_tieu|fish_sauce dried_shrimp|hu tieu nam vang; hu tieu my tho; kuy teav vietnam; clear noodle soup
+banh_chung|fish_sauce black_pepper|square sticky rice cake; tet cake; banh chung tet
+che||che dessert; vietnamese sweet soup; che ba mau; sweet bean pudding
+xoi||sticky rice; xoi man; xoi xeo; vietnamese sticky rice
+chao|fish_sauce ginger|vietnamese congee; chao ga; rice porridge; chao long
+rau_muong_xao|fish_sauce|stir fried water spinach; morning glory stir fry; rau muong xao toi; ong choy
+bun_thit_nuong|fish_sauce lemongrass peanuts mint|grilled pork vermicelli; bun thit nuong cha gio; vermicelli bowl; noodle bowl
+bo_luc_lac|=|shaking beef; bo luc lac; vietnamese shaking beef; cubed beef
+goi_du_du|fish_sauce lime peanuts rau_ram|papaya salad vietnamese; goi du du bo kho; green papaya salad
+nom_hoa_chuoi|fish_sauce lime rau_ram peanuts|banana blossom salad; goi hoa chuoi; banana flower salad
+banh_beo|fish_sauce dried_shrimp|water fern cake; steamed rice cakes; banh beo hue
+banh_khot|fish_sauce coconut_milk turmeric|mini pancakes; banh khot vung tau; savory coconut cakes
+banh_canh|fish_sauce|tapioca noodle soup; banh canh cua; thick noodle soup
+banh_bot_loc|fish_sauce|tapioca dumplings; clear shrimp dumplings; banh bot loc hue
+bun_dau_mam_tom|mam_tom perilla|tofu and noodles with shrimp paste; bun dau; fried tofu vermicelli
+bun_ca|fish_sauce dill turmeric|fish noodle soup; bun ca hai phong; bun ca ro dong
+bun_cha_ca|fish_sauce|fish cake noodle soup; bun cha ca da nang
+bun_bo_nam_bo|fish_sauce peanuts lemongrass rau_thom|bun bo xao; southern beef noodle salad; dry beef vermicelli
+com_hen|mam_nem peanuts chili_sauce|clam rice; com hen hue; baby clam rice
+com_ga|fish_sauce turmeric rau_ram|hoi an chicken rice; com ga hoi an; vietnamese chicken rice
+com_chien|fish_sauce soy_sauce|vietnamese fried rice; com rang; com chien duong chau
+banh_uot|fish_sauce|steamed rice sheets; banh uot thit nuong; wet cake
+bo_la_lot|fish_sauce lemongrass peanuts|beef in betel leaf; bo nuong la lot; grilled beef wrapped
+bo_bit_tet|soy_sauce oyster_sauce|vietnamese steak and eggs; bo bit tet; beefsteak vietnamese
+lau|fish_sauce lemongrass tamarind|vietnamese hot pot; lau thai; lau ca; hotpot vietnam
+pho_cuon|fish_sauce rau_thom|pho rolls; rolled pho; pho cuon hanoi
+bun_oc|mam_tom perilla|snail noodle soup; bun oc hanoi; snail vermicelli
+oc|lemongrass tamarind chili_sauce|vietnamese snails; oc saigon; snail dishes
+banh_trang_nuong|chili_sauce dried_shrimp|vietnamese pizza; grilled rice paper; dalat pizza
+banh_hoi|scallion_oil fish_sauce|woven rice vermicelli; banh hoi thit nuong
+sup_cua|fish_sauce black_pepper|crab soup; vietnamese crab soup; sup cua trung bac thao
+ga_tan|ginger star_anise|herbal chicken soup; ga tan thuoc bac; black chicken stew
+xoi_gac|coconut_milk|red sticky rice; gac rice; xoi gac tet
+che_troi_nuoc|ginger coconut_milk|glutinous rice balls ginger syrup; banh troi nuoc; floating rice balls
+banh_tet|fish_sauce black_pepper|cylindrical sticky rice cake; banh tet tet; southern rice cake
+banh_gio|fish_sauce black_pepper|pyramid dumpling; banh gio hanoi; leaf rice dumpling
+nem_lui|lemongrass fish_sauce peanuts|nem nuong; grilled pork skewers; lemongrass pork skewers; nem lui hue
+cha_lua|fish_sauce black_pepper|gio lua; vietnamese ham; pork roll; vietnamese bologna
+mi_vit_tiem|soy_sauce star_anise cinnamon|braised duck noodles; mi vit tiem; duck egg noodle soup
+bun_mam|mam_nem lemongrass|fermented fish noodle soup; bun mam mien tay; mekong noodle soup
+dau_phu_sot_ca_chua|fish_sauce|tofu in tomato sauce; dau sot ca chua; tomato tofu

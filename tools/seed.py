@@ -39,6 +39,12 @@ def build(player: str | None) -> dict[str, list[str]]:
     for i in cd['ingredients']:
         ings.setdefault(i['id'], {'id': i['id'], 'name': i['name'], 'native': i.get('native'), 'native_by': None,
                                   'type': i.get('type'), 'cuisines': []})
+    for i in json.loads((ROOT / 'data' / 'extra_ingredients.json').read_text()):
+        ings.setdefault(i['id'], {'id': i['id'], 'name': i['name'], 'native': i.get('native') or None,
+                                  'native_by': i.get('nativeBy') or None, 'type': i.get('type'),
+                                  'cuisines': i.get('cuisines', [])})
+    # hand-written ingredient lists (tools/merge_dish_facts.py); Jonny's own dishes keep their flavors below
+    dish_ings = json.loads((ROOT / 'data' / 'dish_ingredients.json').read_text())
 
     dishes: dict[str, dict] = {}
     for cid, c in sg['cuisines'].items():
@@ -50,7 +56,12 @@ def build(player: str | None) -> dict[str, list[str]]:
                 continue
             dishes[d['id']] = {'id': d['id'], 'name': d['name'], 'native': d.get('native'), 'roman': d.get('roman'),
                                'cuisines': [cid], 'category': d.get('category'), 'tier': d.get('tier'),
-                               'rarity': d.get('rarity'), 'abroad': bool(d.get('abroad')), 'links': d.get('links')}
+                               'rarity': d.get('rarity'), 'abroad': bool(d.get('abroad')), 'links': d.get('links'),
+                               'ingredients': dish_ings.get(d['id'], [])}
+    for r in dishes.values():
+        bad = [i for i in r['ingredients'] if i not in ings]
+        if bad:
+            sys.exit(f"dish {r['id']} uses unknown ingredients {bad}")
     for d in cd['dishes']:
         row = dishes.get(d['id'])
         if row is None:
@@ -77,6 +88,22 @@ def build(player: str | None) -> dict[str, list[str]]:
                 sys.exit(f'duplicate {kind} name {k}: {seen[k]} and {r["id"]}')
             seen[k] = r['id']
 
+    # Dishes drawn by hand in web/src/sprite/hand.ts keep that sprite; the AI never redraws them for players.
+    src = (ROOT / 'web' / 'src' / 'sprite' / 'hand.ts').read_text()
+    block = src[src.index('const DA={'):]
+    block = block[:block.index('\n};')]
+    handmade = set(re.findall(r'^ ([a-z0-9_]+)\(g,R\)', block, re.M))
+    missing = handmade - dishes.keys()
+    if missing:
+        sys.exit(f'hand sprites for unknown dishes {sorted(missing)}')
+    alias_file = ROOT / 'data' / 'aliases.json'
+    aliases = json.loads(alias_file.read_text()) if alias_file.exists() else {}
+    # Every row in one upsert must carry the same keys, so aliases go on all rows or none; sprites are
+    # patched separately so a reseed never clears a sprite a player picked.
+    if alias_file.exists():
+        for r in dishes.values():
+            r['aliases'] = aliases.get(r['id'], [])
+
     files = {
         'cuisines': cuisines,
         'ingredients': list(ings.values()),
@@ -84,6 +111,7 @@ def build(player: str | None) -> dict[str, list[str]]:
                     'lineage_note': None, 'category': None, 'tier': None, 'rarity': None, 'links': None, **r}
                    for r in dishes.values()],
     }
+    files['handmade'] = sorted(handmade)
     if player:
         uuid.UUID(player)
         files['cooks'] = [{'player': player, 'dish': d['id'], 'imported': True}
@@ -132,6 +160,9 @@ def main():
         for i in range(0, len(rows), BATCH):
             request('POST', f'{table}?on_conflict=id', rows[i:i + BATCH], 'resolution=merge-duplicates,return=minimal')
         print(f'upserted {len(rows)} {table}')
+    ids = ','.join(data['handmade'])
+    request('PATCH', f'dishes?id=in.({ids})', {'sprite': {'v': 0, 'handmade': True}}, 'return=minimal')
+    print(f"marked {len(data['handmade'])} hand-drawn sprites")
     if a.player:
         request('DELETE', f'cooks?player=eq.{a.player}&imported=is.true', prefer='return=minimal')
         request('POST', 'cooks', data['cooks'], 'return=minimal')
