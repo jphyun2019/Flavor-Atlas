@@ -55,9 +55,25 @@ function motif(x: unknown): MotifRef | null {
   return null;
 }
 
+/** The main colour of a fill (models often give a pot or a taco a pattern fill where the shape
+ *  takes one colour). */
+function mainHex(x: unknown): string | null {
+  const f = fill(x);
+  if (!f) return null;
+  if (typeof f === 'string') return f;
+  return f.kind === 'lr' ? f.mid : f.kind === 'tb' ? f.top : f.b;
+}
+
 /** One step, cleaned (unknown keys dropped), or null when it breaks a rule. */
-function step(x: unknown): Step | null {
-  if (!isObj(x)) return null;
+function step(raw: unknown): Step | null {
+  if (!isObj(raw)) return null;
+  let x: Obj = raw;
+  // single-colour fields given as a fill object take its main colour (ellipse and rect keep fills)
+  if (x.op !== 'ellipse' && x.op !== 'rect') {
+    for (const k of ['fill', 'shell', 'color', 'hi', 'body', 'rim', 'band']) {
+      if (isObj(x[k])) { const m = mainHex(x[k]); if (m) x = { ...x, [k]: m }; }
+    }
+  }
   const opt = <K extends string>(o: Obj, k: K) => (x[k] === undefined ? o : { ...o, [k]: x[k] });
   switch (x.op) {
     case 'bowl':

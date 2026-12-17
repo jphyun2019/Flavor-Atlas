@@ -39,7 +39,3 @@ Style rules:
 Answer with only a JSON object, no other text:
 {"options": [{"idea": "one line on how this option shows the dish", "steps": [{"op": "bowl", "fill": "#c8431e"}, {"op": "scatter", "n": 6, "motif": {"dot": "#f4e3b0"}}]}]}
 Each step is an object whose "op" is the step name above, with that step's fields beside it.`;
-
-export const FIX_SYSTEM = `${SPRITE_SYSTEM}
-
-You are now reviewing your own drawings. You see how each option rendered (scaled up 8 times, outline added). Fix what reads badly: a shape that hides the dish's key feature, colours that do not match the real dish, muddy or noisy areas, food spilling off the vessel, options that look too much like each other or like the sprites you were told not to copy. Keep each option's idea. Return every option, fixed (unchanged if it is already good).`;
