@@ -28,6 +28,9 @@ export interface CatalogDish {
 export interface Proposal {
   input: { name: string; description?: string };
   check: string;
+  /** The AI's one-line reason and the related dishes it named, for Jonny's queue. */
+  reason?: string;
+  close?: string[];
   createdAt: string;
 }
 
@@ -182,6 +185,10 @@ export interface Store {
 
   /** Every catalog dish whatever its status (for AI candidates and near-copy checks). */
   allDishes(): Promise<CatalogDish[]>;
+  /** Every live ingredient (for the AI check's ingredient list). */
+  allIngredients(): Promise<{ id: string; name: string }[]>;
+  /** Removes a dish with no cooks (undoing a half-made proposal). */
+  deleteDish(id: string): Promise<void>;
   /** Sets the sprite only if the dish has none. Null when set; otherwise the sprite someone else picked first. */
   setSpriteIfEmpty(dish: string, s: SpriteData): Promise<SpriteData | null>;
   /** Admin redraw: replaces the sprite. */

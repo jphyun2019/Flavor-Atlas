@@ -15,7 +15,7 @@ const BAD_NAME = /[\u0000-\u001f<>*%,()"\\]/;
 const ID = /^[a-z0-9_]{1,64}$/;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const NAME_MAX = 80;
-const CATEGORIES = ['soup', 'stew', 'noodle', 'rice', 'dumpling', 'bread', 'grill', 'fried', 'braise', 'salad',
+export const CATEGORIES = ['soup', 'stew', 'noodle', 'rice', 'dumpling', 'bread', 'grill', 'fried', 'braise', 'salad',
   'street', 'snack', 'side', 'dessert', 'drink', 'other'];
 const ING_TYPES = ['spice', 'sauce', 'paste', 'fat', 'stock', 'herb', 'aromatic', 'citrus', 'pickle', 'sweetener', 'nut',
   'cheese', 'dairy', 'cured_meat', 'garnish', 'other'];
@@ -123,8 +123,13 @@ export async function postCook(s: Store, uid: string, body: unknown, now: string
   const since = new Date(Date.parse(now) - 24 * 3600_000).toISOString();
   if ((await s.cooksLoggedSince(uid, since)) >= COOKS_PER_DAY) return err(429, 'too many cooks logged today');
   let dish = (await s.dishes([body.dish])).find(d => d.id === body.dish);
-  // a pending dish is open only to the player who proposed it and players who already joined it
-  if (dish?.status === 'pending' && dish.addedBy !== uid && !(await s.cooks(uid)).some(c => c.dish === dish!.id)) dish = undefined;
+  // a pending dish is open only to the player who proposed it, players who already joined it, and a
+  // player whose dish check (checkId) just matched it
+  if (dish?.status === 'pending' && dish.addedBy !== uid && !(await s.cooks(uid)).some(c => c.dish === dish!.id)) {
+    const joined = typeof body.checkId === 'string' && UUID.test(body.checkId)
+      && ((await s.check(body.checkId, uid, now))?.verdict as { join?: string } | null)?.join === dish.id;
+    if (!joined) dish = undefined;
+  }
   const problem = checkCook({ dish: body.dish, at: body.at }, dish, now);
   if (problem || !dish) return err(400, problem ?? 'unknown dish');
 

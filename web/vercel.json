@@ -27,6 +27,9 @@
   "functions": {
     "api/sprites/*.ts": {
       "maxDuration": 300
+    },
+    "api/dishes/*.ts": {
+      "maxDuration": 300
     }
   }
 }
