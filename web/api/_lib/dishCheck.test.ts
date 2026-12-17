@@ -67,6 +67,13 @@ describe('checkDish', () => {
     expect((await checkDish(s, m, P, { name: 'kimchi jeon 4' }, NOW)).status).toBe(429);
     expect((await checkDish(s, m, P, { name: '<b>' }, NOW)).status).toBe(400);
   });
+  it('lets an admin past the per-player limits, not the budget', async () => {
+    const s = await store(), m = fake(answer());
+    for (let i = 0; i < 4; i++) expect(body(await checkDish(s, m, P, { name: `kimchi jeon ${i}` }, NOW, true)).verdict).toBe('new');
+    s.pendingCount = async () => 99;
+    expect(body(await checkDish(s, m, P, { name: 'kimchi jeon 9' }, NOW, true)).verdict).toBe('new');
+    expect((await checkDish(s, m, P, { name: 'kimchi jeon 9' }, NOW)).status).toBe(429);
+  });
   it('closes proposals when the AI budget is spent', async () => {
     const s = await store();
     const id = await s.aiStart({ player: null, kind: 'check', dish: null, model: 'm', startedAt: NOW });
