@@ -52,7 +52,8 @@ export async function getMe(s: Store, uid: string, now: string, signInName?: str
     }));
   let progress = await s.progress(uid);
   if (!progress || progress.rulesVersion < RULES_VERSION) progress = await recompute(s, uid, now);
-  const notices = await s.takeNotices(uid, now);
+  // shown until the site marks them seen (PATCH /api/profile { seenNotices }), so a lost response loses none
+  const notices = await s.notices(uid);
   return ok(admin ? { profile, progress, notices, pendingCount: (await s.pendingDishes()).length } : { profile, progress, notices });
 }
 
@@ -62,6 +63,12 @@ const coord = (v: unknown, max: number): v is number => typeof v === 'number' &&
 
 export async function patchProfile(s: Store, uid: string, body: unknown, now: string): Promise<Result> {
   if (!isObj(body)) return err(400, 'expected an object');
+  if (body.seenNotices !== undefined) {
+    const ids = body.seenNotices;
+    if (!Array.isArray(ids) || ids.length > 50 || !ids.every(x => typeof x === 'string' && UUID.test(x))) return err(400, 'seenNotices must be up to 50 notice ids');
+    await s.markNoticesSeen(uid, ids as string[], now);
+    if (Object.keys(body).length === 1) return ok({ ok: true });
+  }
   const patch: Partial<Profile> & { id: string } = { id: uid };
   if (body.chefName !== undefined) {
     if (typeof body.chefName !== 'string') return err(400, 'chefName must be text');
@@ -126,7 +133,8 @@ export async function postCook(s: Store, uid: string, body: unknown, now: string
   let dish = (await s.dishes([body.dish])).find(d => d.id === body.dish);
   // a pending dish is open only to the player who proposed it, players who already joined it, and a
   // player whose dish check (checkId) just matched it
-  if (dish?.status === 'pending' && dish.addedBy !== uid && !(await s.cooks(uid)).some(c => c.dish === dish!.id)) {
+  const joinedBefore = async (id: string) => (await s.cooks(uid)).some(c => c.dish === id) || (await s.deletedCooks(uid)).some(c => c.dish === id);
+  if (dish?.status === 'pending' && dish.addedBy !== uid && !(await joinedBefore(dish.id))) {
     const joined = typeof body.checkId === 'string' && UUID.test(body.checkId)
       && ((await s.check(body.checkId, uid, now))?.verdict as { join?: string } | null)?.join === dish.id;
     if (!joined) dish = undefined;

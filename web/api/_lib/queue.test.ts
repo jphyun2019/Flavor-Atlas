@@ -57,11 +57,17 @@ describe('admin queue', () => {
     expect(r.status).toBe(200);
     const d = s.catalog.find(x => x.id === 'kimchi_pancake')!;
     expect(d).toMatchObject({ status: 'live', cuisines: ['japanese'], aliases: ['kimchi jeon', 'kimchijeon'] });
+    // the player's typed words are not left on a public dish
+    expect((d as { proposal?: unknown }).proposal ?? null).toBeNull();
     expect(await points(s, P, 'japanese')).toBeGreaterThan(0);
     expect(await points(s, P, 'korean')).toBe(0);
     expect(s.aiRows[0]).toMatchObject({ kind: 'alias', dish: 'kimchi_pancake' });
     const me = body(await getMe(s, P, NOW));
     expect(me.notices).toEqual([expect.objectContaining({ kind: 'approved', dish: 'kimchi_pancake' })]);
+    // shown again until the site says the player saw it (a lost response loses nothing)
+    expect(body(await getMe(s, P, NOW)).notices).toHaveLength(1);
+    const { patchProfile } = await import('./handlers.js');
+    expect((await patchProfile(s, P, { seenNotices: (me.notices as { id: string }[]).map(n => n.id) }, NOW)).status).toBe(200);
     expect(body(await getMe(s, P, NOW)).notices).toEqual([]);
   });
   it('approves even when the alias call is refused', async () => {

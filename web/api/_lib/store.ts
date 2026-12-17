@@ -40,7 +40,7 @@ export interface PendingDish extends CatalogDish {
 }
 
 /** Fields an admin may change on approve (and the server on merge or reject). */
-export type DishPatch = Partial<Pick<CatalogDish, 'name' | 'native' | 'roman' | 'english' | 'cuisines' | 'ingredients' | 'category' | 'status' | 'aliases'>>;
+export type DishPatch = Partial<Pick<CatalogDish, 'name' | 'native' | 'roman' | 'english' | 'cuisines' | 'ingredients' | 'category' | 'status' | 'aliases'>> & { proposal?: null };
 
 /** One AI check of a proposed dish; valid for an hour, then the player starts over. */
 export interface DishCheck {
@@ -225,7 +225,10 @@ export interface Store {
 
   addNotice(player: string, kind: NoticeKind, dish: string, into: string | null, now: string): Promise<void>;
   /** Unseen notices, oldest first; marks them seen. */
-  takeNotices(player: string, now: string): Promise<Notice[]>;
+  /** This player's notices not yet marked seen, oldest first. */
+  notices(player: string): Promise<Notice[]>;
+  /** Marks these of the player's notices seen (ids of other players are ignored). */
+  markNoticesSeen(player: string, ids: string[], now: string): Promise<void>;
 
   putCheck(c: Omit<DishCheck, 'id'>): Promise<string>;
   /** This player's check, if it is under an hour old. */

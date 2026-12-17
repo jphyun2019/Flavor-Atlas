@@ -10,7 +10,11 @@ const errorOf = (body: unknown): string | undefined =>
 /** Message for a failed dish check. Status 0 means the request never got an answer. */
 export function checkFailure(status: number, body: unknown): string {
   const e = errorOf(body);
-  if (status === 429) return e === 'pending_limit' ? PENDING : 'You have used your three checks today. Try again tomorrow.';
+  if (status === 429) {
+    return e === 'pending_limit' ? PENDING
+      : e === 'sprite_limit' ? 'You have drawn five sprite sets today, so a new dish cannot be finished. Try again tomorrow.'
+      : 'You have used your three checks today. Try again tomorrow.';
+  }
   if (status === 503) return 'New dishes are closed for now. You can still log listed dishes.';
   return status === 0 ? OFFLINE : e ?? `HTTP ${status}`;
 }

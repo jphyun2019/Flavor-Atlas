@@ -6,7 +6,8 @@ import { allowance, runAi, type Model } from './ai.js';
 import { CHECK_SYSTEM } from './checkPrompt.js';
 import type { DishDraft } from './dishDraft.js';
 import { draftOf } from './dishDraft.js';
-import { CATEGORIES, type Result } from './handlers.js';
+import { CATEGORIES, COOKS_PER_DAY, type Result } from './handlers.js';
+import { seedOf } from '../../src/sprite/engine.js';
 import { recompute } from './progress.js';
 import { SPRITE_MODEL } from './spriteGen.js';
 import { TakenError, type CatalogDish, type Store } from './store.js';
@@ -96,7 +97,8 @@ export async function checkDish(s: Store, m: Model, uid: string, body: unknown, 
   if (!isObj(body) || typeof body.name !== 'string') return err(400, 'expected { name, description? }');
   const name = body.name.trim().replace(/\s+/g, ' ');
   if (name.length < 2 || name.length > NAME_MAX || BAD_NAME.test(name)) return err(400, `name must be 2 to ${NAME_MAX} characters, without < > * % " or \\`);
-  const description = typeof body.description === 'string' && body.description.trim() ? body.description.trim() : undefined;
+  const description = typeof body.description === 'string' && body.description.trim()
+    ? body.description.replace(/<\s*\/?\s*player_text[^>]*>/gi, ' ').trim() || undefined : undefined;
   if (description && (description.length > DESC_MAX || /[\u0000-\u001f]/.test(description))) return err(400, `description must be at most ${DESC_MAX} characters`);
   if (!(await s.profile(uid))?.onboardedAt) return err(403, 'finish sign-up first');
 
@@ -111,6 +113,8 @@ export async function checkDish(s: Store, m: Model, uid: string, body: unknown, 
   const [a, b] = await Promise.all([allowance(s, uid, 'check', now, admin), allowance(s, uid, 'sprite', now, admin)]);
   if (a === 'off' || a === 'budget' || b === 'budget' || b === 'off') return err(503, 'proposals_closed');
   if (a === 'player_limit') return err(429, 'player_limit');
+  // no point spending a check the player cannot finish today
+  if (b === 'player_limit') return err(429, 'sprite_limit');
 
   const sizes = await s.cuisineSizes();
   const ingredients = await s.allIngredients();
@@ -165,6 +169,8 @@ export async function submitDish(s: Store, uid: string, body: unknown, now: stri
   const clientId = body.clientId.toLowerCase();
   const earlier = await s.cookByClientId(uid, clientId);
   if (earlier) return { status: 200, body: { cook: earlier, progress: await s.progress(uid) } };
+  const since = new Date(Date.parse(now) - 24 * 3600_000).toISOString();
+  if ((await s.cooksLoggedSince(uid, since)) >= COOKS_PER_DAY) return err(429, 'too many cooks logged today');
   const chk = await s.check(body.checkId, uid, now);
   const draft = chk ? draftOf(chk.verdict) : null;
   if (!chk || !draft) return err(400, 'that check has expired; start again');
@@ -194,7 +200,8 @@ export async function submitDish(s: Store, uid: string, body: unknown, now: stri
       name: draft.name, native: draft.native ?? undefined, roman: draft.roman ?? undefined, english: draft.english ?? undefined,
       cuisines: [draft.cuisine], ingredients: draft.ingredients, category: draft.category,
       proposal: { input: chk.input, check: chk.id, reason: v.reason, close: v.close, createdAt: now },
-      sprite: { v: 1, steps: held.options[option as number], model: SPRITE_MODEL, chosenBy: uid, createdAt: now },
+      // the seed the picker previewed with, so the saved sprite looks exactly like the chosen option
+      sprite: { v: 1, steps: held.options[option as number], model: SPRITE_MODEL, chosenBy: uid, createdAt: now, seed: seedOf(`new:${draft.name}`) },
     }, uid);
   } catch (e) {
     if (!(e instanceof TakenError)) throw e;
@@ -202,6 +209,8 @@ export async function submitDish(s: Store, uid: string, body: unknown, now: stri
     if (other?.status === 'pending') return { status: 409, body: { verdict: 'join', dish: brief(other), checkId: await s.putCheck({ player: uid, input: chk.input, verdict: { join: other.id }, createdAt: now }) } };
     return { status: 409, body: { verdict: 'listed', dish: other && brief(other) } };
   }
+  // two submits at once can both pass the count above; the later one is undone
+  if (!admin && (await s.pendingCount(uid)) > PENDING_MAX) { await s.deleteDish(id); return err(429, 'pending_limit'); }
   const before = await s.progress(uid);
   let cook;
   try {
@@ -211,6 +220,8 @@ export async function submitDish(s: Store, uid: string, body: unknown, now: stri
     });
   } catch (e) {
     await s.deleteDish(id); // all or nothing
+    // the same submit twice at once: answer with the one that landed, like a retry
+    if (e instanceof TakenError) return { status: 200, body: { cook: await s.cookByClientId(uid, clientId), progress: await s.progress(uid) } };
     throw e;
   }
   await s.markDraft(held.id, 'picked');

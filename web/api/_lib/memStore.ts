@@ -169,10 +169,11 @@ export function memStore(seed: Partial<MemSeed> = {}): Store & {
     async addNotice(player, kind, dish, into, now) {
       notices.push({ id: crypto.randomUUID(), player, kind, dish, into, createdAt: now, seenAt: null });
     },
-    async takeNotices(player, now) {
-      const mine = notices.filter(n => n.player === player && !n.seenAt);
-      mine.forEach(n => { n.seenAt = now; });
-      return mine.map(({ player: _p, seenAt: _s, ...n }) => clone(n));
+    async notices(player) {
+      return notices.filter(n => n.player === player && !n.seenAt).map(({ player: _p, seenAt: _s, ...n }) => clone(n));
+    },
+    async markNoticesSeen(player, ids, now) {
+      for (const n of notices) if (n.player === player && ids.includes(n.id) && !n.seenAt) n.seenAt = now;
     },
     async putCheck(c) { const id = crypto.randomUUID(); checks.push({ ...clone(c), id }); return id; },
     async check(id, player, now) {

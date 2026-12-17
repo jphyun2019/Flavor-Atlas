@@ -130,7 +130,8 @@ export async function adminDish(s: Store, model: () => Model, uid: string, id: s
     if (typeof patch === 'string') return err(400, patch);
     await s.updateDish(id, { ...patch, status: 'live' });
     const aliases = await aliasesFor(s, model, uid, { ...d, ...patch }, now);
-    if (aliases.length) await s.updateDish(id, { aliases });
+    // a live dish is public: the player's typed words and the check's notes do not stay on it
+    await s.updateDish(id, { proposal: null, ...(aliases.length ? { aliases } : {}) });
     await settle(s, await s.playersWithCooksOf(id), 'approved', id, null, now);
     return { status: 200, body: { ok: true, aliases } };
   }
