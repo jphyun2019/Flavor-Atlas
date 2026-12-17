@@ -102,6 +102,11 @@ export function memStore(seed: Partial<MemSeed> = {}): Store & {
       return clone(row);
     },
 
+    async allIngredients() { return ings.filter(i => i.status === 'live').map(i => ({ id: i.id, name: i.name })); },
+    async deleteDish(id) {
+      const i = catalog.findIndex(d => d.id === id);
+      if (i >= 0) catalog.splice(i, 1);
+    },
     async allDishes() { return catalog.map(({ proposal: _p, createdAt: _c, ...d }) => clone(d)); },
     async setSpriteIfEmpty(id, sp) {
       const d = catalog.find(x => x.id === id);

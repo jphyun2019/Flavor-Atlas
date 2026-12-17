@@ -177,6 +177,11 @@ export function supabaseStore(db: SupabaseClient = serviceClient()): Store {
       return profile(check(r));
     },
 
+    async allIngredients() {
+      return check(await db.from('ingredients').select('id, name').eq('status', 'live').order('id').range(0, 4999))
+        .map(r => ({ id: r.id as string, name: r.name as string }));
+    },
+    async deleteDish(id) { checkWrite(await db.from('dishes').delete().eq('id', id)); },
     async allDishes() {
       const out: CatalogDish[] = [];
       for (let from = 0; ; from += 1000) {

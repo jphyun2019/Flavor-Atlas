@@ -139,10 +139,17 @@ const ID = /^[a-z0-9_]{1,64}$/;
 
 /** POST /api/sprites/draft { dish }: options for a listed dish with no sprite (admins: any dish, a redraw). */
 export async function postSpriteDraft(s: Store, model: () => Model, uid: string, body: unknown, now: string, admin: boolean): Promise<Result> {
-  const dish = (body as { dish?: unknown } | null)?.dish;
-  if (typeof dish !== 'string' || !ID.test(dish)) return { status: 400, body: { error: 'expected { dish }' } };
+  const b = body as { dish?: unknown; checkId?: unknown } | null;
+  let target: SpriteTarget;
+  if (typeof b?.checkId === 'string' && b.checkId.length <= 64) {
+    // A new dish: only the player who ran the check, within its hour, and only a "new" verdict.
+    const check = await s.check(b.checkId, uid, now);
+    if (!check || !draftOf(check.verdict)) return { status: 404, body: { error: 'check expired, check the dish again' } };
+    target = { proposal: check };
+  } else if (typeof b?.dish === 'string' && ID.test(b.dish)) target = { dish: b.dish };
+  else return { status: 400, body: { error: 'expected { dish } or { checkId }' } };
   if (!admin && !(await s.profile(uid))?.onboardedAt) return { status: 403, body: { error: 'finish sign-up first' } };
   let m: Model;
   try { m = model(); } catch { return { status: 503, body: { error: 'ai_unavailable', reason: 'off' } }; }
-  return spriteDraft(s, m, uid, { dish }, now, admin);
+  return spriteDraft(s, m, uid, target, now, admin);
 }

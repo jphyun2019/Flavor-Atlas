@@ -77,8 +77,8 @@ def build(player: str | None) -> dict[str, list[str]]:
                 sys.exit(f'duplicate {kind} name {k}: {seen[k]} and {r["id"]}')
             seen[k] = r['id']
 
-    # Dishes drawn by hand in web/src/sprites.ts keep that sprite; the AI never redraws them for players.
-    src = (ROOT / 'web' / 'src' / 'sprites.ts').read_text()
+    # Dishes drawn by hand in web/src/sprite/hand.ts keep that sprite; the AI never redraws them for players.
+    src = (ROOT / 'web' / 'src' / 'sprite' / 'hand.ts').read_text()
     block = src[src.index('const DA={'):]
     block = block[:block.index('\n};')]
     handmade = set(re.findall(r'^ ([a-z0-9_]+)\(g,R\)', block, re.M))

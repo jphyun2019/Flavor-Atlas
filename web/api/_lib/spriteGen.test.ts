@@ -92,4 +92,17 @@ describe('POST /api/sprites/draft', () => {
     expect((await postSpriteDraft(s, m, P, { dish: 'japchae' }, NOW, false)).status).toBe(200);
     expect((await postSpriteDraft(s, () => { throw new Error('no key'); }, P, { dish: 'japchae' }, '2026-12-19T00:00:00.000Z', false)).status).toBe(503);
   });
+
+  it('draws a checked new dish from its checkId, only for the player who ran the check', async () => {
+    const { postSpriteDraft } = await import('./spriteGen.js');
+    const s = store(), m = () => fake([THREE]);
+    await s.upsertProfile({ id: P, onboardedAt: NOW });
+    const draft = { cuisine: 'korean', name: 'Gamja jorim', native: null, roman: null, english: 'braised potatoes', category: 'side', ingredients: ['soy_sauce'] };
+    const id = await s.putCheck({ player: P, input: { name: 'gamja jorim' }, verdict: { draft, reason: 'real', close: [] }, createdAt: NOW });
+    const joinId = await s.putCheck({ player: P, input: { name: 'glass noodles' }, verdict: { join: 'japchae' }, createdAt: NOW });
+    expect((await postSpriteDraft(s, m, P, { checkId: id }, NOW, false)).status).toBe(200);
+    expect((await postSpriteDraft(s, m, 'someone-else', { checkId: id }, NOW, true)).status).toBe(404);
+    expect((await postSpriteDraft(s, m, P, { checkId: joinId }, NOW, false)).status).toBe(404);
+    expect((await postSpriteDraft(s, m, P, { checkId: id }, '2026-12-17T13:30:00.000Z', false)).status).toBe(404);
+  });
 });
