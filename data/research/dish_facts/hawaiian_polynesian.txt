@@ -1,0 +1,28 @@
+kokoda|coconut_milk lime|kokoda; fijian ceviche
+palusami|coconut_milk|palusami; taro leaves coconut cream; lu sipi
+rourou|coconut_milk|rourou; taro leaf fiji
+poke|soy_sauce sesame_oil limu hawaiian_salt|poke; poke bowl; ahi poke; shoyu poke
+lomi_salmon|hawaiian_salt|lomi lomi salmon; lomi salmon
+laulau|ti_leaf hawaiian_salt|laulau; lau lau
+poi||poi; taro paste
+haupia|coconut_milk|haupia; coconut pudding hawaii
+loco_moco|gravy|loco moco; hamburger rice gravy egg
+spam_musubi|soy_sauce furikake|spam musubi; musubi
+saimin|dashi soy_sauce|saimin; hawaiian noodle soup
+chicken_long_rice|ginger|chicken long rice
+chicken_katsu|tonkatsu_sauce|chicken katsu hawaii; katsu plate lunch
+kalbi|soy_sauce sesame_oil|kalbi; korean short ribs hawaii; kalbi ribs
+shoyu_chicken|soy_sauce ginger|shoyu chicken
+teriyaki_beef|teriyaki_sauce|teriyaki beef; beef teriyaki hawaii
+huli_huli_chicken|soy_sauce ginger|huli huli chicken
+mochiko_chicken|soy_sauce|mochiko chicken
+garlic_shrimp|butter|garlic shrimp; north shore shrimp
+portuguese_bean_soup|linguica|portuguese bean soup hawaii
+macaroni_salad|mayonnaise|mac salad; macaroni salad hawaii
+manapua|hoisin_sauce|manapua; char siu bao hawaii
+squid_luau|coconut_milk|squid luau
+pipikaula|soy_sauce hawaiian_salt|pipikaula; hawaiian beef jerky
+oxtail_soup|ginger|oxtail soup hawaii
+kulolo|coconut_milk|kulolo; taro coconut pudding
+malasadas||malasadas; portuguese doughnuts hawaii
+shave_ice|li_hing_mui|shave ice; hawaiian shaved ice

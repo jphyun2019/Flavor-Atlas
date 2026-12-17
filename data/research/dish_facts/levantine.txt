@@ -1,0 +1,53 @@
+hummus|sesame_paste lemon olive_oil cumin|hummus; houmous; hommus; hummus bi tahini; chickpea dip
+falafel|cumin coriander_seed parsley sesame_paste|falafel; felafel; taameya levant; chickpea fritters
+tabbouleh|parsley mint lemon olive_oil|tabbouleh; tabouli; tabouleh; parsley salad
+fattoush|sumac pomegranate_molasses mint lemon|fattoush; fattush; bread salad
+baba_ghanoush|sesame_paste lemon olive_oil|baba ganoush; baba ghanouj; eggplant dip
+moutabal|sesame_paste lemon|moutabal; mutabbal; smoky eggplant tahini
+muhammara|walnut pomegranate_molasses pul_biber cumin|muhammara; red pepper walnut dip; mhammara
+labneh|olive_oil za_atar|labneh; labne; strained yogurt; yogurt cheese
+kibbeh|allspice cinnamon pine_nut|kibbeh; kibbe; kubbeh; fried kibbeh; kibbeh balls
+kibbeh_nayyeh|allspice mint olive_oil|kibbeh nayyeh; raw kibbeh; kibbe nayeh
+kibbeh_bil_sanieh|allspice pine_nut|baked kibbeh; kibbeh bil sanieh; tray kibbeh
+warak_enab|lemon olive_oil mint|warak enab; stuffed grape leaves; waraq dawali; dawali
+kousa_mahshi|allspice mint|kousa mahshi; stuffed zucchini; koosa
+batata_harra|cumin lemon|batata harra; spicy potatoes; lebanese potatoes
+sambousek|allspice pine_nut|sambousek; sambusak; meat pastries levant
+fatteh|yogurt sesame_paste pine_nut|fatteh; fatteh hummus; fattet
+shish_taouk|yogurt lemon|shish tawook; shish taouk; chicken shawarma skewer
+kafta|parsley allspice|kafta; kofta levant; kefta; lebanese kafta
+arayes|allspice|arayes; meat stuffed pita; arayes kofta
+mansaf|jameed ghee pine_nut|mansaf; jordanian lamb jameed; mensaf
+maqluba|baharat allspice|maqluba; maqlouba; upside down rice
+musakhan|sumac olive_oil|musakhan; msakhan; sumac chicken bread
+mujaddara|cumin olive_oil|mujaddara; mujadara; lentils rice onions; mejadra
+molokhia_levantine|coriander_seed lemon|mulukhiyah; molokhia levantine; jute leaves stew
+maftoul|caraway|maftoul; palestinian couscous
+qidra|turmeric cumin|qidra; hebron rice; qidreh
+sayadieh|cumin|sayadieh; fishermans rice; fish rice
+shanklish|za_atar olive_oil|shanklish; aged cheese balls; sorke
+makdous|walnut olive_oil|makdous; stuffed pickled eggplant
+toum|lemon|toum; garlic sauce; lebanese garlic dip
+shakshuka_levantine|cumin|shakshuka; shakshouka; eggs in tomato sauce
+sabich|sesame_paste|sabich; sabih; eggplant egg pita
+israeli_salad|lemon olive_oil|israeli salad; chopped salad; salat aravi
+malawach||malawach; malawah; yemeni flatbread
+shish_barak|yogurt mint|shish barak; meat dumplings yogurt; shishbarak
+kebab_karaz||kebab karaz; cherry kebab; aleppo cherry kebab
+sheikh_al_mahshi|allspice pine_nut|sheikh el mahshi; stuffed eggplant meat
+shakriyeh|yogurt|shakriyeh; lamb yogurt stew
+fasolia|allspice|fasolia; bean stew levantine
+harak_osbao|pomegranate_molasses cumin|harak osbao; lentils pasta tamarind
+halawet_el_jibn|orange_blossom_water rosewater pistachio|halawet el jibn; sweet cheese rolls
+meghli|caraway cinnamon|meghli; caraway pudding; rice pudding spiced
+atayef|orange_blossom_water|qatayef; atayef; stuffed pancakes ramadan
+masgouf|tamarind|masgouf; iraqi grilled carp; mazgouf
+dolma_iraqi|pomegranate_molasses|iraqi dolma; dolma iraq; stuffed vegetables
+kubba|baharat|kubba; mosul kubba; iraqi kibbeh
+margat_bamia|baharat|bamia; okra stew; margat bamia
+qeimeh|dried_lime|qeimeh iraqi; split pea stew
+bagila_bil_dihin|ghee|bagila bil dihin; fava beans rice; baqilla
+makhlama||makhlama; iraqi egg meat
+tashreeb|dried_lime|tashreeb; tashreeb iraqi; bread soup
+tepsi_baytinjan|baharat|tepsi baytinjan; eggplant casserole iraqi
+schnitzel_israeli||israeli schnitzel; schnitzel

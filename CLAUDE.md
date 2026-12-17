@@ -29,6 +29,8 @@ new sprites, but it never controls points. See PLAN.md for the roadmap and curre
 | `supabase/migrations/` | Database schema and row-level security (apply with the Supabase connector) |
 | `web/api/` | Vercel functions: every database write (`_lib/handlers.ts` holds the logic, tested with `memStore`) |
 | `tools/seed.py` | Upserts the shared catalog into Supabase; `--player <id>` rewrites a player's imported cooks |
+| `data/research/dish_facts/` | Hand-written per-cuisine dish ingredients and search aliases (`id|ingredients|aliases`); `tools/merge_dish_facts.py` turns them into `data/dish_ingredients.json` and `data/aliases.json` |
+| `data/extra_ingredients.json` | Pantry ingredients added after the research pass (amchur, Old Bay, sage) |
 
 ## Commands
 

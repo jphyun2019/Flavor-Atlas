@@ -1,0 +1,65 @@
+pad_thai|tamarind fish_sauce palm_sugar peanuts dried_shrimp|phat thai; pad thai noodles; phad thai; thai fried noodles
+tom_yum_goong|lemongrass galangal makrut_lime nam_prik_pao lime fish_sauce|tom yum; tom yam; tom yum soup; hot and sour shrimp soup; tom yum kung
+tom_kha_gai|coconut_milk galangal lemongrass makrut_lime fish_sauce|tom kha; tom kha kai; coconut chicken soup; galangal soup
+gaeng_keow_wan|green_curry_paste coconut_milk fish_sauce thai_basil makrut_lime|green curry; thai green curry; kaeng khiao wan; gaeng kiew wan
+gaeng_phet|=|red curry; thai red curry; kaeng phet; gaeng daeng
+gaeng_massaman|massaman_curry_paste coconut_milk tamarind peanuts palm_sugar|massaman curry; matsaman; mussaman curry; muslim curry
+gaeng_panang|red_curry_paste coconut_milk makrut_lime peanuts|panang curry; phanaeng; penang curry; panaeng
+gaeng_kari|=|yellow curry; thai yellow curry; kaeng kari; gaeng karee
+pad_kra_pao|holy_basil birds_eye_chili fish_sauce oyster_sauce|pad kaprao; pad krapow; holy basil stir fry; basil chicken; kra pao moo
+khao_soi|red_curry_paste coconut_milk turmeric lime|khao soi gai; chiang mai curry noodles; khao soy; northern curry noodles
+som_tam|fish_sauce lime palm_sugar dried_shrimp peanuts birds_eye_chili|papaya salad; som tum; green papaya salad; tam mak hoong
+larb|fish_sauce lime toasted_rice_powder dried_chili|laab; larp; laap; thai meat salad; larb gai
+gai_yang|fish_sauce cilantro|kai yang; thai grilled chicken; isan grilled chicken
+nam_tok|fish_sauce lime toasted_rice_powder|nam tok moo; waterfall pork; grilled pork salad; waterfall beef
+khao_pad|fish_sauce soy_sauce lime|thai fried rice; khao phat; khao pad gai
+pad_see_ew|dark_soy soy_sauce oyster_sauce|phat si io; pad siew; soy sauce noodles; pad see you
+pad_kee_mao|holy_basil birds_eye_chili oyster_sauce fish_sauce|drunken noodles; phat khi mao; pad kee mow
+pad_woon_sen|soy_sauce oyster_sauce|stir fried glass noodles; pad woon sen; phat wun sen
+rad_na|oyster_sauce soy_sauce|rat na; lad na; gravy noodles; rad nar
+kuay_teow_reua|dark_soy star_anise|boat noodles; kuay teow ruea; guay tiew reua; thai boat noodles
+yen_ta_fo|fermented_tofu|yentafo; pink noodle soup; yen ta fo noodles
+yam_woon_sen|fish_sauce lime dried_shrimp birds_eye_chili|glass noodle salad; yum woon sen; spicy glass noodle salad
+khao_man_gai|ginger douchi|thai chicken rice; khao mun gai; hainanese chicken rice thai
+khao_ka_moo|five_spice dark_soy star_anise|braised pork leg rice; khao kha moo; stewed pork leg
+khao_mok_gai|turmeric curry_powder|thai biryani; khao mok; chicken biryani thai
+khao_yam|budu lemongrass makrut_lime|southern rice salad; khao yum; rice salad
+kai_jeow|fish_sauce|thai omelette; khai jiao; kai jiew; crispy omelette
+tod_mun_pla|red_curry_paste makrut_lime fish_sauce|thai fish cakes; tod man pla; thot man pla
+hoy_tod|fish_sauce|crispy mussel omelette; hoi tod; oyster omelette thai
+pla_pao|lemongrass galangal|salt crusted fish; pla pao; grilled fish thai
+moo_hong|dark_soy palm_sugar|phuket braised pork; moo hong; mu hong
+thai_satay|curry_powder coconut_milk peanuts|satay; moo satay; chicken satay thai; sate
+sai_oua|red_curry_paste lemongrass makrut_lime galangal|sai ua; northern thai sausage; chiang mai sausage
+moo_ping|soy_sauce fish_sauce palm_sugar|grilled pork skewers; mu ping; thai pork skewers
+naem|birds_eye_chili|naem; fermented pork; nam sausage; sour pork
+nam_prik_ong|dried_chili terasi|nam prik ong; northern chili dip; tomato pork dip
+nam_prik_num|fish_sauce|nam prik noom; green chili dip; northern green chili relish
+nam_prik_kapi|terasi lime birds_eye_chili|shrimp paste dip; nam prik kapi; kapi dip
+gaeng_hang_le|curry_powder tamarind ginger|hang lay curry; gaeng hung lay; northern pork curry
+khanom_jeen_nam_ngiao|dried_chili terasi|khanom jeen nam ngiao; nam ngiao; northern noodle soup
+khanom_jeen_nam_ya|red_curry_paste coconut_milk fish_sauce|khanom jeen; nam ya; rice noodles fish curry
+miang_kham|dried_shrimp peanuts lime ginger|miang kham; leaf wraps; betel leaf snack
+gaeng_khanun|red_curry_paste|jackfruit curry; kaeng khanun; young jackfruit curry
+gaeng_khae|red_curry_paste fish_sauce|gaeng khae; northern jungle curry; vegetable curry northern
+khao_kan_chin|lime fried_garlic|khao kan jin; blood rice; northern steamed rice
+gaeng_som|tamarind terasi fish_sauce|sour curry; kaeng som; gaeng lueang; orange curry
+kua_kling|red_curry_paste makrut_lime turmeric|khua kling; dry curry; southern dry curry
+gaeng_tai_pla|turmeric terasi|kaeng tai pla; fish organ curry; southern curry
+gai_pad_med_mamuang|oyster_sauce dried_chili|cashew chicken; gai pad med mamuang; chicken cashew
+thai_suki|chili_sauce|suki; thai sukiyaki; suki nam; mk suki
+pa_thong_ko||patongko; thai donut; chinese crullers thai; youtiao thai
+khao_niao_mamuang|coconut_milk|mango sticky rice; khao niew mamuang; sticky rice mango
+tub_tim_grob|coconut_milk|red rubies; tab tim krob; water chestnut rubies; tub tim krob
+bua_loy|coconut_milk pandan|bua loi; rice balls in coconut milk; bualoy
+khanom_krok|coconut_milk|coconut pudding pancakes; khanom krok; coconut rice cakes
+khao_niao_sangkhaya|coconut_milk pandan palm_sugar|sticky rice custard; sangkhaya; coconut custard sticky rice
+khanom_buang|coconut|thai crispy pancakes; khanom bueang; thai crepes
+khanom_tako|coconut_milk pandan|tako; coconut pandan pudding; khanom tako
+luk_chup|coconut_milk|luk chup; marzipan fruits; mung bean fruits
+oh_eaw||o aew; oh eaw phuket; banana jelly shaved ice
+roti_gluay|condensed_milk|banana roti; roti kluay; thai pancake banana
+coconut_ice_cream|coconut_milk|i tim kati; coconut ice cream; thai coconut ice cream
+khao_tom_mat|coconut_milk|banana leaf sticky rice; khao tom mud; sticky rice banana
+thong_yod||thong yod; golden egg yolk drops; gold drops
+foi_thong||foi thong; golden threads; egg yolk threads

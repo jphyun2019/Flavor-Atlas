@@ -1,0 +1,38 @@
+bacalhau_a_bras|olive_oil parsley olive|bacalhau a bras; salt cod with eggs and potatoes; bacalhau bras
+caldo_verde|chorizo olive_oil|caldo verde; green soup; kale potato soup
+sardinhas_assadas|olive_oil|grilled sardines; sardinhas assadas
+francesinha|piri_piri|francesinha; porto sandwich
+bifana|wine_vinegar paprika|bifana; pork sandwich portuguese
+cozido_a_portuguesa|chorizo presunto|cozido; portuguese boiled dinner
+arroz_de_pato|chorizo|arroz de pato; duck rice
+pasteis_de_bacalhau|parsley|pasteis de bacalhau; bolinhos de bacalhau; codfish cakes
+ameijoas_a_bulhao_pato|cilantro olive_oil|ameijoas a bulhao pato; clams garlic cilantro
+polvo_a_lagareiro|olive_oil|polvo a lagareiro; roasted octopus olive oil
+carne_de_porco_a_alentejana|paprika cilantro|carne de porco alentejana; pork and clams
+caldeirada|paprika bay_leaf|caldeirada; portuguese fish stew
+arroz_de_marisco|cilantro|arroz de marisco; seafood rice portuguese
+bacalhau_a_gomes_de_sa|olive_oil olive|bacalhau gomes de sa; cod casserole
+tripas_a_moda_do_porto|cumin|tripas a moda do porto; porto tripe
+alheira||alheira; alheira de mirandela
+feijoada_portuguese|chorizo|feijoada transmontana; portuguese bean stew
+cataplana_de_marisco|chorizo cilantro|cataplana; seafood cataplana
+frango_piri_piri|piri_piri|frango piri piri; peri peri chicken portuguese
+acorda_alentejana|cilantro olive_oil|acorda; bread soup alentejo
+prego_no_pao||prego; steak sandwich portuguese
+sopa_da_pedra|chorizo|sopa da pedra; stone soup
+canja_de_galinha||canja; chicken rice soup portuguese
+rojoes_a_moda_do_minho||rojoes; minho pork
+papas_de_sarrabulho|cumin|papas de sarrabulho; blood porridge
+chanfana|red_wine bay_leaf|chanfana; goat in red wine
+peixinhos_da_horta||peixinhos da horta; fried green beans
+choco_frito||choco frito; fried cuttlefish
+secretos_de_porco_preto||secretos; iberian pork grill
+espetada_madeirense|bay_leaf|espetada; madeira beef skewers
+pica_pau|piri_piri|pica pau; beef bites
+migas_alentejanas|paprika|migas alentejanas; bread migas
+chourico_assado|chorizo|chourico assado; flaming chorizo
+lapas_grelhadas||lapas; grilled limpets
+arroz_doce|cinnamon|arroz doce; portuguese rice pudding
+ovos_moles||ovos moles; aveiro egg sweets
+filhoses|cinnamon|filhos; filhoses; fried dough portuguese
+salame_de_chocolate||chocolate salami

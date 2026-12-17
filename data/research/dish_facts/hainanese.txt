@@ -1,0 +1,14 @@
+wenchang_chicken|ginger calamansi|wen chang ji; hainan chicken; hainanese chicken; wenchang chicken rice
+jiaji_duck|ginger calamansi|jia ji ya; jiaji duck; hainan duck
+hele_crab|ginger|he le xie; hele crab; hainan crab
+dongshan_goat|ginger|dong shan yang; hainan goat; braised goat
+hainan_rice_noodles|yellow_lantern_chili_sauce|hai nan fen; hainan noodles; hainan fen
+lingshui_sour_noodles|yellow_lantern_chili_sauce|ling shui suan fen; sour noodles; lingshui noodles
+qingbuliang|coconut_milk|qing bu liang; ching bo leung; cooling dessert soup; hainan coconut dessert
+yibua|coconut|yi ba; yi bua; coconut rice dumpling; hainan rice cake
+coconut_chicken_hot_pot|calamansi|ye zi ji; coconut chicken; coconut water chicken hot pot
+zaopocu_hot_pot|yellow_lantern_chili_sauce|zao po cu; lees vinegar hot pot; hainan sour hot pot
+baoluo_rice_noodles|yellow_lantern_chili_sauce|bao luo fen; baoluo noodles; wenchang noodles
+coconut_boat_rice|coconut_milk|ye zi fan; coconut rice; coconut boat
+wenquan_goose|ginger calamansi|wen quan e; hainan goose; hot spring goose
+hainan_sour_fish_soup|yellow_lantern_chili_sauce|suan yu tang; sour fish soup; hainan fish soup

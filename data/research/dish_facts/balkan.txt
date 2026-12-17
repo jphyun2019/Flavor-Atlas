@@ -1,0 +1,57 @@
+cevapi|kaymak|cevapi; cevapcici; cevapcici; bosnian kebab
+pljeskavica|kaymak paprika|pljeskavica; serbian burger; balkan burger
+sarma|pickled_cabbage paprika|sarma; sarmale; cabbage rolls balkan
+ajvar|paprika|ajvar; red pepper relish; ajvar spread
+shopska_salad|white_cheese|shopska salad; shopska salata; bulgarian salad
+musaka_balkan|yogurt|musaka; balkan moussaka; potato moussaka
+tarator|yogurt dill walnut|tarator; cold cucumber yogurt soup
+mici||mici; mititei; romanian skinless sausages
+mamaliga|sour_cream white_cheese|mamaliga; romanian polenta
+ciorba|lovage sour_cream|ciorba; romanian sour soup; ciorba de burta
+tavce_gravce|paprika|tavce gravce; macedonian baked beans
+pasulj|paprika|pasulj; serbian bean soup
+kebapche|paprika|kebapche; bulgarian kebab
+bob_chorba|paprika|bob chorba; bulgarian bean soup
+punjene_paprike|paprika|punjene paprike; stuffed peppers balkan; ardei umpluti
+djuvec|paprika|djuvec; gyuvech; balkan vegetable rice stew
+tave_kosi|yogurt|tave kosi; albanian lamb yogurt
+black_risotto||crni rizot; black risotto; squid ink risotto
+lyutenitsa|paprika|lyutenitsa; lutenica; pepper tomato relish
+kavarma|paprika|kavarma; bulgarian pork stew
+prebranac|paprika|prebranac; baked beans serbian
+strukli|sour_cream|strukli; struklji; zagorje strukli
+cufte|paprika|qofte; kyufte; cufte; balkan meatballs
+karadjordjeva_snicla|kaymak|karadjordjeva snicla; stuffed schnitzel
+salata_de_boeuf|pickled_vegetables|salata de boeuf; romanian olivier
+brodet|paprika|brodet; brudet; adriatic fish stew
+gulas_balkan|paprika|gulas; balkan goulash
+shkembe_chorba|paprika|shkembe chorba; tripe soup bulgarian
+snezhanka|yogurt dill walnut|snezhanka; snow white salad
+mish_mash|white_cheese|mish mash; bulgarian eggs peppers
+patatnik||patatnik; rhodope potato cake
+razhnjici||raznjici; skewers serbian
+podvarak|pickled_cabbage|podvarak; sauerkraut roast
+klepe|yogurt|klepe; bosnian dumplings
+zganci||zganci; buckwheat zganci
+jota|pickled_cabbage|jota; istrian bean sauerkraut soup
+obara||obara; slovenian stew
+zlikrofi||zlikrofi; idrija dumplings
+pasticada|prosciutto|pasticada; dalmatian beef stew
+fis_paprikas|paprika|fis paprikas; fish paprikash
+zagrebacki_odrezak||zagrebacki odrezak; zagreb schnitzel
+cobanac|paprika|cobanac; shepherds stew
+buzara||buzara; mussels buzara
+octopus_salad||octopus salad; salata od hobotnice
+ferges|white_cheese|ferges; tirana ferges
+ciorba_de_perisoare|lovage|ciorba de perisoare; meatball soup
+tochitura||tochitura; romanian pork stew
+zacusca||zacusca; vegetable spread romanian
+salata_de_vinete||salata de vinete; eggplant salad romanian
+papanasi|sour_cream|papanasi; romanian doughnuts
+mekitsi|white_cheese|mekitsi; mekici; bulgarian fried dough
+fritule||fritule; croatian doughnuts
+palacinke||palacinke; balkan crepes
+tufahija|walnut|tufahija; stuffed poached apples
+ustipci|kaymak|ustipci; fried dough balkan
+pindjur||pindjur; macedonian relish
+boza||boza; fermented millet drink

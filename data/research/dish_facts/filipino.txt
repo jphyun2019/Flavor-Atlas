@@ -1,0 +1,78 @@
+adobo|cane_vinegar soy_sauce bay_leaf black_pepper|adobo; chicken adobo; pork adobo; adobong manok; adobong baboy
+sinigang|tamarind patis|sinigang na baboy; sinigang na hipon; sour tamarind soup; sinigang soup
+kare_kare|peanuts annatto terasi|kare kare; oxtail peanut stew; karekare; peanut stew
+sisig|calamansi soy_sauce birds_eye_chili|sisig; pork sisig; sizzling sisig; kapampangan sisig
+lechon_kawali|lechon_sauce|lechon kawali; crispy pork belly; deep fried pork belly
+crispy_pata|soy_sauce cane_vinegar|crispy pata; fried pork knuckle; crispy pork leg
+lumpiang_shanghai|banana_ketchup|lumpia shanghai; lumpia; filipino spring rolls; lumpiang prito
+lumpiang_sariwa|peanuts|fresh lumpia; lumpiang sariwa; lumpia fresh
+pancit_canton|soy_sauce calamansi|pancit canton; pansit canton; filipino stir fried noodles
+pancit_bihon|soy_sauce calamansi|pancit bihon; pansit bihon; rice noodles filipino
+pancit_palabok|annatto patis|palabok; pancit palabok; pansit luglug; shrimp sauce noodles
+pancit_malabon|annatto patis|pancit malabon; seafood noodles malabon
+pancit_habhab|soy_sauce cane_vinegar|pancit habhab; lucban noodles
+bicol_express|coconut_milk terasi birds_eye_chili|bicol express; pork in coconut chili; sili pork
+laing|coconut_milk terasi birds_eye_chili ginger|laing; taro leaves coconut milk; pinangat laing
+dinuguan|cane_vinegar|dinuguan; chocolate meat; pork blood stew; dinardaraan
+kinilaw|coconut_vinegar calamansi ginger birds_eye_chili|kinilaw; filipino ceviche; kilawin; kinilaw na isda
+tinola|ginger patis|tinola; tinolang manok; chicken ginger soup; chicken tinola
+nilaga|black_pepper patis|nilaga; nilagang baka; boiled beef soup; nilagang baboy
+bulalo|black_pepper patis|bulalo; beef marrow soup; batangas bulalo
+pinakbet|terasi|pinakbet; pakbet; vegetable stew shrimp paste; ilocano vegetables
+ginataang_gulay|coconut_milk terasi|ginataang gulay; vegetables in coconut milk; ginataan
+kaldereta|tomato_paste|caldereta; kaldereta; beef stew filipino; goat kaldereta
+mechado|soy_sauce calamansi bay_leaf|mechado; beef mechado; larded beef stew
+afritada|tomato_paste bay_leaf|afritada; chicken afritada; pork afritada
+menudo_filipino|soy_sauce calamansi tomato_paste|menudo filipino; pork menudo; filipino menudo
+pochero|tomato_paste|pochero; puchero filipino; banana pork stew
+embutido|banana_ketchup|embutido; filipino meatloaf; pork roll
+tapsilog|soy_sauce calamansi cane_vinegar|tapsilog; tapa silog; beef tapa breakfast
+tocino|annatto|tocino; sweet cured pork; tosilog
+longganisa|cane_vinegar black_pepper|longganisa; filipino sausage; longsilog; vigan longganisa
+daing_na_bangus|cane_vinegar black_pepper|daing na bangus; marinated milkfish; bangsilog
+humba|soy_sauce star_anise cane_vinegar|humba; visayan braised pork; humba bisaya
+paksiw_na_isda|cane_vinegar ginger|paksiw; paksiw na isda; fish in vinegar
+arroz_caldo|ginger patis fried_garlic|arroz caldo; chicken rice porridge; lugaw manok
+lugaw|=|lugaw; rice porridge filipino; filipino congee
+goto|ginger patis fried_garlic|goto; tripe congee; beef tripe porridge
+champorado||champorado; chocolate rice porridge; tsampurado
+sinangag|fried_garlic|sinangag; garlic fried rice; filipino fried rice
+batchoy|terasi|batchoy; la paz batchoy; iloilo noodle soup
+mami|patis|mami; filipino noodle soup; chicken mami
+siopao|soy_sauce oyster_sauce|siopao; siopao asado; filipino steamed bun
+tokwa_t_baboy|soy_sauce cane_vinegar|tokwa t baboy; tofu and pork; tokwat baboy
+tortang_talong|banana_ketchup|tortang talong; eggplant omelette; eggplant torta
+okoy|cane_vinegar|okoy; ukoy; shrimp fritters
+chicharon|cane_vinegar|chicharon; pork rinds; chicharon bulaklak; tsitsaron
+bagnet|cane_vinegar|bagnet; ilocos crispy pork; bagnet vigan
+pinapaitan|patis|pinapaitan; bitter goat soup; papaitan
+chicken_inasal|annatto calamansi lemongrass|chicken inasal; inasal; bacolod grilled chicken
+isaw|cane_vinegar|isaw; grilled chicken intestines; isaw manok
+kwek_kwek|cane_vinegar|kwek kwek; tokneneng; orange battered eggs
+fish_ball|cane_vinegar|fish balls; fishball; filipino street fishball
+balut|cane_vinegar|balut; balut egg; duck embryo egg
+banana_cue||banana cue; banana q; caramelized saba skewer
+turon||turon; banana lumpia; saging turon
+halo_halo|condensed_milk|halo halo; halo halo dessert; mixed shaved ice
+leche_flan|condensed_milk|leche flan; filipino flan; creme caramel filipino
+puto||puto; steamed rice cake; puto cheese
+kutsinta||kutsinta; cuchinta; brown rice cake
+biko|coconut_milk|biko; sticky rice cake; bibingka malagkit
+suman|coconut_milk|suman; rice cake banana leaf; suman sa lihiya
+sapin_sapin|coconut_milk|sapin sapin; layered rice cake
+pichi_pichi|coconut|pichi pichi; cassava dessert
+ube_halaya|condensed_milk coconut_milk|ube halaya; ube jam; purple yam jam
+maja_blanca|coconut_milk|maja blanca; coconut pudding; corn coconut pudding
+ginataang_bilo_bilo|coconut_milk|ginataang bilo bilo; bilo bilo; rice balls coconut milk
+taho||taho; silken tofu arnibal; tofu sago dessert
+mais_con_yelo|condensed_milk|mais con yelo; corn with ice
+buko_salad|condensed_milk|buko salad; young coconut fruit salad
+maruya||maruya; banana fritters filipino
+pinangat_na_isda|tamarind|pinangat na isda; sour fish stew; pinangat
+kansi|patis|kansi; ilonggo beef soup; sour bulalo
+lomi|patis|lomi; batangas lomi; thick egg noodle soup
+spaghetti_filipino|banana_ketchup|filipino spaghetti; jollibee spaghetti; sweet spaghetti
+arroz_a_la_cubana|banana_ketchup|arroz a la cubana filipino; cuban rice filipino
+ginisang_munggo|patis|ginisang munggo; mung bean stew; monggo
+bistek_tagalog|soy_sauce calamansi|bistek; bistek tagalog; filipino beef steak
+sopas||sopas; macaroni soup; filipino chicken macaroni soup

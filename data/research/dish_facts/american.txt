@@ -1,0 +1,59 @@
+hamburger|ketchup yellow_mustard dill_pickle cheddar|hamburger; burger; cheeseburger; beef burger
+hot_dog|yellow_mustard ketchup pickle_relish|hot dog; frankfurter; wiener; frank
+clam_chowder|bacon|clam chowder; new england chowder; chowdah
+buffalo_wings|hot_sauce butter blue_cheese|buffalo wings; hot wings; chicken wings
+philly_cheesesteak||cheesesteak; philly cheese steak; philly steak
+new_york_pizza|oregano mozzarella|new york pizza; ny pizza; ny slice
+chili_con_carne|chili_powder cumin|chili; chili con carne; texas chili; bowl of red
+texas_brisket|black_pepper|brisket; smoked brisket; texas bbq brisket
+bbq_ribs|bbq_sauce paprika|bbq ribs; barbecue ribs; baby back ribs; spare ribs
+pancakes|maple_syrup butter|pancakes; hotcakes; flapjacks; buttermilk pancakes
+lobster_roll|mayonnaise butter|lobster roll; maine lobster roll
+cobb_salad|blue_cheese bacon|cobb salad
+crab_cakes|old_bay mayonnaise|crab cakes; maryland crab cakes
+meatloaf|ketchup worcestershire_sauce|meatloaf; meat loaf
+roast_turkey|sage cranberry gravy|thanksgiving turkey; roast turkey
+pot_roast|thyme|pot roast; yankee pot roast
+eggs_benedict|butter|eggs benedict; hollandaise eggs
+spaghetti_and_meatballs|oregano parmigiano|spaghetti and meatballs; spaghetti meatballs
+nachos|jalapeno cheddar|nachos; loaded nachos
+chicago_deep_dish_pizza|mozzarella oregano|deep dish; chicago pizza; deep dish pizza
+cincinnati_chili|cinnamon cheddar|cincinnati chili; skyline chili; 3 way chili
+pastrami_on_rye|yellow_mustard|pastrami sandwich; pastrami on rye; katz pastrami
+reuben|pickled_cabbage gruyere|reuben; reuben sandwich
+fried_cheese_curds|ranch_dressing|cheese curds; fried cheese curds
+chicken_fried_steak|gravy|chicken fried steak; country fried steak
+fajitas|lime cumin|fajitas; beef fajitas; chicken fajitas
+coleslaw|mayonnaise apple_cider_vinegar|coleslaw; slaw; cole slaw
+doughnuts|vanilla|doughnuts; donuts; glazed donut
+peanut_butter_and_jelly|peanut_butter|pb&j; peanut butter jelly sandwich; pbj
+shrimp_cocktail|horseradish ketchup|shrimp cocktail; prawn cocktail
+general_tsos_chicken|soy_sauce hoisin_sauce dried_chili|general tso's chicken; general tso; general tao chicken
+crunchy_beef_taco|chili_powder cumin cheddar|hard shell taco; crunchy taco; ground beef taco
+matzo_ball_soup|dill|matzo ball soup; matzah ball soup; jewish chicken soup
+cioppino|white_wine|cioppino; san francisco fish stew
+italian_beef|pickled_vegetables|italian beef; chicago beef sandwich
+french_dip|horseradish|french dip; beef dip au jus
+juicy_lucy|cheddar|juicy lucy; jucy lucy; cheese stuffed burger
+coney_dog|yellow_mustard|coney dog; coney island hot dog
+boston_baked_beans|molasses yellow_mustard|boston baked beans; baked beans
+half_smoke|yellow_mustard|half smoke; dc half smoke
+sonoran_hot_dog|jalapeno mayonnaise|sonoran hot dog
+santa_maria_tri_tip|black_pepper|tri tip; santa maria bbq
+beef_on_weck|horseradish|beef on weck; buffalo beef sandwich
+toasted_ravioli|parmigiano|toasted ravioli; st louis ravioli
+garbage_plate|hot_sauce|garbage plate; rochester plate
+chislic||chislic; south dakota cubed meat
+spiedies|oregano|spiedies; binghamton spiedie
+horseshoe_sandwich|cheddar|horseshoe sandwich; springfield horseshoe
+chicken_riggies|peperoncino|chicken riggies; utica riggies
+goetta||goetta; cincinnati goetta
+scrapple||scrapple; pennsylvania scrapple
+banana_split|vanilla|banana split
+ice_cream_sundae|vanilla|sundae; hot fudge sundae
+milkshake|vanilla|milkshake; shake
+chop_suey|soy_sauce|chop suey
+crab_rangoon|soy_sauce|crab rangoon; crab puffs
+orange_chicken|soy_sauce|orange chicken; panda orange chicken
+chicken_parmesan|mozzarella parmigiano|chicken parm; chicken parmesan; chicken parmigiana
+chimichanga|cheddar|chimichanga; fried burrito

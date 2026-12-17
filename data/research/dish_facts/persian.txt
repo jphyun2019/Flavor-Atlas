@@ -1,0 +1,45 @@
+ghormeh_sabzi|dried_lime fenugreek_leaf parsley turmeric|ghormeh sabzi; gormeh sabzi; persian herb stew; qormeh sabzi
+fesenjan|walnut pomegranate_molasses|fesenjan; fesenjoon; pomegranate walnut stew
+tahdig|saffron|tahdig; tah dig; crispy rice; persian crispy rice
+chelo_kabab|saffron sumac|chelo kebab; koobideh; kabab koobideh; persian kebab
+zereshk_polo|barberry saffron|zereshk polo; barberry rice; zereshk polo ba morgh
+ash_reshteh|kashk dill parsley mint|ash reshteh; ash e reshteh; persian noodle soup
+khoresh_gheimeh|dried_lime turmeric|gheimeh; khoresh gheimeh; yellow split pea stew
+baghali_polo|dill saffron|baghali polo; dill fava rice
+sabzi_polo|dill parsley cilantro saffron|sabzi polo; herb rice; sabzi polo mahi
+kuku_sabzi|parsley dill cilantro barberry|kuku sabzi; kookoo sabzi; herb frittata
+tahchin|saffron yogurt barberry|tahchin; tah chin; saffron rice cake
+abgoosht|dried_lime turmeric|abgoosht; dizi; lamb chickpea stew
+kashk_e_bademjan|kashk mint walnut|kashke bademjan; kashk bademjan; eggplant dip whey
+mirza_ghasemi|turmeric|mirza ghasemi; smoked eggplant eggs
+joojeh_kabab|saffron yogurt|joojeh kabab; jujeh kabab; saffron chicken kebab
+salad_shirazi|verjuice mint|salad shirazi; shirazi salad; cucumber tomato salad
+faloodeh|rosewater|faloodeh; paloodeh; rose sorbet noodles
+khoresh_bademjan|dried_lime turmeric|khoresh bademjan; eggplant stew
+dolma_persian|advieh|dolmeh; persian dolma
+bastani_sonnati|saffron rosewater pistachio|bastani; saffron ice cream; persian ice cream
+kabab_barg|saffron sumac|kabab barg; barg kebab; fillet kebab
+mast_o_khiar|yogurt mint|mast o khiar; yogurt cucumber; maast khiar
+kotlet_persian|turmeric|kotlet; persian cutlets
+zoolbia|rosewater saffron|zoolbia; zulbia; persian jalebi
+bamieh|rosewater|bamieh; persian fried dough
+halim|cinnamon|halim persian; wheat meat porridge
+sholeh_zard|saffron rosewater cardamom|sholeh zard; saffron rice pudding
+khoresh_karafs|mint parsley|khoresh karafs; celery stew
+ghalieh_mahi|tamarind cilantro fenugreek_leaf|ghalieh mahi; fish tamarind stew
+loobia_polo|advieh|loobia polo; green bean rice
+adas_polo|advieh|adas polo; lentil rice
+kalam_polo|dill|kalam polo; cabbage rice shiraz
+shirin_polo|saffron|shirin polo; sweet rice; jeweled rice
+albaloo_polo|saffron|albaloo polo; sour cherry rice
+estamboli_polo|turmeric|estamboli polo; tomato rice persian
+morasa_polo|saffron barberry pistachio|morasa polo; jeweled rice persian
+kaleh_pacheh|cinnamon|kale pache; kaleh pacheh; sheep head soup
+borani|yogurt|borani; borani esfanaj; yogurt spinach dip
+ash_e_doogh|mint|ash e doogh; yogurt soup persian
+ranginak|walnut cinnamon|ranginak; date walnut dessert
+gaz|pistachio rosewater|gaz; persian nougat
+sohan|saffron pistachio|sohan; qom sohan; saffron brittle
+shir_berenj|rosewater|shir berenj; persian rice pudding
+lavashak||lavashak; fruit leather persian
+salad_olivieh||olivieh; salad olivieh; persian potato salad

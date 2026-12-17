@@ -39,6 +39,12 @@ def build(player: str | None) -> dict[str, list[str]]:
     for i in cd['ingredients']:
         ings.setdefault(i['id'], {'id': i['id'], 'name': i['name'], 'native': i.get('native'), 'native_by': None,
                                   'type': i.get('type'), 'cuisines': []})
+    for i in json.loads((ROOT / 'data' / 'extra_ingredients.json').read_text()):
+        ings.setdefault(i['id'], {'id': i['id'], 'name': i['name'], 'native': i.get('native') or None,
+                                  'native_by': i.get('nativeBy') or None, 'type': i.get('type'),
+                                  'cuisines': i.get('cuisines', [])})
+    # hand-written ingredient lists (tools/merge_dish_facts.py); Jonny's own dishes keep their flavors below
+    dish_ings = json.loads((ROOT / 'data' / 'dish_ingredients.json').read_text())
 
     dishes: dict[str, dict] = {}
     for cid, c in sg['cuisines'].items():
@@ -50,7 +56,12 @@ def build(player: str | None) -> dict[str, list[str]]:
                 continue
             dishes[d['id']] = {'id': d['id'], 'name': d['name'], 'native': d.get('native'), 'roman': d.get('roman'),
                                'cuisines': [cid], 'category': d.get('category'), 'tier': d.get('tier'),
-                               'rarity': d.get('rarity'), 'abroad': bool(d.get('abroad')), 'links': d.get('links')}
+                               'rarity': d.get('rarity'), 'abroad': bool(d.get('abroad')), 'links': d.get('links'),
+                               'ingredients': dish_ings.get(d['id'], [])}
+    for r in dishes.values():
+        bad = [i for i in r['ingredients'] if i not in ings]
+        if bad:
+            sys.exit(f"dish {r['id']} uses unknown ingredients {bad}")
     for d in cd['dishes']:
         row = dishes.get(d['id'])
         if row is None:

@@ -1,0 +1,30 @@
+plov|cumin barberry lamb_tail_fat|plov; palov; osh; uzbek pilaf; pilaf
+manty|black_pepper lamb_tail_fat|manty; manti; uzbek dumplings; steamed lamb dumplings
+laghman_central_asian|cumin chili_flakes|lagman; laghman; lag mon; uzbek noodles
+shurpa|black_pepper dill cilantro|shurpa; shorpo; sho rva; lamb soup
+shashlik|cumin black_pepper|shashlik; shashlyk; kebab skewers central asia
+beshbarmak|black_pepper|beshbarmak; besbarmak; five fingers; meat and noodles
+chuchvara|black_pepper sour_cream|chuchvara; tushbera; small dumplings
+dimlama|cumin|dimlama; bosma; layered meat vegetable stew
+qovurma|black_pepper lamb_tail_fat|qovurma; kovurma; fried meat
+kuyrdak|black_pepper|kuyrdak; kuirdak; offal fry
+mastava|dill sour_cream|mastava; rice soup uzbek
+baursak||baursak; bauyrsak; boortsog; fried dough
+qurutob|qurut cilantro|qurutob; tajik bread salad
+achichuk|black_pepper|achichuk; achik chuchuk; tomato onion salad
+dolma_central_asian|cumin|dolma; uzbek dolma
+halva_central_asian||halva; central asian halva
+mashhurda|cumin|mashhurda; mung bean soup
+hanum|black_pepper|hanum; khanum; steamed rolled dumpling
+oromo|black_pepper|oromo; kyrgyz rolled dumpling
+ashlyan_fu|chili_flakes|ashlyan fu; dungan cold noodles; ashlanfu
+dograma||dograma; turkmen bread soup
+gutap||gutap; turkmen stuffed flatbread
+qatlama|kaymak|qatlama; layered fried bread
+shivit_oshi|dill|shivit oshi; green dill noodles; khiva noodles
+kazan_kabob|cumin|kazan kabob; qozon kabob; cauldron meat
+chak_chak||chak chak; honey fried dough
+kazy||kazy; kazi; horse sausage
+sumalak||sumalak; sprouted wheat pudding; sumalyak
+zhent||zhent; millet sweet
+morkovcha|coriander_seed chili_flakes|korean carrot salad; morkovcha; morkovka po koreyski

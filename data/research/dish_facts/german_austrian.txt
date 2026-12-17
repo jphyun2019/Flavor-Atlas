@@ -1,0 +1,46 @@
+wiener_schnitzel|lemon|wiener schnitzel; schnitzel; veal schnitzel; viennese schnitzel
+bratwurst|mustard marjoram|bratwurst; brat; nuremberg bratwurst; thuringer bratwurst
+sauerbraten|wine_vinegar juniper_berry bay_leaf clove|sauerbraten; sour roast; pot roast german
+kasespatzle|butter|kasespatzle; cheese spaetzle; spatzle; kaesespaetzle
+currywurst|curry_powder ketchup|currywurst; curry sausage
+rouladen|mustard dill_pickle bacon|rouladen; rinderrouladen; beef rolls
+knodel|nutmeg parsley|knodel; knoedel; kloesse; potato dumplings; semmelknodel
+kartoffelsalat|mustard wine_vinegar|kartoffelsalat; german potato salad
+tafelspitz|horseradish chive|tafelspitz; boiled beef viennese
+kaiserschmarrn||kaiserschmarrn; shredded pancake; emperor's mess
+sauerkraut|caraway juniper_berry|sauerkraut; sour cabbage
+schweinshaxe|caraway|schweinshaxe; pork knuckle; eisbein; haxe
+maultaschen|nutmeg|maultaschen; swabian ravioli
+kartoffelpuffer||kartoffelpuffer; reibekuchen; potato pancakes german
+rotkohl|clove bay_leaf|rotkohl; blaukraut; red cabbage
+bratkartoffeln|bacon|bratkartoffeln; fried potatoes german
+weisswurst|mustard|weisswurst; white sausage bavarian
+schweinebraten|caraway|schweinebraten; bavarian roast pork
+eintopf|marjoram|eintopf; german stew
+labskaus|dill_pickle|labskaus; corned beef hash
+konigsberger_klopse|capers|konigsberger klopse; meatballs caper sauce
+gruenkohl|mustard|grunkohl; kale with pinkel; gruenkohl
+himmel_und_aad||himmel und aad; heaven and earth
+rosti|butter|rosti; roesti; swiss hash brown
+spargel|butter|spargel; white asparagus; asparagus hollandaise
+kohlrouladen|caraway|kohlrouladen; german cabbage rolls
+leberkase|mustard|leberkase; leberkaese; meatloaf bavarian
+jagerschnitzel|dried_porcini|jagerschnitzel; hunter schnitzel
+rollmops|dill_pickle|rollmops; pickled herring rolls
+saumagen|marjoram|saumagen; pig stomach
+rote_grutze||rote grutze; red fruit pudding
+schupfnudeln|caraway|schupfnudeln; finger noodles
+dampfnudel||dampfnudel; steamed yeast dumpling
+frittatensuppe|chive|frittatensuppe; pancake soup
+griessnockerlsuppe|chive|griessnockerlsuppe; semolina dumpling soup
+leberknodelsuppe|marjoram|leberknodelsuppe; liver dumpling soup
+tiroler_grostl|caraway|tiroler grostl; tyrolean hash
+kaspressknodel||kaspressknodel; cheese dumplings
+marillenknodel||marillenknodel; apricot dumplings
+germknodel|poppy_seed|germknodel; yeast dumpling poppy
+palatschinken||palatschinken; austrian crepes
+brettljause|horseradish|brettljause; austrian cold platter
+kasekrainer|mustard|kasekrainer; cheese sausage
+blutwurst|marjoram|blutwurst; blood sausage german
+salzburger_nockerl||salzburger nockerl; salzburg souffle
+soljanka|dill_pickle|soljanka; solyanka german

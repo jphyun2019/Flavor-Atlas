@@ -1,0 +1,26 @@
+gumbo|cajun_seasoning file_powder andouille bay_leaf|gumbo; chicken andouille gumbo; seafood gumbo
+jambalaya|cajun_seasoning andouille bay_leaf|jambalaya; creole jambalaya; cajun jambalaya
+crawfish_etouffee|cajun_seasoning butter|etouffee; crawfish etouffee; shrimp etouffee
+red_beans_and_rice|andouille bay_leaf|red beans and rice; red beans monday
+po_boy|remoulade hot_sauce|po boy; poboy; po' boy sandwich
+boudin|cajun_seasoning|boudin; boudin balls; cajun sausage
+beignets||beignets; new orleans beignets
+shrimp_creole|cajun_seasoning bay_leaf|shrimp creole
+crawfish_boil|cajun_seasoning|crawfish boil; crayfish boil; mudbugs
+dirty_rice|cajun_seasoning|dirty rice; rice dressing
+muffuletta|olive mortadella provolone|muffuletta; muffaletta
+bananas_foster|cinnamon|bananas foster
+pralines|pecan|pralines; new orleans pralines
+maque_choux|cayenne|maque choux; corn maque choux
+oysters_rockefeller|parsley butter|oysters rockefeller
+chargrilled_oysters|butter parmigiano|chargrilled oysters; grilled oysters
+barbecue_shrimp|worcestershire_sauce butter|bbq shrimp new orleans
+shrimp_remoulade|remoulade creole_mustard|shrimp remoulade
+blackened_redfish|cajun_seasoning butter|blackened redfish; blackened fish
+cracklins|cajun_seasoning|cracklins; gratons
+gumbo_zherbes|file_powder|gumbo z'herbes; green gumbo
+turtle_soup|sherry|turtle soup
+sauce_piquant|cayenne|sauce piquante
+courtbouillon|bay_leaf|courtbouillon; catfish courtbouillon
+bread_pudding|whisky|bread pudding whiskey sauce
+yaka_mein|soy_sauce cajun_seasoning|yaka mein; old sober

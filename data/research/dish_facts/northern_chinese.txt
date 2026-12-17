@@ -1,0 +1,32 @@
+peking_duck|hoisin_sauce tianmianjiang five_spice honey|beijing duck; peking roast duck; beijing roast duck; kaoya; roast duck pancakes
+pork_chive_dumplings|=|jiaozi; chinese dumplings; pork dumplings; boiled dumplings; shui jiao; potstickers
+zhajiangmian|tianmianjiang yellow_soybean_paste soy_sauce|zha jiang mian; fried sauce noodles; beijing noodles; jajang noodles chinese; black bean sauce noodles
+jianbing|tianmianjiang chili_sauce sesame_seeds cilantro|jian bing; chinese crepe; chinese breakfast crepe; jianbing guozi
+roujiamo|five_spice star_anise soy_sauce cumin|rou jia mo; chinese hamburger; chinese burger; xian pork sandwich; braised pork bun
+lanzhou_beef_noodles|chili_oil star_anise huajiao cilantro|lanzhou lamian; hand pulled beef noodles; lanzhou ramen; niurou mian; beef noodle soup
+biangbiang_noodles|chili_flakes black_vinegar soy_sauce huajiao|biang biang mian; belt noodles; wide hand pulled noodles; youpo mian; hot oil noodles
+guobaorou|black_vinegar ginger soy_sauce|guo bao rou; sweet and sour pork northeast; crispy sweet and sour pork; double cooked pork slices
+shuan_yangrou|sesame_paste fermented_tofu chili_oil cilantro|mongolian hot pot; lamb hot pot; instant boiled mutton; copper pot hot pot; shuan yang rou
+liangpi|chili_oil black_vinegar sesame_paste huajiao|liang pi; cold skin noodles; cold noodles; xian cold noodles; liangpi noodles
+moo_shu_pork|hoisin_sauce soy_sauce shaoxing ginger|mu shu pork; mooshu pork; mu xu rou; moo shoo pork; moo shu
+daoxiaomian|black_vinegar soy_sauce star_anise|knife cut noodles; knife shaved noodles; dao xiao mian; shanxi noodles
+huimian|star_anise chili_oil cilantro|hui mian; henan braised noodles; mutton stewed noodles; wide noodles mutton soup
+di_san_xian|soy_sauce|di san xian; three earthly treasures; eggplant potato pepper stir fry; three fresh
+tangcu_liyu|black_vinegar ketchup soy_sauce ginger|sweet and sour carp; yellow river carp; sweet and sour fish; tang cu li yu
+dezhou_paji|star_anise five_spice soy_sauce cinnamon|dezhou chicken; braised chicken shandong; dezhou pa ji; dezhou braised chicken
+hulatang|white_pepper black_pepper black_vinegar|hu la tang; spicy pepper soup; henan pepper soup; hot pepper soup
+tanghulu|rock_sugar|tang hu lu; candied hawthorn; sugar coated haws; candied fruit skewer; bingtanghulu
+jiuzhuan_dachang|five_spice black_vinegar cinnamon soy_sauce|nine turn large intestine; jiu zhuan da chang; braised intestines; pork intestine
+cong_shao_haishen|soy_sauce oyster_sauce shaoxing scallion_oil|braised sea cucumber with scallion; scallion sea cucumber; sea cucumber
+sixi_wanzi|soy_sauce ginger shaoxing|four happiness meatballs; si xi wan zi; lion head meatballs northern; four joy meatballs
+tieguodun|soy_sauce star_anise yellow_soybean_paste|tie guo dun; iron pot stew; northeastern stew; iron wok stew
+luzhu_huoshao|star_anise five_spice fermented_tofu chili_oil|lu zhu huo shao; braised offal with bread; lu zhu; beijing offal stew
+lu_da_gun|sesame_seeds|lu da gun; donkey rolling; rolling donkey; glutinous rice roll; soybean flour roll
+youmen_daxia|ketchup shaoxing ginger|oil braised prawns; you men da xia; braised shrimp; shandong prawns
+basi_digua||ba si di gua; candied sweet potato; pulled thread sweet potato; caramel sweet potato
+yangrou_paomo|star_anise chili_oil cilantro huajiao|yang rou pao mo; mutton soup with bread; xian mutton soup; paomo
+da_lu_mian|soy_sauce star_anise|dalu mian; noodles with gravy; beijing gravy noodles; lu mian
+xiaoji_dun_mogu|soy_sauce star_anise ginger|chicken stewed with mushrooms; xiao ji dun mo gu; chicken mushroom stew; northeast chicken stew
+zhurou_fentiao|soy_sauce star_anise ginger|pork stewed with vermicelli; pork and glass noodle stew; zhu rou dun fen tiao
+suancai_bairou|suancai|suan cai bai rou; sour cabbage with pork; pickled cabbage pork stew; suan cai
+chao_gan|star_anise soy_sauce|chao gan; stir fried liver; beijing liver stew; braised liver

@@ -1,0 +1,83 @@
+masala_dosa|mustard_seed curry_leaves turmeric ghee|masala dosa; masala dosai; dosa; dosai; potato dosa
+rava_dosa|cumin black_pepper curry_leaves|rava dosa; semolina dosa; rava dosai
+neer_dosa|coconut|neer dosa; neer dose; water dosa; mangalore dosa
+benne_dosa|ghee|benne dosa; davangere benne dose; butter dosa
+pesarattu|ginger cumin fresh_chili|pesarattu; moong dal dosa; green gram dosa
+uttapam|fresh_chili|uttapam; uthappam; onion uttapam; oothappam
+paniyaram|mustard_seed curry_leaves|paniyaram; kuzhi paniyaram; appe; guliyappa
+idli||idli; idly; steamed rice cakes; idli sambar
+thatte_idli|ghee|thatte idli; plate idli; bidadi idli
+medu_vada|black_pepper curry_leaves ginger|medu vada; ulundu vadai; vada; uzhunnu vada
+maddur_vada|curry_leaves|maddur vada; maddur vade
+bonda|mustard_seed curry_leaves|bonda; aloo bonda; mysore bonda
+coconut_chutney|coconut mustard_seed curry_leaves|coconut chutney; thengai chutney; nariyal chutney
+sambar|tamarind asafoetida curry_leaves mustard_seed|sambar; sambhar; saambaar; lentil vegetable stew
+rasam|tamarind black_pepper cumin asafoetida curry_leaves|rasam; saaru; chaaru; pepper rasam; tomato rasam
+kuzhambu|tamarind gingelly_oil fenugreek|kuzhambu; kulambu; vatha kuzhambu; puli kuzhambu
+kootu|coconut cumin|kootu; kootu curry; lentil vegetable kootu
+poriyal|coconut mustard_seed curry_leaves|poriyal; palya; vegetable stir fry tamil
+thoran|coconut mustard_seed curry_leaves turmeric|thoran; cabbage thoran; kerala stir fry
+avial|coconut yogurt coconut_oil curry_leaves|avial; aviyal; mixed vegetable coconut
+olan|coconut_milk coconut_oil|olan; ash gourd coconut milk
+erissery|coconut|erissery; pumpkin erissery; mathanga erissery
+pongal|black_pepper cumin ghee|ven pongal; khara pongal; pongal; ghee pongal
+upma|mustard_seed curry_leaves|upma; uppittu; rava upma; uppuma
+khara_bath|mustard_seed curry_leaves|khara bath; masala upma karnataka; chow chow bath
+akki_rotti|cumin|akki rotti; rice roti; akki roti
+jolada_rotti||jolada rotti; jowar roti; bhakri karnataka
+ragi_mudde|ghee|ragi mudde; ragi ball; finger millet ball
+curd_rice|yogurt mustard_seed curry_leaves|curd rice; thayir sadam; mosaranna; daddojanam
+lemon_rice|lemon mustard_seed curry_leaves turmeric|lemon rice; chitranna; elumichai sadam
+puliyodhare|tamarind gingelly_oil curry_leaves|tamarind rice; puliyogare; puliyodharai; pulihora
+coconut_rice|coconut curry_leaves|coconut rice; thengai sadam; nariyal rice
+bisi_bele_bath|tamarind ghee|bisi bele bath; bisibelebath; hot lentil rice
+sadya|coconut coconut_oil|onam sadya; sadhya; kerala feast
+kadala_curry|coconut coconut_oil|kadala curry; black chickpea curry kerala
+ishtu|coconut_milk curry_leaves black_pepper|kerala stew; ishtu; chicken stew kerala
+appam|coconut_milk|appam; palappam; lace hoppers; vellayappam
+idiyappam|coconut|idiyappam; string hoppers; noolputtu; sevai
+puttu|coconut|puttu; steamed rice cake cylinder; puttu kadala
+malabar_parotta|ghee|malabar parotta; kerala parotta; porotta
+kerala_fish_curry|kokum coconut_oil curry_leaves|meen curry; kerala fish curry; red fish curry; meen kudampuli
+fish_moilee|coconut_milk turmeric curry_leaves|fish moilee; meen molee; fish molly
+karimeen_pollichathu|coconut_oil curry_leaves|karimeen pollichathu; pearl spot fish; pollichathu
+beef_fry|coconut coconut_oil curry_leaves black_pepper|beef fry; beef ularthiyathu; kerala beef roast
+kerala_prawn_curry|coconut_milk kokum|chemmeen curry; kerala prawn curry; prawn curry
+pork_mappas|coconut_milk black_pepper|pork mappas; kerala pork curry
+kappa_curry|coconut curry_leaves|kappa meen curry; tapioca with fish curry; kappa
+thalassery_biryani|ghee cardamom|thalassery biryani; malabar biryani; kaima rice biryani
+pazham_pori||pazham pori; banana fritters kerala; ethakka appam
+banana_chips|coconut_oil|banana chips; kerala chips; upperi
+kori_gassi|coconut_milk dried_chili|kori gassi; mangalorean chicken curry
+mangalore_fish_curry|coconut tamarind dried_chili|meenu gassi; mangalorean fish curry
+pandi_curry|black_pepper|pandi curry; coorg pork curry; kodava pork
+obbattu|jaggery cardamom ghee|obbattu; holige; puran poli karnataka
+vindaloo|dried_chili wine_vinegar clove cinnamon|vindaloo; pork vindaloo; vindalho; vindalu
+chettinad_chicken|black_pepper fennel_seed star_anise|chettinad chicken; chicken chettinad; chettinad curry
+chicken_65|curry_leaves chili_powder ginger|chicken 65; chicken sixty five
+murukku|cumin|murukku; chakli; chakri
+sundal|coconut mustard_seed curry_leaves|sundal; chana sundal; navaratri sundal
+kozhukattai|jaggery coconut|kozhukattai; modak south; kolukattai
+ambur_biryani|dried_chili|ambur biryani; arcot biryani
+meen_kuzhambu|tamarind gingelly_oil|meen kuzhambu; tamil fish curry
+payasam|jaggery cardamom ghee|payasam; payasa; kheer south; semiya payasam
+rava_kesari|ghee saffron cardamom|rava kesari; kesari bath; sheera
+mysore_pak|ghee|mysore pak; mysorepak
+ada_pradhaman|jaggery coconut_milk|ada pradhaman; ada payasam
+dharwad_peda||dharwad peda
+pootharekulu|ghee jaggery|pootharekulu; paper sweet
+gutti_vankaya|tamarind ground_peanut|gutti vankaya; stuffed brinjal curry; andhra eggplant
+pulusu|tamarind|pulusu; chepala pulusu; andhra fish curry
+gongura_pachadi|gongura dried_chili|gongura pachadi; gongura chutney
+gongura_mutton|gongura|gongura mutton; gongura mamsam
+ulava_charu|tamarind|ulava charu; horse gram soup
+royyala_vepudu|chili_powder curry_leaves|royyala vepudu; prawn fry andhra
+hyderabadi_biryani|saffron mint ghee|hyderabadi biryani; kacchi biryani hyderabad; dum biryani
+haleem_hyderabadi|ghee|hyderabadi haleem; haleem
+mirchi_ka_salan|tamarind ground_peanut sesame_seeds|mirchi ka salan; chili curry hyderabad
+bagara_baingan|tamarind ground_peanut sesame_seeds|bagara baingan; baghare baingan; hyderabadi eggplant
+double_ka_meetha|cardamom saffron|double ka meetha; bread pudding hyderabad; shahi tukda
+qubani_ka_meetha||qubani ka meetha; apricot dessert
+phirni|cardamom saffron|phirni; firni; ground rice pudding
+sorpotel|wine_vinegar dried_chili|sorpotel; sarapatel; goan pork offal curry
+chicken_cafreal|cilantro wine_vinegar|chicken cafreal; cafreal; goan green chicken
