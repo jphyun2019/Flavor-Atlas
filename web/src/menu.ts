@@ -188,8 +188,9 @@ export function showChefForm(fresh: boolean): void {
   input.focus();
 }
 
-/** At load: new chefs go straight to sign-up; everyone else sees the title screen. */
+/** At load: new chefs go straight to sign-up, signed-in chefs straight to their map, and only
+ *  signed-out visitors see the title screen (it stays reachable from the profile). */
 export function startScreens(): void {
   if (needsSignup()) showChefForm(true);
-  else showMenu();
+  else if (!player().signedIn) showMenu();
 }
