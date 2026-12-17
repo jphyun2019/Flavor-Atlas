@@ -18,7 +18,7 @@ const cookedList = dishes_ as unknown as Cooked[];
 const GS = currentState();
 
 export interface Dex {
-  cuisines: Record<string, { dishes: [string, string, string, string, string, string][]; matches: Record<string, string>; pantry: string[] }>;
+  cuisines: Record<string, { dishes: [string, string, string, string, string, string, string[]?][]; matches: Record<string, string>; pantry: string[] }>;
   ingredients: Record<string, [string, string, string]>;
 }
 let dexP: Promise<Dex> | null = null;

@@ -1,6 +1,6 @@
 """Compact signature lists for the site's dish book and pantry -> web/src/generated/dex.json.
 
-Per cuisine: its signature dishes as [id, name, native, roman, rarity, category] in list order,
+Per cuisine: its signature dishes as [id, name, native, roman, rarity, category, aliases?] in list order,
 the cooked-dish matches (cuisine_data id -> signature id), and its typical pantry as ingredient ids.
 Ingredients (shared across cuisines) as id -> [name, native, type], merged from the research parts.
 """
@@ -19,11 +19,20 @@ for part in sorted((ROOT / 'data/research/parts').glob('*.json')):
 for i in json.loads((ROOT / 'data/cuisine_data.json').read_text())['ingredients']:
     ings[i['id']] = [i['name'], i.get('native', ''), i.get('type', 'other')]
 
+# other names for search (tools/make_aliases.mjs), as a 7th field when present
+alias_file = ROOT / 'data/aliases.json'
+aliases = json.loads(alias_file.read_text()) if alias_file.exists() else {}
+
+
+def row(d):
+    base = [d['id'], d['name'], d.get('native', ''), d.get('roman', ''), d.get('rarity', 'common'), d.get('category', 'other')]
+    return base + ([aliases[d['id']]] if d['id'] in aliases else [])
+
+
 out = {'cuisines': {}, 'ingredients': ings}
 for cid, c in sig.items():
     out['cuisines'][cid] = {
-        'dishes': [[d['id'], d['name'], d.get('native', ''), d.get('roman', ''), d.get('rarity', 'common'), d.get('category', 'other')]
-                   for d in c['dishes']],
+        'dishes': [row(d) for d in c['dishes']],
         'matches': c.get('matches', {}),
         'pantry': [p['id'] for p in c['pantry']],
     }
