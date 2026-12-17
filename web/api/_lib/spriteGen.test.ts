@@ -105,4 +105,14 @@ describe('POST /api/sprites/draft', () => {
     expect((await postSpriteDraft(s, m, P, { checkId: joinId }, NOW, false)).status).toBe(404);
     expect((await postSpriteDraft(s, m, P, { checkId: id }, '2026-12-17T13:30:00.000Z', false)).status).toBe(404);
   });
+  it('skips the fix pass and the retry when the first call ran long (functions stop at 300 s)', async () => {
+    let t = 0;
+    const m = fake([{ options: [{ idea: 'a', steps: opt('#aa3322') }] }]);
+    const slow: Model = { async call(r) { t += 160_000; return m.call(r); } };
+    const s = store();
+    const r = await spriteDraft(s, slow, P, { dish: 'japchae' }, NOW, false, () => t);
+    expect(r.status).toBe(200);
+    expect(m.reqs).toHaveLength(1);
+  });
 });
+

@@ -42,10 +42,16 @@ export async function getPending(s: Store, admin: boolean): Promise<Result> {
   return { status: 200, body: { groups: list } };
 }
 
+/** Recomputes and notifies each player; one player's failure does not stop the others (their
+ *  snapshot is then rebuilt on their next save or by POST /api/admin/recompute). */
 async function settle(s: Store, players: string[], kind: NoticeKind, dish: string, into: string | null, now: string): Promise<void> {
   for (const p of players) {
-    await recompute(s, p, now);
-    await s.addNotice(p, kind, dish, into, now);
+    try {
+      await recompute(s, p, now);
+      await s.addNotice(p, kind, dish, into, now);
+    } catch (e) {
+      console.warn('queue: could not settle player', p, e instanceof Error ? e.message : e);
+    }
   }
 }
 
@@ -138,9 +144,10 @@ export async function adminDish(s: Store, model: () => Model, uid: string, id: s
     if (d.sprite && d.sprite.v === 1) {
       await s.putDraft({ id: crypto.randomUUID(), player: uid, key: `merged:${id}`, options: [d.sprite.steps], status: 'expired', createdAt: now, expiresAt: now });
     }
+    // move, then settle every player while both dishes still exist, then remove the empty dish
     const players = await s.moveCooks(id, into);
-    await s.deleteDish(id);
     await settle(s, players, 'merged', id, into, now);
+    await s.deleteDish(id);
     return { status: 200, body: { ok: true, players: players.length } };
   }
 

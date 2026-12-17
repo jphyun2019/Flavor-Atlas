@@ -86,6 +86,21 @@ describe('cook guards', () => {
     expect(s.cuisines.m.dishes).toBe(4);
   });
 
+  it('slots go first logged, first served; a deleted cook keeps its slot', () => {
+    const ds = many('d', 'm', 6);
+    const log: Cook[] = [
+      ...ds.slice(0, 4).map((d, i) => cook(d.id, 0, 12 + i)),
+      { ...cook('d4', 0, 18), deleted: true },
+      // logged after the others, dated earlier that day
+      { ...cook('d5', 0, 8), loggedAt: new Date(Date.UTC(2026, 0, 1, 20)).toISOString() },
+    ];
+    const s = derive(ds, log, data);
+    expect(s.dishes.d4).toMatchObject({ cooks: 0, rewarded: 0 });
+    expect(s.dishes.d5).toMatchObject({ cooks: 1, rewarded: 0 });
+    expect(s.dishes.d3.rewarded).toBe(1);
+    expect(s.cuisines.m.dishes).toBe(4);
+  });
+
   it('allows backdating up to 7 days', () => {
     const logged = new Date(Date.UTC(2026, 0, 10, 18)).toISOString();
     const at = (days: number) => new Date(Date.UTC(2026, 0, 10 - days, 18)).toISOString();

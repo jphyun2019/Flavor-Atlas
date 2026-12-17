@@ -115,23 +115,35 @@ export function derive(dishes: Dish[], cooks: Cook[], data: RulesData): GameStat
   const perDay = new Map<string, number>();
   const use = new Map<string, { cooks: number; dishes: Set<string>; cuisines: Set<string> }>();
 
-  replayOrder(cooks).forEach((c, n) => {
+  /** Takes a daily slot for a dated cook; false when the cook is invalid or its day is full. */
+  const takeSlot = (c: Cook): boolean => {
+    if (c.at === null || c.loggedAt === null) return false;
+    const t = Date.parse(c.at);
+    const logged = Date.parse(c.loggedAt);
+    if (Number.isNaN(t) || Number.isNaN(logged)) return false;
+    if (t - logged > FUTURE_SLACK_MINUTES * 60_000) return false;
+    const day = c.at.slice(0, 10);
+    if ((perDay.get(day) ?? 0) >= DAILY_CAP) return false;
+    if (logged - t > BACKDATE_DAYS * DAY) return false;
+    perDay.set(day, (perDay.get(day) ?? 0) + 1);
+    return true;
+  };
+  // Slots go first logged, first served, deleted cooks included: a slot once taken is never freed or
+  // taken over, so deleting and relogging (even dated earlier that day) cannot earn a sixth award.
+  const slotted = new Set<Cook>();
+  const logTime = (c: Cook) => { const t = c.loggedAt === null ? NaN : Date.parse(c.loggedAt); return Number.isNaN(t) ? Infinity : t; };
+  cooks.map((c, i) => ({ c, i, t: logTime(c) }))
+    .filter(x => !x.c.imported && dishById.has(x.c.dishId) || x.c.deleted && !x.c.imported)
+    .sort((a, b) => a.t - b.t || a.i - b.i)
+    .forEach(({ c }) => { if (takeSlot(c)) slotted.add(c); });
+
+  replayOrder(cooks.filter(c => !c.deleted)).forEach((c, n) => {
     const d = dishById.get(c.dishId);
     if (!d) return;
     const ds = state.dishes[d.id];
     ds.cooks++;
 
-    if (!c.imported) {
-      if (c.at === null || c.loggedAt === null) return;
-      const t = Date.parse(c.at);
-      const logged = Date.parse(c.loggedAt);
-      if (Number.isNaN(t) || Number.isNaN(logged)) return;
-      if (t - logged > FUTURE_SLACK_MINUTES * 60_000) return;
-      const day = c.at.slice(0, 10);
-      if ((perDay.get(day) ?? 0) >= DAILY_CAP) return;
-      if (logged - t > BACKDATE_DAYS * DAY) return;
-      perDay.set(day, (perDay.get(day) ?? 0) + 1);
-    }
+    if (!c.imported && !slotted.has(c)) return;
     if (c.pays === false) return;
 
     ds.rewarded++;

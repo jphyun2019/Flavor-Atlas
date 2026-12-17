@@ -90,6 +90,16 @@ describe('admin queue', () => {
     expect(body(await getMe(s, Q, NOW)).notices).toEqual([expect.objectContaining({ kind: 'merged', dish: 'kimchi_pancake_2', into: 'japchae' })]);
     expect((await adminDish(s, m, ADMIN, 'kimchi_pancake', { action: 'merge', into: 'kimchi_pancake' }, NOW, true)).status).toBe(400);
   });
+  it('a merge recomputes and notifies every moved player before the old dish is deleted', async () => {
+    const s = await store(), m = () => fake({ aliases: [] });
+    const order: string[] = [];
+    const wrapped: Store = { ...s,
+      addNotice: async (...a) => { order.push('notice'); return s.addNotice(...a); },
+      deleteDish: async id => { order.push('delete'); return s.deleteDish(id); } };
+    expect((await adminDish(wrapped, m, ADMIN, 'kimchi_pancake_2', { action: 'merge', into: 'japchae' }, NOW, true)).status).toBe(200);
+    expect(order).toEqual(['notice', 'delete']);
+    expect(await points(s, Q, 'korean')).toBeGreaterThan(0);
+  });
   it('merges into another pending dish: cooks move but still pay nothing', async () => {
     const s = await store(), m = () => fake({ aliases: [] });
     await adminDish(s, m, ADMIN, 'kimchi_pancake_2', { action: 'merge', into: 'kimchi_pancake' }, NOW, true);

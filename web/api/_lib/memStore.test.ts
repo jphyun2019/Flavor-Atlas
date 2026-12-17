@@ -45,7 +45,7 @@ describe('memStore additions', () => {
     const a = await s.aiStart({ player: P, kind: 'sprite', dish: 'japchae', model: 'm', startedAt: NOW });
     await s.aiFinish(a, { inputTokens: 1, outputTokens: 1, costMicros: 500, ok: false, finishedAt: NOW });
     await s.aiStart({ player: P, kind: 'sprite', dish: 'japchae', model: 'm', startedAt: NOW });
-    expect(await s.aiCount(P, 'sprite', '2026-12-16T12:00:00.000Z')).toBe(1);
+    expect(await s.aiCount(P, 'sprite', '2026-12-16T12:00:00.000Z', '2026-12-16T12:00:00.000Z')).toBe(1);
     expect(await s.aiSpend('2026-12-17T00:00:00.000Z')).toBe(500);
   });
   it('hands notices out once', async () => {

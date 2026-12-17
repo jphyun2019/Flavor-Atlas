@@ -53,19 +53,27 @@ const usd = (name: string, dflt: number) => {
 
 export type Refusal = 'player_limit' | 'budget' | 'off';
 
-export async function allowance(s: Store, player: string, kind: AiKind, now: string, admin: boolean): Promise<'ok' | Refusal> {
+/** A call that has not finished after this long was killed (functions stop at 300 s); it is refunded. */
+const STALE_MS = 6 * 60_000;
+/** Input tokens assumed when reserving a call's worst-case cost (prompt with images and catalog). */
+const RESERVE_INPUT = 40_000;
+
+/** `mine`: the caller's own call is already in the ledger (reserved), so it may meet but not pass the limits. */
+export async function allowance(s: Store, player: string, kind: AiKind, now: string, admin: boolean, mine = false): Promise<'ok' | Refusal> {
   if (process.env.AI_ENABLED === '0') return 'off';
   const limit = PLAYER_LIMIT[kind];
   if (!admin && limit !== undefined) {
     const since = new Date(Date.parse(now) - 24 * 3600_000).toISOString();
-    if ((await s.aiCount(player, kind, since)) >= limit) return 'player_limit';
+    const n = await s.aiCount(player, kind, since, new Date(Date.parse(now) - STALE_MS).toISOString());
+    if (mine ? n > limit : n >= limit) return 'player_limit';
   }
   const d = new Date(now);
   const day = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate())).toISOString();
   const month = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1)).toISOString();
   const share = kind === 'sprite' || kind === 'redraw' ? SPRITE_SHARE : 1;
   const [daySpent, monthSpent] = await Promise.all([s.aiSpend(day), s.aiSpend(month)]);
-  if (daySpent >= usd('AI_DAILY_USD', 2) * 1e6 * share || monthSpent >= usd('AI_MONTHLY_USD', 10) * 1e6 * share) return 'budget';
+  const over = (spent: number, cap: number) => (mine ? spent > cap : spent >= cap);
+  if (over(daySpent, usd('AI_DAILY_USD', 2) * 1e6 * share) || over(monthSpent, usd('AI_MONTHLY_USD', 10) * 1e6 * share)) return 'budget';
   return 'ok';
 }
 
@@ -83,13 +91,23 @@ export interface RunOpts<T> {
 export async function runAi<T>(s: Store, m: Model, o: RunOpts<T>): Promise<{ ok: true; value: T } | { ok: false; reason: Refusal | 'failed' }> {
   const a = await allowance(s, o.player, o.kind, o.now, o.admin);
   if (a !== 'ok') return { ok: false, reason: a };
-  const id = await s.aiStart({ player: o.player, kind: o.kind, dish: o.dish ?? null, model: o.req.model, startedAt: o.now });
+  // Reserve the worst case first, then check again with the reservation counted: parallel requests
+  // all see each other's rows, so together they cannot pass a limit (some may be refused early).
+  const reserveMicros = costMicros(o.req.model, RESERVE_INPUT, o.req.maxTokens, 0);
+  const id = await s.aiStart({ player: o.player, kind: o.kind, dish: o.dish ?? null, model: o.req.model, startedAt: o.now, reserveMicros });
+  const again = await allowance(s, o.player, o.kind, o.now, o.admin, true);
+  if (again !== 'ok') {
+    await s.aiFinish(id, { inputTokens: 0, outputTokens: 0, costMicros: 0, ok: false, finishedAt: new Date().toISOString() });
+    return { ok: false, reason: again };
+  }
   let res: AiResponse;
   try {
     res = await m.call(o.req);
   } catch (e) {
     console.warn('ai call failed', o.kind, e instanceof Error ? e.message : e);
-    await s.aiFinish(id, { inputTokens: 0, outputTokens: 0, costMicros: 0, ok: false, finishedAt: new Date().toISOString() });
+    // a timed-out call may still be billed, so it keeps its reserved cost; other failures cost nothing
+    const timedOut = e instanceof Error && /timeout|timed out/i.test(`${e.name} ${e.message}`);
+    await s.aiFinish(id, { inputTokens: 0, outputTokens: 0, costMicros: timedOut ? reserveMicros : 0, ok: false, finishedAt: new Date().toISOString() });
     return { ok: false, reason: 'failed' };
   }
   let value: T | null = null;
@@ -105,7 +123,8 @@ export async function runAi<T>(s: Store, m: Model, o: RunOpts<T>): Promise<{ ok:
 /** The real model: structured JSON output, adaptive thinking, server-side fallback on refusals. */
 export function anthropicModel(apiKey = process.env.ANTHROPIC_API_KEY): Model {
   if (!apiKey) throw new Error('ANTHROPIC_API_KEY is not set');
-  const client = new Anthropic({ apiKey, maxRetries: 2 });
+  // 100 s per call and one retry at most, so a sprite set (up to three calls) ends inside 300 s
+  const client = new Anthropic({ apiKey, maxRetries: 0, timeout: 100_000 });
   return {
     async call(req) {
       const content = req.content.map(c => c.type === 'text'

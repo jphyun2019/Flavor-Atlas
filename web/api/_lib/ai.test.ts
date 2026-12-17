@@ -65,4 +65,24 @@ describe('AI caps', () => {
     for (let i = 0; i < 5; i++) await runAi(s, m, opts());
     expect((await runAi(s, m, opts({ kind: 'fix' }))).ok).toBe(true);
   });
+  it('holds the player limit under parallel requests', async () => {
+    const s = memStore(), m = fake();
+    await Promise.all(Array.from({ length: 8 }, () => runAi(s, m, opts())));
+    expect(m.calls).toBeLessThanOrEqual(5);
+  });
+  it('holds the $ cap under parallel requests by reserving the worst case at start', async () => {
+    const s = memStore(), m = fake();
+    // REQ: 1000 output tokens; the reservation also prices 40k input. 30 parallel admin calls would pass a read-only check.
+    process.env.AI_DAILY_USD = '0.5';
+    await Promise.all(Array.from({ length: 30 }, () => runAi(s, m, opts({ admin: true, kind: 'redraw' }))));
+    const reserved = costMicros('claude-opus-5-5', 40_000, 1000, 0);
+    expect(m.calls * reserved).toBeLessThanOrEqual(0.5e6 * 0.8 + reserved);
+  });
+  it('a call that never finished (function killed) stops counting toward the allowance after 6 minutes, but keeps its reserved cost', async () => {
+    const s = memStore();
+    for (let i = 0; i < 5; i++) await s.aiStart({ player: P, kind: 'sprite', dish: null, model: 'claude-opus-5-5', startedAt: '2026-12-17T11:00:00.000Z', reserveMicros: 100 });
+    expect(await allowance(s, P, 'sprite', NOW, false)).toBe('ok');
+    expect(await s.aiSpend('2026-12-17T00:00:00.000Z')).toBe(500);
+  });
 });
+

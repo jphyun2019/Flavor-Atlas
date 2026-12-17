@@ -72,8 +72,9 @@ create table public.notices (
   id uuid primary key default gen_random_uuid(),
   player uuid not null references auth.users (id) on delete cascade,
   kind text not null check (kind in ('approved', 'merged', 'rejected')),
-  dish text not null references public.dishes (id),
-  "into" text references public.dishes (id),
+  -- plain text, no foreign keys: a merged dish is deleted but its notice stays
+  dish text not null,
+  "into" text,
   created_at timestamptz not null default now(),
   seen_at timestamptz
 );
