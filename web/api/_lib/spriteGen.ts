@@ -6,7 +6,7 @@ import { EXAMPLES } from '../../src/sprite/examples.js';
 import { DA } from '../../src/sprite/hand.js';
 import { drawSteps, similarity, validSteps } from '../../src/sprite/steps.js';
 import type { Step } from '../../src/sprite/types.js';
-import { allowance, runAi, type AiContent, type AiKind, type AiRequest, type Model } from './ai.js';
+import { finishUnit, reserveUnit, runAi, type AiContent, type AiKind, type AiRequest, type Model } from './ai.js';
 import { draftOf, type DishDraft } from './dishDraft.js';
 import type { Result } from './handlers.js';
 import { encodePng } from './png.js';
@@ -91,7 +91,8 @@ export async function spriteDraft(s: Store, m: Model, player: string, target: Sp
     ...drawn.filter(x => !x.d.cuisines.includes(subject.cuisine) && x.d.category === subject.category),
   ].slice(0, NEIGHBOURS);
   const examples = Object.entries(EXAMPLES);
-  const seed = seedOf(dishId ?? key);
+  // a new dish is previewed and saved with the seed of its picker id (see submitDish)
+  const seed = seedOf(dishId ?? `new:${subject.name}`);
 
   const content: AiContent[] = [
     { type: 'text', text: `Worked examples: these step lists draw the sprites in the first image, left to right.\n${examples.map(([id, st]) => `${words(id)}: ${JSON.stringify(st)}`).join('\n')}` },
@@ -110,7 +111,8 @@ export async function spriteDraft(s: Store, m: Model, player: string, target: Sp
     );
   }
   content.push({ type: 'text', text: `${describe(subject)}\n\nDraw the one sprite that shows this dish best. Answer with exactly one option.` });
-  const req: AiRequest = { model: SPRITE_MODEL, system: SPRITE_SYSTEM, content, schema: null, maxTokens: 8000 };
+  // measured answers use at most about 3.2k tokens with thinking (spike, 2026-12-17)
+  const req: AiRequest = { model: SPRITE_MODEL, system: SPRITE_SYSTEM, content, schema: null, maxTokens: 5000 };
 
   const fresh = (opts: Step[][]) => opts.filter(o => {
     const g = drawSteps(o, seed);
@@ -120,19 +122,19 @@ export async function spriteDraft(s: Store, m: Model, player: string, target: Sp
   // Three independent calls with the same prompt, in parallel: each aims for the best sprite, and
   // sampling alone makes them differ (asking one call for three different options pushed the
   // second and third toward odd vessels). The first call counts as the player's sprite set; the
-  // other two are logged as 'fix' so they do not use more of the player's allowance.
-  const ok = await allowance(s, player, kind, now, admin);
-  if (ok !== 'ok') return ok === 'player_limit' ? { status: 429, body: { error: 'player_limit' } } : { status: 503, body: { error: 'ai_unavailable', reason: ok } };
-  const call = (k: AiKind) => runAi(s, m, { player, kind: k, dish: dishId, admin, now, req, parse: options });
-  const runs = await Promise.all([call(kind), call('fix'), call('fix')]);
-  const first = runs[0];
-  if (first.ok === false && first.reason === 'player_limit') return { status: 429, body: { error: 'player_limit' } };
+  // The set takes one unit of the player's allowance before any call starts; the calls themselves are
+  // logged as 'fix' (their cost, no per-player count). If nothing is delivered the unit is refunded.
+  const unit = await reserveUnit(s, { player, kind, dish: dishId, model: SPRITE_MODEL, now, admin });
+  if (unit.ok === false) return unit.reason === 'player_limit' ? { status: 429, body: { error: 'player_limit' } } : { status: 503, body: { error: 'ai_unavailable', reason: unit.reason } };
+  const call = () => runAi(s, m, { player, kind: 'fix', dish: dishId, admin, now, req, parse: options });
+  const runs = await Promise.all([call(), call(), call()]);
   let picks = fresh(runs.flatMap(r => (r.ok ? r.value.slice(0, 1) : [])));
   // a malformed answer or a near copy gets one more try
   if (picks.length < 2 && inTime()) {
-    const again = await call('fix');
+    const again = await call();
     if (again.ok) picks = [...picks, ...fresh(again.value.slice(0, 1))];
   }
+  await finishUnit(s, unit.id, picks.length > 0);
   if (!picks.length) {
     const r = runs.find(x => x.ok === false);
     return { status: 503, body: { error: 'ai_unavailable', reason: r && r.ok === false ? r.reason : 'failed' } };
