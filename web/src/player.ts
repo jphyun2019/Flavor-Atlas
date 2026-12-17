@@ -6,12 +6,16 @@ import CD from '../../data/cuisine_data.json';
 import { inputsFromData } from './game/fromData';
 import { derive, type GameState } from './game/rules';
 import { levelFor } from './game/tables';
+import type { SpriteData, Step } from './sprite/types';
 
 /** A cooked dish in the shape the map modules read (that of cuisine_data.json's dishes). */
 export interface MapDish {
   id: string; name: string; native: string | null; english: string | null; roman: string | null; cuisine: string;
   count: number; flavors: string[]; lineage: string[]; lineageType: string | null; lineageNote: string | null;
   also: string[]; note: string | null;
+  /** AI-drawn steps, a hand-sprite marker, or null (plain plate) until someone picks one. */
+  sprite: SpriteData | null;
+  status: 'live' | 'hidden' | 'pending' | 'rejected';
 }
 export interface PlayerProfile {
   id: string; chefName: string | null; username: string | null; avatarDish: string | null;
@@ -24,12 +28,20 @@ export interface ProfilePatch {
   chefName?: string; username?: string; avatarDish?: string | null; home?: { x: number; y: number } | null;
   favoriteCuisine?: string | null; onboarded?: true;
 }
-interface SavedProgress { xp: number; cuisines: GameState['cuisines']; ingredients: GameState['ingredients']; dishes: GameState['dishes'] }
+export interface SavedProgress { xp: number; cuisines: GameState['cuisines']; ingredients: GameState['ingredients']; dishes: GameState['dishes'] }
+/** Word from Jonny's queue about a dish this player proposed or cooked. */
+export interface Notice { id: string; kind: 'approved' | 'merged' | 'rejected'; dish: string; into: string | null; createdAt: string }
 
-interface Player { signedIn: boolean; profile: PlayerProfile | null; dishes: MapDish[]; state: GameState; loadFailed: boolean }
+interface Player {
+  signedIn: boolean; profile: PlayerProfile | null; dishes: MapDish[]; state: GameState; loadFailed: boolean;
+  notices: Notice[];
+  /** Dishes waiting in the queue; only admins get a number. */
+  pendingCount: number | null;
+}
 
 const EMPTY = (): GameState => derive([], [], inputsFromData(CD).data);
-let P: Player = { signedIn: false, profile: null, dishes: [], state: EMPTY(), loadFailed: false };
+const NOBODY = { notices: [], pendingCount: null };
+let P: Player = { signedIn: false, profile: null, dishes: [], state: EMPTY(), loadFailed: false, ...NOBODY };
 let sb: SupabaseClient | null = null;
 let session: Session | null = null;
 
@@ -49,10 +61,10 @@ async function api(path: string, init: RequestInit = {}): Promise<unknown> {
     ...init, headers: { ...(init.headers ?? {}), Authorization: `Bearer ${session?.access_token ?? ''}`, 'Content-Type': 'application/json' },
   });
   const body = await r.json().catch(() => ({}));
-  if (!r.ok) throw new ApiError(r.status, (body as { error?: string }).error ?? `HTTP ${r.status}`);
+  if (!r.ok) throw new ApiError(r.status, (body as { error?: string }).error ?? `HTTP ${r.status}`, body);
   return body;
 }
-export class ApiError extends Error { constructor(readonly status: number, msg: string) { super(msg); } }
+export class ApiError extends Error { constructor(readonly status: number, msg: string, readonly body: unknown = {}) { super(msg); } }
 
 export async function loadPlayer(): Promise<void> {
   const db = client();
@@ -60,7 +72,7 @@ export async function loadPlayer(): Promise<void> {
   try {
     session = (await db.auth.getSession()).data.session;
     if (!session) return;
-    const me = (await api('/api/me')) as { profile: PlayerProfile; progress: SavedProgress };
+    const me = (await api('/api/me')) as { profile: PlayerProfile; progress: SavedProgress; notices?: Notice[]; pendingCount?: number };
     const cooks = await db.from('cooks').select('dish').eq('player', session.user.id).is('deleted_at', null).limit(10000);
     if (cooks.error) throw cooks.error;
     const count = new Map<string, number>();
@@ -68,7 +80,7 @@ export async function loadPlayer(): Promise<void> {
     const ids = [...count.keys()], found: Record<string, unknown>[] = [];
     // batches keep the request URL short however many dishes the player has cooked
     for (let i = 0; i < ids.length; i += 150) {
-      const rows = await db.from('dishes').select('id, name, native, english, roman, cuisines, ingredients, lineage, lineage_type, lineage_note, also, note')
+      const rows = await db.from('dishes').select('id, name, native, english, roman, cuisines, ingredients, lineage, lineage_type, lineage_note, also, note, sprite, status')
         .in('id', ids.slice(i, i + 150));
       if (rows.error) throw rows.error;
       found.push(...(rows.data as Record<string, unknown>[]));
@@ -78,10 +90,11 @@ export async function loadPlayer(): Promise<void> {
       roman: (r.roman as string) ?? null, cuisine: (r.cuisines as string[])[0], count: count.get(r.id as string) ?? 0,
       flavors: r.ingredients as string[], lineage: r.lineage as string[], lineageType: (r.lineage_type as string) ?? null,
       lineageNote: (r.lineage_note as string) ?? null, also: r.also as string[], note: (r.note as string) ?? null,
+      sprite: (r.sprite as SpriteData | null) ?? null, status: (r.status as MapDish['status']) ?? 'live',
     }));
     const pr = me.progress;
     P = {
-      signedIn: true, profile: me.profile, dishes, loadFailed: false,
+      signedIn: true, profile: me.profile, dishes, loadFailed: false, notices: me.notices ?? [], pendingCount: me.pendingCount ?? null,
       state: { xp: pr.xp, level: levelFor(pr.xp), cuisines: pr.cuisines, ingredients: pr.ingredients, dishes: pr.dishes, events: [], awards: [] },
     };
   } catch (e) {
@@ -90,9 +103,9 @@ export async function loadPlayer(): Promise<void> {
       // the session was revoked or expired: forget it here so the Sign in button comes back
       await db.auth.signOut({ scope: 'local' }).catch(() => {});
       session = null;
-      P = { signedIn: false, profile: null, dishes: [], state: EMPTY(), loadFailed: false };
+      P = { signedIn: false, profile: null, dishes: [], state: EMPTY(), loadFailed: false, ...NOBODY };
     } else {
-      P = { signedIn: Boolean(session), profile: null, dishes: [], state: EMPTY(), loadFailed: true };
+      P = { signedIn: Boolean(session), profile: null, dishes: [], state: EMPTY(), loadFailed: true, ...NOBODY };
     }
   }
 }
@@ -124,3 +137,82 @@ export async function setAvatar(dishId: string): Promise<void> {
 
 /** True for a signed-in player who has not finished sign-up yet. */
 export const needsSignup = (): boolean => P.signedIn && !P.loadFailed && !!P.profile && !P.profile.onboardedAt;
+
+export const isAdmin = (): boolean => P.pendingCount !== null;
+const post = (path: string, body: unknown) => api(path, { method: 'POST', body: JSON.stringify(body) });
+
+/** A catalog dish as the search and the cook panel see it. */
+export interface CatalogRow {
+  id: string; name: string; native: string | null; roman: string | null; english: string | null; cuisine: string;
+  category: string | null; status: 'live' | 'pending' | 'rejected' | 'hidden'; aliases: string[]; sprite: SpriteData | null; mine: boolean;
+}
+const rowOf = (r: Record<string, unknown>): CatalogRow => ({
+  id: r.id as string, name: r.name as string, native: (r.native as string) ?? null, roman: (r.roman as string) ?? null,
+  english: (r.english as string) ?? null, cuisine: (r.cuisines as string[])[0], category: (r.category as string) ?? null,
+  status: r.status as CatalogRow['status'], aliases: (r.aliases as string[]) ?? [], sprite: (r.sprite as SpriteData | null) ?? null,
+  mine: r.added_by === session?.user.id,
+});
+const ROW_COLS = 'id, name, native, roman, english, cuisines, category, status, aliases, sprite, added_by';
+
+/** Dishes players added (live ones, plus this player's own and joined proposals; the database decides). */
+export async function playerDishes(): Promise<CatalogRow[]> {
+  const db = client();
+  if (!db || !session) return [];
+  const r = await db.from('dishes').select(ROW_COLS).eq('source', 'player').neq('status', 'hidden').limit(5000);
+  if (r.error) throw r.error;
+  return (r.data as Record<string, unknown>[]).map(rowOf);
+}
+/** One dish's current row (to know whether it has a sprite yet). */
+export async function dishRow(id: string): Promise<CatalogRow | null> {
+  const db = client();
+  if (!db) return null;
+  const r = await db.from('dishes').select(ROW_COLS).eq('id', id).maybeSingle();
+  if (r.error) throw r.error;
+  return r.data ? rowOf(r.data as Record<string, unknown>) : null;
+}
+export interface HistoryRow { id: string; cookedAt: string | null; note: string | null; imported: boolean }
+/** This player's cooks of one dish, newest first. */
+export async function cookHistory(dish: string): Promise<HistoryRow[]> {
+  const db = client();
+  if (!db || !session) return [];
+  const r = await db.from('cooks').select('id, cooked_at, note, imported').eq('player', session.user.id).eq('dish', dish)
+    .is('deleted_at', null).order('cooked_at', { ascending: false, nullsFirst: false }).limit(200);
+  if (r.error) throw r.error;
+  return (r.data as Record<string, unknown>[]).map(c => ({ id: c.id as string, cookedAt: (c.cooked_at as string) ?? null, note: (c.note as string) ?? null, imported: Boolean(c.imported) }));
+}
+
+export interface CookBody { dish: string; at: string; note?: string; clientId: string; pick?: { draftId: string; option: number }; plate?: true; checkId?: string }
+export interface Saved { cook: { id: string; dish: string }; before: SavedProgress | null; progress: SavedProgress }
+export const logCook = (b: CookBody) => post('/api/cooks', b) as Promise<Saved>;
+export const removeCook = (id: string) => api(`/api/cooks/${encodeURIComponent(id)}`, { method: 'DELETE' });
+export interface SpriteSet { draftId: string; options: Step[][] }
+export const drawSprites = (b: { dish: string } | { checkId: string }) => post('/api/sprites/draft', b) as Promise<SpriteSet>;
+export interface DishDraft { cuisine: string; name: string; native: string | null; roman: string | null; english: string | null; category: string; ingredients: string[] }
+export interface BriefDish { id: string; name: string; native: string | null; cuisines: string[]; sprite: SpriteData | null }
+export type Verdict =
+  | { verdict: 'listed'; dish: BriefDish }
+  | { verdict: 'join'; dish: BriefDish; checkId: string }
+  | { verdict: 'stop'; reason: string }
+  | { verdict: 'new'; checkId: string; draft: DishDraft; reason: string; close: BriefDish[] };
+export const checkDish = (name: string, description?: string) => post('/api/dishes/check', { name, description }) as Promise<Verdict>;
+export const submitDish = (b: { checkId: string; pick: { draftId: string; option: number }; at: string; note?: string; clientId: string }) =>
+  post('/api/dishes/submit', b) as Promise<Saved & { dish: BriefDish }>;
+
+export interface QueueDish extends CatalogRow { players: number; proposal: { input: { name: string; description?: string }; reason?: string; close?: string[]; createdAt: string }; ingredients: string[]; addedBy: string | null }
+export async function pendingQueue(): Promise<QueueDish[][]> {
+  const r = (await api('/api/admin/pending')) as { groups: { dishes: (Record<string, unknown> & { players: number; proposal: QueueDish['proposal'] })[] }[] };
+  return r.groups.map(g => g.dishes.map(d => ({
+    ...rowOf({ ...d, cuisines: d.cuisines, added_by: d.addedBy }), players: d.players, proposal: d.proposal,
+    ingredients: (d.ingredients as string[]) ?? [], addedBy: (d.addedBy as string) ?? null,
+  })));
+}
+export type QueueAction = { action: 'approve'; edits?: Partial<DishDraft> & { cuisines?: string[] } } | { action: 'merge'; into: string } | { action: 'reject' };
+export const queueAct = (id: string, a: QueueAction) => post(`/api/admin/dishes/${encodeURIComponent(id)}`, a);
+export const queueSprite = (id: string, b: Record<string, never> | { draftId: string; option: number }) =>
+  post(`/api/admin/sprites/${encodeURIComponent(id)}`, b) as Promise<SpriteSet & { ok?: true }>;
+
+/** After a change that moves points: keep the camera and load again (the map reads the save at load). */
+export function reloadKeepingView(view: { cx: number; cy: number; S: number }): void {
+  sessionStorage.setItem('fa.view', JSON.stringify({ cx: view.cx, cy: view.cy, S: view.S }));
+  location.reload();
+}

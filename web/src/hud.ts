@@ -1,11 +1,14 @@
 // The game HUD: level circle with a chosen icon, name, rank and XP, gold, the date, a small
 // quest tracker, and the bottom dock. Every number shown here comes from the rules module.
-import { D, RM, esc } from './core';
+import { D, ING, RM, esc } from './core';
 import { st } from './state';
 import { DSPR as DSPR_, ISPR as ISPR_ } from './sprites';
 import { dishes, hubs as hubs_ } from './world';
 import { boxOf, fly, viewFor } from './view';
-import { currentState, player } from './player';
+import { currentState, isAdmin, player } from './player';
+import { initCook, openCook, rewardNote, showNote, takeReward } from './cook';
+import { initQueue, openQueue } from './queue';
+import { spriteCanvas } from './spriteCanvas';
 import { initMenu, menuOpen, showMenu, startScreens } from './menu';
 import { initProfile, openProfile } from './profile';
 import { clearLabels } from './landmark';
@@ -13,7 +16,7 @@ import { installArt } from './art';
 import { initBook, openBook } from './book';
 import { initPantry, openPantry } from './pantry';
 import { RED, asEl, canvas, disc, discShadow, outlinedText, put, ringOf } from './pix';
-import { K, installKit, iBasket, iBook, iCoin, iJar, iLetter, iMap, iPot, iScroll, slotCanvas } from './kit';
+import { K, installKit, iBasket, iBook, iCoin, iJar, iClip, iLetter, iMap, iPot, iScroll, slotCanvas } from './kit';
 
 // sprites.ts and world.ts are still untyped; give their exports the shapes used here.
 const DSPR = DSPR_ as Record<string, HTMLCanvasElement>;
@@ -126,7 +129,7 @@ export function setSheetOpener(f: () => void): void {
   openSheet = f;
 }
 const popups = ['#travel'];
-const ROOMS = ['#book', '#pantry', '#sheet', '#profile'];
+const ROOMS = ['#book', '#pantry', '#sheet', '#profile', '#cook', '#queue'];
 /** Only one full-size room (dish book, pantry) at a time. */
 function closeRooms(keep: string): void {
   for (const r of ROOMS) if (r !== keep) $(r).hidden = true;
@@ -162,7 +165,7 @@ function syncDock(): void {
 }
 
 const ITEMS: DockItem[] = [
-  { key: 'E', label: 'Log a cook', icon: iPot, act: () => toast('Logging cooks arrives in Phase 2.'), main: true },
+  { key: 'E', label: 'Cooked it', icon: iPot, act: () => room('#cook', () => openCook()), main: true, room: '#cook' },
   { key: '1', label: 'Quests', icon: iScroll, act: () => $('#questChip').click() },
   { key: '2', label: 'Dish book', icon: iBook, act: () => room('#book', () => openBook()), room: '#book' },
   { key: '3', label: 'Pantry', icon: iJar, act: () => room('#pantry', () => openPantry()), room: '#pantry' },
@@ -170,9 +173,22 @@ const ITEMS: DockItem[] = [
   { key: '5', label: 'Share', icon: iLetter, act: () => toast('Share cards arrive in Phase 8.') },
   { key: '6', label: 'Market', icon: iBasket, act: () => toast('The market opens with gold in Phase 6.') },
 ];
+/** Jonny's queue, for admins only, with the number of dishes waiting. */
+const QUEUE: DockItem = { key: 'Q', label: 'Dish queue', icon: iClip, act: () => room('#queue', () => openQueue()), room: '#queue' };
+
+/** "Cooked it again" from a dish card. */
+export function cookAgain(dishId: string): void {
+  if (!$('#cook').hidden) $('#cook').hidden = true;
+  room('#cook', () => openCook(dishId));
+}
+function setBadge(n: number): void {
+  const b = document.querySelector<HTMLElement>('.dk[data-room="#queue"] .bdg');
+  if (b) { b.textContent = String(n); b.hidden = n === 0; }
+}
 
 function buildDock(): void {
   const dock = $('#dock');
+  if (isAdmin()) ITEMS.push(QUEUE);
   for (const it of ITEMS) {
     const b = document.createElement('button');
     b.className = 'dk' + (it.main ? ' main' : '');
@@ -181,13 +197,15 @@ function buildDock(): void {
     b.prepend(asEl(slotCanvas(it.icon(), it.key, it.main)));
     b.onclick = it.act;
     if (it.room) b.dataset.room = it.room;
+    if (it === QUEUE) b.insertAdjacentHTML('beforeend', '<b class="bdg" hidden></b>');
     dock.append(b);
   }
+  setBadge(player().pendingCount ?? 0);
   // rooms can also close from their own X or Escape, so watch them
   const mo = new MutationObserver(syncDock);
   for (const r of ROOMS) mo.observe($(r), { attributes: true, attributeFilter: ['hidden'] });
   addEventListener('keydown', e => {
-    if (menuOpen() || e.target instanceof HTMLInputElement || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (menuOpen() || e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement || e.target instanceof HTMLSelectElement || e.metaKey || e.ctrlKey || e.altKey) return;
     const it = ITEMS.find(i => i.key.toLowerCase() === e.key.toLowerCase());
     if (it) it.act();
     if (e.key === 'Escape') { only(null); closeRooms(''); }
@@ -200,6 +218,8 @@ export function buildHud(): void {
   installArt();
   initBook();
   initPantry();
+  initCook(toast);
+  initQueue(setBadge);
   const showName = () => { $('#chefName').textContent = player().signedIn ? (player().profile?.chefName ?? 'Chef') : 'Sign in'; };
   showName();
   $('#avatar').setAttribute('aria-label', player().signedIn ? 'Your profile' : 'Main menu');
@@ -226,5 +246,21 @@ export function buildHud(): void {
     .then(() => {
       startScreens();
       if (player().loadFailed) toast('Could not load your save. Reload to try again.');
+      afterSave();
     });
+}
+
+/* ---------- once per load: the reward of the cook just saved, then news from the queue ---------- */
+const dishName = (id: string) => player().dishes.find(d => d.id === id)?.name ?? id.replace(/_/g, ' ');
+const ingName = (id: string) => (ING as Record<string, { name: string }>)[id]?.name ?? id.replace(/_/g, ' ');
+function afterSave(): void {
+  const news = player().notices.map(n => n.kind === 'approved' ? `${dishName(n.dish)} was approved. Its cooks count now.`
+    : n.kind === 'merged' ? `Your dish was merged into ${dishName(n.into ?? '')}. Its cooks moved there.`
+    : `${dishName(n.dish)} was not approved. Its cooks stay in your history.`);
+  const r = takeReward();
+  if (r) {
+    const { title, lines } = rewardNote(r, ingName);
+    const mine = player().dishes.find(d => d.id === r.id);
+    showNote(title, [...lines, ...news], mine ? spriteCanvas(mine.id, mine.sprite) : undefined);
+  } else if (news.length) showNote('From the dish queue', news);
 }

@@ -38,6 +38,7 @@ npm run dev                                   # Vite dev server on http://localh
 npm run site                                  # typecheck + production build into web/dist
 npm test                                      # rules module unit tests (Vitest)
 npm run shots [url]                           # screenshots into build/shot_*.png (default url: dev server with ?debug)
+npx --prefix web vite-node tools/shots_cook.ts # cook, new-dish and queue screens against a mocked backend (see the file for the dev server line)
 npm run sprites && npm run paint && npm run export   # after changing tree sprites or map painting
 npm run all                                   # full map rebuild: geo + sprites + paint + export + check (about 4 minutes)
 npm run check                                 # place and enclosed-patch checks
