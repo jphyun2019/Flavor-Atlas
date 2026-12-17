@@ -76,6 +76,44 @@ export function mound(g: Grid, cx: number, cy: number, rx: number, ry: number, c
   });
 }
 
+/** A heap of noodles: wavy rows of strands, light on the upper left, shaded underneath, with a
+ *  dark gap between strands so loops read at 24 px. hi is the strand highlight (default lighter c). */
+export function noodles(g: Grid, cx: number, cy: number, rx: number, ry: number, c: string, hi?: string): Cond {
+  const light = hi || sh(c, .28), gap = sh(c, -.3), edge = sh(c, -.42);
+  // the darkest tone of the noodles as the heap's edge, so it stands off the plate
+  el(g, cx, cy + .4, rx + .6, ry + .5, edge);
+  el(g, cx, cy, rx, ry, (x, y) => {
+    // strands: two-row bands (lit row, body row) split by a one-row gap, waving slowly
+    const band = y + Math.sin(x * .55 + Math.floor((y + 1) / 3) * 2.1) * .9;
+    const row = ((Math.floor(band) % 3) + 3) % 3;
+    const low = y + .5 > cy + ry * .45;
+    if (row === 2) return low ? edge : gap;
+    const lit = (x + .5 - cx) / rx * .8 + (y + .5 - cy) / ry < -.2;
+    if (low) return row === 0 ? sh(c, -.12) : sh(c, -.2);
+    return row === 0 ? (lit ? light : sh(light, -.1)) : c;
+  });
+  return inE(cx, cy - ry * .25, rx * .75, ry * .55);
+}
+/** A folded half-moon (taco, dumpling, wrap) seen from the side: the shell curves under, the
+ *  filling shows along the open top edge. Returns the filling strip for scatter. */
+export function fold(g: Grid, cx: number, cy: number, rx: number, ry: number, shell: string, fill: string): Cond {
+  const edge = sh(shell, -.4);
+  // the far wall of the shell, peeking above the filling
+  el(g, cx, cy - 1.2, rx - .4, 2.2, sh(shell, -.08), (_x, y) => y < cy - 1);
+  // filling heaped in the opening: lit top, shaded where it meets the shell
+  el(g, cx, cy - .6, rx - 1, 2.2, (x, y) => (x * 2 + y) % 5 === 0 ? sh(fill, .22) : y > cy - 1.2 ? sh(fill, -.14) : fill);
+  // the near half of the shell, a deep curve under the filling: lit left, toasted underside
+  el(g, cx, cy, rx, ry, (x, y) => {
+    const t = (x + .5 - cx) / rx, v = (y + .5 - cy) / ry;
+    if (v > .78) return edge;
+    if (v > .55) return sh(shell, -.2);
+    return t < -.4 ? sh(shell, .2) : t > .45 ? sh(shell, -.12) : shell;
+  }, (_x, y) => y >= cy);
+  // a few char spots
+  for (let x = Math.ceil(cx - rx + 2); x < cx + rx - 2; x += 3) px(g, x, cy + Math.round(ry * .35) + (x % 2), sh(shell, -.28));
+  return inE(cx, cy - 1, rx - 1.8, 1.4);
+}
+
 /** Small food motifs, each drawn with its top-left at (x, y). */
 export const K = {
   tofu: (g: Grid, x: number, y: number) => { rc(g, x, y, 3, 2, '#fbf7ea'); rc(g, x, y + 2, 3, 1, '#d8cfb6'); },

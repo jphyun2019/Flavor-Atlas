@@ -258,6 +258,7 @@ Measured sprite calls (Opus 5.5, medium effort):
 
 Round 2 added the house-style sheet (every drawn sprite, about 1k more input tokens): japchae $0.12,
 tacos $0.17, kimchi jjigae $0.09, pad thai $0.09 (after one malformed answer, now retried once).
+Round 3 added the `noodles` and `fold` shapes: five dishes $0.53 ($0.09 to $0.13 a set).
 
 | Item | Model | Tokens per call (in / out incl. thinking) | Cost |
 |---|---|---|---|
