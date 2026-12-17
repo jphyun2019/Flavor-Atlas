@@ -109,7 +109,7 @@ description of what is in it (up to 200 characters).
 - Candidates also include other players' pending and rejected proposals (server reads with the service
   key). A `same_as` pointing at a pending one lets the player join it (see Joining a proposal); one
   pointing at a rejected one is refused. A "No, it's different" override is flagged
-  in the queue. A player cannot re-propose a name Jonny rejected for that cuisine.
+  in the queue. Nobody can propose a name Jonny rejected for that cuisine again (Jonny, 2026-12-17).
 
 **What the player sees.**
 
