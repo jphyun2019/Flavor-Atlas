@@ -156,7 +156,7 @@ export interface Profile {
 
 export interface Store {
   cuisineSizes(): Promise<Record<string, Size>>;
-  /** Catalog rows for these ids, live or hidden. */
+  /** Catalog rows for these ids, whatever their status. */
   dishes(ids: string[]): Promise<CatalogDish[]>;
   findDishByName(name: string, cuisine: string): Promise<CatalogDish | null>;
   dishIdTaken(id: string): Promise<boolean>;

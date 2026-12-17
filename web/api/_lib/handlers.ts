@@ -45,14 +45,15 @@ async function defaultUsername(s: Store, name: string | undefined): Promise<stri
 }
 
 /** `signInName` is the name from the Google account, used once as the chef name of a new profile. */
-export async function getMe(s: Store, uid: string, now: string, signInName?: string): Promise<Result> {
+export async function getMe(s: Store, uid: string, now: string, signInName?: string, admin = false): Promise<Result> {
   const profile = (await s.profile(uid)) ?? (await s.upsertProfile({ id: uid, chefName: defaultChefName(signInName), username: await defaultUsername(s, signInName) }).catch(e => {
       if (e instanceof TakenError) return s.upsertProfile({ id: uid, chefName: defaultChefName(signInName) });
       throw e;
     }));
   let progress = await s.progress(uid);
   if (!progress || progress.rulesVersion < RULES_VERSION) progress = await recompute(s, uid, now);
-  return ok({ profile, progress });
+  const notices = await s.takeNotices(uid, now);
+  return ok(admin ? { profile, progress, notices, pendingCount: (await s.pendingDishes()).length } : { profile, progress, notices });
 }
 
 /** The map's size in its own units (the Patterson world in geo.json); a home must lie inside it. */

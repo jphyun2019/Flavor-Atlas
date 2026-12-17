@@ -4,7 +4,7 @@ import type { AiCallEnd, AiCallStart, CatalogDish, CookRow, DishCheck, Notice, P
 import { TakenError } from './store.js';
 import { normName } from './validate.js';
 
-type SeedDish = Pick<CatalogDish, 'id' | 'name' | 'cuisines' | 'ingredients' | 'status' | 'source' | 'addedBy'> & Partial<CatalogDish>;
+type SeedDish = Pick<CatalogDish, 'id' | 'name' | 'cuisines' | 'ingredients' | 'status' | 'source' | 'addedBy'> & Partial<CatalogDish> & { proposal?: PendingDish['proposal'] };
 
 export interface MemSeed {
   sizes: Record<string, Size>;
@@ -131,7 +131,7 @@ export function memStore(seed: Partial<MemSeed> = {}): Store & {
       return clone(out);
     },
     async pendingDishes() {
-      return catalog.filter(d => d.status === 'pending').map(d => clone(d as PendingDish));
+      return catalog.filter(d => d.status === 'pending').map(d => clone({ ...d, createdAt: d.createdAt ?? d.proposal?.createdAt } as PendingDish));
     },
     async updateDish(id, patch) {
       const d = catalog.find(x => x.id === id);
