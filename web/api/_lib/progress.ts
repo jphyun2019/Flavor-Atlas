@@ -31,7 +31,7 @@ export async function recompute(store: Store, player: string, now: string): Prom
   const row: ProgressRow = {
     player, xp: gs.xp, level: gs.level.level, gold: 0,
     cuisines: gs.cuisines, ingredients: gs.ingredients, dishes: gs.dishes,
-    quests: old?.quests ?? [], rulesVersion: RULES_VERSION, updatedAt: now,
+    quests: old?.quests ?? [], awards: old?.awards ?? [], rulesVersion: RULES_VERSION, updatedAt: now,
   };
   await store.saveProgress(row);
   return row;
