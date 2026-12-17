@@ -115,8 +115,14 @@ description of what is in it (up to 200 characters).
 - `same_as` set: "This looks like Sundubu jjigae", with a button to log that instead, and "No, it's
   different", which queues it anyway with the AI's note.
 - `real_dish` false: "This doesn't look like a dish", and the player can still send it to Jonny.
-- Otherwise: "Sent to Jonny for review." The dish is created with `status = 'pending'`, and its sprite
-  is generated straight away (three options, the player picks).
+- Otherwise the player confirms, then three sprite options are generated and the player picks one.
+
+**A proposal is all or nothing (Jonny, 2026-12-17).** The dish is created (`status = 'pending'`, in
+Jonny's queue) only when every step is done: check, confirm, sprite picked. If the player leaves
+partway, nothing is created. What the AI already produced (its verdict and draft, and the three
+sprite options if it got that far) is held for 24 hours for that player and that dish name, so
+proposing the same dish again within the day resumes from there at no new AI cost. After 24 hours it
+is discarded.
 
 **While pending** the dish is visible only to the player who proposed it (and to admins). They can log
 cooks against it; those cooks are saved but earn nothing (no XP, stars or levels) until approval.
@@ -137,7 +143,7 @@ Actions:
 | Reject | Status becomes `rejected`; its cooks stay saved but never count |
 | Redraw sprite | One new set of three options, which Jonny picks from |
 
-Limits: at most 3 proposals per player per day and 5 pending per player at once.
+Limits: the AI allowance below, and at most 5 pending dishes per player at once.
 
 ## Sprites
 
@@ -173,13 +179,14 @@ of a pending dish):
 - Hand-made sprites in `sprites.ts` win over a stored one. The engine is split so the step interpreter
   runs in Node without a DOM (the server renders PNGs for the model and for the near-copy check).
 - One draft per dish at a time (a lock with a timeout, so two first cooks at once cost one call).
-- At most 2 generation rounds per dish ever by players (the first set and one redraw); more only by Jonny.
-- If the player closes the picker without choosing, the draft is set aside (Jonny, 2026-12-17): it is
-  kept in `sprite_drafts` with status `abandoned` for reference but never used or offered again. The
-  dish keeps the plain plate, and the next first cook of it starts a fresh generation. Abandoned rounds
-  do not count toward the 2-round limit per dish; the per-player and global caps still apply.
-- The first pick is final; only Jonny can redraw after that. Sprites of live catalog dishes publish
-  without review (their prompt contains no player text); Jonny can redraw any dish from the admin panel.
+- The first pick is final; players never redraw. Only Jonny can redraw, from the admin panel. Sprites
+  of listed dishes publish without review (their prompt contains no player text).
+- Listed dish, picker closed without choosing: the cook is already saved (the dish exists), so it shows
+  the plain plate for now. The three options are held for that player for 24 hours and offered again
+  when they open the dish; after that they are discarded and the next player to cook it starts a new set.
+- Held results (24 hours, for proposals and listed dishes) live in the `sprite_drafts` table with an
+  `expires_at`, not in Vercel's runtime cache: that cache is per region and can drop entries early, and
+  a miss would mean paying for the same AI call twice.
 - Calls finish inside one request: Vercel's default function timeout is 300 seconds on every plan,
   and a sprite set should take well under that. Set `maxDuration` on the AI endpoints explicitly.
 - If the AI budget is used up, the dish keeps the plain plate and says "sprite coming soon"; Jonny can
@@ -193,8 +200,10 @@ of a pending dish):
 - Every AI call is written to a new `ai_calls` table (player, kind, dish, model, input and output tokens,
   cost in micro-dollars, time) before and after the call. Before each call the server checks:
   - global caps: `AI_DAILY_USD` (default $1) and `AI_MONTHLY_USD` (default $10), from env;
-  - per-player per-day: 3 proposals, 5 sprite generations;
-  - per-dish sprite rounds (above);
+  - per-player AI allowance per day, counted **when a call starts**, whether or not the player
+    finishes (Jonny, 2026-12-17: abandoning must not be a way around the limits): 3 dish checks and
+    3 sprite sets. Resuming a held result is free. So one player can cost at most about $0.70 a day,
+    and the global $1 a day cap bounds everyone together;
   - `AI_ENABLED` env switch to turn everything off at once.
 - When the budget runs short, new-dish checks win: sprites stop at 80% of the daily or monthly cap so
   the cheap checks keep working. If the cap is fully used, a proposal still goes to Jonny's queue
@@ -257,8 +266,9 @@ would remove the per-player choice and spend on dishes nobody cooks.
 - `dishes`: add `aliases text[] default '{}'`; `status` allows `live`, `hidden` (kept, as today),
   `pending` and `rejected`; read policy
   becomes `status = 'live' or added_by = auth.uid()`.
-- `sprite_drafts`: `dish`, `player`, `options jsonb` (three step lists), `round smallint`,
-  `status` (`open`, `picked`, `abandoned`), `created_at`, `locked_until`.
+- `sprite_drafts`: `dish` (or, for a proposal not yet created, the normalized name and cuisine), `player`, `check jsonb`
+  (the AI verdict and draft, proposals only), `options jsonb` (three step lists), `status` (`held`,
+  `picked`, `expired`), `created_at`, `expires_at` (24 hours), `locked_until`.
 - `ai_calls`: as above. No client access.
 - `recompute` passes each cook's dish status to `derive` (see Rules changes).
 
