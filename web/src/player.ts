@@ -82,7 +82,7 @@ export async function loadPlayer(): Promise<void> {
     const pr = me.progress;
     P = {
       signedIn: true, profile: me.profile, dishes, loadFailed: false,
-      state: { xp: pr.xp, level: levelFor(pr.xp), cuisines: pr.cuisines, ingredients: pr.ingredients, dishes: pr.dishes, events: [] },
+      state: { xp: pr.xp, level: levelFor(pr.xp), cuisines: pr.cuisines, ingredients: pr.ingredients, dishes: pr.dishes, events: [], awards: [] },
     };
   } catch (e) {
     console.warn('could not load your save', e);

@@ -39,5 +39,5 @@ export async function recompute(store: Store, player: string, now: string): Prom
 
 /** The snapshot in the shape the site's modules read. Events are not saved. */
 export function toGameState(p: Pick<ProgressRow, 'xp' | 'cuisines' | 'ingredients' | 'dishes'>): GameState {
-  return { xp: p.xp, level: levelFor(p.xp), cuisines: p.cuisines, ingredients: p.ingredients, dishes: p.dishes, events: [] };
+  return { xp: p.xp, level: levelFor(p.xp), cuisines: p.cuisines, ingredients: p.ingredients, dishes: p.dishes, events: [], awards: [] };
 }
