@@ -218,11 +218,11 @@ of a pending dish):
   our code is wrong.
 - Every AI call is written to a new `ai_calls` table (player, kind, dish, model, input and output tokens,
   cost in micro-dollars, time) before and after the call. Before each call the server checks:
-  - global caps: `AI_DAILY_USD` (default $1) and `AI_MONTHLY_USD` (default $10), from env;
+  - global caps: `AI_DAILY_USD` (default $2, Jonny 2026-12-17) and `AI_MONTHLY_USD` (default $10), from env;
   - per-player AI allowance per day, counted **when a call starts**, whether or not the player
     finishes (Jonny, 2026-12-17: abandoning must not be a way around the limits): 3 dish checks and
     5 sprite sets (Jonny, 2026-12-17). Resuming a held result is free. So one player can cost at most about $1.10 a day,
-    and the global $1 a day cap bounds everyone together;
+    and the global $2 a day cap bounds everyone together;
   - `AI_ENABLED` env switch to turn everything off at once.
   - Days: a player's allowance is a rolling 24 hours; the global daily cap resets at midnight UTC
     (7 PM in New York), the monthly cap on the 1st (UTC).

@@ -20,7 +20,7 @@ Supabase Postgres, `@anthropic-ai/sdk`, Python seed tools.
 - Relative imports in `web/api` and `web/src/game` end in `.js`. New modules are strict TypeScript (no `@ts-nocheck`).
 - Points only from `web/src/game/rules.ts`; `progress` is written only by `recompute`. Bump `RULES_VERSION` (to 2) in Task 1.
 - `ANTHROPIC_API_KEY` server only, never `VITE_`. Models: sprites `claude-opus-5-5`, dish check and aliases `claude-sonnet-5-5`, both with adaptive thinking and `fallbacks: "default"` (beta `server-side-fallback-2026-07-01`).
-- Caps (env, with defaults): `AI_ENABLED` (`1`), `AI_DAILY_USD` (`1`), `AI_MONTHLY_USD` (`10`). Per player per day: 3 dish checks, 5 sprite sets, counted when a call starts. Sprites stop at 80% of either cap. Admin redraws skip the per-player allowance, not the $ caps.
+- Caps (env, with defaults): `AI_ENABLED` (`1`), `AI_DAILY_USD` (`2`), `AI_MONTHLY_USD` (`10`). Per player per day: 3 dish checks, 5 sprite sets, counted when a call starts. Sprites stop at 80% of either cap. Admin redraws skip the per-player allowance, not the $ caps.
 - Prices per million tokens: Opus 5.5 $4 in / $20 out, Sonnet 5.5 $2 / $10, cache reads 10% of input.
 - `DAILY_CAP = 5` rewarded cooks per local day; `DUPLICATE_HOURS` removed; `COOKS_PER_DAY = 20` logs per 24 h stays.
 - Player text (dish name up to 80 chars, description up to 200) reaches only the dish-check prompt, fenced as data. Never the sprite prompt.
