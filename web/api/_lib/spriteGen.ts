@@ -109,7 +109,7 @@ export async function spriteDraft(s: Store, m: Model, player: string, target: Sp
   });
 
   const first = await runAi(s, m, { player, kind, dish: dishId, admin, now, req, parse: options });
-  if (!first.ok) return first.reason === 'player_limit' ? { status: 429, body: { error: 'player_limit' } } : { status: 503, body: { error: 'ai_unavailable', reason: first.reason } };
+  if (first.ok === false) return first.reason === 'player_limit' ? { status: 429, body: { error: 'player_limit' } } : { status: 503, body: { error: 'ai_unavailable', reason: first.reason } };
   let picks = fresh(first.value);
 
   if (picks.length && inTime()) {

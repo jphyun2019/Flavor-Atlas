@@ -125,7 +125,7 @@ export async function checkDish(s: Store, m: Model, uid: string, body: unknown, 
     player: uid, kind: 'check', admin, now, parse: parseAnswer,
     req: { model: CHECK_MODEL, system: CHECK_SYSTEM, content, schema: ANSWER_SCHEMA, maxTokens: 6000, effort: 'medium' },
   });
-  if (!r.ok) return r.reason === 'player_limit' ? err(429, 'player_limit') : err(503, r.reason === 'failed' ? 'ai_unavailable' : 'proposals_closed');
+  if (r.ok === false) return r.reason === 'player_limit' ? err(429, 'player_limit') : err(503, r.reason === 'failed' ? 'ai_unavailable' : 'proposals_closed');
   const ans = r.value;
   const byId = new Map(all.map(d => [d.id, d]));
   const same = ans.same_as ? byId.get(ans.same_as) : undefined;
