@@ -1,0 +1,32 @@
+jerk_chicken|jerk_seasoning allspice scotch_bonnet thyme|jerk chicken; jamaican jerk chicken; jerk
+jerk_pork|jerk_seasoning allspice scotch_bonnet|jerk pork; boston jerk pork
+ackee_and_saltfish|scotch_bonnet thyme|ackee and saltfish; ackee; national dish jamaica
+curry_goat|curry_powder scotch_bonnet allspice|curry goat; curried goat; curry mutton
+curry_chicken|curry_powder scotch_bonnet|curry chicken jamaican; curried chicken
+oxtail|allspice thyme scotch_bonnet|oxtail; jamaican oxtail; oxtail and butter beans
+brown_stew_chicken|allspice thyme|brown stew chicken; stew chicken
+escovitch_fish|white_vinegar scotch_bonnet allspice|escovitch fish; escoveitch; pickled fried fish
+rice_and_peas|coconut_milk thyme allspice|rice and peas; rice n peas
+callaloo|scotch_bonnet thyme|callaloo jamaican; steamed callaloo
+cabbage_and_saltfish|scotch_bonnet|cabbage and saltfish
+mannish_water|scotch_bonnet thyme|mannish water; goat soup
+fish_tea|scotch_bonnet thyme|fish tea; fish soup jamaican
+run_down|coconut_milk scotch_bonnet|run down; rundown; mackerel run down
+stew_peas|coconut_milk allspice thyme|stew peas; red peas stew
+bammy||bammy; cassava flatbread
+festival||festival; sweet fried dumpling
+fried_dumplings||fried dumplings; johnny cakes jamaican
+fried_plantains||fried plantains; ripe plantain
+roast_breadfruit||roast breadfruit
+cornmeal_porridge|clove coconut_milk|cornmeal porridge; jamaican porridge
+saltfish_fritters|scotch_bonnet thyme|stamp and go; saltfish fritters; codfish fritters
+banana_fritters||banana fritters jamaican
+red_peas_soup|scotch_bonnet thyme allspice|red peas soup
+chicken_foot_soup|scotch_bonnet|chicken foot soup
+pumpkin_soup|scotch_bonnet thyme|jamaican pumpkin soup
+beef_soup|scotch_bonnet thyme|saturday soup; beef soup jamaican
+pepperpot_soup|scotch_bonnet coconut_milk|pepperpot soup; callaloo soup jamaican
+peppered_shrimp|scotch_bonnet|peppered shrimp; middle quarters shrimp
+jamaican_fried_chicken|allspice|jamaican fried chicken
+coconut_drops|ginger|coconut drops; coconut candy jamaica
+sweet_potato_pudding|coconut_milk allspice|sweet potato pudding; hell a top hell a bottom

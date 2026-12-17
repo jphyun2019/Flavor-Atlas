@@ -1,0 +1,67 @@
+tacos_al_pastor|achiote guajillo cilantro lime|al pastor; tacos al pastor; pastor tacos; trompo tacos
+mole_poblano|ancho mexican_chocolate cinnamon sesame_seeds clove|mole; mole poblano; mole sauce
+tamales|guajillo lard|tamales; tamal; pork tamales
+pozole|guajillo oregano lime|pozole; posole; pozole rojo
+enchiladas|guajillo queso_fresco|enchiladas; enchiladas rojas; enchiladas verdes
+cochinita_pibil|achiote sour_orange habanero|cochinita pibil; pibil; yucatan pork
+chilaquiles|guajillo queso_fresco cilantro|chilaquiles; chilaquiles verdes; chilaquiles rojos
+carnitas|lard oregano|carnitas; michoacan carnitas
+guacamole|lime cilantro serrano|guacamole; guac; avocado dip
+quesadillas|epazote|quesadillas; quesadilla
+chiles_en_nogada|walnut cinnamon|chiles en nogada; walnut sauce poblano
+chiles_rellenos|poblano|chiles rellenos; stuffed poblano
+elote|cotija lime chili_powder|elote; esquites; mexican street corn
+birria|guajillo ancho cinnamon clove|birria; birria tacos; quesabirria
+huevos_rancheros|serrano|huevos rancheros; ranch eggs
+frijoles_refritos|lard epazote|refried beans; frijoles refritos
+salsa_verde|serrano cilantro|salsa verde; green salsa; tomatillo salsa
+sopes|queso_fresco|sopes; sope
+tlayuda|lard queso_fresco|tlayuda; oaxacan pizza
+sopa_de_tortilla|ancho epazote|tortilla soup; sopa azteca
+arroz_rojo|cumin|mexican rice; arroz rojo; spanish rice mexican
+menudo|guajillo oregano|menudo; pancita; tripe soup mexican
+flautas|queso_fresco|flautas; taquitos
+tostadas|lime|tostadas; tostada
+pico_de_gallo|lime cilantro serrano|pico de gallo; salsa fresca
+carne_asada|lime|carne asada; grilled steak mexican
+frijoles_charros|chorizo jalapeno|charro beans; frijoles charros
+huevos_a_la_mexicana|serrano|huevos a la mexicana; mexican scrambled eggs
+molletes||molletes; bean cheese rolls
+sopa_de_lima|lime habanero|sopa de lima; lime soup yucatan
+albondigas_soup|cumin mint|albondigas soup; meatball soup mexican
+torta_ahogada|chile_de_arbol|torta ahogada; drowned sandwich
+cemita_poblana|chipotle_in_adobo|cemita; cemita poblana
+pambazo|guajillo|pambazo
+gorditas|queso_fresco|gorditas; gordita
+huaraches|queso_fresco|huarache; huaraches
+tlacoyos|queso_fresco|tlacoyo; tlacoyos
+mole_verde|pumpkin_seed cilantro epazote|mole verde; green mole
+aguachile|lime serrano|aguachile; shrimp aguachile
+machaca|jalapeno|machaca; machaca con huevo
+chapulines|lime chili_powder|chapulines; grasshoppers
+tikin_xic|achiote sour_orange|tikin xic; tikin xik; achiote fish
+enmoladas|mexican_chocolate ancho|enmoladas
+pupusas|pickled_cabbage|pupusas; pupusa; salvadoran pupusas
+churros_mexican|cinnamon|churros mexican
+buenuelos|piloncillo cinnamon|bunuelos; mexican bunuelos
+cocadas|coconut|cocadas; coconut candy
+cajeta|vanilla|cajeta; goat milk caramel
+champurrado|mexican_chocolate piloncillo cinnamon|champurrado; chocolate atole
+paletas||paletas; mexican popsicles
+queso_fundido|chorizo|queso fundido; choriqueso
+rajas_con_crema|poblano|rajas con crema; poblano strips cream
+enfrijoladas|queso_fresco|enfrijoladas
+tacos_de_canasta|guajillo|tacos de canasta; basket tacos
+pipian|pumpkin_seed|pipian; pumpkin seed mole
+escamoles|epazote|escamoles; ant larvae
+sopa_de_fideo||sopa de fideo; noodle soup mexican
+tinga_de_pollo|chipotle_in_adobo|tinga; chicken tinga
+nopalitos|lime cilantro|nopalitos; cactus salad
+memelas|lard|memelas; memela
+panuchos|achiote|panuchos
+salbutes|achiote|salbutes
+papadzules|pumpkin_seed epazote|papadzules
+relleno_negro|achiote dried_chili|relleno negro; black turkey stew
+huevos_motulenos||huevos motulenos
+poc_chuc|sour_orange|poc chuc; citrus grilled pork
+queso_relleno||queso relleno; stuffed edam

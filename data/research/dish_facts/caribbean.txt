@@ -1,0 +1,91 @@
+callaloo_soup|coconut_milk thyme scotch_bonnet|callaloo; callaloo soup; trini callaloo
+pepperpot|cassareep cinnamon clove scotch_bonnet|pepperpot; guyanese pepperpot
+cook_up_rice|coconut_milk thyme|cook up rice; cookup rice
+metemgee|coconut_milk|metemgee; mettagee; oildown guyana
+garlic_pork|thyme|garlic pork; guyanese garlic pork
+doubles|curry_powder tamarind culantro|doubles; trini doubles; bara and channa
+curry_and_roti|curry_powder culantro|roti; curry roti; dhalpuri roti
+buss_up_shut||buss up shut; paratha roti trini
+aloo_pie|tamarind|aloo pie; potato pie trini
+pholourie|tamarind|pholourie; phulourie
+bake_and_shark|culantro hot_sauce|bake and shark; shark and bake
+pelau|coconut_milk culantro|pelau; trini pelau
+crab_and_dumpling|curry_powder coconut_milk|crab and dumpling; tobago crab
+corn_soup|thyme culantro|corn soup trini
+chow|culantro|chow; mango chow
+souse|scotch_bonnet lime|souse; pig foot souse
+black_pudding_caribbean|thyme|black pudding caribbean
+buljol|scotch_bonnet|buljol; saltfish buljol
+oil_down|coconut_milk turmeric|oil down; grenada oil down
+macaroni_pie||macaroni pie; trini macaroni pie
+pasteles|sofrito achiote|pasteles; puerto rican pasteles
+flying_fish_and_cou_cou|thyme|flying fish and cou cou; cou cou; bajan national dish
+pudding_and_souse|scotch_bonnet|pudding and souse; bajan souse
+bajan_fish_cakes|thyme scotch_bonnet|bajan fish cakes
+conkies|coconut|conkies
+jug_jug|thyme|jug jug; jug jug bajan
+cracked_conch|lime|cracked conch
+conch_salad|lime scotch_bonnet|conch salad
+conch_fritters|scotch_bonnet|conch fritters
+conch_chowder|thyme|conch chowder
+boil_fish|lime|boil fish; bahamian boil fish
+chicken_souse|allspice lime|chicken souse
+guava_duff|guava_paste|guava duff
+pigeon_peas_and_rice|thyme|peas and rice; pigeon peas rice
+ropa_vieja|sofrito cumin oregano|ropa vieja; shredded beef cuban
+picadillo|sofrito cumin|picadillo; cuban picadillo
+vaca_frita|mojo|vaca frita; fried cow
+moros_y_cristianos|cumin oregano|moros y cristianos; moros; black beans and rice
+congri|cumin|congri; red beans rice cuban
+arroz_con_pollo_caribbean|sazon sofrito|arroz con pollo; chicken rice caribbean
+ajiaco_caribbean||ajiaco cubano
+cuban_sandwich|yellow_mustard dill_pickle|cuban sandwich; cubano
+croquetas_cuban||cuban croquetas
+yuca_con_mojo|mojo|yuca con mojo; cassava mojo
+mofongo|adobo_seasoning|mofongo; puerto rican mofongo
+arroz_con_gandules|sofrito sazon|arroz con gandules; rice pigeon peas pr
+pernil|adobo_seasoning oregano|pernil; roast pork shoulder pr
+alcapurrias|achiote|alcapurrias
+bacalaitos||bacalaitos; cod fritters pr
+pastelon|sofrito|pastelon; plantain lasagna
+asopao|sofrito sazon|asopao; chicken rice stew
+tembleque|coconut_milk cinnamon|tembleque; coconut pudding pr
+arroz_con_dulce|coconut_milk cinnamon|arroz con dulce
+sorullitos||sorullitos; corn fritters pr
+tripleta||tripleta; pr sandwich
+rellenos_de_papa|sofrito|rellenos de papa; stuffed potato balls
+bistec_encebollado|adobo_seasoning|bistec encebollado; steak onions
+pollo_guisado|sofrito sazon|pollo guisado; stewed chicken
+empanadillas|sofrito|empanadillas pr
+tostones||tostones; fried green plantains
+platanos_maduros||maduros; sweet plantains
+chicharron_caribbean|adobo_seasoning|chicharron; pork crackling caribbean
+la_bandera|sazon oregano|la bandera; dominican flag
+sancocho_caribbean|sofrito oregano|sancocho dominicano; sancocho
+mangu||mangu; mashed plantains
+pica_pollo|adobo_seasoning|pica pollo; dominican fried chicken
+locrio|sazon|locrio; dominican rice
+moro_de_guandules|sazon|moro de guandules
+habichuelas_con_dulce|cinnamon clove coconut_milk|habichuelas con dulce; sweet beans
+quipe||quipe; dominican kibbeh
+chivo_guisado|oregano|chivo guisado; goat stew
+griot|sour_orange pikliz|griot; griyo; haitian fried pork
+soup_joumou|scotch_bonnet thyme|soup joumou; pumpkin soup haiti
+diri_kole_ak_pwa|thyme|diri kole; rice and beans haiti
+diri_ak_djon_djon|djon_djon|diri djon djon; black mushroom rice
+legim|scotch_bonnet|legim; haitian vegetable stew
+tchaka||tchaka; haitian corn stew
+lambi|scotch_bonnet|lambi; conch stew haiti
+bouyon|scotch_bonnet|bouyon; haitian soup
+tonmtonm||tonmtonm
+marinad|pikliz|marinad; haitian fritters
+mayi_moulen||mayi moulen; cornmeal haiti
+colombo|colombo_powder|colombo; poulet colombo
+accra|scotch_bonnet|accras; accras de morue; cod fritters
+boudin_creole|scotch_bonnet|boudin creole; antillean blood sausage
+crabes_farcis|scotch_bonnet|crabes farcis; stuffed crab
+goat_water|scotch_bonnet thyme|goat water; montserrat goat stew
+green_fig_and_saltfish||green fig and saltfish
+chofan|soy_sauce|chofan; dominican fried rice
+guyanese_chow_mein|soy_sauce|guyanese chow mein
+baigan_choka|scotch_bonnet|baigan choka; roasted eggplant trini

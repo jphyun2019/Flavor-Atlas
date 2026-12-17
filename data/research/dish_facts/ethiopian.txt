@@ -1,0 +1,37 @@
+injera||injera; enjera; teff flatbread; ethiopian bread
+doro_wat|berbere niter_kibbeh|doro wat; doro wot; chicken stew ethiopian; tsebhi derho
+key_wat|berbere niter_kibbeh|key wat; siga wat; zigni; red beef stew
+kitfo|mitmita niter_kibbeh|kitfo; ethiopian tartare; kitfo leb leb
+tibs|niter_kibbeh awaze|tibs; tebs; sauteed meat ethiopian; shekla tibs
+shiro|berbere niter_kibbeh|shiro; shiro wat; chickpea stew
+misir_wat|berbere niter_kibbeh|misir wat; red lentil stew; misir wot
+beyaynetu|berbere niter_kibbeh|beyaynetu; vegan platter ethiopian; fasting platter
+kik_alicha|turmeric|kik alicha; yellow split pea stew
+gomen|niter_kibbeh|gomen; collard greens ethiopian; hamli
+chechebsa|berbere niter_kibbeh|chechebsa; kita firfir
+firfir|berbere niter_kibbeh|firfir; fitfit; injera firfir
+genfo|niter_kibbeh berbere|genfo; ga'at; barley porridge
+tere_siga|mitmita awaze|tere siga; raw beef; gored gored
+sambusa_ethiopian|berbere|sambusa; ethiopian samosa
+azifa||azifa; lentil salad
+enkulal_firfir|berbere|enkulal firfir; ethiopian scrambled eggs
+dulet|mitmita niter_kibbeh|dulet; minced tripe liver
+fatira||fatira; ethiopian pancake honey
+tihilo|berbere|tihilo; barley dumplings tigray
+fata_eritrean|berbere|fata; eritrean bread yogurt
+ful_ethiopian|berbere|ful; fuul; fava beans ethiopia
+makleel||makleel
+canjeero||canjeero; laxoox; somali flatbread
+sabaayad||sabaayad; somali chapati
+bariis_iskukaris|xawaash|bariis iskukaris; somali rice
+muqmad||muqmad; oodkac; somali dried meat
+cambuulo||cambuulo; somali beans
+xalwo|cardamom|xalwo; somali halwa
+maraq|xawaash|maraq; somali soup
+nafaqo||nafaqo; potato egg fritter
+kac_kac|cardamom|kac kac; somali fried dough
+malawah|cardamom|malawah; somali crepe
+gashaato|cardamom|gashaato; coconut candy
+baasto_suugo|xawaash|baasto; pasta somali; suugo
+lasagna_ethiopian|berbere|ethiopian lasagna; eritrean lasagna
+pasta_al_sugo_berbere|berbere|pasta al sugo; pasta berbere

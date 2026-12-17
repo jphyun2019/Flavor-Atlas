@@ -1,0 +1,51 @@
+kimchi|gochugaru fish_sauce saeujeot ginger|kimchee; gimchi; napa cabbage kimchi; baechu kimchi; korean fermented cabbage; spicy fermented cabbage
+bibimbap|gochujang sesame_oil soy_sauce sesame_seeds|bibim bap; bi bim bap; korean mixed rice; mixed rice bowl; dolsot bibimbap; stone pot bibimbap
+bulgogi|=|bulgoki; korean bbq beef; korean barbecue beef; marinated beef; fire meat; beef bulgogi
+kimchi_jjigae|gochugaru gochujang anchovy_stock sesame_oil|kimchi stew; kimchi chigae; kimchi jigae; kimchijjigae; gimchi jjigae; kimchi soup
+japchae|soy_sauce sesame_oil sesame_seeds|chapchae; jap chae; glass noodles; korean glass noodles; stir fried glass noodles; sweet potato noodles
+tteokbokki|gochujang gochugaru anchovy_stock|ddeokbokki; topokki; dukbokki; spicy rice cakes; tteok bokki; rice cake stew
+gimbap|sesame_oil sesame_seeds nori|kimbap; kimbab; korean sushi roll; seaweed rice roll; gim bap
+samgyeopsal|sesame_oil doenjang gochujang|samgyupsal; samgyeopsal gui; pork belly bbq; korean pork belly; grilled pork belly
+mandu|soy_sauce sesame_oil ginger|korean dumplings; mandoo; gun mandu; kimchi mandu; fried dumplings
+doenjang_jjigae|=|soybean paste stew; doenjang chigae; dwenjang jjigae; korean miso stew; bean paste stew
+sundubu_jjigae|=|soondubu; soondubu jjigae; sundubu; soft tofu stew; spicy tofu stew; silken tofu stew
+korean_fried_chicken|gochujang soy_sauce ginger sesame_seeds|kfc korean; yangnyeom chicken; yangnyeom chikin; chimaek; korean chicken wings; dakgangjeong wings
+galbi|soy_sauce sesame_oil mirin ginger|kalbi; galbi gui; korean short ribs; la galbi; marinated short ribs; korean bbq ribs
+naengmyeon|rice_vinegar gochujang sesame_seeds|naeng myun; naengmyun; cold noodles; mul naengmyeon; bibim naengmyeon; korean cold noodle soup
+pajeon|=|pa jeon; haemul pajeon; scallion pancake; green onion pancake; korean pancake; seafood pancake
+hotteok|cinnamon sesame_seeds|hoddeok; hodduk; korean sweet pancake; brown sugar pancake; ssiat hotteok
+budae_jjigae|=|army stew; budae chigae; army base stew; spam stew; korean army stew
+kalguksu|anchovy_stock soy_sauce|kal guksu; knife cut noodles; kalgooksu; handmade noodle soup; bajirak kalguksu
+gyeran_jjim|=|steamed egg; korean steamed eggs; egg souffle; gyeranjjim; ttukbaegi egg
+jjajangmyeon|=|jajangmyeon; jajangmyun; jjajang; black bean noodles; korean black bean noodles; zhajiangmian korean
+bingsu|condensed_milk|patbingsu; pat bingsu; bingsoo; shaved ice; korean shaved ice; red bean shaved ice
+tteokguk|=|ddeokguk; rice cake soup; new year rice cake soup; tteok guk; dduk guk
+galbijjim|soy_sauce sesame_oil ginger mirin|galbi jjim; kalbi jjim; braised short ribs; korean braised beef ribs
+bossam|doenjang saeujeot gochugaru ginger|bo ssam; boiled pork wraps; pork belly wraps; napa wraps
+samgyetang|ginger|samgyetang ginseng; ginseng chicken soup; samgye tang; korean chicken soup
+galbitang|=|galbi tang; kalbitang; short rib soup; beef short rib soup
+miyeokguk|=|miyeok guk; seaweed soup; birthday soup; korean seaweed soup; miyeokkuk
+gamjatang|gochugaru doenjang perilla_leaf sesame_seeds|gamja tang; pork bone soup; pork backbone stew; potato pork stew
+seolleongtang|black_pepper|seollungtang; sullungtang; ox bone soup; beef bone soup; milky bone broth
+yukgaejang|gochugaru sesame_oil guk_ganjang|yukgaejang soup; spicy beef soup; yukkaejang; shredded beef soup
+dakgalbi|gochujang gochugaru soy_sauce perilla_leaf|dak galbi; chuncheon dakgalbi; spicy stir fried chicken; dakgalbee
+dakdoritang|gochugaru gochujang soy_sauce|dakbokkeumtang; dak bokkeum tang; dak dori tang; spicy braised chicken; korean chicken stew
+dakgangjeong|gochujang soy_sauce ginger|dak gangjeong; sweet crispy chicken; glazed fried chicken
+jeyuk_bokkeum|gochujang gochugaru soy_sauce ginger sesame_oil|jeyuk; spicy pork stir fry; jeyuk bokkeum; dwaeji bulgogi; spicy pork bulgogi
+kimchi_bokkeumbap|gochujang sesame_oil|kimchi fried rice; kimchi bokkeum bap; kimchi bokumbap; kimchi rice
+gyeran_mari|saeujeot|rolled omelette; korean egg roll; gyeranmari; rolled egg
+bindaetteok|soy_sauce sesame_oil|bindae tteok; mung bean pancake; nokdu jeon; mung bean fritter
+soondae|saeujeot perilla_leaf|sundae; soondae sausage; korean blood sausage; blood sausage
+nakji_bokkeum|gochujang gochugaru sesame_oil|nakji bokkum; spicy octopus stir fry; stir fried small octopus; nakji
+agujjim|gochugaru doenjang|agu jjim; ageujjim; spicy braised monkfish; braised monkfish
+ganjang_gejang|soy_sauce ginger|gejang; ganjang gejang; soy marinated crab; raw crab; rice thief
+jjamppong|gochugaru|jjambbong; champon korean; spicy seafood noodle soup; jjampong
+hobakjuk|cinnamon|hobak juk; pumpkin porridge; korean pumpkin porridge; squash porridge
+songpyeon|sesame_seeds|song pyeon; half moon rice cakes; chuseok rice cakes
+injeolmi|sesame_seeds|injulmi; soybean flour rice cake; kinako rice cake
+gamja_jorim|soy_sauce sesame_oil sesame_seeds|gamja jorim; braised potatoes; soy glazed potatoes; potato banchan
+dubu_jorim|soy_sauce gochugaru sesame_oil|dubu jorim; braised tofu; spicy braised tofu
+tteokgalbi|soy_sauce sesame_oil|tteok galbi; ddeok galbi; grilled short rib patties; korean beef patties
+dalgona_candy||dalgona; ppopgi; honeycomb toffee; sugar candy; squid game candy
+tangsuyuk|soy_sauce rice_vinegar ginger|tang su yuk; sweet and sour pork; korean sweet and sour pork
+ramyeon|gochugaru|ramyun; ramen korean; korean instant noodles; shin ramyun

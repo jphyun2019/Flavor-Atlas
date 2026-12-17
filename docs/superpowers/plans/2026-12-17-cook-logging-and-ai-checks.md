@@ -155,18 +155,18 @@ Supabase Postgres, `@anthropic-ai/sdk`, Python seed tools.
 ### Task 8: Aliases and search
 
 **Files:**
-- Create: `tools/make_aliases.mjs`, `data/aliases.json`, `web/src/game/search.ts`, `web/src/game/search.test.ts`
+- Create: `data/aliases.json` (hand-written, see below), `web/src/game/search.ts`, `web/src/game/search.test.ts`
 - Modify: `tools/export_dex.py` (merge aliases into `dex.json` as a 7th field per dish)
 
 **Interfaces:**
-- `make_aliases.mjs`: Message Batches, Sonnet 5.5, 50 dishes per request, JSON `{ [dishId]: string[] }` up to 10 each; drops aliases equal to another dish's name. Writes `data/aliases.json`.
+- Aliases and dish ingredient lists are hand-written per cuisine in `data/research/dish_facts/<cuisine>.txt` (`id|ingredients|aliases`, `=` keeps cuisine_data flavors), no API cost. `tools/merge_dish_facts.py` validates them and writes `data/aliases.json` (up to 10 each, drops another dish's name) and `data/dish_ingredients.json`.
 - `norm(s: string): string` (lower case, NFKD without marks, punctuation and spaces removed, leading "the" dropped, final "es" or "s" dropped).
 - `search(index: SearchIndex, q: string, limit = 6): Hit[]` with `Hit = { id: string; score: number; via: 'exact' | 'prefix' | 'words' | 'typo' | 'native' }`; typo allowance by normalized query length: 0 up to 4, 1 for 5 to 7, 2 above (Damerau-Levenshtein); native-script queries match native names by prefix; never more than `limit`.
 - `buildIndex(dex: Dex, extra: PlayerDish[]): SearchIndex`.
 
 - [ ] **Step 1: Failing tests**: `"kimchi jigae"` finds `kimchi_jjigae` (typo); `"kimc"` prefix finds kimchi first; `"spicy tofu stew"` finds sundubu via alias words; `"김치찌개"` finds kimchi jjigae; `"pho"` (3 letters) needs an exact or prefix hit, no typo hits; `"zzzzzz"` returns `[]`.
 - [ ] **Steps 2 to 4:** fail, implement, pass.
-- [ ] **Step 5:** Run `make_aliases.mjs` (needs the key), `python3 tools/export_dex.py`, `python3 tools/seed.py`. Commit `data/aliases.json` for Jonny's spot-check in the PR.
+- [x] **Step 5:** Run `python3 tools/merge_dish_facts.py`, `python3 tools/export_dex.py`, `python3 tools/seed.py`. Commit the facts files for Jonny's spot-check in the PR.
 
 ### Task 9: Dish check and proposals
 

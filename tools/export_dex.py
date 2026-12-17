@@ -18,8 +18,12 @@ for part in sorted((ROOT / 'data/research/parts').glob('*.json')):
             ings.setdefault(p['id'], [p.get('name', p['id']), p.get('native', ''), p.get('type', 'other')])
 for i in json.loads((ROOT / 'data/cuisine_data.json').read_text())['ingredients']:
     ings[i['id']] = [i['name'], i.get('native', ''), i.get('type', 'other')]
+# pantry ingredients added after the research (tools/merge_dish_facts.py), with the cuisines that use them
+extra = json.loads((ROOT / 'data/extra_ingredients.json').read_text())
+for i in extra:
+    ings.setdefault(i['id'], [i['name'], i.get('native', ''), i.get('type', 'other')])
 
-# other names for search (tools/make_aliases.mjs), as a 7th field when present
+# other names for search (hand-written, tools/merge_dish_facts.py), as a 7th field when present
 alias_file = ROOT / 'data/aliases.json'
 aliases = json.loads(alias_file.read_text()) if alias_file.exists() else {}
 
@@ -34,7 +38,8 @@ for cid, c in sig.items():
     out['cuisines'][cid] = {
         'dishes': [row(d) for d in c['dishes']],
         'matches': c.get('matches', {}),
-        'pantry': [p['id'] for p in c['pantry']],
+        'pantry': [p['id'] for p in c['pantry']] + [i['id'] for i in extra if cid in i['cuisines']
+                                                    and i['id'] not in {p['id'] for p in c['pantry']}],
     }
 MERGED_TYPE = {'sesame_seeds': 'nut', 'curry_leaves': 'herb', 'pul_biber': 'spice'}
 # ids merged after the research (near-duplicates) have no part entry: name them from the id

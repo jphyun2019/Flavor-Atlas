@@ -1,0 +1,67 @@
+nasi_lemak|coconut_milk pandan sambal dried_anchovy peanuts|nasi lemak; coconut rice malaysia; nasi lemak bungkus; malaysian coconut rice
+hainanese_chicken_rice|=|chicken rice; hainan chicken rice; singapore chicken rice; nasi ayam
+laksa|coconut_milk lemongrass candlenut dried_shrimp sambal|curry laksa; laksa lemak; singapore laksa; katong laksa; laksa noodles
+assam_laksa|tamarind terasi lemongrass galangal|penang laksa; asam laksa; sour fish laksa; penang assam laksa
+sarawak_laksa|sambal tamarind coconut_milk lemongrass|sarawak laksa; kuching laksa; laksa sarawak
+char_kway_teow|dark_soy chinese_sausage sambal|char kuey teow; ckt; fried flat noodles; penang char kway teow
+hokkien_mee|dried_shrimp sambal calamansi|hokkien prawn mee; hokkien mee singapore; hae mee; kl hokkien mee
+roti_canai|ghee|roti prata; prata; canai; flaky flatbread; roti chanai
+chilli_crab|sambal ginger|chili crab; singapore chilli crab; chilli crab sauce
+black_pepper_crab|black_pepper|pepper crab; black pepper crab singapore
+bak_kut_teh|star_anise cinnamon dark_soy white_pepper|bah kut teh; pork rib tea; bkt; herbal pork ribs soup
+cendol|palm_sugar coconut_milk pandan|chendol; cendol melaka; pandan jelly dessert
+ais_kacang|condensed_milk|ice kacang; abc; air batu campur; shaved ice malaysian
+nasi_kandar|curry_powder cumin|nasi kandar; penang nasi kandar; mamak rice; nasi kandar curry
+asam_pedas|tamarind dried_chili terasi lemongrass|asam pedas ikan; sour spicy fish; asam pedas melaka
+fish_head_curry|curry_powder tamarind coconut_milk curry_leaves|fish head curry; kari kepala ikan; curry fish head
+nyonya_kuih|pandan coconut_milk palm_sugar|kuih; nyonya cakes; kueh; peranakan kuih
+kaya_toast|pandan butter|kaya toast; roti kaya; coconut jam toast; kaya butter toast
+mee_goreng_mamak|sambal kecap_manis|mee goreng; mamak fried noodles; mi goreng mamak
+curry_mee|curry_powder coconut_milk sambal|curry mee; curry noodles; kari mee; curry laksa kl
+mee_rebus|sambal dried_shrimp calamansi|mee rebus; mi rebus; boiled noodles gravy
+pan_mee|dried_anchovy|pan mee; ban mian; flat noodle soup; hakka noodles
+wonton_mee|dark_soy|wantan mee; wonton noodles; won ton mee; kolo wonton
+bak_chor_mee|black_vinegar sambal|bak chor mee; minced meat noodles; mee pok tah
+kolo_mee|dark_soy|kolo mee; kampua mee; sarawak noodles
+nasi_goreng_kampung|terasi dried_anchovy birds_eye_chili|nasi goreng kampung; village fried rice; malaysian fried rice
+nasi_kerabu|kerisik budu|nasi kerabu; blue rice; kelantan rice
+nasi_dagang|coconut_milk|nasi dagang; terengganu rice; fish curry rice
+nasi_ulam|kerisik shallot|nasi ulam; herb rice; malay herb rice
+nasi_briyani_malaysian|cinnamon star_anise ghee|nasi briyani; malaysian biryani; briyani
+satay_celup|peanuts|satay celup; lok lok malacca; dip satay
+ayam_percik|coconut_milk lemongrass turmeric|ayam percik; kelantan grilled chicken; percik chicken
+ikan_bakar|sambal tamarind turmeric|ikan bakar; grilled fish malay; bbq fish banana leaf
+otak_otak|coconut_milk candlenut lemongrass|otak otak; otah; fish custard banana leaf; otah otah
+kari_ayam|curry_powder coconut_milk|chicken curry malaysian; kari ayam; malay chicken curry
+ayam_goreng_berempah|turmeric lemongrass cumin|ayam goreng berempah; spiced fried chicken; malay fried chicken
+sambal_udang|sambal tamarind|sambal prawns; sambal udang; prawn sambal
+sambal_stingray|sambal terasi|bbq stingray; sambal stingray; ikan pari bakar
+sambal_belacan_malaysian|terasi birds_eye_chili calamansi|sambal belacan; shrimp paste chili; belacan chili
+tempoyak_ikan_patin|tempoyak turmeric|tempoyak ikan patin; durian fish curry; patin tempoyak
+ayam_pansuh|lemongrass ginger|ayam pansuh; manok pansoh; bamboo chicken; iban chicken
+umai|calamansi birds_eye_chili|umai; sarawak ceviche; raw fish salad melanau
+hinava|calamansi ginger birds_eye_chili|hinava; sabah ceviche; kadazan raw fish
+ambuyat|tamarind|ambuyat; sago starch; linut; brunei ambuyat
+lemang|coconut_milk|lemang; bamboo glutinous rice; lemang raya
+ketupat||ketupat; rice cake woven; ketupat raya
+lontong_malaysian|coconut_milk turmeric|lontong; lontong sayur lodeh; rice cake coconut gravy
+rojak_buah|terasi peanuts tamarind|rojak; fruit rojak; singapore rojak; malaysian rojak
+pasembur|peanuts|pasembur; mamak rojak; indian rojak
+popiah|sambal|popiah; fresh spring roll; poh piah; lumpia basah malaysia
+chwee_kueh|preserved_radish|chwee kueh; water rice cake; steamed rice cakes radish
+fried_carrot_cake|preserved_radish dark_soy|chai tow kway; carrot cake singapore; radish cake fried; char kway
+oyster_omelette_malaysian_singaporean|sambal|orh luak; oyster omelette; or chien; oh chien
+yong_tau_foo|fermented_tofu|yong tau foo; stuffed tofu; yong tau fu; ampang yong tau foo
+murtabak|cumin|murtabak; martabak malaysia; stuffed roti; mutabak
+roti_jala|turmeric|roti jala; net bread; lace crepe
+roti_john|chili_sauce|roti john; omelette sandwich; roti john baguette
+apam_balik|peanuts|apam balik; peanut pancake; ban chang kueh; martabak manis
+ondeh_ondeh|pandan palm_sugar coconut|onde onde; ondeh ondeh; pandan balls; buah melaka
+kuih_lapis|pandan coconut_milk|kuih lapis; layer cake steamed; rainbow kuih
+sago_gula_melaka|palm_sugar coconut_milk|sago gula melaka; sago pudding; gula melaka sago
+pisang_goreng||pisang goreng; banana fritters; fried banana
+ayam_buah_keluak|buah_keluak tamarind candlenut|ayam buah keluak; black nut chicken; peranakan chicken
+babi_pongteh|tauco dark_soy palm_sugar|babi pongteh; pong teh; nyonya braised pork
+salted_egg_yolk_crab|curry_leaves birds_eye_chili|salted egg crab; salted egg yolk crab; salted egg crab singapore
+nasi_tomato|cinnamon star_anise ghee|nasi tomato; tomato rice malay
+prawn_mee_penang|dried_chili sambal|hae mee; penang prawn mee; prawn noodle soup; har mee

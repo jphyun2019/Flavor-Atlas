@@ -1,0 +1,44 @@
+shorshe_ilish|mustard_seed mustard_oil nigella_seed fresh_chili|shorshe ilish; sorshe ilish; hilsa in mustard; ilish macher jhal
+machher_jhol|turmeric cumin ginger panch_phoron|macher jhol; fish curry bengali; maach jhol
+kosha_mangsho|garam_masala ginger mustard_oil|kosha mangsho; bengali mutton curry; kosha mangso
+rosogolla|chhena|rosogolla; rasgulla; roshogolla; sponge rasgulla
+phuchka|tamarind|phuchka; puchka; kolkata pani puri
+mishti_doi|nolen_gur|mishti doi; sweet yogurt; mishti dahi
+shukto|panch_phoron radhuni|shukto; bengali mixed vegetables bitter
+luchi|ghee|luchi; bengali puri; maida puri
+alur_dom|garam_masala|alur dom; aloo dum bengali
+khichuri|ghee bay_leaf|khichuri; bengali khichdi; bhuna khichuri
+sandesh|chhena nolen_gur|sandesh; shondesh; nolen gurer sandesh
+kathi_roll|garam_masala|kathi roll; kati roll; kolkata roll; egg roll kolkata
+chingri_malai_curry|coconut_milk garam_masala|chingri malai curry; prawn malai curry; prawns in coconut
+aloo_posto|poppy_seed|aloo posto; potato poppy seed; alu posto
+jhal_muri|mustard_oil|jhal muri; jhalmuri; spicy puffed rice
+kacchi_biryani|garam_masala saffron ghee|kacchi biryani; dhaka biryani; kacchi biriyani
+beguni|nigella_seed|beguni; eggplant fritters bengali
+payesh|nolen_gur cardamom|payesh; payes; bengali kheer
+bhorta|mustard_oil fresh_chili|bhorta; bharta bangladeshi; mashed bhorta
+kolkata_biryani|garam_masala kewra_water saffron|kolkata biryani; calcutta biryani; biryani with potato
+begun_bhaja|turmeric|begun bhaja; fried eggplant slices
+singara|panch_phoron|singara; bengali samosa; shingara
+bengali_chop|garam_masala|chop; telebhaja; bengali croquette; vegetable chop
+ghugni|garam_masala tamarind|ghugni; yellow pea curry; ghoogni
+cholar_dal|ghee bay_leaf coconut_milk|cholar dal; chana dal bengali; cholar daal
+pitha|nolen_gur coconut|pitha; bengali rice cakes; pithe
+chomchom|chhena|chomchom; cham cham; chum chum
+pantua|chhena|pantua; bengali gulab jamun
+rasmalai|chhena cardamom saffron|rasmalai; ras malai; roshmalai
+langcha|chhena|langcha; ledikeni
+bhetki_paturi|mustard_seed mustard_oil|bhetki paturi; paturi; fish in banana leaf mustard
+mochar_ghonto|garam_masala|mochar ghonto; banana flower curry
+lau_chingri|panch_phoron|lau chingri; bottle gourd shrimp
+fish_fry|ginger|fish fry kolkata; bengali fish fry; bhetki fish fry
+dimer_devil|garam_masala|dimer devil; egg devil; bengali scotch egg
+tehari|garam_masala|tehari; tehri bangladeshi; beef tehari
+morog_polao|garam_masala ghee|morog polao; chicken pulao bangladeshi
+haleem_bengali|garam_masala|bangladeshi haleem; halim
+akhni|garam_masala|akhni; akni pilau; chittagong akhni
+patishapta|nolen_gur coconut|patishapta; bengali crepe coconut filling
+daab_chingri|mustard_seed coconut_milk|daab chingri; prawns in coconut; dab chingri
+muri_ghonto|garam_masala|muri ghonto; fish head rice
+moong_dal_macher_matha|ghee|moong dal fish head; macher matha diye dal
+fish_kabiraji|ginger|fish kabiraji; fish coverage; kolkata fish cutlet
