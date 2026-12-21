@@ -85,12 +85,21 @@ function awardText(a: Award, dex: Dex): string {
     default: return 'Cooked it';
   }
 }
-const awardHtml = (a: Award, dex: Dex) => `<div class="aw" data-k="${a.kind}"><i></i><span>${esc(awardText(a, dex))}</span><b>+${num(a.xp)}</b></div>`;
-function gainHtml(g: Gain, dex: Dex): string {
+/** Column spans (of 6) that spread n tiles over even rows of at most three, so every row fills the width. */
+function spans(n: number): number[] {
+  const rows = Math.ceil(n / 3), out: number[] = [];
+  for (let i = 0; i < rows; i++) {
+    const k = Math.ceil((n - out.length) / (rows - i));
+    for (let j = 0; j < k; j++) out.push(6 / k);
+  }
+  return out;
+}
+const awardHtml = (a: Award, dex: Dex, span: number) => `<div class="aw" style="--s:${span}" data-k="${a.kind}"><i></i><span>${esc(awardText(a, dex))}</span><b>+${num(a.xp)}</b></div>`;
+function gainHtml(g: Gain, dex: Dex, span: number): string {
   const name = g.kind === 'ingredient' ? ingName(g.id, dex) : czName(g.id);
   // ingredients without a sprite yet show the pantry's silhouette
   const pic = g.kind === 'ingredient' ? imgHtml(up(ISPR[g.id] ?? silhouette(dex.ingredients[g.id]?.[2]?.replace(' ', '_') ?? 'other', g.id)), 'spr up') : '';
-  return `<div class="pz" data-k="${g.kind}"><span class="pi">${pic}</span><span class="pb"><span class="pt"><b>${esc(name)}</b>${g.add ? `<em>+${g.add}</em>` : ''}</span>${barHtml(g.runs.at(-1)!)}`
+  return `<div class="pz" style="--s:${span}" data-k="${g.kind}"><span class="pi">${pic}</span><span class="pb"><span class="pt"><b>${esc(name)}</b>${g.add ? `<em>+${g.add}</em>` : ''}</span>${barHtml(g.runs.at(-1)!)}`
     + `<span class="pt"><span class="pv">${valueText(g, g.kind === 'ingredient' ? g.level : g.stars)}</span><small>${countText(g)}</small></span></span></div>`;
 }
 
@@ -101,15 +110,17 @@ export async function celebrate(r: Reward, p: Party, sprite: HTMLCanvasElement):
   const tag = r.pending ? 'Waits for approval' : p.staple ? 'Staple' : p.firstCook ? 'New dish' : 'Cooked again';
   const light = rays(big);
   const shown = p.gains.slice(0, MAX_GAINS), more = p.gains.length - shown.length;
+  const awardSpans = spans(p.awards.length), gainSpans = spans(shown.filter(g => g.kind === 'ingredient').length);
   const first: BarRun | undefined = p.runs[0], last = p.runs.at(-1);
   box.innerHTML = `<div class="pin"><div class="serve"><span class="sp">${imgHtml(up(sprite), 'spr')}</span><span class="dm"></span></div>`
     + `<p class="ptg${big ? ' gold' : ''}">${tag}</p><h2>${esc(r.name)}</h2>`
     + (!r.pending && p.cooks ? `<p class="ptl" aria-label="Cooked ${p.cooks} of 3 toward a staple">${[1, 2, 3].map(n => `<i class="${n <= p.cooks ? 'on' : ''}"></i>`).join('')}</p>` : '')
     + (first ? `<div class="pxp"><span class="pl"></span>${barHtml(last!)}<span class="pn">+${num(p.xp)} XP</span></div>` : '')
     + (!first ? `<p class="pno">${r.pending ? 'It counts once the dish is approved.' : p.paid ? 'Logged in your history.' : 'Five of five rewarded cooks today. This one is saved without a reward.'}</p>` : '')
-    + `<div class="pbd${p.awards.length && shown.length ? ' two' : ''}">` + (p.awards.length ? `<div class="aws">${p.awards.map(a => awardHtml(a, dex)).join('')}</div>` : '')
-    + (shown.length ? `<div class="pzs">${shown.map(g => gainHtml(g, dex)).join('')}${more > 0 ? `<span class="pmore">+${more}</span>` : ''}</div>` : '')
-    + `<button class="mb main" data-a="go">To the map</button></div></div><div class="plu" hidden></div>`;
+    + (p.awards.length ? `<div class="aws">${p.awards.map((a, i) => awardHtml(a, dex, awardSpans[i])).join('')}</div>` : '')
+    + (shown.length ? `<div class="pzs">${shown.map(g => gainHtml(g, dex, g.kind === 'ingredient' ? gainSpans.shift()! : 6)).join('')}</div>` : '')
+    + (more > 0 ? `<span class="pmore">+${more}</span>` : '')
+    + `<button class="mb main" data-a="go">To the map</button></div><div class="plu" hidden></div>`;
   const q = <T extends HTMLElement = HTMLElement>(s: string) => box.querySelector<T>(s)!;
   const serve = q('.serve'), dish = q('.sp'), cover = q('.dm'), go = q<HTMLButtonElement>('[data-a="go"]');
   serve.prepend(light.el);
@@ -136,6 +147,13 @@ export async function celebrate(r: Reward, p: Party, sprite: HTMLCanvasElement):
   const showEl = (e: Element | null) => e?.classList.remove('wait');
 
   box.hidden = false;
+  // the XP counts up from 0: hold its final width so the bar beside it keeps its length
+  if (first) {
+    const n = q('.pn'), now = n.textContent;
+    n.textContent = `+${num(p.xp)} XP`;
+    n.style.minWidth = Math.ceil(n.getBoundingClientRect().width) + 'px';
+    n.textContent = now;
+  }
   box.focus();
   const closed = new Promise<void>(res => {
     const end = () => {
