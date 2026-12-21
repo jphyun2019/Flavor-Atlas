@@ -1,8 +1,13 @@
 import './fonts.css';
 import './styles.css';
+import './motion.css';
+import { startCover } from './cover';
+import { initPress } from './motion';
 import { loadPlayer } from './player';
 
 // The map modules read the player's dishes and progress when they load, so load the save first.
+startCover();
+initPress();
 void (async () => {
   await loadPlayer();
   await import('./core');

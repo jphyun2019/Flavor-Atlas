@@ -79,6 +79,10 @@ function placeClouds(){CLOUDS.length=0;const G=330;
   const x=(gx+hash(gy,gx+5))*G,y=(gy+hash(gx+3,gy))*G,i=ownerAtW(x,y);if(i<0||hubs[i].disc)continue;
   CLOUDS.push({x,y,s:CLOUDSPR[Math.floor(hash(gx,gy+77)*CLOUDSPR.length)],p:hash(gx+1,gy+1)*6.28,v:4+hash(gy+2,gx)*6})}
  CLOUDS.sort((a,b)=>a.y-b.y)}
+/* the clouds that covered a land before its first dish (played parting when it is charted) */
+function cloudsFor(H){const g=regionGlow(H),out=[];if(!g)return out;const G=150;
+ for(let y=g.y+G*.3,j=0;y<g.y+g.h;y+=G*.7,j++)for(let x=g.x+(j%2?G*.7:G*.2),i=0;x<g.x+g.w;x+=G,i++){const n=ownerAtW(x,y);if(n<0||hubs[n]!==H)continue;out.push({x,y,s:CLOUDSPR[Math.floor(hash(i+j*7,77)*CLOUDSPR.length)]})}
+ return out}
 // boats sail open water between depth 18 and 80, turning away from shallows and the deep ocean
 const BOAT_D0=18,BOAT_D1=80,boatOk=(x,y)=>{if(x<40||y<40||x>WW-40||y>WH-40)return false;const d=depthAtW(x,y);return d>=BOAT_D0&&d<=BOAT_D1};
 function placeBoats(){placeClouds();boats.length=0;for(let n=0;n<8000&&boats.length<28;n++){const x=hash(n,301)*WW,y=hash(307,n)*WH,dp=depthAtW(x,y);if(dp<22||dp>70)continue;if(boats.some(b=>Math.hypot(b.x-x,b.y-y)<520))continue;boats.push({x,y,p:hash(n,311)*6.28,h:hash(n,313)*6.28,v:8+hash(317,n)*6,w:hash(n,319)*100})}}
@@ -118,4 +122,4 @@ function regionGlow(H){
   else if(near(I,J,2)){d[p]=255;d[p+1]=200;d[p+2]=64;d[p+3]=255}
   else if(near(I,J,3)){d[p]=58;d[p+1]=32;d[p+2]=12;d[p+3]=170}}        // dark edge so the gold reads on any ground
  x.putImageData(im,0,0);const g={cv,x:X0*FS,y:Y0*FS,w:w*FS,h:h*FS};GLOWS.set(H,g);return g}
-export { CLOUDS, regionGlow, NPX, OWNI, DEP, INL, idmap, LF, landReady, ownerAtW, depthAtW, FOAMB, FB, loadImg, readPixels, composeSteps, recompose, WSPR, boats, placeBoats, sailBoats, swimmers, glints, fish, petals, BUGC, bugs, flocks, gulls };
+export { CLOUDS, cloudsFor, regionGlow, NPX, OWNI, DEP, INL, idmap, LF, landReady, ownerAtW, depthAtW, FOAMB, FB, loadImg, readPixels, composeSteps, recompose, WSPR, boats, placeBoats, sailBoats, swimmers, glints, fish, petals, BUGC, bugs, flocks, gulls };

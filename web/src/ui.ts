@@ -12,6 +12,8 @@ import { imgHtml } from './pix';
 import { iTally } from './kit';
 import { buildHud, cookAgain, setSheetOpener } from './hud';
 import { cookHistory, player, reloadKeepingView, removeCook } from './player';
+import { dust, mid } from './fx';
+import { fillBar, play, pop, stagger } from './motion';
 /* Earth mode: put each dish on its own cuisine's land, spread out (farthest-point picks) */
 function earthDishSlots(){hubs.forEach((H,hi)=>{H.dishes.forEach(o=>o.off=null);if(MODE!=='earth'||!H.disc)return;
  const r=H.IR*2.4,cand=[];const i0=Math.max(0,Math.floor((H.x-r)/FS)),i1=Math.min(FW,Math.ceil((H.x+r)/FS)),j0=Math.max(0,Math.floor((H.y-r)/FS)),j1=Math.min(FH,Math.ceil((H.y+r)/FS));
@@ -60,7 +62,11 @@ function fillHistory(id){const el=card.querySelector(`[data-hist="${CSS.escape(i
  cookHistory(id).then(rows=>{if(!el.isConnected)return;
   el.innerHTML=rows.length?rows.map(c=>`<div class="hrow"><span class="hd">${esc(day(c.cookedAt))}</span><span class="hnote">${esc(c.note||'')}</span>${c.imported?'':`<button class="mb sm hdel" data-del="${esc(c.id)}">Delete</button>`}</div>`).join(''):'<p class="soft">No cooks yet.</p>'},
   ()=>{el.innerHTML='<p class="soft">Could not load your cooks.</p>'})}
-function select(o){st.sel=o;if(!o){card.hidden=true;return}card.innerHTML=o.kind==='dish'?dishCard(o):hubCard(o);card.hidden=false;card.scrollTop=0;if(o.kind==='dish'&&player().signedIn)fillHistory(o.d.id)}
+/* the card's parts arrive in order: picture first, then its rows, then bars fill */
+function cardIn(o){const pic=card.querySelector('.big img, .ph .badge');if(pic)pop(pic,80);
+ stagger(card.querySelectorAll('.row, h3, .ings, .rprog'),24,14);fillBar(card.querySelector('.rprog .bar i'),260);
+ if(o.kind==='dish'){const t=card.querySelector('.cnt .tl3');if(t)play(t,[{transform:'scale(2.2)',opacity:0},{transform:'scale(1)',opacity:1}],160,{delay:220,easing:'ease-in'})}}
+function select(o){st.sel=o;if(!o){card.hidden=true;return}card.innerHTML=o.kind==='dish'?dishCard(o):hubCard(o);card.hidden=false;card.scrollTop=0;cardIn(o);if(o.kind==='dish'&&player().signedIn)fillHistory(o.d.id)}
 // one name tag for things in the card that only show an icon
 const tip=document.createElement('span');tip.className='ctag';tip.hidden=true;document.getElementById('stage').append(tip);
 card.addEventListener('pointerover',e=>{const t=e.target.closest('[data-tip]');if(!t){tip.hidden=true;return}
@@ -74,7 +80,7 @@ card.addEventListener('click',e=>{
  const del=e.target.closest('[data-del]');if(del){
   // first click asks, second deletes; points follow the log, earned XP stays
   if(!del.classList.contains('sure')){del.classList.add('sure');del.textContent='Delete?';return}
-  del.disabled=true;removeCook(del.dataset.del).then(()=>reloadKeepingView(V),()=>{del.disabled=false;del.textContent='Try again'});return}
+  del.disabled=true;removeCook(del.dataset.del).then(async()=>{const r=del.closest('.hrow'),p=mid(r);dust(p.x,p.y,8);await play(r,[{transform:'none',opacity:1},{transform:'translateX(24px)',opacity:0}],200,{fill:'forwards'});reloadKeepingView(V)},()=>{del.disabled=false;del.textContent='Try again'});return}
  const h=e.target.closest('[data-hub]');if(h){const H=HB[h.dataset.hub];select(H);focusOn(H);return}
  const d=e.target.closest('[data-dish]');if(d){const o=DB[d.dataset.dish];select(o);focusOn(o)}
 });

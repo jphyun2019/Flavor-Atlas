@@ -10,6 +10,10 @@ import { currentState, playerDishes, type CatalogRow } from './player';
 import { imgHtml, up } from './pix';
 import { iLock, iTally } from './kit';
 import { closeX } from './art';
+import { burst, mid } from './fx';
+import { hop, play, pop, stagger } from './motion';
+import { endTurn, turn } from './pages';
+import { RM } from './rm';
 
 const DSPR = DSPR_ as Record<string, HTMLCanvasElement>;
 const ISPR = ISPR_ as Record<string, HTMLCanvasElement>;
@@ -136,6 +140,42 @@ function jumpTo(id: string): void {
   spy();
 }
 
+/** Turn the page to a cuisine: a copy of the entries on show lies over the list while the list jumps
+ *  underneath. Only the entries in view are copied, so the long list stays cheap. */
+async function turnTo(id: string): Promise<void> {
+  endTurn();
+  const book = $('#book'), ents = book.querySelector<HTMLElement>('.ents'), h = book.querySelector<HTMLElement>(`.dexh[data-sec="${id}"]`);
+  if (!ents || !h) return;
+  const to = Math.min(h.offsetTop - ents.offsetTop, ents.scrollHeight - ents.clientHeight), from = ents.scrollTop;
+  if (RM || Math.abs(to - from) < 60) { jumpTo(id); return; }
+  const R = ents.getBoundingClientRect(), old = document.createElement('div');
+  old.className = 'page';
+  old.setAttribute('aria-hidden', 'true');
+  old.style.cssText = `left:${ents.offsetLeft}px;top:${ents.offsetTop}px;width:${ents.clientWidth}px;height:${ents.clientHeight}px`;
+  for (const e of ents.children) {
+    const r = e.getBoundingClientRect();
+    if (r.bottom < R.top || r.top > R.bottom) continue;
+    const k = e.cloneNode(true) as HTMLElement;
+    k.style.cssText = `position:absolute;margin:0;left:${r.left - R.left}px;top:${r.top - R.top}px;width:${r.width}px;height:${r.height}px`;
+    old.append(k);
+  }
+  const forward = to > from;
+  old.style.zIndex = forward ? '6' : '0';
+  ents.parentElement!.append(old);
+  jumpTo(id);
+  if (!forward) ents.classList.add('over');
+  await turn(forward ? old : ents, forward ? 'forward' : 'back', 420);
+  old.remove();
+  ents.classList.remove('over');
+}
+/** The entries in view arrive in a quick wave. */
+function wave(): void {
+  const ents = $('#book').querySelector<HTMLElement>('.ents');
+  if (!ents || RM) return;
+  const R = ents.getBoundingClientRect(), seen = [...ents.children].filter(e => { const r = e.getBoundingClientRect(); return r.bottom > R.top && r.top < R.bottom; });
+  for (const e of seen) { const r = e.getBoundingClientRect(); void play(e, [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], 200, { delay: 60 + (r.left - R.left) * 0.12 + (r.top - R.top) * 0.25 }); }
+}
+
 let pinned: Entry | null = null;   // clicked: stays until a click elsewhere
 
 function pick(e: Entry | null): void {
@@ -147,6 +187,11 @@ function pick(e: Entry | null): void {
   if (!e) return;
   book.querySelector(`.ent[data-no="${e.no}"]`)?.classList.add('on');
   book.querySelector('.bb')!.insertAdjacentHTML('beforeend', infoHtml(e));
+  const note = book.querySelector('.bnote')!, tile = book.querySelector(`.ent[data-no="${e.no}"] img.spr`);
+  void play(note, [{ transform: 'translateY(24px)', opacity: 0 }, { transform: 'translateY(-4px)', opacity: 1, offset: 0.7 }, { transform: 'none' }], 220);
+  void pop(note.querySelector('.big')!, 90);
+  stagger(note.querySelectorAll('.tg'), 40);
+  if (tile) { void hop(tile, 10); if (e.rarity !== 'common') { const p = mid(tile); burst(p.x, p.y, { n: 8, speed: 170, life: 0.45, from: 34 }); } }
 }
 
 /** Open the book on one cooked dish, with its note open. */
@@ -180,6 +225,7 @@ export async function openBook(cuisine?: string): Promise<void> {
   pinned = null;
   pick(null);
   if (cuisine) jumpTo(cuisine);
+  if (!book.classList.contains('turning')) wave();
 }
 
 export function initBook(): void {
@@ -189,7 +235,7 @@ export function initBook(): void {
     const t = e.target as HTMLElement;
     if (t.closest('.x')) { book.hidden = true; return; }
     const cu = t.closest<HTMLElement>('[data-cu]');
-    if (cu) { jumpTo(cu.dataset.cu!); return; }
+    if (cu) { void turnTo(cu.dataset.cu!); return; }
     const en = t.closest<HTMLElement>('.ent[data-no]');
     if (en) { pinned = byNo.get(Number(en.dataset.no)) ?? null; pick(pinned); return; }
     if (!t.closest('.bnote')) { pinned = null; pick(null); }

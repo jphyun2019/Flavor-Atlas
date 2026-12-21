@@ -268,3 +268,13 @@ export function up(src: HTMLCanvasElement): HTMLCanvasElement {
   ups.set(src, cv);
   return cv;
 }
+
+/** The chef's level on a small red disc, 20 x 20. */
+export function levelDisc(level: number): HTMLCanvasElement {
+  const { cv, c } = canvas(20, 20);
+  discShadow(c, 9, 9, 8);
+  disc(c, 9, 9, 8, RED);
+  const t = outlinedText(String(level), '8px Galmuri7', '#ffffff', '#3a1010');
+  c.drawImage(t, 9 - Math.floor(t.width / 2), 9 - Math.floor(t.height / 2));
+  return cv;
+}

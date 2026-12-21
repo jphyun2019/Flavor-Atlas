@@ -24,6 +24,8 @@ new sprites, but it never controls points. See PLAN.md for the roadmap and curre
 | `tools/export_web.py` | Copies map outputs into the web app (`web/public/*.png`, `web/src/generated/*.json`) |
 | `tools/check_places.py` | Checks about 190 reference places land in the right cuisine and that no territory has enclosed patches |
 | `tools/screenshot.js` | Playwright screenshots of the site at fixed views; reports page errors |
+| `tools/mock_game.ts` | The site with a pretend backend (cooks scored by the real rules), shared by `shots_cook.ts` and `film.ts` |
+| `tools/film.ts` | Films the animations by stepping the page's clock -> `build/film/<scene>.mp4` and its frames |
 | `web/` | The site: Vite + TypeScript |
 | `legacy/` | The old single-file Claude artifact page and its build script, kept for reference only |
 | `supabase/migrations/` | Database schema and row-level security (apply with the Supabase connector) |
@@ -41,6 +43,7 @@ npm run site                                  # typecheck + production build int
 npm test                                      # rules module unit tests (Vitest)
 npm run shots [url]                           # screenshots into build/shot_*.png (default url: dev server with ?debug)
 npx --prefix web vite-node tools/shots_cook.ts # cook, new-dish and queue screens against a mocked backend (see the file for the dev server line)
+npx --prefix web vite-node tools/film.ts [scene] # animation clips: newdish again rooms sprites map hud title queue phone (needs ffmpeg)
 npm run sprites && npm run paint && npm run export   # after changing tree sprites or map painting
 npm run all                                   # full map rebuild: geo + sprites + paint + export + check (about 4 minutes)
 npm run check                                 # place and enclosed-patch checks
@@ -74,6 +77,12 @@ module (they start with `// @ts-nocheck`; new modules must be strict TypeScript)
 | `menu.ts` | Title screen and the chef form (sign-up after first Google sign-in, and editing) |
 | `profile.ts` | Profile page from the avatar: rank, stats, favorite cuisine, home, icon picker |
 | `minimap.ts` | Small world map for picking and showing a home (map units, same as the endpoint) |
+| `motion.ts`, `motion.css` | UI motion: `play`, `pop`, `hop`, `stagger`, `fillBar`, button presses; panels enter and leave in CSS |
+| `fx.ts` | Particles over the page (sparks, dust, steam, stars, XP orbs, confetti) |
+| `pages.ts`, `icons.ts` | The page leaf between rooms; animated toolbar icons and waiting pictures |
+| `cover.ts` | Loading cover: the pot and the pixel iris, also closed over the reload after a save |
+| `celebrate.ts`, `game/party.ts` | Reward scene after a cook; `partyOf` lists what changed between two server snapshots |
+| `arrive.ts`, `mapfx.ts` | Back on the map after a cook: the dish lands, colour spreads, stars pop; map particles and dish poses |
 
 `window.__fa` (a debug hook used by test scripts) exists only in dev or with `?debug` in the URL.
 
@@ -103,6 +112,10 @@ module (they start with `// @ts-nocheck`; new modules must be strict TypeScript)
   ground blend via two-level shadows and grass blades coloured from the ground under the tree.
 - Dish sprites are 24 x 24, drawn in code in `sprites.ts` (templates `bowl`, `pot`, `plate`, `tray`
   plus per-dish details). A new dish gets its sprite only when Jonny first cooks it.
+- Motion: 90 to 320 ms with a small overshoot, squash and stretch on sprites, moves on the 2 px grid.
+  Particles are hand-drawn frames that shrink away (no blur, no fading dots, no rotated pixels).
+  Everything must work with reduced motion (`RM`: end states straight away). Animations only show
+  what the server snapshot says; they never compute points. Check motion with `tools/film.ts`.
 - Stardew Valley is the reference (see PLAN.md for what that means in practice). Check every visual
   change with `npm run shots` and look at the images before reporting it done.
 

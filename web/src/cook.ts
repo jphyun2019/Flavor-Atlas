@@ -18,6 +18,13 @@ import { plateCanvas, spriteCanvas, stepsCanvas } from './spriteCanvas';
 import { flagIcon, fillFlags } from './menu';
 import { onFlagLoad } from './flags';
 import type { SpriteData } from './sprite/types';
+import { sendArrival } from './arrive';
+import { celebrate, type Reward } from './celebrate';
+import { closeCover } from './cover';
+import { burst, dust, mid } from './fx';
+import { partyOf } from './game/party';
+import { leafing, painting, simmer } from './icons';
+import { play, pop, stagger } from './motion';
 
 const $ = <T extends HTMLElement = HTMLElement>(s: string): T => document.querySelector(s) as T;
 interface Cuisine { id: string; name: string; native: string }
@@ -40,7 +47,7 @@ interface Target {
 type Screen =
   | { k: 'search' }
   | { k: 'new' }
-  | { k: 'wait'; text: string }
+  | { k: 'wait'; text: string; show?: 'check' | 'draw' }
   | { k: 'verdict'; v: Verdict; name: string }
   | { k: 'draw'; t: Target }
   | { k: 'pick'; t: Target; set: SpriteSet }
@@ -203,7 +210,7 @@ function dayOptions(): string {
 }
 
 function detailsHtml(t: Target, err = ''): string {
-  const cv = t.pick ? stepsCanvas(t.pick.steps, t.dish.id) : t.draft ? plateCanvas() : pickSprite(t.dish);
+  const cv = spriteFor(t);
   const status = t.draft ? 'New dish, waits for approval' : t.dish.status === 'pending' ? 'Waiting for approval' : t.plate ? 'Sprite coming soon' : '';
   return head('Cooked it', !!(t.draft || t.pick))
     + `<div class="cb"><div class="dc">${sprImg(up(cv), 'spr up')}<div><b>${esc(t.draft?.name ?? t.dish.name)}</b>`
@@ -226,8 +233,25 @@ function render(): void {
   el.innerHTML = s.k === 'search' ? searchHtml() : s.k === 'new' ? newHtml() : s.k === 'verdict' ? verdictHtml(s.v, s.name)
     : s.k === 'draw' ? drawHtml(s.t) : s.k === 'pick' ? pickHtml(s.t, s.set) : s.k === 'details' ? detailsHtml(s.t, s.err) : s.k === 'taken' ? takenHtml(s.t, s.winner)
     : s.k === 'error' ? head('Something went wrong', false) + `<div class="cb"><p class="ink">${esc(s.text)}</p><div class="ff"><span class="grow"></span><button class="mb" data-a="retry">Back</button></div></div>`
-    : head('Cooked it') + `<div class="cb"><p class="ink wait">${esc(s.text)}</p></div>`;
+    : head('Cooked it') + `<div class="cb"><div class="wv"></div><p class="ink wait">${esc(s.text)}</p></div>`;
   fillFlags(el);
+  if (s.k === 'wait') el.querySelector('.wv')!.append(...(s.show === 'draw' ? [0, 1, 2].map(k => { const t = document.createElement('span'); t.className = 'opt'; t.append(painting(k)); return t; }) : [s.show === 'check' ? leafing() : simmer()]));
+  enter(el, s.k);
+}
+
+/** Each screen settles in: its rows arrive in order, and new sprites are uncovered one by one. */
+function enter(el: HTMLElement, k: Screen['k']): void {
+  if (k === 'pick') {
+    el.querySelectorAll('.opt').forEach((o, i) => {
+      const img = o.querySelector('img')!;
+      void play(o, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], 160, { delay: 120 + i * 220 });
+      void pop(img, 240 + i * 220).then(() => { if (o.isConnected) { const p = mid(o); burst(p.x, p.y, { n: 10, speed: 220, life: 0.5, from: 60 }); } });
+    });
+    return;
+  }
+  stagger(el.querySelectorAll(k === 'search' ? '.hits > *' : '.cb > *'), 30);
+  const pic = el.querySelector('.dc img');
+  if (pic && k !== 'search') void pop(pic, 60);
 }
 
 /* ---------- actions ---------- */
@@ -246,7 +270,7 @@ async function choose(p: Pick, extra: Partial<Target> = {}): Promise<void> {
 }
 
 async function draw(t: Target, body: { dish: string } | { checkId: string }): Promise<void> {
-  go({ k: 'wait', text: 'Drawing three sprites to pick from. This takes about a minute...' });
+  go({ k: 'wait', text: 'Drawing three sprites to pick from. This takes about a minute...', show: 'draw' });
   try {
     const set = await drawSprites(body);
     if (set.setsLeft !== undefined) player().ai.sprites = set.setsLeft;
@@ -283,7 +307,7 @@ async function save(t: Target): Promise<void> {
   try {
     if (t.draft && t.checkId && t.pick) {
       const r = await submitDish({ checkId: t.checkId, pick: { draftId: t.pick.draftId, option: t.pick.option }, ...time, note, clientId: t.clientId });
-      done(r.dish.id, r.dish.name, true, r.before, r.progress);
+      void done(t, r.dish.id, r.dish.name, true, r.before, r.progress);
       return;
     }
     const body: CookBody = { dish: t.dish.id, ...time, note, clientId: t.clientId };
@@ -291,7 +315,7 @@ async function save(t: Target): Promise<void> {
     if (t.plate) body.plate = true;
     if (t.checkId) body.checkId = t.checkId;
     const r = await logCook(body);
-    done(t.dish.id, t.dish.name, t.dish.status === 'pending', r.before, r.progress);
+    void done(t, t.dish.id, t.dish.name, t.dish.status === 'pending', r.before, r.progress);
   } catch (e) {
     const b = (e instanceof ApiError ? e.body : {}) as { error?: string; sprite?: SpriteData };
     if (e instanceof ApiError && b.error === 'picked_first' && b.sprite) { go({ k: 'taken', t: { ...t, pick: undefined }, winner: b.sprite }); return; }
@@ -302,20 +326,27 @@ async function save(t: Target): Promise<void> {
   }
 }
 
-/** Saved: keep the camera, remember what to show, reload with the new save. */
-function done(id: string, name: string, pending: boolean, before: SavedProgress | null, after: SavedProgress): void {
-  sessionStorage.setItem('fa.reward', JSON.stringify({ id, name, pending, before, after }));
-  void import('./view').then(m => {
-    const V = (m as unknown as { V: { cx: number; cy: number; S: number } }).V;
-    sessionStorage.setItem('fa.view', JSON.stringify({ cx: V.cx, cy: V.cy, S: V.S }));
-    location.reload();
-  });
+/** Saved: play the reward, then close the iris and reload with the new save; the map picks the
+ *  scene up from there (arrive.ts). If the page goes away in the middle, the next load shows the
+ *  reward as a plain note instead. */
+async function done(t: Target, id: string, name: string, pending: boolean, before: SavedProgress | null, after: SavedProgress): Promise<void> {
+  const r: Reward = { id, name, pending, before, after }, p = partyOf(id, before, after);
+  sessionStorage.setItem('fa.reward', JSON.stringify(r));
+  $('#cook').hidden = true;
+  await celebrate(r, spriteFor(t)).catch(e => console.error(e));
+  sessionStorage.removeItem('fa.reward');
+  sendArrival({ dish: id, fresh: p.firstCook, newCuisine: pending ? null : p.newCuisine, stars: p.prizes.flatMap(z => z.kind === 'star' ? [z.cuisine] : []) });
+  const { V } = (await import('./view')) as unknown as { V: { cx: number; cy: number; S: number } };
+  sessionStorage.setItem('fa.view', JSON.stringify({ cx: V.cx, cy: V.cy, S: V.S }));
+  await closeCover();
+  location.reload();
 }
+const spriteFor = (t: Target): HTMLCanvasElement => t.pick ? stepsCanvas(t.pick.steps, t.dish.id) : t.draft ? plateCanvas() : pickSprite(t.dish);
 
 async function runCheck(): Promise<void> {
   const name = newName.trim();
   if (name.length < 2) { $('#cook').innerHTML = newHtml('Give the dish a name.'); return; }
-  go({ k: 'wait', text: 'Checking the dish...' });
+  go({ k: 'wait', text: 'Checking the dish...', show: 'check' });
   try {
     const v = await checkDish(name, newDesc.trim() || undefined);
     if (v.checksLeft !== undefined) player().ai.checks = v.checksLeft;
@@ -341,6 +372,15 @@ function onInput(e: Event): void {
   else if (t.id === 'nd') newDesc = t.value;
 }
 
+/** The picked sprite jumps up while the other two sink away. */
+async function takeOption(opt: HTMLElement): Promise<void> {
+  const all = [...$('#cook').querySelectorAll<HTMLElement>('.opt')];
+  all.forEach(o => { o.style.pointerEvents = 'none'; if (o !== opt) void play(o, [{ transform: 'none', opacity: 1 }, { transform: 'translateY(20px)', opacity: 0 }], 200, { fill: 'both' }); });
+  const p = mid(opt);
+  burst(p.x, p.y, { n: 14, speed: 280, life: 0.55, from: 60 });
+  await play(opt.querySelector('img')!, [{ transform: 'none' }, { transform: 'scale(1.12,.88)', offset: 0.2 }, { transform: 'translateY(-24px) scale(.95,1.08)', offset: 0.55 }, { transform: 'scale(1.08,.92)', offset: 0.85 }, { transform: 'none' }], 420, { easing: 'ease-out' });
+}
+
 function onClick(e: Event): void {
   const el = e.target as HTMLElement, s = screen;
   if (el.closest('.x')) { $('#cook').hidden = true; return; }
@@ -348,8 +388,8 @@ function onClick(e: Event): void {
   if (hit) { const p = byId.get(hit.dataset.id!); if (p) void choose(p); return; }
   const opt = el.closest<HTMLElement>('.opt[data-o]');
   if (opt && s.k === 'pick') {
-    const option = Number(opt.dataset.o);
-    go({ k: 'details', t: { ...s.t, pick: { draftId: s.set.draftId, option, steps: s.set.options[option] } } });
+    const option = Number(opt.dataset.o), next: Screen = { k: 'details', t: { ...s.t, pick: { draftId: s.set.draftId, option, steps: s.set.options[option] } } };
+    void takeOption(opt).then(() => { if (screen === s) go(next); });
     return;
   }
   const a = el.closest<HTMLElement>('[data-a]')?.dataset.a;
@@ -374,7 +414,6 @@ function onClick(e: Event): void {
 }
 
 /* ---------- after the reload: what the cook earned ---------- */
-interface Reward { id: string; name: string; pending: boolean; before: SavedProgress | null; after: SavedProgress }
 
 /** Lines for the reward note; empty when nothing changed. */
 export function rewardLines(r: Reward, ingName: (id: string) => string): string[] {
@@ -410,6 +449,8 @@ export function showNote(title: string, lines: string[], sprite?: HTMLCanvasElem
     + `<ul>${lines.map(l => `<li>${esc(l)}</li>`).join('')}</ul><div class="ff"><span class="grow"></span><button class="mb main" data-a="ok">OK</button></div></div>`;
   if (sprite) n.querySelector('.nsp')!.append(asEl(up(sprite), 'spr'));
   n.hidden = false;
+  stagger(n.querySelectorAll('li'), 70);
+  if (sprite) { const s = n.querySelector('.nsp')!; void pop(s, 80).then(() => { const p = mid(s); dust(p.x, p.y + 40, 6); }); }
   n.querySelector<HTMLButtonElement>('[data-a="ok"]')!.focus();
   n.onclick = e => { if ((e.target as HTMLElement).closest('[data-a="ok"]')) n.hidden = true; };
 }

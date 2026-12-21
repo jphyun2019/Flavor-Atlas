@@ -5,9 +5,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Flavor Atlas</title>
 <meta name="description" content="A pixel-art world map of home-cooked dishes, by cuisine.">
+<style>
+#cover{position:fixed;inset:0;z-index:60;display:grid;place-items:center;overflow:hidden;background:#15100d;animation:coverGone 0s 25s forwards}
+#cover.iris{display:block;background:none}
+#cover[hidden]{display:none}
+/* if the game never starts, the cover still gets out of the way */
+@keyframes coverGone{to{visibility:hidden}}
+</style>
 </head>
-<body>
-<div id="app">
+<body style="background:#15100d">
+<div id="cover" aria-hidden="true"></div>
+<div id="app" class="wait">
  <main id="stage">
   <canvas id="cv" aria-label="Map of cooked dishes on cuisine territories"></canvas>
   <div id="tip" hidden></div>
@@ -33,6 +41,7 @@
   <section id="profile" class="paper" hidden aria-label="Profile"></section>
   <section id="cook" class="paper" hidden aria-label="Cooked it"></section>
   <section id="queue" class="paper" hidden aria-label="Dish queue"></section>
+  <section id="party" hidden role="dialog" aria-label="What this cook earned"></section>
   <section id="note" class="paper" hidden role="dialog" aria-label="Note"></section>
   <div id="menu" hidden></div>
   <section id="signup" class="paper" hidden aria-label="Chef"></section>

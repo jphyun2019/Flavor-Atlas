@@ -2,8 +2,9 @@
 // Ported from the single-file page; types are added module by module (see PLAN.md).
 import { st } from './state';
 import { P2, U, V, boxOf, ch, clampS, cv, cw, fly, viewFor } from './view';
-import { WH, WW, dishes, hubs } from './world';
+import { FH, FS, FW, WH, WW, dishes, hubs } from './world';
 import { ownerAtW } from './land';
+import { hopDish, hopHub, mapDust, squashDish, tapLand, tapWater } from './mapfx';
 import { $, esc } from './core';
 import { focusOn, select } from './ui';
 import { dropDish } from './physics';
@@ -36,11 +37,17 @@ cv.addEventListener('pointermove',e=>{
  hover=hit(e.offsetX,e.offsetY);const l=hover?null:landAt(e.offsetX,e.offsetY);
  cv.classList.toggle('pt',!!hover);showTip(hover||(l&&!l.disc?l:null),e.offsetX,e.offsetY);
 });
+/* the map answers a tap: dishes and landmarks bounce, water ripples, grass bends */
+function tapFx(d){const[wx,wy]=U(d.x,d.y),h=d.h;if(h&&h.kind==='dish'){hopDish(h);return}if(h)hopHub(h);
+ if(h&&h.bb&&d.x>=h.bb[0]&&d.x<=h.bb[2]&&d.y>=h.bb[1]&&d.y<=h.bb[3])return;
+ const k=(Math.floor(wy/FS)*FW+Math.floor(wx/FS))*4,b=st.BASE;if(!b||wx<0||wy<0||wx>=FW*FS||wy>=FH*FS)return;
+ if(ownerAtW(wx,wy)<0){tapWater(wx,wy,FS);return}
+ const l=b.data[k]*.3+b.data[k+1]*.59+b.data[k+2]*.11,g=h&&!h.disc?l*.45+30:0;tapLand(wx,wy,FS,g?[g,g,g+6]:[b.data[k],b.data[k+1],b.data[k+2]])}
 function endPtr(e){
  ptrs.delete(e.pointerId);cv.classList.remove('grab');
  if(pinch){if(ptrs.size<2)pinch=null;return}
- if(down&&down.m<5){select(down.h);if(down.h)focusOn(down.h)}
- if(drag){const o=drag.o;if(o.held){o.held=false;dropDish(o)}drag=null}
+ if(down&&down.m<5){tapFx(down);select(down.h);if(down.h)focusOn(down.h)}
+ if(drag){const o=drag.o;if(o.held){o.held=false;dropDish(o);squashDish(o);mapDust(o.x,o.y+o.w*.4,FS,6)}drag=null}
  if(pan&&pan.t&&performance.now()-pan.t<80&&Math.hypot(pan.vx,pan.vy)>1)st.inert={vx:pan.vx,vy:pan.vy};
  pan=null;down=null;
 }

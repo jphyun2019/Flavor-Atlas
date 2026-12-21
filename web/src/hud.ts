@@ -7,6 +7,11 @@ import { dishes, hubs as hubs_ } from './world';
 import { boxOf, fly, viewFor } from './view';
 import { currentState, isAdmin, markNoticesSeen, player } from './player';
 import { initCook, openCook, rewardNote, showNote, takeReward } from './cook';
+import { revealed } from './cover';
+import { burst, mid } from './fx';
+import { liveIcon } from './icons';
+import { fillBar, hop, play, press, stagger } from './motion';
+import { endTurn, turn } from './pages';
 import { initQueue, openQueue } from './queue';
 import { spriteCanvas } from './spriteCanvas';
 import { initMenu, menuOpen, showMenu, startScreens } from './menu';
@@ -15,7 +20,7 @@ import { clearLabels } from './landmark';
 import { installArt } from './art';
 import { initBook, openBook } from './book';
 import { initPantry, openPantry } from './pantry';
-import { RED, asEl, canvas, disc, discShadow, outlinedText, put, ringOf } from './pix';
+import { asEl, canvas, disc, discShadow, levelDisc, put, ringOf } from './pix';
 import { K, installKit, iBasket, iBook, iCoin, iJar, iClip, iLetter, iMap, iPot, iScroll, slotCanvas } from './kit';
 
 // sprites.ts and world.ts are still untyped; give their exports the shapes used here.
@@ -31,7 +36,9 @@ let toastTimer = 0;
 export function toast(msg: string): void {
   const t = $('#toast');
   t.textContent = msg;
+  const again = !t.hidden;
   t.hidden = false;
+  if (again) void play(t, [{ translate: '0 -6px' }, { translate: '0 0' }], 160);
   clearTimeout(toastTimer);
   toastTimer = window.setTimeout(() => (t.hidden = true), 2600);
 }
@@ -71,15 +78,18 @@ function avatarCanvas(): HTMLCanvasElement {
   disc(c, cx, cy, R - 7, { k: K.out, d: K.paperS, m: K.paper, l: K.paperL, h: '#fff8e0' });
   const ic = chosenIcon();
   if (ic) c.drawImage(DSPR[ic], cx - 12, cy - 13);
-  const bx = cx + 16, by = cy + 16;
-  discShadow(c, bx, by, 8);
-  disc(c, bx, by, 8, RED);
-  const t = outlinedText(String(LV.level), '8px Galmuri7', '#ffffff', '#3a1010');
-  c.drawImage(t, bx - Math.floor(t.width / 2), by - Math.floor(t.height / 2));
+  c.drawImage(levelDisc(LV.level), cx + 7, cy + 7);
   return asEl(cv);
 }
 function drawAvatar(): void {
   $('#avatar').replaceChildren(avatarCanvas());
+}
+
+/** The avatar bounces with a ring of sparks (a new icon, a new chef). */
+function cheer(): void {
+  const a = $('#avatar'), p = mid(a);
+  void hop(a, 10);
+  burst(p.x, p.y, { n: 12, speed: 200, life: 0.5, from: 44 });
 }
 
 /* ---------- quests: a small chip that opens a short list ---------- */
@@ -101,6 +111,10 @@ function buildQuests(): void {
   chip.onclick = () => {
     list.hidden = !list.hidden;
     chip.setAttribute('aria-expanded', String(!list.hidden));
+    if (!list.hidden) {
+      stagger(list.querySelectorAll('h3, .q'), 45);
+      list.querySelectorAll<HTMLElement>('.q i b').forEach((b, i) => fillBar(b, 160 + i * 60));
+    }
   };
 }
 
@@ -132,36 +146,48 @@ const popups = ['#travel'];
 const ROOMS = ['#book', '#pantry', '#sheet', '#profile', '#cook', '#queue'];
 /** Only one full-size room (dish book, pantry) at a time. */
 function closeRooms(keep: string): void {
+  endTurn();
   for (const r of ROOMS) if (r !== keep) $(r).hidden = true;
 }
 function only(sel: string | null): void {
   for (const p of popups) if (p !== sel) $(p).hidden = true;
-  if (sel) $(sel).hidden = !$(sel).hidden;
+  if (!sel) return;
+  $(sel).hidden = !$(sel).hidden;
+  if (!$(sel).hidden) stagger($(sel).querySelectorAll('h3, button'), 22);
 }
-/** Open a room with a short rise-in, or flip over from the room already open (like turning a page).
- *  Opening a room closes the map card; the same key again closes the room. */
+/** The order rooms sit in, so turning to a later one goes forward. */
+const ORDER = ['#profile', '#cook', '#book', '#pantry', '#sheet', '#queue'];
+/** Open a room (it rises in, styles in motion.css), or turn over to it from the room already open,
+ *  like a page. Opening a room closes the map card; the same key again closes the room. */
 function room(sel: string, open: () => Promise<void>): void {
-  const cur = ROOMS.find(r => !$(r).hidden);
+  endTurn();
+  const was = ROOMS.find(r => !$(r).hidden);
   st.sel = null;
   $('#card').hidden = true;
-  if (cur === sel) { $(sel).hidden = true; return; }
-  const show = (cls: string) => void open().then(() => play($(sel), cls));
-  if (!cur) { show('rise-in'); return; }
-  if (RM) { $(cur).hidden = true; show(''); return; }
-  play($(cur), 'flip-out').then(() => { $(cur).hidden = true; show('flip-in'); });
-}
-function play(el: HTMLElement, cls: string): Promise<void> {
-  return new Promise(res => {
-    if (!cls || RM) { res(); return; }
-    el.classList.remove('rise-in', 'flip-in', 'flip-out');
-    void el.offsetWidth;
-    el.classList.add(cls);
-    el.addEventListener('animationend', () => { el.classList.remove(cls); res(); }, { once: true });
+  if (was === sel) { $(sel).hidden = true; return; }
+  if (!was) { void open(); return; }
+  const from = $(was), to = $(sel);
+  // both pages are up during the turn: no fading on either, and the old one stops taking clicks
+  from.classList.add('turning', 'leaving');
+  to.classList.add('turning');
+  void open().then(async () => {
+    const forward = ORDER.indexOf(sel) > ORDER.indexOf(was);
+    if (to.hidden) return;
+    if (from.hidden) return;
+    // the page being moved lies on top: the old one going forward, the new one going back
+    (forward ? from : to).style.zIndex = '5';
+    await turn(forward ? from : to, forward ? 'forward' : 'back');
+  }).finally(() => {
+    from.hidden = true;
+    from.style.zIndex = to.style.zIndex = '';
+    void from.offsetWidth;
+    from.classList.remove('turning', 'leaving');
+    to.classList.remove('turning');
   });
 }
 /** Press the toolbar button of whichever room is open. */
 function syncDock(): void {
-  document.querySelectorAll<HTMLElement>('.dk[data-room]').forEach(b => b.classList.toggle('on', !$(b.dataset.room!).hidden));
+  document.querySelectorAll<HTMLElement>('.dk[data-room]').forEach(b => { const r = $(b.dataset.room!); b.classList.toggle('on', !r.hidden && !r.classList.contains('leaving')); });
   if ($('#queue').hidden && waiting === 0) $('#queueChip').hidden = true;
 }
 
@@ -187,7 +213,9 @@ function setBadge(n: number): void {
   waiting = n;
   $('#queueN').textContent = String(n);
   // stays while the queue is open, so the last approval does not pull it from under the pointer
+  const grew = n > 0 && $('#queueChip').hidden;
   $('#queueChip').hidden = !isAdmin() || (n === 0 && $('#queue').hidden);
+  if (!grew) void hop($('#queueN'), 6);
 }
 
 function buildDock(): void {
@@ -197,8 +225,12 @@ function buildDock(): void {
     b.className = 'dk' + (it.main ? ' main' : '');
     b.setAttribute('aria-label', `${it.label} (${it.key})`);
     b.innerHTML = `<span class="lb">${esc(it.label)}</span>`;
-    b.prepend(asEl(slotCanvas(it.icon(), it.key, it.main)));
-    b.onclick = it.act;
+    const live = liveIcon(it.key, it.icon());
+    live.el.className = 'px ic';
+    b.prepend(asEl(slotCanvas(it.key, it.main), 'tile'), live.el);
+    live.bind(b);
+    b.onclick = () => { live.once(); it.act(); };
+    b.dataset.key = it.key;
     if (it.room) b.dataset.room = it.room;
     dock.append(b);
   }
@@ -211,7 +243,7 @@ function buildDock(): void {
   addEventListener('keydown', e => {
     if (menuOpen() || e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement || e.target instanceof HTMLSelectElement || e.metaKey || e.ctrlKey || e.altKey) return;
     const it = ITEMS.find(i => i.key.toLowerCase() === e.key.toLowerCase());
-    if (it) it.act();
+    if (it) { const b = document.querySelector<HTMLElement>(`.dk[data-key="${it.key}"]`)!; press(b); b.click(); }
     if (e.key.toLowerCase() === 'q' && isAdmin() && waiting > 0) openQ();
     if (e.key === 'Escape') { only(null); closeRooms(''); }
   });
@@ -237,10 +269,10 @@ export function buildHud(): void {
   const d = new Date();
   $('#dateTxt').textContent = `${d.toLocaleString('en-US', { weekday: 'short' })} ${d.getMonth() + 1}.${String(d.getDate()).padStart(2, '0')}`;
   drawAvatar();
-  initMenu(toast, () => { showName(); drawAvatar(); });
+  initMenu(toast, () => { showName(); drawAvatar(); cheer(); });
   initProfile({
     avatar: avatarCanvas, cooked, sprites: DSPR, toast,
-    pickIcon: id => { const was = icon; icon = id; drawAvatar(); return () => { icon = was; drawAvatar(); }; },
+    pickIcon: id => { const was = icon; icon = id; drawAvatar(); cheer(); return () => { icon = was; drawAvatar(); }; },
   });
   $('#avatar').onclick = () => (player().signedIn ? room('#profile', openProfile) : showMenu());
   buildQuests();
@@ -249,8 +281,16 @@ export function buildHud(): void {
   // Canvas text needs the pixel font loaded; redraw anything drawn before it arrived.
   Promise.all(['12px Galmuri11', 'bold 12px Galmuri11', '10px Galmuri9', '8px Galmuri7'].map(f => document.fonts.load(f)))
     .then(() => { drawAvatar(); clearLabels(); }, () => {})
+    .then(() => revealed)
     .then(() => {
+      $('#app').classList.remove('wait');
       startScreens();
+      // the HUD slides in from its edges and the XP bar fills
+      void play($('#me'), [{ transform: 'translateX(-40px)', opacity: 0 }, { transform: 'none', opacity: 1 }], 260);
+      for (const id of ['#gold', '#today']) void play($(id), [{ transform: 'translateY(-40px)', opacity: 0 }, { transform: 'none', opacity: 1 }], 260, { delay: 60 });
+      void play($('#quests'), [{ transform: 'translateX(-40px)', opacity: 0 }, { transform: 'none', opacity: 1 }], 260, { delay: 80 });
+      void play($('#dock'), [{ translate: '0 100px' }, { translate: '0 -6px', offset: 0.7 }, { translate: '0 0' }], 320, { delay: 80 });
+      fillBar($('#xpFill'), 300);
       if (player().loadFailed) toast('Could not load your save. Reload to try again.');
       afterSave();
     });
