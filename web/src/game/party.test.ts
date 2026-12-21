@@ -41,8 +41,8 @@ describe('partyOf', () => {
     const p = partyOf('a', save(0, { dishes: { a: dish(1) }, cuisines: { korean: cz(7, 1) }, ingredients: { garlic: ing(12), rice: ing(30) } }),
       save(40, { dishes: { a: dish(2) }, cuisines: { korean: cz(8, 1) }, ingredients: { garlic: ing(13), rice: ing(30) } }), 'korean');
     expect(p.gains).toEqual([
-      { kind: 'cuisine', id: 'korean', stars: 1, was: 1, fresh: false, staplesLeft: 0, runs: [{ from: 7 / 15 * 100, to: 8 / 15 * 100, at: 8, goal: 15 }] },
-      { kind: 'ingredient', id: 'garlic', level: 1, was: 1, runs: [{ from: 2 / 15 * 100, to: 20, at: 3, goal: 15 }] },
+      { kind: 'cuisine', id: 'korean', stars: 1, was: 1, fresh: false, staplesLeft: 0, add: 1, runs: [{ from: 7 / 15 * 100, to: 8 / 15 * 100, at: 8, goal: 15 }] },
+      { kind: 'ingredient', id: 'garlic', level: 1, was: 1, add: 1, runs: [{ from: 2 / 15 * 100, to: 20, at: 3, goal: 15 }] },
     ]);
   });
   it('fills the bar and starts the next one when a star or level is reached', () => {
@@ -75,5 +75,15 @@ describe('partyOf', () => {
   it('a cook past the daily cap earns nothing and says so', () => {
     const p = partyOf('a', save(50, { dishes: { a: dish(1) } }), save(50, { dishes: { a: dish(2, 1) } }), 'korean');
     expect(p).toMatchObject({ xp: 0, runs: [], paid: false, gains: [], firstCook: false });
+  });
+  it('lists every award the cook added, in showing order, adding up to the XP', () => {
+    const p = partyOf('a', save(100, { awards: ['cook:b:1', 'cuisine:korean'] }),
+      save(225, { awards: ['cook:a:1', 'cook:b:1', 'cuisine:korean', 'cuisine:thai', 'inglevel:garlic:2', 'star:thai:1'],
+        dishes: { a: dish(1) }, cuisines: { thai: cz(5, 1) }, ingredients: { garlic: ing(25) } }), 'thai');
+    expect(p.awards.map(a => [a.key, a.xp])).toEqual([['cook:a:1', 30], ['cuisine:thai', 50], ['star:thai:1', 25], ['inglevel:garlic:2', 20]]);
+  });
+  it('falls back to one amount when the keys do not explain the XP', () => {
+    expect(partyOf('a', save(100), save(140, { awards: ['cook:a:1'] })).awards).toEqual([{ key: 'other', kind: 'other', id: '', n: 1, xp: 40 }]);
+    expect(partyOf('a', save(100), save(100)).awards).toEqual([]);
   });
 });

@@ -1,10 +1,11 @@
-// The reward scene after a cook is saved: the dome lifts off the dish, XP pours into the bar, a
-// level up takes the screen, then stars and ingredient levels land one by one. A click anywhere
+// The reward scene after a cook is saved: the dome lifts off the dish, then every award (the cook,
+// a staple, a new cuisine, stars, ingredient levels) is stamped on a list and pours its XP into the
+// bar as the region and ingredients fill up; a level up takes the screen at the end. A click anywhere
 // (or Enter) jumps to the end; the button then goes back to the map. Every number comes from the
 // two snapshots the server returned (game/party.ts); this module only shows them.
 import { D, ING as ING_, esc } from './core';
 import { ISPR as ISPR_ } from './sprites';
-import type { BarRun, Gain, MeterRun, Party } from './game/party';
+import type { Award, BarRun, Gain, MeterRun, Party } from './game/party';
 import type { Size } from './game/types';
 import type { SavedProgress } from './player';
 import { asEl, canvas, imgHtml, levelDisc, up } from './pix';
@@ -71,11 +72,25 @@ function countText(g: Gain, r: MeterRun = g.runs.at(-1)!, at = r.at): string {
   if (r === g.runs.at(-1) && g.kind === 'cuisine' && g.staplesLeft && at >= r.goal) return `${g.staplesLeft} more staple${g.staplesLeft === 1 ? '' : 's'}`;
   return `${at} / ${r.goal}`;
 }
+const ingName = (id: string, dex: Dex) => ING[id]?.name ?? dex.ingredients[id]?.[0] ?? id.replace(/_/g, ' ');
+const NTH = ['First', 'Second', 'Third'];
+/** What an award was for, in a few words. */
+function awardText(a: Award, dex: Dex): string {
+  switch (a.kind) {
+    case 'cook': return a.n <= 3 ? `${NTH[a.n - 1]} cook` : 'Cooked again';
+    case 'staple': return 'New staple';
+    case 'cuisine': return `${czName(a.id)} charted`;
+    case 'star': return `${czName(a.id)} ${starsText(a.n)}`;
+    case 'inglevel': return `${ingName(a.id, dex)} Lv\u00a0${a.n}`;
+    default: return 'Cooked it';
+  }
+}
+const awardHtml = (a: Award, dex: Dex) => `<div class="aw" data-k="${a.kind}"><i></i><span>${esc(awardText(a, dex))}</span><b>+${num(a.xp)}</b></div>`;
 function gainHtml(g: Gain, dex: Dex): string {
-  const name = g.kind === 'ingredient' ? ING[g.id]?.name ?? dex.ingredients[g.id]?.[0] ?? g.id.replace(/_/g, ' ') : czName(g.id);
+  const name = g.kind === 'ingredient' ? ingName(g.id, dex) : czName(g.id);
   // ingredients without a sprite yet show the pantry's silhouette
   const pic = g.kind === 'ingredient' ? imgHtml(up(ISPR[g.id] ?? silhouette(dex.ingredients[g.id]?.[2]?.replace(' ', '_') ?? 'other', g.id)), 'spr up') : '';
-  return `<div class="pz" data-k="${g.kind}"><span class="pi">${pic}</span><span class="pb"><b>${esc(name)}</b>${barHtml(g.runs.at(-1)!)}`
+  return `<div class="pz" data-k="${g.kind}"><span class="pi">${pic}</span><span class="pb"><span class="pt"><b>${esc(name)}</b>${g.add ? `<em>+${g.add}</em>` : ''}</span>${barHtml(g.runs.at(-1)!)}`
     + `<span class="pt"><span class="pv">${valueText(g, g.kind === 'ingredient' ? g.level : g.stars)}</span><small>${countText(g)}</small></span></span></div>`;
 }
 
@@ -92,8 +107,9 @@ export async function celebrate(r: Reward, p: Party, sprite: HTMLCanvasElement):
     + (!r.pending && p.cooks ? `<p class="ptl" aria-label="Cooked ${p.cooks} of 3 toward a staple">${[1, 2, 3].map(n => `<i class="${n <= p.cooks ? 'on' : ''}"></i>`).join('')}</p>` : '')
     + (first ? `<div class="pxp"><span class="pl"></span>${barHtml(last!)}<span class="pn">+${num(p.xp)} XP</span></div>` : '')
     + (!first ? `<p class="pno">${r.pending ? 'It counts once the dish is approved.' : p.paid ? 'Logged in your history.' : 'Five of five rewarded cooks today. This one is saved without a reward.'}</p>` : '')
+    + `<div class="pbd${p.awards.length && shown.length ? ' two' : ''}">` + (p.awards.length ? `<div class="aws">${p.awards.map(a => awardHtml(a, dex)).join('')}</div>` : '')
     + (shown.length ? `<div class="pzs">${shown.map(g => gainHtml(g, dex)).join('')}${more > 0 ? `<span class="pmore">+${more}</span>` : ''}</div>` : '')
-    + `<button class="mb main" data-a="go">To the map</button></div><div class="plu" hidden></div>`;
+    + `<button class="mb main" data-a="go">To the map</button></div></div><div class="plu" hidden></div>`;
   const q = <T extends HTMLElement = HTMLElement>(s: string) => box.querySelector<T>(s)!;
   const serve = q('.serve'), dish = q('.sp'), cover = q('.dm'), go = q<HTMLButtonElement>('[data-a="go"]');
   serve.prepend(light.el);
@@ -108,13 +124,14 @@ export async function celebrate(r: Reward, p: Party, sprite: HTMLCanvasElement):
   });
 
   /* ---------- the timeline: skipping finishes whatever is playing and every wait after it ---------- */
-  let skipped = RM, over = false, wake: () => void = () => {};
-  const skip = () => { skipped = true; wake(); box.getAnimations({ subtree: true }).forEach(a => { if (a.effect?.getComputedTiming().endTime !== Infinity) a.finish(); }); };
-  const wait = (ms: number) => skipped ? Promise.resolve() : new Promise<void>(res => { const t = setTimeout(res, ms); wake = () => { clearTimeout(t); res(); }; });
+  let skipped = RM, over = false;
+  const wakes = new Set<() => void>();
+  const skip = () => { skipped = true; [...wakes].forEach(f => f()); box.getAnimations({ subtree: true }).forEach(a => { if (a.effect?.getComputedTiming().endTime !== Infinity) a.finish(); }); };
+  const wait = (ms: number) => skipped ? Promise.resolve() : new Promise<void>(res => { const f = () => { clearTimeout(t); wakes.delete(f); res(); }, t = setTimeout(f, ms); wakes.add(f); });
   const act = (el: Element, k: Keyframe[], ms: number, o?: KeyframeAnimationOptions) => skipped ? Promise.resolve() : play(el, k, ms, o);
   const at = (el: Element) => mid(el);
   // pieces that arrive later are held invisible until their turn
-  const later = [...box.querySelectorAll<HTMLElement>('.ptg, h2, .ptl, .pxp, .pno, .pz, .pmore, [data-a="go"]')];
+  const later = [...box.querySelectorAll<HTMLElement>('.ptg, h2, .ptl, .pxp, .pno, .aw, .pz, .pmore, [data-a="go"]')];
   if (!skipped) { later.forEach(e => e.classList.add('wait')); dish.classList.add('wait'); light.el.classList.add('wait'); cover.classList.add('wait'); } else cover.hidden = true;
   const showEl = (e: Element | null) => e?.classList.remove('wait');
 
@@ -185,60 +202,101 @@ export async function celebrate(r: Reward, p: Party, sprite: HTMLCanvasElement):
   }
   await wait(140);
 
-  // XP: orbs leave the dish for the bar, which fills level by level
+  // XP: every award is stamped on the list and pours its own orbs into the bar. Payments queue up,
+  // so the bar and the total keep climbing while the next awards land.
+  const rowEls = [...box.querySelectorAll<HTMLElement>('.aw')], unpaid = new Map(p.awards.map((a, i) => [a.key, i]));
+  let xpShown = 0, xpDue = 0, run = 0, runStart = 0, hits = 0, pouring: Promise<void> = Promise.resolve();
+  const arriving: Promise<void>[] = [];
+  const bar = box.querySelector('.pxp .bar'), n = box.querySelector('.pxp .pn'), disc = box.querySelector('.pxp .pl');
+  const setLevel = (lv: number) => disc!.replaceChildren(asEl(levelDisc(lv), '', 2));
+  const showXp = (v: number) => {
+    // a full bar rolls over into the next level
+    while (run < p.runs.length - 1 && v > runStart + p.runs[run].xpTo - p.runs[run].xpFrom) {
+      runStart += p.runs[run].xpTo - p.runs[run].xpFrom;
+      setLevel(p.runs[++run].level);
+      if (skipped) continue;
+      const s = at(disc!);
+      burst(s.x, s.y, { n: 14, speed: 280, life: 0.55, from: 14 });
+      void hop(disc!, 14);
+      bar!.classList.add('flash');
+      setTimeout(() => bar!.classList.remove('flash'), 120);
+    }
+    const b = p.runs[run], span = b.xpTo - b.xpFrom;
+    setBar(bar!, b.from, span ? b.from + ((b.to - b.from) * Math.min(span, v - runStart)) / span : b.to);
+    n!.textContent = `+${num(Math.round(v))} XP`;
+    xpShown = v;
+  };
+  const pour = (xp: number) => {
+    xpDue += xp;
+    const to = xpDue;
+    pouring = pouring.then(() => { const from = xpShown; return tween(skipped ? 0 : 240, u => showXp(from + (to - from) * (1 - (1 - u) ** 2)), () => skipped); });
+    if (!skipped) void act(n!, [{ transform: 'scale(1.4)' }, { transform: 'scale(1)' }], 180);
+  };
+  const pay = (key: string) => {
+    const i = unpaid.get(key);
+    if (i === undefined || skipped) return;
+    unpaid.delete(key);
+    const el = rowEls[i], a = p.awards[i], size = Math.min(1, a.xp / 60);
+    showEl(el);
+    el.scrollIntoView({ block: 'nearest' });
+    void act(el, [{ transform: 'scale(1.5)', opacity: 0 }, { transform: 'scale(.96)', opacity: 1, offset: 0.7 }, { transform: 'none' }], 170, { easing: 'ease-in' });
+    const amount = el.querySelector('b')!;
+    hits++;
+    arriving.push(wait(110).then(async () => {
+      if (skipped) return;
+      const s = at(amount);
+      // each hit in the chain is a little louder than the last
+      burst(s.x, s.y, { n: 8 + Math.min(8, hits), speed: 200 + 140 * size, life: 0.45, from: 14 });
+      if (a.kind !== 'cook' && a.kind !== 'inglevel') burst(s.x, s.y, { n: 6, frames: STAR, speed: 260, life: 0.7, from: 16 });
+      void act(dish, [{ transform: 'scale(1.06,.94)' }, { transform: 'translateY(-6px) scale(.98,1.03)' }, { transform: 'none' }], 200);
+      orbs(s, () => { const b = bar!.getBoundingClientRect(), r = p.runs[run]; return { x: b.left + (b.width * r.from) / 100, y: b.top + b.height / 2 }; }, 4 + Math.round(a.xp / 5), () => {});
+      await wait(620);
+      if (!skipped) { const t = bar!.getBoundingClientRect(); burst(t.left + parseFloat((bar!.children[0] as HTMLElement).style.width) / 100 * t.width, t.top + t.height / 2, { n: 6, speed: 160, life: 0.3 }); }
+      pour(a.xp);
+    }));
+  };
+  const beat = () => wait(Math.max(130, 330 - hits * 30));
   if (first) {
-    const xpEl = q('.pxp'), bar = q('.pxp .bar'), n = q('.pxp .pn'), disc = q('.pxp .pl');
-    const total = p.xp;
-    const setLevel = (lv: number) => disc.replaceChildren(asEl(levelDisc(lv), '', 2));
-    if (!skipped) { setBar(bar, first.from, first.from); n.textContent = '+0 XP'; setLevel(first.level); }
-    showEl(xpEl);
-    void act(xpEl, [{ transform: 'translateY(12px)', opacity: 0 }, { transform: 'none', opacity: 1 }], 160);
-    if (!skipped) {
-      const s = at(dish), count = Math.min(22, 6 + Math.round(total / 14));
-      const target = () => { const b = bar.getBoundingClientRect(); return { x: b.left + (b.width * first.from) / 100, y: b.top + b.height / 2 }; };
-      orbs(s, target, count, () => { if (!over && !skipped) { const t = target(); burst(t.x, t.y, { n: 2, speed: 110, life: 0.25 }); } });
-      await wait(700);
-    }
-    let counted = 0;
-    for (let i = 0; i < p.runs.length; i++) {
-      const run = p.runs[i], got = run.xpTo - run.xpFrom;
-      // later levels fill faster, so a big haul does not drag
-      await tween(skipped ? 0 : Math.max(220, 620 - i * 130), u => {
-        const e = 1 - (1 - u) ** 2;
-        setBar(bar, run.from, run.from + (run.to - run.from) * e);
-        n.textContent = `+${num(Math.round(counted + got * e))} XP`;
-      }, () => skipped);
-      counted += got;
-      if (i < p.runs.length - 1) {
-        setLevel(p.runs[i + 1].level);
-        if (!skipped) {
-          bar.classList.add('flash');
-          const s = at(disc);
-          burst(s.x, s.y, { n: 10, speed: 240, life: 0.5, from: 14 });
-          void hop(disc, 14);
-          await wait(140);
-          bar.classList.remove('flash');
-        }
-      }
-    }
-    n.textContent = `+${num(total)} XP`;
-    setBar(bar, last!.from, last!.to);
-    if (p.levelUp && !skipped) await levelBand(q('.plu'), p.levelUp, wait, act, () => skipped);
+    if (!skipped) { setBar(bar!, first.from, first.from); n!.textContent = '+0 XP'; setLevel(first.level); }
+    showEl(q('.pxp'));
+    await act(q('.pxp'), [{ transform: 'translateY(12px)', opacity: 0 }, { transform: 'none', opacity: 1 }], 160);
+    for (const a of p.awards) if (a.kind === 'cook' || a.kind === 'staple' || a.kind === 'other') { pay(a.key); await beat(); }
   } else showEl(box.querySelector('.pno'));
 
-  // the region, then the ingredients: each lands with its old bar, the new part fills in
+  // the region, then the ingredients: each lands with its old bar, the new part fills in, and every
+  // star or level it reaches pays its award
   const fills: Promise<void>[] = [];
   for (const [i, el] of [...box.querySelectorAll<HTMLElement>('.pz')].entries()) {
     showEl(el);
     if (skipped) continue;
-    const g = shown[i], fill = fillGain(el, g, act, () => skipped);
+    el.scrollIntoView({ block: 'nearest' });
+    const g = shown[i];
     void act(el, [{ transform: 'translateY(18px)', opacity: 0 }, { transform: 'none', opacity: 1 }], 160);
     void pop(el.querySelector('.pi')!, 60);
+    if (g.kind === 'cuisine' && g.fresh) pay(`cuisine:${g.id}`);
+    const fill = fillGain(el, g, act, () => skipped, k => pay(`${g.kind === 'cuisine' ? 'star' : 'inglevel'}:${g.id}:${k}`));
     fills.push(fill);
     // regions take their turn; ingredients follow each other closely
-    if (g.kind === 'cuisine') { await fill; await wait(120); } else await wait(110);
+    if (g.kind === 'cuisine') { await fill; await wait(120); } else await wait(170);
   }
   await Promise.all(fills);
+  for (const key of [...unpaid.keys()]) { pay(key); if (!skipped) await beat(); }
+  await Promise.all(arriving);
+  await pouring;
+  if (first) {
+    setLevel(last!.level);
+    setBar(bar!, last!.from, last!.to);
+    n!.textContent = `+${num(p.xp)} XP`;
+    if (!skipped) {
+      // the total takes a bow, bigger for bigger hauls
+      const s = at(n!), c = at(bar!);
+      void act(n!, [{ transform: 'scale(1)' }, { transform: 'scale(1.5)', offset: 0.4 }, { transform: 'scale(1)' }], 320);
+      burst(s.x, s.y, { n: 14, speed: 300, life: 0.6, from: 20 });
+      if (p.xp >= 50) { confetti(c.x - 200, c.y, 20 + Math.min(40, p.xp / 5)); confetti(c.x + 200, c.y, 20 + Math.min(40, p.xp / 5)); }
+      await wait(420);
+    }
+    if (p.levelUp && !skipped) await levelBand(q('.plu'), p.levelUp, wait, act, () => skipped);
+  }
   showEl(box.querySelector('.pmore'));
   showEl(go);
   if (!skipped) void act(go, [{ transform: 'translateY(12px)', opacity: 0 }, { transform: 'none', opacity: 1 }], 180, { easing: SPRING });
@@ -251,12 +309,14 @@ export async function celebrate(r: Reward, p: Party, sprite: HTMLCanvasElement):
 }
 
 /** Fills one gain's bar, star by star or level by level, and stamps each one reached. */
-async function fillGain(el: HTMLElement, g: Gain, act: Act, skipped: () => boolean): Promise<void> {
+async function fillGain(el: HTMLElement, g: Gain, act: Act, skipped: () => boolean, reached: (n: number) => void): Promise<void> {
   const bar = el.querySelector('.bar')!, val = el.querySelector('.pv')!, pic = el.querySelector('.pi')!, num = el.querySelector('small')!;
   const first: MeterRun = g.runs[0];
   const count = (r: MeterRun, pct: number) => { num.textContent = pct >= r.to ? countText(g, r) : countText(g, r, Math.round(((r.goal ?? 0) * pct) / 100)); };
   setBar(bar, first.from, first.from);
   count(first, first.from);
+  const add = el.querySelector('em');
+  if (add) void act(add, [{ transform: 'translateY(10px) scale(1.6)', opacity: 0 }, { transform: 'none', opacity: 1 }], 200, { delay: 160 }).then(() => { if (!skipped()) { const s = mid(add); burst(s.x, s.y, { n: 6, speed: 150, life: 0.35, from: 8 }); } });
   val.textContent = valueText(g, g.was);
   await tween(200, () => {}, skipped);
   for (const [i, run] of g.runs.entries()) {
@@ -266,6 +326,7 @@ async function fillGain(el: HTMLElement, g: Gain, act: Act, skipped: () => boole
     if (i === g.runs.length - 1) break;
     val.textContent = valueText(g, g.was + i + 1);
     if (skipped()) continue;
+    reached(g.was + i + 1);
     const region = g.kind === 'cuisine', s = mid(region ? pic : val);
     burst(s.x, s.y, region ? { n: 8, frames: STAR, speed: 230, life: 0.6, from: 24 } : { n: 8, speed: 160, life: 0.4, from: 10 });
     void hop(pic, 10);

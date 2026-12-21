@@ -1,11 +1,15 @@
 // What a cook changed, as a list of things to celebrate. It only compares two saved snapshots the
 // server wrote; it never works out points itself. Pure, so the order and the numbers are tested.
 import { INGREDIENT_LEVEL_STEP, STAR_POINTS, levelFor } from './tables.js';
-import { nextStar, type CuisineState, type GameState, type IngredientState } from './rules.js';
+import { awardXp, nextStar, type CuisineState, type GameState, type IngredientState } from './rules.js';
 import type { Size } from './types.js';
 
 /** A saved progress snapshot, as the server returns it. */
-export type Snapshot = Pick<GameState, 'xp' | 'cuisines' | 'ingredients' | 'dishes'>;
+export type Snapshot = Pick<GameState, 'xp' | 'cuisines' | 'ingredients' | 'dishes'> & { awards?: string[] };
+
+/** One reason this cook paid XP, from the award keys the server added to the save. `n` is the cook,
+ *  star or level number. `other` stands for the whole amount when the keys do not explain it. */
+export interface Award { key: string; kind: 'cook' | 'staple' | 'cuisine' | 'star' | 'inglevel' | 'other'; id: string; n: number; xp: number }
 
 /** One stretch of the XP bar, inside a single level (percent of the bar). */
 export interface BarRun { level: number; from: number; to: number; xpFrom: number; xpTo: number; next: number | null }
@@ -14,12 +18,14 @@ export interface BarRun { level: number; from: number; to: number; xpFrom: numbe
 export interface MeterRun { from: number; to: number; at: number; goal: number | null }
 /** Progress a cook made on a region or an ingredient, whether or not it reached a star or level. */
 export type Gain =
-  | { kind: 'cuisine'; id: string; stars: number; was: number; fresh: boolean; staplesLeft: number; runs: MeterRun[] }
-  | { kind: 'ingredient'; id: string; level: number; was: number; runs: MeterRun[] };
+  | { kind: 'cuisine'; id: string; stars: number; was: number; fresh: boolean; staplesLeft: number; add: number; runs: MeterRun[] }
+  | { kind: 'ingredient'; id: string; level: number; was: number; add: number; runs: MeterRun[] };
 export interface Party {
   xp: number;
   runs: BarRun[];
   levelUp: { level: number; rank: string; newRank: boolean } | null;
+  /** Where the XP came from, in the order to show it; the amounts add up to `xp`. */
+  awards: Award[];
   /** Rewarded cooks of this dish after this one, up to 3, and whether this one made it a staple. */
   cooks: number;
   firstCook: boolean;
@@ -53,6 +59,19 @@ function levelRuns(was: IngredientState | undefined, now: IngredientState): Mete
   return runs;
 }
 
+const KINDS: Award['kind'][] = ['cook', 'staple', 'cuisine', 'star', 'inglevel', 'other'];
+/** The award keys the server added, with what each paid; `order` lists ids as the gains show them. */
+function awardsOf(before: Snapshot | null, after: Snapshot, xp: number, order: string[]): Award[] {
+  if (xp <= 0) return [];
+  const had = new Set(before?.awards ?? []);
+  const list = (after.awards ?? []).filter(k => !had.has(k)).map((key): Award => {
+    const [kind, id, n] = key.split(':');
+    return { key, kind: kind as Award['kind'], id, n: Number(n ?? 1), xp: awardXp(key) };
+  }).filter(a => a.xp > 0);
+  if (list.reduce((t, a) => t + a.xp, 0) !== xp) return [{ key: 'other', kind: 'other', id: '', n: 1, xp }];
+  return list.sort((a, b) => KINDS.indexOf(a.kind) - KINDS.indexOf(b.kind) || order.indexOf(a.id) - order.indexOf(b.id) || a.n - b.n);
+}
+
 /** `home` is the dish's own cuisine: a rewarded cook always shows it, even when its points stood still. */
 export function partyOf(dish: string, before: Snapshot | null, after: Snapshot, sizes: Record<string, Size>, home?: string): Party {
   const x0 = before?.xp ?? 0, xp = Math.max(0, after.xp - x0), a = levelFor(x0), z = levelFor(after.xp);
@@ -74,18 +93,19 @@ export function partyOf(dish: string, before: Snapshot | null, after: Snapshot, 
     const was = before?.cuisines[id], size = sizes[id], fresh = c.dishes > 0 && !(was && was.dishes > 0);
     if (fresh) newCuisine = id;
     if (!size || !(c.points > (was?.points ?? 0) || c.stars > (was?.stars ?? 0) || (paid && id === home))) continue;
-    regions.push({ kind: 'cuisine', id, stars: c.stars, was: was?.stars ?? 0, fresh, staplesLeft: nextStar(size, c)?.staples ?? 0, runs: starRuns(size, was, c) });
+    regions.push({ kind: 'cuisine', id, stars: c.stars, was: was?.stars ?? 0, fresh, staplesLeft: nextStar(size, c)?.staples ?? 0, add: c.points - (was?.points ?? 0), runs: starRuns(size, was, c) });
   }
   regions.sort((p, q) => Number(q.id === home) - Number(p.id === home));
   for (const [id, g] of Object.entries(after.ingredients)) {
     const was = before?.ingredients[id];
-    if (g.score > (was?.score ?? 0)) ings.push({ kind: 'ingredient', id, level: g.level, was: was?.level ?? 0, runs: levelRuns(was, g) });
+    if (g.score > (was?.score ?? 0)) ings.push({ kind: 'ingredient', id, level: g.level, was: was?.level ?? 0, add: g.score - (was?.score ?? 0), runs: levelRuns(was, g) });
   }
   const up = (g: { level: number; was: number }) => Number(g.level > g.was);
   ings.sort((p, q) => up(q) - up(p) || q.level - p.level);
+  const gains: Gain[] = [...regions, ...ings];
   return {
-    xp, runs, levelUp: z.level > a.level ? { level: z.level, rank: z.rank, newRank: z.rank !== a.rank } : null,
+    xp, runs, awards: awardsOf(before, after, xp, gains.map(g => g.id)), levelUp: z.level > a.level ? { level: z.level, rank: z.rank, newRank: z.rank !== a.rank } : null,
     cooks: Math.min(3, d1?.rewarded ?? 0), firstCook: (d0?.cooks ?? 0) === 0, staple: Boolean(d1?.staple && !d0?.staple),
-    newCuisine, gains: [...regions, ...ings], paid,
+    newCuisine, gains, paid,
   };
 }

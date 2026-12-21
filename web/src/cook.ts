@@ -307,7 +307,7 @@ async function save(t: Target): Promise<void> {
   try {
     if (t.draft && t.checkId && t.pick) {
       const r = await submitDish({ checkId: t.checkId, pick: { draftId: t.pick.draftId, option: t.pick.option }, ...time, note, clientId: t.clientId });
-      void done(t, r.dish.id, r.dish.name, true, r.before, r.progress);
+      void done(t, r.dish.id, r.dish.name, true, was(r.before), r.progress);
       return;
     }
     const body: CookBody = { dish: t.dish.id, ...time, note, clientId: t.clientId };
@@ -315,7 +315,7 @@ async function save(t: Target): Promise<void> {
     if (t.plate) body.plate = true;
     if (t.checkId) body.checkId = t.checkId;
     const r = await logCook(body);
-    void done(t, t.dish.id, t.dish.name, t.dish.status === 'pending', r.before, r.progress);
+    void done(t, t.dish.id, t.dish.name, t.dish.status === 'pending', was(r.before), r.progress);
   } catch (e) {
     const b = (e instanceof ApiError ? e.body : {}) as { error?: string; sprite?: SpriteData };
     if (e instanceof ApiError && b.error === 'picked_first' && b.sprite) { go({ k: 'taken', t: { ...t, pick: undefined }, winner: b.sprite }); return; }
@@ -325,6 +325,9 @@ async function save(t: Target): Promise<void> {
     go({ k: 'details', t, err: f.message });
   }
 }
+
+/** A retried save comes back without the old progress; what this page loaded with is the same thing. */
+const was = (b: SavedProgress | null | undefined): SavedProgress | null => b === undefined ? player().state : b;
 
 /** Saved: play the reward, then close the iris and reload with the new save; the map picks the
  *  scene up from there (arrive.ts). If the page goes away in the middle, the next load shows the

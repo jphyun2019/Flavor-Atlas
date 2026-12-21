@@ -18,7 +18,7 @@ const HAND = new Set(['bulgogi', 'pajeon', 'sundubu_jjigae', 'jjajangmyeon', 'mi
 mkdirSync('build', { recursive: true });
 
 const st = dataFileState();
-export const progress = { xp: st.xp, cuisines: st.cuisines, ingredients: st.ingredients, dishes: st.dishes };
+export const progress = { xp: st.xp, cuisines: st.cuisines, ingredients: st.ingredients, dishes: st.dishes, awards: st.awards };
 type Row = Record<string, unknown>;
 export const rowOf = (d: (typeof CD.dishes)[number]): Row => ({
   id: d.id, name: d.name, native: d.native, english: d.english ?? null, roman: (d as Row).roman ?? null, cuisines: [d.cuisine],
@@ -60,7 +60,7 @@ function saveWith(extra: string[], lift: number): typeof progress {
   const { dishes, cooks: log, data } = inputsFromData(CD);
   dishes.push({ id: NEW_DISH.id as string, cuisines: ['mexican'], flavors: NEW_DISH.ingredients as string[] });
   const s = derive(dishes, [...log, ...extra.map(dishId => ({ dishId, at: null, loggedAt: null, imported: true }))], data);
-  return { xp: s.xp + lift, cuisines: s.cuisines, ingredients: s.ingredients, dishes: s.dishes };
+  return { xp: s.xp + lift, cuisines: s.cuisines, ingredients: s.ingredients, dishes: s.dishes, awards: s.awards };
 }
 /** XP at which a level starts. */
 const xpAt = (level: number) => LEVEL_COST.slice(0, level - 1).reduce((a, b) => a + b, 0);
