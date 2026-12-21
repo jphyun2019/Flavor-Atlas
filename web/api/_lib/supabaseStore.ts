@@ -6,6 +6,7 @@ import {
   type SpriteDraft, type Store,
 } from './store.js';
 import type { SpriteData } from '../../src/sprite/types.js';
+import { storedSprite } from '../../src/sprite/stored.js';
 import { normName } from './validate.js';
 
 type Row = Record<string, unknown>;
@@ -21,10 +22,10 @@ export function checkWrite(r: { data?: unknown; error: { message: string } | nul
   if (r.error) throw new Error(r.error.message);
 }
 
-const dish = (r: Row): CatalogDish => ({
+export const dish = (r: Row): CatalogDish => ({
   id: r.id as string, name: r.name as string, cuisines: r.cuisines as string[], ingredients: r.ingredients as string[],
   status: r.status as CatalogDish['status'], source: r.source as CatalogDish['source'], addedBy: (r.added_by as string) ?? null,
-  sprite: (r.sprite as SpriteData) ?? null, aliases: (r.aliases as string[]) ?? [], category: (r.category as string) ?? null,
+  sprite: storedSprite(r.id as string, r.sprite), aliases: (r.aliases as string[]) ?? [], category: (r.category as string) ?? null,
   native: (r.native as string) ?? null, roman: (r.roman as string) ?? null, english: (r.english as string) ?? null,
 });
 const draft = (r: Row): SpriteDraft => ({
