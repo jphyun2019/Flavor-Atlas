@@ -51,6 +51,9 @@ img.spr.up{width:96px;height:96px}
 #quests{position:absolute;left:max(28px,env(safe-area-inset-left,0px));top:calc(132px + env(safe-area-inset-top,0px));display:flex;flex-direction:column;align-items:flex-start;gap:8px}
 #questChip{display:flex;align-items:center;gap:8px;padding:0 6px}
 #questChip b{font-weight:400;color:var(--dsoft)}
+#queueChip{display:flex;align-items:center;gap:8px;padding:0 6px}
+#queueChip[hidden]{display:none}
+#queueChip .bdg{min-width:22px;height:22px;padding:0 4px;display:grid;place-items:center;font:var(--t-body);line-height:16px;color:var(--cream);background:#b8323c;box-shadow:0 0 0 2px #2a1a12}
 #questList{width:300px;padding:4px 6px 8px}
 #questList h3{margin:0 0 4px;font:var(--t-name)}
 #questList h3 small{color:var(--dsoft);font:var(--t-body);margin-left:8px}

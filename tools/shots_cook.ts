@@ -125,7 +125,7 @@ const shot = async (p: any, n: string) => { await p.waitForTimeout(400); await p
 
   p = await page(b, 1280, 800, { pending: 3 });
   await shot(p, 'admin_badge');
-  await p.keyboard.press('q'); await p.waitForSelector('.qd'); await shot(p, 'queue');
+  await p.click('#queueChip'); await p.waitForSelector('.qd'); await shot(p, 'queue');
   await p.close();
 
   p = await page(b, 1280, 800, { pending: 0, spike: true });

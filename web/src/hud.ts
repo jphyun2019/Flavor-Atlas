@@ -162,6 +162,7 @@ function play(el: HTMLElement, cls: string): Promise<void> {
 /** Press the toolbar button of whichever room is open. */
 function syncDock(): void {
   document.querySelectorAll<HTMLElement>('.dk[data-room]').forEach(b => b.classList.toggle('on', !$(b.dataset.room!).hidden));
+  if ($('#queue').hidden && waiting === 0) $('#queueChip').hidden = true;
 }
 
 const ITEMS: DockItem[] = [
@@ -173,22 +174,24 @@ const ITEMS: DockItem[] = [
   { key: '5', label: 'Share', icon: iLetter, act: () => toast('Share cards arrive in Phase 8.') },
   { key: '6', label: 'Market', icon: iBasket, act: () => toast('The market opens with gold in Phase 6.') },
 ];
-/** Jonny's queue, for admins only, with the number of dishes waiting. */
-const QUEUE: DockItem = { key: 'Q', label: 'Dish queue', icon: iClip, act: () => room('#queue', () => openQueue()), room: '#queue' };
+/** Jonny's queue: a chip under the quests, shown to admins only while dishes are waiting (not on the dock). */
+const openQ = () => room('#queue', () => openQueue());
 
 /** "Cooked it again" from a dish card. */
 export function cookAgain(dishId: string): void {
   if (!$('#cook').hidden) $('#cook').hidden = true;
   room('#cook', () => openCook(dishId));
 }
+let waiting = 0;
 function setBadge(n: number): void {
-  const b = document.querySelector<HTMLElement>('.dk[data-room="#queue"] .bdg');
-  if (b) { b.textContent = String(n); b.hidden = n === 0; }
+  waiting = n;
+  $('#queueN').textContent = String(n);
+  // stays while the queue is open, so the last approval does not pull it from under the pointer
+  $('#queueChip').hidden = !isAdmin() || (n === 0 && $('#queue').hidden);
 }
 
 function buildDock(): void {
   const dock = $('#dock');
-  if (isAdmin()) ITEMS.push(QUEUE);
   for (const it of ITEMS) {
     const b = document.createElement('button');
     b.className = 'dk' + (it.main ? ' main' : '');
@@ -197,9 +200,10 @@ function buildDock(): void {
     b.prepend(asEl(slotCanvas(it.icon(), it.key, it.main)));
     b.onclick = it.act;
     if (it.room) b.dataset.room = it.room;
-    if (it === QUEUE) b.insertAdjacentHTML('beforeend', '<b class="bdg" hidden></b>');
     dock.append(b);
   }
+  $('#queueIcon').replaceChildren(asEl(iClip()));
+  $('#queueChip').onclick = openQ;
   setBadge(player().pendingCount ?? 0);
   // rooms can also close from their own X or Escape, so watch them
   const mo = new MutationObserver(syncDock);
@@ -208,6 +212,7 @@ function buildDock(): void {
     if (menuOpen() || e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement || e.target instanceof HTMLSelectElement || e.metaKey || e.ctrlKey || e.altKey) return;
     const it = ITEMS.find(i => i.key.toLowerCase() === e.key.toLowerCase());
     if (it) it.act();
+    if (e.key.toLowerCase() === 'q' && isAdmin() && waiting > 0) openQ();
     if (e.key === 'Escape') { only(null); closeRooms(''); }
   });
 }
