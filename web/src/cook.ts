@@ -319,7 +319,7 @@ async function save(t: Target): Promise<void> {
   } catch (e) {
     const b = (e instanceof ApiError ? e.body : {}) as { error?: string; sprite?: SpriteData };
     if (e instanceof ApiError && b.error === 'picked_first' && b.sprite) { go({ k: 'taken', t: { ...t, pick: undefined }, winner: b.sprite }); return; }
-    if (e instanceof ApiError && b.error === 'needs_sprite') { await draw(t, { dish: t.dish.id }); return; }
+    if (e instanceof ApiError && b.error === 'needs_sprite') { go({ k: 'draw', t }); return; }   // drawing always asks first
     const f = submitFailure(e instanceof ApiError ? e.status : 0, e instanceof ApiError ? e.body : {});
     if ('verdict' in f) { go({ k: 'verdict', v: f.verdict, name: t.draft?.name ?? t.dish.name }); return; }
     go({ k: 'details', t, err: f.message });

@@ -6,6 +6,7 @@ import CD from '../../data/cuisine_data.json';
 import { inputsFromData } from './game/fromData';
 import { derive, type GameState } from './game/rules';
 import { levelFor } from './game/tables';
+import { storedSprite } from './sprite/stored';
 import type { SpriteData, Step } from './sprite/types';
 import { closeCover } from './cover';
 
@@ -94,7 +95,7 @@ export async function loadPlayer(): Promise<void> {
       roman: (r.roman as string) ?? null, cuisine: (r.cuisines as string[])[0], count: count.get(r.id as string) ?? 0,
       flavors: r.ingredients as string[], lineage: r.lineage as string[], lineageType: (r.lineage_type as string) ?? null,
       lineageNote: (r.lineage_note as string) ?? null, also: r.also as string[], note: (r.note as string) ?? null,
-      sprite: (r.sprite as SpriteData | null) ?? null, status: (r.status as MapDish['status']) ?? 'live',
+      sprite: storedSprite(r.id as string, r.sprite), status: (r.status as MapDish['status']) ?? 'live',
     }));
     const pr = me.progress;
     P = {
@@ -160,7 +161,7 @@ export interface CatalogRow {
 const rowOf = (r: Record<string, unknown>): CatalogRow => ({
   id: r.id as string, name: r.name as string, native: (r.native as string) ?? null, roman: (r.roman as string) ?? null,
   english: (r.english as string) ?? null, cuisine: (r.cuisines as string[])[0], category: (r.category as string) ?? null,
-  status: r.status as CatalogRow['status'], aliases: (r.aliases as string[]) ?? [], sprite: (r.sprite as SpriteData | null) ?? null,
+  status: r.status as CatalogRow['status'], aliases: (r.aliases as string[]) ?? [], sprite: storedSprite(r.id as string, r.sprite),
   mine: r.added_by === session?.user.id,
 });
 const ROW_COLS = 'id, name, native, roman, english, cuisines, category, status, aliases, sprite, added_by';
