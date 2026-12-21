@@ -112,7 +112,7 @@ export async function celebrate(r: Reward, p: Party, sprite: HTMLCanvasElement):
   const shown = p.gains.slice(0, MAX_GAINS), more = p.gains.length - shown.length;
   const awardSpans = spans(p.awards.length), gainSpans = spans(shown.filter(g => g.kind === 'ingredient').length);
   const first: BarRun | undefined = p.runs[0], last = p.runs.at(-1);
-  box.innerHTML = `<div class="pin"><div class="serve"><span class="sp">${imgHtml(up(sprite), 'spr')}</span><span class="dm"></span></div>`
+  box.innerHTML = `<div class="pin"><div class="serve"><span class="sp">${imgHtml(up(up(sprite)), 'spr')}</span><span class="dm"></span></div>`
     + `<p class="ptg${big ? ' gold' : ''}">${tag}</p><h2>${esc(r.name)}</h2>`
     + (!r.pending && p.cooks ? `<p class="ptl" aria-label="Cooked ${p.cooks} of 3 toward a staple">${[1, 2, 3].map(n => `<i class="${n <= p.cooks ? 'on' : ''}"></i>`).join('')}</p>` : '')
     + (first ? `<div class="pxp"><span class="pl"></span>${barHtml(last!)}<span class="pn">+${num(p.xp)} XP</span></div>` : '')
