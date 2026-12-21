@@ -33,9 +33,10 @@ const PLAYER_DISHES: Row[] = [
 const cooks = CD.dishes.flatMap(d => Array.from({ length: d.count }, () => ({ dish: d.id })));
 const me = (pending: number | null) => ({
   profile: { id: UID, chefName: 'Jonny', username: 'jonny', avatarDish: null, homeX: null, homeY: null, favoriteCuisine: 'korean', onboardedAt: NOW, createdAt: '2026-12-16T00:00:00Z' },
-  progress, notices: [], ...(pending === null ? {} : { pendingCount: pending }),
+  progress, notices: [], ai: pending === null ? { checks: 2, sprites: 4 } : { checks: null, sprites: null },
+  ...(pending === null ? {} : { pendingCount: pending }),
 });
-const OPTIONS = { draftId: 'd1', options: [EXAMPLES.yakisoba, EXAMPLES.carbonara, EXAMPLES.gaeng_phet] };
+const OPTIONS = { draftId: 'd1', options: [EXAMPLES.yakisoba, EXAMPLES.carbonara, EXAMPLES.gaeng_phet], setsLeft: 3 };
 const QUEUE = {
   groups: [
     { dishes: [
@@ -101,8 +102,10 @@ const shot = async (p: any, n: string) => { await p.waitForTimeout(400); await p
   await shot(p, 'search_empty');
   await p.fill('#cq', 'kimchi'); await shot(p, 'search_kimchi');
   await p.fill('#cq', 'japcae'); await shot(p, 'search_typo');
-  await p.click('.hit[data-id="japchae"]'); await p.waitForSelector('.opt'); await shot(p, 'picker');
+  await p.click('.hit[data-id="japchae"]'); await p.waitForSelector('[data-a="draw"]'); await shot(p, 'draw_confirm');
+  await p.click('[data-a="draw"]'); await p.waitForSelector('.opt'); await shot(p, 'picker');
   await p.click('.opt[data-o="1"]'); await shot(p, 'details');
+  await p.selectOption('#cd', 'import'); await shot(p, 'details_import');
   await p.click('[data-a="back"]'); await p.fill('#cq', 'gamja bokkeum'); await p.click('[data-a="new"]');
   await shot(p, 'new_dish');
   await p.click('[data-a="check"]'); await p.waitForSelector('[data-a="confirm"]'); await shot(p, 'verdict_new');
@@ -132,7 +135,8 @@ const shot = async (p: any, n: string) => { await p.waitForTimeout(400); await p
 
   p = await page(b, 390, 844);
   await p.click('.dk.main'); await p.waitForTimeout(600); await p.fill('#cq', 'kimchi'); await shot(p, 'phone_search');
-  await p.fill('#cq', 'japchae'); await p.click('.hit[data-id="japchae"]'); await p.waitForSelector('.opt'); await shot(p, 'phone_picker');
+  await p.fill('#cq', 'japchae'); await p.click('.hit[data-id="japchae"]'); await p.waitForSelector('[data-a="draw"]'); await shot(p, 'phone_draw');
+  await p.click('[data-a="draw"]'); await p.waitForSelector('.opt'); await shot(p, 'phone_picker');
   await p.click('.opt[data-o="0"]'); await shot(p, 'phone_details');
   await p.close();
   console.log(errs.length ? errs : 'no errors');

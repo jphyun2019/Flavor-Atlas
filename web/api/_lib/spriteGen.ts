@@ -6,7 +6,7 @@ import { EXAMPLES } from '../../src/sprite/examples.js';
 import { DA } from '../../src/sprite/hand.js';
 import { drawSteps, similarity, validSteps } from '../../src/sprite/steps.js';
 import type { Step } from '../../src/sprite/types.js';
-import { finishUnit, reserveUnit, runAi, type AiContent, type AiKind, type AiRequest, type Model } from './ai.js';
+import { aiLeft, finishUnit, reserveUnit, runAi, type AiContent, type AiKind, type AiRequest, type Model } from './ai.js';
 import { draftOf, type DishDraft } from './dishDraft.js';
 import type { Result } from './handlers.js';
 import { encodePng } from './png.js';
@@ -163,5 +163,7 @@ export async function postSpriteDraft(s: Store, model: () => Model, uid: string,
   if (!admin && !(await s.profile(uid))?.onboardedAt) return { status: 403, body: { error: 'finish sign-up first' } };
   let m: Model;
   try { m = model(); } catch { return { status: 503, body: { error: 'ai_unavailable', reason: 'off' } }; }
-  return spriteDraft(s, m, uid, target, now, admin);
+  const r = await spriteDraft(s, m, uid, target, now, admin);
+  // what is left after this set, for the counter (null: unlimited)
+  return r.status === 200 ? { ...r, body: { ...(r.body as object), setsLeft: await aiLeft(s, uid, 'sprite', now, admin) } } : r;
 }

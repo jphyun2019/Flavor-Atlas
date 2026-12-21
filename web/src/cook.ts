@@ -42,6 +42,7 @@ type Screen =
   | { k: 'new' }
   | { k: 'wait'; text: string }
   | { k: 'verdict'; v: Verdict; name: string }
+  | { k: 'draw'; t: Target }
   | { k: 'pick'; t: Target; set: SpriteSet }
   | { k: 'details'; t: Target; err?: string }
   | { k: 'taken'; t: Target; winner: SpriteData }
@@ -106,6 +107,13 @@ const pickSprite = (p: Pick): HTMLCanvasElement => {
 };
 const cooked = (id: string) => player().state.dishes[id]?.cooks ?? 0;
 
+/** "2 of 5 sprite sets left today", or nothing when unlimited. */
+export function leftLine(left: number | null, of: number, what: string): string {
+  return left === null ? '' : `${left} of ${of} ${what} left today.`;
+}
+const setsLine = () => leftLine(player().ai.sprites, 5, 'sprite sets');
+const checksLine = () => leftLine(player().ai.checks, 3, 'checks');
+
 function head(title: string, back = false): string {
   return `<div class="bh">${back ? '<button class="mb sm" data-a="back">Back</button>' : ''}<h2>${esc(title)}</h2>`
     + `<button class="x" aria-label="Close">${imgHtml(closeX(), 'px')}</button></div>`;
@@ -140,7 +148,7 @@ function newHtml(err = ''): string {
     + `<div class="cb"><p class="ink">Tell us what you made. A check makes sure it is a real dish that is not listed yet, and finds its cuisine.</p>`
     + `<label class="fl1" for="nn">Name</label><input id="nn" class="tx" maxlength="${NAME_MAX}" value="${esc(newName)}" placeholder="Kimchi jeon">`
     + `<label class="fl1" for="nd">What is it? <span class="soft">(optional)</span></label><input id="nd" class="tx" maxlength="${DESC_MAX}" value="${esc(newDesc)}" placeholder="Pancake with kimchi in the batter">`
-    + `<div class="ff">${err ? `<p class="ferr">${esc(err)}</p>` : '<span class="soft grow">Three checks a day.</span>'}<button class="mb main" data-a="check">Check it</button></div></div>`;
+    + `<div class="ff">${err ? `<p class="ferr">${esc(err)}</p>` : `<span class="soft grow">${esc(checksLine())}</span>`}<button class="mb main" data-a="check">Check it</button></div></div>`;
 }
 
 function briefCard(d: BriefDish): string {
@@ -164,7 +172,16 @@ function verdictHtml(v: Verdict, name: string): string {
     + (d.ingredients.length ? `<p class="soft">Flavor ingredients: ${d.ingredients.map(i => esc(i.replace(/_/g, ' '))).join(', ')}</p>` : '')
     + (v.close.length ? `<p class="soft">Close to: ${v.close.map(c => esc(c.name)).join(', ')}</p>` : '')
     + `<p class="soft">It waits for approval before it earns anything.</p>`
-    + `<div class="ff"><span class="grow"></span><button class="mb main" data-a="confirm">Draw its sprite</button></div></div>`;
+    + `<div class="ff"><span class="soft grow">${esc(setsLine())}</span>${player().ai.sprites === 0 ? '' : '<button class="mb main" data-a="confirm">Draw its sprite</button>'}</div></div>`;
+}
+
+function drawHtml(t: Target): string {
+  return head(t.dish.name, true)
+    + `<div class="cb"><div class="dc">${sprImg(up(plateCanvas()), 'spr up dim')}<div><b>${esc(t.dish.name)}</b>`
+    + `${t.dish.native && t.dish.native !== t.dish.name ? `<small>${esc(t.dish.native)}</small>` : ''}`
+    + `<span class="cz">${flagIcon(t.dish.cuisine)}<span>${esc(czName(t.dish.cuisine))}</span></span></div></div>`
+    + `<p class="ink">No one has cooked this dish yet, so it has no sprite. Draw three to pick from; your pick becomes its sprite for every chef.</p>`
+    + `<div class="ff"><span class="soft grow">${esc(setsLine())}</span><button class="mb main" data-a="draw">Draw sprites</button></div></div>`;
 }
 
 function pickHtml(t: Target, set: SpriteSet): string {
@@ -175,11 +192,13 @@ function pickHtml(t: Target, set: SpriteSet): string {
 
 function dayOptions(): string {
   const out: string[] = [];
+  // an undated cook from before the log: no daily slot, so it is outside the five a day
   for (let k = 0; k < 7; k++) {
     const d = new Date(Date.now() - k * 864e5);
     const label = k === 0 ? 'Today' : k === 1 ? 'Yesterday' : d.toLocaleString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
     out.push(`<option value="${k}">${esc(label)}</option>`);
   }
+  out.push('<option value="import">Before I used the atlas (no date)</option>');
   return out.join('');
 }
 
@@ -205,7 +224,7 @@ function takenHtml(t: Target, winner: SpriteData): string {
 function render(): void {
   const el = $('#cook'), s = screen;
   el.innerHTML = s.k === 'search' ? searchHtml() : s.k === 'new' ? newHtml() : s.k === 'verdict' ? verdictHtml(s.v, s.name)
-    : s.k === 'pick' ? pickHtml(s.t, s.set) : s.k === 'details' ? detailsHtml(s.t, s.err) : s.k === 'taken' ? takenHtml(s.t, s.winner)
+    : s.k === 'draw' ? drawHtml(s.t) : s.k === 'pick' ? pickHtml(s.t, s.set) : s.k === 'details' ? detailsHtml(s.t, s.err) : s.k === 'taken' ? takenHtml(s.t, s.winner)
     : s.k === 'error' ? head('Something went wrong', false) + `<div class="cb"><p class="ink">${esc(s.text)}</p><div class="ff"><span class="grow"></span><button class="mb" data-a="retry">Back</button></div></div>`
     : head('Cooked it') + `<div class="cb"><p class="ink wait">${esc(s.text)}</p></div>`;
   fillFlags(el);
@@ -221,15 +240,20 @@ async function choose(p: Pick, extra: Partial<Target> = {}): Promise<void> {
   go({ k: 'wait', text: 'Getting the dish...' });
   const row = await dishRow(p.id).catch(() => null);
   if (row?.sprite) { t.dish = { ...p, sprite: row.sprite }; go({ k: 'details', t }); return; }
-  await draw(t, { dish: p.id });
+  // no sprite sets left: the server takes the cook with a plain plate
+  if (player().ai.sprites === 0) { go({ k: 'details', t: { ...t, plate: true } }); return; }
+  go({ k: 'draw', t });
 }
 
 async function draw(t: Target, body: { dish: string } | { checkId: string }): Promise<void> {
   go({ k: 'wait', text: 'Drawing three sprites to pick from. This takes about a minute...' });
   try {
-    go({ k: 'pick', t, set: await drawSprites(body) });
+    const set = await drawSprites(body);
+    if (set.setsLeft !== undefined) player().ai.sprites = set.setsLeft;
+    go({ k: 'pick', t, set });
   } catch (e) {
     const status = e instanceof ApiError ? e.status : 0;
+    if (status === 429) player().ai.sprites = 0;
     if ('dish' in body && (status === 503 || status === 429)) { go({ k: 'details', t: { ...t, plate: true } }); return; }
     if ('dish' in body && status === 409) {
       const row = await dishRow(t.dish.id).catch(() => null);
@@ -252,16 +276,17 @@ function atFor(daysBack: number): string {
 
 async function save(t: Target): Promise<void> {
   const el = $('#cook');
-  const days = Number(el.querySelector<HTMLSelectElement>('#cd')?.value ?? 0);
+  const when = el.querySelector<HTMLSelectElement>('#cd')?.value ?? '0';
+  const time = when === 'import' ? { imported: true as const } : { at: atFor(Number(when)) };
   const note = el.querySelector<HTMLTextAreaElement>('#cn')?.value.trim() || undefined;
   go({ k: 'wait', text: 'Saving...' });
   try {
     if (t.draft && t.checkId && t.pick) {
-      const r = await submitDish({ checkId: t.checkId, pick: { draftId: t.pick.draftId, option: t.pick.option }, at: atFor(days), note, clientId: t.clientId });
+      const r = await submitDish({ checkId: t.checkId, pick: { draftId: t.pick.draftId, option: t.pick.option }, ...time, note, clientId: t.clientId });
       done(r.dish.id, r.dish.name, true, r.before, r.progress);
       return;
     }
-    const body: CookBody = { dish: t.dish.id, at: atFor(days), note, clientId: t.clientId };
+    const body: CookBody = { dish: t.dish.id, ...time, note, clientId: t.clientId };
     if (t.pick) body.pick = { draftId: t.pick.draftId, option: t.pick.option };
     if (t.plate) body.plate = true;
     if (t.checkId) body.checkId = t.checkId;
@@ -292,7 +317,10 @@ async function runCheck(): Promise<void> {
   if (name.length < 2) { $('#cook').innerHTML = newHtml('Give the dish a name.'); return; }
   go({ k: 'wait', text: 'Checking the dish...' });
   try {
-    go({ k: 'verdict', v: await checkDish(name, newDesc.trim() || undefined), name });
+    const v = await checkDish(name, newDesc.trim() || undefined);
+    if (v.checksLeft !== undefined) player().ai.checks = v.checksLeft;
+    if (v.setsLeft !== undefined) player().ai.sprites = v.setsLeft;
+    go({ k: 'verdict', v, name });
   } catch (e) {
     const msg = checkFailure(e instanceof ApiError ? e.status : 0, e instanceof ApiError ? e.body : {});
     screen = { k: 'new' };
@@ -341,6 +369,7 @@ function onClick(e: Event): void {
     return;
   }
   if (a === 'save' && s.k === 'details') { void save(s.t); return; }
+  if (a === 'draw' && s.k === 'draw') { void draw(s.t, { dish: s.t.dish.id }); return; }
   if (a === 'mine' && s.k === 'taken') { go({ k: 'details', t: { ...s.t, dish: { ...s.t.dish, sprite: s.winner } } }); }
 }
 

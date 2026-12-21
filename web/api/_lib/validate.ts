@@ -16,8 +16,10 @@ export function parseOffset(at: string): number | null {
 }
 
 /** An error message, or null when the cook can be saved. */
-export function checkCook(input: { dish: string; at: string }, dish: CatalogDish | undefined, now: string): string | null {
+/** `at` null: an imported cook, which has no date to check. */
+export function checkCook(input: { dish: string; at: string | null }, dish: CatalogDish | undefined, now: string): string | null {
   if (!dish || (dish.status !== 'live' && dish.status !== 'pending')) return 'unknown dish';
+  if (input.at === null) return null;
   if (typeof input.at !== 'string' || parseOffset(input.at) === null) return 'at must be a local time with its UTC offset';
   const t = Date.parse(input.at), n = Date.parse(now);
   if (t - n > FUTURE_SLACK_MINUTES * 60_000) return 'that time is in the future';

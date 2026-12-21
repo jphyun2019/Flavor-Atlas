@@ -2,16 +2,16 @@
 // submit that creates the pending dish with its sprite and first cook, all or nothing.
 // Spec: "New dishes" in docs/superpowers/specs/2026-12-17-cook-logging-and-ai-checks-design.md.
 import { buildIndex, norm, search } from '../../src/game/search.js';
-import { allowance, runAi, type Model } from './ai.js';
+import { aiLeft, allowance, runAi, type Model } from './ai.js';
 import { CHECK_SYSTEM } from './checkPrompt.js';
 import type { DishDraft } from './dishDraft.js';
 import { draftOf } from './dishDraft.js';
-import { CATEGORIES, COOKS_PER_DAY, type Result } from './handlers.js';
+import { CATEGORIES, COOKS_PER_DAY, IMPORTS_PER_DAY, when, type Result } from './handlers.js';
 import { seedOf } from '../../src/sprite/engine.js';
 import { recompute } from './progress.js';
 import { SPRITE_MODEL } from './spriteGen.js';
 import { TakenError, type CatalogDish, type Store } from './store.js';
-import { checkCook, parseOffset, slugId } from './validate.js';
+import { checkCook, slugId } from './validate.js';
 
 export const CHECK_MODEL = 'claude-sonnet-5-5';
 /** Pending dishes one player may have waiting at once. */
@@ -29,11 +29,11 @@ const isObj = (x: unknown): x is Record<string, unknown> => typeof x === 'object
 export const proposalKey = (d: Pick<DishDraft, 'cuisine' | 'name'>) => `proposal:${d.cuisine}:${d.name.trim().replace(/\s+/g, ' ').toLowerCase()}`;
 
 const ANSWER_SCHEMA = {
-  type: 'object', additionalProperties: false, required: ['same_as', 'close_to', 'real_dish', 'reason', 'draft'],
+  type: 'object', additionalProperties: false, required: ['same_as', 'close_to', 'accept', 'reason', 'draft'],
   properties: {
     same_as: { anyOf: [{ type: 'string' }, { type: 'null' }] },
     close_to: { type: 'array', items: { type: 'string' } },
-    real_dish: { type: 'boolean' },
+    accept: { type: 'boolean' },
     reason: { type: 'string' },
     draft: {
       type: 'object', additionalProperties: false,
@@ -49,18 +49,18 @@ const ANSWER_SCHEMA = {
 };
 
 interface Answer {
-  same_as: string | null; close_to: string[]; real_dish: boolean; reason: string;
+  same_as: string | null; close_to: string[]; accept: boolean; reason: string;
   draft: { cuisine: string | null; name: string; native: string | null; roman: string | null; english: string | null; category: string; ingredients: string[]; untracked: string[] };
 }
 function parseAnswer(j: unknown): Answer | null {
-  if (!isObj(j) || !isObj(j.draft) || typeof j.real_dish !== 'boolean' || typeof j.reason !== 'string' || !Array.isArray(j.close_to)) return null;
+  if (!isObj(j) || !isObj(j.draft) || typeof j.accept !== 'boolean' || typeof j.reason !== 'string' || !Array.isArray(j.close_to)) return null;
   const d = j.draft;
   if (typeof d.name !== 'string' || !Array.isArray(d.ingredients)) return null;
   const s = (x: unknown) => (typeof x === 'string' && x.trim() ? x.trim().slice(0, NAME_MAX) : null);
   return {
     same_as: typeof j.same_as === 'string' ? j.same_as : null,
     close_to: j.close_to.filter((x): x is string => typeof x === 'string').slice(0, 3),
-    real_dish: j.real_dish, reason: j.reason.trim().slice(0, 300),
+    accept: j.accept, reason: j.reason.trim().slice(0, 300),
     draft: {
       cuisine: typeof d.cuisine === 'string' ? d.cuisine : null, name: d.name.trim().replace(/\s+/g, ' ').slice(0, NAME_MAX),
       native: s(d.native), roman: s(d.roman), english: s(d.english), category: typeof d.category === 'string' ? d.category : 'other',
@@ -94,6 +94,14 @@ function candidates(all: CatalogDish[], name: string, description?: string): Cat
 /** POST /api/dishes/check { name, description? } */
 /** Admins skip the per-player limits (pending proposals, checks a day) but never the $ caps. */
 export async function checkDish(s: Store, m: Model, uid: string, body: unknown, now: string, admin = false): Promise<Result> {
+  const r = await checkOnce(s, m, uid, body, now, admin);
+  if (r.status !== 200) return r;
+  // what is left after this check, for the counters (null: unlimited)
+  const [checksLeft, setsLeft] = await Promise.all([aiLeft(s, uid, 'check', now, admin), aiLeft(s, uid, 'sprite', now, admin)]);
+  return { ...r, body: { ...(r.body as object), checksLeft, setsLeft } };
+}
+
+async function checkOnce(s: Store, m: Model, uid: string, body: unknown, now: string, admin: boolean): Promise<Result> {
   if (!isObj(body) || typeof body.name !== 'string') return err(400, 'expected { name, description? }');
   const name = body.name.trim().replace(/\s+/g, ' ');
   if (name.length < 2 || name.length > NAME_MAX || BAD_NAME.test(name)) return err(400, `name must be 2 to ${NAME_MAX} characters, without < > * % " or \\`);
@@ -141,7 +149,7 @@ export async function checkDish(s: Store, m: Model, uid: string, body: unknown, 
   if (same?.status === 'live') return { status: 200, body: { verdict: 'listed', dish: brief(same) } };
   if (same?.status === 'pending') return join(same);
   if (same) return stop('This dish was turned down for the atlas.');
-  if (!ans.real_dish) return stop(ans.reason);
+  if (!ans.accept) return stop(ans.reason);
   const cuisine = ans.draft.cuisine && ans.draft.cuisine in sizes ? ans.draft.cuisine : null;
   if (!cuisine) return stop('No cuisine on the map fits this dish yet.');
   const dname = ans.draft.name.length >= 2 && !BAD_NAME.test(ans.draft.name) ? ans.draft.name : name;
@@ -163,19 +171,21 @@ export async function checkDish(s: Store, m: Model, uid: string, body: unknown, 
 
 /** POST /api/dishes/submit { checkId, pick: { draftId, option }, at, note?, clientId } */
 export async function submitDish(s: Store, uid: string, body: unknown, now: string, admin = false): Promise<Result> {
-  if (!isObj(body) || typeof body.checkId !== 'string' || !UUID.test(body.checkId) || !isObj(body.pick) || typeof body.at !== 'string'
+  const imported = isObj(body) && body.imported === true;
+  if (!isObj(body) || typeof body.checkId !== 'string' || !UUID.test(body.checkId) || !isObj(body.pick) || (!imported && typeof body.at !== 'string')
     || typeof body.clientId !== 'string' || !UUID.test(body.clientId)) return err(400, 'expected { checkId, pick, at, clientId }');
   if (body.note !== undefined && body.note !== null && (typeof body.note !== 'string' || body.note.length > NOTE_MAX)) return err(400, `note must be at most ${NOTE_MAX} characters`);
   const clientId = body.clientId.toLowerCase();
   const earlier = await s.cookByClientId(uid, clientId);
   if (earlier) return { status: 200, body: { cook: earlier, progress: await s.progress(uid) } };
   const since = new Date(Date.parse(now) - 24 * 3600_000).toISOString();
-  if ((await s.cooksLoggedSince(uid, since)) >= COOKS_PER_DAY) return err(429, 'too many cooks logged today');
+  if ((await s.cooksLoggedSince(uid, since, imported)) >= (imported ? IMPORTS_PER_DAY : COOKS_PER_DAY)) return err(429, 'too many cooks logged today');
   const chk = await s.check(body.checkId, uid, now);
   const draft = chk ? draftOf(chk.verdict) : null;
   if (!chk || !draft) return err(400, 'that check has expired; start again');
   const probe = { id: '', name: '', cuisines: [], ingredients: [], status: 'live', source: 'player', addedBy: null, sprite: null, aliases: [], category: null, native: null, roman: null, english: null } as CatalogDish;
-  const problem = checkCook({ dish: '', at: body.at }, probe, now);
+  const at = imported ? null : body.at as string;
+  const problem = checkCook({ dish: '', at }, probe, now);
   if (problem) return err(400, problem);
 
   // someone may have submitted the same dish since this check ran
@@ -215,8 +225,7 @@ export async function submitDish(s: Store, uid: string, body: unknown, now: stri
   let cook;
   try {
     cook = await s.insertCook({
-      player: uid, dish: id, cookedAt: new Date(Date.parse(body.at)).toISOString(), utcOffset: parseOffset(body.at), loggedAt: now,
-      imported: false, note: typeof body.note === 'string' && body.note.trim() ? body.note.trim() : null, clientId,
+      player: uid, dish: id, ...when(at, now), note: typeof body.note === 'string' && body.note.trim() ? body.note.trim() : null, clientId,
     });
   } catch (e) {
     await s.deleteDish(id); // all or nothing

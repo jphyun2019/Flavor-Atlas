@@ -10,7 +10,7 @@ const NOW = '2026-12-17T12:00:00.000Z';
 const AT = '2026-12-17T06:00:00-05:00';
 const LIVE = { status: 'live' as const, source: 'research' as const, addedBy: null };
 const draft = (over = {}) => ({ cuisine: 'korean', name: 'Kimchi pancake', native: '김치전', roman: 'kimchijeon', english: null, category: 'snack', ingredients: ['soy_sauce', 'unobtainium'], untracked: ['kimchi'], ...over });
-const answer = (over = {}) => ({ same_as: null, close_to: ['japchae', 'made_up'], real_dish: true, reason: 'A common Korean pancake.', draft: draft(), ...over });
+const answer = (over = {}) => ({ same_as: null, close_to: ['japchae', 'made_up'], accept: true, reason: 'A common Korean pancake.', draft: draft(), ...over });
 
 function fake(json: unknown): Model & { reqs: AiRequest[] } {
   const m = { reqs: [] as AiRequest[], async call(req: AiRequest) { m.reqs.push(req); return { json, inputTokens: 100, outputTokens: 100, cacheReadTokens: 0, model: 'claude-sonnet-5-5' }; } };
@@ -47,8 +47,8 @@ describe('checkDish', () => {
   });
   it('stops at a rejected dish, a made-up dish, or no cuisine', async () => {
     expect(body(await checkDish(await store(), fake(answer({ same_as: 'bad_dish' })), P, { name: 'bad dish 2' }, NOW)).verdict).toBe('stop');
-    expect(body(await checkDish(await store(), fake(answer({ real_dish: false, reason: 'Not a dish.' })), P, { name: 'a shoe' }, NOW)))
-      .toEqual({ verdict: 'stop', reason: 'Not a dish.' });
+    expect(body(await checkDish(await store(), fake(answer({ accept: false, reason: 'Not a dish.' })), P, { name: 'a shoe' }, NOW)))
+      .toEqual({ verdict: 'stop', reason: 'Not a dish.', checksLeft: 2, setsLeft: 5 });
     expect(body(await checkDish(await store(), fake(answer({ draft: draft({ cuisine: 'atlantean' }) })), P, { name: 'sea cake' }, NOW)).verdict).toBe('stop');
     expect(body(await checkDish(await store(), fake(answer({ draft: draft({ name: 'Bad dish' }) })), P, { name: 'bad dishes' }, NOW)).verdict).toBe('stop');
   });
@@ -103,6 +103,13 @@ describe('submitDish', () => {
     await s.putDraft({ id: draftId, player, key: 'proposal:korean:kimchi pancake', options: [[{ op: 'plate' }]], status: 'held', createdAt: NOW, expiresAt: '2026-12-18T12:00:00.000Z' });
     return { checkId: r.checkId as string, pick: { draftId, option: 0 }, at: AT, clientId: crypto.randomUUID() };
   }
+  it('can import the first cook', async () => {
+    const s = await store();
+    const { at: _at, ...rest } = await ready(s);
+    const r = await submitDish(s, P, { ...rest, imported: true }, NOW);
+    expect(r.status).toBe(201);
+    expect(body(r).cook).toMatchObject({ imported: true, cookedAt: null });
+  });
   it('creates the pending dish with its sprite and the first cook', async () => {
     const s = await store();
     const r = await submitDish(s, P, await ready(s), NOW);

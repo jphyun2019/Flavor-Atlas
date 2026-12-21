@@ -119,8 +119,8 @@ export function supabaseStore(db: SupabaseClient = serviceClient()): Store {
         if (page.length < 1000) return out;
       }
     },
-    async cooksLoggedSince(player, since) {
-      const r = await db.from('cooks').select('id', { count: 'exact', head: true }).eq('player', player).gte('logged_at', since);
+    async cooksLoggedSince(player, since, imported = false) {
+      const r = await db.from('cooks').select('id', { count: 'exact', head: true }).eq('player', player).eq('imported', imported).gte('logged_at', since);
       if (r.error) throw new Error(r.error.message);
       return r.count ?? 0;
     },

@@ -103,7 +103,9 @@ characters). The player does not pick the cuisine; the AI decides it (Jonny, 202
   list, and answers through a strict JSON schema:
   - `same_as`: a candidate dish id, or null.
   - `close_to`: up to 3 candidate ids that are related but different.
-  - `real_dish`: true or false, with a one-line reason.
+  - `accept`: true or false, with a one-line reason. It refuses made-up dishes, jokes, non-food, single
+    ingredients, brand items, drinks (thick ones excepted), baked goods, showpieces, a listed dish with a
+    small personal change (that is `same_as`), and anything offensive (Jonny, 2026-12-21).
   - `draft`: cuisine (one known cuisine id, or none if it fits no cuisine on the map), name, native,
     roman, English, category (from the fixed list), ingredient ids (only
     from the known ingredient list), and any flavour ingredients we do not track, as plain text.
@@ -116,7 +118,7 @@ characters). The player does not pick the cuisine; the AI decides it (Jonny, 202
 
 - `same_as` a live dish: "This is Sundubu jjigae", with a button to log that instead. The proposal stops.
 - `same_as` a pending dish: they join it (see Joining a proposal).
-- `same_as` a rejected dish, `real_dish` false, or no cuisine fits: "Can't add this dish", with the
+- `same_as` a rejected dish, `accept` false, or no cuisine fits: "Can't add this dish", with the
   AI's one-line reason. The proposal stops.
 - Otherwise: the AI's draft (name, cuisine, ingredients) is shown, the player confirms, and only then
   are the three sprite options generated from the **draft** (its cleaned name, category and

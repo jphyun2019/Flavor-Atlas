@@ -37,10 +37,13 @@ interface Player {
   notices: Notice[];
   /** Dishes waiting in the queue; only admins get a number. */
   pendingCount: number | null;
+  /** AI uses left today: dish checks and sprite sets (null: unlimited). */
+  ai: AiLeft;
 }
+export interface AiLeft { checks: number | null; sprites: number | null }
 
 const EMPTY = (): GameState => derive([], [], inputsFromData(CD).data);
-const NOBODY = { notices: [], pendingCount: null };
+const NOBODY = { notices: [], pendingCount: null, ai: { checks: 0, sprites: 0 } };
 let P: Player = { signedIn: false, profile: null, dishes: [], state: EMPTY(), loadFailed: false, ...NOBODY };
 let sb: SupabaseClient | null = null;
 let session: Session | null = null;
@@ -72,7 +75,7 @@ export async function loadPlayer(): Promise<void> {
   try {
     session = (await db.auth.getSession()).data.session;
     if (!session) return;
-    const me = (await api('/api/me')) as { profile: PlayerProfile; progress: SavedProgress; notices?: Notice[]; pendingCount?: number };
+    const me = (await api('/api/me')) as { profile: PlayerProfile; progress: SavedProgress; notices?: Notice[]; pendingCount?: number; ai?: AiLeft };
     const cooks = await db.from('cooks').select('dish').eq('player', session.user.id).is('deleted_at', null).limit(10000);
     if (cooks.error) throw cooks.error;
     const count = new Map<string, number>();
@@ -95,6 +98,7 @@ export async function loadPlayer(): Promise<void> {
     const pr = me.progress;
     P = {
       signedIn: true, profile: me.profile, dishes, loadFailed: false, notices: me.notices ?? [], pendingCount: me.pendingCount ?? null,
+      ai: me.ai ?? { checks: null, sprites: null },
       state: { xp: pr.xp, level: levelFor(pr.xp), cuisines: pr.cuisines, ingredients: pr.ingredients, dishes: pr.dishes, events: [], awards: [] },
     };
   } catch (e) {
@@ -187,11 +191,12 @@ export async function cookHistory(dish: string): Promise<HistoryRow[]> {
   return (r.data as Record<string, unknown>[]).map(c => ({ id: c.id as string, cookedAt: (c.cooked_at as string) ?? null, note: (c.note as string) ?? null, imported: Boolean(c.imported) }));
 }
 
-export interface CookBody { dish: string; at: string; note?: string; clientId: string; pick?: { draftId: string; option: number }; plate?: true; checkId?: string }
+/** `imported`: an undated cook from before the log; it has no `at`. */
+export interface CookBody { dish: string; at?: string; imported?: true; note?: string; clientId: string; pick?: { draftId: string; option: number }; plate?: true; checkId?: string }
 export interface Saved { cook: { id: string; dish: string }; before: SavedProgress | null; progress: SavedProgress }
 export const logCook = (b: CookBody) => post('/api/cooks', b) as Promise<Saved>;
 export const removeCook = (id: string) => api(`/api/cooks/${encodeURIComponent(id)}`, { method: 'DELETE' });
-export interface SpriteSet { draftId: string; options: Step[][] }
+export interface SpriteSet { draftId: string; options: Step[][]; setsLeft?: number | null }
 export const drawSprites = (b: { dish: string } | { checkId: string }) => post('/api/sprites/draft', b) as Promise<SpriteSet>;
 export interface DishDraft { cuisine: string; name: string; native: string | null; roman: string | null; english: string | null; category: string; ingredients: string[] }
 export interface BriefDish { id: string; name: string; native: string | null; cuisines: string[]; sprite: SpriteData | null }
@@ -200,8 +205,9 @@ export type Verdict =
   | { verdict: 'join'; dish: BriefDish; checkId: string }
   | { verdict: 'stop'; reason: string }
   | { verdict: 'new'; checkId: string; draft: DishDraft; reason: string; close: BriefDish[] };
-export const checkDish = (name: string, description?: string) => post('/api/dishes/check', { name, description }) as Promise<Verdict>;
-export const submitDish = (b: { checkId: string; pick: { draftId: string; option: number }; at: string; note?: string; clientId: string }) =>
+export const checkDish = (name: string, description?: string) =>
+  post('/api/dishes/check', { name, description }) as Promise<Verdict & { checksLeft?: number | null; setsLeft?: number | null }>;
+export const submitDish = (b: { checkId: string; pick: { draftId: string; option: number }; at?: string; imported?: true; note?: string; clientId: string }) =>
   post('/api/dishes/submit', b) as Promise<Saved & { dish: BriefDish }>;
 
 export interface QueueDish extends CatalogRow { players: number; proposal: { input: { name: string; description?: string }; reason?: string; close?: string[]; createdAt: string }; ingredients: string[]; addedBy: string | null }
