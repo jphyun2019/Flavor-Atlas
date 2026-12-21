@@ -116,6 +116,7 @@
 .serve>*{grid-area:1/1}
 .serve .rays{pointer-events:none;margin:-117px -105px}
 .serve .sp{position:relative;transform-origin:50% 90%}
+/* 96 px art at 2x, so its pixels sit on the same 2 px grid as the panels, on every screen size */
 .serve .sp img{width:192px;height:192px}
 .serve .dm{position:relative;align-self:end;margin-bottom:2px}
 .ptg{margin:0;padding:0 8px;color:var(--ink);line-height:16px;border:6px solid transparent;border-image:var(--a-tag) 3 fill / 6px;image-rendering:pixelated}
@@ -175,9 +176,9 @@
 .lun{font:700 72px/72px Galmuri11,monospace;color:#fff6c8;text-shadow:0 6px 0 #7a4a0c}
 .plu.rank .lub b{font:700 36px/40px Galmuri11,monospace;width:320px}
 @media (max-width:640px){
- .serve{height:144px}
- .serve .sp img{width:144px;height:144px}
- .serve .rays{margin:-153px -105px}
+ .serve{height:164px}
+ .serve .rays{margin:-143px -105px}
+ .serve .sp{margin:-14px 0}
  .lub{gap:10px}
  .lul,.lub b,.plu.rank .lub b{font:var(--t-name);width:110px}
  .lun{font-size:48px}
@@ -185,6 +186,6 @@
  .pz{grid-column:span 3}
  .pz[data-k="cuisine"],.pz:last-child:nth-child(even){grid-column:1/-1}
 }
-@media (max-height:760px){.pin{padding-bottom:16px}.serve{height:152px}.serve .rays{margin:-149px -105px}.serve .sp img{width:144px;height:144px}}
+@media (max-height:760px){.pin{padding-bottom:16px}.serve{height:164px}.serve .rays{margin:-143px -105px}.serve .sp{margin:-14px 0}}
 
 @media (prefers-reduced-motion:reduce){*:not(#cover),*::before,*::after{animation:none!important;transition:none!important}}

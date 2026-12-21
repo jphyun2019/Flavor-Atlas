@@ -128,7 +128,7 @@ function head(title: string, back = false): string {
 
 function hitRow(p: Pick): string {
   const n = cooked(p.id), seen = n > 0 || p.sprite !== undefined;
-  return `<button class="hit" data-id="${esc(p.id)}">${sprImg(pickSprite(p), 'spr' + (seen ? '' : ' dim'))}`
+  return `<button class="hit" data-id="${esc(p.id)}">${sprImg(up(pickSprite(p)), 'spr' + (seen ? '' : ' dim'))}`
     + `<span class="nm"><b>${esc(p.name)}</b>${p.native && p.native !== p.name ? `<small>${esc(p.native)}</small>` : ''}`
     + (p.status === 'pending' ? '<small class="pend">Waiting for approval</small>' : n ? `<small>Cooked ${n}x</small>` : '') + '</span>'
     + `<span class="cz">${flagIcon(p.cuisine)}<span>${esc(czName(p.cuisine))}</span></span>`
