@@ -1,18 +1,21 @@
 // What a cook changed, as a list of things to celebrate. It only compares two saved snapshots the
 // server wrote; it never works out points itself. Pure, so the order and the numbers are tested.
-import { levelFor } from './tables.js';
-import type { GameState } from './rules.js';
+import { INGREDIENT_LEVEL_STEP, STAR_POINTS, levelFor } from './tables.js';
+import { nextStar, type CuisineState, type GameState, type IngredientState } from './rules.js';
+import type { Size } from './types.js';
 
 /** A saved progress snapshot, as the server returns it. */
 export type Snapshot = Pick<GameState, 'xp' | 'cuisines' | 'ingredients' | 'dishes'>;
 
 /** One stretch of the XP bar, inside a single level (percent of the bar). */
 export interface BarRun { level: number; from: number; to: number; xpFrom: number; xpTo: number; next: number | null }
-export type Prize =
-  | { kind: 'star'; cuisine: string; stars: number; was: number; fresh: boolean }
-  /** The first dish of a cuisine, when it did not bring a star with it. */
-  | { kind: 'cuisine'; cuisine: string }
-  | { kind: 'ingredient'; id: string; level: number; was: number };
+/** One stretch of a small progress bar, inside a single star or ingredient level. `goal` is null
+ *  when there is nothing left to reach. */
+export interface MeterRun { from: number; to: number; at: number; goal: number | null }
+/** Progress a cook made on a region or an ingredient, whether or not it reached a star or level. */
+export type Gain =
+  | { kind: 'cuisine'; id: string; stars: number; was: number; fresh: boolean; staplesLeft: number; runs: MeterRun[] }
+  | { kind: 'ingredient'; id: string; level: number; was: number; runs: MeterRun[] };
 export interface Party {
   xp: number;
   runs: BarRun[];
@@ -23,12 +26,35 @@ export interface Party {
   staple: boolean;
   /** The first dish from this cuisine: its land gets its colour. */
   newCuisine: string | null;
-  prizes: Prize[];
+  /** The dish's region first, then other regions it counts for, then ingredients (level-ups first). */
+  gains: Gain[];
   /** False when the cook was saved past the daily cap, or waits for approval. */
   paid: boolean;
 }
 
-export function partyOf(dish: string, before: Snapshot | null, after: Snapshot): Party {
+const pct = (n: number, goal: number): number => Math.min(100, (n / goal) * 100);
+
+/** Region points are never reset, so each star's bar runs from 0 to the points that star needs. */
+function starRuns(size: Size, was: CuisineState | undefined, now: CuisineState): MeterRun[] {
+  const runs: MeterRun[] = [], p0 = was?.points ?? 0;
+  for (let k = was?.stars ?? 0; k <= now.stars; k++) {
+    const goal = STAR_POINTS[size][k] ?? null;
+    runs.push(goal === null ? { from: 100, to: 100, at: now.points, goal } : { from: pct(p0, goal), to: k < now.stars ? 100 : pct(now.points, goal), at: k < now.stars ? goal : now.points, goal });
+  }
+  return runs;
+}
+/** An ingredient's bar starts empty at every level. */
+function levelRuns(was: IngredientState | undefined, now: IngredientState): MeterRun[] {
+  const runs: MeterRun[] = [], l0 = was?.level ?? 0;
+  for (let l = l0; l <= now.level; l++) {
+    const goal = l === now.level ? now.next : INGREDIENT_LEVEL_STEP * (l + 2), at = l === now.level ? now.into : goal;
+    runs.push({ from: l === l0 ? pct(was?.into ?? 0, goal) : 0, to: pct(at, goal), at, goal });
+  }
+  return runs;
+}
+
+/** `home` is the dish's own cuisine: a rewarded cook always shows it, even when its points stood still. */
+export function partyOf(dish: string, before: Snapshot | null, after: Snapshot, sizes: Record<string, Size>, home?: string): Party {
   const x0 = before?.xp ?? 0, xp = Math.max(0, after.xp - x0), a = levelFor(x0), z = levelFor(after.xp);
   const runs: BarRun[] = [];
   if (xp > 0) {
@@ -41,23 +67,25 @@ export function partyOf(dish: string, before: Snapshot | null, after: Snapshot):
     }
   }
   const d0 = before?.dishes[dish], d1 = after.dishes[dish];
-  const prizes: Prize[] = [];
+  const paid = (d1?.rewarded ?? 0) > (d0?.rewarded ?? 0);
+  const regions: Gain[] = [], ings: Extract<Gain, { kind: 'ingredient' }>[] = [];
   let newCuisine: string | null = null;
-  for (const [cuisine, c] of Object.entries(after.cuisines)) {
-    const was = before?.cuisines[cuisine];
-    if (c.dishes > 0 && !(was && was.dishes > 0)) newCuisine = cuisine;
-    if (c.stars > (was?.stars ?? 0)) prizes.push({ kind: 'star', cuisine, stars: c.stars, was: was?.stars ?? 0, fresh: !(was && was.dishes > 0) });
+  for (const [id, c] of Object.entries(after.cuisines)) {
+    const was = before?.cuisines[id], size = sizes[id], fresh = c.dishes > 0 && !(was && was.dishes > 0);
+    if (fresh) newCuisine = id;
+    if (!size || !(c.points > (was?.points ?? 0) || c.stars > (was?.stars ?? 0) || (paid && id === home))) continue;
+    regions.push({ kind: 'cuisine', id, stars: c.stars, was: was?.stars ?? 0, fresh, staplesLeft: nextStar(size, c)?.staples ?? 0, runs: starRuns(size, was, c) });
   }
-  if (newCuisine && !prizes.length) prizes.push({ kind: 'cuisine', cuisine: newCuisine });
-  const ups: Prize[] = [];
+  regions.sort((p, q) => Number(q.id === home) - Number(p.id === home));
   for (const [id, g] of Object.entries(after.ingredients)) {
-    const was = before?.ingredients[id]?.level ?? 0;
-    if (g.level > was) ups.push({ kind: 'ingredient', id, level: g.level, was });
+    const was = before?.ingredients[id];
+    if (g.score > (was?.score ?? 0)) ings.push({ kind: 'ingredient', id, level: g.level, was: was?.level ?? 0, runs: levelRuns(was, g) });
   }
-  ups.sort((p, q) => (q as { level: number }).level - (p as { level: number }).level);
+  const up = (g: { level: number; was: number }) => Number(g.level > g.was);
+  ings.sort((p, q) => up(q) - up(p) || q.level - p.level);
   return {
     xp, runs, levelUp: z.level > a.level ? { level: z.level, rank: z.rank, newRank: z.rank !== a.rank } : null,
     cooks: Math.min(3, d1?.rewarded ?? 0), firstCook: (d0?.cooks ?? 0) === 0, staple: Boolean(d1?.staple && !d0?.staple),
-    newCuisine, prizes: [...prizes, ...ups], paid: (d1?.rewarded ?? 0) > (d0?.rewarded ?? 0),
+    newCuisine, gains: [...regions, ...ings], paid,
   };
 }

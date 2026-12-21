@@ -98,7 +98,7 @@ button.row:hover{background:rgba(242,182,50,.16)}
 .tl3 img{width:22px;height:18px}
 .cnt{display:flex;align-items:center;gap:8px}
 .pnote .lxp{color:var(--soft);font:var(--t-body)}
-.rprog{margin:8px 0 0}
+.rprog{margin:8px 0 12px}
 .rprog .bar{display:block;height:8px;margin:10px 0 0;background:#16110e;box-shadow:0 0 0 2px #0b0806}
 .rprog .bar i{display:block;height:100%;background:#f2b632;box-shadow:inset 0 2px 0 #ffe48a;min-width:2px}
 .rprog p{margin:0;color:var(--brassL)}

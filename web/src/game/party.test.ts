@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { partyOf, type Snapshot } from './party.js';
-import { LEVEL_COST } from './tables.js';
+import { partyOf as party, type Snapshot } from './party.js';
+import { ingredientLevel, LEVEL_COST } from './tables.js';
 
 const save = (xp: number, o: Partial<Snapshot> = {}): Snapshot => ({ xp, cuisines: {}, ingredients: {}, dishes: {}, ...o });
 const dish = (cooks: number, rewarded = cooks) => ({ cooks, rewarded, staple: rewarded >= 3, first: null });
-const cz = (dishes: number, stars: number) => ({ points: 0, staples: 0, dishes, stars });
-const ing = (level: number) => ({ score: 0, level, into: 0, next: 10 });
+const cz = (points: number, stars: number, dishes = 1, staples = 0) => ({ points, staples, dishes, stars });
+const ing = (score: number) => ({ score, ...ingredientLevel(score) });
+const partyOf = (d: string, b: Snapshot | null, a: Snapshot, home?: string) => party(d, b, a, { korean: 3, thai: 1 }, home);
 
 describe('partyOf', () => {
   it('fills the bar inside one level', () => {
@@ -36,25 +37,43 @@ describe('partyOf', () => {
     const p = partyOf('a', save(all), save(all + 30));
     expect(p.runs).toEqual([expect.objectContaining({ level: 40, from: 100, to: 100, next: null })]);
   });
-  it('finds a first cook, a new cuisine, stars and ingredient levels', () => {
-    const p = partyOf('a', save(0, { cuisines: { korean: cz(2, 1) }, ingredients: { garlic: ing(1) } }),
-      save(80, { dishes: { a: dish(1) }, cuisines: { korean: cz(2, 1), thai: cz(1, 1) }, ingredients: { garlic: ing(2), sumac: ing(3) } }));
-    expect(p).toMatchObject({ firstCook: true, newCuisine: 'thai', cooks: 1, staple: false, paid: true });
-    expect(p.prizes).toEqual([
-      { kind: 'star', cuisine: 'thai', stars: 1, was: 0, fresh: true },
-      { kind: 'ingredient', id: 'sumac', level: 3, was: 0 }, { kind: 'ingredient', id: 'garlic', level: 2, was: 1 },
+  it('shows region and ingredient progress without a star or level', () => {
+    const p = partyOf('a', save(0, { dishes: { a: dish(1) }, cuisines: { korean: cz(7, 1) }, ingredients: { garlic: ing(12), rice: ing(30) } }),
+      save(40, { dishes: { a: dish(2) }, cuisines: { korean: cz(8, 1) }, ingredients: { garlic: ing(13), rice: ing(30) } }), 'korean');
+    expect(p.gains).toEqual([
+      { kind: 'cuisine', id: 'korean', stars: 1, was: 1, fresh: false, staplesLeft: 0, runs: [{ from: 7 / 15 * 100, to: 8 / 15 * 100, at: 8, goal: 15 }] },
+      { kind: 'ingredient', id: 'garlic', level: 1, was: 1, runs: [{ from: 2 / 15 * 100, to: 20, at: 3, goal: 15 }] },
     ]);
   });
-  it('shows a new cuisine that has no star yet', () => {
-    const p = partyOf('a', save(0), save(80, { dishes: { a: dish(1) }, cuisines: { thai: cz(1, 0) } }));
-    expect(p.prizes).toEqual([{ kind: 'cuisine', cuisine: 'thai' }]);
+  it('fills the bar and starts the next one when a star or level is reached', () => {
+    const p = partyOf('a', save(0, { cuisines: { korean: cz(4, 0) }, ingredients: { garlic: ing(9) } }),
+      save(90, { dishes: { a: dish(1) }, cuisines: { korean: cz(6, 1) }, ingredients: { garlic: ing(13), sumac: ing(7) } }), 'korean');
+    expect(p.gains[0]).toMatchObject({ stars: 1, was: 0, runs: [{ from: 80, to: 100, goal: 5 }, { from: 4 / 15 * 100, to: 40, at: 6, goal: 15 }] });
+    expect(p.gains[1]).toMatchObject({ id: 'garlic', level: 1, was: 0, runs: [{ from: 90, to: 100, goal: 10 }, { from: 0, to: 20, at: 3, goal: 15 }] });
+    expect(p.gains[2]).toMatchObject({ id: 'sumac', level: 0, was: 0, runs: [{ from: 0, to: 70 }] });
+  });
+  it('counts the staples still needed once the points are there, and holds a full bar at 5 stars', () => {
+    const at = (b: ReturnType<typeof cz>, a: ReturnType<typeof cz>) => partyOf('a', save(0, { cuisines: { korean: b } }), save(9, { cuisines: { korean: a } })).gains[0];
+    expect(at(cz(29, 2), cz(31, 2, 1, 1))).toMatchObject({ staplesLeft: 2, runs: [{ to: 100 }] });
+    expect(at(cz(80, 5, 1, 9), cz(82, 5, 1, 9))).toMatchObject({ staplesLeft: 0, runs: [{ from: 100, to: 100, goal: null }] });
+  });
+  it('a new cuisine is fresh, and the dish\'s own cuisine comes first', () => {
+    const p = partyOf('a', save(0), save(80, { dishes: { a: dish(1) }, cuisines: { korean: cz(2, 0), thai: cz(2, 0) } }), 'thai');
+    expect(p).toMatchObject({ firstCook: true, cooks: 1, staple: false, paid: true });
+    expect(p.gains.map(g => g.id)).toEqual(['thai', 'korean']);
+    expect(p.gains[0]).toMatchObject({ fresh: true, runs: [{ from: 0, to: 40 }] });
+  });
+  it('still shows the region when a dish past its staple adds no points', () => {
+    const c = { korean: cz(20, 2, 3, 1) };
+    expect(partyOf('a', save(0, { dishes: { a: dish(3) }, cuisines: c }), save(5, { dishes: { a: dish(4) }, cuisines: c }), 'korean').gains)
+      .toMatchObject([{ id: 'korean', runs: [{ from: 20 / 30 * 100, to: 20 / 30 * 100 }] }]);
   });
   it('marks the third cook as the staple, once', () => {
     expect(partyOf('a', save(0, { dishes: { a: dish(2) } }), save(65, { dishes: { a: dish(3) } })).staple).toBe(true);
     expect(partyOf('a', save(65, { dishes: { a: dish(3) } }), save(70, { dishes: { a: dish(4) } })).staple).toBe(false);
   });
   it('a cook past the daily cap earns nothing and says so', () => {
-    const p = partyOf('a', save(50, { dishes: { a: dish(1) } }), save(50, { dishes: { a: dish(2, 1) } }));
-    expect(p).toMatchObject({ xp: 0, runs: [], paid: false, prizes: [], firstCook: false });
+    const p = partyOf('a', save(50, { dishes: { a: dish(1) } }), save(50, { dishes: { a: dish(2, 1) } }), 'korean');
+    expect(p).toMatchObject({ xp: 0, runs: [], paid: false, gains: [], firstCook: false });
   });
 });

@@ -74,8 +74,9 @@
 
 /* XP bars: a glint runs along what is filled */
 .xp,.pxp .bar{position:relative;overflow:hidden}
-.xp i,.pxp .bar i,.rprog .bar i{position:relative;overflow:hidden}
-.xp i::after,.pxp .bar i::after{content:"";position:absolute;top:0;bottom:0;left:0;width:8px;background:#fff6c8;opacity:.8;animation:glint 5s steps(60) infinite}
+.xp i,.rprog .bar i{position:relative;overflow:hidden}
+#party .bar i{overflow:hidden}
+.xp i::after,.pxp .bar .add::after{content:"";position:absolute;top:0;bottom:0;left:0;width:8px;background:#fff6c8;opacity:.8;animation:glint 5s steps(60) infinite}
 @keyframes glint{0%,70%{transform:translateX(-12px)}100%{transform:translateX(420px)}}
 
 /* dish book: a light crosses rare and legendary tiles when pointed at, legendary ones now and then */
@@ -127,17 +128,27 @@
 .pxp{display:grid;grid-template-columns:40px minmax(0,320px) 96px;align-items:center;gap:0;width:min(456px,100%);margin:4px 0}
 .pxp .pl{position:relative;z-index:1}
 .pxp .bar{height:16px;margin-left:-8px;background:#16110e;box-shadow:0 0 0 2px #0b0806,0 0 0 4px #7a5a24,0 0 0 6px #0b0806}
-.pxp .bar i{display:block;height:100%;background:#f2b632;box-shadow:inset 0 4px 0 #ffe48a,inset 0 -4px 0 #d08a1c}
-.pxp .bar.flash i{background:#fffdf2;box-shadow:none}
+#party .pxp .bar .old{box-shadow:inset 0 4px 0 #f2b632,inset 0 -4px 0 #a8650f}
+#party .pxp .bar .add{box-shadow:inset 0 4px 0 #fff9dc,inset 0 -4px 0 #f2b632}
+#party .pxp .bar.flash i{background:#fffdf2;box-shadow:none}
 .pxp .pn{padding-left:16px;color:var(--brassL);text-align:left;white-space:nowrap}
-.pzs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:4px 0}
-.pz{display:flex;flex-direction:column;align-items:center;width:124px;color:#3a2e26;border:10px solid transparent;border-image:var(--a-tile) 5 fill / 10px;image-rendering:pixelated}
-.pz .pi{display:grid;place-items:center;height:72px}
-.pz .pi img{width:64px;height:64px}
-.pz .bdgc{height:72px;image-rendering:auto}
-.pz b{font-weight:400;max-width:100%;text-align:center;line-height:18px;max-height:36px;overflow:hidden}
-.pz .pv{font:var(--t-name);color:#a03a28}
-.pz[data-k="star"] .pv{color:#a8700f}
+.pzs{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:4px 0;width:100%}
+.pz{display:flex;align-items:center;gap:8px;width:200px;min-height:72px;box-sizing:border-box;color:#3a2e26;text-align:left;border:8px solid transparent;border-image:var(--a-tile) 5 fill / 10px;image-rendering:pixelated}
+.pz[data-k="cuisine"]{width:408px}
+.pz .pi{flex:none;display:grid;place-items:center;width:48px;height:48px}
+.pz .pi img{width:48px;height:48px}
+.pz .bdgc{height:56px;image-rendering:auto}
+.pz .pb{flex:1;min-width:0}
+.pz .pt{display:flex;align-items:baseline;justify-content:space-between;gap:6px;line-height:16px;min-height:16px}
+.pz b{display:block;font-weight:400;line-height:16px;max-height:32px;overflow:hidden}
+.pz .pv{flex:none;color:#a03a28}
+.pz[data-k="cuisine"] .pv{color:#a8700f}
+.pz .bar{display:block;position:relative;height:8px;margin:5px 2px 4px;background:#3a2e26;box-shadow:0 0 0 2px #3a2e26}
+.pz small{margin-left:auto;font:var(--t-body);line-height:16px;color:#6d5a48}
+/* the old amount keeps its gold; what this cook added lies beside it in a brighter tone */
+#party .bar i{position:absolute;left:0;top:0;height:100%}
+#party .bar .old{background:#d08a1c;box-shadow:inset 0 2px 0 #f2b632}
+#party .bar .add{background:#ffe48a;box-shadow:inset 0 2px 0 #fff9dc}
 .pmore{align-self:center;color:var(--dsoft)}
 #party .mb{margin-top:12px}
 .plu{position:absolute;inset:0;display:grid;align-items:center;pointer-events:none;z-index:2}
@@ -156,7 +167,8 @@
  .lul,.lub b,.plu.rank .lub b{font:var(--t-name);width:110px}
  .lun{font-size:48px}
  .pxp{grid-template-columns:40px minmax(0,1fr) 84px}
- .pz{width:104px}
+ .pz{width:calc(50% - 2px)}
+ .pz[data-k="cuisine"]{width:100%}
 }
 @media (max-height:760px){.serve{height:176px}.serve .sp img{width:144px;height:144px}}
 

@@ -53,7 +53,7 @@ const QUEUE = {
 };
 
 /** A dish the player has not cooked, for the "new dish" scenes. */
-const NEW_DISH: Row = { id: 'tacos_al_pastor', name: 'Tacos al pastor', native: 'Tacos al pastor', roman: null, english: 'Marinated pork tacos', cuisines: ['mexican'], ingredients: ['cumin', 'garlic', 'lime'],
+const NEW_DISH: Row = { id: 'tacos_al_pastor', name: 'Tacos al pastor', native: 'Tacos al pastor', roman: null, english: 'Marinated pork tacos', cuisines: ['mexican'], ingredients: ['cumin', 'guajillo', 'lime'],
   lineage: [], lineage_type: null, lineage_note: null, also: [], note: null, sprite: { v: 1, steps: PICKED.tacos_al_pastor, model: 'hand', chosenBy: 'x', createdAt: NOW }, status: 'live', category: 'street', aliases: [], added_by: null, source: 'research' };
 /** The save as it stands after `extra` cooks, scored by the real rules; `lift` moves the XP so a level can be crossed. */
 function saveWith(extra: string[], lift: number): typeof progress {
