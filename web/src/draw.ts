@@ -8,6 +8,7 @@ import { AR, FH, FS, FW, HB, WW, dishes, hubs } from './world';
 import { T } from './physics';
 import { hover, sDish } from './input';
 import { flagBadge, flagBox, dishLabel, nameLabel, tierOf } from './landmark';
+import { drawGround, drawOver, drawPartingClouds, hubScale, poseOf, wisp } from './mapfx';
 function clearDishLabels(){}
 /* drawing */
 function label(c,txt,x,y,font,fill,stroke='rgba(255,250,238,.95)'){c.font=font;c.lineWidth=4;c.strokeStyle=stroke;c.lineJoin='round';c.strokeText(txt,x,y);c.fillStyle=fill;c.fillText(txt,x,y)}
@@ -37,13 +38,14 @@ function glowOf(spr){let g=glows.get(spr);if(g)return g;g=document.createElement
  for(let y=-1;y<25;y++)for(let x=-1;x<25;x++)if(!on(x,y)&&(on(x-1,y)||on(x+1,y)||on(x,y-1)||on(x,y+1))){gc.fillStyle='#fff6d0';gc.fillRect(x+1,y+1,1,1)}
  glows.set(spr,g);return g}
 function corners(c,x,y,s){const k=Math.max(6,s*.18);[[3,'#2a1a10'],[1.5,'#f2b632']].forEach(([lw,col])=>{c.lineWidth=lw;c.strokeStyle=col;[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([sx,sy])=>{const X=x+sx*s/2,Y=y+sy*s/2;c.beginPath();c.moveTo(X,Y-sy*k);c.lineTo(X,Y);c.lineTo(X-sx*k,Y);c.stroke()})})}
-let lastT=0;
+let lastT=0,glowH=null,glowT=0;
 function draw(){
  const c=ctx;c.setTransform(dpr*V.S,0,0,dpr*V.S,dpr*(cw/2-V.cx*V.S),dpr*(ch/2-V.cy*V.S));c.imageSmoothingEnabled=false;
  c.fillStyle='#1c5cb8';{const[x0,y0]=U(0,0),[x1,y1]=U(cw,ch);c.fillRect(x0-10,y0-10,x1-x0+20,y1-y0+20)}
  if(st.mapLoaded)c.drawImage(LF.cv,0,0,FW*FS,FH*FS);
+ drawGround(c);
  // the selected cuisine's land is lit up (other cuisines stay as they are)
- {const sH=st.sel?(st.sel.kind==='hub'?st.sel:st.sel.H):null,g=st.mapLoaded&&sH?regionGlow(sH):null;if(g){c.globalAlpha=RM?1:.8+.2*Math.sin(T*2.2);c.drawImage(g.cv,g.x,g.y,g.w,g.h);c.globalAlpha=1}}
+ {const sH=st.sel?(st.sel.kind==='hub'?st.sel:st.sel.H):null,g=st.mapLoaded&&sH?regionGlow(sH):null;if(sH!==glowH){glowH=sH;glowT=performance.now()}if(g){const on=Math.min(1,(performance.now()-glowT)/240);c.globalAlpha=RM?1:on*(.8+.2*Math.sin(T*2.2));c.drawImage(g.cv,g.x,g.y,g.w,g.h);c.globalAlpha=1}}
  const [vx0,vy0]=U(0,0),[vx1,vy1]=U(cw,ch),inV=(x,y,m=40)=>x>vx0-m&&x<vx1+m&&y>vy0-m&&y<vy1+m;
  if(st.mapLoaded){
  // fish shadows gliding under the surface
@@ -85,6 +87,7 @@ function draw(){
  }
  // fog of war clouds, snapped to the art-pixel grid
  if(st.mapLoaded){for(const o of CLOUDS){const w=o.s.width*FS,h=o.s.height*FS,x=Math.round((o.x+(RM?0:Math.sin(T*.04*o.v/6+o.p)*40))/FS)*FS,y=Math.round(o.y/FS)*FS;if(!inV(x,y,w))continue;c.globalAlpha=.2;c.drawImage(o.s.shadow,x-w/2+6*FS,y-h/2+14*FS,w,h);c.globalAlpha=.9;c.drawImage(o.s,x-w/2,y-h/2,w,h)}c.globalAlpha=1}
+ drawPartingClouds(c,FS);
  c.setTransform(dpr,0,0,dpr,0,0);c.textAlign='center';c.textBaseline='middle';
  const fH=st.sel?(st.sel.kind==='hub'?st.sel:st.sel.H):null,hH=hover?(hover.kind==='hub'?hover:hover.H):null;
  c.setLineDash([6,6]);c.lineDashOffset=-T*14;
@@ -97,18 +100,22 @@ function draw(){
  const order=[...dishes].sort((a,b)=>(a.y-b.y)+((a===st.sel||a===hover)-(b===st.sel||b===hover))*1e5);
  for(const o of order){
   o.sc+=((o===st.sel?1.2:o===hover?1.14:1)-o.sc)*.2;
+  const pose=poseOf(o);if(!pose.show)continue;if(o===hover)wisp(o,FS);
   const[x,y]=P2(o.x,o.y),s=sDish(o),base=1;c.globalAlpha=base;
-  c.fillStyle='rgba(40,25,10,.25)';c.beginPath();c.ellipse(x,y+s*.4,s*.36,s*.1,0,0,7);c.fill();
+  c.fillStyle='rgba(40,25,10,.25)';c.beginPath();c.ellipse(x,y+s*.4,s*.36*pose.shadow,s*.1*pose.shadow,0,0,7);c.fill();
   // staples: a warm glow pulsing under the dish, a twinkle on top, and three sparkles circling
   if(o.n>=3){const pu=RM?.5:.5+.5*Math.sin(T*2+o.ph);c.fillStyle=`rgba(255,214,90,${.18+.14*pu})`;c.beginPath();c.ellipse(x,y+s*.4,s*(.5+.06*pu),s*(.15+.02*pu),0,0,7);c.fill()}
   if(o.n>=3&&!RM){{const tw=Math.max(0,Math.sin(T*1.7+o.ph*2)),z=Math.max(2,s*.05)*tw;if(tw>.2){const tx=x+s*.3,ty=y-s*.42;c.fillStyle=`rgba(255,250,220,${tw})`;c.fillRect(tx-z/2,ty-z*2,z,z*4);c.fillRect(tx-z*2,ty-z/2,z*4,z)}}
    for(let k=0;k<3;k++){const a=T*.9+k*2.09+o.ph,sx=x+Math.cos(a)*s*.55,sy=y+Math.sin(a)*s*.4-s*.05,al=.5+.5*Math.sin(T*3+k+o.ph),z=Math.max(2,s*.05);c.fillStyle=`rgba(255,214,80,${al})`;c.fillRect(sx-z/2,sy-z*1.5,z,z*3);c.fillRect(sx-z*1.5,sy-z/2,z*3,z)}}
   c.imageSmoothingEnabled=false;
-  if(o===st.sel){const k=s/24,g=glowOf(o.spr);c.fillStyle='rgba(255,236,170,.35)';c.beginPath();c.ellipse(x,y+s*.4,s*.5,s*.14,0,0,7);c.fill();c.drawImage(g,Math.round(x-s/2-k),Math.round(y-s/2-k),Math.round(s+2*k),Math.round(s+2*k))}
-  c.drawImage(o.spr,Math.round(x-s/2),Math.round(y-s/2),Math.round(s),Math.round(s));
+  const moving=pose.sx!==1||pose.sy!==1||pose.dy!==0;
+  if(o===st.sel&&!moving){const k=s/24,g=glowOf(o.spr);c.fillStyle='rgba(255,236,170,.35)';c.beginPath();c.ellipse(x,y+s*.4,s*.5,s*.14,0,0,7);c.fill();c.drawImage(g,Math.round(x-s/2-k),Math.round(y-s/2-k),Math.round(s+2*k),Math.round(s+2*k))}
+  // squashes keep the dish's foot on the ground
+  if(moving){const w=s*pose.sx,h=s*pose.sy;c.drawImage(o.spr,Math.round(x-w/2),Math.round(y+s/2-h+pose.dy*s),Math.round(w),Math.round(h))}
+  else c.drawImage(o.spr,Math.round(x-s/2),Math.round(y-s/2),Math.round(s),Math.round(s));
   let ly=y+s/2+4;
   
-  if(s>=64||o===hover||(o.H===fH&&s>=40)){const lb=dishLabel(o.d.name);dl.push({lb,x:Math.round(x-lb.cssW/2),y:Math.round(ly-6),a:base,pri:o===hover||o===st.sel})}
+  if(pose.dy>=-1&&(s>=64||o===hover||(o.H===fH&&s>=40))){const lb=dishLabel(o.d.name);dl.push({lb,x:Math.round(x-lb.cssW/2),y:Math.round(ly-6),a:base,pri:o===hover||o===st.sel})}
   c.globalAlpha=1}
  const placed=[],bord=[...hubs].sort((p,q)=>(q===st.sel||q===hover)-(p===st.sel||p===hover)||q.dishes.length-p.dishes.length||(q.c.size||0)-(p.c.size||0));
  const hitR=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];
@@ -127,7 +134,7 @@ function draw(){
   H.va=RM?(show?1:0):(H.va??0)+((show?1:0)-(H.va??0))*.2;
   if(!onScreen||H.va<.02){if(!show)H.va=onScreen?H.va:0;continue}
   if(show){placed.push(box);H.bb=box;H.bpx=w/2+6;H.btp=y-top;H.bbp=bottom-y}
-  const e=H.va*H.va*(3-2*H.va),sc=.6+.4*e;
+  const e=H.va*H.va*(3-2*H.va),sc=(.6+.4*e)*hubScale(H);
   c.globalAlpha=e;
   if(force){c.fillStyle='rgba(255,236,170,.45)';c.beginPath();c.ellipse(x,y,BB.w*.4,BB.w*.12,0,0,7);c.fill()}
   const bg=flagBadge(H.id,tier,BK);
@@ -138,5 +145,6 @@ function draw(){
  for(const L of dl){let box=[L.x+2,L.y+2,L.x+L.lb.cssW-2,L.y+L.lb.cssH-2];if(!L.pri&&placed.some(q=>hitR(box,q)))continue;
   if(L.pri){for(let n=0;n<4;n++){const q=placed.find(q=>hitR(box,q));if(!q)break;const dy=q[3]-box[1]+2;L.y+=dy;box=[box[0],box[1]+dy,box[2],box[3]+dy]}}placed.push(box);
   c.globalAlpha=L.a;c.drawImage(L.lb,L.x,L.y,L.lb.cssW,L.lb.cssH);c.globalAlpha=1}
+ drawOver(c,P2,V.S*FS);
 }
 export { label, banner, corners, draw, clearDishLabels };

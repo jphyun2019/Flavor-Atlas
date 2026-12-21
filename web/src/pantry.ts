@@ -8,6 +8,10 @@ import { currentState } from './player';
 import { imgHtml, up } from './pix';
 import { closeX, lantern, silhouette } from './art';
 import { loadDex, openBookAt, type Dex } from './book';
+import { burst, mid } from './fx';
+import { fillBar, hop, play, pop, stagger } from './motion';
+import { endTurn, turn } from './pages';
+import { RM } from './rm';
 
 const ISPR = ISPR_ as Record<string, HTMLCanvasElement>;
 const DSPR = DSPR_ as Record<string, HTMLCanvasElement>;
@@ -113,6 +117,37 @@ export async function openPantry(): Promise<void> {
   dex = await loadDex();
   render();
   p.hidden = false;
+  if (!p.classList.contains('turning')) stockUp();
+}
+
+/** The jars you know drop onto their shelves, left to right. */
+function stockUp(): void {
+  const sh = $('#pantry').querySelector<HTMLElement>('.shelves');
+  if (!sh || RM) return;
+  const R = sh.getBoundingClientRect();
+  for (const e of sh.querySelectorAll<HTMLElement>('.it.got')) {
+    const r = e.getBoundingClientRect();
+    if (r.top > R.bottom) continue;
+    void play(e.firstElementChild!, [{ transform: 'translateY(-40px)', opacity: 0 }, { transform: 'none', opacity: 1, offset: 0.55 }, { transform: 'translateY(-6px)', offset: 0.75 }, { transform: 'none' }], 300, { delay: 60 + (r.left - R.left) * 0.2 + (r.top - R.top) * 0.35, easing: 'ease-in' });
+  }
+}
+
+/** Cuisine and type are two sides of one cupboard: turn between them. */
+async function flipMode(to: 'cuisine' | 'type'): Promise<void> {
+  if (to === mode) return;
+  endTurn();
+  const p = $('#pantry'), old = p.querySelector<HTMLElement>('.room')!;
+  mode = to; picked = pinned = '';
+  render();
+  const now = p.querySelector<HTMLElement>('.room')!;
+  p.querySelector('.shelves')!.scrollTop = 0;
+  if (RM) return;
+  const forward = to === 'type';
+  old.classList.add('oldroom');
+  now.parentElement!.append(old);
+  old.style.zIndex = forward ? '2' : '0';
+  await turn(forward ? old : now, forward ? 'forward' : 'back');
+  old.remove();
 }
 
 let pinned = '';      // clicked: stays until a click elsewhere
@@ -128,6 +163,14 @@ function show(id: string): void {
   if (!id) return;
   p.querySelector(`.it[data-ing="${CSS.escape(id)}"]`)?.classList.add('on');
   p.querySelector('.room')?.insertAdjacentHTML('beforeend', info());
+  const jar = p.querySelector(`.it[data-ing="${CSS.escape(id)}"] img`), note = p.querySelector('.pnote');
+  if (jar) { void hop(jar, 14); const r = mid(jar); burst(r.x, r.y - r.h * 0.3, { n: 5, speed: 120, arc: 1, life: 0.35 }); }
+  if (note) {
+    void play(note, [{ transform: 'translateY(24px)', opacity: 0 }, { transform: 'translateY(-4px)', opacity: 1, offset: 0.7 }, { transform: 'none' }], 220);
+    void pop(note.querySelector('.big')!, 90);
+    fillBar(note.querySelector<HTMLElement>('.lvl .bar i'), 160);
+    stagger(note.querySelectorAll('.dsh'), 40);
+  }
 }
 
 /** Bring a shelf's back row forward (or put every shelf back with null). */
@@ -164,7 +207,7 @@ export function initPantry(): void {
     if (dsh) { e.stopPropagation(); p.hidden = true; clear(); void openBookAt(dsh.dataset.dish!); return; }
     if (t.closest('.x')) { p.hidden = true; clear(); return; }
     const m = t.closest<HTMLElement>('[data-mode]');
-    if (m) { mode = m.dataset.mode as 'cuisine' | 'type'; picked = pinned = ''; render(); p.querySelector('.shelves')!.scrollTop = 0; return; }
+    if (m) { void flipMode(m.dataset.mode as 'cuisine' | 'type'); return; }
     const j = t.closest<HTMLElement>('.it.got');
     if (j) {
       pinned = j.dataset.ing!;

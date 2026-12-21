@@ -16,6 +16,7 @@ Last updated 2026-12-15. Work top to bottom; stop after each step for Jonny's re
 | Yes | Rules design agreed: stars, XP, rank, ingredient levels, cuisine sizes 1 to 3 (`docs/superpowers/specs/2026-12-15-rules-module-design.md`) |
 | Yes | Rules module (`web/src/game/`) and the game UI redesign |
 | Yes | Accounts and saves: Supabase schema, Google sign-in, shared catalog, endpoints (`docs/superpowers/specs/2026-12-16-accounts-and-saves-design.md`) |
+| Yes | Game feel pass: motion for the whole UI and map, reward scene, landing on the map (see Motion in CLAUDE.md) |
 | Next | Cook logging UI with the AI checks (rest of Phase 2) |
 
 ## Decisions already made

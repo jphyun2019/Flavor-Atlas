@@ -6,6 +6,9 @@ import { closeX } from './art';
 import { flagImg, FLAGS, onFlagLoad } from './flags';
 import { canvas, crop, imgHtml, textMask } from './pix';
 import { MiniMap, cuisineAt } from './minimap';
+import { confetti } from './fx';
+import { stagger } from './motion';
+import { RM } from './rm';
 
 const $ = <T extends HTMLElement = HTMLElement>(s: string): T => document.querySelector(s) as T;
 interface Cuisine { id: string; name: string; native: string; region: string }
@@ -40,6 +43,46 @@ function titleArt(): HTMLCanvasElement {
   return cv;
 }
 
+/** The letters fall into place one after another, then a gleam crosses the title now and then. */
+function playTitle(img: HTMLImageElement): void {
+  if (RM) return;
+  const art = titleArt(), w = art.width, h = art.height, src = art.getContext('2d')!, px = src.getImageData(0, 0, w, h).data;
+  // letters are the runs of columns between the title's own light-coloured strokes
+  const lit = (x: number) => { for (let y = 0; y < h; y++) { const k = (y * w + x) * 4; if (px[k + 3] && px[k] > 150) return true; } return false; };
+  const cuts: number[] = [0];
+  for (let x = 1; x < w; x++) if (lit(x) && !lit(x - 1) && x > 2) cuts.push(x - 1);
+  cuts.push(w);
+  const { cv, c } = canvas(w, h + 14);
+  cv.className = 'px logo';
+  cv.style.width = w * 4 + 'px';
+  cv.style.margin = '-56px 0 0';
+  cv.setAttribute('role', 'img');
+  cv.setAttribute('aria-label', 'Flavor Atlas');
+  img.replaceWith(cv);
+  const t0 = performance.now();
+  const draw = (now: number) => {
+    if (!cv.isConnected) return;
+    const t = (now - t0) / 1000 - 0.15;
+    c.clearRect(0, 0, w, h + 14);
+    for (let i = 0; i < cuts.length - 1; i++) {
+      const u = (t - i * 0.055) / 0.3;
+      if (u <= 0) continue;
+      const dy = u < 1 ? Math.round(-14 * (1 - u * u)) : u < 1.6 ? -Math.round(2 * Math.sin(((u - 1) / 0.6) * Math.PI)) : 0;
+      c.drawImage(art, cuts[i], 0, cuts[i + 1] - cuts[i], h, cuts[i], 14 + dy, cuts[i + 1] - cuts[i], h);
+    }
+    const g = (t - 1.4) % 6;
+    if (t > 1.4 && g < 0.7) {
+      c.globalCompositeOperation = 'source-atop';
+      c.fillStyle = '#fffdf2';
+      const x = Math.round((g / 0.7) * (w + 20)) - 10;
+      for (let y = 0; y < h; y++) { const X = x - (y >> 1); for (let k = 0; k < 4; k++) { const p = (y * w + X + k) * 4; if (X + k >= 0 && X + k < w && px[p] > 225) c.fillRect(X + k, 14 + y, 1, 1); } }
+      c.globalCompositeOperation = 'source-over';
+    }
+    requestAnimationFrame(draw);
+  };
+  requestAnimationFrame(draw);
+}
+
 /* ---------- main menu ---------- */
 export function showMenu(): void {
   const m = $('#menu'), p = player();
@@ -57,6 +100,8 @@ export function showMenu(): void {
     + (foot ? `<p class="mf">${foot}</p>` : '');
   const logo = m.querySelector<HTMLImageElement>('.logo')!;
   logo.width *= 2; logo.height *= 2;
+  playTitle(logo);
+  stagger(m.querySelectorAll('.mp, .mp .mb, .mf'), 90);
   m.querySelector('nav')!.addEventListener('click', e => {
     const a = (e.target as HTMLElement).closest<HTMLElement>('[data-a]')?.dataset.a;
     if (a === 'go') hideMenu();
@@ -175,7 +220,7 @@ export function showChefForm(fresh: boolean): void {
       const saved = await saveProfile({ chefName: n, username: u, home, favoriteCuisine: fav, ...(fresh ? { onboarded: true as const } : {}) });
       afterSave(saved);
       close();
-      if (fresh) toastFn(`Welcome, ${saved.chefName}.`);
+      if (fresh) { toastFn(`Welcome, ${saved.chefName}.`); confetti(innerWidth * 0.3, innerHeight * 0.6, 40, 640); confetti(innerWidth * 0.7, innerHeight * 0.6, 40, 640); }
     } catch (x) {
       errEl.textContent = x instanceof ApiError && x.status === 409 ? 'That username is taken. Try another.' : 'Could not save. Try again.';
     } finally {

@@ -320,8 +320,9 @@ function drawNine(c: Ctx, src: (x: number, y: number, w: number, h: number) => s
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const col = src(x, y, w, h); if (col) put(c, x, y, col); }
 }
 
-/** A toolbar slot, 26 x 26: inset box (gold rim for the main action), the icon, and its key. */
-export function slotCanvas(ic: HTMLCanvasElement, key: string, gold = false): HTMLCanvasElement {
+/** A toolbar slot, 26 x 26: inset box (gold rim for the main action) and its key. The icon is its
+ *  own layer on top (icons.ts), so it can move. */
+export function slotCanvas(key: string, gold = false): HTMLCanvasElement {
   // warm grey tile (the same as the dish book's), brass rim for the main action
   const { cv, c } = canvas(26, 26);
   drawNine(c, (x, y, w, h) => {
@@ -339,7 +340,6 @@ export function slotCanvas(ic: HTMLCanvasElement, key: string, gold = false): HT
     if (d === 1) return y === 1 ? '#bbb1a9' : y === h - 2 ? '#7d736c' : '#9c928b';
     return '#9c928b';
   }, 26, 26);
-  c.drawImage(ic, 5, gold ? 6 : 5);
   const g = GLYPH[key];
   if (g) sprite(c, g, { k: gold ? '#3a2a10' : '#3a332f' }, gold ? 4 : 2, gold ? 4 : 2);
   return cv;

@@ -1,0 +1,260 @@
+// The reward scene after a cook is saved: the dome lifts off the dish, XP pours into the bar, a
+// level up takes the screen, then stars and ingredient levels land one by one. A click anywhere
+// (or Enter) jumps to the end; the button then goes back to the map. Every number comes from the
+// two snapshots the server returned (game/party.ts); this module only shows them.
+import { D, ING as ING_, esc } from './core';
+import { ISPR as ISPR_ } from './sprites';
+import { partyOf, type BarRun, type Prize } from './game/party';
+import type { SavedProgress } from './player';
+import { asEl, canvas, imgHtml, levelDisc, up } from './pix';
+import { dome } from './icons';
+import { flagBadge, tierOf } from './landmark';
+import { PUFF, STAR, STEAM_T, burst, confetti, dust, mid, orbs, steam } from './fx';
+import { OUT, SPRING, hop, play, pop, tween } from './motion';
+import { RM } from './rm';
+
+const ISPR = ISPR_ as Record<string, HTMLCanvasElement>;
+const ING = ING_ as Record<string, { name: string }>;
+const czName = (id: string) => (D.cuisines as { id: string; name: string }[]).find(c => c.id === id)?.name ?? id;
+const num = (n: number) => n.toLocaleString('en-US');
+const $ = <T extends HTMLElement = HTMLElement>(s: string): T => document.querySelector(s) as T;
+/** More prizes than this are counted, not listed. */
+const MAX_PRIZES = 8;
+
+export interface Reward { id: string; name: string; pending: boolean; before: SavedProgress | null; after: SavedProgress }
+
+/* ---------- light rays: a slow pixel sunburst behind the dish ---------- */
+const RAY = 150;
+let rayMap: { a: Float32Array; r: Float32Array } | null = null;
+function rays(gold: boolean): { el: HTMLCanvasElement; stop: () => void } {
+  const { cv, c } = canvas(RAY, RAY), im = c.createImageData(RAY, RAY), d = im.data;
+  if (!rayMap) {
+    rayMap = { a: new Float32Array(RAY * RAY), r: new Float32Array(RAY * RAY) };
+    for (let y = 0; y < RAY; y++) for (let x = 0; x < RAY; x++) {
+      const dx = x - RAY / 2 + 0.5, dy = y - RAY / 2 + 0.5;
+      rayMap.a[y * RAY + x] = (Math.atan2(dy, dx) / (Math.PI * 2)) * 12;
+      rayMap.r[y * RAY + x] = Math.hypot(dx, dy) / (RAY / 2);
+    }
+  }
+  const m = rayMap, [R, G, B] = gold ? [255, 206, 84] : [243, 226, 190];
+  const draw = (turn: number) => {
+    for (let k = 0; k < RAY * RAY; k++) {
+      const r = m.r[k], on = r < 1 && (((m.a[k] + turn) % 1) + 1) % 1 < 0.5;
+      // three flat steps of light instead of a smooth fade
+      d[k * 4] = R; d[k * 4 + 1] = G; d[k * 4 + 2] = B;
+      d[k * 4 + 3] = !on ? 0 : r < 0.5 ? 110 : r < 0.75 ? 66 : 30;
+    }
+    c.putImageData(im, 0, 0);
+  };
+  draw(0);
+  let i = 0;
+  const t = RM ? 0 : window.setInterval(() => draw(++i * 0.03), 80);
+  return { el: asEl(cv, 'rays', 3), stop: () => clearInterval(t) };
+}
+
+function prizeHtml(p: Prize): string {
+  if (p.kind === 'ingredient') {
+    const pic = ISPR[p.id] ? imgHtml(up(ISPR[p.id]), 'spr up') : '';
+    return `<div class="pz" data-k="ingredient"><span class="pi">${pic}</span><b>${esc(ING[p.id]?.name ?? p.id.replace(/_/g, ' '))}</b><span class="pv">Lv ${p.level}</span></div>`;
+  }
+  return `<div class="pz" data-k="star"><span class="pi"></span><b>${esc(czName(p.cuisine))}</b><span class="pv">${p.kind === 'star' ? '★'.repeat(p.stars) : 'Charted'}</span></div>`;
+}
+
+/** Runs the scene; resolves when the player closes it. */
+export async function celebrate(r: Reward, sprite: HTMLCanvasElement): Promise<void> {
+  const box = $('#party'), p = partyOf(r.id, r.before, r.after);
+  const big = !r.pending && (p.firstCook || p.staple);
+  const tag = r.pending ? 'Waits for approval' : p.staple ? 'Staple' : p.firstCook ? 'New dish' : 'Cooked again';
+  const light = rays(big);
+  const shown = p.prizes.slice(0, MAX_PRIZES), more = p.prizes.length - shown.length;
+  const first: BarRun | undefined = p.runs[0], last = p.runs.at(-1);
+  box.innerHTML = `<div class="pin"><div class="serve"><span class="sp">${imgHtml(up(sprite), 'spr')}</span><span class="dm"></span></div>`
+    + `<p class="ptg${big ? ' gold' : ''}">${tag}</p><h2>${esc(r.name)}</h2>`
+    + (!r.pending && p.cooks ? `<p class="ptl" aria-label="Cooked ${p.cooks} of 3 toward a staple">${[1, 2, 3].map(n => `<i class="${n <= p.cooks ? 'on' : ''}"></i>`).join('')}</p>` : '')
+    + (first ? `<div class="pxp"><span class="pl"></span><span class="bar"><i style="width:${last!.to}%"></i></span><span class="pn">+${num(p.xp)} XP</span></div>` : '')
+    + (!first ? `<p class="pno">${r.pending ? 'It counts once the dish is approved.' : p.paid ? 'Logged in your history.' : 'Five of five rewarded cooks today. This one is saved without a reward.'}</p>` : '')
+    + (shown.length ? `<div class="pzs">${shown.map(prizeHtml).join('')}${more > 0 ? `<span class="pmore">+${more}</span>` : ''}</div>` : '')
+    + `<button class="mb main" data-a="go">To the map</button></div><div class="plu" hidden></div>`;
+  const q = <T extends HTMLElement = HTMLElement>(s: string) => box.querySelector<T>(s)!;
+  const serve = q('.serve'), dish = q('.sp'), cover = q('.dm'), go = q<HTMLButtonElement>('[data-a="go"]');
+  serve.prepend(light.el);
+  cover.append(asEl(dome(), '', 4));
+  if (first) q('.pl').append(asEl(levelDisc(last!.level), '', 2));
+  shown.forEach((z, i) => {
+    if (z.kind === 'ingredient') return;
+    const b = flagBadge(z.cuisine, tierOf(true, z.kind === 'star' ? z.stars : 0), 1.6), cv = canvas(b.width, b.height);
+    cv.c.drawImage(b, 0, 0);
+    cv.cv.className = 'bdgc';
+    box.querySelectorAll('.pz')[i].querySelector('.pi')!.append(cv.cv);
+  });
+
+  /* ---------- the timeline: skipping finishes whatever is playing and every wait after it ---------- */
+  let skipped = RM, over = false, wake: () => void = () => {};
+  const skip = () => { skipped = true; wake(); box.getAnimations({ subtree: true }).forEach(a => { if (a.effect?.getComputedTiming().endTime !== Infinity) a.finish(); }); };
+  const wait = (ms: number) => skipped ? Promise.resolve() : new Promise<void>(res => { const t = setTimeout(res, ms); wake = () => { clearTimeout(t); res(); }; });
+  const act = (el: Element, k: Keyframe[], ms: number, o?: KeyframeAnimationOptions) => skipped ? Promise.resolve() : play(el, k, ms, o);
+  const at = (el: Element) => mid(el);
+  // pieces that arrive later are held invisible until their turn
+  const later = [...box.querySelectorAll<HTMLElement>('.ptg, h2, .ptl, .pxp, .pno, .pz, .pmore, [data-a="go"]')];
+  if (!skipped) { later.forEach(e => e.classList.add('wait')); dish.classList.add('wait'); light.el.classList.add('wait'); cover.classList.add('wait'); } else cover.hidden = true;
+  const showEl = (e: Element | null) => e?.classList.remove('wait');
+
+  box.hidden = false;
+  box.focus();
+  const closed = new Promise<void>(res => {
+    const end = () => {
+      if (over) return;
+      over = true;
+      removeEventListener('keydown', key, true);
+      res();
+    };
+    const click = (e: Event) => {
+      if (!skipped) { skip(); return; }
+      if ((e.target as HTMLElement).closest('[data-a="go"]')) end();
+    };
+    // keys must not reach the toolbar underneath
+    const key = (e: KeyboardEvent) => {
+      if (e.key === 'Tab') return;
+      e.stopPropagation();
+      if (!['Enter', ' ', 'Escape'].includes(e.key) || e.repeat) return;
+      e.preventDefault();
+      if (!skipped) skip(); else end();
+    };
+    box.onclick = click;
+    addEventListener('keydown', key, true);
+  });
+
+  await wait(180);
+  showEl(cover);
+  // the dome drops in, rattles, and lifts off
+  await act(cover, [{ transform: 'translateY(-60px)', opacity: 0 }, { transform: 'none', opacity: 1 }], 200, { easing: 'ease-in' });
+  if (!skipped) { const s = at(cover); dust(s.x, s.y + s.h * 0.38, 6, STEAM_T); }
+  if (big) {
+    await wait(160);
+    for (const n of [4, 6]) await act(cover, [{ transform: 'none' }, { transform: `translateX(-${n}px)` }, { transform: `translateX(${n}px)` }, { transform: 'none' }], 180, { easing: 'steps(6)' });
+  }
+  await wait(120);
+  showEl(dish); showEl(light.el);
+  void act(light.el, [{ transform: 'scale(.2)', opacity: 0 }, { transform: 'scale(1)', opacity: 1 }], 380);
+  if (!skipped) {
+    const s = at(serve);
+    steam(s.x, s.y + 10, 90, 9);
+    burst(s.x, s.y, { n: big ? 18 : 10, speed: big ? 420 : 300, life: 0.6, from: 40 });
+    burst(s.x, s.y + 20, { n: 8, frames: PUFF, tone: STEAM_T, speed: 220, life: 0.5, from: 30 });
+    if (big) burst(s.x, s.y, { n: 7, frames: STAR, speed: 360, life: 0.8, from: 50 });
+    void act(cover, [{ transform: 'none', opacity: 1 }, { transform: 'translateY(-170px)', opacity: 1, offset: 0.75 }, { transform: 'translateY(-210px)', opacity: 0 }], 300, { easing: 'ease-in' }).then(() => { cover.hidden = true; });
+    await act(dish, [
+      { transform: 'scale(.7,.5)' }, { transform: 'translateY(-26px) scale(.92,1.14)', offset: 0.4 }, { transform: 'scale(1.16,.84)', offset: 0.7 }, { transform: 'scale(.97,1.04)', offset: 0.85 }, { transform: 'none' },
+    ], 420, { easing: 'ease-out' });
+  }
+  cover.hidden = true;
+  const puffing = skipped && RM ? 0 : window.setInterval(() => { const s = at(dish); steam(s.x, s.y - s.h * 0.3, 60, 2); }, 700);
+
+  const tagEl = q('.ptg'), nameEl = q('h2');
+  showEl(tagEl); if (!skipped) void pop(tagEl);
+  showEl(nameEl); void act(nameEl, [{ transform: 'translateY(12px)', opacity: 0 }, { transform: 'none', opacity: 1 }], 200);
+  await wait(160);
+  const tl = box.querySelector('.ptl');
+  if (tl) {
+    showEl(tl);
+    const on = tl.querySelectorAll('i.on'), lastPip = on[on.length - 1];
+    if (!skipped && lastPip) {
+      await act(lastPip, [{ transform: 'scale(4)', opacity: 0 }, { transform: 'scale(1)', opacity: 1 }], 160, { easing: 'ease-in' });
+      if (!skipped) { const s = at(lastPip); burst(s.x, s.y, { n: 6, speed: 130, life: 0.35 }); }
+    }
+    if (p.staple) { tl.classList.add('full'); if (!skipped) { const s = at(tl); burst(s.x, s.y, { n: 14, speed: 260, life: 0.6 }); } }
+  }
+  await wait(140);
+
+  // XP: orbs leave the dish for the bar, which fills level by level
+  if (first) {
+    const xpEl = q('.pxp'), bar = q('.pxp .bar'), fill = q('.pxp .bar i'), n = q('.pxp .pn'), disc = q('.pxp .pl');
+    const total = p.xp;
+    const setLevel = (lv: number) => disc.replaceChildren(asEl(levelDisc(lv), '', 2));
+    if (!skipped) { fill.style.width = first.from + '%'; n.textContent = '+0 XP'; setLevel(first.level); }
+    showEl(xpEl);
+    void act(xpEl, [{ transform: 'translateY(12px)', opacity: 0 }, { transform: 'none', opacity: 1 }], 160);
+    if (!skipped) {
+      const s = at(dish), count = Math.min(22, 6 + Math.round(total / 14));
+      const target = () => { const b = bar.getBoundingClientRect(); return { x: b.left + (b.width * first.from) / 100, y: b.top + b.height / 2 }; };
+      orbs(s, target, count, () => { if (!over && !skipped) { const t = target(); burst(t.x, t.y, { n: 2, speed: 110, life: 0.25 }); } });
+      await wait(700);
+    }
+    let counted = 0;
+    for (let i = 0; i < p.runs.length; i++) {
+      const run = p.runs[i], got = run.xpTo - run.xpFrom;
+      // later levels fill faster, so a big haul does not drag
+      await tween(skipped ? 0 : Math.max(220, 620 - i * 130), u => {
+        const e = 1 - (1 - u) ** 2;
+        fill.style.width = run.from + (run.to - run.from) * e + '%';
+        n.textContent = `+${num(Math.round(counted + got * e))} XP`;
+      }, () => skipped);
+      counted += got;
+      if (i < p.runs.length - 1) {
+        setLevel(p.runs[i + 1].level);
+        if (!skipped) {
+          bar.classList.add('flash');
+          const s = at(disc);
+          burst(s.x, s.y, { n: 10, speed: 240, life: 0.5, from: 14 });
+          void hop(disc, 14);
+          await wait(140);
+          bar.classList.remove('flash');
+        }
+      }
+    }
+    n.textContent = `+${num(total)} XP`;
+    fill.style.width = last!.to + '%';
+    if (p.levelUp && !skipped) await levelBand(q('.plu'), p.levelUp, wait, act, () => skipped);
+  } else showEl(box.querySelector('.pno'));
+
+  // stars and ingredient levels land one by one
+  for (const [i, el] of [...box.querySelectorAll<HTMLElement>('.pz')].entries()) {
+    showEl(el);
+    if (skipped) continue;
+    const z = shown[i], pic = el.querySelector('.pi')!, val = el.querySelector('.pv')!;
+    void act(el, [{ transform: 'translateY(18px)', opacity: 0 }, { transform: 'none', opacity: 1 }], 160);
+    void pop(pic, 60);
+    void act(val, [{ transform: 'scale(2.4)', opacity: 0 }, { transform: 'scale(1)', opacity: 1 }], 160, { delay: 200, easing: 'ease-in' });
+    await wait(330);
+    if (!skipped) { const s = at(z.kind !== 'ingredient' ? pic : val); burst(s.x, s.y, z.kind !== 'ingredient' ? { n: 8, frames: STAR, speed: 230, life: 0.6, from: 24 } : { n: 6, speed: 140, life: 0.35, from: 10 }); }
+    await wait(z.kind !== 'ingredient' ? 160 : 40);
+  }
+  showEl(box.querySelector('.pmore'));
+  showEl(go);
+  if (!skipped) void act(go, [{ transform: 'translateY(12px)', opacity: 0 }, { transform: 'none', opacity: 1 }], 180, { easing: SPRING });
+  skipped = true;
+  later.forEach(e => e.classList.remove('wait'));
+  go.focus({ preventScroll: true });
+  await closed;
+  clearInterval(puffing);
+  light.stop();
+}
+
+type Wait = (ms: number) => Promise<void>;
+type Act = (el: Element, k: Keyframe[], ms: number, o?: KeyframeAnimationOptions) => Promise<void>;
+/** Level up: a patterned band opens across the screen with the new level, then closes. */
+async function levelBand(el: HTMLElement, l: { level: number; rank: string; newRank: boolean }, wait: Wait, act: Act, skipped: () => boolean): Promise<void> {
+  el.innerHTML = `<div class="lub"><span class="lul">Level up</span><span class="lun">${l.level}</span><b>${esc(l.rank)}</b></div>`;
+  el.classList.toggle('rank', l.newRank);
+  el.hidden = false;
+  const band = el.firstElementChild!, n = el.querySelector('.lun')!, b = el.querySelector('b')!;
+  void act(band, [{ clipPath: 'inset(50% 0 50% 0)' }, { clipPath: 'inset(0 0 0 0)' }], 180);
+  void act(el.querySelector('.lul')!, [{ transform: 'translateX(-60px)', opacity: 0 }, { transform: 'none', opacity: 1 }], 220, { delay: 60 });
+  void act(b, [{ transform: 'translateX(60px)', opacity: 0 }, { transform: 'none', opacity: 1 }], 220, { delay: l.newRank ? 420 : 60 });
+  await act(n, [{ transform: 'scale(3)', opacity: 0 }, { transform: 'scale(1)', opacity: 1 }], 200, { delay: 120, easing: 'ease-in' });
+  if (!skipped()) {
+    const s = mid(n);
+    burst(s.x, s.y, { n: 16, speed: 460, life: 0.6, from: 40 });
+    burst(s.x, s.y, { n: 8, frames: STAR, speed: 380, life: 0.8, from: 40 });
+    confetti(s.x - 160, s.y, 26); confetti(s.x + 160, s.y, 26);
+    void act(band, [{ transform: 'translateY(4px)' }, { transform: 'translateY(-4px)' }, { transform: 'none' }], 160, { easing: 'steps(3)' });
+  }
+  if (l.newRank) {
+    await wait(420);
+    if (!skipped()) { const s = mid(b); burst(s.x, s.y, { n: 14, speed: 300, life: 0.6, from: 40 }); confetti(s.x, s.y, 40, 640); void hop(b, 8); }
+  }
+  await wait(l.newRank ? 1300 : 900);
+  await act(band, [{ clipPath: 'inset(0 0 0 0)' }, { clipPath: 'inset(50% 0 50% 0)' }], 150, { easing: OUT });
+  el.hidden = true;
+}
+

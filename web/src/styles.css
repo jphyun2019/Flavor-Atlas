@@ -135,8 +135,12 @@ button.row:hover{background:rgba(242,182,50,.16)}
 #dock{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;gap:4px;padding:0;z-index:6;
  border:18px solid transparent;border-image:var(--a-panel) 9 / 18px repeat;border-radius:4px;background:var(--a-linen) 0 0/16px 16px;image-rendering:pixelated;filter:drop-shadow(4px 4px 0 rgba(8,5,3,.45))}
 .dk{position:relative;display:block}
-.dk canvas{width:52px!important;height:52px!important}
-.dk:hover canvas{filter:brightness(1.08)}
+.dk{--d:52px}
+.dk .tile{width:var(--d)!important;height:var(--d)!important}
+/* the icon sits on its tile, on the same pixel grid (tile 26, icon 16 at 5,5) */
+.dk .ic{position:absolute;left:calc(var(--d)*5/26);top:calc(var(--d)*5/26);width:calc(var(--d)*16/26);height:calc(var(--d)*16/26)}
+.dk.main .ic{top:calc(var(--d)*6/26)}
+.dk:hover .tile{filter:brightness(1.08)}
 .dk.main{margin-right:8px}
 .dk .lb{display:none;position:absolute;left:50%;bottom:72px;transform:translateX(-50%);white-space:nowrap;padding:0 4px;color:var(--cream);border:6px solid transparent;border-image:var(--a-plate) 3 fill / 6px;image-rendering:pixelated}
 .dk:hover .lb,.dk:focus-visible .lb{display:block}
@@ -151,7 +155,7 @@ button.row:hover{background:rgba(242,182,50,.16)}
  #gold{right:12px;top:calc(20px + env(safe-area-inset-top,0px))}
  #quests{top:calc(116px + env(safe-area-inset-top,0px));left:16px}
  #dock{left:4px;right:4px;transform:none;bottom:calc(4px + env(safe-area-inset-bottom,0px));justify-content:space-between;gap:0;border-width:10px;border-image-width:10px}
- .dk canvas{width:44px!important;height:44px!important}
+ .dk{--d:44px}
  .dk.main{margin-right:0}
  .dk .lb{display:none!important}
  #card{top:auto;left:8px;right:8px;width:auto;bottom:calc(84px + env(safe-area-inset-bottom,0px));max-height:56%}
@@ -285,15 +289,9 @@ button.row:hover{background:rgba(242,182,50,.16)}
  .ents{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}
 }
 
-/* ---------- room transitions: rise in on open, turn like a page between rooms ---------- */
-@keyframes riseIn{from{opacity:0;transform:translateX(-50%) translateY(16px) scale(.97)}to{opacity:1;transform:translateX(-50%)}}
-@keyframes flipOut{from{transform:translateX(-50%) perspective(2400px) rotateY(0)}to{transform:translateX(-50%) perspective(2400px) rotateY(90deg);filter:brightness(.55)}}
-@keyframes flipIn{from{transform:translateX(-50%) perspective(2400px) rotateY(-90deg);filter:brightness(.55)}to{transform:translateX(-50%) perspective(2400px) rotateY(0)}}
-#book.rise-in,#pantry.rise-in{animation:riseIn .18s cubic-bezier(.2,.8,.3,1)}
-#book.flip-out,#pantry.flip-out{animation:flipOut .14s ease-in forwards;transform-origin:0 50%}
-#book.flip-in,#pantry.flip-in{animation:flipIn .18s ease-out;transform-origin:100% 50%}
 /* the toolbar button of the open room sits pressed in */
-.dk.on canvas{transform:translateY(2px);filter:brightness(.8) saturate(.9)}
+.dk.on .tile{transform:translateY(2px);filter:brightness(.8) saturate(.9)}
+.dk.on .ic{transform:translateY(2px)}
 .dk.on::after{content:"";position:absolute;left:50%;bottom:-8px;width:12px;height:4px;margin-left:-6px;background:var(--brassL);box-shadow:0 0 0 2px #120c08}
 
 /* ---------- title screen, chef form, profile ---------- */
@@ -302,7 +300,6 @@ button.row:hover{background:rgba(242,182,50,.16)}
  border:8px solid transparent;border-image:var(--a-btn-dark) 4 fill / 8px;image-rendering:pixelated}
 .mb.main{border-image:var(--a-btn) 4 fill / 8px}
 .mb:hover{filter:brightness(1.15)}
-.mb:active{transform:translateY(2px)}
 .mb.sm{height:40px;font:var(--t-body);padding:0 8px;border-width:6px;border-image-width:8px}
 /* while the title screen or the chef form is up, the game HUD steps back */
 #app.covered #hud,#app.covered #dock,#app.covered #card{visibility:hidden}
@@ -349,9 +346,6 @@ button.row:hover{background:rgba(242,182,50,.16)}
 /* profile */
 #profile{position:absolute;top:calc(124px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(720px,calc(100% - 48px));max-height:calc(100% - 236px - env(safe-area-inset-top,0px));z-index:4;display:flex;flex-direction:column;padding:0}
 #profile .bh{gap:8px}
-#profile.rise-in{animation:riseIn .18s cubic-bezier(.2,.8,.3,1)}
-#profile.flip-out{animation:flipOut .14s ease-in forwards;transform-origin:0 50%}
-#profile.flip-in{animation:flipIn .18s ease-out;transform-origin:100% 50%}
 #stage:has(#profile:not([hidden])) #quests{visibility:hidden}
 .pf{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:16px;padding:16px;scrollbar-width:thin;scrollbar-color:#4a3f37 transparent}
 .pid{display:flex;align-items:center;gap:16px}
@@ -393,9 +387,6 @@ button.row:hover{background:rgba(242,182,50,.16)}
 #queue{width:min(860px,calc(100% - 48px))}
 #spike{position:absolute;top:calc(124px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(860px,calc(100% - 48px));max-height:calc(100% - 236px - env(safe-area-inset-top,0px));z-index:5;display:flex;flex-direction:column;padding:0}
 #spike figure{margin:0;text-align:center}
-#cook.rise-in,#queue.rise-in{animation:riseIn .18s cubic-bezier(.2,.8,.3,1)}
-#cook.flip-out,#queue.flip-out{animation:flipOut .14s ease-in forwards;transform-origin:0 50%}
-#cook.flip-in,#queue.flip-in{animation:flipIn .18s ease-out;transform-origin:100% 50%}
 #stage:has(#cook:not([hidden])) #quests,#stage:has(#queue:not([hidden])) #quests{visibility:hidden}
 #cook .bh,#queue .bh,#note .bh{gap:8px}
 .cb{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:16px;scrollbar-width:thin;scrollbar-color:#4a3f37 transparent}
@@ -460,4 +451,3 @@ img.spr.up2{width:144px;height:144px}
  img.spr.up2{width:96px;height:96px}
  .opts{gap:8px}
 }
-@media (prefers-reduced-motion:reduce){.mb:active{transform:none}}

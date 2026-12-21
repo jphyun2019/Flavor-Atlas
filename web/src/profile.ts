@@ -9,6 +9,7 @@ import { flagBadge, tierOf } from './landmark';
 import { onFlagLoad } from './flags';
 import { cuisineAt, homeView, mapReady } from './minimap';
 import { fillFlags, showChefForm, showMenu } from './menu';
+import { fillBar, hop, stagger, tween } from './motion';
 
 const $ = <T extends HTMLElement = HTMLElement>(s: string): T => document.querySelector(s) as T;
 interface Cuisine { id: string; name: string; native: string }
@@ -98,6 +99,7 @@ export async function openProfile(): Promise<void> {
     b.append(asEl(cv));
     b.onclick = () => {
       const undo = deps.pickIcon(o.d.id);
+      void hop(b.firstElementChild!, 10);
       grid!.querySelectorAll('button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', String(x === b)); });
       el.querySelector('.pav')!.replaceChildren(deps.avatar());
       setAvatar(o.d.id).catch(() => { undo(); el.querySelector('.pav')!.replaceChildren(deps.avatar()); deps.toast('Could not save your icon. Try again.'); });
@@ -111,4 +113,9 @@ export async function openProfile(): Promise<void> {
   el.querySelector<HTMLElement>('[data-a="menu"]')!.onclick = () => { close(); showMenu(); };
   el.querySelector<HTMLElement>('[data-a="out"]')!.onclick = () => void signOut();
   el.hidden = false;
+  stagger(el.querySelectorAll('.pid, .st, .pc, .pfoot'), 35);
+  fillBar(el.querySelector<HTMLElement>('.plv .xp i'), 200);
+  // the four numbers count up together
+  const nums = [...el.querySelectorAll('.st b')], vals = stats().map(x => x[1]);
+  void tween(600, u => nums.forEach((b, i) => { b.textContent = num(Math.round(vals[i] * (1 - (1 - u) ** 3))); }));
 }

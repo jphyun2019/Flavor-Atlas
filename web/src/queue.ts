@@ -8,6 +8,9 @@ import { closeX } from './art';
 import { spriteCanvas, stepsCanvas } from './spriteCanvas';
 import { fillFlags, flagIcon } from './menu';
 import { onFlagLoad } from './flags';
+import { burst, dust, mid } from './fx';
+import { painting, simmer } from './icons';
+import { play, pop, stagger } from './motion';
 
 const $ = <T extends HTMLElement = HTMLElement>(s: string): T => document.querySelector(s) as T;
 interface Cuisine { id: string; name: string }
@@ -30,9 +33,12 @@ export async function openQueue(): Promise<void> {
   const el = $('#queue');
   el.innerHTML = head() + '<div class="cb"><p class="ink wait">Loading the queue...</p></div>';
   el.hidden = false;
+  el.querySelector('.cb')!.prepend(simmerWrap());
   try { groups = await pendingQueue(); } catch { groups = []; el.innerHTML = head() + '<div class="cb"><p class="ferr">Could not load the queue.</p></div>'; return; }
   render();
+  stagger(el.querySelectorAll('.qd'), 60);
 }
+function simmerWrap(): HTMLElement { const d = document.createElement('div'); d.className = 'wv'; d.append(simmer()); return d; }
 
 function head(): string {
   return `<div class="bh"><h2>Dish queue</h2><button class="x" aria-label="Close">${imgHtml(closeX(), 'px')}</button></div>`;
@@ -68,6 +74,21 @@ function render(err = ''): void {
   changed(n);
 }
 
+/** Ink a verdict on the card, then fold the card away. */
+async function stamp(card: HTMLElement, text: string): Promise<void> {
+  const s = document.createElement('span');
+  s.className = 'stamp' + (text === 'Rejected' ? ' no' : '');
+  s.textContent = text;
+  card.append(s);
+  await play(s, [{ transform: 'translate(-50%,-50%) scale(2.6)', opacity: 0 }, { transform: 'translate(-50%,-50%) scale(1)', opacity: 1 }], 150, { easing: 'ease-in' });
+  const p = mid(s);
+  dust(p.x, p.y + 16, 6);
+  if (text === 'Approved') burst(p.x, p.y, { n: 14, speed: 300, life: 0.6, from: 60 });
+  void play(card, [{ translate: '0 4px' }, { translate: '0 -2px' }, { translate: '0 0' }], 140, { easing: 'steps(3)' });
+  await play(card, [{ opacity: 1 }, { opacity: 1 }], 520);
+  await play(card, [{ height: card.offsetHeight + 'px', opacity: 1, overflow: 'hidden' }, { height: '0px', opacity: 0, overflow: 'hidden' }], 200, { easing: 'ease-in', fill: 'forwards' });
+}
+
 async function onClick(e: Event): Promise<void> {
   const t = e.target as HTMLElement;
   if (t.closest('.x')) { $('#queue').hidden = true; return; }
@@ -80,7 +101,12 @@ async function onClick(e: Event): Promise<void> {
   try {
     if (a === 'redraw') {
       busy = `Drawing three sprites for ${d.name}...`; render();
+      const el = $('#queue').querySelector(`.qd[data-id="${CSS.escape(id)}"] .qa`), w = document.createElement('div');
+      w.className = 'opts';
+      w.append(...[0, 1, 2].map(k => { const t = document.createElement('span'); t.className = 'opt'; t.append(painting(k)); return t; }));
+      el?.before(w);
       redraw = { id, set: await queueSprite(id, {}) };
+      requestAnimationFrame(() => $('#queue').querySelectorAll('.opts img').forEach((o, i) => void pop(o, i * 160)));
     } else if (a === 'pick' && redraw?.id === id) {
       await queueSprite(id, { draftId: redraw.set.draftId, option: Number(opt!.dataset.o) });
       redraw = null;
@@ -103,8 +129,9 @@ async function onClick(e: Event): Promise<void> {
         if (!confirm(`Reject ${d.name}? Its cooks stay saved but never count.`)) return;
         act = { action: 'reject' };
       } else return;
-      busy = 'Working...'; render();
+      busy = 'Working...'; card.classList.add('busy');
       await queueAct(id, act);
+      await stamp(card, act.action === 'approve' ? 'Approved' : act.action === 'merge' ? 'Merged' : 'Rejected');
     }
     busy = '';
     groups = await pendingQueue();

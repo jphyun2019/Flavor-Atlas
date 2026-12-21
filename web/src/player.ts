@@ -7,6 +7,7 @@ import { inputsFromData } from './game/fromData';
 import { derive, type GameState } from './game/rules';
 import { levelFor } from './game/tables';
 import type { SpriteData, Step } from './sprite/types';
+import { closeCover } from './cover';
 
 /** A cooked dish in the shape the map modules read (that of cuisine_data.json's dishes). */
 export interface MapDish {
@@ -226,5 +227,5 @@ export const queueSprite = (id: string, b: Record<string, never> | { draftId: st
 /** After a change that moves points: keep the camera and load again (the map reads the save at load). */
 export function reloadKeepingView(view: { cx: number; cy: number; S: number }): void {
   sessionStorage.setItem('fa.view', JSON.stringify({ cx: view.cx, cy: view.cy, S: view.S }));
-  location.reload();
+  void closeCover().then(() => location.reload());
 }
