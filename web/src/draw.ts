@@ -32,11 +32,17 @@ function banner(c,H,x,y){
  if(H.disc){const bx=x0+bw-28;c.fillStyle='#fff4dc';c.fillRect(bx,y0+4,22,bh-8);c.strokeRect(bx,y0+4,22,bh-8);c.font="800 13px Nunito,sans-serif";c.fillStyle='#2c2116';c.textAlign='center';c.fillText(String(H.dishes.length),bx+11,y0+bh/2+1)}
  c.textAlign='center';H.bb=[x0-8,y0,x0+bw+8,y0+bh];
 }
-// selection highlight: a one-pixel light rim around the sprite's own shape (26 x 26, drawn behind it)
-const glows=new WeakMap();
-function glowOf(spr){let g=glows.get(spr);if(g)return g;g=document.createElement('canvas');g.width=g.height=26;const gc=g.getContext('2d'),d=spr.getContext('2d').getImageData(0,0,24,24).data,on=(x,y)=>x>=0&&y>=0&&x<24&&y<24&&d[(y*24+x)*4+3]>0;
- for(let y=-1;y<25;y++)for(let x=-1;x<25;x++)if(!on(x,y)&&(on(x-1,y)||on(x+1,y)||on(x,y-1)||on(x,y+1))){gc.fillStyle='#fff6d0';gc.fillRect(x+1,y+1,1,1)}
- glows.set(spr,g);return g}
+// outlines around a dish's own shape, drawn behind it: one-pixel gold for a staple (lit from the
+// upper left), one-pixel light for the selected dish, or light outside the gold when it is both
+const RIM={n:28,o:2},rims=new WeakMap();
+function rimOf(spr,gold,lit){const key=(gold?1:0)+(lit?2:0);let m=rims.get(spr);if(!m)rims.set(spr,m={});if(m[key])return m[key];
+ const N=RIM.n,O=RIM.o,g=document.createElement('canvas');g.width=g.height=N;const gc=g.getContext('2d'),d=spr.getContext('2d').getImageData(0,0,24,24).data;
+ let on=(x,y)=>x>=0&&y>=0&&x<24&&y<24&&d[(y*24+x)*4+3]>0;
+ const ring=col=>{const add=new Set(),was=on;for(let y=-O;y<24+O;y++)for(let x=-O;x<24+O;x++)if(!was(x,y)&&(was(x-1,y)||was(x+1,y)||was(x,y-1)||was(x,y+1))){gc.fillStyle=col(was(x+1,y)||was(x,y+1));gc.fillRect(x+O,y+O,1,1);add.add(x+','+y)}
+  on=(x,y)=>was(x,y)||add.has(x+','+y)};
+ if(gold)ring(top=>top?'#ffe070':'#e09a1c');
+ if(lit)ring(()=>'#fff6d0');
+ return m[key]=g}
 function corners(c,x,y,s){const k=Math.max(6,s*.18);[[3,'#2a1a10'],[1.5,'#f2b632']].forEach(([lw,col])=>{c.lineWidth=lw;c.strokeStyle=col;[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([sx,sy])=>{const X=x+sx*s/2,Y=y+sy*s/2;c.beginPath();c.moveTo(X,Y-sy*k);c.lineTo(X,Y);c.lineTo(X-sx*k,Y);c.stroke()})})}
 let lastT=0,glowH=null,glowT=0;
 function draw(){
@@ -103,16 +109,17 @@ function draw(){
   const pose=poseOf(o);if(!pose.show)continue;if(o===hover)wisp(o,FS);
   const[x,y]=P2(o.x,o.y),s=sDish(o),base=1;c.globalAlpha=base;
   c.fillStyle='rgba(40,25,10,.25)';c.beginPath();c.ellipse(x,y+s*.4,s*.36*pose.shadow,s*.1*pose.shadow,0,0,7);c.fill();
-  // staples: a warm glow pulsing under the dish, a twinkle on top, and three sparkles circling
-  if(o.n>=3){const pu=RM?.5:.5+.5*Math.sin(T*2+o.ph);c.fillStyle=`rgba(255,214,90,${.18+.14*pu})`;c.beginPath();c.ellipse(x,y+s*.4,s*(.5+.06*pu),s*(.15+.02*pu),0,0,7);c.fill()}
+  // staples: a gold outline (rimOf), a twinkle on top, and three sparkles circling
   if(o.n>=3&&!RM){{const tw=Math.max(0,Math.sin(T*1.7+o.ph*2)),z=Math.max(2,s*.05)*tw;if(tw>.2){const tx=x+s*.3,ty=y-s*.42;c.fillStyle=`rgba(255,250,220,${tw})`;c.fillRect(tx-z/2,ty-z*2,z,z*4);c.fillRect(tx-z*2,ty-z/2,z*4,z)}}
    for(let k=0;k<3;k++){const a=T*.9+k*2.09+o.ph,sx=x+Math.cos(a)*s*.55,sy=y+Math.sin(a)*s*.4-s*.05,al=.5+.5*Math.sin(T*3+k+o.ph),z=Math.max(2,s*.05);c.fillStyle=`rgba(255,214,80,${al})`;c.fillRect(sx-z/2,sy-z*1.5,z,z*3);c.fillRect(sx-z*1.5,sy-z/2,z*3,z)}}
   c.imageSmoothingEnabled=false;
   const moving=pose.sx!==1||pose.sy!==1||pose.dy!==0;
-  if(o===st.sel&&!moving){const k=s/24,g=glowOf(o.spr);c.fillStyle='rgba(255,236,170,.35)';c.beginPath();c.ellipse(x,y+s*.4,s*.5,s*.14,0,0,7);c.fill();c.drawImage(g,Math.round(x-s/2-k),Math.round(y-s/2-k),Math.round(s+2*k),Math.round(s+2*k))}
+  const lit=o===st.sel&&!moving,gold=o.n>=3;
+  if(lit){c.fillStyle='rgba(255,236,170,.35)';c.beginPath();c.ellipse(x,y+s*.4,s*.5,s*.14,0,0,7);c.fill()}
   // squashes keep the dish's foot on the ground
-  if(moving){const w=s*pose.sx,h=s*pose.sy;c.drawImage(o.spr,Math.round(x-w/2),Math.round(y+s/2-h+pose.dy*s),Math.round(w),Math.round(h))}
-  else c.drawImage(o.spr,Math.round(x-s/2),Math.round(y-s/2),Math.round(s),Math.round(s));
+  const w=moving?s*pose.sx:s,h=moving?s*pose.sy:s,dx=Math.round(x-w/2),dy=Math.round(moving?y+s/2-h+pose.dy*s:y-s/2);
+  if(gold||lit){const kx=w/24*RIM.o,ky=h/24*RIM.o;c.drawImage(rimOf(o.spr,gold,lit),Math.round(dx-kx),Math.round(dy-ky),Math.round(w+2*kx),Math.round(h+2*ky))}
+  c.drawImage(o.spr,dx,dy,Math.round(w),Math.round(h));
   let ly=y+s/2+4;
   
   if(pose.dy>=-1&&(s>=64||o===hover||(o.H===fH&&s>=40))){const lb=dishLabel(o.d.name);dl.push({lb,x:Math.round(x-lb.cssW/2),y:Math.round(ly-6),a:base,pri:o===hover||o===st.sel})}

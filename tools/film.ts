@@ -60,7 +60,7 @@ const SCENES: Record<string, (b: any) => Promise<void>> = {
     await r.p.click('[data-a="save"]');
     await r.roll(500);
     await settle(r, () => r.p.$eval('#party', (e: any) => !e.hidden));
-    await r.roll(6800);
+    await r.roll(8600);
     await r.p.click('#party [data-a="go"]');
     await r.roll(700).catch(() => {}); // the page reloads under the closed iris
     // the reload runs in real time, then the clock stops again as the map appears
@@ -125,7 +125,7 @@ const SCENES: Record<string, (b: any) => Promise<void>> = {
     await log(r, 'tacos al pastor', 'tacos_al_pastor');
     await r.p.click('[data-a="save"]');
     await settle(r, () => r.p.$eval('#party', (e: any) => !e.hidden));
-    await r.roll(7600);
+    await r.roll(8800);
   }, [390, 844]),
 };
 

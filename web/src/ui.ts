@@ -45,8 +45,8 @@ function hubCard(H){const c=H.c,cs=H.cs,t=tierOf(H.disc,cs.stars);
  // progress toward the next star: region points on a bar, plus any staples still needed
  const nx=nextStar(c.size,cs),goal=nx?cs.points+nx.points:0;
  return head(c.name,c.native,REG[c.region].name,H.h,badgeImg(H))+
- `<div class="rows">${H.dishes.map(row).join('')}</div>`+
  (nx?`<div class="rprog"><span class="bar"><i style="width:${Math.round(goal?cs.points/goal*100:100)}%"></i></span><p>${cs.points} / ${goal} points to ${nx.star} ★${nx.staples?` <span class="soft">and ${nx.staples} more staple${nx.staples==1?'':'s'}</span>`:''}</p></div>`:`<p class="rprog">All 5 ★</p>`)+
+ `<div class="rows">${H.dishes.map(row).join('')}</div>`+
  (c.pantryOwned.length?`<h3>Pantry</h3><div class="ings">${c.pantryOwned.map(ingDot).join('')}</div>`:'')+
  (H.links.length?`<h3>Linked from other cuisines</h3><div class="rows">${H.links.map(row).join('')}</div>`:'')}
 function dishCard(o){const d=o.d,H=o.H;

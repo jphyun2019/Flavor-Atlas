@@ -81,7 +81,7 @@ module (they start with `// @ts-nocheck`; new modules must be strict TypeScript)
 | `fx.ts` | Particles over the page (sparks, dust, steam, stars, XP orbs, confetti) |
 | `pages.ts`, `icons.ts` | The page leaf between rooms; animated toolbar icons and waiting pictures |
 | `cover.ts` | Loading cover: the pot and the pixel iris, also closed over the reload after a save |
-| `celebrate.ts`, `game/party.ts` | Reward scene after a cook; `partyOf` lists what changed between two server snapshots |
+| `celebrate.ts`, `game/party.ts` | Reward scene after a cook; `partyOf` lists what changed between two server snapshots (XP, region and ingredient bars) |
 | `arrive.ts`, `mapfx.ts` | Back on the map after a cook: the dish lands, colour spreads, stars pop; map particles and dish poses |
 
 `window.__fa` (a debug hook used by test scripts) exists only in dev or with `?debug` in the URL.

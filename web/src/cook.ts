@@ -19,7 +19,7 @@ import { flagIcon, fillFlags } from './menu';
 import { onFlagLoad } from './flags';
 import type { SpriteData } from './sprite/types';
 import { sendArrival } from './arrive';
-import { celebrate, type Reward } from './celebrate';
+import { SIZES, celebrate, type Reward } from './celebrate';
 import { closeCover } from './cover';
 import { burst, dust, mid } from './fx';
 import { partyOf } from './game/party';
@@ -330,12 +330,12 @@ async function save(t: Target): Promise<void> {
  *  scene up from there (arrive.ts). If the page goes away in the middle, the next load shows the
  *  reward as a plain note instead. */
 async function done(t: Target, id: string, name: string, pending: boolean, before: SavedProgress | null, after: SavedProgress): Promise<void> {
-  const r: Reward = { id, name, pending, before, after }, p = partyOf(id, before, after);
+  const r: Reward = { id, name, pending, before, after }, p = partyOf(id, before, after, SIZES, t.draft?.cuisine ?? t.dish.cuisine);
   sessionStorage.setItem('fa.reward', JSON.stringify(r));
   $('#cook').hidden = true;
-  await celebrate(r, spriteFor(t)).catch(e => console.error(e));
+  await celebrate(r, p, spriteFor(t)).catch(e => console.error(e));
   sessionStorage.removeItem('fa.reward');
-  sendArrival({ dish: id, fresh: p.firstCook, newCuisine: pending ? null : p.newCuisine, stars: p.prizes.flatMap(z => z.kind === 'star' ? [z.cuisine] : []) });
+  sendArrival({ dish: id, fresh: p.firstCook, newCuisine: pending ? null : p.newCuisine, stars: p.gains.flatMap(g => g.kind === 'cuisine' && g.stars > g.was ? [g.id] : []) });
   const { V } = (await import('./view')) as unknown as { V: { cx: number; cy: number; S: number } };
   sessionStorage.setItem('fa.view', JSON.stringify({ cx: V.cx, cy: V.cy, S: V.S }));
   await closeCover();
