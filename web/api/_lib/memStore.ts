@@ -67,8 +67,8 @@ export function memStore(seed: Partial<MemSeed> = {}): Store & {
     async insertIngredient(id, i) { ings.push({ id, name: i.name, status: 'live' }); return { id }; },
     async deletedCooks(player) { return cookRows.filter(c => c.player === player && c.deleted && !c.imported).map(({ deleted: _d, ...c }) => clone(c)); },
     async cooks(player) { return cookRows.filter(c => c.player === player && !c.deleted).map(({ deleted: _d, ...c }) => clone(c)); },
-    async cooksLoggedSince(player, since) {
-      return cookRows.filter(c => c.player === player && c.loggedAt !== null && c.loggedAt >= since).length;
+    async cooksLoggedSince(player, since, imported = false) {
+      return cookRows.filter(c => c.player === player && c.imported === imported && c.loggedAt !== null && c.loggedAt >= since).length;
     },
     async insertCook(c) {
       if (c.clientId && cookRows.some(x => x.player === c.player && x.clientId === c.clientId)) throw new TakenError('client id used');

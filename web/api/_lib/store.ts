@@ -173,7 +173,8 @@ export interface Store {
   /** This player's deleted, non-imported cooks (they keep their daily slots in the rules). */
   deletedCooks(player: string): Promise<CookRow[]>;
   /** Cooks this player logged at or after `since`, deleted ones included (for rate limits). */
-  cooksLoggedSince(player: string, since: string): Promise<number>;
+  /** Cooks logged since then, counting imports or dated cooks (each has its own daily write limit). */
+  cooksLoggedSince(player: string, since: string, imported?: boolean): Promise<number>;
   insertCook(c: Omit<CookRow, 'id'>): Promise<CookRow>;
   /** This player's cook with this client id, deleted or not. */
   cookByClientId(player: string, clientId: string): Promise<CookRow | null>;

@@ -90,6 +90,17 @@ export async function allowance(s: Store, player: string, kind: AiKind, now: str
   return 'ok';
 }
 
+/** What a player has left today of a limited kind: a count, or null when unlimited (admins). 0 when closed. */
+export async function aiLeft(s: Store, player: string, kind: AiKind, now: string, admin: boolean): Promise<number | null> {
+  const a = await allowance(s, player, kind, now, admin);
+  if (a === 'off' || a === 'budget') return 0;
+  const limit = PLAYER_LIMIT[kind];
+  if (admin || limit === undefined) return null;
+  if (a === 'player_limit') return 0;
+  const since = new Date(Date.parse(now) - 24 * 3600_000).toISOString();
+  return Math.max(0, limit - (await s.aiCount(player, kind, since, new Date(Date.parse(now) - STALE_MS).toISOString())));
+}
+
 export interface RunOpts<T> {
   player: string;
   kind: AiKind;

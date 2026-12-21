@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { RULES_VERSION } from '../../src/game/tables.js';
 import { memStore } from './memStore.js';
-import { COOKS_PER_DAY, deleteCook, getMe, patchProfile, postCook as postCookRaw, postDish, postIngredient, postRecompute } from './handlers.js';
+import { COOKS_PER_DAY, IMPORTS_PER_DAY, deleteCook, getMe, patchProfile, postCook as postCookRaw, postDish, postIngredient, postRecompute } from './handlers.js';
 import type { Store } from './store.js';
 
 /** postCook with a fresh client id unless the body names one. */
@@ -12,6 +12,16 @@ const A = '00000000-0000-0000-0000-00000000000a';
 const B = '00000000-0000-0000-0000-00000000000b';
 const NOW = '2026-12-16T20:00:00.000Z';
 const AT = '2026-12-16T14:00:00-05:00';
+
+describe('me', () => {
+  it('tells a player their AI uses left today, and an admin none are counted', async () => {
+    const s = memStore();
+    expect((await getMe(s, A, NOW)).body).toMatchObject({ ai: { checks: 3, sprites: 5 } });
+    await s.aiStart({ player: A, kind: 'sprite', dish: null, model: 'm', startedAt: NOW, reserveMicros: 0 });
+    expect((await getMe(s, A, NOW)).body).toMatchObject({ ai: { checks: 3, sprites: 4 } });
+    expect((await getMe(s, B, NOW, undefined, true)).body).toMatchObject({ ai: { checks: null, sprites: null } });
+  });
+});
 
 describe('cooks', () => {
   it('rejects hidden and unknown dishes', async () => {
@@ -43,6 +53,29 @@ describe('cooks', () => {
       expect((await deleteCook(s, A, (r.body as { cook: { id: string } }).cook.id, NOW)).status).toBe(200);
     }
     expect((await postCook(s, A, { dish: 'bulgogi', at: AT }, NOW)).status).toBe(429);
+  });
+  it('imports a cook: no date, outside the daily cook limit', async () => {
+    const s = memStore();
+    for (let i = 0; i < COOKS_PER_DAY; i++) await postCook(s, A, { dish: 'bulgogi', at: AT }, NOW);
+    const r = await postCookRaw(s, A, { dish: 'bulgogi', imported: true, clientId: crypto.randomUUID() }, NOW);
+    expect(r.status).toBe(201);
+    expect((r.body as { cook: Record<string, unknown> }).cook).toMatchObject({ imported: true, cookedAt: null, utcOffset: null, loggedAt: NOW });
+    expect((r.body as { progress: { dishes: Record<string, { cooks: number }> } }).progress.dishes.bulgogi.cooks).toBe(COOKS_PER_DAY + 1);
+  });
+  it('pays an imported cook even when the day is full', async () => {
+    const s = memStore({ dishes: Array.from({ length: 6 }, (_, i) => ({
+      id: `dish_${i}`, name: `Dish ${i}`, cuisines: ['korean'], ingredients: [], status: 'live' as const, source: 'research' as const,
+      addedBy: null, sprite: { v: 0 as const, handmade: true as const },
+    })) });
+    for (let i = 0; i < 5; i++) await postCook(s, A, { dish: `dish_${i}`, at: AT }, NOW);
+    const r = await postCookRaw(s, A, { dish: 'dish_5', imported: true, clientId: crypto.randomUUID() }, NOW);
+    expect((r.body as { progress: { dishes: Record<string, { rewarded: number }> } }).progress.dishes.dish_5.rewarded).toBe(1);
+  });
+  it('limits imports a day, apart from dated cooks', async () => {
+    const s = memStore();
+    for (let i = 0; i < IMPORTS_PER_DAY; i++) await postCook(s, A, { dish: 'bulgogi', imported: true }, NOW);
+    expect((await postCook(s, A, { dish: 'bulgogi', imported: true }, NOW)).status).toBe(429);
+    expect((await postCook(s, A, { dish: 'bulgogi', at: AT }, NOW)).status).toBe(201);
   });
   it('rejects malformed dish and cook ids', async () => {
     expect((await postCook(memStore(), A, { dish: 'bulgogi","japchae', at: AT }, NOW)).status).toBe(400);

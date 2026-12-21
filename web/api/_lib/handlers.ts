@@ -1,6 +1,6 @@
 // Endpoint logic, independent of HTTP and of Supabase so it can be tested with memStore.
 import { RULES_VERSION } from '../../src/game/tables.js';
-import { allowance } from './ai.js';
+import { aiLeft, allowance } from './ai.js';
 import { recompute } from './progress.js';
 import { SPRITE_MODEL } from './spriteGen.js';
 import { TakenError, type Profile, type Store } from './store.js';
@@ -10,6 +10,8 @@ export interface Result { status: number; body: unknown }
 
 /** Cooks a player may log per rolling 24 hours: far above real use (rewards stop at 5 a day). */
 export const COOKS_PER_DAY = 20;
+/** Imports a player may log a day: a write limit only, imports pay in full (Jonny, 2026-12-21). */
+export const IMPORTS_PER_DAY = 100;
 const NOTE_MAX = 500;
 const BAD_NAME = /[\u0000-\u001f<>*%,()"\\]/;
 const ID = /^[a-z0-9_]{1,64}$/;
@@ -54,7 +56,10 @@ export async function getMe(s: Store, uid: string, now: string, signInName?: str
   if (!progress || progress.rulesVersion < RULES_VERSION) progress = await recompute(s, uid, now);
   // shown until the site marks them seen (PATCH /api/profile { seenNotices }), so a lost response loses none
   const notices = await s.notices(uid);
-  return ok(admin ? { profile, progress, notices, pendingCount: (await s.pendingDishes()).length } : { profile, progress, notices });
+  // AI uses left today (null: unlimited), for the counters in the cook panel
+  const [checks, sprites] = await Promise.all([aiLeft(s, uid, 'check', now, admin), aiLeft(s, uid, 'sprite', now, admin)]);
+  const ai = { checks, sprites };
+  return ok(admin ? { profile, progress, notices, ai, pendingCount: (await s.pendingDishes()).length } : { profile, progress, notices, ai });
 }
 
 /** The map's size in its own units (the Patterson world in geo.json); a home must lie inside it. */
@@ -122,14 +127,17 @@ export async function patchProfile(s: Store, uid: string, body: unknown, now: st
  * only when no sprite set can be drawn for them right now. The first pick to land wins.
  */
 export async function postCook(s: Store, uid: string, body: unknown, now: string): Promise<Result> {
-  if (!isObj(body) || typeof body.dish !== 'string' || !ID.test(body.dish) || typeof body.at !== 'string'
+  // imported: an undated cook from before the log, open to every player (Jonny, 2026-12-21): no date,
+  // so it takes no daily slot and pays in full, like the first import
+  const imported = isObj(body) && body.imported === true;
+  if (!isObj(body) || typeof body.dish !== 'string' || !ID.test(body.dish) || (!imported && typeof body.at !== 'string')
     || typeof body.clientId !== 'string' || !UUID.test(body.clientId)) return err(400, 'expected { dish, at, clientId }');
   if (!optStr(body.note, NOTE_MAX)) return err(400, `note must be at most ${NOTE_MAX} characters`);
   const clientId = body.clientId.toLowerCase();
   const earlier = await s.cookByClientId(uid, clientId);
   if (earlier) return ok({ cook: earlier, progress: await s.progress(uid) });
   const since = new Date(Date.parse(now) - 24 * 3600_000).toISOString();
-  if ((await s.cooksLoggedSince(uid, since)) >= COOKS_PER_DAY) return err(429, 'too many cooks logged today');
+  if ((await s.cooksLoggedSince(uid, since, imported)) >= (imported ? IMPORTS_PER_DAY : COOKS_PER_DAY)) return err(429, 'too many cooks logged today');
   let dish = (await s.dishes([body.dish])).find(d => d.id === body.dish);
   // a pending dish is open only to the player who proposed it, players who already joined it, and a
   // player whose dish check (checkId) just matched it
@@ -139,7 +147,7 @@ export async function postCook(s: Store, uid: string, body: unknown, now: string
       && ((await s.check(body.checkId, uid, now))?.verdict as { join?: string } | null)?.join === dish.id;
     if (!joined) dish = undefined;
   }
-  const problem = checkCook({ dish: body.dish, at: body.at }, dish, now);
+  const problem = checkCook({ dish: body.dish, at: imported ? null : body.at as string }, dish, now);
   if (problem || !dish) return err(400, problem ?? 'unknown dish');
 
   // a pick for a dish someone else drew first: show them the winner, save nothing
@@ -163,8 +171,7 @@ export async function postCook(s: Store, uid: string, body: unknown, now: string
   let cook;
   try {
     cook = await s.insertCook({
-      player: uid, dish: body.dish, cookedAt: new Date(Date.parse(body.at)).toISOString(), utcOffset: parseOffset(body.at),
-      loggedAt: now, imported: false, note: typeof body.note === 'string' && body.note.trim() ? body.note.trim() : null, clientId,
+      player: uid, dish: body.dish, ...when(imported ? null : body.at as string, now), note: typeof body.note === 'string' && body.note.trim() ? body.note.trim() : null, clientId,
     });
   } catch (e) {
     // the same request twice at once: answer with the one that landed
@@ -172,6 +179,12 @@ export async function postCook(s: Store, uid: string, body: unknown, now: string
     return ok({ cook: await s.cookByClientId(uid, clientId), progress: await s.progress(uid) });
   }
   return ok({ cook, before, progress: await recompute(s, uid, now) }, 201);
+}
+
+/** The time fields of a new cook, logged now: dated, or undated for an import (at null). */
+export function when(at: string | null, now: string): { cookedAt: string | null; utcOffset: number | null; loggedAt: string | null; imported: boolean } {
+  if (at === null) return { cookedAt: null, utcOffset: null, loggedAt: now, imported: true };
+  return { cookedAt: new Date(Date.parse(at)).toISOString(), utcOffset: parseOffset(at), loggedAt: now, imported: false };
 }
 
 export async function deleteCook(s: Store, uid: string, id: string, now: string): Promise<Result> {
