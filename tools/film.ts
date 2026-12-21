@@ -60,7 +60,7 @@ const SCENES: Record<string, (b: any) => Promise<void>> = {
     await r.p.click('[data-a="save"]');
     await r.roll(500);
     await settle(r, () => r.p.$eval('#party', (e: any) => !e.hidden));
-    await r.roll(8600);
+    await r.roll(9600);
     await r.p.click('#party [data-a="go"]');
     await r.roll(700).catch(() => {}); // the page reloads under the closed iris
     // the reload runs in real time, then the clock stops again as the map appears
@@ -73,8 +73,15 @@ const SCENES: Record<string, (b: any) => Promise<void>> = {
     await log(r, 'doenjang', 'doenjang_jjigae');
     await r.p.click('[data-a="save"]');
     await settle(r, () => r.p.$eval('#party', (e: any) => !e.hidden));
-    await r.roll(6500);
+    await r.roll(8000);
   }),
+  // a third cook that pays everything at once: staple, region star, ingredient level, player level
+  feast: b => film(b, 'feast', {}, async r => {
+    await log(r, 'wonton noodle', 'wonton_noodle_soup');
+    await r.p.click('[data-a="save"]');
+    await settle(r, () => r.p.$eval('#party', (e: any) => !e.hidden));
+    await r.roll(9500);
+  }, [1280, 720]),
   rooms: b => film(b, 'rooms', {}, async r => {
     await r.roll(200);
     await r.p.keyboard.press('2'); await settle(r, () => r.p.$eval('#book', (e: any) => !e.hidden));
@@ -125,7 +132,7 @@ const SCENES: Record<string, (b: any) => Promise<void>> = {
     await log(r, 'tacos al pastor', 'tacos_al_pastor');
     await r.p.click('[data-a="save"]');
     await settle(r, () => r.p.$eval('#party', (e: any) => !e.hidden));
-    await r.roll(8800);
+    await r.roll(9600);
   }, [390, 844]),
 };
 

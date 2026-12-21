@@ -43,7 +43,7 @@ npm run site                                  # typecheck + production build int
 npm test                                      # rules module unit tests (Vitest)
 npm run shots [url]                           # screenshots into build/shot_*.png (default url: dev server with ?debug)
 npx --prefix web vite-node tools/shots_cook.ts # cook, new-dish and queue screens against a mocked backend (see the file for the dev server line)
-npx --prefix web vite-node tools/film.ts [scene] # animation clips: newdish again rooms sprites map hud title queue phone (needs ffmpeg)
+npx --prefix web vite-node tools/film.ts [scene] # animation clips: newdish again feast rooms sprites map hud title queue phone (needs ffmpeg)
 npm run sprites && npm run paint && npm run export   # after changing tree sprites or map painting
 npm run all                                   # full map rebuild: geo + sprites + paint + export + check (about 4 minutes)
 npm run check                                 # place and enclosed-patch checks
@@ -81,7 +81,7 @@ module (they start with `// @ts-nocheck`; new modules must be strict TypeScript)
 | `fx.ts` | Particles over the page (sparks, dust, steam, stars, XP orbs, confetti) |
 | `pages.ts`, `icons.ts` | The page leaf between rooms; animated toolbar icons and waiting pictures |
 | `cover.ts` | Loading cover: the pot and the pixel iris, also closed over the reload after a save |
-| `celebrate.ts`, `game/party.ts` | Reward scene after a cook; `partyOf` lists what changed between two server snapshots (XP, region and ingredient bars) |
+| `celebrate.ts`, `game/party.ts` | Reward scene after a cook; `partyOf` lists what changed between two server snapshots (XP and the awards that paid it, region and ingredient bars) |
 | `arrive.ts`, `mapfx.ts` | Back on the map after a cook: the dish lands, colour spreads, stars pop; map particles and dish poses |
 
 `window.__fa` (a debug hook used by test scripts) exists only in dev or with `?debug` in the URL.

@@ -29,7 +29,7 @@ export interface ProfilePatch {
   chefName?: string; username?: string; avatarDish?: string | null; home?: { x: number; y: number } | null;
   favoriteCuisine?: string | null; onboarded?: true;
 }
-export interface SavedProgress { xp: number; cuisines: GameState['cuisines']; ingredients: GameState['ingredients']; dishes: GameState['dishes'] }
+export interface SavedProgress { xp: number; cuisines: GameState['cuisines']; ingredients: GameState['ingredients']; dishes: GameState['dishes']; awards?: string[] }
 /** Word from Jonny's queue about a dish this player proposed or cooked. */
 export interface Notice { id: string; kind: 'approved' | 'merged' | 'rejected'; dish: string; into: string | null; createdAt: string }
 
@@ -100,7 +100,7 @@ export async function loadPlayer(): Promise<void> {
     P = {
       signedIn: true, profile: me.profile, dishes, loadFailed: false, notices: me.notices ?? [], pendingCount: me.pendingCount ?? null,
       ai: me.ai ?? { checks: null, sprites: null },
-      state: { xp: pr.xp, level: levelFor(pr.xp), cuisines: pr.cuisines, ingredients: pr.ingredients, dishes: pr.dishes, events: [], awards: [] },
+      state: { xp: pr.xp, level: levelFor(pr.xp), cuisines: pr.cuisines, ingredients: pr.ingredients, dishes: pr.dishes, events: [], awards: pr.awards ?? [] },
     };
   } catch (e) {
     console.warn('could not load your save', e);
@@ -194,7 +194,8 @@ export async function cookHistory(dish: string): Promise<HistoryRow[]> {
 
 /** `imported`: an undated cook from before the log; it has no `at`. */
 export interface CookBody { dish: string; at?: string; imported?: true; note?: string; clientId: string; pick?: { draftId: string; option: number }; plate?: true; checkId?: string }
-export interface Saved { cook: { id: string; dish: string }; before: SavedProgress | null; progress: SavedProgress }
+/** `before` is missing when a repeated request found the cook already saved. */
+export interface Saved { cook: { id: string; dish: string }; before?: SavedProgress | null; progress: SavedProgress }
 export const logCook = (b: CookBody) => post('/api/cooks', b) as Promise<Saved>;
 export const removeCook = (id: string) => api(`/api/cooks/${encodeURIComponent(id)}`, { method: 'DELETE' });
 export interface SpriteSet { draftId: string; options: Step[][]; setsLeft?: number | null }
