@@ -62,7 +62,7 @@ Supabase Postgres, `@anthropic-ai/sdk`, Python seed tools.
 ### Task 2: Schema and store
 
 **Files:**
-- Create: `supabase/migrations/20261217000000_cook_logging.sql`
+- Create: `supabase/migrations/20261217133052_cook_logging.sql`
 - Modify: `web/api/_lib/store.ts`, `web/api/_lib/memStore.ts`, `web/api/_lib/supabaseStore.ts`, their tests, `tools/seed.py`
 
 **Interfaces (Store additions; memStore and supabaseStore both implement them):**
