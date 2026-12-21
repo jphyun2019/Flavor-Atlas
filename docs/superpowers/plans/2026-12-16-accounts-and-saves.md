@@ -35,7 +35,7 @@
 ### Task 1: Schema and row-level security
 
 **Files:**
-- Create: `supabase/migrations/20261216000000_accounts.sql`
+- Create: `supabase/migrations/20261216193640_accounts.sql`
 
 **Interfaces:**
 - Produces: tables `cuisines`, `ingredients`, `dishes`, `profiles`, `cooks`, `progress` with columns exactly as the spec's Schema section (snake_case), plus a unique index `dishes_name_cuisine` on `(lower(regexp_replace(trim(name), '\s+', ' ', 'g')), (cuisines[1]))` and the same normalized-name unique index on `ingredients`.
