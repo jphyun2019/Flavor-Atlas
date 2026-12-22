@@ -8,7 +8,8 @@ import { AR, FH, FS, FW, HB, WW, dishes, hubs } from './world';
 import { T } from './physics';
 import { hover, sDish } from './input';
 import { dishLabel, nameLabel } from './landmark';
-import { drawLife, houseOf, plotBox } from './grow';
+import { drawLife, drawLitHouse, houseOf, plotBox } from './grow';
+import { litShape } from './pix';
 import { FLAG_AX, FLAG_AY, FLAG_H, FLAG_W, ROW_H, ROW_W, WAVES, flagPole, starRow } from './flagpole';
 import { drawGround, drawOver, drawPartingClouds, hubScale, poseOf, wisp } from './mapfx';
 function clearDishLabels(){}
@@ -111,14 +112,17 @@ function draw(){
  const placed=[],bord=[...hubs].sort((p,q)=>(q===st.sel||q===hover)-(p===st.sel||p===hover)||q.dishes.length-p.dishes.length||(q.c.size||0)-(p.c.size||0));
  const hitR=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];
  hubs.forEach(H=>H.bb=null);
- const FK=2,poleX=15; // flags keep one size at every zoom, 2 screen px per art px; the pole stands left of the name's centre
+ // flags share the map's pixel size, so they grow with the buildings, but stay readable far away; the pole
+ // stands left of the name's centre. The star row keeps the size of the name.
+ const FK=Math.max(1.5,FS*V.S),SK=Math.min(2,FK),poleX=15;
  for(const H of bord){const force=H===st.sel||H===hover;
   const[ax,ay]=P2(H.bx??H.x,H.by??H.y),x=Math.round(ax),y=Math.round(ay);
   const lb=nameLabel(H.c.name,H.h,H.disc);
   // the pole stands on the ground, or on the roof of the building
   const hs=houseOf(H),u=FS*V.S,foot=hs?Math.round(y-(plotBox(H).up-2)*u):y;
-  const top=foot-FLAG_AY*FK,ly=y+2+(hs?Math.round(plotBox(H).down*u):0),sy=ly+lb.cssH-2,w=Math.max(FLAG_W*FK,lb.cssW,H.disc?ROW_W*FK:0),bottom=H.disc?sy+ROW_H*FK:ly+lb.cssH;
-  const box=[x-w/2,top,x+w/2,bottom];
+  const top=foot-FLAG_AY*FK,ly=y+2+(hs?Math.round(plotBox(H).down*u):0),sy=ly+lb.cssH-2,w=Math.max(FLAG_W*FK,lb.cssW,H.disc?ROW_W*SK:0),bottom=H.disc?sy+ROW_H*SK:ly+lb.cssH;
+  // the flag flies to the right, so the left side only holds the name and the building
+  const lw=Math.max(lb.cssW,H.disc?ROW_W*SK:0)/2,pw=hs?0:poleX*FK/2,box=[x-Math.max(lw,hs?plotBox(H).hw*u:pw+FLAG_AX*FK),top,x+Math.max(lw,(FLAG_W-FLAG_AX)*FK-pw),bottom];
   const onScreen=!(x<-w||x>cw+w||bottom<-20||top>ch+20);
   // shown unless zoomed out too far or crowded out by a flag placed before it
   const show=onScreen&&(force||(V.S>=BANNER_S&&!placed.some(q=>hitR(box,q))));
@@ -128,13 +132,15 @@ function draw(){
   if(show){placed.push(box);H.bb=box;H.bpx=w/2+6;H.btp=hs?y-foot+20:y-top;H.bbp=bottom-y}
   const e=H.va*H.va*(3-2*H.va),sc=(.6+.4*e)*hubScale(H);
   c.globalAlpha=e;
-  const px=x-(hs?0:poleX*FK/2)-FLAG_AX*FK,fw=Math.round(FLAG_W*sc)*FK,fh=Math.round(FLAG_H*sc)*FK;
-  if(force){c.fillStyle='rgba(255,236,170,.45)';c.beginPath();c.ellipse(hs?x:px+FLAG_AX*FK,y,hs?15*u:18,hs?5*u:6,0,0,7);c.fill()}
+  const px=x-pw-FLAG_AX*FK,fw=FLAG_W*sc*FK,fh=FLAG_H*sc*FK;
   const fr=RM?0:Math.floor(T*7+H.x*.013)%WAVES;
   c.imageSmoothingEnabled=false;
-  c.drawImage(flagPole(H.id,H.disc,fr),px,foot-FLAG_AY*sc*FK,fw,fh);
+  const flag=flagPole(H.id,H.disc,fr),fy=foot-FLAG_AY*sc*FK,o1=sc*FK;
+  // selected: a light outline around the building and its flag, as on dishes
+  if(force){c.drawImage(litShape(flag),px-o1,fy-o1,fw+2*o1,fh+2*o1);drawLitHouse(c,H,FS,hubScale(H),P2,V.S)}
+  c.drawImage(flag,px,fy,fw,fh);
   c.drawImage(lb,Math.round(x-lb.cssW/2),ly,lb.cssW,lb.cssH);
-  if(H.disc)c.drawImage(starRow(H.cs.stars),Math.round(x-ROW_W*FK/2),sy,ROW_W*FK,ROW_H*FK);c.globalAlpha=1}
+  if(H.disc)c.drawImage(starRow(H.cs.stars),Math.round(x-ROW_W*SK/2),sy,ROW_W*SK,ROW_H*SK);c.globalAlpha=1}
  // dish names last, skipping any that would cover a landmark or another name
  dl.sort((a,b)=>b.pri-a.pri);
  for(const L of dl){let box=[L.x+2,L.y+2,L.x+L.lb.cssW-2,L.y+L.lb.cssH-2];if(!L.pri&&placed.some(q=>hitR(box,q)))continue;

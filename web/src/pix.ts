@@ -117,6 +117,20 @@ export function outlinedText(str: string, font: string, col: string, outline: st
   return crop(cv);
 }
 
+const lits = new WeakMap<HTMLCanvasElement, HTMLCanvasElement>();
+/** The shape of a sprite one pixel larger all round, in the light colour of a selection. Drawn behind it. */
+export function litShape(cv: HTMLCanvasElement): HTMLCanvasElement {
+  const hit = lits.get(cv);
+  if (hit) return hit;
+  const { cv: out, c } = canvas(cv.width + 2, cv.height + 2);
+  for (const [x, y] of [[0, 1], [2, 1], [1, 0], [1, 2]]) c.drawImage(cv, x, y);
+  c.globalCompositeOperation = 'source-in';
+  c.fillStyle = '#fff6d0';
+  c.fillRect(0, 0, out.width, out.height);
+  lits.set(cv, out);
+  return out;
+}
+
 /** Trim fully clear rows and columns. */
 export function crop(cv: HTMLCanvasElement): HTMLCanvasElement {
   const c = cv.getContext('2d')!;

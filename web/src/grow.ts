@@ -4,7 +4,7 @@
 import PLOTS from './generated/plots.json';
 import { RM } from './core';
 import { house, stageOf, type House } from './houses';
-import { canvas, sprite, type Pal } from './pix';
+import { canvas, litShape, sprite, type Pal } from './pix';
 
 interface Dish { x: number; y: number; w: number }
 export interface Land { id: string; disc: boolean; cs: { stars: number }; c: { region: string }; dishes: Dish[]; x: number; y: number; bx?: number; by?: number; stage?: number }
@@ -23,6 +23,11 @@ export function settlePlots(hubs: Land[], FS: number): void {
   }
 }
 export function houseOf(H: Land): House | null { return H.stage ? house(H.c.region, H.stage) : null; }
+/** Where a land's building stands, in map units; `k` squashes it. */
+function houseRect(H: Land, h: House, FS: number, k: number): [number, number, number, number] {
+  const x = Math.round(H.bx! / FS), y = Math.round(H.by! / FS) + BASE, hh = h.h * k, ww = h.w * (2 - k);
+  return [Math.round(x - ww / 2) * FS, Math.round(y - hh) * FS, ww * FS, hh * FS];
+}
 /** Half width, height above and depth below the plot point that dishes keep clear of, in art pixels. */
 export function plotBox(H: Land): { hw: number; up: number; down: number } {
   const h = houseOf(H);
@@ -109,8 +114,17 @@ export function drawLife(c: Ctx, hubs: Land[], FS: number, t: number, seen: (x: 
     }
     const h = houseOf(H);
     if (!h || !seen(H.bx!, H.by!, 80)) continue;
-    const x = Math.round(H.bx! / FS), y = Math.round(H.by! / FS) + BASE, k = scale(H), hh = h.h * k, ww = h.w * (2 - k);
+    const x = Math.round(H.bx! / FS), y = Math.round(H.by! / FS) + BASE;
     c.fillRect((x - h.w / 2 - 1) * FS, (y - 1) * FS, (h.w + 3) * FS, 3 * FS);
-    at(h.cv, x - ww / 2, y - hh, ww, hh);
+    c.drawImage(h.cv, ...houseRect(H, h, FS, scale(H)));
   }
+}
+
+/** The building of the selected land again, with a light outline. In screen pixels: `P2` places a map point, `S` is the zoom. */
+export function drawLitHouse(c: Ctx, H: Land, FS: number, k: number, P2: (x: number, y: number) => number[], S: number): void {
+  const h = houseOf(H);
+  if (!h) return;
+  const [mx, my, mw, mh] = houseRect(H, h, FS, k), [x, y] = P2(mx, my), w = mw * S, t = mh * S, ex = w / h.w, ey = t / h.h;
+  c.drawImage(litShape(h.cv), x - ex, y - ey, w + 2 * ex, t + 2 * ey);
+  c.drawImage(h.cv, x, y, w, t);
 }
