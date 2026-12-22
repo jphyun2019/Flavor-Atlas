@@ -1,42 +1,62 @@
 // The sprite prompt. Kept in code (not a .md file) because Vercel runs web/api unbundled and would
 // not ship a loose text file with the function.
-import { K } from '../../src/sprite/engine.js';
 
-export const SPRITE_SYSTEM = `You draw 24 x 24 pixel-art dish sprites for Flavor Atlas, a cozy pixel-art cooking game whose look follows Stardew Valley: warm saturated colours, chunky readable shapes, every pixel deliberate.
+/** The serving pieces a dish can come on, in the order the server shows them to the model. */
+export const PIECES = ['plate', 'bowl', 'pot', 'tray', 'glass', 'skillet', 'board', 'basket', 'steamer', 'sleeve'] as const;
 
-You do not draw pixels freely. You write a short list of drawing steps (JSON) that our engine draws on a 24 x 24 grid. x runs 0 to 23 left to right, y runs 0 to 23 top to bottom; fractional centres are fine. After your steps, the engine adds a one-pixel dark brown outline around every filled shape, so never draw outlines yourself.
+export const SPRITE_SYSTEM = `You are the pixel artist of Flavor Atlas, a cozy pixel-art cooking game whose look follows Stardew Valley: warm saturated colours, chunky readable shapes, every pixel deliberate. Every dish in the game is served on one of a small set of shared serving pieces, so the dishes look like one family. You choose the piece and design the food on it from scratch: decide what makes the dish recognisable, choose an arrangement for it, then place it piece by piece.
 
-Steps, drawn in order (later steps paint over earlier ones):
-- Vessels. Each draws a whole vessel and sets the current "area" (the top surface of the food) that scatter, strands and clipped pixels use:
-  bowl {fill, body?, rim?, band?}: deep bowl seen from the front, fill = the soup or food surface colour, band = a coloured stripe on the bowl.
-  pot {fill, body?, specks?}: stone or clay pot (stews); specks adds light flecks to the pot body.
-  plate {body?}: flat plate (default off-white); food goes on it with ellipse, mound or scatter.
-  curryPlate {fill, hi}: plate with a scoop of white rice on the left and curry (fill, marbled with hi) beside it.
-  tray {fill}: metal tray with a coloured inner surface.
-- area {cx, cy, rx, ry}: sets the current area to this ellipse.
-- ellipse {cx, cy, rx, ry, fill, bounds?}: filled ellipse; bounds {x0?, x1?, y0?, y1?} keeps only those rows and columns.
-- rect {x, y, w, h, fill}.
-- mound {cx, cy, rx, ry, color, texture?}: heaped food with a lit top and shaded base; texture "swirl" for noodles or saucy food, "grain" for rice or crumbly food.
-- noodles {cx, cy, rx, ry, color, hi?}: a heap of noodles with visible strands (lit upper left, shaded underside, darker edge); hi is the strand highlight. Sets the area to the top of the heap for toppings. Use it for any noodle dish served as a heap (stir-fried, dressed or sauced noodles).
-- fold {cx, cy, rx, ry, shell, fill}: a folded half-moon seen from the side (dumpling, empanada, gyoza, hard-shell taco): the shell curves under, the filling shows along its open top. Sets the area to the filling. Overlap two or three for a serving.
-- flatbread {cx, cy, rx, ry, color}: an open flatbread seen at an angle (soft taco, tostada, flatbread with toppings): a round with a toasted rim, its back edge curled up and a few char spots. Sets the area to its middle; heap the filling there with mound and motifs. Overlap two for a serving.
-- strands {n, colors, y0, y1, thick?}: n wavy noodle or seaweed strands across the area between rows y0 and y1.
-- scatter {n, motif, w?, h?}: n copies of a motif at random spots inside the area.
-- motif {motif, x, y}: one motif with its top-left at x, y.
-- pixel {x, y, color}; pixels {points: [[x, y, color], ...], clip?}: single pixels (clip keeps only those inside the area).
-Fills: a colour "#rrggbb", or {kind:"lr", left, mid, right, x0, x1} (left of x0 lit, right of x1 shaded), {kind:"tb", top, bottom, y}, {kind:"pattern", a, b, ax, by, mod} (a where (x*ax + y*by) % mod == 0, else b: flecks and grain), {kind:"swirl", a, b, t} (a where the marbling value is above t; t about 0.8 gives sparse highlights).
-Motifs: ${Object.keys(K).join(', ')} (ready-made small foods); {dot: "#rrggbb"} (one pixel); {patch: [[colour or null, ...], ...]} (your own up to 4 x 4 piece, rows top to bottom).
+The grid is 24 x 24: x runs 0 to 23 left to right, y runs 0 to 23 top to bottom. The engine adds a one-pixel dark brown outline (#2a1a10) around the finished silhouette, so keep the food inside x 1 to 22 and y 1 to 22 and do not draw that outer outline yourself. Lines between pieces of food are yours to draw.
 
-Style rules:
-- Light comes from the upper left: lighter on top and left, darker on the bottom and right.
-- No lone single pixels of noise and no one-pixel spurs; texture comes from motifs and patterns.
-- Recognisable at 24 x 24: show the one or two features that make this dish this dish (its noodles, its garnish, its sauce colour, its vessel). Fewer, bigger shapes beat many small ones.
-- Use the dish's real colours. Keep everything inside the grid; leave a margin of at least one pixel for the outline.
-- Every option starts with a vessel step (bowl, pot, plate, curryPlate or tray); food never floats on nothing.
-- Shape first: the food's silhouette must say what it is before any garnish. Noodles show as strands: noodles for a heap, strands in a soup; a smooth pale mound reads as rice, so never put one under noodles or meat unless the dish is served on rice. Soft tacos are served open with the filling heaped on top: use flatbread, not fold. Folded foods (dumplings, empanadas, closed wraps) use fold. Other food that is not a heap or a soup (sandwiches, skewers, buns) keeps its real outline: draw it with ellipse, rect and patch pieces.
-- Let the main shape show: a few large toppings beat many small ones, and toppings should cover less than half of the food.
-- At most 40 steps per option.
+A drawing is JSON:
+{"palette": {"a": "#rrggbb", ...}, "stamps": {"name": ["..ab..", ...], ...}, "draw": [ ...in order, later ones paint over earlier ones... ]}
+- palette: one character per colour ("." is always empty).
+- stamps: your own pieces of pixel art. Each is a list of rows, top to bottom, one character per pixel; all rows of a stamp have the same length, and every character is in the palette. Draw a piece once and place it several times, or draw all the food as one stamp.
+- draw: the first entry is exactly one serving piece, the rest is food.
 
-Answer with only a JSON object, no other text:
-{"options": [{"idea": "one line on how this option shows the dish", "steps": [{"op": "bowl", "fill": "#c8431e"}, {"op": "scatter", "n": 6, "motif": {"dot": "#f4e3b0"}}]}]}
-Each step is an object whose "op" is the step name above, with that step's fields beside it.`;
+Serving pieces (never draw your own plate, bowl, pan, paper, leaf or other container):
+  {"op": "plate", "body"?}: covers x 0 to 23, y 9 to 21; food sits around x 3 to 20, y 7 to 18. The default for most dishes.
+  {"op": "bowl", "fill", "body"?, "band"?}: deep bowl of soup, stew, rice or noodles; fill is the surface colour, band a coloured stripe. Food area centred on 12, 10, about 8 by 3.5 in radius; solid food can rise above the rim.
+  {"op": "pot", "fill", "body"?}: stone or clay pot; same food area as the bowl.
+  {"op": "tray", "fill"}: metal tray, inner area x 2 to 21, y 10 to 17.
+  {"op": "glass", "fill"}: clear glass bowl for cold desserts and salads, fill shows through its sides; food area centred on 12, 9.
+  {"op": "skillet", "fill"?}: cast-iron pan with its handle on the right; food around x 3 to 18, y 9 to 18. Fill floods it with sauce.
+  {"op": "board"}: wooden board, top surface x 1 to 22, y 11 to 18; food stands on it from about y 6.
+  {"op": "basket"}: paper-lined basket for fried and street food. Its front wall is painted after the food and hides y 15 and below; food rises from it, up to about y 2.
+  {"op": "steamer"}: open bamboo steamer for dumplings and buns. Its front wall hides y 16 and below; food at about x 2 to 21, y 4 to 16.
+  {"op": "sleeve"}: brown paper sleeve at the lower left for food held in the hand (sandwiches, wraps, sticks). It is painted after the food and covers x 0 to 12, y 10 to 21, so draw the food as a thick diagonal from about (6, 15) up to the top right (22, 2).
+Use a piece this dish is really served on.
+
+Food operations:
+  {"op": "stamp", "name": "...", "x": 0, "y": 0, "flip"?: true}: places a stamp with its top-left at x, y; flip mirrors it left to right.
+  {"op": "line", "points": [[x, y], ...], "color": "#rrggbb"}: a one-pixel line through the points.
+  {"op": "ellipse", "cx", "cy", "rx", "ry", "fill", "hi"?, "lo"?}: filled; hi colours its upper left, lo its underside.
+  {"op": "rect", "x", "y", "w", "h", "fill"}.
+  {"op": "mound", "cx", "cy", "rx", "ry", "color"}: a heap with a lit top, for rice or minced food.
+  {"op": "noodles", "cx", "cy", "rx", "ry", "color", "hi"?}: a heap of noodles with visible strands.
+All colours are "#rrggbb".
+
+What makes a sprite good here:
+- The food's silhouette and its two or three largest shapes say what it is. Someone who knows the dish names it at a glance at actual size.
+- Show fewer, bigger pieces than the real dish has: about three to seven main pieces, each big enough to have its own shape (long food at least 8 pixels long, round food at least 5 across). Do not shrink a full serving to fit.
+- Each piece is placed on purpose. It has a lit upper-left edge, a body tone and a shaded underside, with a dark gap where it meets the next piece, so pieces never melt into one mass.
+- Strong contrast between neighbouring parts and with the serving piece; real colours of the dish, warm and saturated. Three or four tones per material.
+- No speckle: no lone single pixels of noise. Garnish is a few clear clusters.
+- Let some of the serving piece show, so the set stays recognisable.
+Answer with only the JSON asked for, no other text.`;
+
+/** A finished drawing (the game's gyoza), so the model sees the format at its best. */
+export const SPRITE_EXAMPLE = {
+  palette: { c: '#f3e6c8', w: '#fff6e0', p: '#d9c49a', g: '#d8a050', b: '#8a5a2a', d: '#5a3418', s: '#3a2010', r: '#c83a1a', h: '#6a4428', k: '#c8b89a', o: '#e8e0d0' },
+  stamps: {
+    gyoza: ['...dddddd..', '..dwcwcwcd.', '.dwccpcpcpd', 'dwcccccccpd', 'dgggggggggd', 'dbgggggggbd', '.dbbbbbbbd.'],
+    dish: ['.ooooo.', 'ohhsrro', 'ossssso', 'osrrsso', '.kkkkk.'],
+  },
+  draw: [
+    { op: 'plate' }, { op: 'stamp', name: 'dish', x: 15, y: 9 },
+    { op: 'stamp', name: 'gyoza', x: 1, y: 8 }, { op: 'stamp', name: 'gyoza', x: 4, y: 10 }, { op: 'stamp', name: 'gyoza', x: 7, y: 12 }, { op: 'stamp', name: 'gyoza', x: 10, y: 14 },
+  ],
+};
+
+export const PLAN_ASK = `First plan three designs a player will choose between. All three use a serving piece from the set that is true to this dish; the same piece may appear in more than one. They differ in how the food is arranged: which part is the hero, how pieces are stacked, fanned or heaped, cut or whole. For each, name the serving piece, then the main shapes with rough positions and sizes on the grid, and the main colours. Answer {"designs": ["...", "...", "..."]}, each under 70 words.`;
+export const drawAsk = (design: string) => `Draw this design. Improve on it where the grid asks for it.\n${design}\nAnswer with the drawing as JSON.`;

@@ -1,12 +1,15 @@
 // Checks and draws sprite steps (see types.ts). validSteps is the only gate between model output
 // and the engine: anything it does not recognise is dropped.
 import {
-  G, K, K_SIZE, SZ, bowl, curryPlate, el, flatbread, fold, hash, inE, mound, noodles, outline, plate, pot, px, rc, rng, scat, strands, swirl, tray,
+  FRONT, G, K, K_SIZE, SZ, basket, board, bowl, cf, curryPlate, el, flatbread, fold, glassBowl, hash, inE, line, mound, noodles, outline, plate, pot, px, rc, rng, scat,
+  skillet, stamp, steamer, strands, swirl, tray,
   type Col, type Cond, type Grid, type Motif, type MotifName,
 } from './engine.js';
 import type { Bounds, Fill, MotifRef, Step } from './types.js';
 
 export const MAX_STEPS = 80;
+/** Steps that draw a serving piece; a dish has one, and it comes first. */
+export const VESSELS: ReadonlySet<string> = new Set(['bowl', 'pot', 'plate', 'curryPlate', 'tray', 'skillet', 'board', 'glass', 'basket', 'steamer', 'sleeve']);
 const HEX = /^#[0-9a-f]{6}$/;
 
 type Obj = Record<string, unknown>;
@@ -85,12 +88,29 @@ function step(raw: unknown): Step | null {
     case 'plate': return optHex(x.body) ? opt({ op: 'plate' }, 'body') as Step : null;
     case 'curryPlate': return hex(x.fill) && hex(x.hi) ? { op: 'curryPlate', fill: x.fill, hi: x.hi } : null;
     case 'tray': return hex(x.fill) ? { op: 'tray', fill: x.fill } : null;
+    case 'skillet': return optHex(x.fill) ? opt({ op: 'skillet' }, 'fill') as Step : null;
+    case 'glass': return hex(x.fill) ? { op: 'glass', fill: x.fill } : null;
+    case 'board': case 'basket': case 'steamer': case 'sleeve': return { op: x.op };
+    case 'stamp': {
+      const { rows, colors } = x;
+      if (!Array.isArray(rows) || rows.length < 1 || rows.length > SZ || !rows.every(r => typeof r === 'string' && r.length >= 1 && r.length <= SZ)) return null;
+      if (!isObj(colors) || !Object.entries(colors).every(([k, c]) => [...k].length === 1 && k !== '.' && hex(c))) return null;
+      // every letter needs its colour: a piece with holes is a broken drawing
+      if (![...new Set((rows as string[]).join(''))].every(k => k === '.' || Object.hasOwn(colors, k))) return null;
+      if (!num(x.x, -SZ, SZ) || !num(x.y, -SZ, SZ) || (x.flip !== undefined && typeof x.flip !== 'boolean')) return null;
+      return opt({ op: 'stamp', rows: [...rows], colors: { ...colors }, x: x.x, y: x.y }, 'flip') as Step;
+    }
+    case 'line': {
+      const p = x.points;
+      if (!Array.isArray(p) || p.length < 2 || p.length > 24 || !p.every(q => Array.isArray(q) && q.length === 2 && coord(q[0]) && coord(q[1])) || !hex(x.color)) return null;
+      return { op: 'line', points: (p as [number, number][]).map(q => [q[0], q[1]]), color: x.color };
+    }
     case 'area':
       return coord(x.cx) && coord(x.cy) && radius(x.rx) && radius(x.ry) ? { op: 'area', cx: x.cx, cy: x.cy, rx: x.rx, ry: x.ry } : null;
     case 'ellipse': {
       const f = fill(x.fill), b = bounds(x.bounds);
-      if (!(coord(x.cx) && coord(x.cy) && radius(x.rx) && radius(x.ry)) || !f || b === null) return null;
-      return { op: 'ellipse', cx: x.cx, cy: x.cy, rx: x.rx, ry: x.ry, fill: f, ...(b ? { bounds: b } : {}) };
+      if (!(coord(x.cx) && coord(x.cy) && radius(x.rx) && radius(x.ry)) || !f || b === null || !optHex(x.hi) || !optHex(x.lo)) return null;
+      return opt(opt({ op: 'ellipse', cx: x.cx, cy: x.cy, rx: x.rx, ry: x.ry, fill: f, ...(b ? { bounds: b } : {}) }, 'hi'), 'lo') as Step;
     }
     case 'rect': {
       const f = fill(x.fill);
@@ -163,7 +183,7 @@ function motifFn(m: MotifRef): { f: Motif; w: number; h: number } {
 /** Draws checked steps on an empty grid with this seed, then outlines the result. */
 export function drawSteps(steps: Step[], seed: number): Grid {
   const g = G(), R = rng(seed);
-  let area: Cond = () => true;
+  let area: Cond = () => true, front: ((g: Grid) => void) | null = null;
   for (const s of steps) {
     switch (s.op) {
       case 'bowl': area = bowl(g, s); break;
@@ -171,8 +191,23 @@ export function drawSteps(steps: Step[], seed: number): Grid {
       case 'plate': area = plate(g, { body: s.body }); break;
       case 'curryPlate': area = curryPlate(g, s.fill, s.hi); break;
       case 'tray': area = tray(g, s.fill); break;
+      case 'skillet': area = skillet(g, s.fill); break;
+      case 'board': area = board(g); break;
+      case 'glass': area = glassBowl(g, s.fill); break;
+      case 'basket': area = basket(g); front = FRONT.basket; break;
+      case 'steamer': area = steamer(g); front = FRONT.steamer; break;
+      case 'sleeve': front = FRONT.sleeve; break;
+      case 'stamp': stamp(g, s.x, s.y, s.rows, s.colors, s.flip); break;
+      case 'line': s.points.slice(1).forEach(([x, y], k) => line(g, s.points[k][0], s.points[k][1], x, y, s.color)); break;
       case 'area': area = inE(s.cx, s.cy, s.rx, s.ry); break;
-      case 'ellipse': el(g, s.cx, s.cy, s.rx, s.ry, col(s.fill), within(s.bounds)); break;
+      case 'ellipse': {
+        const c = col(s.fill);
+        el(g, s.cx, s.cy, s.rx, s.ry, (x, y) => {
+          const u = (x + .5 - s.cx) / s.rx, v = (y + .5 - s.cy) / s.ry;
+          return s.lo && v > .45 ? s.lo : s.hi && u + v < -.55 ? s.hi : cf(c, x, y);
+        }, within(s.bounds));
+        break;
+      }
       case 'rect': rc(g, s.x, s.y, s.w, s.h, col(s.fill)); break;
       case 'mound': mound(g, s.cx, s.cy, s.rx, s.ry, s.color,
         s.texture === 'swirl' ? swirl : s.texture === 'grain' ? (x, y) => hash(x, y) * 3 - 1.5 : undefined); break;
@@ -186,6 +221,7 @@ export function drawSteps(steps: Step[], seed: number): Grid {
       case 'pixels': for (const [x, y, c] of s.points) if (!s.clip || area(x | 0, y | 0)) px(g, x, y, c); break;
     }
   }
+  front?.(g);
   return outline(g);
 }
 

@@ -211,6 +211,79 @@ export function tray(g: Grid, fill: string): Cond {
   return inE(12, 14, 9.6, 4);
 }
 
+// The shared serving pieces beside the bowl, pot, plate and tray: same angle and about the same width
+// as the plate, so dishes look like one set. A sleeve, basket and steamer also have a front wall
+// (FRONT), painted after the food so the food sits inside.
+
+/** Letters to colours at (x0, y0), one row of pixels per string; '.' is empty. */
+export function stamp(g: Grid, x0: number, y0: number, rows: readonly string[], pal: Record<string, string>, flip = false): void {
+  const w = Math.max(...rows.map(r => r.length));
+  rows.forEach((r, y) => [...r].forEach((k, x) => px(g, x0 + (flip ? w - 1 - x : x), y0 + y, pal[k])));
+}
+/** A one-pixel line. */
+export function line(g: Grid, x0: number, y0: number, x1: number, y1: number, c: string): void {
+  const m = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0), 1);
+  for (let t = 0; t <= m; t++) px(g, Math.round(x0 + (x1 - x0) * t / m), Math.round(y0 + (y1 - y0) * t / m), c);
+}
+/** A cast-iron skillet, its handle on the right; fill floods it (sauce, eggs). */
+export function skillet(g: Grid, fill?: string): Cond {
+  rc(g, 19, 13, 4, 3, '#4a4d57'); rc(g, 19, 13, 4, 1, '#6d7280');
+  el(g, 11, 15.6, 9.9, 5.6, '#2b2d35'); el(g, 11, 14.4, 9.9, 5.4, '#6d7280'); el(g, 11, 14.6, 8.9, 4.5, '#363944');
+  if (fill) el(g, 11, 14.6, 8.4, 3.9, fill);
+  return inE(11, 14.4, 7.8, 3.5);
+}
+/** A thick wooden board. */
+export function board(g: Grid): Cond {
+  rc(g, 1, 11, 22, 8, '#d79a58'); rc(g, 1, 11, 22, 1, '#efbf80'); rc(g, 1, 19, 22, 2, '#8f5a2c');
+  ([[3, 14, 9], [13, 13, 20], [5, 17, 13], [16, 16, 21]] as const).forEach(([x0, y, x1]) => line(g, x0, y, x1, y, '#bf8145'));
+  ([[1, 11], [22, 11], [1, 20], [22, 20]] as const).forEach(([x, y]) => { g[y * SZ + x] = null; });
+  return inE(12, 14, 9.6, 3.8);
+}
+/** A clear glass bowl on a foot; fill shows through its sides. */
+export function glassBowl(g: Grid, fill: string): Cond {
+  el(g, 12, 10, 10, 9, (x, y) => (x > 17 ? sh(fill, -.18) : x < 5 ? sh(fill, .3) : y > 16 ? sh(fill, .12) : fill), (_x, y) => y >= 10);
+  rc(g, 8, 19, 8, 2, '#a5cbbb'); rc(g, 8, 19, 5, 1, '#d9efe4');
+  el(g, 12, 9.4, 10, 4.4, (x, y) => (x + y < 22 ? '#d9efe4' : '#a5cbbb')); el(g, 12, 9.2, 8.6, 3.4, fill);
+  rc(g, 4, 13, 1, 3, '#ffffff');
+  return inE(12, 9.2, 8, 3);
+}
+/** A woven basket lined with paper (call basketFront after the food). */
+export function basket(g: Grid): Cond {
+  el(g, 12, 13, 10.6, 4.4, '#8a5426'); el(g, 12, 13, 9.8, 3.7, '#efe6d2');
+  for (let x = 3; x < 21; x += 4) rc(g, x, x < 6 || x > 16 ? 10 : 9, 2, 2, '#fbf5e6');
+  return inE(12, 12, 9, 3);
+}
+export function basketFront(g: Grid): void {
+  el(g, 12, 13, 10.6, 8, (x, y) => {
+    const c = Math.floor((x + Math.floor((y - 14) / 2) % 2 * 2) / 2) % 2 === 0 ? '#d99a52' : '#a9682f';
+    return x > 17 ? sh(c, -.18) : x < 5 ? sh(c, .12) : c;
+  }, (_x, y) => y >= 15);
+  const hole = inE(12, 13, 9.7, 3.6);
+  el(g, 12, 13, 10.6, 4.6, '#e9b36c', (x, y) => y >= 14 && !hole(x, y));
+}
+/** A bamboo steamer, open (call steamerFront after the food). */
+export function steamer(g: Grid): Cond {
+  el(g, 12, 13, 11, 3.8, '#b9803e'); el(g, 12, 13.2, 9.9, 3, '#8a5a28'); el(g, 12, 13.6, 9.6, 2.7, '#d9b878');
+  return inE(12, 12, 9.4, 2.8);
+}
+export function steamerFront(g: Grid): void {
+  const lip = (x: number) => Math.floor(13 + 3.2 * Math.sqrt(1 - ((x + .5 - 12) / 11) ** 2));
+  // a bright rim over two bands of bamboo with a dark seam between them, laced on the right
+  const band = ['#f6dda2', '#dcae62', '#dcae62', '#8a5a28', '#f0cd88', '#c8954c', '#a8743a'];
+  for (let x = 1; x < 23; x++) band.forEach((c, k) => px(g, x, lip(x) + k, sh(c, x < 4 ? .12 : x > 18 ? -.18 : 0)));
+  for (const k of [1, 2, 4, 5]) px(g, 16, lip(16) + k, '#7a4a1e');
+}
+/** A brown paper sleeve at the lower left, for food held in the hand; the food runs out of it to the
+ *  upper right, so it is all front. */
+export function sleeveFront(g: Grid): void {
+  stamp(g, 0, 10, [
+    '.......kk....', '......kKKk...', '.....kKKKKk..', '....kKKKKKkk.', '...kKKKKKfKkk', '..kKKKKKfKKKk', '.kKKKKKfKKKKd',
+    '.dKKKKfKKKKdd', '.ddKKfKKKKdd.', '..ddfKKKKdd..', '...ddKKKdd...', '....ddddd....',
+  ], { k: '#e2c296', K: '#c49a6c', f: '#8a6238', d: '#a87e52' });
+}
+/** The part of a serving piece that stands in front of the food. */
+export const FRONT = { basket: basketFront, steamer: steamerFront, sleeve: sleeveFront };
+
 /** A one-pixel outline in OUT around every filled shape. */
 export function outline(g: Grid): Grid {
   const o = g.slice();

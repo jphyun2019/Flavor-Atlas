@@ -45,6 +45,21 @@ describe('drawing steps', () => {
     expect(validSteps(Array.from({ length: 81 }, () => ({ op: 'plate' })))).toBeNull();
     expect(validSteps([])).toBeNull();
   });
+  it('draws every serving piece inside the grid, with its front wall over the food', () => {
+    for (const op of ['skillet', 'board', 'basket', 'steamer', 'sleeve'] as const) {
+      const plain = drawSteps([{ op }], 1), fed = drawSteps([{ op }, { op: 'rect', x: 2, y: 2, w: 20, h: 20, fill: '#ff00ff' }], 1);
+      expect(plain.filter(Boolean).length, op).toBeGreaterThan(90);
+      const kept = plain.filter((c, i) => c && c !== '#2a1a10' && fed[i] === c).length;
+      if (op === 'skillet' || op === 'board') expect(kept, op).toBeLessThan(60); else expect(kept, op).toBeGreaterThan(80);
+    }
+  });
+  it('takes hand-placed pieces and refuses broken ones', () => {
+    const st = { op: 'stamp', rows: ['ab.', '.ab'], colors: { a: '#112233', b: '#445566' }, x: 4, y: 4 };
+    expect(validSteps([st])).toEqual([st]);
+    const g = drawSteps(validSteps([{ ...st, flip: true }])!, 1);
+    expect([g[4 * 24 + 4], g[4 * 24 + 5], g[4 * 24 + 6]]).toEqual(['#2a1a10', '#445566', '#112233']);
+    for (const bad of [{ rows: ['x'] }, { rows: Array(25).fill('a') }, { rows: ['a'.repeat(25)] }, { colors: { a: 'red', b: '#445566' } }, { x: 'left' }]) expect(validSteps([{ ...st, ...bad }])).toBeNull();
+  });
   it('similarity of a sprite with itself is 1', () => {
     const g = drawSteps(AS_STEPS.bulgogi, 1);
     expect(similarity(g, g)).toBe(1);

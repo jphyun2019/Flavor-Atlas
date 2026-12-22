@@ -1,7 +1,7 @@
 // Sprite spike: draws real AI sprite options for a few dishes and writes contact sheets.
 //   ANTHROPIC_API_KEY=... npx --prefix web vite-node tools/sprite_spike.ts kimchi_jjigae japchae pho pad_thai tacos_al_pastor
 // Output: build/spike/<dish>.png (the options, then the dish's nearest hand sprites, at 8x) and
-// a token and cost line per AI call. Uses an in-memory store, so nothing is saved anywhere.
+// a time, token and cost line per AI call. Uses an in-memory store, so nothing is saved anywhere.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { anthropicModel } from '../web/api/_lib/ai.js';
 import { memStore } from '../web/api/_lib/memStore.js';

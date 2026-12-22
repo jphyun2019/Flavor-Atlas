@@ -1,7 +1,7 @@
 // @ts-nocheck
 // The hand-made sprites (drawn in code, ported from the single-file page): DA for dishes, IA for
 // ingredients, and the ingredient templates. Pure (no DOM) so tests and the server can draw them.
-import { SZ, G, px, at, el, rc, sh, inE, scat, strands, dot, swirl, mound, hash, K, bowl, pot, plate, curryPlate, tray } from './engine.js';
+import { SZ, G, px, at, el, rc, sh, inE, scat, strands, dot, swirl, mound, hash, K, bowl, pot, plate, curryPlate, tray, stamp, line, skillet, board, basket, basketFront, steamer, steamerFront, sleeveFront } from './engine.js';
 
 /** A sprite plotted pixel by pixel: 24 rows of colour letters, '.' is empty. */
 const art=(g,rows,pal)=>rows.forEach((r,y)=>[...r].forEach((k,x)=>px(g,x,y,pal[k])));
@@ -9,6 +9,14 @@ const art=(g,rows,pal)=>rows.forEach((r,y)=>[...r].forEach((k,x)=>px(g,x,y,pal[k
 /** One long bean from its pale tip: a lit row over a shaded row with a dark gap under it, and maybe a
  *  blistered spot k pixels along. */
 const bean=(g,x0,y0,x1,y1,[hi,lo],k=0)=>{for(let x=x0;x<=x1;x++){const y=Math.round(y0+(y1-y0)*(x-x0)/(x1-x0));if(x>x0&&x<x1)px(g,x,y+2,'#234418');px(g,x,y,x===x0?'#e3eab0':k&&x-x0===k?'#8a5f2a':hi);px(g,x,y+1,lo)}};
+
+// pieces shared by the sprites on the serving pieces
+const GYOZA={c:'#f3e6c8',w:'#fff6e0',p:'#d9c49a',g:'#d8a050',b:'#8a5a2a',d:'#5a3418',s:'#3a2010',r:'#c83a1a',h:'#6a4428',k:'#c8b89a',o:'#e8e0d0'};
+/** A skewer of three glazed chunks, 20 pixels long. */
+const skewer=(g,x,y)=>{line(g,x,y+2,x+19,y+2,'#e8c48a');for(let i=0;i<3;i++)stamp(g,x+2+i*5,y,['.hhb.','hhbbd','hbbbd','.ddd.'],{h:'#e08a42',b:'#a8521e',d:'#5a240c'})};
+/** A chip standing up, h pixels tall. */
+const chip=(g,x,y,h)=>{rc(g,x,y,2,h,'#f5c242');rc(g,x,y,1,h,'#fff0a8');rc(g,x+2,y+1,1,h,'#9a6420');px(g,x+1,y,'#fff0a8')};
+const lemon=(g,x,y)=>stamp(g,x,y,['LLLL','YwwY','.YY.'],{L:'#ffe94a',Y:'#e0b820',w:'#fffbe0'});
 
 const DA={
  sundubu_jjigae(g,R){const C=pot(g,{fill:'#d23f26'},R);scat(g,R,C,3,K.tofu,3,3);K.yolk(g,11,9);scat(g,R,C,4,K.green,2);scat(g,R,C,5,dot('#f37042'))},
@@ -86,6 +94,38 @@ const DA={
   '........................',
   '........................',
  ],{e:'#6fbf4a',E:'#3d8a34',l:'#ffc64d',m:'#f9a326',M:'#dd7a14',p:'#fbd3c2',P:'#ec958a',R:'#d9efe4',r:'#a5cbbb',W:'#fdf8ee',V:'#e3d9ca',s:'#dcbfa6',h:'#ffffff',Y:'#f8cf45',y:'#ffe685',Z:'#dea42b'})},
+ // on the shared serving pieces (plate, sleeve, basket, skillet, board, steamer)
+ gyoza(g){ plate(g); stamp(g, 15, 9, ['.ooooo.', 'ohhsrro', 'ossssso', 'osrrsso', '.kkkkk.'], GYOZA); [[1, 8], [4, 10], [7, 12], [10, 14]].forEach(([x, y]) => stamp(g, x, y, ['...dddddd..', '..dwcwcwcd.', '.dwccpcpcpd', 'dwcccccccpd', 'dgggggggggd', 'dbgggggggbd', '.dbbbbbbbd.'], GYOZA)); },
+ satay(g){ plate(g); skewer(g, 3, 7); skewer(g, 1, 11); stamp(g, 14, 15, ['.oooooo.', 'okqppppo', 'oqppkppo', '.oooooo.'], { o: '#b5562a', q: '#f0c070', p: '#c8843a', k: '#8a4a1a' }); stamp(g, 6, 16, ['rr', 'Rr'], { r: '#e8402f', R: '#a01c18' }); K.cuke(g, 9, 17); K.cuke(g, 9, 16); },
+ banh_mi(g){ stamp(g, 0, 0, ['........................', '................gg......', '..............ggGgGGo...', '..............gGbBroxX..', '.............gGbBrgxX...', '.............GbBrgGGbB..', '..........ggGbBrppGbBB..', '..........gGbBrxxPbBBr..', '..........GbBrooXbBBr...', '..........bBrooObBBr....', '.......kkrBrppObBBr.....', '......kKKkrppPbBBr......', '.....kKKKKkPPbBBr.......', '....kKKKKKkkrBBr........', '...kKKKKKkfKkrr.........'], { k:'#e2c296',K:'#c49a6c', b: '#f6cf7e', B: '#e0a04a', r: '#b06a28', p: '#e08a78', P: '#a84e40', o: '#f5922e', O: '#c8601a', g: '#7ccc4a', G: '#3e8e30', x: '#e8342a', X: '#a01c18' }); sleeveFront(g); },
+ souvlaki(g){
+     // a pita curled round meat, tomato, onion and chips, opening to the upper right
+     for (let t = 0; t < 13; t++) { const w = 3 + Math.floor(t / 4); for (let u = -w; u <= w; u++) for (const s of [0, 1]) { const x = 6 + t + Math.floor(u / 2) + s, y = 15 - t + Math.ceil(u / 2); px(g, x, y, u <= -w + 1 ? '#f9e2ae' : u >= w - 1 ? '#c08a48' : '#eec684'); } }
+     stamp(g, 9, 1, ['.....oo.yy..', '...ggmmyyxx.', '..gGmMmoxxX.', '..gmMmmowXm.', '...mmMwwmM..', '....mmgGmm..'], { g: '#7ccc4a', G: '#3e8e30', m: '#a8602e', M: '#6e3a1a', o: '#ead0e2', w: '#fffdf4', x: '#f0563e', X: '#b0261a', y: '#ffd95e' }); sleeveFront(g); },
+ churros(g){
+     const ch = (x, y, n) => { for (let t = 0; t < n; t++) { rc(g, x + t, y - t, 3, 3, '#c67a34'); } for (let t = 0; t < n; t++) { px(g, x + t, y - t, '#f2bd72'); px(g, x + t + 2, y - t + 2, '#7a4216'); if (t % 3 === 1) { px(g, x + t + 1, y - t, '#fff3da'); px(g, x + t + 1, y - t + 1, '#8f5220'); } } };
+     ch(5, 11, 9); ch(8, 13, 12); ch(11, 14, 9); sleeveFront(g); },
+ fish_and_chips(g){ basket(g); [[13, 4], [16, 3], [19, 6], [11, 6]].forEach(([x, y]) => chip(g, x, y, 10)); stamp(g, 1, 7, ['...hh.hhh..hh..', '.hhhhhhhhhhhhh.', 'hhgghggggghgggk', 'hggggdggggggdgk', 'kdgggggggdgggdk', '.kddddddddddddk', '..kkkkkkkkkkkk.'], { h: '#ffd877', g: '#e8a032', d: '#b8661e', k: '#6e3814' }); lemon(g, 16, 12); basketFront(g); },
+ fried_chicken(g){ basket(g);
+     // drumsticks: craggy crust down in the basket, a clean bone with a knuckle sticking out
+     const leg = (x, y, f = false) => { const r = ['.........wW.', '........wwwW', '........wwW.', '.......wwd..', '..kkkkkww...', '.khhghhgk...', 'khhghggdgk..', 'khgghgggdk..', 'khghggdggk..', 'kgghgggdgk..', 'kggdggdgk...', '.kgggddk....', '..kkkkk.....']; stamp(g, x, y, r, { h: '#f7bd5c', g: '#d9852e', d: '#a9581a', k: '#6e3410', w: '#fffaf0', W: '#c9b99c' }, f); };
+     leg(2, 0, true); leg(1, 5, true); leg(11, 1);  basketFront(g); },
+ shakshuka_levantine(g){ skillet(g, '#c8321c'); el(g, 11, 13.8, 8, 2.6, '#e2512c'); for (const [x, y] of [[4, 11], [11, 11], [7, 14]]) { el(g, x + 2.5, y + 2, 2.9, 2, '#fffaf0'); rc(g, x + 2, y + 1, 2, 2, '#f59a1b'); px(g, x + 2, y + 1, '#ffd067'); } K.leaf(g, 15, 15); K.leaf(g, 9, 10); K.leaf(g, 4, 15); },
+ fajitas(g){ skillet(g); el(g, 11, 13.6, 8, 3.8, '#3a1a10');
+     const s = (x, y, a, b, up = 1) => { for (let t = 0; t < 6; t++) { const v = y - Math.floor(t / 3) * up; px(g, x + t, v, a); px(g, x + t, v + 1, b); } };
+     const M = ['#c98252', '#7a3f1e'], R = ['#f0563e', '#b0261a'], N = ['#8ed455', '#3e8e30'], Y = ['#ffd95e', '#d99a20'];
+     s(5, 11, N[0], N[1]); s(11, 9, M[0], M[1], -1); s(3, 13, M[0], M[1], -1); s(8, 12, R[0], R[1]); s(13, 12, Y[0], Y[1], -1); s(5, 16, Y[0], Y[1]); s(10, 15, M[0], M[1]); s(13, 15, N[0], N[1], -1); },
+ pizza_napoletana(g){ board(g); el(g, 12, 13, 9.6, 5, '#9a5524'); el(g, 12, 12, 9.6, 5, (x, y) => (x + y < 18 ? '#f6cf86' : '#e0a558')); el(g, 12, 12, 7.6, 3.6, '#d23a22'); for (const [x, y] of [[7, 10], [13, 9], [10, 13], [15, 12]]) { rc(g, x, y, 4, 2, '#fff6dc'); rc(g, x + 1, y + 2, 2, 1, '#ead9ae'); } K.leaf(g, 11, 11); K.leaf(g, 6, 12); K.leaf(g, 17, 10); },
+ tonkatsu(g){ board(g); for (let i = 0; i < 5; i++) { const x = 1 + i * 3; stamp(g, x, 8, ['.hhhh.', 'hggggd', 'hwwwgd', 'hwppgd', 'hwppgd', 'gwwwgd', 'dgggdd', '.dddd.'], { h: '#f7c566', g: '#d98a30', d: '#7e4212', w: '#fff3e0', p: '#f0c8a8' }); } stamp(g, 17, 10, ['.gGg.', 'gGgGg', 'GgGgG', 'gGgGg'], { g: '#c4e88a', G: '#8cc455' }); lemon(g, 18, 15); },
+ xiaolongbao(g){ steamer(g);
+     const b = (x, y) => stamp(g, x, y, ['...ddd...', '..dwpwd..', '.dwwpwcd.', 'dwwpwpwcd', 'dwpwwcpcd', 'dwwwccccd', 'dwwccccpd', 'dcccccppd', '.ddddddd.'], { w: '#fffaf0', c: '#f0e2c8', p: '#cdb68e', d: '#a07e54' });
+     b(8, 4); b(2, 8); b(13, 8); steamerFront(g); },
+ har_gow(g){ steamer(g);
+     const b = (x, y) => stamp(g, x, y, ['..dddddd..', '.dwpwpwpd.', 'dwwpwpwppd', 'wwoooowwpd', 'woOoooowpd', 'wooOOoowpd', 'dwwoowwppd', '.dddddddd.'], { w: '#fff8f0', p: '#dcc3b2', o: '#ffbb9c', O: '#f08a64', d: '#a87c66' });
+     b(7, 4); b(1, 9); b(13, 9); steamerFront(g); },
+ siu_mai(g){ steamer(g);
+     const b = (x, y) => stamp(g, x, y, ['..mmooMM..', '.mMoOOomM.', 'yymMOOmMyy', 'yyyymMyyyu', 'yYyyYyyYuu', 'uYyyYyyYu.', '.uuuuuuu..'], { o: '#ffa53a', O: '#ec661a', m: '#e0a684', M: '#b57352', y: '#ffe07a', Y: '#dba232', u: '#a06f1a' });
+     b(7, 5); b(1, 9); b(13, 9); steamerFront(g); },
 };
 
 /* ingredient templates */

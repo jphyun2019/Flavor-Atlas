@@ -130,7 +130,8 @@ describe('admin queue', () => {
 
 describe('admin sprite redraw', () => {
   const steps = [{ op: 'bowl', fill: '#aa3322' }, { op: 'scatter', n: 3, motif: 'green' }];
-  const THREE = { options: [0, 1, 2].map(i => ({ idea: `o${i}`, steps: [...steps, { op: 'pixel', x: 3 + i * 6, y: 3, color: '#ffffff' }] })) };
+  // answers both the plan call and the drawing calls
+  const THREE = { designs: ['a', 'b', 'c'], palette: {}, stamps: {}, draw: [{ op: 'plate' }, { op: 'mound', cx: 12, cy: 12, rx: 7, ry: 4, color: '#c8431e' }] };
   it('draws a new set for a pending or live dish and sets the pick', async () => {
     const s = await store(), m = () => fake(THREE);
     const r = await adminSprite(s, m, ADMIN, 'kimchi_pancake', {}, NOW, true);
