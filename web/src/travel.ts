@@ -1,5 +1,5 @@
 // The travel page: a chart of the world for picking where to cook next. It suggests lands not
-// charted yet, each with a well-known dish that uses ingredients the player already knows; picking
+// charted yet, each with a common dish that is a good, fairly easy introduction to it; picking
 // a land plots a course there and lists its dishes. Suggestions never touch points.
 import { D, esc } from './core';
 import { Chart } from './chart';

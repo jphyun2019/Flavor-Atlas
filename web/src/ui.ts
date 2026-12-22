@@ -85,7 +85,8 @@ function select(o){st.sel=o;if(!o){card.hidden=true;return}card.innerHTML=o.kind
 const tip=document.createElement('span');tip.className='ctag';tip.hidden=true;document.getElementById('stage').append(tip);
 card.addEventListener('pointerover',e=>{const t=e.target.closest('[data-tip]');if(!t){tip.hidden=true;return}
  tip.textContent=t.dataset.tip;tip.hidden=false;const r=t.getBoundingClientRect(),S=document.getElementById('stage').getBoundingClientRect();
- tip.style.left=`${Math.round(r.left-S.left+r.width/2)}px`;tip.style.top=`${Math.round(r.bottom-S.top+2)}px`});
+ // kept inside the page: the card sits against its edge, and a long name is wider than its icon
+ const half=tip.offsetWidth/2+4;tip.style.left=`${Math.round(Math.max(half,Math.min(S.width-half,r.left-S.left+r.width/2)))}px`;tip.style.top=`${Math.round(r.bottom-S.top+2)}px`});
 card.addEventListener('pointerleave',()=>{tip.hidden=true});
 card.addEventListener('scroll',()=>{tip.hidden=true});
 card.addEventListener('click',e=>{

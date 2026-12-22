@@ -51,10 +51,22 @@ for c in sig.values():
 dest = ROOT / 'web/src/generated/dex.json'
 dest.write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')))
 
-# the travel page suggests well-known dishes: per cuisine [id, tracked ingredients], showpieces left out
+# the travel page suggests well-known dishes, showpieces left out: per cuisine [id, tracked ingredients, 1?].
+# The hand-picked first dishes come first, in their own order and marked 1; the other core dishes follow.
 dish_ings = json.loads((ROOT / 'data/dish_ingredients.json').read_text())
-ideas = {cid: [[d['id'], dish_ings.get(d['id'], [])] for d in c['dishes'] if d.get('tier') == 'core' and d.get('rarity') != 'legendary']
-         for cid, c in sig.items()}
+first = {}
+for line in (ROOT / 'data/research/first_dishes.txt').read_text().splitlines():
+    if line and not line.startswith('#'):
+        cid, ids = line.split('|')
+        first[cid] = ids.split()
+ideas = {}
+for cid, c in sig.items():
+    ids = {d['id'] for d in c['dishes']}
+    picks = first.get(cid, [])
+    if len(picks) < 3 or len(set(picks)) < len(picks) or not ids.issuperset(picks):
+        raise SystemExit(f'first_dishes.txt, {cid}: needs 3 or more different dishes from its list; unknown: {set(picks) - ids}')
+    rest = [d['id'] for d in c['dishes'] if d.get('tier') == 'core' and d.get('rarity') != 'legendary' and d['id'] not in picks]
+    ideas[cid] = [[d, dish_ings.get(d, []), 1] for d in picks] + [[d, dish_ings.get(d, [])] for d in rest]
 (ROOT / 'web/src/generated/ideas.json').write_text(json.dumps(ideas, ensure_ascii=False, separators=(',', ':')))
 print(f"web/src/generated/ideas.json: {sum(map(len, ideas.values()))} dishes")
 print(f'{dest.relative_to(ROOT)}: {len(out["cuisines"])} cuisines, '

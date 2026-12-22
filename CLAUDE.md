@@ -87,7 +87,7 @@ module (they start with `// @ts-nocheck`; new modules must be strict TypeScript)
 | `fx.ts` | Particles over the page (sparks, dust, steam, stars, XP orbs, confetti) |
 | `pages.ts`, `icons.ts` | The page leaf between rooms; animated toolbar icons and waiting pictures |
 | `quests.ts` | Quest preview: the dropdown by the name and the quests page |
-| `travel.ts`, `chart.ts` | Travel page: the sea chart, courses and dish ideas for new lands (`game/ideas.ts` picks them from `generated/ideas.json`; they never give points) |
+| `travel.ts`, `chart.ts` | Travel page: the sea chart, courses and dish ideas for new lands (`game/ideas.ts` picks them from `generated/ideas.json`, good first dishes from `data/research/first_dishes.txt` ahead of the rest; they never give points) |
 | `dex.ts` | Loads the signature lists; names and pictures of any ingredient (a plain container until it has a sprite) |
 | `cover.ts` | Loading cover: the pot and the pixel iris, also closed over the reload after a save |
 | `celebrate.ts`, `game/party.ts` | Reward scene after a cook; `partyOf` lists what changed between two server snapshots (XP and the awards that paid it, region and ingredient bars) |
