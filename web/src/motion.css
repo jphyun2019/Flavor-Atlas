@@ -149,7 +149,7 @@
 .pz em{flex:none;font-style:normal;color:#4f7a2c}
 .pz small{white-space:nowrap}
 .pz{display:flex;align-items:center;gap:8px;min-height:72px;box-sizing:border-box;color:#3a2e26;text-align:left;border:8px solid transparent;border-image:var(--a-tile) 5 fill / 10px;image-rendering:pixelated}
-.pz .pi{flex:none;display:grid;place-items:center;width:48px;height:48px}
+.pz .pi{flex:none;display:grid;place-items:center;width:60px;height:48px}
 .pz .pi img{width:48px;height:48px}
 .pz .pb{flex:1;min-width:0}
 .pz .pt{display:flex;align-items:baseline;justify-content:space-between;gap:6px;line-height:16px;min-height:16px}
@@ -183,7 +183,7 @@
  .lun{font-size:48px}
  .aw{grid-column:1/-1}
  .pz{grid-column:span 3;gap:4px}
- .pz .pi{width:40px}
+ .pz[data-k="ingredient"] .pi{width:40px}
  .pz .pi img{margin:0 -4px}
  .pz[data-k="cuisine"],.pz:last-child:nth-child(even){grid-column:1/-1}
 }
