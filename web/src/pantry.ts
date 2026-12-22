@@ -151,20 +151,30 @@ async function flipMode(to: 'cuisine' | 'type'): Promise<void> {
 }
 
 let pinned = '';      // clicked: stays until a click elsewhere
+/** The jar that was clicked. Soy sauce and the like stand on many cuisine shelves, so an id is not enough. */
+let pinnedJar: HTMLElement | null = null;
 let swapTimer = 0;
+
+/** A clicked jar jumps and sparks, also when its note is already open. */
+function bounce(jar: HTMLElement): void {
+  const pic = jar.querySelector('img')!, r = mid(pic);
+  void hop(pic, 14);
+  burst(r.x, r.y - r.h * 0.3, { n: 5, speed: 120, arc: 1, life: 0.35 });
+}
 
 /** Show one ingredient's note and outline it (or clear when id is empty). */
 function show(id: string): void {
   const p = $('#pantry');
-  if (id === picked && (!id || p.querySelector('.pnote'))) return;
+  if (id === picked && (!id || (p.querySelector('.pnote') && pinnedEl()?.classList.contains('on')))) return;
+  const open = id === picked && !!p.querySelector('.pnote');   // the same ingredient on another shelf keeps its note
   picked = id;
   p.querySelectorAll('.it.on').forEach(x => x.classList.remove('on'));
-  p.querySelector('.pnote')?.remove();
+  if (!open) p.querySelector('.pnote')?.remove();
   if (!id) return;
-  p.querySelector(`.it[data-ing="${CSS.escape(id)}"]`)?.classList.add('on');
+  pinnedEl()?.classList.add('on');
+  if (open) return;
   p.querySelector('.room')?.insertAdjacentHTML('beforeend', info());
-  const jar = p.querySelector(`.it[data-ing="${CSS.escape(id)}"] img`), note = p.querySelector('.pnote');
-  if (jar) { void hop(jar, 14); const r = mid(jar); burst(r.x, r.y - r.h * 0.3, { n: 5, speed: 120, arc: 1, life: 0.35 }); }
+  const note = p.querySelector('.pnote');
   if (note) {
     void play(note, [{ transform: 'translateY(24px)', opacity: 0 }, { transform: 'translateY(-4px)', opacity: 1, offset: 0.7 }, { transform: 'none' }], 220);
     void pop(note.querySelector('.big')!, 90);
@@ -183,7 +193,7 @@ function swapTo(st: HTMLElement | null, on: boolean): void {
 const behind = (el: HTMLElement) => el.classList.contains('bk') !== !!el.closest('.stock.swap');
 
 /** Where the pinned ingredient stands (its shelf keeps the swap that showed it). */
-const pinnedEl = () => pinned ? $('#pantry').querySelector<HTMLElement>(`.it[data-ing="${CSS.escape(pinned)}"]`) : null;
+const pinnedEl = () => pinned && pinnedJar?.isConnected ? pinnedJar : null;
 
 /** Back to the pinned state, or to nothing. */
 function settle(): void {
@@ -195,7 +205,7 @@ function settle(): void {
   swapTo(st, st.classList.contains('swap'));
 }
 
-function clear(): void { pinned = ''; settle(); swapTo(null, false); }
+function clear(): void { pinned = ''; pinnedJar = null; settle(); swapTo(null, false); }
 
 export function initPantry(): void {
   const p = $('#pantry');
@@ -211,9 +221,11 @@ export function initPantry(): void {
     const j = t.closest<HTMLElement>('.it.got');
     if (j) {
       pinned = j.dataset.ing!;
+      pinnedJar = j;
       clearTimeout(swapTimer);
       if (behind(j)) { const st = j.closest<HTMLElement>('.stock')!; swapTo(st, !st.classList.contains('swap')); }
       show(pinned);
+      bounce(j);
       return;
     }
     if (!t.closest('.pnote')) clear();
