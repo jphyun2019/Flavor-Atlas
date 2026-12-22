@@ -1,34 +1,34 @@
-mohinga|ngapi fish_sauce lemongrass turmeric chickpea_flour|mohinga; mont hin gar; burmese fish noodle soup; mohingar; myanmar fish soup
-laphet_thoke|lahpet fried_garlic peanuts sesame_seeds dried_shrimp|tea leaf salad; lahpet thoke; laphet; pickled tea leaf salad
-shan_khao_swe|soy_sauce sesame_seeds peanuts|shan noodles; shan khauk swe; shan rice noodles
-ohn_no_khao_swe|coconut_milk turmeric chickpea_flour|ohn no khao swe; coconut chicken noodles; burmese khao suey; khow suey
-nan_gyi_thoke|chickpea_flour turmeric fish_sauce|nan gyi thoke; mandalay noodle salad; mont di
-wet_tha_hin|ginger turmeric dried_chili|burmese pork curry; wet tha hin; pork curry myanmar
-pazun_hin|turmeric dried_chili fish_sauce|burmese shrimp curry; pazun hin; prawn curry myanmar
-kyay_oh|fish_sauce|kyay oh; copper pot noodle soup; burmese noodle soup
-meeshay|soy_sauce|mee shay; meeshay; mandalay meeshay; burmese rice noodles
-shan_tofu|chili_oil soy_sauce|shan tofu; tohu nway; burmese tofu; chickpea tofu
-gyin_thoke|ginger fried_garlic peanuts sesame_seeds|ginger salad; gyin thoke; jin thoke
-khauk_swe_thoke|fish_sauce chickpea_flour|noodle salad burmese; khauk swe thoke
-samusa_thoke|tamarind|samosa salad; samusa thoke
-let_thoke_sone|tamarind fish_sauce|hand mixed salad; let thoke sone; rainbow salad
-danbauk|garam_masala turmeric|burmese biryani; danbauk; dun pauk
-hsi_htamin|turmeric|turmeric oil rice; hsi htamin; sticky rice turmeric
-htamin_gyaw|fish_sauce|burmese fried rice; htamin gyaw
-ohn_htamin|coconut_milk|coconut rice burmese; ohn htamin
-htamin_jin|fish_sauce|fermented rice; htamin jin; sour rice shan
-kat_kyi_kaik|soy_sauce|kat kyi kaik; scissor cut noodles; burmese fried noodles
-sigyet_khauk_swe|fried_garlic soy_sauce|oil noodles; sigyet khauk swe; garlic oil noodles
-kyar_zan_hinga|fish_sauce|glass noodle soup; kyar zan hinga; vermicelli soup
-palata||palata; burmese paratha; layered flatbread myanmar
-a_kyaw|chickpea_flour|burmese fritters; a kyaw; akyaw
-htamane|sesame_seeds peanuts ginger|htamane; festival sticky rice; htamanè
-mont_lin_ma_yar||mont lin ma yar; husband and wife snack; quail egg cakes
-mont_lone_yay_paw|palm_sugar coconut|mont lone yay paw; floating rice balls; thingyan rice balls
-ngapyaw_baung|coconut_milk|banana coconut pudding; ngapyaw baung
-shwe_yin_aye|coconut_milk|shwe yin aye; golden heart cooler; coconut jelly drink
-phaluda|rosewater|phaluda; falooda burmese
-htoe_mont|coconut|htoe mont; semolina cake; mandalay halwa
-kyauk_kyaw|coconut_milk|kyauk kyaw; agar jelly coconut; burmese jelly
-mont_let_saung|coconut_milk palm_sugar|mont let saung; tapioca pearls dessert
-bein_mont|coconut palm_sugar|bein mont; burmese pancake; rice flour pancake
+mohinga|ngapi fish_sauce lemongrass turmeric chickpea_flour|mohinga; mont hin gar; burmese fish noodle soup; mohingar; myanmar fish soup|catfish; rice vermicelli; banana stem; onion; boiled egg; split pea fritters
+laphet_thoke|lahpet fried_garlic peanuts sesame_seeds dried_shrimp|tea leaf salad; lahpet thoke; laphet; pickled tea leaf salad|cabbage; tomato; fried split peas; green chili; lime; garlic oil
+shan_khao_swe|soy_sauce sesame_seeds peanuts|shan noodles; shan khauk swe; shan rice noodles|rice noodles; chicken or pork; tomato; pickled mustard greens; garlic
+ohn_no_khao_swe|coconut_milk turmeric chickpea_flour|ohn no khao swe; coconut chicken noodles; burmese khao suey; khow suey|chicken; wheat noodles; onion; boiled egg; crispy noodles; lime
+nan_gyi_thoke|chickpea_flour turmeric fish_sauce|nan gyi thoke; mandalay noodle salad; mont di|thick rice noodles; chicken curry; boiled egg; fish cake; onion; lime
+wet_tha_hin|ginger turmeric dried_chili|burmese pork curry; wet tha hin; pork curry myanmar|pork belly or shoulder; onion; garlic; oil
+pazun_hin|turmeric dried_chili fish_sauce|burmese shrimp curry; pazun hin; prawn curry myanmar|prawns; onion; tomato; garlic; cilantro
+kyay_oh|fish_sauce|kyay oh; copper pot noodle soup; burmese noodle soup|rice vermicelli; pork meatballs; pork offal; quail egg; bok choy; pork broth
+meeshay|soy_sauce|mee shay; meeshay; mandalay meeshay; burmese rice noodles|rice noodles; pork; rice flour gel; bean sprouts; pickled mustard greens; garlic
+shan_tofu|chili_oil soy_sauce|shan tofu; tohu nway; burmese tofu; chickpea tofu|chickpea flour; turmeric; garlic; cilantro; tamarind
+gyin_thoke|ginger fried_garlic peanuts sesame_seeds|ginger salad; gyin thoke; jin thoke|cabbage; fried beans; lime; fish sauce; tomato
+khauk_swe_thoke|fish_sauce chickpea_flour|noodle salad burmese; khauk swe thoke|wheat noodles; cabbage; onion; garlic oil; tamarind; chili
+samusa_thoke|tamarind|samosa salad; samusa thoke|samosas; cabbage; onion; mint; chickpeas; lime
+let_thoke_sone|tamarind fish_sauce|hand mixed salad; let thoke sone; rainbow salad|rice; noodles; potato; tofu; green papaya; roasted chickpea flour
+danbauk|garam_masala turmeric|burmese biryani; danbauk; dun pauk|chicken; basmati rice; yogurt; fried onion; cashews; raisins
+hsi_htamin|turmeric|turmeric oil rice; hsi htamin; sticky rice turmeric|sticky rice; oil; fried onion; sesame seeds; coconut
+htamin_gyaw|fish_sauce|burmese fried rice; htamin gyaw|rice; boiled yellow peas; onion; egg; turmeric
+ohn_htamin|coconut_milk|coconut rice burmese; ohn htamin|rice; onion; sugar; salt
+htamin_jin|fish_sauce|fermented rice; htamin jin; sour rice shan|rice; freshwater fish; tomato; turmeric; garlic oil; potato
+kat_kyi_kaik|soy_sauce|kat kyi kaik; scissor cut noodles; burmese fried noodles|thick flat rice noodles; seafood; boiled yellow peas; bean sprouts; egg
+sigyet_khauk_swe|fried_garlic soy_sauce|oil noodles; sigyet khauk swe; garlic oil noodles|wheat noodles; duck or pork; scallion; oil
+kyar_zan_hinga|fish_sauce|glass noodle soup; kyar zan hinga; vermicelli soup|glass noodles; chicken; wood ear mushrooms; lily buds; boiled egg; onion
+palata||palata; burmese paratha; layered flatbread myanmar|flour; oil; egg; sugar or curry
+a_kyaw|chickpea_flour|burmese fritters; a kyaw; akyaw|bottle gourd or onion or split peas; rice flour; tamarind dip; oil
+htamane|sesame_seeds peanuts ginger|htamane; festival sticky rice; htamanè|sticky rice; coconut; oil
+mont_lin_ma_yar||mont lin ma yar; husband and wife snack; quail egg cakes|rice flour batter; quail egg; scallion; chickpeas
+mont_lone_yay_paw|palm_sugar coconut|mont lone yay paw; floating rice balls; thingyan rice balls|sticky rice flour; rice flour; water
+ngapyaw_baung|coconut_milk|banana coconut pudding; ngapyaw baung|banana; sugar; coconut cream; poppy seeds
+shwe_yin_aye|coconut_milk|shwe yin aye; golden heart cooler; coconut jelly drink|sago; pandan jelly noodles; sticky rice; white bread; sugar; ice
+phaluda|rosewater|phaluda; falooda burmese|milk; ice cream; basil seeds; jelly; vermicelli; custard
+htoe_mont|coconut|htoe mont; semolina cake; mandalay halwa|sticky rice flour; sugar; oil; raisins; cashews
+kyauk_kyaw|coconut_milk|kyauk kyaw; agar jelly coconut; burmese jelly|agar; sugar; water
+mont_let_saung|coconut_milk palm_sugar|mont let saung; tapioca pearls dessert|sago or rice flour jelly; sticky rice; ice
+bein_mont|coconut palm_sugar|bein mont; burmese pancake; rice flour pancake|rice flour; poppy seeds; peanuts

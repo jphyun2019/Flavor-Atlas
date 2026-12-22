@@ -1,25 +1,25 @@
-kabsa|baharat dried_lime cardamom|kabsa; kabsah; saudi rice; chicken kabsa
-machboos|baharat dried_lime|machboos; majboos; bahraini rice; kuwaiti machboos
-mandi|cardamom clove|mandi; yemeni mandi; lamb mandi
-bukhari_rice|cardamom cumin|bukhari rice; ruz bukhari
-harees|cinnamon ghee|harees; harissa arabian; wheat porridge
-jareesh|cumin|jareesh; jarish; cracked wheat porridge
-saleeg|cardamom|saleeg; creamy rice saudi
-thareed|baharat dried_lime|thareed; tharid; bread stew
-saltah|fenugreek zhug hawaij|saltah; yemeni stew; salta
-fahsa|hawaij|fahsa; yemeni lamb stew
-zurbian|saffron cardamom|zurbian; aden biryani
-shafout|cumin|shafout; lahuh yogurt
-aseeda|ghee|aseeda; asida; dough porridge
-balaleet|saffron cardamom|balaleet; sweet vermicelli eggs
-luqaimat|date_syrup cardamom|luqaimat; lugaimat; sweet dumplings
-mutabbaq|cumin|mutabbaq; murtabak arabian
-chebab|cardamom saffron|chebab; emirati pancakes
-margoog|baharat|margoog; marqooq; bread stew emirati
-matazeez|baharat dried_lime|matazeez; dough dumplings stew
-qursan|baharat|qursan; bread stew saudi
-masoub|ghee date_syrup|masoub; banana bread pudding
-lahuh||lahuh; laxoox arabian; spongy flatbread
-muhammar|cardamom saffron date_syrup|muhammar; sweet rice bahrain
-omani_halwa|saffron rosewater cardamom|omani halwa; halwa omani
-madrouba|ghee|madrouba; madrooba; mashed rice
+kabsa|baharat dried_lime cardamom|kabsa; kabsah; saudi rice; chicken kabsa|chicken or lamb; basmati rice; tomato; onion; raisins; almonds
+machboos|baharat dried_lime|machboos; majboos; bahraini rice; kuwaiti machboos|chicken or fish or lamb; basmati rice; tomato; onion; garlic
+mandi|cardamom clove|mandi; yemeni mandi; lamb mandi|lamb or chicken; basmati rice; onion; raisins; almonds
+bukhari_rice|cardamom cumin|bukhari rice; ruz bukhari|chicken; basmati rice; tomato; carrot; onion; chickpeas
+harees|cinnamon ghee|harees; harissa arabian; wheat porridge|cracked wheat; lamb or chicken; salt
+jareesh|cumin|jareesh; jarish; cracked wheat porridge|crushed wheat; yogurt; chicken or lamb; onion
+saleeg|cardamom|saleeg; creamy rice saudi|chicken; short-grain rice; milk; butter; garlic
+thareed|baharat dried_lime|thareed; tharid; bread stew|lamb; regag flatbread; potato; carrot; zucchini; tomato
+saltah|fenugreek zhug hawaij|saltah; yemeni stew; salta|lamb or beef broth; potato; egg; tomato; onion; malooga bread
+fahsa|hawaij|fahsa; yemeni lamb stew|shredded lamb or beef; fenugreek froth; tomato; onion; garlic
+zurbian|saffron cardamom|zurbian; aden biryani|lamb; basmati rice; yogurt; potato; fried onion
+shafout|cumin|shafout; lahuh yogurt|lahoh bread; yogurt; green chili; cilantro; pomegranate
+aseeda|ghee|aseeda; asida; dough porridge|wheat flour; water; honey or meat broth
+balaleet|saffron cardamom|balaleet; sweet vermicelli eggs|vermicelli; eggs; sugar; rosewater; butter
+luqaimat|date_syrup cardamom|luqaimat; lugaimat; sweet dumplings|flour; yeast; sesame seeds; oil
+mutabbaq|cumin|mutabbaq; murtabak arabian|thin dough; ground meat; egg; leek or scallion
+chebab|cardamom saffron|chebab; emirati pancakes|flour; eggs; yeast; milk; date syrup; cream cheese
+margoog|baharat|margoog; marqooq; bread stew emirati|thin dough pieces; lamb; pumpkin; zucchini; tomato
+matazeez|baharat dried_lime|matazeez; dough dumplings stew|whole wheat dough discs; lamb; eggplant; zucchini; tomato
+qursan|baharat|qursan; bread stew saudi|thin wheat bread; lamb; pumpkin; zucchini; tomato
+masoub|ghee date_syrup|masoub; banana bread pudding|banana; flatbread; cream; honey; nuts
+lahuh||lahuh; laxoox arabian; spongy flatbread|flour; sorghum flour; yeast; water
+muhammar|cardamom saffron date_syrup|muhammar; sweet rice bahrain|basmati rice; sugar; rosewater; butter
+omani_halwa|saffron rosewater cardamom|omani halwa; halwa omani|sugar; cornstarch; ghee; nuts
+madrouba|ghee|madrouba; madrooba; mashed rice|rice; chicken; tomato; onion; garlic; dried lime

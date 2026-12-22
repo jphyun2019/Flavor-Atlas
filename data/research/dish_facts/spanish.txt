@@ -1,49 +1,49 @@
-paella|saffron pimenton olive_oil rosemary|paella; paella valenciana; spanish rice
-tortilla_espanola|olive_oil|tortilla espanola; spanish omelette; tortilla de patatas
-gazpacho|sherry_vinegar olive_oil|gazpacho; cold tomato soup; gazpacho andaluz
-jamon||jamon; jamon iberico; spanish ham
-croquetas|jamon nutmeg|croquetas; croquetas de jamon; spanish croquettes
-churros||churros; churros con chocolate
-pulpo_a_la_gallega|pimenton olive_oil|pulpo a la gallega; galician octopus; pulpo a feira
-fabada_asturiana|chorizo saffron pimenton|fabada; fabada asturiana; asturian bean stew
-patatas_bravas|pimenton|patatas bravas; bravas
-gambas_al_ajillo|olive_oil chili_flakes|gambas al ajillo; garlic shrimp
-pan_con_tomate|olive_oil|pan con tomate; pa amb tomaquet; tomato bread
-pimientos_de_padron|olive_oil|padron peppers; pimientos de padron
-cocido_madrileno|chorizo|cocido madrileno; madrid stew
-salmorejo|sherry_vinegar olive_oil jamon|salmorejo; cordoba cold soup
-fideua|saffron|fideua; noodle paella
-albondigas_en_salsa|saffron white_wine|albondigas; spanish meatballs
-ensaladilla_rusa|mayonnaise|ensaladilla rusa; russian salad spanish
-calamares_fritos|lemon|calamares fritos; fried calamari; calamares
-bacalao_al_pil_pil|olive_oil|bacalao pil pil; cod pil pil
-pisto|olive_oil|pisto; pisto manchego; spanish ratatouille
-crema_catalana|cinnamon lemon|crema catalana; catalan cream
-calcots|romesco|calcots; calcotada
-morcilla||morcilla; blood sausage spanish
-migas|pimenton chorizo|migas; fried breadcrumbs
-callos_a_la_madrilena|pimenton chorizo|callos; tripe madrid
-boquerones_en_vinagre|parsley olive_oil|boquerones; marinated anchovies
-huevos_rotos|jamon|huevos rotos; broken eggs
-escalivada|olive_oil|escalivada; roasted vegetables catalan
-marmitako|pimenton|marmitako; basque tuna stew
-gilda|olive anchovy|gilda; pintxo gilda
-ajoblanco|almond sherry_vinegar|ajoblanco; white gazpacho
-papas_arrugadas|mojo|papas arrugadas; wrinkled potatoes; mojo picon
-cachopo|jamon|cachopo; asturian schnitzel
-garbanzos_con_espinacas|cumin pimenton|espinacas con garbanzos; spinach chickpeas
-frito_mallorquin|fennel_seed|frito mallorquin; majorcan fry
-arroz_negro|sofrito|arroz negro; black rice squid ink
-mejillones_en_escabeche|pimenton|mussels escabeche; mejillones en escabeche
-pescaito_frito|lemon|pescaito frito; andalusian fried fish
-oreja_a_la_plancha|pimenton|oreja; grilled pig ear
-rabo_de_toro|red_wine|rabo de toro; oxtail stew
-mojama|olive_oil|mojama; cured tuna
-puchero_spanish|chorizo|puchero; andalusian stew
-leche_frita|cinnamon|leche frita; fried milk
-natillas|cinnamon|natillas; spanish custard
-flan|vanilla|flan; flan de huevo; caramel custard
-arroz_con_leche|cinnamon lemon|arroz con leche; spanish rice pudding
-torrijas|cinnamon honey|torrijas; spanish french toast
-bunuelos_de_viento||bunuelos de viento; puffs spanish
-turron|almond honey|turron; spanish nougat
+paella|saffron pimenton olive_oil rosemary|paella; paella valenciana; spanish rice|bomba rice; chicken; rabbit; green beans; garrofó beans; tomato
+tortilla_espanola|olive_oil|tortilla espanola; spanish omelette; tortilla de patatas|eggs; potato; onion
+gazpacho|sherry_vinegar olive_oil|gazpacho; cold tomato soup; gazpacho andaluz|tomato; cucumber; green pepper; garlic; bread
+jamon||jamon; jamon iberico; spanish ham|bread; tomato
+croquetas|jamon nutmeg|croquetas; croquetas de jamon; spanish croquettes|béchamel; milk; flour; breadcrumbs; egg; onion
+churros||churros; churros con chocolate|flour; water; salt; sugar; oil; thick hot chocolate
+pulpo_a_la_gallega|pimenton olive_oil|pulpo a la gallega; galician octopus; pulpo a feira|octopus; potato; coarse salt
+fabada_asturiana|chorizo saffron pimenton|fabada; fabada asturiana; asturian bean stew|fabes beans; morcilla; pork shoulder; bacon; garlic; onion
+patatas_bravas|pimenton|patatas bravas; bravas|potato; tomato; garlic; flour; vinegar; oil
+gambas_al_ajillo|olive_oil chili_flakes|gambas al ajillo; garlic shrimp|shrimp; garlic; parsley; sherry; bread
+pan_con_tomate|olive_oil|pan con tomate; pa amb tomaquet; tomato bread|toasted bread; tomato; garlic; salt
+pimientos_de_padron|olive_oil|padron peppers; pimientos de padron|Padrón peppers; coarse salt
+cocido_madrileno|chorizo|cocido madrileno; madrid stew|chickpeas; beef; pork belly; morcilla; cabbage; noodles
+salmorejo|sherry_vinegar olive_oil jamon|salmorejo; cordoba cold soup|tomato; bread; garlic; hard-boiled egg
+fideua|saffron|fideua; noodle paella|short noodles; shrimp; squid; monkfish; tomato; garlic
+albondigas_en_salsa|saffron white_wine|albondigas; spanish meatballs|ground beef and pork; bread; egg; onion; garlic; almonds
+ensaladilla_rusa|mayonnaise|ensaladilla rusa; russian salad spanish|potato; carrot; peas; tuna; hard-boiled egg; olives
+calamares_fritos|lemon|calamares fritos; fried calamari; calamares|squid; flour; oil; bread roll; aioli
+bacalao_al_pil_pil|olive_oil|bacalao pil pil; cod pil pil|salt cod; garlic; guindilla chili
+pisto|olive_oil|pisto; pisto manchego; spanish ratatouille|zucchini; bell pepper; tomato; onion; eggplant; fried egg
+crema_catalana|cinnamon lemon|crema catalana; catalan cream|milk; egg yolks; sugar; cornstarch
+calcots|romesco|calcots; calcotada|calçot onions; olive oil; bread
+morcilla||morcilla; blood sausage spanish|pig's blood; rice; onion; lard; paprika; casing
+migas|pimenton chorizo|migas; fried breadcrumbs|stale bread; garlic; peppers; bacon; olive oil; grapes
+callos_a_la_madrilena|pimenton chorizo|callos; tripe madrid|beef tripe; cow's foot; morcilla; tomato; onion; garlic
+boquerones_en_vinagre|parsley olive_oil|boquerones; marinated anchovies|fresh anchovies; white wine vinegar; garlic
+huevos_rotos|jamon|huevos rotos; broken eggs|fried eggs; fried potatoes; olive oil
+escalivada|olive_oil|escalivada; roasted vegetables catalan|eggplant; red pepper; onion; garlic; bread
+marmitako|pimenton|marmitako; basque tuna stew|tuna; potato; onion; choricero pepper; tomato; garlic
+gilda|olive anchovy|gilda; pintxo gilda|pickled guindilla peppers; olive oil
+ajoblanco|almond sherry_vinegar|ajoblanco; white gazpacho|bread; garlic; olive oil; grapes or melon
+papas_arrugadas|mojo|papas arrugadas; wrinkled potatoes; mojo picon|small potatoes; sea salt
+cachopo|jamon|cachopo; asturian schnitzel|veal cutlets; melting cheese; breadcrumbs; egg; flour; oil
+garbanzos_con_espinacas|cumin pimenton|espinacas con garbanzos; spinach chickpeas|chickpeas; spinach; garlic; bread; olive oil; tomato
+frito_mallorquin|fennel_seed|frito mallorquin; majorcan fry|lamb offal; potato; red pepper; onion; artichoke; garlic
+arroz_negro|sofrito|arroz negro; black rice squid ink|bomba rice; cuttlefish or squid; squid ink; shrimp; fish stock; aioli
+mejillones_en_escabeche|pimenton|mussels escabeche; mejillones en escabeche|mussels; vinegar; olive oil; garlic; bay leaf
+pescaito_frito|lemon|pescaito frito; andalusian fried fish|small fish; cuttlefish; flour; oil; salt
+oreja_a_la_plancha|pimenton|oreja; grilled pig ear|pig's ear; garlic; parsley; olive oil; bravas sauce
+rabo_de_toro|red_wine|rabo de toro; oxtail stew|oxtail; onion; carrot; garlic; tomato; bay leaf
+mojama|olive_oil|mojama; cured tuna|salt-cured tuna; almonds; tomato; bread
+puchero_spanish|chorizo|puchero; andalusian stew|chickpeas; chicken; beef; salt pork; potato; mint
+leche_frita|cinnamon|leche frita; fried milk|milk; cornstarch or flour; egg; sugar; lemon peel; oil
+natillas|cinnamon|natillas; spanish custard|milk; egg yolks; sugar; lemon peel; Maria biscuit
+flan|vanilla|flan; flan de huevo; caramel custard|eggs; milk; sugar; caramel
+arroz_con_leche|cinnamon lemon|arroz con leche; spanish rice pudding|short-grain rice; milk; sugar
+torrijas|cinnamon honey|torrijas; spanish french toast|stale bread; milk; egg; sugar; lemon peel; oil
+bunuelos_de_viento||bunuelos de viento; puffs spanish|flour; eggs; butter; milk; pastry cream; sugar
+turron|almond honey|turron; spanish nougat|sugar; egg white; wafer

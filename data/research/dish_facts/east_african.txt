@@ -1,31 +1,31 @@
-ugali||ugali; sima; nsima; posho
-nyama_choma||nyama choma; grilled meat kenya
-pilau_swahili|pilau_masala cardamom cumin|pilau; swahili pilau; pilau rice
-sukuma_wiki||sukuma wiki; collard greens kenya
-chapati_east_african||chapati; kenyan chapati
-kachumbari|lime cilantro birds_eye_chili|kachumbari; tomato onion salad
-matoke||matoke; green banana stew; matooke
-githeri||githeri; maize beans stew
-irio||irio; mashed peas potatoes
-mandazi|cardamom coconut_milk|mandazi; maandazi; swahili doughnuts
-wali_wa_nazi|coconut_milk|wali wa nazi; coconut rice swahili
-chips_mayai||chips mayai; zege; chips omelette
-wali_na_maharage|coconut_milk|wali na maharage; rice and beans swahili
-mukimo||mukimo; mashed greens potatoes
-mishkaki|ginger lime|mishkaki; mshikaki; beef skewers
-urojo|turmeric lime|urojo; zanzibar mix
-biryani_swahili|pilau_masala cardamom|swahili biryani; mombasa biryani
-masala_chips|pili_pili lime|masala chips; masala fries
-bhajia_east_african|turmeric|bhajia; potato bhajia
-rolex||rolex; rolled eggs; uganda rolex
-zanzibar_pizza||zanzibar pizza
-samaki_wa_nazi|coconut_milk turmeric|samaki wa nazi; fish in coconut sauce
-mutura||mutura; kenyan sausage
-fried_omena||omena; dagaa; silver cyprinid
-mahamri|cardamom coconut_milk|mahamri; mamri
-mahindi_choma|lime pili_pili|mahindi choma; roasted corn
-kashata|peanuts cardamom|kashata; coconut peanut bars
-vitumbua|coconut_milk cardamom|vitumbua; rice cakes coconut
-isombe|peanuts|isombe; cassava leaves stew
-kuku_choma||kuku choma; grilled chicken kenya
-uji||uji; millet porridge
+ugali||ugali; sima; nsima; posho|white cornmeal; water
+nyama_choma||nyama choma; grilled meat kenya|goat or beef; salt; kachumbari
+pilau_swahili|pilau_masala cardamom cumin|pilau; swahili pilau; pilau rice|beef or goat; rice; onion; garlic; ginger; potato
+sukuma_wiki||sukuma wiki; collard greens kenya|collard greens; onion; tomato; oil
+chapati_east_african||chapati; kenyan chapati|flour; oil; water; salt
+kachumbari|lime cilantro birds_eye_chili|kachumbari; tomato onion salad|tomato; red onion; cucumber
+matoke||matoke; green banana stew; matooke|green cooking bananas; onion; tomato; beef or peanut sauce; cilantro
+githeri||githeri; maize beans stew|maize; beans; onion; tomato; potato
+irio||irio; mashed peas potatoes|green peas; potato; maize; spinach; onion
+mandazi|cardamom coconut_milk|mandazi; maandazi; swahili doughnuts|flour; yeast; sugar; egg; oil
+wali_wa_nazi|coconut_milk|wali wa nazi; coconut rice swahili|rice; salt
+chips_mayai||chips mayai; zege; chips omelette|french fries; eggs; onion; tomato; ketchup
+wali_na_maharage|coconut_milk|wali na maharage; rice and beans swahili|red beans; rice; onion; tomato; garlic
+mukimo||mukimo; mashed greens potatoes|potato; pumpkin leaves; maize; peas; onion
+mishkaki|ginger lime|mishkaki; mshikaki; beef skewers|beef or goat; garlic; black pepper; oil; tamarind
+urojo|turmeric lime|urojo; zanzibar mix|green mango; flour; bhajia; cassava crisps; potato; coconut chutney
+biryani_swahili|pilau_masala cardamom|swahili biryani; mombasa biryani|beef or chicken; basmati rice; yogurt; fried onion; tomato; potato
+masala_chips|pili_pili lime|masala chips; masala fries|french fries; tomato; garlic; cilantro; ketchup; onion
+bhajia_east_african|turmeric|bhajia; potato bhajia|potato; chickpea flour; cilantro; ajwain; oil
+rolex||rolex; rolled eggs; uganda rolex|chapati; eggs; tomato; onion; cabbage
+zanzibar_pizza||zanzibar pizza|thin dough; ground beef; egg; onion; bell pepper; mayonnaise
+samaki_wa_nazi|coconut_milk turmeric|samaki wa nazi; fish in coconut sauce|white fish; tomato; onion; garlic; ginger; lime
+mutura||mutura; kenyan sausage|goat or cow intestine; blood; minced meat; onion; chili
+fried_omena||omena; dagaa; silver cyprinid|silver cyprinid; tomato; onion; oil; salt
+mahamri|cardamom coconut_milk|mahamri; mamri|flour; yeast; sugar; oil
+mahindi_choma|lime pili_pili|mahindi choma; roasted corn|maize on the cob; salt
+kashata|peanuts cardamom|kashata; coconut peanut bars|coconut; sugar; water
+vitumbua|coconut_milk cardamom|vitumbua; rice cakes coconut|rice; sugar; yeast; oil
+isombe|peanuts|isombe; cassava leaves stew|cassava leaves; eggplant; spinach; onion; palm oil
+kuku_choma||kuku choma; grilled chicken kenya|chicken; garlic; ginger; lime; chili
+uji||uji; millet porridge|millet or sorghum or maize flour; water; sugar; lemon

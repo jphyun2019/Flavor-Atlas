@@ -1,17 +1,17 @@
-suaasat|bay_leaf black_pepper|suaasat; greenland seal soup
-muktuk||muktuk; maktaaq; mattak; whale skin blubber
-akutaq|seal_fat|akutaq; eskimo ice cream
-reindeer_steak|black_pepper|reindeer steak; caribou steak greenland
-dried_arctic_char||pitsi; dried arctic char; piffi
-muskox_tartare||muskox tartare
-dried_meat_strips||dried meat; nikku
-quaq|seal_fat|quaq; frozen raw meat
-roast_ptarmigan||roast ptarmigan; aqiggiq
-caribou_stew|bay_leaf|caribou stew; tuktu stew
-smoked_arctic_char||smoked arctic char
-dried_capelin||ammassat; dried capelin
-arfivik||arfivik; smoked whale
-greenlandic_lamb|black_pepper|greenlandic lamb
-lumpfish_roe||lumpfish roe; nipisa
-greenlandic_shrimp||greenlandic shrimp; cold water shrimp
-greenland_halibut||greenland halibut; qaleralik
+suaasat|bay_leaf black_pepper|suaasat; greenland seal soup|seal; onion; potato; rice or barley
+muktuk||muktuk; maktaaq; mattak; whale skin blubber|narwhal or bowhead skin and blubber
+akutaq|seal_fat|akutaq; eskimo ice cream|caribou fat; berries; snow or water; whitefish; sugar
+reindeer_steak|black_pepper|reindeer steak; caribou steak greenland|reindeer; butter; potato; onion; crowberries
+dried_arctic_char||pitsi; dried arctic char; piffi|Arctic char; salt
+muskox_tartare||muskox tartare|raw muskox; onion; egg yolk; herbs
+dried_meat_strips||dried meat; nikku|caribou or whale or seal meat
+quaq|seal_fat|quaq; frozen raw meat|frozen caribou or char or seal
+roast_ptarmigan||roast ptarmigan; aqiggiq|ptarmigan; bacon; butter; onion; berries
+caribou_stew|bay_leaf|caribou stew; tuktu stew|caribou; potato; carrot; onion; turnip; bannock
+smoked_arctic_char||smoked arctic char|Arctic char; salt; juniper or crowberry smoke
+dried_capelin||ammassat; dried capelin|whole capelin
+arfivik||arfivik; smoked whale|smoked whale; potato; onion; butter
+greenlandic_lamb|black_pepper|greenlandic lamb|lamb; potato; thyme; onion; angelica
+lumpfish_roe||lumpfish roe; nipisa|lumpfish roe; onion; crème fraîche; toast
+greenlandic_shrimp||greenlandic shrimp; cold water shrimp|cold-water shrimp; lemon; mayonnaise; bread; dill
+greenland_halibut||greenland halibut; qaleralik|halibut; butter; potato; lemon; onion

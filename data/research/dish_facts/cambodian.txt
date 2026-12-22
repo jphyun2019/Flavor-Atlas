@@ -1,29 +1,29 @@
-amok_trei|kroeung coconut_milk fish_sauce makrut_lime|fish amok; amok; amok trey; khmer fish curry; steamed fish curry
-num_banh_chok|kroeung fish_sauce coconut_milk|khmer noodles; num banh chok; nom banh chok; samlor proher noodles
-kuy_teav|fish_sauce|kuy teav; kuyteav; cambodian noodle soup; phnom penh noodle soup
-lok_lak|oyster_sauce soy_sauce black_pepper lime|beef lok lak; lok lak; loc lac; shaken beef khmer
-bai_sach_chrouk|soy_sauce|bai sach chrouk; pork and rice; cambodian breakfast pork rice
-samlor_machu_kroeung|kroeung tamarind prahok|samlor machu; khmer sour soup; machu kroeung
-samlor_kari|kroeung coconut_milk|khmer curry; samlor kari; cambodian chicken curry; red curry khmer
-lort_cha|oyster_sauce soy_sauce|lort cha; short noodle stir fry; rat noodles; lod cha
-num_pang|fish_sauce|num pang; cambodian sandwich; khmer baguette
-nhoam_svay|fish_sauce lime dried_shrimp|green mango salad; nhoam svay; khmer mango salad
-sach_ko_ang|lemongrass kroeung|sach ko ang; khmer beef skewers; cambodian beef skewers
-samlor_prahal|prahok kroeung|samlor prahal; khmer soup
-samlor_korko|kroeung prahok|samlor korko; khmer vegetable stew; national soup cambodia
-prahok_ktis|prahok coconut_milk kroeung|prahok ktis; prahok dip; pork coconut dip
-kampot_pepper_crab|black_pepper|kampot pepper crab; crab with green pepper; kdam chha mrech
-bai_chha|soy_sauce|cambodian fried rice; bai cha; bay chha
-babor|fish_sauce ginger|borbor; khmer rice porridge; cambodian congee
-phlea_sach_ko|lime fish_sauce|beef salad; phlea sach ko; lime cured beef
-bok_lahong|fish_sauce lime prahok|bok l hong; cambodian papaya salad; bok lahong
-yao_hon|coconut_milk|yao hon; khmer hot pot; cambodian hot pot
-khor_sach_chrouk|palm_sugar fish_sauce|khor sach chrouk; caramelized pork eggs; braised pork khmer
-chha_kreung_sach_ko|kroeung lemongrass|lemongrass beef stir fry; chha kroeung; khmer beef stir fry
-mee_katang|oyster_sauce soy_sauce|mee katang; cantonese style noodles khmer; gravy noodles
-ngam_nguv|lime|ngam nguv; pickled lime chicken soup
-num_banh_chao|turmeric coconut_milk|banh chao; khmer crepe; num banh chao
-num_ansom|coconut_milk|num ansom; banana leaf rice cake; ansom chek
-chek_chien||fried banana; chek chien; banana fritters khmer
-kralan|coconut_milk|kralan; bamboo sticky rice; krolan
-sangkhya_lapov|coconut_milk palm_sugar|pumpkin custard; sangkhya lapov; custard in pumpkin
+amok_trei|kroeung coconut_milk fish_sauce makrut_lime|fish amok; amok; amok trey; khmer fish curry; steamed fish curry|white fish; egg; noni or spinach leaves; palm sugar; banana leaf cup
+num_banh_chok|kroeung fish_sauce coconut_milk|khmer noodles; num banh chok; nom banh chok; samlor proher noodles|fresh rice noodles; freshwater fish; cucumber; banana blossom; bean sprouts; herbs
+kuy_teav|fish_sauce|kuy teav; kuyteav; cambodian noodle soup; phnom penh noodle soup|rice noodles; pork bone broth; sliced and ground pork; shrimp; bean sprouts; fried garlic
+lok_lak|oyster_sauce soy_sauce black_pepper lime|beef lok lak; lok lak; loc lac; shaken beef khmer|beef; lettuce; tomato; cucumber; fried egg; rice
+bai_sach_chrouk|soy_sauce|bai sach chrouk; pork and rice; cambodian breakfast pork rice|pork; broken rice; coconut milk; garlic; pickled cucumber; fried egg
+samlor_machu_kroeung|kroeung tamarind prahok|samlor machu; khmer sour soup; machu kroeung|beef ribs or tripe; water spinach; Thai eggplant; holy basil; garlic
+samlor_kari|kroeung coconut_milk|khmer curry; samlor kari; cambodian chicken curry; red curry khmer|chicken; sweet potato; potato; onion; eggplant; bread or noodles
+lort_cha|oyster_sauce soy_sauce|lort cha; short noodle stir fry; rat noodles; lod cha|short rice noodles; bean sprouts; Chinese chives; beef; fried egg; garlic
+num_pang|fish_sauce|num pang; cambodian sandwich; khmer baguette|baguette; grilled pork or pâté; pickled carrot and papaya; cucumber; cilantro; mayonnaise
+nhoam_svay|fish_sauce lime dried_shrimp|green mango salad; nhoam svay; khmer mango salad|green mango; shallot; peanuts; carrot; mint; chili
+sach_ko_ang|lemongrass kroeung|sach ko ang; khmer beef skewers; cambodian beef skewers|beef; garlic; palm sugar; fish sauce; pickled papaya; baguette
+samlor_prahal|prahok kroeung|samlor prahal; khmer soup|fish; mixed vegetables; Thai eggplant; pumpkin; herbs
+samlor_korko|kroeung prahok|samlor korko; khmer vegetable stew; national soup cambodia|catfish or pork; green papaya; pumpkin; green banana; eggplant; toasted rice
+prahok_ktis|prahok coconut_milk kroeung|prahok ktis; prahok dip; pork coconut dip|ground pork; pea eggplants; palm sugar; raw vegetables; makrut lime leaf
+kampot_pepper_crab|black_pepper|kampot pepper crab; crab with green pepper; kdam chha mrech|crab; green Kampot pepper; garlic; oyster sauce; scallion
+bai_chha|soy_sauce|cambodian fried rice; bai cha; bay chha|rice; egg; Chinese sausage or pork; garlic; scallion; shrimp
+babor|fish_sauce ginger|borbor; khmer rice porridge; cambodian congee|rice; chicken or pork; bean sprouts; fried garlic; scallion; salted egg
+phlea_sach_ko|lime fish_sauce|beef salad; phlea sach ko; lime cured beef|beef; lemongrass; bean sprouts; bell pepper; mint; peanuts
+bok_lahong|fish_sauce lime prahok|bok l hong; cambodian papaya salad; bok lahong|green papaya; long beans; tomato; garlic; peanuts; salted crab
+yao_hon|coconut_milk|yao hon; khmer hot pot; cambodian hot pot|beef; seafood; napa cabbage; mushrooms; glass noodles; peanuts
+khor_sach_chrouk|palm_sugar fish_sauce|khor sach chrouk; caramelized pork eggs; braised pork khmer|pork belly; boiled eggs; bamboo shoots; garlic; star anise
+chha_kreung_sach_ko|kroeung lemongrass|lemongrass beef stir fry; chha kroeung; khmer beef stir fry|beef; bell pepper; onion; holy basil; peanuts; long beans
+mee_katang|oyster_sauce soy_sauce|mee katang; cantonese style noodles khmer; gravy noodles|wide rice noodles; beef or pork; Chinese broccoli; carrot; egg; cornstarch
+ngam_nguv|lime|ngam nguv; pickled lime chicken soup|chicken; pickled limes; mushrooms; garlic; scallion
+num_banh_chao|turmeric coconut_milk|banh chao; khmer crepe; num banh chao|rice flour; ground pork; shrimp; bean sprouts; lettuce and herbs; peanuts
+num_ansom|coconut_milk|num ansom; banana leaf rice cake; ansom chek|sticky rice; pork belly and mung beans or banana; banana leaf
+chek_chien||fried banana; chek chien; banana fritters khmer|banana; rice flour; sesame seeds; coconut; oil
+kralan|coconut_milk|kralan; bamboo sticky rice; krolan|sticky rice; black-eyed peas; grated coconut; bamboo tube
+sangkhya_lapov|coconut_milk palm_sugar|pumpkin custard; sangkhya lapov; custard in pumpkin|whole kabocha pumpkin; eggs; salt

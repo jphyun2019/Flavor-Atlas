@@ -1,15 +1,15 @@
-duojiao_yutou|pickled_chili ginger|duo jiao yu tou; chopped chili fish head; steamed fish head; fish head with chilies
-maos_braised_pork|shaoxing dark_soy star_anise dried_chili|mao shi hong shao rou; chairman mao pork; mao braised pork; hunan red braised pork
-xiaochao_rou|fresh_chili douchi soy_sauce|nong jia xiao chao rou; hunan pork; farmer pork; pork with chili; xiao chao rou
-kouwei_xia|dried_chili huajiao chili_oil|kou wei xia; spicy crayfish; hunan crawfish; mala crayfish; changsha crawfish
-lawei_hezheng|larou douchi|la wei he zheng; steamed cured meats; hunan cured meat; preserved meat steam
-dongan_chicken|rice_vinegar dried_chili ginger huajiao|dong an zi ji; dongan chicken; vinegar chicken; hunan chicken
-changsha_mifen|chili_oil soy_sauce pickled_vegetables|changsha rice noodles; hunan rice noodles; mi fen; changsha noodles
-changsha_choudoufu|chili_oil|chou dou fu; stinky tofu; black stinky tofu; changsha tofu
-xiangxi_larou|larou fresh_chili douchi|la rou; hunan smoked pork; cured pork stir fry; xiangxi cured pork
-xue_ya|fresh_chili ginger|xue ya; blood duck; duck with blood; hunan blood duck
-xiaochao_huangniurou|fresh_chili ginger soy_sauce|xiao chao huang niu rou; hunan beef; stir fried beef with chili; yellow beef
-tangyou_baba||tang you ba ba; sugar oil cakes; fried rice cakes; changsha baba
-xueba_ya|fresh_chili ginger|xue ba ya; blood cake duck; wugang duck
-changde_niurou_fen|chili_oil star_anise|changde beef noodles; changde rice noodles; niu rou fen; beef rice noodles
-jiangbanya|dried_chili star_anise huajiao|jiang ban ya; spicy dried duck; salted spicy duck; changde duck
+duojiao_yutou|pickled_chili ginger|duo jiao yu tou; chopped chili fish head; steamed fish head; fish head with chilies|bighead carp head; garlic; scallion; douchi; hot oil
+maos_braised_pork|shaoxing dark_soy star_anise dried_chili|mao shi hong shao rou; chairman mao pork; mao braised pork; hunan red braised pork|pork belly; sugar; ginger; garlic
+xiaochao_rou|fresh_chili douchi soy_sauce|nong jia xiao chao rou; hunan pork; farmer pork; pork with chili; xiao chao rou|pork belly; long green chilies; garlic
+kouwei_xia|dried_chili huajiao chili_oil|kou wei xia; spicy crayfish; hunan crawfish; mala crayfish; changsha crawfish|crawfish; garlic; ginger; perilla; beer
+lawei_hezheng|larou douchi|la wei he zheng; steamed cured meats; hunan cured meat; preserved meat steam|smoked chicken; smoked fish; chili; lard
+dongan_chicken|rice_vinegar dried_chili ginger huajiao|dong an zi ji; dongan chicken; vinegar chicken; hunan chicken|chicken; scallion; garlic; rice wine
+changsha_mifen|chili_oil soy_sauce pickled_vegetables|changsha rice noodles; hunan rice noodles; mi fen; changsha noodles|flat rice noodles; pork or beef; bone broth; scallion; fried egg
+changsha_choudoufu|chili_oil|chou dou fu; stinky tofu; black stinky tofu; changsha tofu|black fermented tofu; garlic; cilantro; pickled radish; broth
+xiangxi_larou|larou fresh_chili douchi|la rou; hunan smoked pork; cured pork stir fry; xiangxi cured pork|garlic sprouts; dried radish or bamboo shoots; garlic
+xue_ya|fresh_chili ginger|xue ya; blood duck; duck with blood; hunan blood duck|duck; duck blood; garlic; beer; bell pepper
+xiaochao_huangniurou|fresh_chili ginger soy_sauce|xiao chao huang niu rou; hunan beef; stir fried beef with chili; yellow beef|beef; celery or cilantro; garlic; pickled chilies
+tangyou_baba||tang you ba ba; sugar oil cakes; fried rice cakes; changsha baba|sticky rice flour; brown sugar; oil
+xueba_ya|fresh_chili ginger|xue ba ya; blood cake duck; wugang duck|duck; sticky rice and duck blood cake; garlic; star anise
+changde_niurou_fen|chili_oil star_anise|changde beef noodles; changde rice noodles; niu rou fen; beef rice noodles|round rice noodles; beef; bone broth; dried chili; scallion
+jiangbanya|dried_chili star_anise huajiao|jiang ban ya; spicy dried duck; salted spicy duck; changde duck|whole duck; soy sauce; ginger; cinnamon; sugar

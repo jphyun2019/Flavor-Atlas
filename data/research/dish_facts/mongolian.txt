@@ -1,22 +1,22 @@
-buuz|lamb_tail_fat|buuz; buuza; mongolian dumplings; steamed dumplings; bozi
-khuushuur|lamb_tail_fat|khuushuur; huushuur; fried meat pastry; mongolian fried dumpling; hushur
-tsuivan|lamb_tail_fat|tsuivan; tsuiwan; mongolian fried noodles; stewed noodles
-guriltai_shul|lamb_tail_fat|guriltai shul; noodle soup mongolian; mutton noodle soup
-budaatai_khuurga||budaatai khuurga; mongolian fried rice; budaa
-boortsog|butter|boortsog; bortsog; mongolian fried dough; fried biscuits
-bansh||bansh; mongolian small dumplings; banshtai tsai
-bantan|butter|bantan; flour porridge; mongolian porridge
-chanasan_makh||boiled mutton; chanasan mah; boiled meat mongolian
-borts||borts; dried meat; mongolian jerky; borc
-aaruul||aaruul; dried curds; aarul; aaruul curd
-eezgii||eezgii; baked cheese curd; roasted curds
-tarag|yogurt|tarag; mongolian yogurt
-urum|kaymak|urum; mongolian clotted cream; orom
-gambir|butter|gambir; mongolian pancake; flat pancake
-bituu_shul||bituu shul; covered soup; sealed soup
-khuitsaa||khuitsaa; blood sausage mongolian; stuffed intestine
-khailmag|butter|khailmag; caramelized cream dessert; heated cream
-byaslag||byaslag; mongolian cheese; aaruul cheese
-shorlog||shorlog; mongolian shashlik; meat skewers
-kaz||khaz; horse rib sausage; kazy
-hyaramtsag||hyaramtsag; khyaramtsag; dumpling soup
+buuz|lamb_tail_fat|buuz; buuza; mongolian dumplings; steamed dumplings; bozi|minced mutton or beef; onion; garlic; wheat dough; caraway
+khuushuur|lamb_tail_fat|khuushuur; huushuur; fried meat pastry; mongolian fried dumpling; hushur|minced mutton or beef; onion; garlic; wheat dough; oil
+tsuivan|lamb_tail_fat|tsuivan; tsuiwan; mongolian fried noodles; stewed noodles|wheat noodles; mutton or beef; carrot; potato; cabbage; onion
+guriltai_shul|lamb_tail_fat|guriltai shul; noodle soup mongolian; mutton noodle soup|mutton; wheat noodles; onion; potato; scallion
+budaatai_khuurga||budaatai khuurga; mongolian fried rice; budaa|rice; mutton or beef; carrot; onion; cabbage; bell pepper
+boortsog|butter|boortsog; bortsog; mongolian fried dough; fried biscuits|flour; milk; sugar; yeast; mutton fat or oil
+bansh||bansh; mongolian small dumplings; banshtai tsai|minced mutton or beef; onion; garlic; wheat dough; milk tea or broth
+bantan|butter|bantan; flour porridge; mongolian porridge|minced mutton; flour; onion; milk
+chanasan_makh||boiled mutton; chanasan mah; boiled meat mongolian|mutton on the bone; salt; potato; onion
+borts||borts; dried meat; mongolian jerky; borc|beef or camel or horse meat
+aaruul||aaruul; dried curds; aarul; aaruul curd|sour curd; milk; sugar
+eezgii||eezgii; baked cheese curd; roasted curds|milk; kefir
+tarag|yogurt|tarag; mongolian yogurt|cow or yak or sheep milk
+urum|kaymak|urum; mongolian clotted cream; orom|raw cow or yak milk; bread; sugar
+gambir|butter|gambir; mongolian pancake; flat pancake|flour; sugar; water; oil
+bituu_shul||bituu shul; covered soup; sealed soup|mutton or beef; onion; dough lid; potato; broth
+khuitsaa||khuitsaa; blood sausage mongolian; stuffed intestine|sheep's blood; sheep's intestine; onion; garlic; flour
+khailmag|butter|khailmag; caramelized cream dessert; heated cream|clotted cream; flour; sugar; raisins
+byaslag||byaslag; mongolian cheese; aaruul cheese|cow or yak or goat milk; kefir
+shorlog||shorlog; mongolian shashlik; meat skewers|mutton or beef; onion; salt; vinegar; flatbread
+kaz||khaz; horse rib sausage; kazy|horse rib meat; horse fat; garlic; black pepper; casing
+hyaramtsag||hyaramtsag; khyaramtsag; dumpling soup|milk tea or broth; mutton dumplings; onion; salt

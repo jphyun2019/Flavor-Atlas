@@ -1,33 +1,33 @@
-rice_and_curry|roasted_curry_powder coconut_milk curry_leaves|rice and curry; bath curry; sri lankan rice and curry
-hoppers|coconut_milk|hoppers; appa; egg hoppers; appam sri lanka
-string_hoppers|coconut|string hoppers; indiappa; idiyappam sri lanka
-kottu_roti|roasted_curry_powder curry_leaves|kottu; kothu roti; chicken kottu
-pol_sambol|coconut maldive_fish lime chili_powder|pol sambol; coconut sambol; pol sambola
-seeni_sambol|maldive_fish tamarind|seeni sambol; onion relish; seeni sambola
-lunu_miris|maldive_fish lime|lunu miris; chili onion relish
-parippu|coconut_milk turmeric curry_leaves|parippu; dhal curry; sri lankan dal
-kiribath|coconut_milk|kiribath; milk rice; kiri bath
-lamprais|roasted_curry_powder cinnamon|lamprais; lump rice; burgher lamprais
-fish_ambul_thiyal|goraka black_pepper|ambul thiyal; sour fish curry; malu ambul thiyal
-sri_lankan_fish_curry|roasted_curry_powder coconut_milk goraka|malu curry; sri lankan fish curry
-kukul_mas_curry|roasted_curry_powder coconut_milk|kukul mas curry; sri lankan chicken curry
-polos_curry|roasted_curry_powder coconut_milk|polos; young jackfruit curry
-beetroot_curry|coconut_milk curry_leaves|beetroot curry; sri lankan beetroot
-jaffna_crab_curry|roasted_curry_powder coconut_milk tamarind|jaffna crab curry; nandu curry
-negombo_black_pork_curry|roasted_curry_powder goraka|black pork curry; kalu uru mas
-gotu_kola_sambol|coconut lime|gotu kola sambol; mallung; pennywort salad
-wambatu_moju|tamarind mustard_seed|wambatu moju; eggplant pickle; brinjal moju
-kola_kanda|coconut_milk|kola kanda; herbal porridge
-pol_roti|coconut|pol roti; coconut roti
-pittu|coconut|pittu; puttu sri lanka
-isso_vadai|fennel_seed curry_leaves|isso vadai; prawn vadai; isso wade
-fish_cutlets|black_pepper|fish cutlets; sri lankan fish croquettes
-mutton_rolls|roasted_curry_powder|mutton rolls; chinese rolls sri lanka
-hot_butter_cuttlefish|chili_flakes butter|hot butter cuttlefish; devilled cuttlefish
-watalappan|kithul_jaggery coconut_milk cardamom|watalappan; vattalappam; coconut jaggery pudding
-curd_and_treacle|kithul_jaggery|curd and treacle; buffalo curd kithul
-kavum|kithul_jaggery|kavum; oil cake; konda kavum
-kokis|coconut_milk|kokis; rosette cookies sri lanka
-dodol|kithul_jaggery coconut_milk|dodol sri lanka; kalu dodol
-mas_huni|maldive_fish coconut lime|mas huni; tuna coconut salad; maldivian breakfast
-garudhiya|lime|garudhiya; maldivian fish soup; garudiya
+rice_and_curry|roasted_curry_powder coconut_milk curry_leaves|rice and curry; bath curry; sri lankan rice and curry|rice; dhal; chicken or fish; beans; jackfruit; papadam
+hoppers|coconut_milk|hoppers; appa; egg hoppers; appam sri lanka|rice flour; yeast; egg; sugar
+string_hoppers|coconut|string hoppers; indiappa; idiyappam sri lanka|rice flour; water; salt
+kottu_roti|roasted_curry_powder curry_leaves|kottu; kothu roti; chicken kottu|chopped godamba roti; chicken; egg; cabbage; carrot; leek
+pol_sambol|coconut maldive_fish lime chili_powder|pol sambol; coconut sambol; pol sambola|red onion; salt
+seeni_sambol|maldive_fish tamarind|seeni sambol; onion relish; seeni sambola|onion; sugar; chili flakes; cinnamon; curry leaves; cardamom
+lunu_miris|maldive_fish lime|lunu miris; chili onion relish|red onion; dried chili flakes; salt
+parippu|coconut_milk turmeric curry_leaves|parippu; dhal curry; sri lankan dal|red lentils; onion; garlic; green chili; mustard seeds
+kiribath|coconut_milk|kiribath; milk rice; kiri bath|white rice; salt
+lamprais|roasted_curry_powder cinnamon|lamprais; lump rice; burgher lamprais|rice; mixed meat curry; frikkadels; eggplant moju; plantain curry; banana leaf
+fish_ambul_thiyal|goraka black_pepper|ambul thiyal; sour fish curry; malu ambul thiyal|tuna; curry leaves; pandan; chili powder; garlic; cinnamon
+sri_lankan_fish_curry|roasted_curry_powder coconut_milk goraka|malu curry; sri lankan fish curry|tuna or kingfish; onion; tomato; green chili; curry leaves; garlic
+kukul_mas_curry|roasted_curry_powder coconut_milk|kukul mas curry; sri lankan chicken curry|chicken; onion; garlic; ginger; curry leaves; pandan
+polos_curry|roasted_curry_powder coconut_milk|polos; young jackfruit curry|young jackfruit; onion; garlic; pandan; curry leaves; cinnamon
+beetroot_curry|coconut_milk curry_leaves|beetroot curry; sri lankan beetroot|beetroot; onion; green chili; garlic; mustard seeds
+jaffna_crab_curry|roasted_curry_powder coconut_milk tamarind|jaffna crab curry; nandu curry|mud crab; onion; garlic; moringa leaves; fennel seeds; chili
+negombo_black_pork_curry|roasted_curry_powder goraka|black pork curry; kalu uru mas|pork; onion; garlic; ginger; cinnamon; curry leaves
+gotu_kola_sambol|coconut lime|gotu kola sambol; mallung; pennywort salad|gotu kola leaves; red onion; green chili; tomato
+wambatu_moju|tamarind mustard_seed|wambatu moju; eggplant pickle; brinjal moju|fried eggplant; shallot; green chili; vinegar; sugar; turmeric
+kola_kanda|coconut_milk|kola kanda; herbal porridge|red rice; gotu kola or other green leaves; garlic; ginger; jaggery
+pol_roti|coconut|pol roti; coconut roti|flour; onion; green chili; water
+pittu|coconut|pittu; puttu sri lanka|rice flour or kurakkan flour; coconut milk; salt
+isso_vadai|fennel_seed curry_leaves|isso vadai; prawn vadai; isso wade|prawns; red lentils; onion; green chili; oil
+fish_cutlets|black_pepper|fish cutlets; sri lankan fish croquettes|canned mackerel or tuna; potato; onion; green chili; breadcrumbs; egg
+mutton_rolls|roasted_curry_powder|mutton rolls; chinese rolls sri lanka|mutton; potato; onion; thin pancake; breadcrumbs; egg
+hot_butter_cuttlefish|chili_flakes butter|hot butter cuttlefish; devilled cuttlefish|cuttlefish; cornstarch; flour; garlic; scallion; banana pepper
+watalappan|kithul_jaggery coconut_milk cardamom|watalappan; vattalappam; coconut jaggery pudding|eggs; nutmeg; cashews
+curd_and_treacle|kithul_jaggery|curd and treacle; buffalo curd kithul|buffalo milk curd
+kavum|kithul_jaggery|kavum; oil cake; konda kavum|rice flour; coconut oil; cardamom
+kokis|coconut_milk|kokis; rosette cookies sri lanka|rice flour; egg; turmeric; salt; oil
+dodol|kithul_jaggery coconut_milk|dodol sri lanka; kalu dodol|rice flour; cashews; cardamom
+mas_huni|maldive_fish coconut lime|mas huni; tuna coconut salad; maldivian breakfast|canned or smoked tuna; onion; chili; flatbread
+garudhiya|lime|garudhiya; maldivian fish soup; garudiya|skipjack tuna; onion; chili; curry leaves; rice

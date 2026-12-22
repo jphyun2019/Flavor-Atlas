@@ -1,37 +1,37 @@
-ceviche|lime aji_amarillo cilantro|ceviche; cebiche; peruvian ceviche; leche de tigre
-lomo_saltado|soy_sauce aji_amarillo wine_vinegar cilantro|lomo saltado; beef stir fry peruvian
-aji_de_gallina|aji_amarillo peanuts|aji de gallina; creamy chicken peruvian
-causa_rellena|aji_amarillo lime|causa; causa limena; potato terrine
-anticuchos|aji_panca cumin wine_vinegar|anticuchos; beef heart skewers
-papa_a_la_huancaina|aji_amarillo queso_fresco|papa a la huancaina; huancaina potatoes
-pollo_a_la_brasa|aji_panca cumin soy_sauce|pollo a la brasa; peruvian chicken; rotisserie chicken
-arroz_chaufa|soy_sauce ginger|chaufa; arroz chaufa; peruvian fried rice
-rocoto_relleno|rocoto queso_fresco|rocoto relleno; stuffed rocoto
-tacu_tacu|aji_amarillo|tacu tacu; rice beans cake
-seco_de_carne|cilantro aji_amarillo|seco de carne; cilantro beef stew
-chupe_de_camarones|aji_panca huacatay|chupe de camarones; shrimp chowder peruvian
-tiradito|aji_amarillo lime|tiradito
-carapulcra|aji_panca peanuts|carapulcra; dried potato stew
-picarones|piloncillo|picarones; peruvian doughnuts
-mazamorra_morada|cinnamon clove|mazamorra morada; purple corn pudding
-suspiro_a_la_limena|cinnamon|suspiro limeno; suspiro a la limena
-jalea|lime|jalea; fried seafood peruvian
-arroz_con_mariscos|aji_panca aji_amarillo|arroz con mariscos; seafood rice peruvian
-papa_rellena|cumin|papa rellena; stuffed potato
-pan_con_chicharron|salsa_criolla|pan con chicharron; pork sandwich peru
-butifarra|salsa_criolla|butifarra; ham sandwich peru
-salchipapa|ketchup|salchipapa; salchipapas
-choclo_con_queso|queso_fresco|choclo con queso; corn with cheese
-adobo_arequipeno|aji_panca cumin|adobo arequipeno; arequipa pork stew
-juane|turmeric|juane; rice tamale amazon
-arroz_con_pollo_peruvian|cilantro aji_amarillo|arroz con pollo peruano; green rice chicken
-aguadito_de_pollo|cilantro aji_amarillo|aguadito; chicken cilantro soup
-parihuela|aji_panca|parihuela; seafood soup peru
-cau_cau|turmeric mint|cau cau; tripe stew
-ocopa|huacatay aji_amarillo peanuts|ocopa; huacatay sauce
-solterito|queso_fresco|solterito; arequipa salad
-tacacho||tacacho; tacacho con cecina
-escabeche_de_pescado|aji_amarillo wine_vinegar|escabeche peruvian
-cuy_chactado|cumin|cuy chactado; fried guinea pig
-tallarin_saltado|soy_sauce ginger|tallarin saltado; peruvian lo mein
-tallarines_verdes|basil queso_fresco|tallarines verdes; peruvian pesto
+ceviche|lime aji_amarillo cilantro|ceviche; cebiche; peruvian ceviche; leche de tigre|raw white fish; red onion; sweet potato; corn; garlic; cancha
+lomo_saltado|soy_sauce aji_amarillo wine_vinegar cilantro|lomo saltado; beef stir fry peruvian|beef; red onion; tomato; french fries; garlic; rice
+aji_de_gallina|aji_amarillo peanuts|aji de gallina; creamy chicken peruvian|chicken; bread; evaporated milk; cheese; potato; olives
+causa_rellena|aji_amarillo lime|causa; causa limena; potato terrine|yellow potato; chicken or tuna; mayonnaise; avocado; egg; olives
+anticuchos|aji_panca cumin wine_vinegar|anticuchos; beef heart skewers|beef heart; garlic; potato; corn; oregano
+papa_a_la_huancaina|aji_amarillo queso_fresco|papa a la huancaina; huancaina potatoes|yellow potato; evaporated milk; soda crackers; hard-boiled egg; olives; lettuce
+pollo_a_la_brasa|aji_panca cumin soy_sauce|pollo a la brasa; peruvian chicken; rotisserie chicken|whole chicken; garlic; vinegar; black beer; french fries; huacatay sauce
+arroz_chaufa|soy_sauce ginger|chaufa; arroz chaufa; peruvian fried rice|rice; chicken; egg; scallion; bell pepper; garlic
+rocoto_relleno|rocoto queso_fresco|rocoto relleno; stuffed rocoto|ground beef; onion; peanuts; raisins; egg; milk
+tacu_tacu|aji_amarillo|tacu tacu; rice beans cake|canary beans; rice; garlic; onion; steak; fried egg
+seco_de_carne|cilantro aji_amarillo|seco de carne; cilantro beef stew|beef; onion; garlic; beer; beans; rice
+chupe_de_camarones|aji_panca huacatay|chupe de camarones; shrimp chowder peruvian|river shrimp; potato; corn; milk; egg; rice
+tiradito|aji_amarillo lime|tiradito|thin-sliced raw fish; garlic; corn; sweet potato; cilantro
+carapulcra|aji_panca peanuts|carapulcra; dried potato stew|dried potato; pork; onion; garlic; port or wine; cloves
+picarones|piloncillo|picarones; peruvian doughnuts|squash; sweet potato; flour; yeast; anise; oil
+mazamorra_morada|cinnamon clove|mazamorra morada; purple corn pudding|purple corn; pineapple; dried fruit; apple; sweet potato starch; sugar
+suspiro_a_la_limena|cinnamon|suspiro limeno; suspiro a la limena|condensed milk; evaporated milk; egg yolks; egg whites; port; sugar
+jalea|lime|jalea; fried seafood peruvian|fried fish; squid; shrimp; cassava; salsa criolla; flour
+arroz_con_mariscos|aji_panca aji_amarillo|arroz con mariscos; seafood rice peruvian|rice; shrimp; squid; mussels; bell pepper; white wine
+papa_rellena|cumin|papa rellena; stuffed potato|potato; ground beef; onion; hard-boiled egg; olives; raisins
+pan_con_chicharron|salsa_criolla|pan con chicharron; pork sandwich peru|pork belly or shoulder; bread roll; fried sweet potato
+butifarra|salsa_criolla|butifarra; ham sandwich peru|country ham; bread roll; lettuce; radish; mayonnaise
+salchipapa|ketchup|salchipapa; salchipapas|french fries; hot dog sausage; mayonnaise; mustard; ají sauce
+choclo_con_queso|queso_fresco|choclo con queso; corn with cheese|large-kernel corn; butter; ají sauce
+adobo_arequipeno|aji_panca cumin|adobo arequipeno; arequipa pork stew|pork; chicha de jora; onion; garlic; oregano; bread
+juane|turmeric|juane; rice tamale amazon|rice; chicken; hard-boiled egg; olives; bijao leaf; cilantro
+arroz_con_pollo_peruvian|cilantro aji_amarillo|arroz con pollo peruano; green rice chicken|chicken; rice; beer; peas; carrot; bell pepper
+aguadito_de_pollo|cilantro aji_amarillo|aguadito; chicken cilantro soup|chicken; rice; peas; corn; potato; garlic
+parihuela|aji_panca|parihuela; seafood soup peru|white fish; crab; mussels; shrimp; tomato; white wine
+cau_cau|turmeric mint|cau cau; tripe stew|beef tripe; potato; ají amarillo; onion; garlic; rice
+ocopa|huacatay aji_amarillo peanuts|ocopa; huacatay sauce|potato; queso fresco; evaporated milk; animal crackers; onion; egg
+solterito|queso_fresco|solterito; arequipa salad|fava beans; corn; tomato; red onion; olives; rocoto
+tacacho||tacacho; tacacho con cecina|green plantain; lard; pork cracklings; cured smoked pork; onion; chorizo
+escabeche_de_pescado|aji_amarillo wine_vinegar|escabeche peruvian|fried white fish; red onion; ají panca; sweet potato; egg; olives
+cuy_chactado|cumin|cuy chactado; fried guinea pig|guinea pig; corn flour; garlic; potato; oil; salsa criolla
+tallarin_saltado|soy_sauce ginger|tallarin saltado; peruvian lo mein|spaghetti; beef or chicken; red onion; tomato; ají amarillo; garlic
+tallarines_verdes|basil queso_fresco|tallarines verdes; peruvian pesto|spaghetti; spinach; evaporated milk; garlic; walnuts; steak

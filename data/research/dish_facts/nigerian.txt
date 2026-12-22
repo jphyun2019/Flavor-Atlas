@@ -1,40 +1,40 @@
-jollof_rice_nigerian|tomato_paste scotch_bonnet curry_powder thyme bouillon_cube|nigerian jollof; party jollof; jollof rice nigeria
-nigerian_fried_rice|curry_powder thyme bouillon_cube|nigerian fried rice; party fried rice
-ofada_stew|locust_bean scotch_bonnet palm_oil|ayamase; ofada stew; designer stew; ofada rice
-egusi_soup|egusi palm_oil crayfish stockfish|egusi; egusi soup; ofe egusi; melon seed soup
-ogbono_soup|ogbono palm_oil crayfish|ogbono; ogbono soup; draw soup
-okra_soup_nigerian|palm_oil crayfish|okra soup; okro soup nigerian; ila asepo
-efo_riro|locust_bean palm_oil scotch_bonnet|efo riro; spinach stew yoruba
-banga_soup|palm_oil crayfish|banga soup; ofe akwu; palm nut soup
-amala_and_ewedu|locust_bean|amala; ewedu; amala and ewedu; abula
-gbegiri|locust_bean palm_oil|gbegiri; bean soup yoruba
-edikang_ikong|palm_oil crayfish stockfish|edikang ikong; vegetable soup efik
-afang_soup|palm_oil crayfish|afang; afang soup; okazi soup
-oha_soup|palm_oil crayfish|oha soup; ofe oha; ora soup
-ofe_nsala|utazi calabash_nutmeg crayfish|ofe nsala; white soup; nsala
-bitterleaf_soup|palm_oil crayfish|ofe onugbu; bitter leaf soup
-miyan_kuka|locust_bean|miyan kuka; baobab leaf soup
-miyan_taushe|egusi palm_oil|miyan taushe; pumpkin soup hausa
-atama_soup|palm_oil crayfish|atama; atama soup; editan
-pepper_soup|calabash_nutmeg alligator_pepper scent_leaf|pepper soup; goat meat pepper soup; catfish pepper soup
-pounded_yam||pounded yam; iyan; yam fufu
-eba||eba; garri; gari
-tuwo_shinkafa||tuwo shinkafa; tuwo; rice swallow
-fufu_nigerian||fufu nigerian; akpu; cassava fufu
-suya|yaji|suya; tsire; nigerian kebab; suya spice
-asun|scotch_bonnet|asun; spicy goat meat
-kilishi|yaji|kilishi; nigerian jerky
-nkwobi|palm_oil utazi|nkwobi; cow foot spicy; nkwobi pepper
-isi_ewu|palm_oil utazi|isi ewu; goat head pepper
-gizdodo|scotch_bonnet|gizdodo; gizzard plantain
-dodo||dodo; fried plantain
-akara|scotch_bonnet|akara; kosai; bean fritters; acaraje nigeria
-moi_moi|crayfish palm_oil|moi moi; moin moin; steamed bean pudding
-ewa_agoyin|palm_oil scotch_bonnet|ewa agoyin; mashed beans pepper sauce
-abacha|ugba palm_oil utazi|abacha; african salad; abacha ncha
-okpa||okpa; bambara nut pudding
-masa||masa; waina; rice cakes hausa
-yam_porridge|palm_oil crayfish|asaro; yam porridge; pottage
-nigerian_stew|scotch_bonnet thyme curry_powder|nigerian stew; obe ata; red stew
-chin_chin||chin chin; fried dough snack
-ekpang_nkukwo|palm_oil crayfish|ekpang nkukwo; cocoyam leaf pottage
+jollof_rice_nigerian|tomato_paste scotch_bonnet curry_powder thyme bouillon_cube|nigerian jollof; party jollof; jollof rice nigeria|long-grain rice; tomato; red bell pepper; onion; chicken stock; bay leaf
+nigerian_fried_rice|curry_powder thyme bouillon_cube|nigerian fried rice; party fried rice|rice; carrot; green beans; peas; beef liver; shrimp
+ofada_stew|locust_bean scotch_bonnet palm_oil|ayamase; ofada stew; designer stew; ofada rice|ofada rice; green peppers; assorted offal; boiled egg; onion; crayfish
+egusi_soup|egusi palm_oil crayfish stockfish|egusi; egusi soup; ofe egusi; melon seed soup|spinach or bitterleaf; beef; onion; chili; pounded yam
+ogbono_soup|ogbono palm_oil crayfish|ogbono; ogbono soup; draw soup|beef; stockfish; ugu leaves; chili; onion
+okra_soup_nigerian|palm_oil crayfish|okra soup; okro soup nigerian; ila asepo|okra; beef or fish; onion; chili; ugu leaves
+efo_riro|locust_bean palm_oil scotch_bonnet|efo riro; spinach stew yoruba|spinach; red bell pepper; beef or offal; onion; crayfish; stockfish
+banga_soup|palm_oil crayfish|banga soup; ofe akwu; palm nut soup|palm nuts; catfish; beef; banga spices; chili; onion
+amala_and_ewedu|locust_bean|amala; ewedu; amala and ewedu; abula|yam flour; jute leaves; gbegiri; pepper stew; beef
+gbegiri|locust_bean palm_oil|gbegiri; bean soup yoruba|peeled brown beans; onion; chili; dried fish
+edikang_ikong|palm_oil crayfish stockfish|edikang ikong; vegetable soup efik|ugu leaves; waterleaf; beef; periwinkles; onion; chili
+afang_soup|palm_oil crayfish|afang; afang soup; okazi soup|afang leaves; waterleaf; beef; periwinkles; stockfish; chili
+oha_soup|palm_oil crayfish|oha soup; ofe oha; ora soup|oha leaves; cocoyam; beef; stockfish; ogiri; uziza leaves
+ofe_nsala|utazi calabash_nutmeg crayfish|ofe nsala; white soup; nsala|catfish or chicken; yam; ogiri; uziza; chili; stockfish
+bitterleaf_soup|palm_oil crayfish|ofe onugbu; bitter leaf soup|bitterleaf; cocoyam; beef; stockfish; ogiri; chili
+miyan_kuka|locust_bean|miyan kuka; baobab leaf soup|baobab leaf powder; beef or dried fish; onion; chili; tuwo
+miyan_taushe|egusi palm_oil|miyan taushe; pumpkin soup hausa|pumpkin; spinach; beef or goat; tomato; groundnuts; onion
+atama_soup|palm_oil crayfish|atama; atama soup; editan|palm nuts; atama leaves; beef; periwinkles; dried fish; chili
+pepper_soup|calabash_nutmeg alligator_pepper scent_leaf|pepper soup; goat meat pepper soup; catfish pepper soup|goat or catfish; chili; onion; uziza seeds; bouillon cube
+pounded_yam||pounded yam; iyan; yam fufu|white yam; water
+eba||eba; garri; gari|garri (cassava granules); water
+tuwo_shinkafa||tuwo shinkafa; tuwo; rice swallow|soft short-grain rice; water
+fufu_nigerian||fufu nigerian; akpu; cassava fufu|fermented cassava; water
+suya|yaji|suya; tsire; nigerian kebab; suya spice|thin-sliced beef; onion; tomato; cabbage; peanut oil
+asun|scotch_bonnet|asun; spicy goat meat|smoked goat; bell pepper; onion; oil
+kilishi|yaji|kilishi; nigerian jerky|sun-dried beef; peanut paste; ginger; onion
+nkwobi|palm_oil utazi|nkwobi; cow foot spicy; nkwobi pepper|cow's foot; potash; onion; chili; ugba
+isi_ewu|palm_oil utazi|isi ewu; goat head pepper|goat head; potash; onion; chili; ugba
+gizdodo|scotch_bonnet|gizdodo; gizzard plantain|chicken gizzards; fried plantain; bell pepper; tomato; onion
+dodo||dodo; fried plantain|ripe plantain; oil; salt
+akara|scotch_bonnet|akara; kosai; bean fritters; acaraje nigeria|black-eyed peas; onion; oil; salt
+moi_moi|crayfish palm_oil|moi moi; moin moin; steamed bean pudding|black-eyed peas; red bell pepper; onion; boiled egg; mackerel; chili
+ewa_agoyin|palm_oil scotch_bonnet|ewa agoyin; mashed beans pepper sauce|honey beans; dried chili; onion; bell pepper
+abacha|ugba palm_oil utazi|abacha; african salad; abacha ncha|dried shredded cassava; garden egg; crayfish; fried fish; onion; potash
+okpa||okpa; bambara nut pudding|bambara nut flour; palm oil; chili; water
+masa||masa; waina; rice cakes hausa|short-grain rice; yeast; sugar; yogurt; oil
+yam_porridge|palm_oil crayfish|asaro; yam porridge; pottage|yam; onion; chili; spinach; smoked fish
+nigerian_stew|scotch_bonnet thyme curry_powder|nigerian stew; obe ata; red stew|tomato; red bell pepper; onion; chicken or beef; oil
+chin_chin||chin chin; fried dough snack|flour; sugar; butter; milk; egg; nutmeg
+ekpang_nkukwo|palm_oil crayfish|ekpang nkukwo; cocoyam leaf pottage|grated cocoyam and water yam; cocoyam leaves; dried fish; periwinkles; chili

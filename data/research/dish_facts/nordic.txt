@@ -1,52 +1,52 @@
-swedish_meatballs|allspice lingonberry|kottbullar; swedish meatballs; ikea meatballs; meatballs with lingonberry
-gravlax|dill mustard|gravlax; gravad lax; gravlaks; cured salmon
-pickled_herring|allspice dill|pickled herring; sill; inlagd sill; matjes
-smorrebrod|remoulade pickled_cucumber|smorrebrod; open sandwich danish; smorrebrod rye
-frikadeller|allspice|frikadeller; danish meatballs
-stegt_flaesk||stegt flaesk; pork belly parsley sauce; danish national dish
-flaeskesteg|allspice|flaeskesteg; danish roast pork; crackling roast
-leverpostej|anchovy allspice|leverpostej; danish liver pate
-medisterpolse|allspice|medisterpolse; medister sausage
-danish_hot_dog|remoulade mustard|danish hot dog; polse; rod polse
-rodgrod_med_flode||rodgrod med flode; red berry pudding
-risalamande||risalamande; ris a l'amande; danish rice pudding
-aebleskiver|cardamom|aebleskiver; danish pancake balls
-fiskefrikadeller|dill remoulade|fiskefrikadeller; danish fish cakes
-farikal||farikal; mutton and cabbage
-kjottkaker|lingonberry|kjottkaker; norwegian meat cakes
-lapskaus||lapskaus; norwegian stew
-pinnekjott||pinnekjott; stick meat; christmas lamb ribs
-rommegrot|sour_cream|rommegrot; sour cream porridge
-fiskesuppe|sour_cream|fiskesuppe; norwegian fish soup; bergen fish soup
-fiskekaker||fiskekaker; norwegian fish cakes
-lutefisk||lutefisk; lyed fish
-rakfisk|sour_cream|rakfisk; fermented trout
-lefse||lefse; norwegian flatbread
-sodd||sodd; trondelag soup
-janssons_frestelse|anchovy|janssons frestelse; jansson's temptation
-pytt_i_panna|pickled_cucumber|pytt i panna; swedish hash
-raggmunk|lingonberry|raggmunk; potato pancakes swedish
-kroppkakor|lingonberry allspice|kroppkakor; potato dumplings
-artsoppa|mustard|artsoppa; pea soup thursday; yellow pea soup
-kalops|allspice|kalops; swedish beef stew
-korv_stroganoff|mustard|korv stroganoff; sausage stroganoff
-toast_skagen|dill fish_roe|toast skagen; shrimp toast skagen
-wallenbergare|lingonberry|wallenbergare; veal patty swedish
-kraftor|dill|kraftor; crayfish party; kraftskiva
-surstromming||surstromming; fermented herring
-swedish_pancakes|lingonberry|pannkakor; swedish pancakes
-karjalanpaisti|allspice|karjalanpaisti; karelian hot pot
-lohikeitto|dill|lohikeitto; finnish salmon soup
-poronkaristys|lingonberry|poronkaristys; sauteed reindeer
-mustamakkara|lingonberry|mustamakkara; finnish blood sausage
-leipajuusto|cloudberry|leipajuusto; squeaky cheese; bread cheese
-hernekeitto|mustard|hernekeitto; finnish pea soup
-silakka|dill|silakka; fried baltic herring
-kaalikaaryleet|lingonberry|kaalikaaryleet; finnish cabbage rolls
-hangikjot||hangikjot; smoked lamb icelandic
-kjotsupa||kjotsupa; icelandic lamb soup
-plokkfiskur||plokkfiskur; fish stew icelandic
-humarsupa||humarsupa; langoustine soup
-skyr||skyr; icelandic yogurt
-hardfiskur||hardfiskur; dried fish icelandic
-pylsur|remoulade mustard|pylsur; icelandic hot dog; pylsa
+swedish_meatballs|allspice lingonberry|kottbullar; swedish meatballs; ikea meatballs; meatballs with lingonberry|ground beef and pork; breadcrumbs; onion; cream gravy; mashed potato; egg
+gravlax|dill mustard|gravlax; gravad lax; gravlaks; cured salmon|salmon; sugar; salt; white pepper; rye bread
+pickled_herring|allspice dill|pickled herring; sill; inlagd sill; matjes|herring; vinegar; sugar; onion; carrot
+smorrebrod|remoulade pickled_cucumber|smorrebrod; open sandwich danish; smorrebrod rye|rye bread; butter; herring or roast beef or shrimp; egg; onion
+frikadeller|allspice|frikadeller; danish meatballs|ground pork and veal; onion; egg; flour; milk; butter
+stegt_flaesk||stegt flaesk; pork belly parsley sauce; danish national dish|pork belly; potato; parsley sauce; milk; butter; beetroot
+flaeskesteg|allspice|flaeskesteg; danish roast pork; crackling roast|pork loin with rind; bay leaf; cloves; caramelized potatoes; red cabbage; gravy
+leverpostej|anchovy allspice|leverpostej; danish liver pate|pork liver; pork fat; onion; egg; flour; rye bread
+medisterpolse|allspice|medisterpolse; medister sausage|ground pork; pork fat; onion; cloves; casing; potato
+danish_hot_dog|remoulade mustard|danish hot dog; polse; rod polse|red pork sausage; bun; ketchup; fried onion; pickled cucumber; raw onion
+rodgrod_med_flode||rodgrod med flode; red berry pudding|strawberries; redcurrants; raspberries; sugar; potato starch; cream
+risalamande||risalamande; ris a l'amande; danish rice pudding|rice; milk; whipped cream; almonds; vanilla; cherry sauce
+aebleskiver|cardamom|aebleskiver; danish pancake balls|flour; eggs; buttermilk; powdered sugar; jam
+fiskefrikadeller|dill remoulade|fiskefrikadeller; danish fish cakes|cod; onion; egg; flour; lemon; rye bread
+farikal||farikal; mutton and cabbage|mutton; cabbage; whole black peppercorns; potato
+kjottkaker|lingonberry|kjottkaker; norwegian meat cakes|ground beef; onion; egg; nutmeg; brown gravy; potato
+lapskaus||lapskaus; norwegian stew|beef or pork; potato; carrot; rutabaga; onion; leek
+pinnekjott||pinnekjott; stick meat; christmas lamb ribs|salted dried lamb ribs; birch sticks; mashed rutabaga; potato
+rommegrot|sour_cream|rommegrot; sour cream porridge|flour; milk; butter; sugar; cinnamon
+fiskesuppe|sour_cream|fiskesuppe; norwegian fish soup; bergen fish soup|cod or pollock; shrimp; carrot; leek; fish stock; cream
+fiskekaker||fiskekaker; norwegian fish cakes|haddock or cod; milk; potato starch; onion; nutmeg
+lutefisk||lutefisk; lyed fish|lye-treated dried cod; bacon; mushy peas; potato; butter
+rakfisk|sour_cream|rakfisk; fermented trout|fermented trout; lefse; onion; potato
+lefse||lefse; norwegian flatbread|potato; flour; butter; cream; sugar
+sodd||sodd; trondelag soup|mutton meatballs; mutton; potato; carrot; broth
+janssons_frestelse|anchovy|janssons frestelse; jansson's temptation|potato; onion; cream; butter; breadcrumbs
+pytt_i_panna|pickled_cucumber|pytt i panna; swedish hash|potato; beef or ham; onion; fried egg; pickled beetroot
+raggmunk|lingonberry|raggmunk; potato pancakes swedish|potato; flour; milk; egg; fried pork
+kroppkakor|lingonberry allspice|kroppkakor; potato dumplings|potato; flour; egg; pork or bacon; onion; butter
+artsoppa|mustard|artsoppa; pea soup thursday; yellow pea soup|yellow peas; salted pork; onion; thyme; marjoram
+kalops|allspice|kalops; swedish beef stew|beef; onion; carrot; bay leaf; potato; pickled beetroot
+korv_stroganoff|mustard|korv stroganoff; sausage stroganoff|falukorv sausage; onion; tomato paste; cream; rice
+toast_skagen|dill fish_roe|toast skagen; shrimp toast skagen|shrimp; mayonnaise; crème fraîche; white bread; lemon; red onion
+wallenbergare|lingonberry|wallenbergare; veal patty swedish|ground veal; cream; egg yolks; breadcrumbs; mashed potato; peas
+kraftor|dill|kraftor; crayfish party; kraftskiva|crayfish; salt; beer; bread; Västerbotten cheese
+surstromming||surstromming; fermented herring|fermented Baltic herring; tunnbröd; potato; onion; sour cream
+swedish_pancakes|lingonberry|pannkakor; swedish pancakes|flour; eggs; milk; butter; whipped cream
+karjalanpaisti|allspice|karjalanpaisti; karelian hot pot|beef; pork; lamb; onion; carrot; bay leaf
+lohikeitto|dill|lohikeitto; finnish salmon soup|salmon; potato; leek; carrot; cream; butter
+poronkaristys|lingonberry|poronkaristys; sauteed reindeer|thin-sliced reindeer; butter; onion; mashed potato; pickled cucumber
+mustamakkara|lingonberry|mustamakkara; finnish blood sausage|pig's blood; pork; rye; onion; casing
+leipajuusto|cloudberry|leipajuusto; squeaky cheese; bread cheese|cow's or goat's milk; rennet; salt
+hernekeitto|mustard|hernekeitto; finnish pea soup|dried green peas; smoked pork; onion; marjoram; thyme
+silakka|dill|silakka; fried baltic herring|Baltic herring; rye flour; butter; mashed potato; salt
+kaalikaaryleet|lingonberry|kaalikaaryleet; finnish cabbage rolls|cabbage; ground beef; rice; onion; syrup; butter
+hangikjot||hangikjot; smoked lamb icelandic|smoked lamb; potato; béchamel; green peas; flatbread
+kjotsupa||kjotsupa; icelandic lamb soup|lamb; rutabaga; potato; carrot; onion; dried herbs
+plokkfiskur||plokkfiskur; fish stew icelandic|cod or haddock; potato; onion; butter; milk; white pepper
+humarsupa||humarsupa; langoustine soup|langoustine; cream; onion; tomato paste; white wine; butter
+skyr||skyr; icelandic yogurt|skim milk; live cultures; sugar; berries
+hardfiskur||hardfiskur; dried fish icelandic|dried cod or haddock or wolffish; butter
+pylsur|remoulade mustard|pylsur; icelandic hot dog; pylsa|lamb and beef sausage; bun; ketchup; fried onion; raw onion

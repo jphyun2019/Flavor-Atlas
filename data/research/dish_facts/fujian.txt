@@ -1,30 +1,30 @@
-oyster_omelette|chili_sauce|hai li jian; oyster pancake; o a jian; oyster egg omelet; orh jian
-fuzhou_fish_balls|white_pepper|fuzhou fishballs; fish balls with pork filling; yu wan; stuffed fish balls
-rouyan_soup|white_pepper|rou yan; pork swallow wonton; meat swallow soup; tai ping yan
-sea_worm_jelly|chili_sauce|tu sun dong; sandworm jelly; xiamen worm jelly; ground bamboo shoot jelly
-lychee_pork|red_yeast_rice|li zhi rou; lychee meat; fuzhou lychee pork; sweet and sour pork balls
-satay_noodles|shacha_sauce peanuts|sha cha mian; shacha noodles; xiamen satay noodles; sa te noodles
-mee_sua_soup|dried_shrimp white_pepper|mian xian hu; misua soup; thin noodle porridge; quanzhou mee sua
-buddha_jumps_over_the_wall|shaoxing dried_scallop|fo tiao qiang; buddha jumping over the wall; fotiaoqiang; luxury soup
-clams_in_chicken_soup|shaoxing|ji tang cuan hai bang; clam chicken broth; xi shi tongue soup
-red_lees_chicken|wine_lees red_yeast_rice ginger|hong zao ji; red wine lees chicken; red yeast chicken; fuzhou red chicken
-whelk_in_red_lees|wine_lees|dan zao xiang luo pian; whelk slices; wine lees whelk
-drunken_ribs|shaoxing|zui pai gu; drunken pork ribs; fuzhou drunken ribs; sweet sour ribs
-popiah_fujian|ground_peanut|run bing; lun bia; poh piah; spring roll fresh; bo bing
-ding_bian_hu|dried_shrimp|ding bian hu; pot edge soup; fuzhou rice batter soup
-shaxian_flat_meat|white_pepper|bian rou; shaxian wontons; flat meat; sha xian bian rou
-braised_pork_zongzi|five_spice dried_shrimp|shao rou zong; minnan zongzi; bah chang; meat dumpling rice
-minnan_ginger_duck|ginger shaoxing|jiang mu ya; ginger mother duck; ginger duck hot pot
-fujian_braised_noodles|five_spice white_pepper|lor mee; lu mian; quanzhou noodles; braised noodles
-ngo_hiang|five_spice|ngoh hiang; five spice roll; lor bak; heh gerng; ngo hiong
-fuzhou_taro_paste|lard|yu ni; taro paste; mashed taro dessert; orh nee
-peanut_soup|peanuts|hua sheng tang; sweet peanut soup; peanut dessert
-minnan_beef_soup|shacha_sauce white_pepper|niu rou geng; beef thick soup; quanzhou beef soup
-vinegar_pork|five_spice|cu rou; quanzhou vinegar pork; fried vinegar pork
-stone_flower_jelly|honey|shi hua gao; agar jelly; seaweed jelly; xiamen jelly
-four_fruit_soup||si guo tang; four fruits soup; minnan dessert soup
-fuding_pork_slices|black_vinegar white_pepper|fu ding rou pian; fuding meat slices; pork slice soup
-chongwu_fish_rolls|white_pepper|chong wu yu juan; fish rolls; fish cake roll
-shaxian_peanut_noodles|ground_peanut soy_sauce|sha xian ban mian; peanut noodles; shaxian mixed noodles
-jianou_pressed_duck|five_spice|jian ou ban ya; pressed duck; salted pressed duck
-shacha_beef|shacha_sauce|sha cha niu rou; satay beef; shacha beef stir fry; sa cha beef
+oyster_omelette|chili_sauce|hai li jian; oyster pancake; o a jian; oyster egg omelet; orh jian|small oysters; eggs; sweet potato starch; garlic chives; lard
+fuzhou_fish_balls|white_pepper|fuzhou fishballs; fish balls with pork filling; yu wan; stuffed fish balls|fish paste; ground pork; sweet potato starch; scallion; broth
+rouyan_soup|white_pepper|rou yan; pork swallow wonton; meat swallow soup; tai ping yan|pork-paste wrappers; ground pork; sweet potato starch; scallion; broth
+sea_worm_jelly|chili_sauce|tu sun dong; sandworm jelly; xiamen worm jelly; ground bamboo shoot jelly|sea worms; garlic; vinegar; cilantro; soy sauce
+lychee_pork|red_yeast_rice|li zhi rou; lychee meat; fuzhou lychee pork; sweet and sour pork balls|pork; water chestnuts; potato starch; sugar; vinegar; scallion
+satay_noodles|shacha_sauce peanuts|sha cha mian; shacha noodles; xiamen satay noodles; sa te noodles|alkaline noodles; pork offal; shrimp; fried tofu; bean sprouts; bone broth
+mee_sua_soup|dried_shrimp white_pepper|mian xian hu; misua soup; thin noodle porridge; quanzhou mee sua|wheat vermicelli; oysters; pork; duck blood; starch; youtiao
+buddha_jumps_over_the_wall|shaoxing dried_scallop|fo tiao qiang; buddha jumping over the wall; fotiaoqiang; luxury soup|abalone; sea cucumber; fish maw; chicken; ham; shiitake
+clams_in_chicken_soup|shaoxing|ji tang cuan hai bang; clam chicken broth; xi shi tongue soup|surf clams; chicken broth; beef and pork stock; salt
+red_lees_chicken|wine_lees red_yeast_rice ginger|hong zao ji; red wine lees chicken; red yeast chicken; fuzhou red chicken|chicken; shiitake; garlic; sugar; sesame oil
+whelk_in_red_lees|wine_lees|dan zao xiang luo pian; whelk slices; wine lees whelk|whelk; ginger; bamboo shoots; shiitake; sugar
+drunken_ribs|shaoxing|zui pai gu; drunken pork ribs; fuzhou drunken ribs; sweet sour ribs|pork ribs; starch; garlic; vinegar; sugar; ketchup
+popiah_fujian|ground_peanut|run bing; lun bia; poh piah; spring roll fresh; bo bing|thin wheat wrappers; cabbage; carrot; pork; dried tofu; seaweed
+ding_bian_hu|dried_shrimp|ding bian hu; pot edge soup; fuzhou rice batter soup|rice batter; clams; squid; wood ear mushrooms; scallion; pork
+shaxian_flat_meat|white_pepper|bian rou; shaxian wontons; flat meat; sha xian bian rou|pounded pork; thin wrappers; bone broth; scallion; lard
+braised_pork_zongzi|five_spice dried_shrimp|shao rou zong; minnan zongzi; bah chang; meat dumpling rice|sticky rice; pork belly; shiitake; salted egg yolk; chestnuts; bamboo leaves
+minnan_ginger_duck|ginger shaoxing|jiang mu ya; ginger mother duck; ginger duck hot pot|muscovy duck; sesame oil; soy sauce; rock sugar
+fujian_braised_noodles|five_spice white_pepper|lor mee; lu mian; quanzhou noodles; braised noodles|alkaline noodles; pork; shrimp; squid; starch; garlic
+ngo_hiang|five_spice|ngoh hiang; five spice roll; lor bak; heh gerng; ngo hiong|ground pork; tofu skin; water chestnuts; onion; starch; egg
+fuzhou_taro_paste|lard|yu ni; taro paste; mashed taro dessert; orh nee|taro; sugar; red dates; candied winter melon
+peanut_soup|peanuts|hua sheng tang; sweet peanut soup; peanut dessert|sugar; water; youtiao
+minnan_beef_soup|shacha_sauce white_pepper|niu rou geng; beef thick soup; quanzhou beef soup|beef; sweet potato starch; ginger; cilantro; bone broth
+vinegar_pork|five_spice|cu rou; quanzhou vinegar pork; fried vinegar pork|pork; vinegar; sweet potato starch; garlic; oil
+stone_flower_jelly|honey|shi hua gao; agar jelly; seaweed jelly; xiamen jelly|agar seaweed; fruit; sweet beans; ice
+four_fruit_soup||si guo tang; four fruits soup; minnan dessert soup|shaved ice; mung beans; lotus seeds; jelly; taro balls; honey
+fuding_pork_slices|black_vinegar white_pepper|fu ding rou pian; fuding meat slices; pork slice soup|pounded pork; sweet potato starch; ginger; chili; cilantro
+chongwu_fish_rolls|white_pepper|chong wu yu juan; fish rolls; fish cake roll|fish; pork fat; sweet potato starch; scallion; egg white
+shaxian_peanut_noodles|ground_peanut soy_sauce|sha xian ban mian; peanut noodles; shaxian mixed noodles|wheat noodles; lard; scallion; garlic
+jianou_pressed_duck|five_spice|jian ou ban ya; pressed duck; salted pressed duck|cured duck; salt; ginger; garlic; rice wine
+shacha_beef|shacha_sauce|sha cha niu rou; satay beef; shacha beef stir fry; sa cha beef|beef; Chinese broccoli; onion; garlic; soy sauce; cornstarch

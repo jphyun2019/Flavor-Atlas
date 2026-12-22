@@ -1,58 +1,58 @@
-thieboudienne|tomato_paste scotch_bonnet dried_fish|thieboudienne; ceebu jen; thieb; senegalese fish rice
-jollof_rice|tomato_paste scotch_bonnet curry_powder thyme bouillon_cube|jollof; jollof rice; ghana jollof; benachin
-chicken_yassa|lemon mustard scotch_bonnet|yassa; chicken yassa; poulet yassa
-maafe|peanut_butter tomato_paste scotch_bonnet|maafe; mafe; peanut stew; groundnut stew
-fufu||fufu; foufou; pounded cassava plantain
-waakye|shito|waakye; rice and beans ghana
-kelewele|ginger scotch_bonnet|kelewele; spicy fried plantain
-banku|shito scotch_bonnet|banku; banku and tilapia
-kenkey|shito|kenkey; dokono; fermented corn dough
-red_red|palm_oil|red red; bean stew plantain
-light_soup|scotch_bonnet ginger|light soup; nkwan; tomato pepper soup
-groundnut_soup|peanut_butter scotch_bonnet|groundnut soup; nkatenkwan; peanut soup
-palm_nut_soup|palm_oil|palm nut soup; abenkwan; banga soup ghana
-okra_soup|palm_oil dried_fish|okra soup; okro soup
-ndole|crayfish peanut_butter|ndole; ndole cameroon; bitterleaf peanut stew
-poulet_dg|scotch_bonnet|poulet dg; poulet directeur general
-attieke||attieke; attiéké; cassava couscous
-alloco|scotch_bonnet|alloco; fried plantain ivorian
-kedjenou|scotch_bonnet ginger|kedjenou; ivorian chicken stew
-cassava_leaf_stew|palm_oil peanut_butter|cassava leaf; plasas; saka saka; pondu
-puff_puff||puff puff; bofrot; beignets west african
-domoda|peanut_butter tomato_paste|domoda; gambian peanut stew
-tuo_zaafi||tuo zaafi; TZ; millet dough northern ghana
-kontomire_stew|palm_oil|kontomire; palava sauce; cocoyam leaf stew
-garden_egg_stew|palm_oil|garden egg stew; eggplant stew ghana
-omo_tuo||omo tuo; rice balls ghana
-ampesi||ampesi; boiled yam plantain
-caldou|lemon scotch_bonnet|caldou; senegalese fish soup
-ndambe|tomato_paste|ndambe; bean stew senegal
-soupou_kanja|palm_oil|soupou kanja; okra palm soup senegal
-dibi|mustard|dibi; grilled lamb senegal
-bassi_salte|peanut_butter|bassi salte; millet couscous senegal
-cachupa||cachupa; cape verde stew
-eru|palm_oil crayfish|eru; okazi; eru and fufu
-achu|palm_oil|achu; yellow soup; taro achu
-koki|palm_oil|koki; black eyed pea pudding cameroon
-mbongo_tchobi|grains_of_selim|mbongo tchobi; black stew cameroon
-kondre|tomato_paste|kondre; plantain stew cameroon
-ekwang|palm_oil crayfish|ekwang; cocoyam leaf rolls
-bobolo||bobolo; chikwangue; cassava stick
-sanga|palm_oil|sanga; corn cassava leaf
-njama_njama|palm_oil|njama njama; huckleberry greens
-kwacoco|palm_oil|kwacoco; cocoyam pudding
-poisson_braise|ginger scotch_bonnet|poisson braise; grilled fish west africa
-brochettes_west_african|ground_peanut ginger|brochettes; soya; kebab west africa
-ayimolou||ayimolou; rice and beans togo
-gboma_dessi|palm_oil|gboma dessi; spinach stew togo
-djenkoume|tomato_paste|djenkoume; red cornmeal
-akume||akume; akoume; corn paste
-ablo||ablo; steamed rice cakes togo
-kom||kom; fermented corn dough benin
-pinon|palm_oil|pinon; red gari paste
-koklo_meme|scotch_bonnet ginger|koklo meme; grilled chicken togo
-wassawassa||wassawassa; yam couscous
-to_porridge||to; to millet; tuo burkina
-dumboy||dumboy; liberian cassava dough
-canja_cape_verdean||canja; cape verdean chicken soup
-feijoada_cape_verdean||feijoada cape verde; bean stew cape verde
+thieboudienne|tomato_paste scotch_bonnet dried_fish|thieboudienne; ceebu jen; thieb; senegalese fish rice|white fish; broken rice; cassava; carrot; cabbage; tamarind
+jollof_rice|tomato_paste scotch_bonnet curry_powder thyme bouillon_cube|jollof; jollof rice; ghana jollof; benachin|long-grain rice; tomato; red bell pepper; onion; chicken or beef stock; ginger
+chicken_yassa|lemon mustard scotch_bonnet|yassa; chicken yassa; poulet yassa|chicken; onion; garlic; olives; rice
+maafe|peanut_butter tomato_paste scotch_bonnet|maafe; mafe; peanut stew; groundnut stew|beef or lamb or chicken; onion; carrot; sweet potato; cabbage; rice
+fufu||fufu; foufou; pounded cassava plantain|cassava; green plantain; water
+waakye|shito|waakye; rice and beans ghana|rice; black-eyed peas; sorghum leaves; spaghetti; boiled egg; gari
+kelewele|ginger scotch_bonnet|kelewele; spicy fried plantain|ripe plantain; onion; cloves; peanuts; oil
+banku|shito scotch_bonnet|banku; banku and tilapia|fermented corn and cassava dough; grilled tilapia; tomato; onion
+kenkey|shito|kenkey; dokono; fermented corn dough|fermented corn dough; corn husks; fried fish; pepper sauce
+red_red|palm_oil|red red; bean stew plantain|black-eyed peas; tomato; onion; fried ripe plantain; gari; smoked fish
+light_soup|scotch_bonnet ginger|light soup; nkwan; tomato pepper soup|goat or chicken; tomato; onion; garlic; garden egg; fufu
+groundnut_soup|peanut_butter scotch_bonnet|groundnut soup; nkatenkwan; peanut soup|chicken or goat; tomato; onion; ginger; garlic; rice balls or fufu
+palm_nut_soup|palm_oil|palm nut soup; abenkwan; banga soup ghana|palm nut pulp; beef or crab or smoked fish; tomato; onion; chili; garden egg
+okra_soup|palm_oil dried_fish|okra soup; okro soup|okra; beef or crab; tomato; onion; chili; ginger
+ndole|crayfish peanut_butter|ndole; ndole cameroon; bitterleaf peanut stew|bitterleaf; beef; shrimp; garlic; onion; plantain or miondo
+poulet_dg|scotch_bonnet|poulet dg; poulet directeur general|chicken; ripe plantain; carrot; green beans; bell pepper; tomato
+attieke||attieke; attiéké; cassava couscous|fermented grated cassava; oil; grilled fish; onion; tomato
+alloco|scotch_bonnet|alloco; fried plantain ivorian|ripe plantain; oil; tomato; onion
+kedjenou|scotch_bonnet ginger|kedjenou; ivorian chicken stew|chicken or guinea fowl; eggplant; tomato; onion; garlic; thyme
+cassava_leaf_stew|palm_oil peanut_butter|cassava leaf; plasas; saka saka; pondu|cassava leaves; beef or chicken; smoked fish; onion; chili; rice
+puff_puff||puff puff; bofrot; beignets west african|flour; yeast; sugar; nutmeg; oil
+domoda|peanut_butter tomato_paste|domoda; gambian peanut stew|beef or chicken; pumpkin; onion; chili; lemon; rice
+tuo_zaafi||tuo zaafi; TZ; millet dough northern ghana|millet or corn flour; cassava flour; jute leaf soup; dawadawa; beef
+kontomire_stew|palm_oil|kontomire; palava sauce; cocoyam leaf stew|cocoyam leaves; egusi seeds; tomato; onion; smoked fish; chili
+garden_egg_stew|palm_oil|garden egg stew; eggplant stew ghana|garden eggs; tomato; onion; chili; smoked fish; boiled egg
+omo_tuo||omo tuo; rice balls ghana|soft short-grain rice; water; groundnut or palm nut soup
+ampesi||ampesi; boiled yam plantain|yam; plantain; cocoyam; kontomire stew
+caldou|lemon scotch_bonnet|caldou; senegalese fish soup|white fish; okra; onion; tomato; sorrel leaves; rice
+ndambe|tomato_paste|ndambe; bean stew senegal|black-eyed peas; onion; garlic; chili; baguette
+soupou_kanja|palm_oil|soupou kanja; okra palm soup senegal|okra; fish; beef; smoked fish; fermented conch; chili
+dibi|mustard|dibi; grilled lamb senegal|lamb; onion; black pepper; bread
+bassi_salte|peanut_butter|bassi salte; millet couscous senegal|millet couscous; lamb or beef; tomato paste; beans; cabbage; dates or raisins
+cachupa||cachupa; cape verde stew|hominy; beans; linguiça; pork; cabbage; sweet potato
+eru|palm_oil crayfish|eru; okazi; eru and fufu|eru leaves; waterleaf; beef and cow skin; smoked fish; chili; water fufu
+achu|palm_oil|achu; yellow soup; taro achu|pounded cocoyam; limestone water; achu spices; beef and tripe; cow skin
+koki|palm_oil|koki; black eyed pea pudding cameroon|black-eyed peas; cocoyam leaves; chili; banana leaf
+mbongo_tchobi|grains_of_selim|mbongo tchobi; black stew cameroon|catfish or other fish; burnt mbongo spice; tomato; onion; garlic; ginger
+kondre|tomato_paste|kondre; plantain stew cameroon|green plantain; goat or pork; tomato; onion; garlic; palm oil
+ekwang|palm_oil crayfish|ekwang; cocoyam leaf rolls|grated cocoyam; cocoyam leaves; smoked fish; beef; chili
+bobolo||bobolo; chikwangue; cassava stick|fermented cassava; leaf wrapping; water
+sanga|palm_oil|sanga; corn cassava leaf|fresh corn; cassava leaves or nightshade greens; palm nut pulp; sugar
+njama_njama|palm_oil|njama njama; huckleberry greens|huckleberry leaves; tomato; onion; garlic; corn fufu
+kwacoco|palm_oil|kwacoco; cocoyam pudding|grated cocoyam; smoked fish; spinach; chili; banana leaf
+poisson_braise|ginger scotch_bonnet|poisson braise; grilled fish west africa|whole tilapia or bass or mackerel; garlic; onion; white pepper; parsley; plantain or bobolo
+brochettes_west_african|ground_peanut ginger|brochettes; soya; kebab west africa|beef; onion; chili; bouillon cube; oil
+ayimolou||ayimolou; rice and beans togo|rice; black-eyed peas; sorghum leaves; chili sauce; fried fish
+gboma_dessi|palm_oil|gboma dessi; spinach stew togo|African eggplant leaves or spinach; beef; smoked fish; crab; tomato; chili
+djenkoume|tomato_paste|djenkoume; red cornmeal|roasted corn flour; tomato; onion; garlic; ginger; fried chicken
+akume||akume; akoume; corn paste|corn flour; cassava flour; water; okra or ademe sauce
+ablo||ablo; steamed rice cakes togo|rice flour; corn flour; yeast; sugar; coconut milk
+kom||kom; fermented corn dough benin|fermented corn dough; leaves; chili sauce; fried fish
+pinon|palm_oil|pinon; red gari paste|gari; tomato; onion; chili; meat stock; chicken or goat
+koklo_meme|scotch_bonnet ginger|koklo meme; grilled chicken togo|chicken; garlic; onion; lemon; chili sauce
+wassawassa||wassawassa; yam couscous|yam flour; oil; onion; chili sauce; fried fish or cheese
+to_porridge||to; to millet; tuo burkina|millet or sorghum or corn flour; water; tamarind or potash; okra sauce
+dumboy||dumboy; liberian cassava dough|fresh cassava; water; pepper soup
+canja_cape_verdean||canja; cape verdean chicken soup|chicken; rice; onion; garlic; bay leaf; chicken stock
+feijoada_cape_verdean||feijoada cape verde; bean stew cape verde|kidney beans; pork; linguiça; cabbage; carrot; onion

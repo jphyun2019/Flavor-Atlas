@@ -1,37 +1,37 @@
-nihari|garam_masala ginger mace ghee|nihari; nahari; beef shank stew; nalli nihari; delhi nihari
-haleem|garam_masala ghee fried_onion ginger|haleem; daleem; khichra; lentil meat porridge
-chapli_kebab|coriander_seed anardana fresh_chili|chapli kabab; peshawari chapli kebab; chappal kebab; minced beef patty
-karahi|ginger fresh_chili cumin|chicken karahi; kadai chicken pakistani; karahi gosht; mutton karahi
-sindhi_biryani|garam_masala dried_plum fried_onion saffron|sindhi biryani; karachi biryani; spicy biryani
-seekh_kebab|garam_masala chili_powder ginger|seekh kabab; sheekh kebab; minced meat skewer
-halwa_puri|cardamom ghee|halwa poori; halwa puri breakfast; suji halwa and puri
-paya|garam_masala ginger|paya; siri paye; trotters curry; goat trotters
-dal_tadka|cumin ghee turmeric|dal tadka; tarka daal; yellow dal; dal fry
-chana_chaat|chaat_masala tamarind|chana chaat; chickpea salad spicy; chole chaat
-paratha_pakistani|ghee|paratha; parotta flaky; plain paratha; pakistani paratha
-zarda|saffron cardamom|zarda; sweet yellow rice; meethe chawal
-chicken_tikka_pakistani|chili_powder garam_masala yogurt|chicken tikka; tikka boti; bbq chicken tikka
-sheer_khurma|cardamom|sheer khurma; vermicelli milk pudding; eid dessert
-falooda|rosewater|falooda; faluda; rose milk dessert
-bun_kebab|chaat_masala mint|bun kabab; pakistani burger; karachi bun kebab
-shami_kebab_pakistani|garam_masala|shami kebab; shami kabab; lentil meat patty
-pakora|chaat_masala|pakora; pakoda; bhajia; fritters; onion pakora
-aloo_gosht_pakistani|garam_masala turmeric|aloo gosht; meat and potato curry
-chapshoro|cumin|chapshoro; gilgit meat pie; chap shuro
-bihari_kebab|garam_masala|bihari kebab; bihari boti; tender beef kebab
-katakat|garam_masala|kata kat; katakat; tak a tak; offal stir fry
-chargha|chili_powder lemon chaat_masala|chargha; lahori chargha; whole fried chicken
-kofta_salan|garam_masala|kofta curry; kofta salan; meatball curry
-maash_ki_daal|cumin ghee|maash daal; urad dal dry; mash ki dal
-chana_pulao|garam_masala|chana pulao; chickpea pilaf
-sai_bhaji|turmeric|sai bhaji; sindhi greens; spinach dal sindhi
-sindhi_kadhi|tamarind|sindhi kadhi; sindhi curry; gram flour vegetable curry
-mamtu|black_pepper|mantu; mamtu; chitrali dumplings; hunza mantu
-brain_masala|garam_masala|maghaz masala; brain masala; bheja fry
-gajrela_pakistani|cardamom|gajrela; carrot pudding; gajar halwa pakistani
-yakhni_pulao_pakistani|garam_masala|yakhni pulao; mutton pulao; stock pilaf
-dampukht|black_pepper|dum pukht; dampukht; slow cooked meat; balochi lamb
-nargisi_kofta_pakistani|garam_masala|nargisi kofta; scotch egg curry
-sohan_halwa|saffron|sohan halwa; multani sohan halwa
-palla_fish|turmeric|palla machli; hilsa sindhi; pallo fish
-bannu_pulao|black_pepper|bannu pulao; beef pulao bannu
+nihari|garam_masala ginger mace ghee|nihari; nahari; beef shank stew; nalli nihari; delhi nihari|beef shank; bone marrow; wheat flour; onion; cilantro; naan
+haleem|garam_masala ghee fried_onion ginger|haleem; daleem; khichra; lentil meat porridge|beef or mutton; wheat; barley; mixed lentils; lemon
+chapli_kebab|coriander_seed anardana fresh_chili|chapli kabab; peshawari chapli kebab; chappal kebab; minced beef patty|ground beef; onion; tomato; egg; maize flour; beef fat
+karahi|ginger fresh_chili cumin|chicken karahi; kadai chicken pakistani; karahi gosht; mutton karahi|chicken or mutton; tomato; garlic; oil; cilantro
+sindhi_biryani|garam_masala dried_plum fried_onion saffron|sindhi biryani; karachi biryani; spicy biryani|basmati rice; mutton or chicken; potato; yogurt; tomato; mint
+seekh_kebab|garam_masala chili_powder ginger|seekh kabab; sheekh kebab; minced meat skewer|ground beef or mutton; onion; green chili; cilantro; garlic
+halwa_puri|cardamom ghee|halwa poori; halwa puri breakfast; suji halwa and puri|semolina; sugar; flour; chickpea curry; potato curry; oil
+paya|garam_masala ginger|paya; siri paye; trotters curry; goat trotters|goat or cow trotters; onion; garlic; yogurt; cilantro; naan
+dal_tadka|cumin ghee turmeric|dal tadka; tarka daal; yellow dal; dal fry|yellow lentils; onion; tomato; garlic; dried chili; cilantro
+chana_chaat|chaat_masala tamarind|chana chaat; chickpea salad spicy; chole chaat|chickpeas; potato; onion; tomato; yogurt; green chili
+paratha_pakistani|ghee|paratha; parotta flaky; plain paratha; pakistani paratha|whole wheat flour; salt; water
+zarda|saffron cardamom|zarda; sweet yellow rice; meethe chawal|basmati rice; sugar; raisins; almonds; khoya; ghee
+chicken_tikka_pakistani|chili_powder garam_masala yogurt|chicken tikka; tikka boti; bbq chicken tikka|chicken; lemon; ginger; garlic; oil
+sheer_khurma|cardamom|sheer khurma; vermicelli milk pudding; eid dessert|milk; vermicelli; dates; sugar; almonds; pistachios
+falooda|rosewater|falooda; faluda; rose milk dessert|vermicelli; milk; basil seeds; rose syrup; ice cream; jelly
+bun_kebab|chaat_masala mint|bun kabab; pakistani burger; karachi bun kebab|lentil and beef patty; bun; egg; onion; tomato; chutney
+shami_kebab_pakistani|garam_masala|shami kebab; shami kabab; lentil meat patty|ground beef or mutton; split chickpeas; egg; onion; mint; ginger
+pakora|chaat_masala|pakora; pakoda; bhajia; fritters; onion pakora|chickpea flour; onion; potato; green chili; cilantro; oil
+aloo_gosht_pakistani|garam_masala turmeric|aloo gosht; meat and potato curry|mutton or beef; potato; onion; tomato; ginger; garlic
+chapshoro|cumin|chapshoro; gilgit meat pie; chap shuro|wheat dough; minced beef or yak; onion; tomato; green chili; cilantro
+bihari_kebab|garam_masala|bihari kebab; bihari boti; tender beef kebab|beef strips; raw papaya; yogurt; mustard oil; fried onion; poppy seeds
+katakat|garam_masala|kata kat; katakat; tak a tak; offal stir fry|goat brain; goat kidney; goat heart and liver; tomato; onion; green chili; butter; ginger
+chargha|chili_powder lemon chaat_masala|chargha; lahori chargha; whole fried chicken|whole chicken; yogurt; ginger; garlic; oil
+kofta_salan|garam_masala|kofta curry; kofta salan; meatball curry|ground beef or mutton; onion; yogurt; tomato; ginger; poppy seeds
+maash_ki_daal|cumin ghee|maash daal; urad dal dry; mash ki dal|white urad lentils; ginger; onion; tomato; green chili; garlic
+chana_pulao|garam_masala|chana pulao; chickpea pilaf|basmati rice; chickpeas; onion; yogurt; ginger; garlic
+sai_bhaji|turmeric|sai bhaji; sindhi greens; spinach dal sindhi|spinach; split chickpeas; sorrel; dill; tomato; potato
+sindhi_kadhi|tamarind|sindhi kadhi; sindhi curry; gram flour vegetable curry|chickpea flour; okra; drumstick; potato; curry leaves; fenugreek seeds
+mamtu|black_pepper|mantu; mamtu; chitrali dumplings; hunza mantu|minced beef or mutton; onion; thin dough; garlic; yogurt
+brain_masala|garam_masala|maghaz masala; brain masala; bheja fry|goat or lamb brain; onion; tomato; ginger; garlic; green chili
+gajrela_pakistani|cardamom|gajrela; carrot pudding; gajar halwa pakistani|carrot; milk; sugar; khoya; ghee; almonds
+yakhni_pulao_pakistani|garam_masala|yakhni pulao; mutton pulao; stock pilaf|basmati rice; mutton; onion; ginger; garlic; yogurt
+dampukht|black_pepper|dum pukht; dampukht; slow cooked meat; balochi lamb|lamb; lamb fat; potato; onion; garlic; salt
+nargisi_kofta_pakistani|garam_masala|nargisi kofta; scotch egg curry|boiled eggs; ground beef or mutton; onion; yogurt; tomato; ginger
+sohan_halwa|saffron|sohan halwa; multani sohan halwa|sprouted wheat; milk; sugar; ghee; almonds; pistachios
+palla_fish|turmeric|palla machli; hilsa sindhi; pallo fish|hilsa; onion; coriander; garlic; chili; tamarind
+bannu_pulao|black_pepper|bannu pulao; beef pulao bannu|rice; beef; onion; garlic; black cardamom; beef stock

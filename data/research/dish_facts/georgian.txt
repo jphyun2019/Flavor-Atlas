@@ -1,31 +1,31 @@
-khinkali|black_pepper cilantro|khinkali; georgian dumplings; hinkali; soup dumplings georgian
-pkhali|walnut khmeli_suneli cilantro|pkhali; phali; spinach walnut balls; beet pkhali
-lobio|khmeli_suneli cilantro|lobio; georgian bean stew; red bean stew
-mtsvadi|tkemali|mtsvadi; georgian shashlik; mcvadi; grilled pork skewers
-kharcho|tkemali walnut khmeli_suneli|kharcho; georgian beef soup; harcho
-satsivi|walnut marigold blue_fenugreek|satsivi; chicken in walnut sauce
-chakapuli|tarragon tkemali|chakapuli; lamb with tarragon; chakapuli stew
-shkmeruli||shkmeruli; chicken in garlic milk; shkmeruli chicken
-chicken_tabaka|tkemali|tabaka; chicken tabaka; tsitsila tabaka; pressed fried chicken
-chakhokhbili|khmeli_suneli cilantro|chakhokhbili; chicken tomato stew georgian
-ajapsandali|cilantro basil|ajapsandali; georgian ratatouille; ajapsandal
-badrijani_nigvzit|walnut blue_fenugreek|badrijani nigvzit; eggplant walnut rolls
-mchadi||mchadi; cornbread georgian; cornmeal cakes
-chikhirtma|coriander_seed cilantro|chikhirtma; georgian chicken soup egg
-ojakhuri|khmeli_suneli|ojakhuri; family dish; pork potatoes georgian
-chashushuli|adjika cilantro|chashushuli; ostri; spicy beef stew georgian
-chanakhi|basil cilantro|chanakhi; lamb vegetable stew clay pot
-kuchmachi|walnut|kuchmachi; offal walnut
-khashi||khashi; khash georgian; tripe soup
-khashlama|tkemali|khashlama; boiled beef georgian
-kupati|khmeli_suneli coriander_seed|kupati; georgian sausage
-elarji|sulguni|elarji; cornmeal cheese porridge
-ghomi|sulguni|ghomi; gomi; georgian polenta
-chvishtari|sulguni|chvishtari; cheese cornbread
-tashmijabi|sulguni|tashmijabi; potatoes with cheese
-gebzhalia|sulguni mint|gebzhalia; cheese rolls in mint yogurt
-dolma_georgian|tarragon basil|tolma; georgian dolma; stuffed grape leaves georgian
-churchkhela|walnut|churchkhela; georgian snickers; walnut grape candle
-gozinaki|walnut honey|gozinaki; honey walnut brittle
-pelamushi||pelamushi; grape pudding; tatara
-tklapi||tklapi; fruit leather georgian
+khinkali|black_pepper cilantro|khinkali; georgian dumplings; hinkali; soup dumplings georgian|flour dough; ground beef and pork; onion; broth; chili
+pkhali|walnut khmeli_suneli cilantro|pkhali; phali; spinach walnut balls; beet pkhali|spinach or beet or beans; garlic; onion; vinegar; pomegranate seeds
+lobio|khmeli_suneli cilantro|lobio; georgian bean stew; red bean stew|kidney beans; onion; garlic; bay leaf; mchadi
+mtsvadi|tkemali|mtsvadi; georgian shashlik; mcvadi; grilled pork skewers|pork; onion; pomegranate; shoti bread
+kharcho|tkemali walnut khmeli_suneli|kharcho; georgian beef soup; harcho|beef; rice; onion; garlic; tomato; cilantro
+satsivi|walnut marigold blue_fenugreek|satsivi; chicken in walnut sauce|chicken or turkey; garlic; onion; vinegar; cinnamon
+chakapuli|tarragon tkemali|chakapuli; lamb with tarragon; chakapuli stew|lamb; scallion; white wine; cilantro; green sour plums
+shkmeruli||shkmeruli; chicken in garlic milk; shkmeruli chicken|chicken; garlic; milk; butter
+chicken_tabaka|tkemali|tabaka; chicken tabaka; tsitsila tabaka; pressed fried chicken|small chicken; garlic; butter; black pepper
+chakhokhbili|khmeli_suneli cilantro|chakhokhbili; chicken tomato stew georgian|chicken; tomato; onion; garlic; basil
+ajapsandali|cilantro basil|ajapsandali; georgian ratatouille; ajapsandal|eggplant; bell pepper; tomato; potato; onion; garlic
+badrijani_nigvzit|walnut blue_fenugreek|badrijani nigvzit; eggplant walnut rolls|eggplant; garlic; vinegar; coriander; pomegranate seeds
+mchadi||mchadi; cornbread georgian; cornmeal cakes|white cornmeal; water; salt; oil
+chikhirtma|coriander_seed cilantro|chikhirtma; georgian chicken soup egg|chicken; eggs; onion; vinegar or lemon; flour
+ojakhuri|khmeli_suneli|ojakhuri; family dish; pork potatoes georgian|pork; potato; onion; bell pepper; garlic
+chashushuli|adjika cilantro|chashushuli; ostri; spicy beef stew georgian|beef; tomato; onion; garlic; bell pepper
+chanakhi|basil cilantro|chanakhi; lamb vegetable stew clay pot|lamb; eggplant; potato; tomato; onion; garlic
+kuchmachi|walnut|kuchmachi; offal walnut|chicken or pork offal; onion; garlic; pomegranate seeds; coriander
+khashi||khashi; khash georgian; tripe soup|beef tripe and feet; garlic; milk; bread
+khashlama|tkemali|khashlama; boiled beef georgian|beef or lamb; onion; bay leaf; garlic
+kupati|khmeli_suneli coriander_seed|kupati; georgian sausage|pork; pork offal; garlic; onion; pomegranate or barberry; casing
+elarji|sulguni|elarji; cornmeal cheese porridge|cornmeal; coarse corn grits; water
+ghomi|sulguni|ghomi; gomi; georgian polenta|white corn grits; cornmeal; water
+chvishtari|sulguni|chvishtari; cheese cornbread|cornmeal; milk; egg; butter
+tashmijabi|sulguni|tashmijabi; potatoes with cheese|potato; milk; butter
+gebzhalia|sulguni mint|gebzhalia; cheese rolls in mint yogurt|matsoni yogurt; garlic; milk
+dolma_georgian|tarragon basil|tolma; georgian dolma; stuffed grape leaves georgian|grape leaves; ground beef and pork; rice; onion; cilantro; matsoni
+churchkhela|walnut|churchkhela; georgian snickers; walnut grape candle|grape juice; flour
+gozinaki|walnut honey|gozinaki; honey walnut brittle|sugar
+pelamushi||pelamushi; grape pudding; tatara|grape juice; cornmeal or flour; walnuts
+tklapi||tklapi; fruit leather georgian|sour plums or apricots

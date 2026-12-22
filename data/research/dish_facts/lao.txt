@@ -1,20 +1,20 @@
-som_tam_lao|padaek fish_sauce lime birds_eye_chili|tam mak hoong; lao papaya salad; tam som; tum mak hoong; spicy papaya salad
-khao_niao||lao sticky rice; khao niaw; glutinous rice; sticky rice basket
-khao_piak_sen|fish_sauce fried_garlic cilantro|khao piak; lao chicken noodle soup; tapioca noodle soup; kao piak sen
-or_lam|sakhan lemongrass dill dried_buffalo_skin|or lam; aw lam; luang prabang stew; lao stew
-mok_pa|padaek lemongrass dill makrut_lime|mok pa; steamed fish banana leaf; mok paa
-jaew_bong|dried_chili dried_buffalo_skin galangal|jeow bong; jaew bong; lao chili paste; luang prabang chili dip
-ping_gai|lemongrass fish_sauce|ping kai; lao grilled chicken; gai ping
-khao_poon|red_curry_paste coconut_milk padaek|khao poon; lao curry noodle soup; khao pun; lao laksa
-keng_no_mai|yanang_leaf padaek lemon_basil|kaeng no mai; bamboo shoot soup; gaeng naw mai
-nam_khao|toasted_rice_powder fish_sauce lime mint|nam khao; crispy rice salad; naem khao; fried rice ball salad
-khao_soi_lao|dried_chili|lao khao soi; luang prabang khao soi; tomato pork noodle soup
-ping_pa|lemongrass|ping pa; lao grilled fish; grilled fish lemongrass
-jaew_mak_len|fish_sauce birds_eye_chili|jeow mak len; tomato dip; roasted tomato chili dip
-khao_jee_pate|cilantro|khao jee pate; lao sandwich; lao baguette
-som_moo|birds_eye_chili|som moo; lao sour pork; fermented pork
-sien_savanh|sesame_seeds|sien savanh; lao beef jerky; heavenly beef; sin savanh
-kaipen|sesame_seeds|kaipen; river weed; mekong seaweed; khai phaen
-khao_nom_kok|coconut_milk|khanom krok lao; coconut cakes; khao nom kok
-khao_lam|coconut_milk|khao lam; bamboo sticky rice
-khao_tom_lao|coconut_milk|khao tom; banana leaf sticky rice; lao rice parcel
+som_tam_lao|padaek fish_sauce lime birds_eye_chili|tam mak hoong; lao papaya salad; tam som; tum mak hoong; spicy papaya salad|green papaya; tomato; garlic; long beans; pea eggplants; salted crab
+khao_niao||lao sticky rice; khao niaw; glutinous rice; sticky rice basket|sticky rice
+khao_piak_sen|fish_sauce fried_garlic cilantro|khao piak; lao chicken noodle soup; tapioca noodle soup; kao piak sen|chewy rice noodles; tapioca starch; chicken; galangal; scallion; bean sprouts
+or_lam|sakhan lemongrass dill dried_buffalo_skin|or lam; aw lam; luang prabang stew; lao stew|beef or buffalo or chicken; eggplant; long beans; wood ear mushrooms; pea eggplants; chili
+mok_pa|padaek lemongrass dill makrut_lime|mok pa; steamed fish banana leaf; mok paa|white fish; sticky rice paste; shallot; scallion; chili; banana leaf
+jaew_bong|dried_chili dried_buffalo_skin galangal|jeow bong; jaew bong; lao chili paste; luang prabang chili dip|garlic; shallot; sugar; padaek
+ping_gai|lemongrass fish_sauce|ping kai; lao grilled chicken; gai ping|chicken; garlic; cilantro root; black pepper; sticky rice
+khao_poon|red_curry_paste coconut_milk padaek|khao poon; lao curry noodle soup; khao pun; lao laksa|rice vermicelli; chicken or fish; galangal; cabbage; bean sprouts; banana blossom
+keng_no_mai|yanang_leaf padaek lemon_basil|kaeng no mai; bamboo shoot soup; gaeng naw mai|bamboo shoots; mushrooms; pumpkin; pork; okra; chili
+nam_khao|toasted_rice_powder fish_sauce lime mint|nam khao; crispy rice salad; naem khao; fried rice ball salad|rice; fermented pork sausage; grated coconut; egg; peanuts; lettuce
+khao_soi_lao|dried_chili|lao khao soi; luang prabang khao soi; tomato pork noodle soup|wide rice noodles; ground pork; tomato; fermented soybeans; garlic; pea shoots
+ping_pa|lemongrass|ping pa; lao grilled fish; grilled fish lemongrass|tilapia or snakehead; salt; garlic; makrut lime leaf; sticky rice
+jaew_mak_len|fish_sauce birds_eye_chili|jeow mak len; tomato dip; roasted tomato chili dip|roasted tomato; garlic; shallot; cilantro; scallion
+khao_jee_pate|cilantro|khao jee pate; lao sandwich; lao baguette|baguette; pork liver pâté; pork roll; pickled carrot and papaya; cucumber; chili sauce
+som_moo|birds_eye_chili|som moo; lao sour pork; fermented pork|minced pork; pork skin; cooked sticky rice; garlic; salt; banana leaf
+sien_savanh|sesame_seeds|sien savanh; lao beef jerky; heavenly beef; sin savanh|beef; sugar; garlic; ginger; fish sauce; soy sauce
+kaipen|sesame_seeds|kaipen; river weed; mekong seaweed; khai phaen|Mekong river weed; tomato; garlic; oil
+khao_nom_kok|coconut_milk|khanom krok lao; coconut cakes; khao nom kok|rice flour; sugar; scallion; salt
+khao_lam|coconut_milk|khao lam; bamboo sticky rice|sticky rice; black beans; sugar; bamboo tube
+khao_tom_lao|coconut_milk|khao tom; banana leaf sticky rice; lao rice parcel|sticky rice; banana; mung beans or pork; banana leaf

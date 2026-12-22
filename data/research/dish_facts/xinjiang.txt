@@ -1,17 +1,17 @@
-polo_xinjiang|cumin lamb_tail_fat|zhua fan; uyghur pilaf; polo; plov xinjiang; hand pilaf
-laghman|cumin chili_flakes black_vinegar|ban mian; lagman; leghmen; uyghur noodles; hand pulled noodles lamb
-dapanji|dried_chili huajiao star_anise doubanjiang|da pan ji; big plate chicken; xinjiang chicken stew
-kawap|cumin chili_flakes|yang rou chuan; chuan; lamb skewers; cumin lamb skewers; uyghur kebab
-naren|black_pepper|naryn; naren; horse meat noodles; nurin
-yutaza||you ta zi; layered steamed bun; yutaza bread
-gosh_nan|cumin black_pepper|nang bao rou; goshnan; meat nang; uyghur meat pie
-matang|walnut|ma tang; nut candy; qiegao; walnut brittle; xinjiang cake
-manta|cumin black_pepper lamb_tail_fat|manta; uyghur manti; steamed lamb dumplings; manti
-stuffed_lamb_intestine|cumin|mi chang zi; rice sausage; lamb intestine rice
-xinjiang_ice_cream||muzqaymaq; bing qi lin; xinjiang ice cream; uyghur ice cream
-gangzirou|cumin|gang zi rou; jar lamb; lamb stewed in mug
-chuchura|black_pepper black_vinegar|chuchvara; uyghur wontons; chuchura soup
-dingding_chaomian|cumin chili_flakes|ding ding chao mian; diced noodles; fried diced noodles
-jiaoma_ji|huajiao chili_oil|jiao ma ji; numbing chicken; sichuan pepper chicken; cold chicken
-chao_mifen_xinjiang|doubanjiang dried_chili huajiao|chao mi fen; xinjiang fried noodles; spicy fried rice noodles
-sangza|sesame_seeds|san zi; sangza; fried dough twists; sanzi
+polo_xinjiang|cumin lamb_tail_fat|zhua fan; uyghur pilaf; polo; plov xinjiang; hand pilaf|lamb; rice; yellow carrots; onion; raisins
+laghman|cumin chili_flakes black_vinegar|ban mian; lagman; leghmen; uyghur noodles; hand pulled noodles lamb|hand-pulled wheat noodles; lamb; bell pepper; tomato; onion; garlic
+dapanji|dried_chili huajiao star_anise doubanjiang|da pan ji; big plate chicken; xinjiang chicken stew|chicken; potato; bell pepper; onion; wide wheat noodles; garlic
+kawap|cumin chili_flakes|yang rou chuan; chuan; lamb skewers; cumin lamb skewers; uyghur kebab|lamb; lamb fat; salt; onion
+naren|black_pepper|naryn; naren; horse meat noodles; nurin|horse meat; flat wheat noodles; onion; horse sausage; meat broth
+yutaza||you ta zi; layered steamed bun; yutaza bread|flour; lamb fat; salt; yeast
+gosh_nan|cumin black_pepper|nang bao rou; goshnan; meat nang; uyghur meat pie|flour dough; lamb; lamb fat; onion
+matang|walnut|ma tang; nut candy; qiegao; walnut brittle; xinjiang cake|corn syrup or grape syrup; raisins; almonds; sesame seeds; dried apricots
+manta|cumin black_pepper lamb_tail_fat|manta; uyghur manti; steamed lamb dumplings; manti|lamb; onion or pumpkin; thin wheat dough
+stuffed_lamb_intestine|cumin|mi chang zi; rice sausage; lamb intestine rice|lamb intestine; rice; lamb liver and heart; onion; black pepper
+xinjiang_ice_cream||muzqaymaq; bing qi lin; xinjiang ice cream; uyghur ice cream|milk; sugar; eggs; raisins and nuts
+gangzirou|cumin|gang zi rou; jar lamb; lamb stewed in mug|lamb on the bone; chickpeas; yellow carrot; onion; tomato; nang bread
+chuchura|black_pepper black_vinegar|chuchvara; uyghur wontons; chuchura soup|lamb; onion; thin dough; tomato; cilantro; lamb broth
+dingding_chaomian|cumin chili_flakes|ding ding chao mian; diced noodles; fried diced noodles|diced wheat noodles; lamb; bell pepper; tomato; onion; garlic
+jiaoma_ji|huajiao chili_oil|jiao ma ji; numbing chicken; sichuan pepper chicken; cold chicken|poached chicken; leek or scallion; dried chili; bell pepper; onion
+chao_mifen_xinjiang|doubanjiang dried_chili huajiao|chao mi fen; xinjiang fried noodles; spicy fried rice noodles|thick rice noodles; chicken or beef; celery; bok choy; garlic; tianmian sauce
+sangza|sesame_seeds|san zi; sangza; fried dough twists; sanzi|flour; egg; onion water; oil

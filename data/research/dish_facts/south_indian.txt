@@ -1,83 +1,83 @@
-masala_dosa|mustard_seed curry_leaves turmeric ghee|masala dosa; masala dosai; dosa; dosai; potato dosa
-rava_dosa|cumin black_pepper curry_leaves|rava dosa; semolina dosa; rava dosai
-neer_dosa|coconut|neer dosa; neer dose; water dosa; mangalore dosa
-benne_dosa|ghee|benne dosa; davangere benne dose; butter dosa
-pesarattu|ginger cumin fresh_chili|pesarattu; moong dal dosa; green gram dosa
-uttapam|fresh_chili|uttapam; uthappam; onion uttapam; oothappam
-paniyaram|mustard_seed curry_leaves|paniyaram; kuzhi paniyaram; appe; guliyappa
-idli||idli; idly; steamed rice cakes; idli sambar
-thatte_idli|ghee|thatte idli; plate idli; bidadi idli
-medu_vada|black_pepper curry_leaves ginger|medu vada; ulundu vadai; vada; uzhunnu vada
-maddur_vada|curry_leaves|maddur vada; maddur vade
-bonda|mustard_seed curry_leaves|bonda; aloo bonda; mysore bonda
-coconut_chutney|coconut mustard_seed curry_leaves|coconut chutney; thengai chutney; nariyal chutney
-sambar|tamarind asafoetida curry_leaves mustard_seed|sambar; sambhar; saambaar; lentil vegetable stew
-rasam|tamarind black_pepper cumin asafoetida curry_leaves|rasam; saaru; chaaru; pepper rasam; tomato rasam
-kuzhambu|tamarind gingelly_oil fenugreek|kuzhambu; kulambu; vatha kuzhambu; puli kuzhambu
-kootu|coconut cumin|kootu; kootu curry; lentil vegetable kootu
-poriyal|coconut mustard_seed curry_leaves|poriyal; palya; vegetable stir fry tamil
-thoran|coconut mustard_seed curry_leaves turmeric|thoran; cabbage thoran; kerala stir fry
-avial|coconut yogurt coconut_oil curry_leaves|avial; aviyal; mixed vegetable coconut
-olan|coconut_milk coconut_oil|olan; ash gourd coconut milk
-erissery|coconut|erissery; pumpkin erissery; mathanga erissery
-pongal|black_pepper cumin ghee|ven pongal; khara pongal; pongal; ghee pongal
-upma|mustard_seed curry_leaves|upma; uppittu; rava upma; uppuma
-khara_bath|mustard_seed curry_leaves|khara bath; masala upma karnataka; chow chow bath
-akki_rotti|cumin|akki rotti; rice roti; akki roti
-jolada_rotti||jolada rotti; jowar roti; bhakri karnataka
-ragi_mudde|ghee|ragi mudde; ragi ball; finger millet ball
-curd_rice|yogurt mustard_seed curry_leaves|curd rice; thayir sadam; mosaranna; daddojanam
-lemon_rice|lemon mustard_seed curry_leaves turmeric|lemon rice; chitranna; elumichai sadam
-puliyodhare|tamarind gingelly_oil curry_leaves|tamarind rice; puliyogare; puliyodharai; pulihora
-coconut_rice|coconut curry_leaves|coconut rice; thengai sadam; nariyal rice
-bisi_bele_bath|tamarind ghee|bisi bele bath; bisibelebath; hot lentil rice
-sadya|coconut coconut_oil|onam sadya; sadhya; kerala feast
-kadala_curry|coconut coconut_oil|kadala curry; black chickpea curry kerala
-ishtu|coconut_milk curry_leaves black_pepper|kerala stew; ishtu; chicken stew kerala
-appam|coconut_milk|appam; palappam; lace hoppers; vellayappam
-idiyappam|coconut|idiyappam; string hoppers; noolputtu; sevai
-puttu|coconut|puttu; steamed rice cake cylinder; puttu kadala
-malabar_parotta|ghee|malabar parotta; kerala parotta; porotta
-kerala_fish_curry|kokum coconut_oil curry_leaves|meen curry; kerala fish curry; red fish curry; meen kudampuli
-fish_moilee|coconut_milk turmeric curry_leaves|fish moilee; meen molee; fish molly
-karimeen_pollichathu|coconut_oil curry_leaves|karimeen pollichathu; pearl spot fish; pollichathu
-beef_fry|coconut coconut_oil curry_leaves black_pepper|beef fry; beef ularthiyathu; kerala beef roast
-kerala_prawn_curry|coconut_milk kokum|chemmeen curry; kerala prawn curry; prawn curry
-pork_mappas|coconut_milk black_pepper|pork mappas; kerala pork curry
-kappa_curry|coconut curry_leaves|kappa meen curry; tapioca with fish curry; kappa
-thalassery_biryani|ghee cardamom|thalassery biryani; malabar biryani; kaima rice biryani
-pazham_pori||pazham pori; banana fritters kerala; ethakka appam
-banana_chips|coconut_oil|banana chips; kerala chips; upperi
-kori_gassi|coconut_milk dried_chili|kori gassi; mangalorean chicken curry
-mangalore_fish_curry|coconut tamarind dried_chili|meenu gassi; mangalorean fish curry
-pandi_curry|black_pepper|pandi curry; coorg pork curry; kodava pork
-obbattu|jaggery cardamom ghee|obbattu; holige; puran poli karnataka
-vindaloo|dried_chili wine_vinegar clove cinnamon|vindaloo; pork vindaloo; vindalho; vindalu
-chettinad_chicken|black_pepper fennel_seed star_anise|chettinad chicken; chicken chettinad; chettinad curry
-chicken_65|curry_leaves chili_powder ginger|chicken 65; chicken sixty five
-murukku|cumin|murukku; chakli; chakri
-sundal|coconut mustard_seed curry_leaves|sundal; chana sundal; navaratri sundal
-kozhukattai|jaggery coconut|kozhukattai; modak south; kolukattai
-ambur_biryani|dried_chili|ambur biryani; arcot biryani
-meen_kuzhambu|tamarind gingelly_oil|meen kuzhambu; tamil fish curry
-payasam|jaggery cardamom ghee|payasam; payasa; kheer south; semiya payasam
-rava_kesari|ghee saffron cardamom|rava kesari; kesari bath; sheera
-mysore_pak|ghee|mysore pak; mysorepak
-ada_pradhaman|jaggery coconut_milk|ada pradhaman; ada payasam
-dharwad_peda||dharwad peda
-pootharekulu|ghee jaggery|pootharekulu; paper sweet
-gutti_vankaya|tamarind ground_peanut|gutti vankaya; stuffed brinjal curry; andhra eggplant
-pulusu|tamarind|pulusu; chepala pulusu; andhra fish curry
-gongura_pachadi|gongura dried_chili|gongura pachadi; gongura chutney
-gongura_mutton|gongura|gongura mutton; gongura mamsam
-ulava_charu|tamarind|ulava charu; horse gram soup
-royyala_vepudu|chili_powder curry_leaves|royyala vepudu; prawn fry andhra
-hyderabadi_biryani|saffron mint ghee|hyderabadi biryani; kacchi biryani hyderabad; dum biryani
-haleem_hyderabadi|ghee|hyderabadi haleem; haleem
-mirchi_ka_salan|tamarind ground_peanut sesame_seeds|mirchi ka salan; chili curry hyderabad
-bagara_baingan|tamarind ground_peanut sesame_seeds|bagara baingan; baghare baingan; hyderabadi eggplant
-double_ka_meetha|cardamom saffron|double ka meetha; bread pudding hyderabad; shahi tukda
-qubani_ka_meetha||qubani ka meetha; apricot dessert
-phirni|cardamom saffron|phirni; firni; ground rice pudding
-sorpotel|wine_vinegar dried_chili|sorpotel; sarapatel; goan pork offal curry
-chicken_cafreal|cilantro wine_vinegar|chicken cafreal; cafreal; goan green chicken
+masala_dosa|mustard_seed curry_leaves turmeric ghee|masala dosa; masala dosai; dosa; dosai; potato dosa|rice; urad dal; potato; onion; green chili
+rava_dosa|cumin black_pepper curry_leaves|rava dosa; semolina dosa; rava dosai|semolina; rice flour; flour; green chili; onion; buttermilk
+neer_dosa|coconut|neer dosa; neer dose; water dosa; mangalore dosa|rice; water; salt
+benne_dosa|ghee|benne dosa; davangere benne dose; butter dosa|rice; urad dal; puffed rice; butter; potato
+pesarattu|ginger cumin fresh_chili|pesarattu; moong dal dosa; green gram dosa|green gram; rice; onion; upma
+uttapam|fresh_chili|uttapam; uthappam; onion uttapam; oothappam|rice; urad dal; onion; tomato; cilantro
+paniyaram|mustard_seed curry_leaves|paniyaram; kuzhi paniyaram; appe; guliyappa|rice; urad dal; onion; green chili; oil
+idli||idli; idly; steamed rice cakes; idli sambar|rice; urad dal; fenugreek seeds
+thatte_idli|ghee|thatte idli; plate idli; bidadi idli|rice; urad dal; sago or flattened rice
+medu_vada|black_pepper curry_leaves ginger|medu vada; ulundu vadai; vada; uzhunnu vada|urad dal; green chili; onion; oil
+maddur_vada|curry_leaves|maddur vada; maddur vade|rice flour; semolina; flour; onion; green chili; oil
+bonda|mustard_seed curry_leaves|bonda; aloo bonda; mysore bonda|potato; chickpea flour; green chili; ginger; onion; oil
+coconut_chutney|coconut mustard_seed curry_leaves|coconut chutney; thengai chutney; nariyal chutney|roasted chana dal; green chili; ginger; dried chili
+sambar|tamarind asafoetida curry_leaves mustard_seed|sambar; sambhar; saambaar; lentil vegetable stew|toor dal; drumstick; eggplant; tomato; shallot; sambar powder
+rasam|tamarind black_pepper cumin asafoetida curry_leaves|rasam; saaru; chaaru; pepper rasam; tomato rasam|tomato; toor dal; garlic; dried chili; mustard seeds; cilantro
+kuzhambu|tamarind gingelly_oil fenugreek|kuzhambu; kulambu; vatha kuzhambu; puli kuzhambu|shallot; garlic; sun-dried turkey berries; tomato; sambar powder; mustard seeds
+kootu|coconut cumin|kootu; kootu curry; lentil vegetable kootu|moong dal; ash gourd or cabbage; dried chili; curry leaves; mustard seeds
+poriyal|coconut mustard_seed curry_leaves|poriyal; palya; vegetable stir fry tamil|green beans or cabbage or carrot; urad dal; dried chili; onion
+thoran|coconut mustard_seed curry_leaves turmeric|thoran; cabbage thoran; kerala stir fry|cabbage or beans; shallot; green chili; garlic
+avial|coconut yogurt coconut_oil curry_leaves|avial; aviyal; mixed vegetable coconut|ash gourd; drumstick; raw plantain; elephant foot yam; carrot; green chili
+olan|coconut_milk coconut_oil|olan; ash gourd coconut milk|ash gourd; cowpeas; green chili; curry leaves
+erissery|coconut|erissery; pumpkin erissery; mathanga erissery|pumpkin; cowpeas; coconut oil; mustard seeds; dried chili
+pongal|black_pepper cumin ghee|ven pongal; khara pongal; pongal; ghee pongal|rice; moong dal; ginger; cashews; curry leaves
+upma|mustard_seed curry_leaves|upma; uppittu; rava upma; uppuma|semolina; onion; green chili; urad dal; ginger; cashews
+khara_bath|mustard_seed curry_leaves|khara bath; masala upma karnataka; chow chow bath|semolina; tomato; carrot and peas; onion; vangi bath powder; ghee
+akki_rotti|cumin|akki rotti; rice roti; akki roti|rice flour; onion; carrot; dill; green chili; coconut
+jolada_rotti||jolada rotti; jowar roti; bhakri karnataka|sorghum flour; water; salt
+ragi_mudde|ghee|ragi mudde; ragi ball; finger millet ball|finger millet flour; water; soppina saaru
+curd_rice|yogurt mustard_seed curry_leaves|curd rice; thayir sadam; mosaranna; daddojanam|rice; milk; green chili; ginger; pomegranate seeds
+lemon_rice|lemon mustard_seed curry_leaves turmeric|lemon rice; chitranna; elumichai sadam|rice; peanuts; chana dal; urad dal; green chili; asafoetida
+puliyodhare|tamarind gingelly_oil curry_leaves|tamarind rice; puliyogare; puliyodharai; pulihora|rice; peanuts; chana dal; dried chili; asafoetida; jaggery
+coconut_rice|coconut curry_leaves|coconut rice; thengai sadam; nariyal rice|rice; cashews; urad dal; chana dal; green chili; mustard seeds
+bisi_bele_bath|tamarind ghee|bisi bele bath; bisibelebath; hot lentil rice|rice; toor dal; mixed vegetables; bisi bele bath powder; cashews; dried coconut
+sadya|coconut coconut_oil|onam sadya; sadhya; kerala feast|red rice; sambar; avial; thoran; pickles; payasam
+kadala_curry|coconut coconut_oil|kadala curry; black chickpea curry kerala|black chickpeas; shallot; coriander; dried chili; curry leaves
+ishtu|coconut_milk curry_leaves black_pepper|kerala stew; ishtu; chicken stew kerala|chicken or lamb; potato; carrot; onion; ginger; cinnamon
+appam|coconut_milk|appam; palappam; lace hoppers; vellayappam|rice; yeast or toddy; sugar
+idiyappam|coconut|idiyappam; string hoppers; noolputtu; sevai|rice flour; water; salt
+puttu|coconut|puttu; steamed rice cake cylinder; puttu kadala|rice flour; water; salt; kadala curry or banana
+malabar_parotta|ghee|malabar parotta; kerala parotta; porotta|flour; egg; sugar; oil
+kerala_fish_curry|kokum coconut_oil curry_leaves|meen curry; kerala fish curry; red fish curry; meen kudampuli|kingfish or sardines; chili powder; shallot; ginger; garlic; fenugreek seeds
+fish_moilee|coconut_milk turmeric curry_leaves|fish moilee; meen molee; fish molly|pomfret or kingfish; onion; green chili; ginger; tomato; coconut oil
+karimeen_pollichathu|coconut_oil curry_leaves|karimeen pollichathu; pearl spot fish; pollichathu|pearl spot fish; shallot; tomato; chili powder; ginger; banana leaf
+beef_fry|coconut coconut_oil curry_leaves black_pepper|beef fry; beef ularthiyathu; kerala beef roast|beef; shallot; ginger; garlic; garam masala
+kerala_prawn_curry|coconut_milk kokum|chemmeen curry; kerala prawn curry; prawn curry|prawns; shallot; ginger; green chili; chili powder; curry leaves
+pork_mappas|coconut_milk black_pepper|pork mappas; kerala pork curry|pork; onion; coriander; ginger; garlic; curry leaves
+kappa_curry|coconut curry_leaves|kappa meen curry; tapioca with fish curry; kappa|cassava; sardines or mackerel; kokum; chili powder; shallot; turmeric
+thalassery_biryani|ghee cardamom|thalassery biryani; malabar biryani; kaima rice biryani|kaima rice; chicken; fried onion; yogurt; cashews; raisins
+pazham_pori||pazham pori; banana fritters kerala; ethakka appam|ripe Nendran banana; flour; sugar; turmeric; oil
+banana_chips|coconut_oil|banana chips; kerala chips; upperi|raw Nendran banana; turmeric; salt
+kori_gassi|coconut_milk dried_chili|kori gassi; mangalorean chicken curry|chicken; coconut; onion; coriander; tamarind; garlic
+mangalore_fish_curry|coconut tamarind dried_chili|meenu gassi; mangalorean fish curry|mackerel or pomfret; onion; coriander; ginger; green chili
+pandi_curry|black_pepper|pandi curry; coorg pork curry; kodava pork|pork; kachampuli vinegar; onion; coriander; cumin; garlic
+obbattu|jaggery cardamom ghee|obbattu; holige; puran poli karnataka|flour; chana dal or coconut; turmeric; oil
+vindaloo|dried_chili wine_vinegar clove cinnamon|vindaloo; pork vindaloo; vindalho; vindalu|pork; garlic; ginger; cumin; onion; black pepper
+chettinad_chicken|black_pepper fennel_seed star_anise|chettinad chicken; chicken chettinad; chettinad curry|chicken; coconut; onion; tomato; dried chili; curry leaves
+chicken_65|curry_leaves chili_powder ginger|chicken 65; chicken sixty five|chicken; cornstarch; yogurt; garlic; green chili; oil
+murukku|cumin|murukku; chakli; chakri|rice flour; urad dal flour; sesame seeds; butter; oil
+sundal|coconut mustard_seed curry_leaves|sundal; chana sundal; navaratri sundal|chickpeas; dried chili; urad dal; asafoetida
+kozhukattai|jaggery coconut|kozhukattai; modak south; kolukattai|rice flour; cardamom; ghee
+ambur_biryani|dried_chili|ambur biryani; arcot biryani|seeraga samba rice; mutton or chicken; onion; tomato; yogurt; mint
+meen_kuzhambu|tamarind gingelly_oil|meen kuzhambu; tamil fish curry|fish; shallot; tomato; garlic; coriander; curry leaves
+payasam|jaggery cardamom ghee|payasam; payasa; kheer south; semiya payasam|milk; vermicelli or rice or dal; cashews; raisins
+rava_kesari|ghee saffron cardamom|rava kesari; kesari bath; sheera|semolina; sugar; cashews; raisins
+mysore_pak|ghee|mysore pak; mysorepak|chickpea flour; sugar
+ada_pradhaman|jaggery coconut_milk|ada pradhaman; ada payasam|rice flakes (ada); coconut slivers; cashews; ghee; cardamom
+dharwad_peda||dharwad peda|milk; sugar; khoya; ghee; cardamom
+pootharekulu|ghee jaggery|pootharekulu; paper sweet|thin rice paper; cashews; almonds; cardamom
+gutti_vankaya|tamarind ground_peanut|gutti vankaya; stuffed brinjal curry; andhra eggplant|baby eggplant; sesame seeds; coconut; onion; dried chili; coriander
+pulusu|tamarind|pulusu; chepala pulusu; andhra fish curry|fish; onion; tomato; chili powder; fenugreek seeds; garlic
+gongura_pachadi|gongura dried_chili|gongura pachadi; gongura chutney|garlic; onion; sesame oil; mustard seeds; cumin
+gongura_mutton|gongura|gongura mutton; gongura mamsam|mutton; onion; green chili; ginger; garlic; garam masala
+ulava_charu|tamarind|ulava charu; horse gram soup|horse gram; onion; garlic; dried chili; mustard seeds; cream
+royyala_vepudu|chili_powder curry_leaves|royyala vepudu; prawn fry andhra|prawns; onion; ginger; garlic; turmeric; lemon
+hyderabadi_biryani|saffron mint ghee|hyderabadi biryani; kacchi biryani hyderabad; dum biryani|basmati rice; mutton or chicken; yogurt; fried onion; green chili; ginger
+haleem_hyderabadi|ghee|hyderabadi haleem; haleem|mutton; cracked wheat; lentils; fried onion; ginger; lemon
+mirchi_ka_salan|tamarind ground_peanut sesame_seeds|mirchi ka salan; chili curry hyderabad|long green chilies; coconut; onion; ginger; garlic; curry leaves
+bagara_baingan|tamarind ground_peanut sesame_seeds|bagara baingan; baghare baingan; hyderabadi eggplant|baby eggplant; coconut; onion; ginger; garlic; curry leaves
+double_ka_meetha|cardamom saffron|double ka meetha; bread pudding hyderabad; shahi tukda|white bread; milk; sugar; ghee; cashews; almonds
+qubani_ka_meetha||qubani ka meetha; apricot dessert|dried apricots; sugar; almonds; cream or custard
+phirni|cardamom saffron|phirni; firni; ground rice pudding|ground rice; milk; sugar; almonds; pistachios; rosewater
+sorpotel|wine_vinegar dried_chili|sorpotel; sarapatel; goan pork offal curry|pork; pork liver and heart; pork blood; onion; ginger; garlic
+chicken_cafreal|cilantro wine_vinegar|chicken cafreal; cafreal; goan green chicken|chicken; green chili; ginger; garlic; lime; rum

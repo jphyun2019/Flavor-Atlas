@@ -1,49 +1,49 @@
-feijoada|linguica carne_seca bacon bay_leaf|feijoada; feijoada completa; brazilian black bean stew
-moqueca|dende_oil coconut_milk cilantro malagueta|moqueca; moqueca baiana; brazilian fish stew
-coxinha|requeijao|coxinha; coxinhas; chicken croquette
-farofa|bacon|farofa; toasted cassava flour
-acaraje|dende_oil dried_shrimp malagueta|acaraje; black eyed pea fritter bahia
-vatapa|dende_oil coconut_milk peanuts cashew dried_shrimp|vatapa; bread shrimp paste
-brigadeiro|condensed_milk|brigadeiro; brigadeiros; chocolate truffle brazil
-churrasco_picanha||picanha; churrasco; brazilian bbq
-tapioca_crepe|queijo_coalho|tapioca; beiju; tapioca crepe
-acai_na_tigela||acai bowl; acai na tigela
-arroz_e_feijao|bay_leaf bacon|arroz e feijao; rice and beans brazil
-pastel|requeijao|pastel; pastel de feira
-baiao_de_dois|queijo_coalho carne_seca cilantro|baiao de dois
-bobo_de_camarao|dende_oil coconut_milk|bobo de camarao; shrimp bobo
-escondidinho|carne_seca requeijao|escondidinho
-kibe_brazilian|mint|kibe; quibe; brazilian kibbeh
-bolinho_de_bacalhau|parsley|bolinho de bacalhau; codfish balls brazil
-feijao_tropeiro|linguica bacon|feijao tropeiro
-galinhada|turmeric|galinhada; chicken rice goias
-tacaca|tucupi jambu dried_shrimp|tacaca
-pato_no_tucupi|tucupi jambu|pato no tucupi; duck in tucupi
-caruru|dende_oil dried_shrimp peanuts cashew|caruru; okra shrimp stew
-abara|dende_oil dried_shrimp|abara
-moqueca_capixaba|cilantro annatto|moqueca capixaba
-camarao_na_moranga|requeijao|camarao na moranga; shrimp in pumpkin
-virado_a_paulista|linguica|virado a paulista
-barreado||barreado; parana stew
-xinxim_de_galinha|dende_oil dried_shrimp peanuts cashew|xinxim de galinha
-frango_com_quiabo||frango com quiabo; chicken okra
-carne_de_sol||carne de sol; sun dried beef
-strogonoff|ketchup mustard|strogonoff; estrogonofe; brazilian stroganoff
-salpicao|mayonnaise|salpicao; chicken salad brazil
-mocoto||mocoto; cow foot soup
-pamonha||pamonha; corn tamale brazil
-cuscuz_nordestino||cuscuz; corn couscous northeast
-canjica|condensed_milk cinnamon|canjica; hominy pudding
-pacoca|peanuts|pacoca; peanut candy
-beijinho|condensed_milk coconut|beijinho; coconut truffle
-cocada_brazilian|coconut condensed_milk|cocada brazil
-bolinho_de_chuva|cinnamon|bolinho de chuva; rain fritters
-curau|cinnamon|curau; corn pudding
-risole||risole; rissoles
-torresmo||torresmo; pork crackling brazil
-bauru||bauru; bauru sandwich
-queijo_coalho_grelhado|queijo_coalho|queijo coalho; grilled cheese skewer
-mandioca_frita||mandioca frita; cassava fries
-pirao_de_peixe||pirao; fish gravy cassava
-pudim_de_leite|condensed_milk|pudim; brazilian flan
-quindim|coconut|quindim; coconut custard
+feijoada|linguica carne_seca bacon bay_leaf|feijoada; feijoada completa; brazilian black bean stew|black beans; pork ribs and trotters; garlic; onion; rice; orange
+moqueca|dende_oil coconut_milk cilantro malagueta|moqueca; moqueca baiana; brazilian fish stew|white fish; shrimp; tomato; bell pepper; onion; lime
+coxinha|requeijao|coxinha; coxinhas; chicken croquette|chicken; wheat dough; breadcrumbs; onion; garlic; chicken stock
+farofa|bacon|farofa; toasted cassava flour|cassava flour; butter; onion; egg
+acaraje|dende_oil dried_shrimp malagueta|acaraje; black eyed pea fritter bahia|black-eyed peas; onion; vatapá; tomato salad
+vatapa|dende_oil coconut_milk peanuts cashew dried_shrimp|vatapa; bread shrimp paste|bread; shrimp; ginger; onion; garlic
+brigadeiro|condensed_milk|brigadeiro; brigadeiros; chocolate truffle brazil|cocoa powder; butter; chocolate sprinkles
+churrasco_picanha||picanha; churrasco; brazilian bbq|beef rump cap; coarse salt
+tapioca_crepe|queijo_coalho|tapioca; beiju; tapioca crepe|cassava starch; coconut; butter
+acai_na_tigela||acai bowl; acai na tigela|frozen açaí pulp; banana; granola; guaraná syrup; honey
+arroz_e_feijao|bay_leaf bacon|arroz e feijao; rice and beans brazil|white rice; pinto or black beans; garlic; onion
+pastel|requeijao|pastel; pastel de feira|thin wheat dough; ground beef or cheese; onion; hearts of palm; oil
+baiao_de_dois|queijo_coalho carne_seca cilantro|baiao de dois|rice; black-eyed peas; onion; garlic; bacon
+bobo_de_camarao|dende_oil coconut_milk|bobo de camarao; shrimp bobo|shrimp; cassava; tomato; onion; bell pepper; cilantro
+escondidinho|carne_seca requeijao|escondidinho|mashed cassava; butter; onion; garlic; coalho cheese
+kibe_brazilian|mint|kibe; quibe; brazilian kibbeh|ground beef; bulgur; onion; garlic; oil
+bolinho_de_bacalhau|parsley|bolinho de bacalhau; codfish balls brazil|salt cod; potato; egg; onion; garlic
+feijao_tropeiro|linguica bacon|feijao tropeiro|pinto beans; cassava flour; eggs; collard greens; garlic; onion
+galinhada|turmeric|galinhada; chicken rice goias|chicken; rice; onion; garlic; bell pepper; scallion
+tacaca|tucupi jambu dried_shrimp|tacaca|cassava starch gum; garlic; chili
+pato_no_tucupi|tucupi jambu|pato no tucupi; duck in tucupi|duck; garlic; chicory; chili; rice
+caruru|dende_oil dried_shrimp peanuts cashew|caruru; okra shrimp stew|okra; onion; garlic; ginger
+abara|dende_oil dried_shrimp|abara|black-eyed peas; onion; banana leaf; ginger
+moqueca_capixaba|cilantro annatto|moqueca capixaba|white fish; tomato; onion; lime; olive oil
+camarao_na_moranga|requeijao|camarao na moranga; shrimp in pumpkin|shrimp; whole pumpkin; onion; tomato; garlic; cream
+virado_a_paulista|linguica|virado a paulista|refried beans with cassava flour; pork chop; collard greens; fried egg; banana; rice
+barreado||barreado; parana stew|beef; bacon; onion; cumin; bay leaf; cassava flour
+xinxim_de_galinha|dende_oil dried_shrimp peanuts cashew|xinxim de galinha|chicken; ginger; onion; garlic; cilantro; lime
+frango_com_quiabo||frango com quiabo; chicken okra|chicken; okra; onion; garlic; tomato; polenta
+carne_de_sol||carne de sol; sun dried beef|salted sun-dried beef; clarified butter; onion; cassava
+strogonoff|ketchup mustard|strogonoff; estrogonofe; brazilian stroganoff|beef; cream; mushrooms; onion; rice; shoestring potatoes
+salpicao|mayonnaise|salpicao; chicken salad brazil|shredded chicken; carrot; raisins; apple; peas; shoestring potatoes
+mocoto||mocoto; cow foot soup|cow's foot; white beans; onion; garlic; tomato; bacon
+pamonha||pamonha; corn tamale brazil|fresh corn; milk; sugar or cheese; corn husks
+cuscuz_nordestino||cuscuz; corn couscous northeast|flaked cornmeal; water; butter; salt
+canjica|condensed_milk cinnamon|canjica; hominy pudding|white hominy; milk; coconut milk; cloves; peanuts
+pacoca|peanuts|pacoca; peanut candy|cassava flour; sugar; salt
+beijinho|condensed_milk coconut|beijinho; coconut truffle|butter; sugar; cloves
+cocada_brazilian|coconut condensed_milk|cocada brazil|sugar; milk
+bolinho_de_chuva|cinnamon|bolinho de chuva; rain fritters|flour; egg; milk; sugar; baking powder
+curau|cinnamon|curau; corn pudding|fresh corn; milk; sugar
+risole||risole; rissoles|milk dough; ham and cheese or shrimp; breadcrumbs; egg
+torresmo||torresmo; pork crackling brazil|pork belly with skin; salt; garlic
+bauru||bauru; bauru sandwich|roast beef; French roll; mozzarella; tomato; pickles
+queijo_coalho_grelhado|queijo_coalho|queijo coalho; grilled cheese skewer|oregano; molasses
+mandioca_frita||mandioca frita; cassava fries|cassava; oil; salt
+pirao_de_peixe||pirao; fish gravy cassava|fish head broth; cassava flour; tomato; onion; cilantro
+pudim_de_leite|condensed_milk|pudim; brazilian flan|eggs; milk; caramel
+quindim|coconut|quindim; coconut custard|egg yolks; sugar; butter

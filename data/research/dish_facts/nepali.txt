@@ -1,19 +1,19 @@
-dal_bhat|jimbu turmeric ghee achaar|dal bhat; daal bhaat; dal bhat tarkari; nepali rice and lentils
-momo_nepali|timur ginger cilantro achaar|nepali momo; momo; momos; jhol momo; buff momo
-sel_roti|ghee cardamom|sel roti; nepali rice doughnut; selroti
-gundruk_ko_jhol|gundruk timur|gundruk soup; gundruk ko jhol; fermented greens soup
-dhido|ghee|dhindo; dhido; millet porridge; buckwheat dhido
-chatamari|cumin|chatamari; newari pizza; rice crepe newari
-yomari|sesame_seeds|yomari; yamari; newari sweet dumpling
-bara|ginger cumin|bara; woh; newari lentil patty; wo
-sekuwa|timur cumin garam_masala|sekuwa; nepali grilled meat; sekuwa skewers
-choila|mustard_oil timur fenugreek|choila; chhoila; newari grilled meat salad
-sukuti|timur|sukuti; nepali jerky; dried meat nepal
-aloo_tama|bamboo_shoot turmeric|aloo tama; potato bamboo shoot curry
-samay_baji|mustard_oil timur|samay baji; newari platter; samaya baji
-juju_dhau|yogurt|juju dhau; king of curd; bhaktapur yogurt
-thakali_set|jimbu ghee achaar|thakali khana; thakali set; thakali thali
-gorkhali_lamb|garam_masala timur|gorkhali lamb; nepali lamb curry; khasi ko masu
-ema_datshi|datshi fresh_chili|ema datshi; bhutanese chili cheese; ema datse
-phaksha_paa|dried_chili ginger|phaksha paa; pork with radish; bhutanese pork
-jasha_maru|ginger fresh_chili|jasha maru; bhutanese chicken stew; maru
+dal_bhat|jimbu turmeric ghee achaar|dal bhat; daal bhaat; dal bhat tarkari; nepali rice and lentils|rice; lentils; vegetable curry; leafy greens; garlic; ginger
+momo_nepali|timur ginger cilantro achaar|nepali momo; momo; momos; jhol momo; buff momo|ground buffalo or chicken or pork; onion; cabbage; garlic; wheat wrappers; tomato
+sel_roti|ghee cardamom|sel roti; nepali rice doughnut; selroti|rice flour; sugar; banana; milk; oil
+gundruk_ko_jhol|gundruk timur|gundruk soup; gundruk ko jhol; fermented greens soup|potato; tomato; onion; soybeans; garlic; chili
+dhido|ghee|dhindo; dhido; millet porridge; buckwheat dhido|millet or buckwheat flour; water; gundruk soup; vegetable curry
+chatamari|cumin|chatamari; newari pizza; rice crepe newari|rice flour; ground meat; egg; onion; tomato; green chili
+yomari|sesame_seeds|yomari; yamari; newari sweet dumpling|rice flour; molasses; khuwa; coconut
+bara|ginger cumin|bara; woh; newari lentil patty; wo|black lentils; garlic; egg; minced meat; oil
+sekuwa|timur cumin garam_masala|sekuwa; nepali grilled meat; sekuwa skewers|goat or chicken or buffalo; ginger; garlic; yogurt; mustard oil; beaten rice
+choila|mustard_oil timur fenugreek|choila; chhoila; newari grilled meat salad|grilled buffalo; garlic; ginger; scallion; chili; beaten rice
+sukuti|timur|sukuti; nepali jerky; dried meat nepal|dried buffalo; onion; tomato; garlic; ginger; chili
+aloo_tama|bamboo_shoot turmeric|aloo tama; potato bamboo shoot curry|potato; black-eyed peas; tomato; mustard oil; chili; onion
+samay_baji|mustard_oil timur|samay baji; newari platter; samaya baji|beaten rice; grilled buffalo; boiled egg; black soybeans; ginger; potato
+juju_dhau|yogurt|juju dhau; king of curd; bhaktapur yogurt|buffalo milk; sugar; cardamom
+thakali_set|jimbu ghee achaar|thakali khana; thakali set; thakali thali|rice or dhido; black lentils; mutton curry; gundruk; spinach; potato
+gorkhali_lamb|garam_masala timur|gorkhali lamb; nepali lamb curry; khasi ko masu|lamb or goat; onion; tomato; ginger; garlic; yogurt
+ema_datshi|datshi fresh_chili|ema datshi; bhutanese chili cheese; ema datse|onion; tomato; garlic; butter; red rice
+phaksha_paa|dried_chili ginger|phaksha paa; pork with radish; bhutanese pork|pork belly; radish; bok choy; garlic; red rice
+jasha_maru|ginger fresh_chili|jasha maru; bhutanese chicken stew; maru|chicken; tomato; onion; garlic; cilantro

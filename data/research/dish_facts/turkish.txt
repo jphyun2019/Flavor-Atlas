@@ -1,59 +1,59 @@
-adana_kebab|pul_biber sumac lamb_tail_fat|adana kebap; adana kebabi; spicy minced lamb kebab
-sis_kebab|olive_oil black_pepper|shish kebab; sis kebap; lamb shish; kebab skewers
-tavuk_sis|yogurt red_pepper_paste|tavuk sis; chicken shish kebab; chicken skewers turkish
-urfa_kebab|urfa_biber|urfa kebap; mild minced kebab
-kofte|cumin pul_biber|kofte; kofta turkish; izgara kofte; turkish meatballs
-kokorec|oregano pul_biber|kokorec; kokoretsi turkish; lamb intestine sandwich
-tantuni|sumac pul_biber|tantuni; mersin tantuni; beef wrap
-midye_dolma|allspice cinnamon lemon|midye dolma; stuffed mussels; mussels with rice
-balik_ekmek|lemon|balik ekmek; fish sandwich istanbul; mackerel sandwich
-kumpir|butter|kumpir; stuffed baked potato
-gozleme|white_cheese butter|gozleme; turkish flatbread stuffed; gozleme spinach cheese
-mercimek_corbasi|cumin pul_biber butter lemon|mercimek corbasi; red lentil soup; turkish lentil soup
-ezogelin_corbasi|mint red_pepper_paste pul_biber|ezogelin; ezogelin soup; bride soup
-tarhana_corbasi|red_pepper_paste mint|tarhana soup; tarhana
-yayla_corbasi|yogurt mint butter|yayla soup; yogurt soup; yayla corbasi
-iskembe_corbasi|lemon|iskembe; tripe soup turkish
-dugun_corbasi|lemon pul_biber butter|dugun corbasi; wedding soup turkish
-manti|yogurt butter pul_biber mint|manti; turkish dumplings; kayseri manti
-icli_kofte|allspice walnut pul_biber|icli kofte; kibbeh turkish; stuffed bulgur balls
-cig_kofte|red_pepper_paste pomegranate_molasses|cig kofte; raw kofte; vegan cig kofte
-mercimek_koftesi|red_pepper_paste cumin|mercimek koftesi; lentil balls; lentil kofte
-mucver|dill white_cheese|mucver; zucchini fritters turkish; kabak mucveri
-hamsi_tava||hamsi tava; fried anchovies; black sea anchovies
-dolma|allspice cinnamon mint|dolma; biber dolmasi; stuffed peppers turkish
-yaprak_sarma|olive_oil allspice lemon mint|yaprak sarma; stuffed vine leaves; sarma; dolmades turkish
-kuru_fasulye|tomato_paste red_pepper_paste|kuru fasulye; turkish white bean stew; fasulye
-taze_fasulye|olive_oil tomato_paste|taze fasulye; green beans olive oil
-imam_bayildi|olive_oil allspice|imam bayildi; stuffed eggplant olive oil; the imam fainted
-karniyarik|tomato_paste red_pepper_paste|karniyarik; stuffed eggplant minced meat
-hunkar_begendi|butter|hunkar begendi; sultan's delight; lamb on eggplant puree
-testi_kebabi|tomato_paste black_pepper|testi kebab; pottery kebab; clay pot kebab
-pilav|butter|pilav; turkish rice; sehriyeli pilav
-bulgur_pilavi|red_pepper_paste tomato_paste|bulgur pilavi; bulgur pilaf
-menemen|pul_biber olive_oil|menemen; turkish scrambled eggs; tomato eggs
-cilbir|yogurt butter pul_biber|cilbir; turkish eggs; poached eggs yogurt
-saksuka|olive_oil tomato_paste|saksuka; turkish ratatouille; fried eggplant meze
-kisir|pomegranate_molasses red_pepper_paste mint|kisir; bulgur salad; turkish tabbouleh
-cacik|yogurt mint dill|cacik; tzatziki turkish; cucumber yogurt
-haydari|yogurt dill mint|haydari; strained yogurt dip
-ezme|pomegranate_molasses pul_biber sumac|ezme; acili ezme; spicy tomato dip
-coban_salatasi|sumac lemon olive_oil|coban salatasi; shepherd salad
-patlican_salatasi|olive_oil lemon|patlican salatasi; smoked eggplant salad
-fava_meze|olive_oil dill|fava; broad bean puree; fava meze
-sutlac|cinnamon|sutlac; turkish rice pudding; firin sutlac
-kazandibi|mastic|kazandibi; burnt milk pudding
-tavuk_gogsu|cinnamon|tavuk gogsu; chicken breast pudding
-muhallebi|rosewater|muhallebi; milk pudding
-asure|pistachio walnut cinnamon|asure; noahs pudding; ashure
-kunefe|pistachio white_cheese|kunefe; kanafeh turkish; kunafa
-lokum|pistachio|lokum; turkish delight; rahat lokum
-helva|butter pistachio|helva; irmik helvasi; semolina halva
-lokma||lokma; fried dough balls syrup
-tulumba||tulumba; fried dough fingers
-kabak_tatlisi|walnut|kabak tatlisi; candied pumpkin
-ayva_tatlisi|kaymak|ayva tatlisi; candied quince
-gullac|rosewater walnut|gullac; ramadan dessert
-pismaniye|walnut|pismaniye; turkish floss halva
-dondurma|mastic|dondurma; maras ice cream; turkish ice cream
-salep|cinnamon|salep; sahlep; orchid milk
+adana_kebab|pul_biber sumac lamb_tail_fat|adana kebap; adana kebabi; spicy minced lamb kebab|minced lamb; red pepper; lavash; onion; grilled tomato
+sis_kebab|olive_oil black_pepper|shish kebab; sis kebap; lamb shish; kebab skewers|lamb cubes; onion; tomato; green pepper; bulgur or rice
+tavuk_sis|yogurt red_pepper_paste|tavuk sis; chicken shish kebab; chicken skewers turkish|chicken; garlic; olive oil; lemon; green pepper; rice
+urfa_kebab|urfa_biber|urfa kebap; mild minced kebab|minced lamb; lamb tail fat; onion; lavash; grilled eggplant
+kofte|cumin pul_biber|kofte; kofta turkish; izgara kofte; turkish meatballs|ground beef and lamb; onion; breadcrumbs; garlic; parsley
+kokorec|oregano pul_biber|kokorec; kokoretsi turkish; lamb intestine sandwich|lamb intestines; sweetbreads; bread; tomato; green pepper; cumin
+tantuni|sumac pul_biber|tantuni; mersin tantuni; beef wrap|chopped beef; lavash; tomato; onion; parsley; cottonseed oil
+midye_dolma|allspice cinnamon lemon|midye dolma; stuffed mussels; mussels with rice|mussels; rice; onion; currants; pine nuts; olive oil
+balik_ekmek|lemon|balik ekmek; fish sandwich istanbul; mackerel sandwich|grilled mackerel; bread; onion; lettuce; tomato
+kumpir|butter|kumpir; stuffed baked potato|baked potato; kaşar cheese; sweet corn; sausage; olives; Russian salad
+gozleme|white_cheese butter|gozleme; turkish flatbread stuffed; gozleme spinach cheese|flour dough; spinach or potato or ground meat; onion
+mercimek_corbasi|cumin pul_biber butter lemon|mercimek corbasi; red lentil soup; turkish lentil soup|red lentils; onion; carrot; potato; dried mint
+ezogelin_corbasi|mint red_pepper_paste pul_biber|ezogelin; ezogelin soup; bride soup|red lentils; bulgur; rice; onion; tomato paste; butter
+tarhana_corbasi|red_pepper_paste mint|tarhana soup; tarhana|dried fermented wheat and yogurt; tomato; butter; garlic; bread
+yayla_corbasi|yogurt mint butter|yayla soup; yogurt soup; yayla corbasi|rice; egg yolk; flour; beef or chicken stock
+iskembe_corbasi|lemon|iskembe; tripe soup turkish|beef tripe; garlic; vinegar; flour; egg yolk; butter
+dugun_corbasi|lemon pul_biber butter|dugun corbasi; wedding soup turkish|lamb or beef on the bone; flour; egg yolk; carrot; onion
+manti|yogurt butter pul_biber mint|manti; turkish dumplings; kayseri manti|flour dough; ground lamb or beef; onion; garlic; tomato paste
+icli_kofte|allspice walnut pul_biber|icli kofte; kibbeh turkish; stuffed bulgur balls|fine bulgur; ground beef or lamb; onion; parsley; egg; oil
+cig_kofte|red_pepper_paste pomegranate_molasses|cig kofte; raw kofte; vegan cig kofte|fine bulgur; onion; garlic; isot pepper; lettuce; parsley
+mercimek_koftesi|red_pepper_paste cumin|mercimek koftesi; lentil balls; lentil kofte|red lentils; fine bulgur; onion; scallion; parsley; lemon
+mucver|dill white_cheese|mucver; zucchini fritters turkish; kabak mucveri|zucchini; egg; flour; scallion; oil; yogurt
+hamsi_tava||hamsi tava; fried anchovies; black sea anchovies|fresh anchovies; cornmeal; oil; lemon; salt
+dolma|allspice cinnamon mint|dolma; biber dolmasi; stuffed peppers turkish|bell peppers or eggplant or zucchini; rice; ground beef; onion; tomato; currants
+yaprak_sarma|olive_oil allspice lemon mint|yaprak sarma; stuffed vine leaves; sarma; dolmades turkish|grape leaves; rice; onion; currants; pine nuts; dill
+kuru_fasulye|tomato_paste red_pepper_paste|kuru fasulye; turkish white bean stew; fasulye|dried white beans; onion; beef or pastırma; butter; rice
+taze_fasulye|olive_oil tomato_paste|taze fasulye; green beans olive oil|green beans; tomato; onion; garlic; sugar
+imam_bayildi|olive_oil allspice|imam bayildi; stuffed eggplant olive oil; the imam fainted|eggplant; onion; tomato; garlic; green pepper; parsley
+karniyarik|tomato_paste red_pepper_paste|karniyarik; stuffed eggplant minced meat|eggplant; ground beef; onion; tomato; green pepper; garlic
+hunkar_begendi|butter|hunkar begendi; sultan's delight; lamb on eggplant puree|lamb; roasted eggplant; milk; flour; kaşar cheese; tomato
+testi_kebabi|tomato_paste black_pepper|testi kebab; pottery kebab; clay pot kebab|lamb or beef; tomato; onion; green pepper; garlic; butter
+pilav|butter|pilav; turkish rice; sehriyeli pilav|rice; orzo; chicken stock; salt
+bulgur_pilavi|red_pepper_paste tomato_paste|bulgur pilavi; bulgur pilaf|coarse bulgur; onion; tomato; green pepper; butter
+menemen|pul_biber olive_oil|menemen; turkish scrambled eggs; tomato eggs|eggs; tomato; green pepper; onion
+cilbir|yogurt butter pul_biber|cilbir; turkish eggs; poached eggs yogurt|poached eggs; garlic; vinegar; dill; bread
+saksuka|olive_oil tomato_paste|saksuka; turkish ratatouille; fried eggplant meze|fried eggplant; zucchini; potato; tomato; green pepper; garlic
+kisir|pomegranate_molasses red_pepper_paste mint|kisir; bulgur salad; turkish tabbouleh|fine bulgur; tomato paste; scallion; parsley; lemon; olive oil
+cacik|yogurt mint dill|cacik; tzatziki turkish; cucumber yogurt|cucumber; garlic; olive oil; water
+haydari|yogurt dill mint|haydari; strained yogurt dip|garlic; olive oil; white cheese; walnuts
+ezme|pomegranate_molasses pul_biber sumac|ezme; acili ezme; spicy tomato dip|tomato; red and green peppers; onion; garlic; parsley; olive oil
+coban_salatasi|sumac lemon olive_oil|coban salatasi; shepherd salad|tomato; cucumber; green pepper; onion; parsley
+patlican_salatasi|olive_oil lemon|patlican salatasi; smoked eggplant salad|smoked eggplant; garlic; roasted red pepper; yogurt; parsley
+fava_meze|olive_oil dill|fava; broad bean puree; fava meze|dried fava beans; onion; lemon; sugar
+sutlac|cinnamon|sutlac; turkish rice pudding; firin sutlac|rice; milk; sugar; starch; egg yolk
+kazandibi|mastic|kazandibi; burnt milk pudding|milk; sugar; rice flour; starch; butter
+tavuk_gogsu|cinnamon|tavuk gogsu; chicken breast pudding|chicken breast; milk; rice flour; sugar; butter
+muhallebi|rosewater|muhallebi; milk pudding|milk; rice flour or starch; sugar; pistachios
+asure|pistachio walnut cinnamon|asure; noahs pudding; ashure|wheat berries; chickpeas; white beans; dried apricots and figs; sugar; pomegranate seeds
+kunefe|pistachio white_cheese|kunefe; kanafeh turkish; kunafa|kadayıf shreds; butter; sugar syrup; kaymak
+lokum|pistachio|lokum; turkish delight; rahat lokum|sugar; cornstarch; rosewater; lemon
+helva|butter pistachio|helva; irmik helvasi; semolina halva|semolina or flour; sugar; milk; pine nuts
+lokma||lokma; fried dough balls syrup|flour; yeast; sugar syrup; cinnamon; oil
+tulumba||tulumba; fried dough fingers|flour; eggs; butter; semolina; sugar syrup; oil
+kabak_tatlisi|walnut|kabak tatlisi; candied pumpkin|pumpkin; sugar; tahini
+ayva_tatlisi|kaymak|ayva tatlisi; candied quince|quince; sugar; cloves; walnuts
+gullac|rosewater walnut|gullac; ramadan dessert|starch wafers; milk; sugar; pomegranate seeds
+pismaniye|walnut|pismaniye; turkish floss halva|sugar; flour; butter; pistachios
+dondurma|mastic|dondurma; maras ice cream; turkish ice cream|goat's milk; sugar; salep; pistachios
+salep|cinnamon|salep; sahlep; orchid milk|salep orchid flour; milk; sugar

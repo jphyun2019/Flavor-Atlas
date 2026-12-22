@@ -1,31 +1,31 @@
-goulash|paprika caraway|goulash; gulyas; gulyasleves; hungarian goulash; goulash soup
-chicken_paprikash|paprika sour_cream|chicken paprikash; paprikas csirke; paprika chicken
-langos|sour_cream|langos; hungarian fried bread
-halaszle|paprika eros_pista|halaszle; fishermans soup; hungarian fish soup
-toltott_kaposzta|paprika sour_cream|toltott kaposzta; hungarian stuffed cabbage
-lecso|paprika|lecso; hungarian pepper stew
-porkolt|paprika|porkolt; hungarian stew; paprika stew
-fozelek||fozelek; hungarian vegetable stew
-turos_csusza|bacon sour_cream quark|turos csusza; curd pasta bacon
-hortobagyi_palacsinta|paprika sour_cream|hortobagyi palacsinta; meat filled pancakes
-nokedli||nokedli; galuska; hungarian dumplings
-meggyleves|sour_cream|meggyleves; sour cherry soup
-jokai_bableves|paprika|jokai bean soup; jokai bableves
-orjaleves||orjaleves; pork bone soup
-korhelyleves|paprika sour_cream|korhelyleves; hangover soup
-husleves||husleves; hungarian meat soup
-pacal_porkolt|paprika|pacal porkolt; tripe stew hungarian
-szekelykaposzta|paprika sour_cream|szekelykaposzta; szekely goulash
-paprikas_krumpli|paprika|paprikas krumpli; potato paprikash
-rakott_krumpli|sour_cream|rakott krumpli; layered potatoes
-kaposztas_teszta||kaposztas teszta; cabbage noodles
-rantott_sajt||rantott sajt; fried cheese hungarian
-korozott|paprika caraway quark|korozott; liptauer; paprika cheese spread
-libamaj||libamaj; goose liver hungarian
-kolbasz|paprika|kolbasz; hungarian sausage
-hurka|marjoram|hurka; liver sausage hungarian
-turogomboc|sour_cream quark|turogomboc; cottage cheese dumplings
-szilvas_gomboc||szilvas gomboc; plum dumplings
-madartej|vanilla|madartej; floating island
-makos_guba|poppy_seed|makos guba; poppy seed bread pudding
-palacsinta||palacsinta; hungarian crepes
+goulash|paprika caraway|goulash; gulyas; gulyasleves; hungarian goulash; goulash soup|beef; potato; onion; carrot; bell pepper; csipetke
+chicken_paprikash|paprika sour_cream|chicken paprikash; paprikas csirke; paprika chicken|chicken; onion; bell pepper; tomato; flour; nokedli
+langos|sour_cream|langos; hungarian fried bread|flour; yeast; potato; garlic; grated cheese; oil
+halaszle|paprika eros_pista|halaszle; fishermans soup; hungarian fish soup|carp; catfish; onion; tomato; green pepper
+toltott_kaposzta|paprika sour_cream|toltott kaposzta; hungarian stuffed cabbage|sauerkraut leaves; ground pork; rice; smoked meat; onion
+lecso|paprika|lecso; hungarian pepper stew|yellow peppers; tomato; onion; bacon or lard; sausage; egg
+porkolt|paprika|porkolt; hungarian stew; paprika stew|beef or pork; onion; lard; tomato; bell pepper
+fozelek||fozelek; hungarian vegetable stew|peas or squash or lentils or spinach; flour; sour cream; milk; fried egg
+turos_csusza|bacon sour_cream quark|turos csusza; curd pasta bacon|torn egg noodles; salt
+hortobagyi_palacsinta|paprika sour_cream|hortobagyi palacsinta; meat filled pancakes|crepes; veal or chicken; onion; tomato; flour
+nokedli||nokedli; galuska; hungarian dumplings|flour; eggs; water; butter
+meggyleves|sour_cream|meggyleves; sour cherry soup|sour cherries; sugar; cinnamon; cloves; flour
+jokai_bableves|paprika|jokai bean soup; jokai bableves|pinto beans; smoked pork hock; sausage; carrot; csipetke; sour cream
+orjaleves||orjaleves; pork bone soup|pork neck bones; carrot; parsley root; celery root; garlic; noodles
+korhelyleves|paprika sour_cream|korhelyleves; hangover soup|sauerkraut; smoked sausage; smoked pork; onion; garlic; flour
+husleves||husleves; hungarian meat soup|beef or hen; carrot; parsley root; celery root; fine egg noodles; black pepper
+pacal_porkolt|paprika|pacal porkolt; tripe stew hungarian|beef tripe; onion; lard; garlic; tomato; bell pepper
+szekelykaposzta|paprika sour_cream|szekelykaposzta; szekely goulash|pork; sauerkraut; onion; garlic; caraway
+paprikas_krumpli|paprika|paprikas krumpli; potato paprikash|potato; sausage; onion; bell pepper; tomato; garlic
+rakott_krumpli|sour_cream|rakott krumpli; layered potatoes|potato; hard-boiled egg; smoked sausage; butter; breadcrumbs
+kaposztas_teszta||kaposztas teszta; cabbage noodles|square egg noodles; cabbage; onion; sugar; black pepper
+rantott_sajt||rantott sajt; fried cheese hungarian|Trappista cheese; breadcrumbs; egg; flour; tartar sauce
+korozott|paprika caraway quark|korozott; liptauer; paprika cheese spread|onion; butter; sour cream; mustard; chives
+libamaj||libamaj; goose liver hungarian|goose liver; goose fat; garlic; milk; onion
+kolbasz|paprika|kolbasz; hungarian sausage|pork; pork fat; garlic; caraway; casing
+hurka|marjoram|hurka; liver sausage hungarian|pork offal; rice; onion; pig's blood; casing
+turogomboc|sour_cream quark|turogomboc; cottage cheese dumplings|semolina; egg; breadcrumbs; butter; sugar
+szilvas_gomboc||szilvas gomboc; plum dumplings|potato dough; plums; cinnamon sugar; breadcrumbs; butter
+madartej|vanilla|madartej; floating island|milk; eggs; sugar
+makos_guba|poppy_seed|makos guba; poppy seed bread pudding|stale kifli; milk; sugar; vanilla; egg; honey
+palacsinta||palacsinta; hungarian crepes|flour; eggs; milk; soda water; apricot jam or sweet curd

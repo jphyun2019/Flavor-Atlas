@@ -1,40 +1,40 @@
-moussaka|cinnamon kefalotyri|moussaka; mousaka; greek moussaka
-souvlaki|oregano lemon olive_oil|souvlaki; souvlakia; gyro souvlaki
-horiatiki|feta olive oregano olive_oil|greek salad; horiatiki; village salad
-tzatziki|yogurt dill olive_oil|tzatziki; tsatsiki; cucumber yogurt dip
-dolmades_greek|dill mint lemon olive_oil|dolmades; dolmathes; stuffed vine leaves greek
-pastitsio|cinnamon kefalotyri|pastitsio; greek lasagna; pastichio
-gemista|olive_oil mint|gemista; yemista; stuffed tomatoes peppers
-stifado|cinnamon bay_leaf|stifado; beef stifado; rabbit stifado
-fasolada|olive_oil|fasolada; bean soup greek
-avgolemono|lemon|avgolemono; egg lemon soup
-keftedes|mint oregano|keftedes; greek meatballs
-gigantes_plaki|olive_oil dill|gigantes; giant beans baked
-saganaki|kefalotyri lemon|saganaki; fried cheese greek; flaming cheese
-loukoumades|honey cinnamon|loukoumades; greek doughnuts
-melitzanosalata|olive_oil lemon|melitzanosalata; eggplant dip greek
-taramasalata|lemon olive_oil|taramasalata; taramosalata; fish roe dip
-giouvetsi|cinnamon kefalotyri|giouvetsi; yiouvetsi; orzo beef bake
-kleftiko|oregano lemon|kleftiko; slow roasted lamb
-dakos|feta oregano olive_oil|dakos; cretan rusk salad
-briam|olive_oil|briam; greek roasted vegetables
-soutzoukakia|cumin cinnamon|soutzoukakia; smyrna meatballs
-kokkinisto|cinnamon bay_leaf|kokkinisto; beef tomato braise
-papoutsakia|kefalotyri|papoutsakia; stuffed eggplant boats
-skordalia|olive_oil|skordalia; garlic potato dip
-fava|olive_oil|fava santorini; yellow split pea puree
-revithada|olive_oil lemon|revithada; chickpea stew sifnos
-grilled_octopus|olive_oil oregano|grilled octopus; chtapodi
-fried_calamari|lemon|kalamarakia; greek fried calamari
-gavros|lemon|gavros; fried anchovies greek
-horta|olive_oil lemon|horta; wild greens
-kolokithokeftedes|feta mint dill|kolokithokeftedes; zucchini fritters greek
-lahanodolmades|lemon|lahanodolmades; greek cabbage rolls
-spoon_sweets||spoon sweets; glyko koutaliou
-pasteli|honey|pasteli; sesame honey bar
-fasolakia|olive_oil|fasolakia; green beans tomato greek
-trahanas|feta|trahanas; trahana soup
-spetzofai|oregano|spetzofai; sausage peppers pelion
-sheftalia||sheftalia; cypriot sausage
-afelia|coriander_seed red_wine|afelia; cypriot pork coriander
-kolokasi||kolokasi; cypriot taro stew
+moussaka|cinnamon kefalotyri|moussaka; mousaka; greek moussaka|eggplant; ground lamb or beef; béchamel; tomato; onion; potato
+souvlaki|oregano lemon olive_oil|souvlaki; souvlakia; gyro souvlaki|pork or chicken; pita; tomato; onion; tzatziki; fries
+horiatiki|feta olive oregano olive_oil|greek salad; horiatiki; village salad|tomato; cucumber; red onion; green pepper
+tzatziki|yogurt dill olive_oil|tzatziki; tsatsiki; cucumber yogurt dip|cucumber; garlic; vinegar
+dolmades_greek|dill mint lemon olive_oil|dolmades; dolmathes; stuffed vine leaves greek|grape leaves; rice; onion; scallion; pine nuts
+pastitsio|cinnamon kefalotyri|pastitsio; greek lasagna; pastichio|tubular pasta; ground beef; béchamel; tomato; onion
+gemista|olive_oil mint|gemista; yemista; stuffed tomatoes peppers|tomatoes; bell peppers; rice; onion; parsley; potato
+stifado|cinnamon bay_leaf|stifado; beef stifado; rabbit stifado|beef or rabbit; pearl onions; tomato; red wine; garlic; vinegar
+fasolada|olive_oil|fasolada; bean soup greek|white beans; tomato; carrot; celery; onion
+avgolemono|lemon|avgolemono; egg lemon soup|chicken broth; eggs; rice or orzo; chicken
+keftedes|mint oregano|keftedes; greek meatballs|ground beef and pork; bread; onion; egg; garlic; parsley
+gigantes_plaki|olive_oil dill|gigantes; giant beans baked|giant white beans; tomato; onion; garlic; parsley
+saganaki|kefalotyri lemon|saganaki; fried cheese greek; flaming cheese|flour; olive oil
+loukoumades|honey cinnamon|loukoumades; greek doughnuts|flour; yeast; walnuts; oil
+melitzanosalata|olive_oil lemon|melitzanosalata; eggplant dip greek|roasted eggplant; garlic; parsley; onion
+taramasalata|lemon olive_oil|taramasalata; taramosalata; fish roe dip|cod or carp roe; bread or potato; onion
+giouvetsi|cinnamon kefalotyri|giouvetsi; yiouvetsi; orzo beef bake|orzo; lamb or beef; tomato; onion; garlic
+kleftiko|oregano lemon|kleftiko; slow roasted lamb|lamb; potato; garlic; olive oil; onion
+dakos|feta oregano olive_oil|dakos; cretan rusk salad|barley rusk; tomato; capers
+briam|olive_oil|briam; greek roasted vegetables|potato; zucchini; eggplant; tomato; onion; garlic
+soutzoukakia|cumin cinnamon|soutzoukakia; smyrna meatballs|ground beef; tomato sauce; garlic; bread; red wine
+kokkinisto|cinnamon bay_leaf|kokkinisto; beef tomato braise|beef; tomato; onion; garlic; red wine; pasta or rice
+papoutsakia|kefalotyri|papoutsakia; stuffed eggplant boats|eggplant; ground beef; béchamel; tomato; onion
+skordalia|olive_oil|skordalia; garlic potato dip|garlic; potato or bread; vinegar; almonds
+fava|olive_oil|fava santorini; yellow split pea puree|yellow split peas; onion; lemon; capers
+revithada|olive_oil lemon|revithada; chickpea stew sifnos|chickpeas; onion; bay leaf
+grilled_octopus|olive_oil oregano|grilled octopus; chtapodi|octopus; vinegar; lemon
+fried_calamari|lemon|kalamarakia; greek fried calamari|squid; flour; oil
+gavros|lemon|gavros; fried anchovies greek|fresh anchovies; flour; oil
+horta|olive_oil lemon|horta; wild greens|dandelion or amaranth or chicory greens; salt
+kolokithokeftedes|feta mint dill|kolokithokeftedes; zucchini fritters greek|zucchini; egg; flour; scallion
+lahanodolmades|lemon|lahanodolmades; greek cabbage rolls|cabbage; ground beef or pork; rice; egg; dill; onion
+spoon_sweets||spoon sweets; glyko koutaliou|sour cherries or figs or citrus peel; sugar; lemon
+pasteli|honey|pasteli; sesame honey bar|sesame seeds; lemon zest
+fasolakia|olive_oil|fasolakia; green beans tomato greek|green beans; tomato; potato; onion; parsley
+trahanas|feta|trahanas; trahana soup|fermented cracked wheat and milk; tomato; butter; bread
+spetzofai|oregano|spetzofai; sausage peppers pelion|country sausage; bell peppers; tomato; onion; garlic
+sheftalia||sheftalia; cypriot sausage|ground pork; caul fat; onion; parsley; pita
+afelia|coriander_seed red_wine|afelia; cypriot pork coriander|pork; potato; bulgur; olive oil
+kolokasi||kolokasi; cypriot taro stew|taro; pork; celery; tomato; onion; lemon

@@ -1,64 +1,64 @@
-pizza_napoletana|canned_tomatoes basil mozzarella olive_oil|pizza; pizza margherita; neapolitan pizza; margherita
+pizza_napoletana|canned_tomatoes basil mozzarella olive_oil|pizza; pizza margherita; neapolitan pizza; margherita|pizza dough; salt; yeast
 carbonara|=|carbonara; spaghetti carbonara; pasta carbonara
-lasagne|parmigiano nutmeg|lasagna; lasagne; lasagna bolognese
-tagliatelle_al_ragu|parmigiano canned_tomatoes|bolognese; tagliatelle bolognese; ragu; spaghetti bolognese
+lasagne|parmigiano nutmeg|lasagna; lasagne; lasagna bolognese|egg pasta sheets; ground beef and pork; béchamel; tomato; onion; red wine
+tagliatelle_al_ragu|parmigiano canned_tomatoes|bolognese; tagliatelle bolognese; ragu; spaghetti bolognese|egg tagliatelle; ground beef; pancetta; onion; carrot; wine
 risotto|=|risotto; mushroom risotto; risotto ai funghi
-risotto_alla_milanese|saffron parmigiano butter|risotto milanese; saffron risotto
-tiramisu||tiramisu; tiramisu cake
-gelato||gelato; italian ice cream
-pesto_genovese|basil pine_nut parmigiano pecorino|pesto pasta; trofie al pesto; pesto genovese
-cacio_e_pepe|pecorino black_pepper|cacio e pepe; cheese and pepper pasta
-gnocchi|parmigiano|gnocchi; potato gnocchi
-parmigiana_di_melanzane|parmigiano basil mozzarella|eggplant parmesan; parmigiana; melanzane alla parmigiana
-amatriciana|guanciale pecorino canned_tomatoes|amatriciana; bucatini amatriciana
-arancini|saffron mozzarella|arancini; arancine; rice balls
-ossobuco|white_wine lemon parsley|osso buco; ossobuco; braised veal shanks
-bistecca_alla_fiorentina|olive_oil rosemary|bistecca fiorentina; florentine steak
-spaghetti_aglio_olio|olive_oil peperoncino|aglio e olio; spaghetti aglio olio
-tortellini|parmigiano prosciutto mortadella|tortellini in brodo; tortellini
-minestrone|parmigiano olive_oil|minestrone; italian vegetable soup
-pasta_alla_norma|basil|pasta alla norma; eggplant pasta
-orecchiette_cime_di_rapa|anchovy peperoncino|orecchiette broccoli rabe; orecchiette cime di rapa
-cotoletta_alla_milanese|butter lemon|cotoletta; milanese cutlet; veal milanese
-panna_cotta|vanilla|panna cotta; pannacotta
-saltimbocca|prosciutto sage white_wine|saltimbocca; veal saltimbocca
-ribollita|olive_oil|ribollita; tuscan bread soup
-polenta|butter parmigiano|polenta; cornmeal porridge italian
-vitello_tonnato|capers anchovy|vitello tonnato; veal tuna sauce
-cannoli||cannoli; cannoli siciliani
-caponata|capers olive wine_vinegar|caponata; sicilian eggplant relish
-ravioli|sage butter parmigiano|ravioli; ricotta ravioli
-pasta_e_fagioli|rosemary parmigiano|pasta e fagioli; pasta fazool; pasta and beans
-penne_arrabbiata|peperoncino canned_tomatoes|penne arrabbiata; arrabbiata
-spaghetti_puttanesca|anchovy capers olive peperoncino|puttanesca; spaghetti puttanesca
-fritto_misto|lemon|fritto misto; mixed fry
-supli|mozzarella|suppli; roman rice croquettes
-bruschetta|basil olive_oil|bruschetta; tomato bruschetta
-impepata_di_cozze|black_pepper|impepata di cozze; peppered mussels
-gnocchi_alla_sorrentina|mozzarella basil canned_tomatoes|gnocchi sorrentina; baked gnocchi tomato
-gnudi|sage butter parmigiano|gnudi; ricotta dumplings
-canederli|prosciutto parmigiano|canederli; knodel italian; bread dumplings
-risi_e_bisi|parmigiano|risi e bisi; rice and peas venetian
-fegato_alla_veneziana|white_wine|fegato alla veneziana; liver and onions venetian
-pasta_alla_norcina|truffle|pasta alla norcina; norcia sausage pasta
-cacciucco|peperoncino canned_tomatoes|cacciucco; livorno fish stew
-brodetto|wine_vinegar|brodetto; adriatic fish stew
-coniglio_alla_ligure|olive pine_nut rosemary|coniglio alla ligure; ligurian rabbit
-olive_ascolane|olive|olive ascolane; stuffed fried olives
-arrosticini||arrosticini; lamb skewers abruzzo
-frico||frico; cheese crisp friuli
-maccheroni_alla_chitarra|canned_tomatoes|spaghetti alla chitarra; maccheroni chitarra
-culurgiones|pecorino mint|culurgiones; sardinian ravioli
-vincisgrassi|parmigiano|vincisgrassi; marche lasagna
-fonduta_valdostana|truffle|fonduta; fontina fondue
-cotoletta_alla_valdostana|prosciutto|costoletta valdostana; stuffed veal cutlet
-gran_bollito_misto|horseradish|bollito misto; mixed boiled meats
-bagnetto_verde|anchovy capers parsley|bagnetto verde; salsa verde piemontese
-bagna_cauda|anchovy olive_oil|bagna cauda; hot anchovy dip
-agnolotti_del_plin|sage butter parmigiano|agnolotti del plin; agnolotti
-sarde_in_saor|wine_vinegar pine_nut|sarde in saor; sweet sour sardines
-baccala_alla_vicentina|anchovy parmigiano|baccala vicentina; stockfish vicenza
-strangolapreti|butter parmigiano|strangolapreti; spinach dumplings
-zeppole||zeppole; zeppole di san giuseppe
-panzerotti|mozzarella|panzerotti; fried calzone
-bombette_pugliesi|pecorino|bombette; puglia pork rolls
+risotto_alla_milanese|saffron parmigiano butter|risotto milanese; saffron risotto|carnaroli rice; bone marrow; onion; white wine; beef stock
+tiramisu||tiramisu; tiramisu cake|ladyfingers; mascarpone; eggs; espresso; sugar; cocoa powder
+gelato||gelato; italian ice cream|milk; cream; sugar; egg yolks; fruit or nuts
+pesto_genovese|basil pine_nut parmigiano pecorino|pesto pasta; trofie al pesto; pesto genovese|trofie; garlic; olive oil; potato; green beans
+cacio_e_pepe|pecorino black_pepper|cacio e pepe; cheese and pepper pasta|tonnarelli or spaghetti; pasta water
+gnocchi|parmigiano|gnocchi; potato gnocchi|potato; flour; egg; tomato sauce or butter
+parmigiana_di_melanzane|parmigiano basil mozzarella|eggplant parmesan; parmigiana; melanzane alla parmigiana|eggplant; tomato sauce; garlic; oil
+amatriciana|guanciale pecorino canned_tomatoes|amatriciana; bucatini amatriciana|bucatini; white wine; chili flakes
+arancini|saffron mozzarella|arancini; arancine; rice balls|risotto rice; ragù; peas; breadcrumbs; oil
+ossobuco|white_wine lemon parsley|osso buco; ossobuco; braised veal shanks|veal shank; onion; carrot; celery; garlic; butter
+bistecca_alla_fiorentina|olive_oil rosemary|bistecca fiorentina; florentine steak|T-bone steak; coarse salt; black pepper
+spaghetti_aglio_olio|olive_oil peperoncino|aglio e olio; spaghetti aglio olio|spaghetti; garlic; parsley
+tortellini|parmigiano prosciutto mortadella|tortellini in brodo; tortellini|egg pasta; pork loin; egg; nutmeg; capon broth
+minestrone|parmigiano olive_oil|minestrone; italian vegetable soup|beans; zucchini; carrot; celery; potato; small pasta
+pasta_alla_norma|basil|pasta alla norma; eggplant pasta|rigatoni; eggplant; tomato; ricotta salata; garlic
+orecchiette_cime_di_rapa|anchovy peperoncino|orecchiette broccoli rabe; orecchiette cime di rapa|orecchiette; broccoli rabe; garlic; olive oil
+cotoletta_alla_milanese|butter lemon|cotoletta; milanese cutlet; veal milanese|bone-in veal chop; breadcrumbs; egg
+panna_cotta|vanilla|panna cotta; pannacotta|cream; sugar; gelatin; berry sauce
+saltimbocca|prosciutto sage white_wine|saltimbocca; veal saltimbocca|veal cutlets; butter; flour
+ribollita|olive_oil|ribollita; tuscan bread soup|stale bread; cannellini beans; cavolo nero; savoy cabbage; carrot; onion
+polenta|butter parmigiano|polenta; cornmeal porridge italian|cornmeal; water; salt
+vitello_tonnato|capers anchovy|vitello tonnato; veal tuna sauce|veal; canned tuna; egg yolk; olive oil; lemon; white wine
+cannoli||cannoli; cannoli siciliani|fried pastry shells; ricotta; sugar; candied orange; pistachios; chocolate chips
+caponata|capers olive wine_vinegar|caponata; sicilian eggplant relish|eggplant; celery; tomato; onion; sugar; pine nuts
+ravioli|sage butter parmigiano|ravioli; ricotta ravioli|egg pasta; ricotta; spinach; egg; nutmeg
+pasta_e_fagioli|rosemary parmigiano|pasta e fagioli; pasta fazool; pasta and beans|borlotti beans; ditalini; onion; carrot; celery; pancetta
+penne_arrabbiata|peperoncino canned_tomatoes|penne arrabbiata; arrabbiata|penne; garlic; olive oil; parsley
+spaghetti_puttanesca|anchovy capers olive peperoncino|puttanesca; spaghetti puttanesca|spaghetti; tomatoes; garlic; olive oil; parsley
+fritto_misto|lemon|fritto misto; mixed fry|squid; shrimp; small fish; flour; zucchini; oil
+supli|mozzarella|suppli; roman rice croquettes|rice; tomato ragù; breadcrumbs; egg; pecorino
+bruschetta|basil olive_oil|bruschetta; tomato bruschetta|rustic bread; tomato; garlic
+impepata_di_cozze|black_pepper|impepata di cozze; peppered mussels|mussels; garlic; parsley; lemon; olive oil; bread
+gnocchi_alla_sorrentina|mozzarella basil canned_tomatoes|gnocchi sorrentina; baked gnocchi tomato|potato gnocchi; garlic; Parmesan; olive oil
+gnudi|sage butter parmigiano|gnudi; ricotta dumplings|ricotta; spinach; egg; semolina; nutmeg
+canederli|prosciutto parmigiano|canederli; knodel italian; bread dumplings|stale bread; milk; eggs; speck; chives; broth
+risi_e_bisi|parmigiano|risi e bisi; rice and peas venetian|vialone nano rice; fresh peas; pancetta; onion; butter; broth
+fegato_alla_veneziana|white_wine|fegato alla veneziana; liver and onions venetian|calf's liver; onion; butter; olive oil; parsley; polenta
+pasta_alla_norcina|truffle|pasta alla norcina; norcia sausage pasta|short pasta; pork sausage; cream; onion; pecorino; white wine
+cacciucco|peperoncino canned_tomatoes|cacciucco; livorno fish stew|mixed fish; octopus; shellfish; red wine; garlic; toasted bread
+brodetto|wine_vinegar|brodetto; adriatic fish stew|mixed fish; shellfish; tomato; onion; garlic; olive oil
+coniglio_alla_ligure|olive pine_nut rosemary|coniglio alla ligure; ligurian rabbit|rabbit; white wine; onion; garlic; olive oil; thyme
+olive_ascolane|olive|olive ascolane; stuffed fried olives|ground pork; ground beef; ground chicken; breadcrumbs; egg; Parmesan; nutmeg; oil
+arrosticini||arrosticini; lamb skewers abruzzo|mutton or lamb cubes; salt; bread; olive oil
+frico||frico; cheese crisp friuli|Montasio cheese; potato; onion
+maccheroni_alla_chitarra|canned_tomatoes|spaghetti alla chitarra; maccheroni chitarra|egg spaghetti; small beef and lamb meatballs; tomato sauce; pecorino
+culurgiones|pecorino mint|culurgiones; sardinian ravioli|semolina pasta; potato; garlic; tomato sauce; olive oil
+vincisgrassi|parmigiano|vincisgrassi; marche lasagna|egg pasta; ground pork and beef; chicken giblets; béchamel; tomato; onion; nutmeg
+fonduta_valdostana|truffle|fonduta; fontina fondue|fontina; milk; egg yolks; butter; toasted bread
+cotoletta_alla_valdostana|prosciutto|costoletta valdostana; stuffed veal cutlet|veal chop; fontina; breadcrumbs; egg; butter
+gran_bollito_misto|horseradish|bollito misto; mixed boiled meats|beef; veal tongue; hen; cotechino; carrot; onion; celery; salsa verde
+bagnetto_verde|anchovy capers parsley|bagnetto verde; salsa verde piemontese|garlic; bread soaked in vinegar; olive oil; egg yolk
+bagna_cauda|anchovy olive_oil|bagna cauda; hot anchovy dip|garlic; butter; cardoons; peppers; raw vegetables
+agnolotti_del_plin|sage butter parmigiano|agnolotti del plin; agnolotti|egg pasta; roast veal; pork; rabbit; spinach or cabbage; egg; roasting juices
+sarde_in_saor|wine_vinegar pine_nut|sarde in saor; sweet sour sardines|sardines; white onion; raisins; flour; oil
+baccala_alla_vicentina|anchovy parmigiano|baccala vicentina; stockfish vicenza|stockfish; onion; milk; olive oil; flour; polenta
+strangolapreti|butter parmigiano|strangolapreti; spinach dumplings|stale bread; spinach; egg; milk; sage
+zeppole||zeppole; zeppole di san giuseppe|choux dough; pastry cream; amarena cherries; powdered sugar; oil
+panzerotti|mozzarella|panzerotti; fried calzone|pizza dough; tomato; oregano; oil
+bombette_pugliesi|pecorino|bombette; puglia pork rolls|pork neck slices; caciocavallo; pancetta; parsley; garlic
