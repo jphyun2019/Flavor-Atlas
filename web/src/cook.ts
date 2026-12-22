@@ -20,7 +20,7 @@ import { plateCanvas, spriteCanvas, stepsCanvas } from './spriteCanvas';
 import { flagIcon, fillFlags } from './menu';
 import { onFlagLoad } from './flags';
 import type { SpriteData } from './sprite/types';
-import { sendArrival } from './arrive';
+import { arrivalOf, sendArrival } from './arrive';
 import { SIZES, celebrate, type Reward } from './celebrate';
 import { closeCover } from './cover';
 import { burst, dust, mid } from './fx';
@@ -392,7 +392,7 @@ async function done(t: Target, id: string, name: string, pending: boolean, befor
   $('#cook').hidden = true;
   await celebrate(r, p, spriteFor(t)).catch(e => console.error(e));
   sessionStorage.removeItem('fa.reward');
-  sendArrival({ dish: id, fresh: p.firstCook, newCuisine: pending ? null : p.newCuisine, stars: p.gains.flatMap(g => g.kind === 'cuisine' && g.stars > g.was ? [g.id] : []) });
+  sendArrival({ ...arrivalOf(id, p), ...(pending ? { newCuisine: null } : {}) });
   const { V } = (await import('./view')) as unknown as { V: { cx: number; cy: number; S: number } };
   sessionStorage.setItem('fa.view', JSON.stringify({ cx: V.cx, cy: V.cy, S: V.S }));
   await closeCover();

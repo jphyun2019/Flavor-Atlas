@@ -32,7 +32,7 @@ export interface ProfilePatch {
 }
 export interface SavedProgress { xp: number; cuisines: GameState['cuisines']; ingredients: GameState['ingredients']; dishes: GameState['dishes']; awards?: string[] }
 /** Word from Jonny's queue about a dish this player proposed or cooked. */
-export interface Notice { id: string; kind: 'approved' | 'merged' | 'rejected'; dish: string; into: string | null; createdAt: string }
+export interface Notice { id: string; kind: 'approved' | 'merged' | 'rejected'; dish: string; into: string | null; createdAt: string; /** The save before and after an approval that paid. */ reward?: { before: SavedProgress; after: SavedProgress } }
 
 interface Player {
   signedIn: boolean; profile: PlayerProfile | null; dishes: MapDish[]; state: GameState; loadFailed: boolean;

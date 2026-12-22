@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import type { AiRequest, Model } from './ai.js';
 import { getMe } from './handlers.js';
 import { memStore } from './memStore.js';
+import { partyOf, type Snapshot } from '../../src/game/party.js';
+import { recompute } from './progress.js';
 import { adminDish, adminSprite, getPending } from './queue.js';
 import type { Store } from './store.js';
 
@@ -125,6 +127,52 @@ describe('admin queue', () => {
     const s = await store();
     expect(body(await getMe(s, ADMIN, NOW, undefined, true)).pendingCount).toBe(2);
     expect(body(await getMe(s, P, NOW)).pendingCount).toBeUndefined();
+  });
+});
+
+describe('what an approval paid', () => {
+  const add = (s: Store, player: string, dish: string, at: string) => s.insertCook({ player, dish, cookedAt: at, utcOffset: 0, loggedAt: at, imported: false, note: null, clientId: crypto.randomUUID() });
+  const approve = (s: Store, id: string) => adminDish(s, () => fake({ aliases: [] }), ADMIN, id, { action: 'approve' }, NOW, true);
+  type Told = { dish: string; reward?: { before: Snapshot; after: Snapshot } };
+  const told = async (s: Store) => { const b = body(await getMe(s, P, NOW)); return { notices: b.notices as Told[], progress: b.progress as Snapshot }; };
+  const core = (p: Snapshot) => ({ xp: p.xp, cuisines: p.cuisines, ingredients: p.ingredients, awards: p.awards });
+
+  it('comes with the approved notice: the save as it was, and as it is now', async () => {
+    const s = await store();
+    await add(s, P, 'japchae', '2026-12-17T09:00:00.000Z');
+    await add(s, P, 'kimchi_pancake', '2026-12-17T11:00:00.000Z');
+    const was = await recompute(s, P, NOW);
+    await approve(s, 'kimchi_pancake');
+    const { notices: [n], progress } = await told(s);
+    expect(core(n.reward!.before)).toEqual(core(was));
+    expect(core(n.reward!.after)).toEqual(core(progress));
+    const party = partyOf('kimchi_pancake', n.reward!.before, n.reward!.after, { korean: 3 }, 'korean');
+    expect(party).toMatchObject({ paid: true, cooks: 2, xp: progress.xp - was.xp });
+    expect(party.awards.slice(0, 2).map(a => a.key)).toEqual(['cook:kimchi_pancake:1', 'cook:kimchi_pancake:2']);
+  });
+  it('gives two approvals their own share, one after the other', async () => {
+    const s = await store();
+    await add(s, P, 'kimchi_pancake_2', '2026-12-17T11:00:00.000Z');
+    const was = await recompute(s, P, NOW);
+    await approve(s, 'kimchi_pancake');
+    s.catalog.find(d => d.id === 'kimchi_pancake_2')!.name = 'Another pancake';
+    await approve(s, 'kimchi_pancake_2');
+    const { notices: [a, b], progress } = await told(s);
+    expect(a.reward!.before.xp).toBe(was.xp);
+    expect(a.reward!.after).toEqual(b.reward!.before);
+    expect(b.reward!.after.xp).toBe(progress.xp);
+    expect(a.reward!.after.xp).toBeGreaterThan(a.reward!.before.xp);
+    expect(b.reward!.after.xp).toBeGreaterThan(b.reward!.before.xp);
+  });
+  it('is left out when nothing was paid: a rejected dish, or cooks deleted since', async () => {
+    const s = await store();
+    await adminDish(s, () => fake({}), ADMIN, 'kimchi_pancake', { action: 'reject' }, NOW, true);
+    expect((await told(s)).notices[0].reward).toBeUndefined();
+    const t = await store();
+    await approve(t, 'kimchi_pancake');
+    await t.deleteCook(P, t.cookRows.find(c => c.player === P)!.id);
+    await recompute(t, P, NOW);
+    expect((await told(t)).notices[0].reward).toBeUndefined();
   });
 });
 

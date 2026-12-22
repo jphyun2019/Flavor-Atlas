@@ -1,6 +1,7 @@
 // Coming back to the map after a cook was saved: the iris opens over the dish's land, the dish
 // drops in (or hops, if it was there already), and what it changed shows on the map: colour
 // spreading over a new cuisine, a landmark gaining its star.
+import type { Party } from './game/party';
 import { stageOf } from './houses';
 import { openCover } from './cover';
 import { DB as DB_, FS as FS_, HB as HB_ } from './world';
@@ -13,6 +14,9 @@ const DB = DB_ as Record<string, MapDishObj>, HB = HB_ as Record<string, Hub>, F
 /** What to play on the map after the reload. */
 export interface Arrival { dish: string; fresh: boolean; newCuisine: string | null; stars: string[] }
 const KEY = 'fa.arrive';
+/** What the map shows for a cook or an approval. */
+export const arrivalOf = (dish: string, p: Party): Arrival =>
+  ({ dish, fresh: p.firstCook, newCuisine: p.newCuisine, stars: p.gains.flatMap(g => g.kind === 'cuisine' && g.stars > g.was ? [g.id] : []) });
 export function sendArrival(a: Arrival): void { sessionStorage.setItem(KEY, JSON.stringify(a)); }
 function takeArrival(): Arrival | null {
   try {

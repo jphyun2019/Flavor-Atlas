@@ -7,7 +7,10 @@ import { dishes, hubs as hubs_ } from './world';
 import { boxOf, fly, viewFor } from './view';
 import { currentState, isAdmin, markNoticesSeen, player } from './player';
 import { initCook, openCook, rewardNote, showNote, takePhotoFailure, takeReward } from './cook';
-import { revealed } from './cover';
+import { arrivalOf, arrive, growBack, sendArrival } from './arrive';
+import { SIZES, celebrate } from './celebrate';
+import { closeCover, revealed } from './cover';
+import { partyOf } from './game/party';
 import { burst, mid } from './fx';
 import { liveIcon } from './icons';
 import { fillBar, hop, play, press, stagger } from './motion';
@@ -266,14 +269,36 @@ export function buildHud(): void {
       void play($('#dock'), [{ translate: '0 100px' }, { translate: '0 -6px', offset: 0.7 }, { translate: '0 0' }], 320, { delay: 80 });
       fillBar($('#xpFill'), 300);
       if (player().loadFailed) toast('Could not load your save. Reload to try again.');
-      afterSave();
+      void afterSave();
     });
 }
 
 /* ---------- once per load: the reward of the cook just saved, then news from the queue ---------- */
 const dishName = (id: string) => player().dishes.find(d => d.id === id)?.name ?? id.replace(/_/g, ' ');
-function afterSave(): void {
-  const news = player().notices.map(n => n.kind === 'approved' ? `${dishName(n.dish)} was approved. Its cooks count now.`
+/** Every approved dish that paid gets the scene of a cook; then the map shows what the last one changed. */
+async function showApprovals(): Promise<void> {
+  const stars = new Set<string>();
+  let last: ReturnType<typeof arrivalOf> | null = null;
+  for (const n of player().notices) {
+    if (!n.reward) continue;
+    const mine = player().dishes.find(d => d.id === n.dish), { before, after } = n.reward;
+    const p = partyOf(n.dish, before, after, SIZES, mine?.cuisine);
+    await celebrate({ id: n.dish, name: dishName(n.dish), pending: false, approved: true, before, after }, p, spriteCanvas(n.dish, mine?.sprite ?? null)).catch(e => console.error(e));
+    void markNoticesSeen([n.id]);
+    last = arrivalOf(n.dish, p);
+    last.stars.forEach(id => stars.add(id));
+  }
+  if (!last) return;
+  sendArrival({ ...last, stars: [...stars] });
+  await closeCover();
+  $('#party').hidden = true;
+  growBack();
+  await arrive();
+}
+async function afterSave(): Promise<void> {
+  await showApprovals();
+  const rest = player().notices.filter(n => !n.reward);
+  const news = rest.map(n => n.kind === 'approved' ? `${dishName(n.dish)} was approved. Its cooks count now.`
     : n.kind === 'merged' ? `Your dish was merged into ${dishName(n.into ?? '')}. Its cooks moved there.`
     : `${dishName(n.dish)} was not approved. Its cooks stay in your history.`);
   const r = takeReward();
@@ -284,5 +309,5 @@ function afterSave(): void {
     const mine = player().dishes.find(d => d.id === r.id);
     showNote(title, [...lines, ...news], mine ? spriteCanvas(mine.id, mine.sprite) : undefined);
   } else if (news.length) showNote(noPhoto ? 'Cook saved' : 'From the dish queue', news);
-  void markNoticesSeen(player().notices.map(n => n.id));
+  void markNoticesSeen(rest.map(n => n.id));
 }
