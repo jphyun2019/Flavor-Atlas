@@ -27,9 +27,20 @@ export type Step =
   | { op: 'plate'; body?: Hex }
   | { op: 'curryPlate'; fill: Hex; hi: Hex }
   | { op: 'tray'; fill: Hex }
+  /** The other shared serving pieces. A basket, steamer and sleeve get their front wall after the food. */
+  | { op: 'skillet'; fill?: Hex }
+  | { op: 'board' }
+  | { op: 'glass'; fill: Hex }
+  | { op: 'basket' }
+  | { op: 'steamer' }
+  | { op: 'sleeve' }
+  /** A hand-placed piece of pixel art: rows of letters ('.' is empty), its top-left at (x, y). */
+  | { op: 'stamp'; rows: string[]; colors: Record<string, Hex>; x: number; y: number; flip?: boolean }
+  /** A one-pixel line through the points. */
+  | { op: 'line'; points: [number, number][]; color: Hex }
   /** Sets the area later scatter, strands and clipped pixels use (templates set it too). */
   | { op: 'area'; cx: number; cy: number; rx: number; ry: number }
-  | { op: 'ellipse'; cx: number; cy: number; rx: number; ry: number; fill: Fill; bounds?: Bounds }
+  | { op: 'ellipse'; cx: number; cy: number; rx: number; ry: number; fill: Fill; bounds?: Bounds; /** Lit upper left. */ hi?: Hex; /** Shaded underside. */ lo?: Hex }
   | { op: 'rect'; x: number; y: number; w: number; h: number; fill: Fill }
   | { op: 'mound'; cx: number; cy: number; rx: number; ry: number; color: Hex; texture?: 'swirl' | 'grain' }
   /** A noodle heap with visible strands; sets the area to its top. */

@@ -116,8 +116,11 @@ module (they start with `// @ts-nocheck`; new modules must be strict TypeScript)
 - Outlines use the darkest tone of the same material, never black. Light comes from the upper left.
 - Trees: leaf clumps with a bright upper-left rim, shaded underside and dark separation line;
   ground blend via two-level shadows and grass blades coloured from the ground under the tree.
-- Dish sprites are 24 x 24, drawn in code in `sprites.ts` (templates `bowl`, `pot`, `plate`, `tray`
-  plus per-dish details). A new dish gets its sprite only when Jonny first cooks it.
+- Dish sprites are 24 x 24. Every dish sits on one of the shared serving pieces in `sprite/engine.ts`
+  (plate, bowl, pot, tray, glass, skillet, board, basket, steamer, sleeve); only the food is drawn
+  freely. Do not add one-off containers. Hand-drawn dishes are in `sprite/hand.ts`; other dishes get
+  theirs from the AI when first cooked (`api/_lib/spriteGen.ts`: one call plans three designs, three
+  draw them). Try the AI with `tools/sprite_spike.ts` (costs about $0.25 a dish).
 - Motion: 90 to 320 ms with a small overshoot, squash and stretch on sprites, moves on the 2 px grid.
   Particles are hand-drawn frames that shrink away (no blur, no fading dots, no rotated pixels).
   Everything must work with reduced motion (`RM`: end states straight away). Animations only show

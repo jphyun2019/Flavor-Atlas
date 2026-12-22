@@ -1,16 +1,16 @@
-// Draws three sprite options for a dish (or a checked proposal) with the AI, keeps the usable ones
+// Draws three sprite options for a dish (or a checked proposal) with the AI: one call plans three
+// designs on the shared serving pieces, three calls draw them pixel by pixel. Keeps the usable ones
 // and holds them for the player for 24 hours. Spec: "Sprites" in
 // docs/superpowers/specs/2026-12-17-cook-logging-and-ai-checks-design.md.
 import { G, outline, rng, seedOf, type Grid } from '../../src/sprite/engine.js';
-import { EXAMPLES } from '../../src/sprite/examples.js';
 import { DA } from '../../src/sprite/hand.js';
-import { drawSteps, similarity, validSteps } from '../../src/sprite/steps.js';
+import { MAX_STEPS, VESSELS, drawSteps, similarity, validSteps } from '../../src/sprite/steps.js';
 import type { Step } from '../../src/sprite/types.js';
 import { aiLeft, finishUnit, reserveUnit, runAi, type AiContent, type AiKind, type AiRequest, type Model } from './ai.js';
 import { draftOf, type DishDraft } from './dishDraft.js';
 import type { Result } from './handlers.js';
 import { encodePng } from './png.js';
-import { SPRITE_SYSTEM } from './spritePrompt.js';
+import { PIECES, PLAN_ASK, SPRITE_EXAMPLE, SPRITE_SYSTEM, drawAsk } from './spritePrompt.js';
 import type { CatalogDish, DishCheck, Store } from './store.js';
 import { normName } from './validate.js';
 
@@ -20,8 +20,10 @@ export const NEAR_COPY = 0.9;
 const HOLD_MS = 24 * 3600_000;
 const NEIGHBOURS = 6;
 /** Most sprites shown as the house style sheet. */
-const STYLE_MAX = 40;
-const VESSELS = new Set(['bowl', 'pot', 'plate', 'curryPlate', 'tray']);
+const STYLE_MAX = 60;
+/** Longest a drawing may get, thinking included. Good ones used 1.6k to 6.5k tokens (2026-12-22);
+ *  this cuts off the rare one that runs on for minutes. */
+const DRAW_TOKENS = 8000;
 
 export type SpriteTarget = { dish: string } | { proposal: DishCheck };
 
@@ -44,17 +46,37 @@ function describe(d: DishDraft): string {
   return `Dish: ${d.name}${names ? ` (${names})` : ''}\nCuisine: ${words(d.cuisine)}\nKind of dish: ${d.category}\nKey ingredients: ${d.ingredients.map(words).join(', ') || 'not listed'}`;
 }
 
-/** Parses an answer into usable step lists (invalid options dropped). */
-function options(j: unknown): Step[][] | null {
-  const list = (j as { options?: unknown } | null)?.options;
-  if (!Array.isArray(list)) return null;
-  // an option must open with a vessel: without one the food floats on nothing
-  const out = list.slice(0, 3).map(o => validSteps((o as { steps?: unknown } | null)?.steps)).filter((x): x is Step[] => x !== null && VESSELS.has(x[0].op));
-  return out.length ? out : null;
+type Obj = Record<string, unknown>;
+const isObj = (x: unknown): x is Obj => typeof x === 'object' && x !== null && !Array.isArray(x);
+
+/** Turns the model's drawing (palette, named stamps, placements) into checked steps. Null when it is
+ *  not one serving piece with food on it, or any part of it is broken: a missing piece spoils a sprite. */
+export function drawing(j: unknown): Step[] | null {
+  if (!isObj(j) || !isObj(j.palette) || !Array.isArray(j.draw) || j.draw.length < 2 || j.draw.length > MAX_STEPS) return null;
+  const { palette } = j, stamps = isObj(j.stamps) ? j.stamps : {};
+  const steps = validSteps(j.draw.map(o => {
+    if (!isObj(o) || o.op !== 'stamp') return o;
+    const rows = Object.hasOwn(stamps, String(o.name)) ? stamps[String(o.name)] : null;
+    if (!Array.isArray(rows) || !rows.every(r => typeof r === 'string')) return null;
+    // each step carries only the colours it uses
+    const colors = Object.fromEntries([...new Set(rows.join(''))].filter(k => k !== '.' && Object.hasOwn(palette, k)).map(k => [k, palette[k]]));
+    return { op: 'stamp', rows, colors, x: o.x, y: o.y, ...(o.flip === undefined ? {} : { flip: o.flip }) };
+  }));
+  if (!steps || steps.length !== j.draw.length) return null;
+  return VESSELS.has(steps[0].op) && !steps.slice(1).some(x => VESSELS.has(x.op)) ? steps : null;
 }
 
+/** The three designs of a plan. */
+function designs(j: unknown): string[] | null {
+  const d = isObj(j) ? j.designs : null;
+  return Array.isArray(d) && d.length >= 3 && d.every(x => typeof x === 'string' && x.length > 0) ? (d as string[]).slice(0, 3).map(x => x.slice(0, 900)) : null;
+}
+
+/** The empty serving pieces, as the model sees them. */
+const pieceSteps = (op: typeof PIECES[number]): Step => (op === 'bowl' || op === 'pot' || op === 'tray' || op === 'glass' ? { op, fill: '#d9b48a' } : { op });
+
 /** Follow-up calls start only this soon after the first began, so all calls end before the 300 s limit. */
-const FOLLOW_UP_MS = 150_000;
+const FOLLOW_UP_MS = 90_000;
 
 export async function spriteDraft(s: Store, m: Model, player: string, target: SpriteTarget, now: string, admin = false, clock: () => number = Date.now): Promise<Result> {
   const t0 = clock();
@@ -90,18 +112,19 @@ export async function spriteDraft(s: Store, m: Model, player: string, target: Sp
     ...drawn.filter(x => x.d.cuisines.includes(subject.cuisine)),
     ...drawn.filter(x => !x.d.cuisines.includes(subject.cuisine) && x.d.category === subject.category),
   ].slice(0, NEIGHBOURS);
-  const examples = Object.entries(EXAMPLES);
   // a new dish is previewed and saved with the seed of its picker id (see submitDish)
   const seed = seedOf(dishId ?? `new:${subject.name}`);
 
   const content: AiContent[] = [
-    { type: 'text', text: `Worked examples: these step lists draw the sprites in the first image, left to right.\n${examples.map(([id, st]) => `${words(id)}: ${JSON.stringify(st)}`).join('\n')}` },
-    { type: 'image', png: encodePng(examples.map(([, st]) => drawSteps(st, 1)), 4, 8, '#f3ead6') },
+    { type: 'text', text: `The serving pieces, empty (left to right): ${PIECES.join(', ')}.` },
+    { type: 'image', png: encodePng(PIECES.map(p => drawSteps([pieceSteps(p)], 1)), 4, 8, '#f3ead6') },
+    { type: 'text', text: `A finished drawing, gyoza on a plate:\n${JSON.stringify(SPRITE_EXAMPLE)}` },
+    { type: 'image', png: encodePng([drawSteps(drawing(SPRITE_EXAMPLE)!, 1)], 8) },
   ];
   // the house style: every drawn sprite, in rows of 10 so the images stay sharp
   const style = drawn.slice(0, STYLE_MAX);
   if (style.length) {
-    content.push({ type: 'text', text: `House style: these are the sprites already in the game (rows left to right: ${style.map(x => x.d.name).join(', ')}). Your options must look exactly like they belong in this set, even for a kind of food the set does not have yet: the same vessels, palette and saturation, outline, proportions, size on the grid and amount of detail.` });
+    content.push({ type: 'text', text: `House style: these are the sprites already in the game (rows left to right: ${style.map(x => x.d.name).join(', ')}). Your drawing must look like it belongs in this set: the same palette and saturation, proportions, size on the grid and polish.` });
     for (let i = 0; i < style.length; i += 10) content.push({ type: 'image', png: encodePng(style.slice(i, i + 10).map(x => x.g), 4, 8, '#f3ead6') });
   }
   if (near.length) {
@@ -110,37 +133,43 @@ export async function spriteDraft(s: Store, m: Model, player: string, target: Sp
       { type: 'image', png: encodePng(near.map(x => x.g), 4, 8, '#f3ead6') },
     );
   }
-  content.push({ type: 'text', text: `${describe(subject)}\n\nDraw the one sprite that shows this dish best. Answer with exactly one option.` });
-  // measured answers use at most about 3.2k tokens with thinking (spike, 2026-12-17)
-  const req: AiRequest = { model: SPRITE_MODEL, system: SPRITE_SYSTEM, content, schema: null, maxTokens: 5000 };
+  content.push({ type: 'text', text: describe(subject) });
+  const ask = (text: string, maxTokens: number): AiRequest => ({ model: SPRITE_MODEL, system: SPRITE_SYSTEM, content: [...content, { type: 'text', text }], schema: null, maxTokens });
 
   const fresh = (opts: Step[][]) => opts.filter(o => {
     const g = drawSteps(o, seed);
     return !drawn.some(x => similarity(g, x.g) >= NEAR_COPY);
   });
 
-  // Three independent calls with the same prompt, in parallel: each aims for the best sprite, and
-  // sampling alone makes them differ (asking one call for three different options pushed the
-  // second and third toward odd vessels). The first call counts as the player's sprite set; the
+  // One call plans three different designs, then each is drawn by its own call, in parallel.
   // The set takes one unit of the player's allowance before any call starts; the calls themselves are
   // logged as 'fix' (their cost, no per-player count). If nothing is delivered the unit is refunded.
   const unit = await reserveUnit(s, { player, kind, dish: dishId, model: SPRITE_MODEL, now, admin });
   if (unit.ok === false) return unit.reason === 'player_limit' ? { status: 429, body: { error: 'player_limit' } } : { status: 503, body: { error: 'ai_unavailable', reason: unit.reason } };
-  const call = () => runAi(s, m, { player, kind: 'fix', dish: dishId, admin, now, req, parse: options });
-  const runs = await Promise.all([call(), call(), call()]);
-  let picks = fresh(runs.flatMap(r => (r.ok ? r.value.slice(0, 1) : [])));
-  // a malformed answer or a near copy gets one more try
-  if (picks.length < 2 && inTime()) {
-    const again = await call();
-    if (again.ok) picks = [...picks, ...fresh(again.value.slice(0, 1))];
+  const run = <T>(req: AiRequest, parse: (j: unknown) => T | null) => runAi(s, m, { player, kind: 'fix', dish: dishId, admin, now, req, parse });
+  const plan = () => run(ask(PLAN_ASK, 2500), designs);
+  const draw = (d: string) => run(ask(drawAsk(d), DRAW_TOKENS), drawing);
+
+  let planned = await plan();
+  if (planned.ok === false && planned.reason === 'failed' && inTime()) planned = await plan();
+  if (planned.ok === false) {
+    await finishUnit(s, unit.id, false);
+    return { status: 503, body: { error: 'ai_unavailable', reason: planned.reason } };
+  }
+  const ideas = planned.value;
+  const runs = await Promise.all(ideas.map(draw));
+  let picks = fresh(runs.flatMap(r => (r.ok ? [r.value] : [])));
+  // a broken or runaway drawing gets one more try, if the player has not waited long already
+  const broken = runs.findIndex(r => r.ok === false && r.reason === 'failed');
+  if (picks.length < 3 && broken >= 0 && inTime()) {
+    const again = await draw(ideas[broken]);
+    if (again.ok) picks = [...picks, ...fresh([again.value])];
   }
   await finishUnit(s, unit.id, picks.length > 0);
   if (!picks.length) {
     const r = runs.find(x => x.ok === false);
     return { status: 503, body: { error: 'ai_unavailable', reason: r && r.ok === false ? r.reason : 'failed' } };
   }
-  picks = picks.slice(0, 3);
-
 
   const id = crypto.randomUUID();
   await s.putDraft({ id, player, key, options: picks, status: 'held', createdAt: now, expiresAt: new Date(Date.parse(now) + HOLD_MS).toISOString() });
