@@ -183,7 +183,7 @@ function verdictHtml(v: Verdict, name: string): string {
 }
 
 function drawHtml(t: Target): string {
-  return head(t.dish.name, true)
+  return head('A new sprite', true)
     + `<div class="cb"><div class="dc">${sprImg(up(plateCanvas()), 'spr up dim')}<div><b>${esc(t.dish.name)}</b>`
     + `${t.dish.native && t.dish.native !== t.dish.name ? `<small>${esc(t.dish.native)}</small>` : ''}`
     + `<span class="cz">${flagIcon(t.dish.cuisine)}<span>${esc(czName(t.dish.cuisine))}</span></span></div></div>`
@@ -192,8 +192,8 @@ function drawHtml(t: Target): string {
 }
 
 function pickHtml(t: Target, set: SpriteSet): string {
-  return head(`Pick a sprite for ${t.dish.name}`, true)
-    + `<div class="cb"><p class="ink">You are the first to cook this dish here. Your pick becomes its sprite for every chef.</p>`
+  return head('Pick a sprite', true)
+    + `<div class="cb"><b class="dn">${esc(t.dish.name)}</b><p class="ink">You are the first to cook this dish here. Your pick becomes its sprite for every chef.</p>`
     + `<div class="opts">${set.options.map((s, i) => `<button class="opt" data-o="${i}" aria-label="Option ${i + 1}">${sprImg(up(stepsCanvas(s, t.dish.id)), 'spr up2')}</button>`).join('')}</div></div>`;
 }
 
