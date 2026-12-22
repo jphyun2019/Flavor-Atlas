@@ -116,7 +116,7 @@
 .serve>*{grid-area:1/1}
 .serve .rays{pointer-events:none;margin:-117px -105px}
 .serve .sp{position:relative;transform-origin:50% 90%}
-/* 96 px art at 2x, so its pixels sit on the same 2 px grid as the panels, on every screen size */
+/* the 2x sprite (48 px art) at a whole multiple, on every screen size */
 .serve .sp img{width:192px;height:192px}
 .serve .dm{position:relative;align-self:end;margin-bottom:2px}
 .ptg{margin:0;padding:0 8px;color:var(--ink);line-height:16px;border:6px solid transparent;border-image:var(--a-tag) 3 fill / 6px;image-rendering:pixelated}
