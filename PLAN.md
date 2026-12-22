@@ -113,7 +113,8 @@ Jonny approves or edits each before it is locked.
 
 Built 2026-12-16 as accounts for every player (see the accounts and saves spec): tables `cuisines`,
 `dishes` (shared catalog), `ingredients`, `profiles`, `cooks`, `progress` (server-written snapshot).
-The original plan below is kept for the parts still to build (logging UI, photos, cosmetics, quests):
+Photos on cooks were built 2026-12-22 (one private photo per cook, see the cook photos spec).
+The original plan below is kept for the parts still to build (cosmetics, quests):
 
 | Table | Holds |
 |---|---|

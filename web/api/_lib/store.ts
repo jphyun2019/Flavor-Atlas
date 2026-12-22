@@ -127,6 +127,8 @@ export interface CookRow {
   note: string | null;
   /** Id the client made for this cook, so a retried request cannot log it twice. */
   clientId: string | null;
+  /** Path of its photo in the private cook-photos bucket. */
+  photo: string | null;
 }
 
 export interface ProgressRow {
@@ -179,11 +181,15 @@ export interface Store {
   /** Cooks this player logged at or after `since`, deleted ones included (for rate limits). */
   /** Cooks logged since then, counting imports or dated cooks (each has its own daily write limit). */
   cooksLoggedSince(player: string, since: string, imported?: boolean): Promise<number>;
-  insertCook(c: Omit<CookRow, 'id'>): Promise<CookRow>;
+  insertCook(c: Omit<CookRow, 'id' | 'photo'>): Promise<CookRow>;
   /** This player's cook with this client id, deleted or not. */
   cookByClientId(player: string, clientId: string): Promise<CookRow | null>;
   /** Soft delete (kept for rate limits). False when the cook does not exist, is gone or belongs to someone else. */
   deleteCook(player: string, id: string): Promise<boolean>;
+  putPhoto(path: string, jpeg: Uint8Array): Promise<void>;
+  removePhoto(path: string): Promise<void>;
+  /** Points an undeleted cook at another photo, only if it still has the photo `was`. False when nothing changed. */
+  setCookPhoto(player: string, id: string, was: string | null, path: string | null): Promise<boolean>;
   progress(player: string): Promise<ProgressRow | null>;
   saveProgress(p: ProgressRow): Promise<void>;
   players(): Promise<string[]>;

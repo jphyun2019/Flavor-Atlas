@@ -36,6 +36,13 @@ export async function body(req: Request): Promise<unknown> {
   try { return JSON.parse(text); } catch { return undefined; }
 }
 
+/** The raw body, or undefined when it is missing or larger than `max` bytes. */
+export async function bytes(req: Request, max: number): Promise<Uint8Array | undefined> {
+  if (Number(req.headers.get('content-length') ?? 0) > max) return undefined;
+  const b = new Uint8Array(await req.arrayBuffer());
+  return b.length && b.length <= max ? b : undefined;
+}
+
 /** The last part of the request path, decoded; '' when its percent escapes are broken. */
 export function lastSegment(req: Request): string {
   try { return decodeURIComponent(new URL(req.url).pathname.split('/').pop() ?? ''); } catch { return ''; }

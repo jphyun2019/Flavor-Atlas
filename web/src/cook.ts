@@ -8,10 +8,12 @@ import { loadDex } from './dex';
 import { buildIndex, search, type SearchIndex } from './game/search';
 import { levelFor } from './game/tables';
 import {
-  ApiError, checkDish, dishRow, drawSprites, logCook, player, playerDishes, submitDish,
+  ApiError, checkDish, dishRow, drawSprites, logCook, player, playerDishes, setCookPhoto, submitDish,
   type BriefDish, type CookBody, type DishDraft, type SavedProgress, type SpriteSet, type Verdict,
 } from './player';
 import { checkFailure, submitFailure } from './cookErrors';
+import { iCamera } from './kit';
+import { CANT_OPEN, choosePhoto, shrinkPhoto } from './photo';
 import { asEl, imgHtml, up } from './pix';
 import { closeX } from './art';
 import { plateCanvas, spriteCanvas, stepsCanvas } from './spriteCanvas';
@@ -43,6 +45,8 @@ interface Target {
   draft?: DishDraft;
   pick?: { draftId: string; option: number; steps: SpriteSet['options'][number] };
   plate?: true;
+  /** Shrunk and ready to send; saved right after the cook. */
+  photo?: { jpeg: Blob; url: string };
 }
 type Screen =
   | { k: 'search' }
@@ -211,6 +215,12 @@ function dayOptions(): string {
   return out.join('');
 }
 
+function photoField(t: Target, busy = false, err = ''): string {
+  if (busy) return '<div class="phf"><span class="soft">Getting the photo ready...</span></div>';
+  if (!t.photo) return `<div class="phf"><button class="mb sm" data-a="photo">${imgHtml(iCamera(), 'px')}Add a photo</button>${err ? `<p class="ferr">${esc(err)}</p>` : ''}</div>`;
+  return `<div class="phf"><img class="pht" src="${esc(t.photo.url)}" alt="Your photo"><button class="mb sm" data-a="photo">Change</button><button class="mb sm" data-a="nophoto">Remove</button>${err ? `<p class="ferr">${esc(err)}</p>` : ''}</div>`;
+}
+
 function detailsHtml(t: Target, err = ''): string {
   const cv = spriteFor(t);
   const status = t.draft ? 'New dish, waits for approval' : t.dish.status === 'pending' ? 'Waiting for approval' : t.plate ? 'Sprite coming soon' : '';
@@ -220,6 +230,7 @@ function detailsHtml(t: Target, err = ''): string {
     + `<span class="cz">${flagIcon(t.dish.cuisine)}<span>${esc(czName(t.dish.cuisine))}</span></span>${status ? `<span class="pend">${esc(status)}</span>` : ''}</div></div>`
     + `<label class="fl1" for="cd">When</label><select id="cd" class="tx">${dayOptions()}</select>`
     + `<label class="fl1" for="cn">Note <span class="soft">(optional, only you see it)</span></label><textarea id="cn" class="tx" rows="3" maxlength="${NOTE_MAX}" placeholder="Less sugar next time"></textarea>`
+    + `<span class="fl1">Photo <span class="soft">(optional, only you see it)</span></span>${photoField(t)}`
     + `<div class="ff">${err ? `<p class="ferr">${esc(err)}</p>` : '<span class="grow"></span>'}<button class="mb main" data-a="save">Save</button></div></div>`;
 }
 
@@ -300,6 +311,45 @@ function atFor(daysBack: number): string {
   return `${local}${off >= 0 ? '+' : '-'}${p(Math.trunc(off / 60))}:${p(off % 60)}`;
 }
 
+/** Changes the photo field alone, so a note being written stays. */
+function drawPhoto(t: Target, busy = false, err = ''): void {
+  const el = $('#cook');
+  el.querySelector('.phf')!.outerHTML = photoField(t, busy, err);
+  el.querySelector<HTMLButtonElement>('[data-a="save"]')!.disabled = busy;
+}
+async function addPhoto(t: Target): Promise<void> {
+  const here = () => screen.k === 'details' && screen.t === t;
+  const file = await choosePhoto();
+  if (!file || !here()) return;
+  drawPhoto(t, true);
+  const jpeg = await shrinkPhoto(file).catch(() => null);
+  if (jpeg) dropPhoto(t);
+  if (jpeg) t.photo = { jpeg, url: URL.createObjectURL(jpeg) };
+  if (!here()) return;
+  drawPhoto(t, false, jpeg ? '' : CANT_OPEN);
+  const img = $('#cook').querySelector('.pht');
+  if (img && jpeg) void pop(img);
+}
+function dropPhoto(t: Target): void {
+  if (t.photo) URL.revokeObjectURL(t.photo.url);
+  t.photo = undefined;
+}
+/** Sends the photo of a cook that was just saved. The cook stands without it, so a failure is only told. */
+async function sendPhoto(t: Target, cook: string): Promise<void> {
+  if (!t.photo) return;
+  go({ k: 'wait', text: 'Saving your photo...' });
+  try { await setCookPhoto(cook, t.photo.jpeg); } catch (e) {
+    console.warn('photo not saved', e);
+    sessionStorage.setItem('fa.nophoto', '1');
+  }
+}
+/** True once, on the load after a cook whose photo did not save. */
+export function takePhotoFailure(): boolean {
+  const failed = sessionStorage.getItem('fa.nophoto') !== null;
+  sessionStorage.removeItem('fa.nophoto');
+  return failed;
+}
+
 async function save(t: Target): Promise<void> {
   const el = $('#cook');
   const when = el.querySelector<HTMLSelectElement>('#cd')?.value ?? '0';
@@ -309,6 +359,7 @@ async function save(t: Target): Promise<void> {
   try {
     if (t.draft && t.checkId && t.pick) {
       const r = await submitDish({ checkId: t.checkId, pick: { draftId: t.pick.draftId, option: t.pick.option }, ...time, note, clientId: t.clientId });
+      await sendPhoto(t, r.cook.id);
       void done(t, r.dish.id, r.dish.name, true, was(r.before), r.progress);
       return;
     }
@@ -317,6 +368,7 @@ async function save(t: Target): Promise<void> {
     if (t.plate) body.plate = true;
     if (t.checkId) body.checkId = t.checkId;
     const r = await logCook(body);
+    await sendPhoto(t, r.cook.id);
     void done(t, t.dish.id, t.dish.name, t.dish.status === 'pending', was(r.before), r.progress);
   } catch (e) {
     const b = (e instanceof ApiError ? e.body : {}) as { error?: string; sprite?: SpriteData };
@@ -413,6 +465,8 @@ function onClick(e: Event): void {
     }
     return;
   }
+  if (a === 'photo' && s.k === 'details') { void addPhoto(s.t); return; }
+  if (a === 'nophoto' && s.k === 'details') { dropPhoto(s.t); drawPhoto(s.t); return; }
   if (a === 'save' && s.k === 'details') { void save(s.t); return; }
   if (a === 'draw' && s.k === 'draw') { void draw(s.t, { dish: s.t.dish.id }); return; }
   if (a === 'mine' && s.k === 'taken') { go({ k: 'details', t: { ...s.t, dish: { ...s.t.dish, sprite: s.winner } } }); }

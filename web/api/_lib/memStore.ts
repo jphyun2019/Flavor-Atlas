@@ -27,6 +27,7 @@ const DEFAULT: MemSeed = {
 
 export function memStore(seed: Partial<MemSeed> = {}): Store & {
   cookRows: (CookRow & { deleted?: boolean })[]; catalog: CatalogDish[]; aiRows: (AiCallStart & Partial<AiCallEnd> & { id: string })[];
+  photos: Map<string, Uint8Array>;
 } {
   const s = { ...DEFAULT, ...seed };
   const catalog: (CatalogDish & Partial<Pick<PendingDish, 'proposal' | 'createdAt'>>)[] = s.dishes.map(d => ({
@@ -39,11 +40,12 @@ export function memStore(seed: Partial<MemSeed> = {}): Store & {
   const nameKey = (name: string, cuisines: string[]) => `${normName(name)}|${cuisines[0]}`;
   const ings = s.ingredients.map(i => ({ ...i }));
   const cookRows: (CookRow & { deleted?: boolean })[] = [];
+  const photos = new Map<string, Uint8Array>();
   const progress = new Map<string, ProgressRow>();
   const profiles = new Map<string, Profile>();
   const clone = <T>(x: T): T => structuredClone(x);
   return {
-    cookRows, catalog, aiRows: ai,
+    cookRows, catalog, aiRows: ai, photos,
     async cuisineSizes() { return { ...s.sizes }; },
     async dishes(ids) { return catalog.filter(d => ids.includes(d.id)).map(clone); },
     async findDishByName(name, cuisine) {
@@ -72,7 +74,7 @@ export function memStore(seed: Partial<MemSeed> = {}): Store & {
     },
     async insertCook(c) {
       if (c.clientId && cookRows.some(x => x.player === c.player && x.clientId === c.clientId)) throw new TakenError('client id used');
-      const row = { ...c, id: crypto.randomUUID() };
+      const row = { ...c, id: crypto.randomUUID(), photo: null };
       cookRows.push(row);
       return clone(row);
     },
@@ -86,6 +88,14 @@ export function memStore(seed: Partial<MemSeed> = {}): Store & {
       const c = cookRows.find(x => x.id === id && x.player === player && !x.deleted);
       if (!c) return false;
       c.deleted = true;
+      return true;
+    },
+    async putPhoto(path, jpeg) { photos.set(path, jpeg); },
+    async removePhoto(path) { photos.delete(path); },
+    async setCookPhoto(player, id, was, path) {
+      const c = cookRows.find(x => x.id === id && x.player === player && !x.deleted && x.photo === was);
+      if (!c) return false;
+      c.photo = path;
       return true;
     },
     async progress(player) { return clone(progress.get(player) ?? null); },

@@ -74,7 +74,7 @@ export const currentState = (): GameState => P.state;
 
 async function api(path: string, init: RequestInit = {}): Promise<unknown> {
   const r = await fetch(path, {
-    ...init, headers: { ...(init.headers ?? {}), Authorization: `Bearer ${session?.access_token ?? ''}`, 'Content-Type': 'application/json' },
+    ...init, headers: { 'Content-Type': 'application/json', ...(init.headers ?? {}), Authorization: `Bearer ${session?.access_token ?? ''}` },
   });
   const body = await r.json().catch(() => ({}));
   if (!r.ok) throw new ApiError(r.status, (body as { error?: string }).error ?? `HTTP ${r.status}`, body);
@@ -195,15 +195,23 @@ export async function dishRow(id: string): Promise<CatalogRow | null> {
   if (r.error) throw r.error;
   return r.data ? rowOf(r.data as Record<string, unknown>) : null;
 }
-export interface HistoryRow { id: string; cookedAt: string | null; note: string | null; imported: boolean }
+export interface HistoryRow { id: string; cookedAt: string | null; note: string | null; imported: boolean; /** Path of its photo; photoUrls turns it into a link. */ photo: string | null }
 /** This player's cooks of one dish, newest first. */
 export async function cookHistory(dish: string): Promise<HistoryRow[]> {
   const db = client();
   if (!db || !session) return [];
-  const r = await db.from('cooks').select('id, cooked_at, note, imported').eq('player', session.user.id).eq('dish', dish)
+  const r = await db.from('cooks').select('id, cooked_at, note, imported, photo_path').eq('player', session.user.id).eq('dish', dish)
     .is('deleted_at', null).order('cooked_at', { ascending: false, nullsFirst: false }).limit(200);
   if (r.error) throw r.error;
-  return (r.data as Record<string, unknown>[]).map(c => ({ id: c.id as string, cookedAt: (c.cooked_at as string) ?? null, note: (c.note as string) ?? null, imported: Boolean(c.imported) }));
+  return (r.data as Record<string, unknown>[]).map(c => ({ id: c.id as string, cookedAt: (c.cooked_at as string) ?? null, note: (c.note as string) ?? null, imported: Boolean(c.imported), photo: (c.photo_path as string) ?? null }));
+}
+/** Links to this player's own photos by path, good for an hour. */
+export async function photoUrls(paths: string[]): Promise<Map<string, string>> {
+  const db = client();
+  if (!db || !paths.length) return new Map();
+  const r = await db.storage.from('cook-photos').createSignedUrls(paths, 3600);
+  if (r.error) throw r.error;
+  return new Map(r.data.flatMap(f => f.path && f.signedUrl ? [[f.path, f.signedUrl] as const] : []));
 }
 
 /** `imported`: an undated cook from before the log; it has no `at`. */
@@ -212,6 +220,11 @@ export interface CookBody { dish: string; at?: string; imported?: true; note?: s
 export interface Saved { cook: { id: string; dish: string }; before?: SavedProgress | null; progress: SavedProgress }
 export const logCook = (b: CookBody) => post('/api/cooks', b) as Promise<Saved>;
 export const removeCook = (id: string) => api(`/api/cooks/${encodeURIComponent(id)}`, { method: 'DELETE' });
+/** Sets the photo of a saved cook, or removes it (null). Resolves to its new path. */
+export const setCookPhoto = (id: string, jpeg: Blob | null) => api(`/api/cooks/${encodeURIComponent(id)}`, {
+  method: 'PATCH', signal: AbortSignal.timeout(45_000),
+  ...(jpeg ? { body: jpeg, headers: { 'Content-Type': 'image/jpeg' } } : { body: JSON.stringify({ photo: null }) }),
+}) as Promise<{ photo: string | null }>;
 export interface SpriteSet { draftId: string; options: Step[][]; setsLeft?: number | null }
 export const drawSprites = (b: { dish: string } | { checkId: string }) => post('/api/sprites/draft', b) as Promise<SpriteSet>;
 export interface DishDraft { cuisine: string; name: string; native: string | null; roman: string | null; english: string | null; category: string; ingredients: string[]; also?: string[]; lineage?: string[]; lineageNote?: string | null }

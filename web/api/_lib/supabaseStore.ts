@@ -35,7 +35,7 @@ const draft = (r: Row): SpriteDraft => ({
 const cook = (r: Row): CookRow => ({
   id: r.id as string, player: r.player as string, dish: r.dish as string, cookedAt: (r.cooked_at as string) ?? null,
   utcOffset: (r.utc_offset as number) ?? null, loggedAt: (r.logged_at as string) ?? null, imported: r.imported as boolean,
-  note: (r.note as string) ?? null, clientId: (r.client_id as string) ?? null,
+  note: (r.note as string) ?? null, clientId: (r.client_id as string) ?? null, photo: (r.photo_path as string) ?? null,
 });
 const profile = (r: Row): Profile => ({
   id: r.id as string, chefName: (r.chef_name as string) ?? null, username: (r.username as string) ?? null, avatarDish: (r.avatar_dish as string) ?? null,
@@ -48,6 +48,7 @@ const progress = (r: Row): ProgressRow => ({
   dishes: r.dishes as ProgressRow['dishes'], quests: r.quests as unknown[], awards: (r.awards as string[]) ?? [], rulesVersion: r.rules_version as number,
   updatedAt: r.updated_at as string,
 });
+const PHOTOS = 'cook-photos';
 const DISH_COLS = 'id, name, cuisines, ingredients, status, source, added_by, sprite, aliases, category, native, roman, english';
 /** Postgres unique violation. */
 const UNIQUE = '23505';
@@ -140,6 +141,15 @@ export function supabaseStore(db: SupabaseClient = serviceClient()): Store {
     async deleteCook(player, id) {
       return check(await db.from('cooks').update({ deleted_at: new Date().toISOString() }).eq('id', id).eq('player', player)
         .is('deleted_at', null).select('id')).length > 0;
+    },
+    async putPhoto(path, jpeg) {
+      // the path is never reused, so browsers may keep the file for a year
+      checkWrite(await db.storage.from(PHOTOS).upload(path, jpeg, { contentType: 'image/jpeg', cacheControl: '31536000' }));
+    },
+    async removePhoto(path) { checkWrite(await db.storage.from(PHOTOS).remove([path])); },
+    async setCookPhoto(player, id, was, path) {
+      const q = db.from('cooks').update({ photo_path: path }).eq('id', id).eq('player', player).is('deleted_at', null);
+      return check(await (was === null ? q.is('photo_path', null) : q.eq('photo_path', was)).select('id')).length > 0;
     },
     async progress(player) {
       const rows = check(await db.from('progress').select('*').eq('player', player));

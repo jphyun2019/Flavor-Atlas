@@ -234,6 +234,26 @@ export const iLetter = (): HTMLCanvasElement => icon([
   '................',
 ], { k: '#5a4a3a', W: '#d9cbb0', P: '#fffaf0', S: '#e6dcc4', R: '#d9453a', r: '#8e1f2c' });
 
+/** A camera: add a photo to a cook. */
+export const iCamera = (): HTMLCanvasElement => icon([
+  '................',
+  '................',
+  '.....kkkkkk.....',
+  '....kLLLLLMk....',
+  '.kkkkMMMMMMkkkk.',
+  'kHLLLLLLLLLLLLMk',
+  'kLMMMMkkkkMMrRMk',
+  'kLMMMkBBBGkMMMDk',
+  'kbbbkBWGGGGkbbbk',
+  'kbbbkBGGGGgkbbbk',
+  'kbbbkGGGGggkbbbk',
+  'kbbbkGGGgggkbbbk',
+  'kLMMMkGgggkMMMDk',
+  'kMDDDDkkkkDDDDDk',
+  '.kkkkkkkkkkkkkk.',
+  '................',
+], { k: STEEL.k, H: STEEL.H, L: STEEL.L, M: STEEL.M, D: STEEL.D, b: '#6d4a34', r: '#8e1f2c', R: '#d9453a', W: '#ffffff', B: '#a9dcec', G: '#5b9fc4', g: '#38708f' });
+
 /** A basket of produce: market. */
 export const iBasket = (): HTMLCanvasElement => icon([
   '................',
