@@ -6,6 +6,10 @@ import { SZ, G, px, at, el, rc, sh, inE, scat, strands, dot, swirl, mound, hash,
 /** A sprite plotted pixel by pixel: 24 rows of colour letters, '.' is empty. */
 const art=(g,rows,pal)=>rows.forEach((r,y)=>[...r].forEach((k,x)=>px(g,x,y,pal[k])));
 
+/** One long bean from its pale tip: a lit row over a shaded row with a dark gap under it, and maybe a
+ *  blistered spot k pixels along. */
+const bean=(g,x0,y0,x1,y1,[hi,lo],k=0)=>{for(let x=x0;x<=x1;x++){const y=Math.round(y0+(y1-y0)*(x-x0)/(x1-x0));if(x>x0&&x<x1)px(g,x,y+2,'#234418');px(g,x,y,x===x0?'#e3eab0':k&&x-x0===k?'#8a5f2a':hi);px(g,x,y+1,lo)}};
+
 const DA={
  sundubu_jjigae(g,R){const C=pot(g,{fill:'#d23f26'},R);scat(g,R,C,3,K.tofu,3,3);K.yolk(g,11,9);scat(g,R,C,4,K.green,2);scat(g,R,C,5,dot('#f37042'))},
  jjajangmyeon(g,R){const C=bowl(g,{fill:'#f0d184',band:'#c9302c'});strands(g,R,C,4,['#f6e2a6','#d9b465'],7,13);el(g,12,9.4,5.6,2.4,(x,y)=>(x+y)%5==0?'#4d3626':'#2a1b13');K.cuke(g,10,7);K.cuke(g,13,7);px(g,12,6,'#c8eca2')},
@@ -51,6 +55,11 @@ const DA={
  carbonara(g,R){plate(g);mound(g,12,12.4,7.8,4,'#f2d27c',swirl);const M=inE(12,12,7,3.4);scat(g,R,M,5,(g,x,y)=>{rc(g,x,y,2,2,'#c76f4c');px(g,x,y,'#f6dccc')},2,2);scat(g,R,M,8,dot('#2b2420'));scat(g,R,M,4,dot('#fff6dc'))},
  shrimp_scampi(g,R){plate(g);mound(g,11,12.6,7,3.8,'#f0cf7a',swirl);const M=inE(11,12.2,6.4,3.2);scat(g,R,M,3,K.shrimp,3,2);scat(g,R,M,6,dot('#3f8f2c'));el(g,19,12.4,2.4,1.7,'#f6dc3a');px(g,19,12,'#fff6b0')},
  risotto(g,R){plate(g);el(g,12,12.6,8,3.9,(x,y)=>(x*3+y*5)%4==0?'#fbf0cf':y>13?'#dcc590':'#e9d6a2');const M=inE(12,12.4,7.2,3.3);scat(g,R,M,4,K.mush,3,2);scat(g,R,M,5,dot('#3f8f2c'))},
+ dry_fried_green_beans(g){plate(g);const A=['#a9d45c','#5f9a34'],B=['#8cbd48','#4a8230'],C=['#c2d873','#7f9f3e'];
+  bean(g,6,9,17,7,B,3);bean(g,3,12,14,10,A);bean(g,10,10,21,12,C,7);bean(g,5,15,13,13,B);bean(g,11,14,20,15,A,3);
+  // dried chilies and minced pork with preserved greens
+  [[13,9],[7,12]].forEach(([x,y])=>{px(g,x,y,'#f0563e');rc(g,x+1,y,2,1,'#d1281c');rc(g,x+1,y+1,2,1,'#8a120e')});
+  [[10,8],[16,13]].forEach(([x,y])=>{rc(g,x,y,2,1,'#c98a58');rc(g,x,y+1,2,1,'#74421f')})},
  mango_pomelo_sago(g){art(g,[
   '........................',
   '........................',
