@@ -30,7 +30,7 @@ conch_fritters|scotch_bonnet|conch fritters|conch; flour; onion; bell pepper; ce
 conch_chowder|thyme|conch chowder|conch; tomato; potato; carrot; onion; bacon
 boil_fish|lime|boil fish; bahamian boil fish|grouper; potato; onion; celery; hot pepper; grits
 chicken_souse|allspice lime|chicken souse|chicken; potato; carrot; onion; celery; hot pepper
-guava_duff|guava_paste|guava duff|guava; flour; butter; sugar; egg; rum butter sauce
+guava_duff|guava_paste|guava duff|flour; butter; sugar; egg; rum butter sauce
 pigeon_peas_and_rice|thyme|peas and rice; pigeon peas rice|pigeon peas; rice; bacon or salt pork; tomato paste; onion; bell pepper
 ropa_vieja|sofrito cumin oregano|ropa vieja; shredded beef cuban|flank steak; tomato; bell pepper; onion; olives; garlic
 picadillo|sofrito cumin|picadillo; cuban picadillo|ground beef; tomato; olives; raisins; potato; onion

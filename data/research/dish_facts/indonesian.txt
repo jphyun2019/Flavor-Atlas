@@ -1,6 +1,6 @@
 nasi_goreng|=|nasi goreng; indonesian fried rice; nasgor; nasi goreng special
 soto_ayam|=|soto ayam; indonesian chicken soup; chicken soto; soto lamongan
-rendang|coconut_milk lemongrass galangal turmeric dried_chili kerisik|beef rendang; rendang daging; randang; dry beef curry; padang rendang|beef; shallot; garlic; ginger; makrut lime leaf; turmeric leaf
+rendang|coconut_milk lemongrass galangal turmeric dried_chili kerisik|beef rendang; rendang daging; randang; dry beef curry; padang rendang|beef; shallot; garlic; ginger; makrut lime leaf
 satay|kecap_manis peanuts|sate; satay ayam; sate ayam; chicken satay; satay skewers|chicken or goat or beef; shallot; garlic; lime; lontong
 gado_gado|peanuts kecap_manis terasi|gado gado; indonesian salad peanut sauce; gado2|cabbage; bean sprouts; tofu; tempeh; boiled egg; potato
 bakso|white_pepper fried_shallot|bakso; meatball soup; baso; indonesian meatballs|beef; tapioca starch; noodles; beef broth; garlic; celery leaf
@@ -31,7 +31,7 @@ ayam_bakar|kecap_manis|ayam bakar; grilled chicken indonesian; bbq chicken indon
 pepes_ikan|turmeric candlenut lemon_basil|pepes ikan; banana leaf fish; pepes|carp or mackerel; tomato; shallot; garlic; chili; banana leaf
 gudeg|palm_sugar coconut_milk|gudeg; jackfruit stew; gudeg jogja|young jackfruit; boiled egg; chicken; teak leaves; salam leaf; krecek
 sambal_goreng_ati|sambal coconut_milk|sambal goreng ati; chicken liver sambal; sambel goreng|chicken or beef liver; potato; petai; galangal; shallot; garlic
-dendeng_balado|dried_chili|dendeng balado; crispy beef chili; dendeng|thin-sliced beef; red chili; shallot; garlic; lime
+dendeng_balado|dried_chili|dendeng balado; crispy beef chili; dendeng|thin-sliced beef; shallot; garlic; lime
 sate_padang|turmeric galangal cumin|sate padang; padang satay; satay padang|beef or tongue; rice flour gravy; garlic; ginger; lontong; fried shallots
 sate_lilit|coconut terasi lemongrass|sate lilit; balinese satay; minced fish satay|minced fish or pork; shallot; garlic; turmeric; makrut lime leaf; palm sugar
 lawar|coconut terasi|lawar; balinese lawar; lawar bali|green beans; minced pork; pork blood; shallot; garlic; chili

@@ -97,7 +97,6 @@
 ],
 "adana_kebab": [
 "minced lamb",
-"red pepper",
 "lavash",
 "onion",
 "grilled tomato"
@@ -1757,7 +1756,6 @@
 "basmati rice",
 "chicken or mutton",
 "yogurt",
-"onion",
 "ginger",
 "garlic"
 ],
@@ -4226,7 +4224,6 @@
 ],
 "country_ham_red_eye_gravy": [
 "black coffee",
-"ham drippings",
 "biscuits",
 "grits"
 ],
@@ -4754,7 +4751,6 @@
 ],
 "dendeng_balado": [
 "thin-sliced beef",
-"red chili",
 "shallot",
 "garlic",
 "lime"
@@ -6935,7 +6931,6 @@
 "tomato"
 ],
 "guava_duff": [
-"guava",
 "flour",
 "butter",
 "sugar",
@@ -8362,7 +8357,6 @@
 ],
 "kampot_pepper_crab": [
 "crab",
-"green Kampot pepper",
 "garlic",
 "oyster sauce",
 "scallion"
@@ -8789,8 +8783,7 @@
 "khanom_tako": [
 "mung bean or rice flour",
 "sugar",
-"water chestnuts or corn",
-"pandan leaf cups"
+"water chestnuts or corn"
 ],
 "khao_jee_pate": [
 "baguette",
@@ -9664,7 +9657,6 @@
 "kulolo": [
 "taro",
 "brown sugar",
-"coconut",
 "ti leaves"
 ],
 "kumpir": [
@@ -11530,7 +11522,6 @@
 "curry leaves"
 ],
 "mirchi_vada": [
-"large green chilies",
 "potato",
 "chickpea flour",
 "amchur",
@@ -12379,7 +12370,7 @@
 "shallot",
 "rice paper",
 "lettuce and herbs",
-"peanut and liver sauce"
+"pork liver"
 ],
 "new_york_pizza": [
 "pizza dough",
@@ -12389,7 +12380,6 @@
 ],
 "ngam_nguv": [
 "chicken",
-"pickled limes",
 "mushrooms",
 "garlic",
 "scallion"
@@ -12397,7 +12387,6 @@
 "ngapyaw_baung": [
 "banana",
 "sugar",
-"coconut cream",
 "poppy seeds"
 ],
 "ngo_hiang": [
@@ -14810,8 +14799,7 @@
 "beef or kidneys",
 "potato",
 "carrot",
-"onion",
-"pickle brine"
+"onion"
 ],
 "ratatouille": [
 "eggplant",
@@ -14932,8 +14920,7 @@
 "shallot",
 "garlic",
 "ginger",
-"makrut lime leaf",
-"turmeric leaf"
+"makrut lime leaf"
 ],
 "reuben": [
 "corned beef",
@@ -18890,7 +18877,6 @@
 ],
 "xiaochao_rou": [
 "pork belly",
-"long green chilies",
 "garlic"
 ],
 "xiaoji_dun_mogu": [

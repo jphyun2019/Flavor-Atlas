@@ -12,7 +12,7 @@ sach_ko_ang|lemongrass kroeung|sach ko ang; khmer beef skewers; cambodian beef s
 samlor_prahal|prahok kroeung|samlor prahal; khmer soup|fish; mixed vegetables; Thai eggplant; pumpkin; herbs
 samlor_korko|kroeung prahok|samlor korko; khmer vegetable stew; national soup cambodia|catfish or pork; green papaya; pumpkin; green banana; eggplant; toasted rice
 prahok_ktis|prahok coconut_milk kroeung|prahok ktis; prahok dip; pork coconut dip|ground pork; pea eggplants; palm sugar; raw vegetables; makrut lime leaf
-kampot_pepper_crab|black_pepper|kampot pepper crab; crab with green pepper; kdam chha mrech|crab; green Kampot pepper; garlic; oyster sauce; scallion
+kampot_pepper_crab|black_pepper|kampot pepper crab; crab with green pepper; kdam chha mrech|crab; garlic; oyster sauce; scallion
 bai_chha|soy_sauce|cambodian fried rice; bai cha; bay chha|rice; egg; Chinese sausage or pork; garlic; scallion; shrimp
 babor|fish_sauce ginger|borbor; khmer rice porridge; cambodian congee|rice; chicken or pork; bean sprouts; fried garlic; scallion; salted egg
 phlea_sach_ko|lime fish_sauce|beef salad; phlea sach ko; lime cured beef|beef; lemongrass; bean sprouts; bell pepper; mint; peanuts
@@ -21,7 +21,7 @@ yao_hon|coconut_milk|yao hon; khmer hot pot; cambodian hot pot|beef; seafood; na
 khor_sach_chrouk|palm_sugar fish_sauce|khor sach chrouk; caramelized pork eggs; braised pork khmer|pork belly; boiled eggs; bamboo shoots; garlic; star anise
 chha_kreung_sach_ko|kroeung lemongrass|lemongrass beef stir fry; chha kroeung; khmer beef stir fry|beef; bell pepper; onion; holy basil; peanuts; long beans
 mee_katang|oyster_sauce soy_sauce|mee katang; cantonese style noodles khmer; gravy noodles|wide rice noodles; beef or pork; Chinese broccoli; carrot; egg; cornstarch
-ngam_nguv|lime|ngam nguv; pickled lime chicken soup|chicken; pickled limes; mushrooms; garlic; scallion
+ngam_nguv|lime|ngam nguv; pickled lime chicken soup|chicken; mushrooms; garlic; scallion
 num_banh_chao|turmeric coconut_milk|banh chao; khmer crepe; num banh chao|rice flour; ground pork; shrimp; bean sprouts; lettuce and herbs; peanuts
 num_ansom|coconut_milk|num ansom; banana leaf rice cake; ansom chek|sticky rice; pork belly and mung beans or banana; banana leaf
 chek_chien||fried banana; chek chien; banana fritters khmer|banana; rice flour; sesame seeds; coconut; oil

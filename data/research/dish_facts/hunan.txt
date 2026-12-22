@@ -1,6 +1,6 @@
 duojiao_yutou|pickled_chili ginger|duo jiao yu tou; chopped chili fish head; steamed fish head; fish head with chilies|bighead carp head; garlic; scallion; douchi; hot oil
 maos_braised_pork|shaoxing dark_soy star_anise dried_chili|mao shi hong shao rou; chairman mao pork; mao braised pork; hunan red braised pork|pork belly; sugar; ginger; garlic
-xiaochao_rou|fresh_chili douchi soy_sauce|nong jia xiao chao rou; hunan pork; farmer pork; pork with chili; xiao chao rou|pork belly; long green chilies; garlic
+xiaochao_rou|fresh_chili douchi soy_sauce|nong jia xiao chao rou; hunan pork; farmer pork; pork with chili; xiao chao rou|pork belly; garlic
 kouwei_xia|dried_chili huajiao chili_oil|kou wei xia; spicy crayfish; hunan crawfish; mala crayfish; changsha crawfish|crawfish; garlic; ginger; perilla; beer
 lawei_hezheng|larou douchi|la wei he zheng; steamed cured meats; hunan cured meat; preserved meat steam|smoked chicken; smoked fish; chili; lard
 dongan_chicken|rice_vinegar dried_chili ginger huajiao|dong an zi ji; dongan chicken; vinegar chicken; hunan chicken|chicken; scallion; garlic; rice wine

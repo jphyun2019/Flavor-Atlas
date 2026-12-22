@@ -62,6 +62,10 @@ describe('checkDish', () => {
     expect(JSON.stringify(m.reqs[0].content)).toContain('kimchi in a pancake');
     expect((await s.check(b.checkId as string, P, NOW))?.input.name).toBe('kimchi jeon');
   });
+  it('leaves out of "also" what is already an ingredient', async () => {
+    const r = await checkDish(await store(), fake(answer({ draft: draft({ also: ['flour', 'soy sauce', 'kimchi'] }) })), P, { name: 'kimchi jeon' }, NOW);
+    expect(body(r)).toMatchObject({ draft: { ingredients: ['soy_sauce'], also: ['flour', 'kimchi'] } });
+  });
   it('limits pending proposals and checks per day', async () => {
     const s = await store(), m = fake(answer());
     for (let i = 0; i < 3; i++) expect(body(await checkDish(s, m, P, { name: `kimchi jeon ${i}` }, NOW)).verdict).toBe('new');

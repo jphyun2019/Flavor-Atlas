@@ -51,7 +51,7 @@ xoi_gac|coconut_milk|red sticky rice; gac rice; xoi gac tet|sticky rice; gac fru
 che_troi_nuoc|ginger coconut_milk|glutinous rice balls ginger syrup; banh troi nuoc; floating rice balls|sticky rice flour; mung bean paste; sugar; sesame seeds
 banh_tet|fish_sauce black_pepper|cylindrical sticky rice cake; banh tet tet; southern rice cake|sticky rice; pork belly; mung beans; coconut milk; banana leaf
 banh_gio|fish_sauce black_pepper|pyramid dumpling; banh gio hanoi; leaf rice dumpling|rice flour; ground pork; wood ear mushrooms; onion; banana leaf; pork broth
-nem_lui|lemongrass fish_sauce peanuts|nem nuong; grilled pork skewers; lemongrass pork skewers; nem lui hue|minced pork; garlic; shallot; rice paper; lettuce and herbs; peanut and liver sauce
+nem_lui|lemongrass fish_sauce peanuts|nem nuong; grilled pork skewers; lemongrass pork skewers; nem lui hue|minced pork; garlic; shallot; rice paper; lettuce and herbs; pork liver
 cha_lua|fish_sauce black_pepper|gio lua; vietnamese ham; pork roll; vietnamese bologna|pounded pork; potato starch; garlic; banana leaf
 mi_vit_tiem|soy_sauce star_anise cinnamon|braised duck noodles; mi vit tiem; duck egg noodle soup|duck leg; egg noodles; shiitake; bok choy; dang gui; pickled papaya
 bun_mam|mam_nem lemongrass|fermented fish noodle soup; bun mam mien tay; mekong noodle soup|rice vermicelli; snakehead fish; shrimp; roast pork; eggplant; water lily stems
