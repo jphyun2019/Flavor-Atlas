@@ -128,8 +128,8 @@ export function painting(k: number): HTMLCanvasElement {
       const rim = !inDisc(8, x, Math.round(y * 1.45));
       put(c, 12 + x, 12 + y, rim ? (y < 0 ? '#f3e9d8' : '#b9a684') : FOOD[(Math.floor((x + 10) / 4) + Math.floor((y + 8) / 3) * 2 + pass + k) % FOOD.length]);
     }
-    // the brush tip at the row being painted
-    const by = Math.min(21, 4 + Math.floor(at / 7)), bx = 4 + (at * 3) % 16;
+    // the brush tip at the row being painted, kept inside the tile
+    const by = Math.min(21, 4 + Math.floor(at / 7)), bx = 3 + (at * 3) % 15;
     if (at < 112) { put(c, bx, by, '#f3e9d8', 2, 2); put(c, bx + 2, by - 2, '#8a5a2a', 2, 2); put(c, bx + 4, by - 4, '#c98a4a', 2, 2); }
   });
   return cv;
