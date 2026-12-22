@@ -3778,7 +3778,10 @@
 "hui_guo_rou": [
 "doubanjiang",
 "douchi",
-"tianmianjiang"
+"tianmianjiang",
+"soy_sauce",
+"shaoxing",
+"ginger"
 ],
 "huimian": [
 "star_anise",
@@ -4385,7 +4388,8 @@
 ],
 "khao_niao": [],
 "khao_niao_mamuang": [
-"coconut_milk"
+"coconut_milk",
+"pandan"
 ],
 "khao_niao_sangkhaya": [
 "coconut_milk",
@@ -5396,7 +5400,8 @@
 "dried_chili"
 ],
 "mango_pomelo_sago": [
-"coconut_milk"
+"coconut_milk",
+"condensed_milk"
 ],
 "mangu": [],
 "mannish_water": [

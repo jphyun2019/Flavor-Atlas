@@ -32,7 +32,7 @@ new sprites, but it never controls points. See PLAN.md for the roadmap and curre
 | `supabase/migrations/` | Database schema and row-level security (apply with the Supabase connector) |
 | `web/api/` | Vercel functions: every database write (`_lib/handlers.ts` holds the logic, tested with `memStore`) |
 | `tools/seed.py` | Upserts the shared catalog into Supabase; `--player <id>` rewrites a player's imported cooks |
-| `data/research/dish_facts/` | Hand-written per-cuisine dish ingredients and search aliases (`id|ingredients|aliases`); `tools/merge_dish_facts.py` turns them into `data/dish_ingredients.json` and `data/aliases.json` |
+| `data/research/dish_facts/` | Hand-written per-cuisine dish ingredients and search aliases (`id|ingredients|aliases`, plus an optional 4th field for what else is in it); `tools/merge_dish_facts.py` turns them into `data/dish_ingredients.json`, `data/aliases.json` and `data/dish_also.json` |
 | `data/extra_ingredients.json` | Pantry ingredients added after the research pass (amchur, Old Bay, sage) |
 
 ## Commands
@@ -83,6 +83,9 @@ module (they start with `// @ts-nocheck`; new modules must be strict TypeScript)
 | `motion.ts`, `motion.css` | UI motion: `play`, `pop`, `hop`, `stagger`, `fillBar`, button presses; panels enter and leave in CSS |
 | `fx.ts` | Particles over the page (sparks, dust, steam, stars, XP orbs, confetti) |
 | `pages.ts`, `icons.ts` | The page leaf between rooms; animated toolbar icons and waiting pictures |
+| `quests.ts` | Quest preview: the dropdown by the name and the quests page |
+| `travel.ts`, `chart.ts` | Travel page: the sea chart, courses and dish ideas for new lands (`game/ideas.ts` picks them from `generated/ideas.json`; they never give points) |
+| `dex.ts` | Loads the signature lists; names and pictures of any ingredient (a plain container until it has a sprite) |
 | `cover.ts` | Loading cover: the pot and the pixel iris, also closed over the reload after a save |
 | `celebrate.ts`, `game/party.ts` | Reward scene after a cook; `partyOf` lists what changed between two server snapshots (XP and the awards that paid it, region and ingredient bars) |
 | `arrive.ts`, `mapfx.ts` | Back on the map after a cook: the dish lands, colour spreads, stars pop; map particles and dish poses |

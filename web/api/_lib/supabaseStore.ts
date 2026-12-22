@@ -212,6 +212,7 @@ export function supabaseStore(db: SupabaseClient = serviceClient()): Store {
       const r = await db.from('dishes').insert({
         id, name: d.name, native: d.native ?? null, roman: d.roman ?? null, english: d.english ?? null, cuisines: d.cuisines,
         ingredients: d.ingredients, category: d.category, source: 'player', added_by: addedBy, status: 'pending',
+        also: d.also ?? [], lineage: d.lineage ?? [], lineage_type: d.lineageType ?? null, lineage_note: d.lineageNote ?? null,
         proposal: d.proposal, sprite: d.sprite,
       }).select(DISH_COLS).single();
       if (r.error?.code === UNIQUE) throw new TakenError('dish exists');

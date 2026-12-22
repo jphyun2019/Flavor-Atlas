@@ -46,6 +46,8 @@ def build(player: str | None) -> dict[str, list[str]]:
     # hand-written ingredient lists (tools/merge_dish_facts.py); Jonny's own dishes keep their flavors below
     dish_ings = json.loads((ROOT / 'data' / 'dish_ingredients.json').read_text())
 
+    dish_also = json.loads((ROOT / 'data' / 'dish_also.json').read_text())
+
     dishes: dict[str, dict] = {}
     for cid, c in sg['cuisines'].items():
         if cid not in known:
@@ -57,7 +59,7 @@ def build(player: str | None) -> dict[str, list[str]]:
             dishes[d['id']] = {'id': d['id'], 'name': d['name'], 'native': d.get('native'), 'roman': d.get('roman'),
                                'cuisines': [cid], 'category': d.get('category'), 'tier': d.get('tier'),
                                'rarity': d.get('rarity'), 'abroad': bool(d.get('abroad')), 'links': d.get('links'),
-                               'ingredients': dish_ings.get(d['id'], [])}
+                               'ingredients': dish_ings.get(d['id'], []), 'also': dish_also.get(d['id'], [])}
     for r in dishes.values():
         bad = [i for i in r['ingredients'] if i not in ings]
         if bad:

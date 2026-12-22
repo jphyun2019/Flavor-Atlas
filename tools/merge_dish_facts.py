@@ -1,9 +1,10 @@
 """Merges the hand-written dish facts (data/research/dish_facts/<cuisine>.txt) into
-data/dish_ingredients.json and data/aliases.json. Ingredient ids must be known: signatures.json,
+data/dish_ingredients.json, data/aliases.json and data/dish_also.json. Ingredient ids must be known: signatures.json,
 cuisine_data.json, or data/extra_ingredients.json (pantry ingredients added after the research, kept
 apart so a signatures rebuild cannot drop them).
 
-Line format: <dish id>|<ingredient ids, space separated; "=" keeps the dish's existing list>|<aliases; separated>
+Line format: <dish id>|<ingredient ids, space separated; "=" keeps the dish's existing list>|<aliases; separated>[|<what else is in it; separated>]
+The optional last field names the untracked rest of the dish (meat, starch, vegetables) for its "Also in it" line.
   python3 tools/merge_dish_facts.py          check and write
   python3 tools/merge_dish_facts.py --check  check only"""
 import json, re, sys, unicodedata
@@ -36,15 +37,15 @@ for d in dishes.values():
         if n:
             owner.setdefault(norm(n), d['id'])
 
-errors, ingredients, aliases, seen = [], {}, {}, set()
+errors, ingredients, aliases, also, seen = [], {}, {}, {}, set()
 for f in sorted(FACTS.glob('*.txt')):
     for n, line in enumerate(f.read_text().splitlines(), 1):
         if not line.strip():
             continue
         parts = line.split('|')
-        if len(parts) != 3:
-            errors.append(f'{f.name}:{n} needs 3 fields'); continue
-        did, ings, als = (p.strip() for p in parts)
+        if len(parts) not in (3, 4):
+            errors.append(f'{f.name}:{n} needs 3 or 4 fields'); continue
+        did, ings, als, rest = (p.strip() for p in [*parts, ''][:4])
         if did not in dishes:
             errors.append(f'{f.name}:{n} unknown dish {did}'); continue
         if did in seen:
@@ -59,6 +60,8 @@ for f in sorted(FACTS.glob('*.txt')):
             if bad:
                 errors.append(f'{f.name}:{n} {did} unknown ingredients {bad}')
             ingredients[did] = list(dict.fromkeys(ids))
+        if rest:
+            also[did] = [a.strip() for a in rest.split(';') if a.strip()]
         out, keys = [], set()
         own = {norm(dishes[did]['name']), norm(dishes[did].get('roman') or '')}
         for a in als.split(';'):
@@ -84,4 +87,5 @@ if '--check' in sys.argv:
 
 (ROOT / 'data/dish_ingredients.json').write_text(json.dumps(dict(sorted(ingredients.items())), ensure_ascii=False, indent=0) + '\n')
 (ROOT / 'data/aliases.json').write_text(json.dumps(dict(sorted(aliases.items())), ensure_ascii=False, indent=0) + '\n')
-print('wrote data/dish_ingredients.json, data/aliases.json')
+(ROOT / 'data/dish_also.json').write_text(json.dumps(dict(sorted(also.items())), ensure_ascii=False, indent=0) + '\n')
+print('wrote data/dish_ingredients.json, data/aliases.json, data/dish_also.json')

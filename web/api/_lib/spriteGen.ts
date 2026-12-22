@@ -68,7 +68,7 @@ export async function spriteDraft(s: Store, m: Model, player: string, target: Sp
       if (!admin) return { status: 409, body: { error: 'has_sprite' } };
       kind = 'redraw';
     }
-    subject = { cuisine: d.cuisines[0], name: d.name, native: d.native, roman: d.roman, english: d.english, category: d.category ?? 'dish', ingredients: d.ingredients };
+    subject = { cuisine: d.cuisines[0], name: d.name, native: d.native, roman: d.roman, english: d.english, category: d.category ?? 'dish', ingredients: d.ingredients, also: [], lineage: [], lineageType: null, lineageNote: null };
     key = d.id;
     dishId = d.id;
   } else {

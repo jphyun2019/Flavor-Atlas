@@ -10,8 +10,7 @@ import type { Size } from './game/types';
 import type { SavedProgress } from './player';
 import { asEl, canvas, imgHtml, levelDisc, up } from './pix';
 import { dome } from './icons';
-import { silhouette } from './art';
-import { loadDex, type Dex } from './book';
+import { ingPic, loadDex, type Dex } from './dex';
 import { onFlagLoad } from './flags';
 import { flagShort } from './flagpole';
 import { PUFF, STAR, STEAM_T, burst, confetti, dust, mid, orbs, steam } from './fx';
@@ -98,8 +97,7 @@ function spans(n: number): number[] {
 const awardHtml = (a: Award, dex: Dex, span: number) => `<div class="aw" style="--s:${span}" data-k="${a.kind}"><i></i><span>${esc(awardText(a, dex))}</span><b>+${num(a.xp)}</b></div>`;
 function gainHtml(g: Gain, dex: Dex, span: number): string {
   const name = g.kind === 'ingredient' ? ingName(g.id, dex) : czName(g.id);
-  // ingredients without a sprite yet show the pantry's silhouette
-  const pic = g.kind === 'ingredient' ? imgHtml(up(ISPR[g.id] ?? silhouette(dex.ingredients[g.id]?.[2]?.replace(' ', '_') ?? 'other', g.id)), 'spr up') : '';
+  const pic = g.kind === 'ingredient' ? imgHtml(up(ingPic(g.id)), 'spr up') : '';
   return `<div class="pz" style="--s:${span}" data-k="${g.kind}"><span class="pi">${pic}</span><span class="pb"><span class="pt"><b>${esc(name)}</b>${g.add ? `<em>+${g.add}</em>` : ''}</span>${barHtml(g.runs.at(-1)!)}`
     + `<span class="pt"><span class="pv">${valueText(g, g.kind === 'ingredient' ? g.level : g.stars)}</span><small>${countText(g)}</small></span></span></div>`;
 }

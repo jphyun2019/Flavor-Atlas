@@ -10,7 +10,7 @@ function toCanvas(g,w=SZ,h=SZ){const c=document.createElement('canvas');c.width=
 function makeSprite(fn,id){const g=G();try{fn(g,rng(seedOf(id)))}catch(e){console.warn('sprite',id,e);pile(g,rng(1),{c:'#bbbbbb'})}return toCanvas(outline(g))}
 const DSPR={},ISPR={},URL_={};
 D.dishes.forEach(d=>DSPR[d.id]=d.sprite?.v===1?toCanvas(drawSteps(d.sprite.steps,d.sprite.seed??seedOf(d.id))):makeSprite(DA[d.id]||(g=>plate(g)),d.id));
-D.ingredients.forEach(i=>ISPR[i.id]=makeSprite(IA[i.id]||P.c('#bbbbbb',[]),i.id));
+new Set([...D.ingredients.map(i=>i.id),...Object.keys(IA)]).forEach(id=>ISPR[id]=makeSprite(IA[id]||P.c('#bbbbbb',[]),id));
 const urlOf=(c,k)=>URL_[k]??=c.toDataURL();
 const dImg=id=>`<img class="spr" alt="" src="${urlOf(DSPR[id],'d'+id)}">`;
 const iImg=id=>`<img class="spr" alt="" src="${urlOf(ISPR[id],'i'+id)}">`;

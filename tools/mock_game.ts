@@ -55,6 +55,11 @@ const QUEUE = {
 /** A dish the player has not cooked, for the "new dish" scenes. */
 const NEW_DISH: Row = { id: 'tacos_al_pastor', name: 'Tacos al pastor', native: 'Tacos al pastor', roman: null, english: 'Marinated pork tacos', cuisines: ['mexican'], ingredients: ['cumin', 'guajillo', 'lime'],
   lineage: [], lineage_type: null, lineage_note: null, also: [], note: null, sprite: { v: 1, steps: PICKED.tacos_al_pastor, model: 'hand', chosenBy: 'x', createdAt: NOW }, status: 'live', category: 'street', aliases: [], added_by: null, source: 'research' };
+/** Researched dishes already cooked: one with untracked parts and undrawn ingredients, one whose lineage comes from `links`. */
+const RESEARCHED: Row[] = [
+  { ...NEW_DISH, id: 'hui_guo_rou', name: 'Twice-cooked pork', native: '回锅肉', english: null, cuisines: ['sichuan'], ingredients: ['doubanjiang', 'douchi', 'tianmianjiang', 'soy_sauce', 'shaoxing', 'ginger'], also: ['pork belly', 'garlic sprouts or leek', 'green pepper', 'sugar'], sprite: steps('yakisoba') },
+  { ...NEW_DISH, id: 'ramen', name: 'Ramen', native: 'ラーメン', english: null, cuisines: ['japanese'], ingredients: ['soy_sauce', 'chicken_stock', 'nori'], links: [{ type: 'descends', cuisine: 'northern_chinese', note: 'Grew out of Chinese wheat noodle soups sold in Yokohama.' }], sprite: steps('yakisoba') },
+];
 /** The save as it stands after `extra` cooks, scored by the real rules; `lift` moves the XP so a level can be crossed. */
 function saveWith(extra: string[], lift: number): typeof progress {
   const { dishes, cooks: log, data } = inputsFromData(CD);
@@ -83,7 +88,7 @@ export async function page(b: any, w: number, h: number, opts: { pending?: numbe
     const one = (r.request().headers().accept ?? '').includes('vnd.pgrst.object');
     let body: unknown = [];
     if (u.pathname.endsWith('/cooks')) {
-      body = sel.startsWith('dish') ? [...cooks, ...extra.map(dish => ({ dish }))] : [
+      body = sel.startsWith('dish') ? [...cooks, ...RESEARCHED.map(d => ({ dish: d.id })), ...extra.map(dish => ({ dish }))] : [
         { id: 'c3', cooked_at: '2026-12-15T23:10:00Z', note: 'Added extra garlic, less sugar.', imported: false },
         { id: 'c2', cooked_at: '2026-12-02T00:30:00Z', note: null, imported: false },
         { id: 'c1', cooked_at: null, note: null, imported: true },
@@ -91,7 +96,7 @@ export async function page(b: any, w: number, h: number, opts: { pending?: numbe
     } else if (u.pathname.endsWith('/dishes')) {
       const idIn = u.searchParams.get('id') ?? '';
       if (u.searchParams.get('source') === 'eq.player') body = PLAYER_DISHES;
-      else if (idIn.startsWith('in.')) { const ids = new Set(idIn.slice(4, -1).split(',')); body = [...CD.dishes.filter(d => ids.has(d.id)).map(rowOf), ...[...PLAYER_DISHES, NEW_DISH].filter(d => ids.has(d.id as string))]; }
+      else if (idIn.startsWith('in.')) { const ids = new Set(idIn.slice(4, -1).split(',')); body = [...CD.dishes.filter(d => ids.has(d.id)).map(rowOf), ...[...PLAYER_DISHES, ...RESEARCHED, NEW_DISH].filter(d => ids.has(d.id as string))]; }
       else if (idIn.startsWith('eq.')) { const id = idIn.slice(3); body = id === NEW_DISH.id ? NEW_DISH : { id, name: id, cuisines: ['korean'], status: 'live', sprite: null, aliases: [] }; }
     }
     await r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(one && Array.isArray(body) ? body[0] ?? null : body) });

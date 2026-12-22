@@ -3,7 +3,7 @@
 import { st } from './state';
 import { DB, FH, FS, FW, HB, MODE, dishes, hubs } from './world';
 import { INL, OWNI, idmap } from './land';
-import { $, CNT, D, ING, REG, esc } from './core';
+import { $, CNT, D, REG, esc } from './core';
 import { V, ch, clampS, cw, fly } from './view';
 import { DSPR, ISPR, dImg, iImg } from './sprites';
 import { nextStar } from './game/rules';
@@ -11,7 +11,8 @@ import { flagPole, starRow } from './flagpole';
 import { onFlagLoad } from './flags';
 import { imgHtml } from './pix';
 import { iTally } from './kit';
-import { buildHud, cookAgain, setSheetOpener } from './hud';
+import { buildHud, cookAgain, setSheetOpener, setVisit } from './hud';
+import { ingName, ingNative, ingPic } from './dex';
 import { cookHistory, player, reloadKeepingView, removeCook } from './player';
 import { dust, mid } from './fx';
 import { fillBar, play, pop, stagger } from './motion';
@@ -36,8 +37,9 @@ function head(title,nat,sub,hue,right=''){return `${CLIP}<div class="ph"><div cl
 const TALLY=[1,2,3].map(n=>imgHtml(iTally(n),'tally'));
 function tally(n){return `<span class="tl3" title="${esc(CNT[Math.min(3,n)]||'')}">${TALLY[Math.min(3,Math.max(1,n))-1]}</span>`}
 const row=o=>`<button class="row" data-dish="${esc(o.d.id)}">${dImg(o.d.id)}<span class="nm"><b>${esc(o.d.name)}</b>${o.d.native&&o.d.native!==o.d.name?`<small>${esc(o.d.native)}</small>`:''}</span>${tally(o.n)}</button>`;
-const ingRow=f=>{const g=ING[f];return g?`<div class="row ing">${iImg(f)}<span class="nm"><b>${esc(g.name)}</b>${g.native?`<small>${esc(g.native)}</small>`:''}</span></div>`:''};
-const ingDot=f=>{const g=ING[f];return g?`<span class="ingd" data-tip="${esc(g.name)}">${iImg(f)}</span>`:''};
+const iPic=f=>imgHtml(ingPic(f),'spr');
+const ingRow=f=>`<div class="row ing">${iPic(f)}<span class="nm"><b>${esc(ingName(f))}</b>${ingNative(f)?`<small>${esc(ingNative(f))}</small>`:''}</span></div>`;
+const ingDot=f=>`<span class="ingd" data-tip="${esc(ingName(f))}">${iPic(f)}</span>`;
 const flagOf=H=>imgHtml(flagPole(H.id,H.disc),'flag');
 // flag pictures load on first use, so an open card swaps its flag in when the picture arrives
 onFlagLoad(()=>{const el=card.querySelector('.ph .flag');if(el&&st.sel?.kind==='hub')el.src=flagPole(st.sel.id,st.sel.disc).toDataURL()});
@@ -101,6 +103,7 @@ function openSheet(){
 sheet.addEventListener('click',e=>{if(e.target.closest('.x'))sheet.hidden=true});
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(!sheet.hidden)sheet.hidden=true;else select(null)}});
 setSheetOpener(openSheet);
+setVisit(id=>{const H=HB[id];select(H);focusOn(H)});
 buildHud();
 void DSPR;void ISPR;
 

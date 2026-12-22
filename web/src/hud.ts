@@ -1,6 +1,6 @@
 // The game HUD: level circle with a chosen icon, name, rank and XP, gold, the date, a small
 // quest tracker, and the bottom dock. Every number shown here comes from the rules module.
-import { D, ING, RM, esc } from './core';
+import { esc } from './core';
 import { st } from './state';
 import { DSPR as DSPR_, ISPR as ISPR_ } from './sprites';
 import { dishes, hubs as hubs_ } from './world';
@@ -21,8 +21,11 @@ import { goldStar } from './flagpole';
 import { installArt } from './art';
 import { initBook, openBook } from './book';
 import { initPantry, openPantry } from './pantry';
+import { initQuests, openQuests, questCount, questListHtml, questsIn } from './quests';
+import { initTravel, openTravel } from './travel';
+import { ingName, loadDex } from './dex';
 import { asEl, canvas, disc, discShadow, levelDisc, put, ringOf } from './pix';
-import { K, installKit, iBasket, iBook, iCoin, iJar, iClip, iLetter, iMap, iPot, iScroll, slotCanvas } from './kit';
+import { K, installKit, iBook, iCoin, iJar, iClip, iMap, iPot, iScroll, slotCanvas } from './kit';
 
 // sprites.ts and world.ts are still untyped; give their exports the shapes used here.
 const DSPR = DSPR_ as Record<string, HTMLCanvasElement>;
@@ -93,47 +96,16 @@ function cheer(): void {
   burst(p.x, p.y, { n: 12, speed: 200, life: 0.5, from: 44 });
 }
 
-/* ---------- quests: a small chip that opens a short list ---------- */
-// Quests are picked by the rules module in Phase 6; until then the list is a labelled preview.
-const PREVIEW = [
-  { text: 'Cook a noodle dish from Southeast Asia', n: 0, of: 1 },
-  { text: 'Use sumac for the first time', n: 0, of: 1 },
-  { text: 'Make doenjang-jjigae a staple', n: 2, of: 3 },
-];
+/* ---------- quests: a small chip that opens a short list (the page is quests.ts) ---------- */
 function buildQuests(): void {
-  const done = PREVIEW.filter(q => q.n >= q.of).length;
-  $('#questN').textContent = `${done}/${PREVIEW.length}`;
+  $('#questN').textContent = questCount();
   $('#questIcon').replaceChildren(asEl(iScroll()));
-  const month = new Date().toLocaleString('en-US', { month: 'long' });
-  const list = $('#questList');
-  list.innerHTML = `<h3>${esc(month)} quests <small>preview</small></h3>` + PREVIEW.map(q =>
-    `<div class="q"><span>${esc(q.text)}</span><i><b style="width:${Math.round((q.n / q.of) * 100)}%"></b></i><em>${q.n}/${q.of}</em></div>`).join('');
-  const chip = $('#questChip');
+  const chip = $('#questChip'), list = $('#questList');
+  list.innerHTML = questListHtml();
   chip.onclick = () => {
     list.hidden = !list.hidden;
     chip.setAttribute('aria-expanded', String(!list.hidden));
-    if (!list.hidden) {
-      stagger(list.querySelectorAll('h3, .q'), 45);
-      list.querySelectorAll<HTMLElement>('.q i b').forEach((b, i) => fillBar(b, 160 + i * 60));
-    }
-  };
-}
-
-/* ---------- travel: the list of world regions ---------- */
-function buildTravel(): void {
-  const t = $('#travel');
-  type Hub = { c: { region: string }; disc: boolean };
-  const rows = D.regions.map((r: { id: string; name: string; hue: number }) => {
-    const L = (hubs as Hub[]).filter(H => H.c.region === r.id), n = L.filter(H => H.disc).length;
-    return `<button data-r="${esc(r.id)}"><i style="background:hsl(${r.hue} 50% 55%)"></i><span>${esc(r.name)}</span><b>${n}/${L.length}</b></button>`;
-  }).join('');
-  t.innerHTML = `<h3>Travel</h3><div class="tl">${rows}<button data-r="*"><i style="background:#fff4dc"></i><span>Whole world</span><b>${(hubs as Hub[]).filter(H => H.disc).length}/${hubs.length}</b></button></div>`;
-  t.onclick = e => {
-    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-r]');
-    if (!b) return;
-    const r = b.dataset.r!;
-    fly(viewFor(boxOf(r === '*' ? hubs : (hubs as Hub[]).filter(H => H.c.region === r), 20)));
-    t.hidden = true;
+    if (!list.hidden) questsIn(list);
   };
 }
 
@@ -143,21 +115,19 @@ let openSheet: () => void = () => {};
 export function setSheetOpener(f: () => void): void {
   openSheet = f;
 }
-const popups = ['#travel'];
-const ROOMS = ['#book', '#pantry', '#sheet', '#profile', '#cook', '#queue'];
-/** Only one full-size room (dish book, pantry) at a time. */
+/** Fly to a cuisine and open its card (set by ui.ts). */
+let visit: (cuisine: string) => void = () => {};
+export function setVisit(f: (cuisine: string) => void): void {
+  visit = f;
+}
+const ROOMS = ['#book', '#pantry', '#sheet', '#profile', '#cook', '#queue', '#questRoom', '#travel'];
+/** Only one full-size room at a time. */
 function closeRooms(keep: string): void {
   endTurn();
   for (const r of ROOMS) if (r !== keep) $(r).hidden = true;
 }
-function only(sel: string | null): void {
-  for (const p of popups) if (p !== sel) $(p).hidden = true;
-  if (!sel) return;
-  $(sel).hidden = !$(sel).hidden;
-  if (!$(sel).hidden) stagger($(sel).querySelectorAll('h3, button'), 22);
-}
 /** The order rooms sit in, so turning to a later one goes forward. */
-const ORDER = ['#profile', '#cook', '#book', '#pantry', '#sheet', '#queue'];
+const ORDER = ['#profile', '#cook', '#questRoom', '#book', '#pantry', '#travel', '#sheet', '#queue'];
 /** Open a room (it rises in, styles in motion.css), or turn over to it from the room already open,
  *  like a page. Opening a room closes the map card; the same key again closes the room. */
 function room(sel: string, open: () => Promise<void>): void {
@@ -192,14 +162,13 @@ function syncDock(): void {
   if ($('#queue').hidden && waiting === 0) $('#queueChip').hidden = true;
 }
 
+// every button opens a page; Share and Market join when they have one (PLAN.md Phases 8 and 6)
 const ITEMS: DockItem[] = [
   { key: 'E', label: 'Cooked it', icon: iPot, act: () => room('#cook', () => openCook()), main: true, room: '#cook' },
-  { key: '1', label: 'Quests', icon: iScroll, act: () => $('#questChip').click() },
+  { key: '1', label: 'Quests', icon: iScroll, act: () => room('#questRoom', openQuests), room: '#questRoom' },
   { key: '2', label: 'Dish book', icon: iBook, act: () => room('#book', () => openBook()), room: '#book' },
   { key: '3', label: 'Pantry', icon: iJar, act: () => room('#pantry', () => openPantry()), room: '#pantry' },
-  { key: '4', label: 'Travel', icon: iMap, act: () => only('#travel') },
-  { key: '5', label: 'Share', icon: iLetter, act: () => toast('Share cards arrive in Phase 8.') },
-  { key: '6', label: 'Market', icon: iBasket, act: () => toast('The market opens with gold in Phase 6.') },
+  { key: '4', label: 'Travel', icon: iMap, act: () => room('#travel', openTravel), room: '#travel' },
 ];
 /** Jonny's queue: a chip under the quests, shown to admins only while dishes are waiting (not on the dock). */
 const openQ = () => room('#queue', () => openQueue());
@@ -246,7 +215,7 @@ function buildDock(): void {
     const it = ITEMS.find(i => i.key.toLowerCase() === e.key.toLowerCase());
     if (it) { const b = document.querySelector<HTMLElement>(`.dk[data-key="${it.key}"]`)!; press(b); b.click(); }
     if (e.key.toLowerCase() === 'q' && isAdmin() && waiting > 0) openQ();
-    if (e.key === 'Escape') { only(null); closeRooms(''); }
+    if (e.key === 'Escape') closeRooms('');
   });
 }
 
@@ -256,6 +225,9 @@ export function buildHud(): void {
   installArt();
   initBook();
   initPantry();
+  initQuests();
+  initTravel({ visit: id => visit(id), cook: cookAgain });
+  void loadDex(); // names of ingredients outside the first pantry
   initCook(toast);
   initQueue(setBadge);
   if (isAdmin() && new URLSearchParams(location.search).has('spike')) void import('./spike').then(m => m.openSpike());
@@ -279,7 +251,6 @@ export function buildHud(): void {
   });
   $('#avatar').onclick = () => (player().signedIn ? room('#profile', openProfile) : showMenu());
   buildQuests();
-  buildTravel();
   buildDock();
   // Canvas text needs the pixel font loaded; redraw anything drawn before it arrived.
   Promise.all(['12px Galmuri11', 'bold 12px Galmuri11', '10px Galmuri9', '8px Galmuri7'].map(f => document.fonts.load(f)))
@@ -301,7 +272,6 @@ export function buildHud(): void {
 
 /* ---------- once per load: the reward of the cook just saved, then news from the queue ---------- */
 const dishName = (id: string) => player().dishes.find(d => d.id === id)?.name ?? id.replace(/_/g, ' ');
-const ingName = (id: string) => (ING as Record<string, { name: string }>)[id]?.name ?? id.replace(/_/g, ' ');
 function afterSave(): void {
   const news = player().notices.map(n => n.kind === 'approved' ? `${dishName(n.dish)} was approved. Its cooks count now.`
     : n.kind === 'merged' ? `Your dish was merged into ${dishName(n.into ?? '')}. Its cooks moved there.`
