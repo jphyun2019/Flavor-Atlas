@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { AiRequest, Model } from './ai.js';
 import { checkDish, submitDish } from './dishCheck.js';
+import { draftOf } from './dishDraft.js';
 import { memStore } from './memStore.js';
 import type { Store } from './store.js';
 
@@ -9,7 +10,7 @@ const Q = '00000000-0000-4000-8000-00000000000b';
 const NOW = '2026-12-17T12:00:00.000Z';
 const AT = '2026-12-17T06:00:00-05:00';
 const LIVE = { status: 'live' as const, source: 'research' as const, addedBy: null };
-const draft = (over = {}) => ({ cuisine: 'korean', name: 'Kimchi pancake', native: '김치전', roman: 'kimchijeon', english: null, category: 'snack', ingredients: ['soy_sauce', 'unobtainium'], untracked: ['kimchi'], ...over });
+const draft = (over = {}) => ({ cuisine: 'korean', name: 'Kimchi pancake', native: '김치전', roman: 'kimchijeon', english: null, category: 'snack', ingredients: ['soy_sauce', 'unobtainium'], also: ['kimchi', 'flour'], lineage: ['chinese', 'japanese', 'korean'], lineage_type: 'descends', lineage_note: 'A test ancestor.', ...over });
 const answer = (over = {}) => ({ same_as: null, close_to: ['japchae', 'made_up'], accept: true, reason: 'A common Korean pancake.', draft: draft(), ...over });
 
 function fake(json: unknown): Model & { reqs: AiRequest[] } {
@@ -56,7 +57,7 @@ describe('checkDish', () => {
     const s = await store(), m = fake(answer());
     const r = await checkDish(s, m, P, { name: 'kimchi jeon', description: 'kimchi in a pancake' }, NOW);
     const b = body(r);
-    expect(b).toMatchObject({ verdict: 'new', draft: { name: 'Kimchi pancake', cuisine: 'korean', ingredients: ['soy_sauce'] }, close: [{ id: 'japchae' }] });
+    expect(b).toMatchObject({ verdict: 'new', draft: { name: 'Kimchi pancake', cuisine: 'korean', ingredients: ['soy_sauce'], also: ['kimchi', 'flour'], lineage: ['japanese'], lineageType: 'descends', lineageNote: 'A test ancestor.' }, close: [{ id: 'japchae' }] });
     // the player's words reach the check only as fenced data
     expect(JSON.stringify(m.reqs[0].content)).toContain('kimchi in a pancake');
     expect((await s.check(b.checkId as string, P, NOW))?.input.name).toBe('kimchi jeon');
@@ -118,6 +119,16 @@ describe('submitDish', () => {
     expect(d).toMatchObject({ status: 'pending', addedBy: P, cuisines: ['korean'], sprite: { v: 1, chosenBy: P }, proposal: { input: { name: 'kimchi jeon' } } });
     expect((await s.cooks(P)).map(c => c.dish)).toEqual([d.id]);
     expect((body(r).progress as { xp: number }).xp).toBe(0);
+  });
+  it('saves what else is in the dish and its lineage', async () => {
+    const s = await store(), saved: unknown[] = [], real = s.insertPendingDish.bind(s);
+    s.insertPendingDish = (id, d, by) => { saved.push(d); return real(id, d, by); };
+    expect((await submitDish(s, P, await ready(s), NOW)).status).toBe(201);
+    expect(saved[0]).toMatchObject({ also: ['kimchi', 'flour'], lineage: ['japanese'], lineageType: 'descends', lineageNote: 'A test ancestor.' });
+  });
+  it('accepts a check made before those fields existed', () => {
+    const { also: _a, lineage: _l, lineage_type: _t, lineage_note: _n, ...old } = draft();
+    expect(draftOf({ draft: old })).toMatchObject({ name: 'Kimchi pancake', also: [], lineage: [], lineageType: null, lineageNote: null });
   });
   it('joins instead when someone submitted the same dish first', async () => {
     const s = await store();

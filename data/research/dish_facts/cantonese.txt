@@ -36,7 +36,7 @@ salt_and_pepper_tofu|five_spice fresh_chili|jiu yim tofu; salt pepper tofu; frie
 red_bean_soup|dried_tangerine_peel rock_sugar|hung dau sa; red bean dessert; adzuki bean soup; tong sui
 black_sesame_soup|sesame_seeds rock_sugar|zi ma wu; black sesame paste; sesame soup; chi ma wu
 dau_fu_fa|ginger|douhua; tofu pudding; tau foo fah; dou fu hua; tofu flower
-mango_pomelo_sago|coconut_milk|yeung chi gam lo; mango sago; mango pomelo dessert; mango sago pomelo
+mango_pomelo_sago|coconut_milk condensed_milk|yeung chi gam lo; mango sago; mango pomelo dessert; mango sago pomelo|mango; pomelo; sago pearls; evaporated milk; sugar
 double_skin_milk||seung pei nai; milk pudding; double layer milk; shuang pi nai
 sweet_potato_ginger_soup|ginger rock_sugar|ginger sweet potato soup; faan syu tong sui; sweet potato dessert soup
 baked_pork_chop_rice|ketchup worcestershire_sauce|guk zyu paa faan; hong kong baked pork chop rice; cha chaan teng rice

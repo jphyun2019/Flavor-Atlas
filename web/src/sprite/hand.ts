@@ -126,6 +126,8 @@ const IA={
  white_pepper:P.c('#e8dfcc',['#c9bda4','#fff8ea']),
  peperoncino:P.c('#b52d1b',['#f2c24a','#7a150c']),
  sambal:P.c('#d43a20',['#f3c94a','#8a1a10']),
+ tianmianjiang:g=>tub(g,{body:'#b8322a',paste:'#4a2414',label:'#f6e6c0',mark:'#7a2a16'}),
+ condensed_milk:g=>{el(g,12,20,7.4,1.8,'#8f9aa2');rc(g,5,6,14,14,'#f7f1e0');rc(g,5,6,2,14,'#ffffff');rc(g,17,6,2,14,'#cfc6b0');rc(g,5,10,14,7,'#3a78b8');rc(g,5,10,2,7,'#5f9ad4');rc(g,17,10,2,7,'#285a90');rc(g,9,12,6,3,'#fff6dc');el(g,12,6,7.4,2.2,'#c3ccd2');el(g,12,5.8,6,1.5,'#fff3d4');el(g,11,5.4,3,.8,'#ffffff')},
  douchi:P.c('#1e1612',['#4a3a2e','#6b5a4a']),
  aonori:P.c('#3f8f3a',['#2c6a2a','#7cc05a']),
  beni_shoga:P.c('#e23d57',['#ff8098','#b82640']),

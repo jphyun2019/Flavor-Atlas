@@ -49,7 +49,7 @@ gaeng_tai_pla|turmeric terasi|kaeng tai pla; fish organ curry; southern curry
 gai_pad_med_mamuang|oyster_sauce dried_chili|cashew chicken; gai pad med mamuang; chicken cashew
 thai_suki|chili_sauce|suki; thai sukiyaki; suki nam; mk suki
 pa_thong_ko||patongko; thai donut; chinese crullers thai; youtiao thai
-khao_niao_mamuang|coconut_milk|mango sticky rice; khao niew mamuang; sticky rice mango
+khao_niao_mamuang|coconut_milk pandan|mango sticky rice; khao niew mamuang; sticky rice mango|ripe mango; glutinous rice; sugar; salt; toasted mung beans
 tub_tim_grob|coconut_milk|red rubies; tab tim krob; water chestnut rubies; tub tim krob
 bua_loy|coconut_milk pandan|bua loi; rice balls in coconut milk; bualoy
 khanom_krok|coconut_milk|coconut pudding pancakes; khanom krok; coconut rice cakes

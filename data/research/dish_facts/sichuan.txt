@@ -4,7 +4,7 @@ shuizhu_yu|=|shui zhu yu; water boiled fish; sichuan boiled fish; fish in chili 
 shuizhu_rou|doubanjiang dried_chili huajiao chili_flakes|shui zhu rou pian; water boiled pork; boiled pork slices; pork in chili oil
 chongqing_xiaomian|=|chongqing noodles; xiao mian; chongqing small noodles; spicy chongqing noodles
 kaoyu|=|kao yu; grilled fish; wanzhou grilled fish; chongqing grilled fish; roast fish
-hui_guo_rou|doubanjiang douchi tianmianjiang|twice cooked pork; hui guo rou; double cooked pork; return to pot pork
+hui_guo_rou|doubanjiang douchi tianmianjiang soy_sauce shaoxing ginger|twice cooked pork; hui guo rou; double cooked pork; return to pot pork|pork belly; garlic sprouts or leek; green pepper; sugar
 yuxiang_qiezi|pickled_chili doubanjiang black_vinegar ginger|yu xiang qie zi; fish fragrant eggplant; garlic eggplant; spicy eggplant; yuxiang eggplant
 yuxiang_rousi|pickled_chili doubanjiang black_vinegar ginger|yu xiang rou si; fish fragrant pork; shredded pork garlic sauce; yuxiang pork
 kung_pao_chicken|dried_chili huajiao black_vinegar peanuts|gong bao chicken; kung po chicken; gongbao jiding; kung pao; gung bao chicken

@@ -2,9 +2,9 @@
 // Cooked dishes show their sprite; dishes not cooked yet stay dark and locked (their sprite is drawn
 // only when first cooked). Rarity shows as the rim of the entry: plain, silver-blue, or gold, with gems.
 // No completion percentage: stars already measure progress. All counts come from the rules module.
-import { D, ING, esc } from './core';
-const ingName = (f: string): string => (ING as Record<string, { name: string }>)[f]?.name ?? f;
-import { DSPR as DSPR_, ISPR as ISPR_ } from './sprites';
+import { D, esc } from './core';
+import { ingName, ingPic, loadDex, type Dex } from './dex';
+import { DSPR as DSPR_ } from './sprites';
 import { dishes as dishes_ } from './world';
 import { currentState, playerDishes, type CatalogRow } from './player';
 import { imgHtml, up } from './pix';
@@ -16,21 +16,9 @@ import { endTurn, turn } from './pages';
 import { RM } from './rm';
 
 const DSPR = DSPR_ as Record<string, HTMLCanvasElement>;
-const ISPR = ISPR_ as Record<string, HTMLCanvasElement>;
-interface Cooked { d: { id: string; name: string; native: string; english?: string; roman?: string; flavors: string[]; cuisine: string }; n: number }
+interface Cooked { d: { id: string; name: string; native: string; english?: string; roman?: string; flavors: string[]; cuisine: string; also?: string[]; lineage?: string[]; lineageNote?: string | null }; n: number }
 const cookedList = dishes_ as unknown as Cooked[];
 const GS = currentState();
-
-export interface Dex {
-  cuisines: Record<string, { dishes: [string, string, string, string, string, string, string[]?][]; matches: Record<string, string>; pantry: string[] }>;
-  ingredients: Record<string, [string, string, string]>;
-}
-let dexP: Promise<Dex> | null = null;
-/** The signature lists, loaded on first use (about 250 KB). */
-export function loadDex(): Promise<Dex> {
-  if (!dexP) dexP = import('./generated/dex.json').then(m => m.default as unknown as Dex);
-  return dexP;
-}
 
 interface Entry {
   no: number; id: string; name: string; native: string; roman: string; rarity: string; category: string;
@@ -83,16 +71,20 @@ function entryHtml(e: Entry): string {
     `<span class="no">${e.no}</span>${imgHtml(up(DSPR[e.cooked.d.id]), 'spr up')}<span class="pips${n === 3 ? ' full' : ''}">${'<i></i>'.repeat(n)}</span></button>`;
 }
 
+const czName = (id: string) => (D.cuisines as CuisineInfo[]).find(c => c.id === id)?.name;
 /** The preview note for a cooked dish. */
 function infoHtml(e: Entry): string {
   const o = e.cooked!;
   const n = Math.min(3, o.n);
-  const ings = o.d.flavors.filter(f => ISPR[f]);
-  return `<aside class="bnote nb"><div class="pic">${imgHtml(up(DSPR[o.d.id]), 'spr big')}</div>` +
+  const ings = o.d.flavors, also = o.d.also ?? [], line = (o.d.lineage ?? []).filter(id => czName(id));
+  return `<aside class="bnote nb"><div class="bn"><div class="pic">${imgHtml(up(DSPR[o.d.id]), 'spr big')}</div><div class="bt">` +
     `<p class="no">No.${pad(e.no)}${e.rarity !== 'common' && RARITY[e.rarity] ? ` <span class="rar ${esc(e.rarity)}">${esc(RARITY[e.rarity])}</span>` : ''}</p>` +
     `<h3>${esc(e.name)}</h3>` + (e.native && e.native !== e.name ? `<p class="nat">${esc(e.native)}</p>` : '') +
-    `<p class="cnt">${TALLY[n - 1]}</p>` +
-    (ings.length ? `<div class="ings">${ings.map(f => `<span class="tg" data-tag="${esc(ingName(f))}">${imgHtml(ISPR[f], 'spr')}</span>`).join('')}</div>` : '') + `</aside>`;
+    `<p class="cnt">${TALLY[n - 1]}</p></div></div>` +
+    (ings.length ? `<div class="ings">${ings.map(f => `<span class="tg" data-tag="${esc(ingName(f))}">${imgHtml(ingPic(f), 'spr')}</span>`).join('')}</div>` : '')
+    + (also.length ? `<h4>Also in it</h4><p>${esc(also.join(', '))}</p>` : '')
+    + (line.length ? `<h4>Lineage</h4>${o.d.lineageNote ? `<p>${esc(o.d.lineageNote)}</p>` : ''}<div class="tags">${line.map(id => `<button class="tag" data-cu="${esc(id)}">${esc(czName(id)!)}</button>`).join('')}</div>` : '')
+    + `</aside>`;
 }
 
 /** Every cuisine's entries in one scroll, each under its own heading, in the side list's order. */
@@ -235,7 +227,7 @@ export function initBook(): void {
     const t = e.target as HTMLElement;
     if (t.closest('.x')) { book.hidden = true; return; }
     const cu = t.closest<HTMLElement>('[data-cu]');
-    if (cu) { void turnTo(cu.dataset.cu!); return; }
+    if (cu) { if (cu.closest('.bnote')) { pinned = null; pick(null); } void turnTo(cu.dataset.cu!); return; }
     const en = t.closest<HTMLElement>('.ent[data-no]');
     if (en) { pinned = byNo.get(Number(en.dataset.no)) ?? null; pick(pinned); return; }
     if (!t.closest('.bnote')) { pinned = null; pick(null); }

@@ -101,6 +101,10 @@ export interface NewDish {
   cuisines: string[];
   ingredients: string[];
   category: string;
+  also?: string[];
+  lineage?: string[];
+  lineageType?: string | null;
+  lineageNote?: string | null;
 }
 
 export interface NewIngredient {

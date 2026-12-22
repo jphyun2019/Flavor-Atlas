@@ -266,25 +266,36 @@ const SHAPE_FOR: Record<string, string[]> = {
   nut: ['sack', 'jar', 'tin'], cheese: ['box', 'crock'], dairy: ['bottle', 'box'], cured_meat: ['bundle', 'box'],
   other: ['jar', 'box', 'tin', 'sack'],
 };
+/** Body, light side and label band for each type, for ingredients in use that have no drawing yet. */
+const TINT: Record<string, [body: string, light: string, band: string]> = {
+  spice: ['#b8622c', '#e79a52', '#f6e6c0'], sauce: ['#5a2c18', '#a8623a', '#f0d9a0'], paste: ['#8f3a24', '#cf7048', '#f6e6c0'], fat: ['#d9a83a', '#f8dc80', '#fff6dc'],
+  stock: ['#a8804a', '#d9b67a', '#f6e6c0'], herb: ['#4f7f38', '#8fbf62', '#c9a05a'], aromatic: ['#a8794a', '#dcb47c', '#f6e6c0'], garnish: ['#5f8f42', '#a4cc74', '#c9a05a'],
+  citrus: ['#c9a22e', '#f4dc6a', '#fff6dc'], pickle: ['#7f8f3a', '#bccb70', '#f6e6c0'], sweetener: ['#c98a3a', '#f0c070', '#fff6dc'], nut: ['#a87844', '#d8ac74', '#f6e6c0'],
+  cheese: ['#e0b848', '#fbe290', '#fff6dc'], dairy: ['#d8dcd4', '#ffffff', '#7fa6c8'], cured_meat: ['#a84840', '#dc7c6c', '#f6e6c0'], other: ['#8a7a68', '#bcae9a', '#f6e6c0'],
+};
 const silCache = new Map<string, HTMLCanvasElement>();
-/** A dark silhouette for an ingredient of this type, with a faint rim of light on the upper left. */
-export function silhouette(type: string, id = ''): HTMLCanvasElement {
+/** One of the shapes for this type, picked by the ingredient's id, in the given colours. */
+function vessel(type: string, id: string, look: string, [k, H, B]: [string, string, string], line: string): HTMLCanvasElement {
   const opts = SHAPE_FOR[type] ?? SHAPE_FOR.other;
   let h = 0;
   for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-  const s = opts[h % opts.length];
-  let cv = silCache.get(s);
+  const s = opts[h % opts.length], key = `${s}:${look}`;
+  let cv = silCache.get(key);
   if (!cv) {
     const r = SIL[s];
     ({ cv } = canvas(24, 24));
     const c = cv.getContext('2d')!;
-    sprite(c, r, { k: '#2a1c14', H: '#5a4232', B: '#3a2a1f' }, 2, 24 - r.length);
-    // outline the shape one pixel out in near-black, so it reads against the dark cubby
-    outline(c, '#080504');
-    silCache.set(s, cv);
+    sprite(c, r, { k, H, B }, 2, 24 - r.length);
+    outline(c, line);
+    silCache.set(key, cv);
   }
   return cv;
 }
+/** A dark silhouette for an ingredient of this type, with a faint rim of light on the upper left and
+ *  a near-black outline, so it reads against the dark cubby. */
+export const silhouette = (type: string, id = ''): HTMLCanvasElement => vessel(type, id, 'dark', ['#2a1c14', '#5a4232', '#3a2a1f'], '#080504');
+/** A plain container in the type's colour: an ingredient in use that has no drawing of its own yet. */
+export const container = (type: string, id = ''): HTMLCanvasElement => vessel(type, id, type, TINT[type] ?? TINT.other, '#2a160c');
 
 function outline(c: Ctx, col: string): void {
   const w = c.canvas.width, h = c.canvas.height, d = c.getImageData(0, 0, w, h).data;

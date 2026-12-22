@@ -12,16 +12,16 @@
 .leaf{position:fixed;z-index:9;pointer-events:none;image-rendering:pixelated}
 
 /* ---------- panels ---------- */
-#book,#pantry,#profile,#cook,#queue,#sheet,#card,#travel,#questList,#toast,#note,#menu,#signup,#party{
+#book,#pantry,#profile,#cook,#queue,#questRoom,#sheet,#card,#travel,#questList,#toast,#note,#menu,#signup,#party{
  transition:opacity .16s var(--out),translate .24s var(--spring),scale .24s var(--spring),display .16s allow-discrete}
-#book[hidden],#pantry[hidden],#profile[hidden],#cook[hidden],#queue[hidden],#sheet[hidden],#card[hidden],#travel[hidden],#questList[hidden],#toast[hidden],#note[hidden],#menu[hidden],#signup[hidden],#party[hidden]{
+#book[hidden],#pantry[hidden],#profile[hidden],#cook[hidden],#queue[hidden],#questRoom[hidden],#sheet[hidden],#card[hidden],#travel[hidden],#questList[hidden],#toast[hidden],#note[hidden],#menu[hidden],#signup[hidden],#party[hidden]{
  opacity:0;pointer-events:none;transition-timing-function:ease-in;transition-duration:.12s}
-#book[hidden],#pantry[hidden],#profile[hidden],#cook[hidden],#queue[hidden],#sheet[hidden],#travel[hidden],#toast[hidden]{translate:0 20px}
+#book[hidden],#pantry[hidden],#profile[hidden],#cook[hidden],#queue[hidden],#questRoom[hidden],#sheet[hidden],#travel[hidden],#toast[hidden]{translate:0 20px}
 #card[hidden]{translate:32px 0}
 #questList[hidden]{translate:-16px 0}
 #note[hidden],#signup[hidden]{scale:.94}
 @starting-style{
- #book,#pantry,#profile,#cook,#queue,#sheet,#travel{opacity:0;translate:0 28px}
+ #book,#pantry,#profile,#cook,#queue,#questRoom,#sheet,#travel{opacity:0;translate:0 28px}
  #card{opacity:0;translate:48px 0}
  #questList{opacity:0;translate:-24px 0}
  #toast{opacity:0;translate:0 16px}
@@ -45,19 +45,19 @@
 .mb:hover{filter:drop-shadow(0 4px 0 #0d0907) brightness(1.15)}
 .mb:active,.mb.press{translate:0 4px;filter:drop-shadow(0 0 0 #0d0907) brightness(.92);transition-duration:0s}
 .mb:disabled{filter:brightness(.6);translate:0 4px}
-.x,.seg button,.plate:is(button),.tl button,.cu,.hit,.row,.opt,.cz,.pick button,.ent,#avatar{transition:translate .16s var(--spring),scale .16s var(--spring)}
-.x:is(:active,.press),.seg button:is(:active,.press),button.plate:is(:active,.press),.ent.got:is(:active,.press),.pick button:is(:active,.press),#avatar:is(:active,.press),.opt:is(:active,.press){translate:0 4px;transition-duration:0s}
-.tl button:is(:active,.press),.cu:is(:active,.press),.hit:is(:active,.press),button.row:is(:active,.press),.cz:is(:active,.press){translate:4px 0;transition-duration:0s}
+.x,.seg button,.plate:is(button),.cu,.hit,.row,.opt,.cz,.pick button,.ent,.tc,#avatar{transition:translate .16s var(--spring),scale .16s var(--spring)}
+.x:is(:active,.press),.seg button:is(:active,.press),button.plate:is(:active,.press),.ent.got:is(:active,.press),.tc:is(:active,.press),.pick button:is(:active,.press),#avatar:is(:active,.press),.opt:is(:active,.press){translate:0 4px;transition-duration:0s}
+.cu:is(:active,.press),.hit:is(:active,.press),button.row:is(:active,.press),.cz:is(:active,.press){translate:4px 0;transition-duration:0s}
 
 /* list rows lean toward the pointer; sprites on them hop */
 @keyframes tinyhop{0%,100%{translate:0 0}30%{translate:0 -6px}60%{translate:0 0}80%{translate:0 -2px}}
 @media (hover:hover){
- .hit:hover img.spr,button.row:hover img.spr,.dsh:hover img.spr,.bnote .tg:hover img.spr,.ingd:hover img.spr,.pick button:hover canvas,.opt:hover img.spr,.ent.got:hover img.spr,.tl button:hover i{animation:tinyhop .36s steps(9)}
+ .hit:hover img.spr,button.row:hover img.spr,.dsh:hover img.spr,.bnote .tg:hover img.spr,.ingd:hover img.spr,.pick button:hover canvas,.opt:hover img.spr,.ent.got:hover img.spr{animation:tinyhop .36s steps(9)}
  #questChip:hover #questIcon,#queueChip:hover #queueIcon{animation:tinyhop .36s steps(9)}
- .cu:hover span,.tl button:hover span{translate:4px 0}
+ .cu:hover span{translate:4px 0}
  #avatar:hover{translate:0 -4px}
 }
-.cu span,.tl button span{transition:translate .12s}
+.cu span{transition:translate .12s}
 #gold:hover #goldIcon{animation:coin .6s steps(1)}
 @keyframes coin{0%,100%{scale:1 1}16%{scale:.6 1}33%{scale:.2 1}50%{scale:.6 1}66%{scale:1 1}83%{scale:.6 1}}
 #goldIcon,#questIcon{display:block}

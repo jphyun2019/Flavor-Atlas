@@ -4,7 +4,7 @@
 // the page reloads (the map modules read the save at load) and the reward shows once.
 // Spec: docs/superpowers/specs/2026-12-17-cook-logging-and-ai-checks-design.md
 import { D, esc } from './core';
-import { loadDex } from './book';
+import { loadDex } from './dex';
 import { buildIndex, search, type SearchIndex } from './game/search';
 import { levelFor } from './game/tables';
 import {
@@ -177,6 +177,8 @@ function verdictHtml(v: Verdict, name: string): string {
     + `<span class="cz">${flagIcon(d.cuisine)}<span>${esc(czName(d.cuisine))}</span></span></div></div>`
     + `<p class="ink">${esc(v.reason)}</p>`
     + (d.ingredients.length ? `<p class="soft">Flavor ingredients: ${d.ingredients.map(i => esc(i.replace(/_/g, ' '))).join(', ')}</p>` : '')
+    + (d.also?.length ? `<p class="soft">Also in it: ${esc(d.also.join(', '))}</p>` : '')
+    + (d.lineage?.length ? `<p class="soft">Lineage: ${d.lineage.map(c => esc(czName(c))).join(', ')}. ${esc(d.lineageNote ?? '')}</p>` : '')
     + (v.close.length ? `<p class="soft">Close to: ${v.close.map(c => esc(c.name)).join(', ')}</p>` : '')
     + `<p class="soft">It waits for approval before it earns anything.</p>`
     + `<div class="ff"><span class="soft grow">${esc(setsLine())}</span>${player().ai.sprites === 0 ? '' : '<button class="mb main" data-a="confirm">Draw its sprite</button>'}</div></div>`;

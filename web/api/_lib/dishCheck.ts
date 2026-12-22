@@ -37,12 +37,14 @@ const ANSWER_SCHEMA = {
     reason: { type: 'string' },
     draft: {
       type: 'object', additionalProperties: false,
-      required: ['cuisine', 'name', 'native', 'roman', 'english', 'category', 'ingredients', 'untracked'],
+      required: ['cuisine', 'name', 'native', 'roman', 'english', 'category', 'ingredients', 'also', 'lineage', 'lineage_type', 'lineage_note'],
       properties: {
         cuisine: { anyOf: [{ type: 'string' }, { type: 'null' }] }, name: { type: 'string' },
         native: { anyOf: [{ type: 'string' }, { type: 'null' }] }, roman: { anyOf: [{ type: 'string' }, { type: 'null' }] },
         english: { anyOf: [{ type: 'string' }, { type: 'null' }] }, category: { type: 'string', enum: CATEGORIES },
-        ingredients: { type: 'array', items: { type: 'string' } }, untracked: { type: 'array', items: { type: 'string' } },
+        ingredients: { type: 'array', items: { type: 'string' } }, also: { type: 'array', items: { type: 'string' } },
+        lineage: { type: 'array', items: { type: 'string' } }, lineage_type: { anyOf: [{ type: 'string', enum: ['descends', 'fusion'] }, { type: 'null' }] },
+        lineage_note: { anyOf: [{ type: 'string' }, { type: 'null' }] },
       },
     },
   },
@@ -50,13 +52,14 @@ const ANSWER_SCHEMA = {
 
 interface Answer {
   same_as: string | null; close_to: string[]; accept: boolean; reason: string;
-  draft: { cuisine: string | null; name: string; native: string | null; roman: string | null; english: string | null; category: string; ingredients: string[]; untracked: string[] };
+  draft: { cuisine: string | null; name: string; native: string | null; roman: string | null; english: string | null; category: string; ingredients: string[]; also: string[]; lineage: string[]; lineageType: 'descends' | 'fusion'; lineageNote: string | null };
 }
 function parseAnswer(j: unknown): Answer | null {
   if (!isObj(j) || !isObj(j.draft) || typeof j.accept !== 'boolean' || typeof j.reason !== 'string' || !Array.isArray(j.close_to)) return null;
   const d = j.draft;
   if (typeof d.name !== 'string' || !Array.isArray(d.ingredients)) return null;
   const s = (x: unknown) => (typeof x === 'string' && x.trim() ? x.trim().slice(0, NAME_MAX) : null);
+  const words = (x: unknown) => (Array.isArray(x) ? x.filter((w): w is string => typeof w === 'string') : []);
   return {
     same_as: typeof j.same_as === 'string' ? j.same_as : null,
     close_to: j.close_to.filter((x): x is string => typeof x === 'string').slice(0, 3),
@@ -65,7 +68,9 @@ function parseAnswer(j: unknown): Answer | null {
       cuisine: typeof d.cuisine === 'string' ? d.cuisine : null, name: d.name.trim().replace(/\s+/g, ' ').slice(0, NAME_MAX),
       native: s(d.native), roman: s(d.roman), english: s(d.english), category: typeof d.category === 'string' ? d.category : 'other',
       ingredients: d.ingredients.filter((x): x is string => typeof x === 'string'),
-      untracked: Array.isArray(d.untracked) ? d.untracked.filter((x): x is string => typeof x === 'string').slice(0, 8) : [],
+      also: words(d.also).map(x => x.trim().slice(0, 40)).filter(Boolean).slice(0, 10),
+      lineage: words(d.lineage), lineageType: d.lineage_type === 'fusion' ? 'fusion' : 'descends',
+      lineageNote: typeof d.lineage_note === 'string' && d.lineage_note.trim() ? d.lineage_note.trim().slice(0, 200) : null,
     },
   };
 }
@@ -159,10 +164,13 @@ async function checkOnce(s: Store, m: Model, uid: string, body: unknown, now: st
   if (twin?.status === 'pending') return join(twin);
   if (twin) return stop('This dish was turned down for the atlas.');
 
+  // only cuisines on the map, and never its own
+  const lineage = [...new Set(ans.draft.lineage.filter(c => c in sizes && c !== cuisine))].slice(0, 3);
   const draft = {
     cuisine, name: dname, native: ans.draft.native, roman: ans.draft.roman, english: ans.draft.english,
     category: CATEGORIES.includes(ans.draft.category) ? ans.draft.category : 'other',
-    ingredients: [...new Set(ans.draft.ingredients.filter(i => known.has(i)))].slice(0, 8), untracked: ans.draft.untracked,
+    ingredients: [...new Set(ans.draft.ingredients.filter(i => known.has(i)))].slice(0, 8), also: ans.draft.also,
+    lineage, lineageType: lineage.length ? ans.draft.lineageType : null, lineageNote: lineage.length ? ans.draft.lineageNote : null,
   };
   const close = ans.close_to.filter(i => byId.get(i)?.status === 'live').map(i => brief(byId.get(i)!));
   const checkId = await s.putCheck({ player: uid, input: { name, description }, verdict: { draft, reason: ans.reason, close: close.map(c => c.id) }, createdAt: now });
@@ -209,6 +217,7 @@ export async function submitDish(s: Store, uid: string, body: unknown, now: stri
     dish = await s.insertPendingDish(id, {
       name: draft.name, native: draft.native ?? undefined, roman: draft.roman ?? undefined, english: draft.english ?? undefined,
       cuisines: [draft.cuisine], ingredients: draft.ingredients, category: draft.category,
+      also: draft.also, lineage: draft.lineage, lineageType: draft.lineageType, lineageNote: draft.lineageNote,
       proposal: { input: chk.input, check: chk.id, reason: v.reason, close: v.close, createdAt: now },
       // the seed the picker previewed with, so the saved sprite looks exactly like the chosen option
       sprite: { v: 1, steps: held.options[option as number], model: SPRITE_MODEL, chosenBy: uid, createdAt: now, seed: seedOf(`new:${draft.name}`) },

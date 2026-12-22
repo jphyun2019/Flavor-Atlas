@@ -50,6 +50,13 @@ for c in sig.values():
             print('named from id:', p['id'])
 dest = ROOT / 'web/src/generated/dex.json'
 dest.write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')))
+
+# the travel page suggests well-known dishes: per cuisine [id, tracked ingredients], showpieces left out
+dish_ings = json.loads((ROOT / 'data/dish_ingredients.json').read_text())
+ideas = {cid: [[d['id'], dish_ings.get(d['id'], [])] for d in c['dishes'] if d.get('tier') == 'core' and d.get('rarity') != 'legendary']
+         for cid, c in sig.items()}
+(ROOT / 'web/src/generated/ideas.json').write_text(json.dumps(ideas, ensure_ascii=False, separators=(',', ':')))
+print(f"web/src/generated/ideas.json: {sum(map(len, ideas.values()))} dishes")
 print(f'{dest.relative_to(ROOT)}: {len(out["cuisines"])} cuisines, '
       f'{sum(len(c["dishes"]) for c in out["cuisines"].values())} dishes, {len(ings)} ingredients, '
       f'{dest.stat().st_size // 1024} KB')

@@ -44,6 +44,17 @@ interface Player {
 }
 export interface AiLeft { checks: number | null; sprites: number | null }
 
+interface Link { type?: string; cuisine?: string; note?: string }
+/** A dish's ties to other cuisines. Jonny's first dishes have them written out; the researched ones carry `links`. */
+export function lineageOf(r: Record<string, unknown>): Pick<MapDish, 'lineage' | 'lineageType' | 'lineageNote'> {
+  const own = (r.lineage as string[] | null) ?? [], links = Array.isArray(r.links) ? (r.links as Link[]).filter(l => l && l.cuisine) : [];
+  if (own.length || !links.length) return { lineage: own, lineageType: (r.lineage_type as string) ?? null, lineageNote: (r.lineage_note as string) ?? null };
+  return {
+    lineage: [...new Set(links.map(l => l.cuisine!))], lineageType: links[0].type ?? null,
+    lineageNote: [...new Set(links.map(l => l.note).filter(Boolean))].join(' ') || null,
+  };
+}
+
 const EMPTY = (): GameState => derive([], [], inputsFromData(CD).data);
 const NOBODY = { notices: [], pendingCount: null, ai: { checks: 0, sprites: 0 } };
 let P: Player = { signedIn: false, profile: null, dishes: [], state: EMPTY(), loadFailed: false, ...NOBODY };
@@ -85,7 +96,7 @@ export async function loadPlayer(): Promise<void> {
     const ids = [...count.keys()], found: Record<string, unknown>[] = [];
     // batches keep the request URL short however many dishes the player has cooked
     for (let i = 0; i < ids.length; i += 150) {
-      const rows = await db.from('dishes').select('id, name, native, english, roman, cuisines, ingredients, lineage, lineage_type, lineage_note, also, note, sprite, status')
+      const rows = await db.from('dishes').select('id, name, native, english, roman, cuisines, ingredients, lineage, lineage_type, lineage_note, links, also, note, sprite, status')
         .in('id', ids.slice(i, i + 150));
       if (rows.error) throw rows.error;
       found.push(...(rows.data as Record<string, unknown>[]));
@@ -93,8 +104,7 @@ export async function loadPlayer(): Promise<void> {
     const dishes = found.map((r): MapDish => ({
       id: r.id as string, name: r.name as string, native: (r.native as string) ?? null, english: (r.english as string) ?? null,
       roman: (r.roman as string) ?? null, cuisine: (r.cuisines as string[])[0], count: count.get(r.id as string) ?? 0,
-      flavors: r.ingredients as string[], lineage: r.lineage as string[], lineageType: (r.lineage_type as string) ?? null,
-      lineageNote: (r.lineage_note as string) ?? null, also: r.also as string[], note: (r.note as string) ?? null,
+      flavors: r.ingredients as string[], ...lineageOf(r), also: (r.also as string[]) ?? [], note: (r.note as string) ?? null,
       sprite: storedSprite(r.id as string, r.sprite), status: (r.status as MapDish['status']) ?? 'live',
     }));
     const pr = me.progress;
@@ -201,7 +211,7 @@ export const logCook = (b: CookBody) => post('/api/cooks', b) as Promise<Saved>;
 export const removeCook = (id: string) => api(`/api/cooks/${encodeURIComponent(id)}`, { method: 'DELETE' });
 export interface SpriteSet { draftId: string; options: Step[][]; setsLeft?: number | null }
 export const drawSprites = (b: { dish: string } | { checkId: string }) => post('/api/sprites/draft', b) as Promise<SpriteSet>;
-export interface DishDraft { cuisine: string; name: string; native: string | null; roman: string | null; english: string | null; category: string; ingredients: string[] }
+export interface DishDraft { cuisine: string; name: string; native: string | null; roman: string | null; english: string | null; category: string; ingredients: string[]; also?: string[]; lineage?: string[]; lineageNote?: string | null }
 export interface BriefDish { id: string; name: string; native: string | null; cuisines: string[]; sprite: SpriteData | null }
 export type Verdict =
   | { verdict: 'listed'; dish: BriefDish }

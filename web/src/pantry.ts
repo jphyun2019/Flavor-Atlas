@@ -6,8 +6,9 @@ import { DSPR as DSPR_, ISPR as ISPR_ } from './sprites';
 import { dishes as dishes_ } from './world';
 import { currentState } from './player';
 import { imgHtml, up } from './pix';
-import { closeX, lantern, silhouette } from './art';
-import { loadDex, openBookAt, type Dex } from './book';
+import { closeX, lantern } from './art';
+import { openBookAt } from './book';
+import { ingPic, ingShadow, loadDex, type Dex } from './dex';
 import { burst, mid } from './fx';
 import { fillBar, hop, play, pop, stagger } from './motion';
 import { endTurn, turn } from './pages';
@@ -36,8 +37,8 @@ const typeOf = (id: string) => {
 };
 
 function item(id: string, back: boolean): string {
-  const name = dex!.ingredients[id]?.[0] ?? id, on = used.has(id) && ISPR[id];
-  const pic = imgHtml(up(on ? ISPR[id] : silhouette(typeOf(id), id)), 'spr up');
+  const name = dex!.ingredients[id]?.[0] ?? id, on = used.has(id);
+  const pic = imgHtml(up(on ? ingPic(id) : ingShadow(id)), 'spr up');
   // an unknown ingredient is only a shape on the shelf: no hover, no click
   if (!on) return `<span class="it unk${back ? ' bk' : ''}" aria-hidden="true">${pic}</span>`;
   return `<button class="it got${back ? ' bk' : ''}${picked === id ? ' on' : ''}" data-ing="${esc(id)}" data-name="${esc(name)}" aria-label="${esc(name)}">${pic}</button>`;
@@ -47,7 +48,7 @@ function item(id: string, back: boolean): string {
  *  that many unknown ingredients stand on the shelf. */
 function stock(ids: string[], cap = Infinity): string {
   let sorted = [...ids].sort((a, b) => Number(used.has(b)) - Number(used.has(a)) || (GS.ingredients[b]?.score ?? 0) - (GS.ingredients[a]?.score ?? 0));
-  const known = sorted.filter(i => used.has(i) && ISPR[i]).length, hidden = Math.max(0, sorted.length - known - cap);
+  const known = sorted.filter(i => used.has(i)).length, hidden = Math.max(0, sorted.length - known - cap);
   if (hidden) sorted = sorted.slice(0, sorted.length - hidden);
   const nf = Math.ceil(sorted.length / 2), front = sorted.slice(0, nf), back = sorted.slice(nf);
   const out: string[] = [];
@@ -88,13 +89,12 @@ function info(): string {
   const x = `<button class="x" aria-label="Close">×</button>`;
   const [name, native] = dex.ingredients[picked] ?? [picked, ''];
   const mine = cookedList.filter(o => o.d.flavors.includes(picked));
-  if (!mine.length || !ISPR[picked])
-    return '';
+  if (!mine.length) return '';
   const st = GS.ingredients[picked], lvl = st?.level ?? 0;
   // the note's frame shows the level band: wood, copper, silver, gold, then glowing gold from level 10
   const band = lvl >= 10 ? 5 : lvl >= 7 ? 4 : lvl >= 5 ? 3 : lvl >= 3 ? 2 : lvl >= 1 ? 1 : 0;
   const pct = st ? Math.round((st.into / st.next) * 100) : 0;
-  return `<aside class="pnote nb band${band}">${x}<div class="pic">${imgHtml(up(ISPR[picked]), 'spr big')}</div><h3>${esc(name)}</h3>` +
+  return `<aside class="pnote nb band${band}">${x}<div class="pic">${imgHtml(up(ingPic(picked)), 'spr big')}</div><h3>${esc(name)}</h3>` +
     (native && native !== name ? `<p class="nat">${esc(native)}</p>` : '') +
     `<p class="lvl"><b>Lv ${lvl}</b><span class="bar"><i style="width:${pct}%"></i></span></p>` +
     (st ? `<p class="lxp">${st.into} / ${st.next} XP to Lv ${lvl + 1}</p>` : '') +
