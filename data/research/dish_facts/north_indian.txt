@@ -1,7 +1,7 @@
 butter_chicken|garam_masala kasuri_methi butter ginger|murgh makhani; butter chicken masala; chicken makhani; makhani chicken|chicken; tomato; cream; yogurt; cashews; garlic
 dal_makhani|garam_masala kasuri_methi butter|dal makhani; maa ki dal; black lentils butter; makhani dal|black lentils; kidney beans; tomato; cream; ginger; garlic
 chole_bhature|garam_masala anardana tamarind|chole bhature; chhole bhature; chickpea curry with fried bread; chana bhatura|chickpeas; onion; tomato; ginger; flour; yogurt
-biryani|garam_masala saffron mint fried_onion ghee|biryani; biriyani; briyani; chicken biryani; mutton biryani|basmati rice; chicken or mutton; yogurt; onion; ginger; garlic
+biryani|garam_masala saffron mint fried_onion ghee|biryani; biriyani; briyani; chicken biryani; mutton biryani|basmati rice; chicken or mutton; yogurt; ginger; garlic
 rogan_josh|chili_powder fennel_seed ginger|rogan josh; roghan josh; kashmiri lamb curry; rogan gosht|lamb; yogurt; ghee; asafoetida; cardamom
 palak_paneer|garam_masala cumin ginger|palak paneer; spinach paneer; saag paneer|spinach; paneer; onion; tomato; garlic; cream
 samosa|cumin coriander_seed amchur garam_masala|samosa; samosas; potato samosa; singara|flour pastry; potato; green peas; ginger; green chili; oil
@@ -60,7 +60,7 @@ gatte_ki_sabzi|yogurt asafoetida|gatte ki sabzi; gram flour dumpling curry|chick
 ker_sangri|amchur cumin dried_chili|ker sangri; desert beans; rajasthani ker sangri|ker berries; sangri beans; yogurt; mustard oil; raisins; ajwain
 mawa_kachori|cardamom khoya|mawa kachori; sweet kachori; jodhpur kachori|flour; ghee; sugar syrup; almonds; pistachios
 ghewar|ghee saffron|ghewar; ghevar; rajasthani honeycomb sweet|flour; milk; sugar syrup; rabri; almonds
-mirchi_vada|fresh_chili|mirchi vada; mirchi bada; chili fritter|large green chilies; potato; chickpea flour; amchur; oil
+mirchi_vada|fresh_chili|mirchi vada; mirchi bada; chili fritter|potato; chickpea flour; amchur; oil
 galouti_kebab|garam_masala kewra_water saffron|galouti kebab; galawati kebab; lucknow kebab|minced mutton; raw papaya; roasted chickpea flour; ghee; fried onion; paratha
 gushtaba|yogurt cardamom fennel_seed|gushtaba; kashmiri meatballs yogurt|pounded mutton; mutton fat; ghee; dried mint; ginger
 rista|chili_powder fennel_seed|rista; kashmiri red meatballs|pounded mutton; mutton fat; cockscomb or saffron; ginger; shallot

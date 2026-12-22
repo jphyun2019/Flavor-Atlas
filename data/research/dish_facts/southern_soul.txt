@@ -27,7 +27,7 @@ salmon_croquettes||salmon croquettes; salmon patties|canned salmon; egg; cornmea
 neckbones_and_rice||neck bones and rice|pork neckbones; rice; onion; garlic; bell pepper; vinegar
 lima_beans_and_ham_hocks|ham_hock|lima beans ham hocks; butter beans|dried lima beans; onion; garlic; butter; bay leaf
 burgoo||burgoo; kentucky burgoo|mutton or pork or chicken; corn; lima beans; tomato; potato; okra
-country_ham_red_eye_gravy|country_ham|country ham red eye gravy|black coffee; ham drippings; biscuits; grits
+country_ham_red_eye_gravy|country_ham|country ham red eye gravy|black coffee; biscuits; grits
 oxtails||southern oxtails; smothered oxtails|oxtail; onion; garlic; carrot; beef stock; flour
 pigs_feet|pepper_vinegar|pigs feet|pig's feet; onion; garlic; bay leaf; chili flakes
 chitlins|pepper_vinegar hot_sauce|chitlins; chitterlings|pig's intestines; onion; garlic; bell pepper; bay leaf

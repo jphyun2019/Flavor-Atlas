@@ -18,6 +18,6 @@ Decide, using the candidate dishes you are given (id | name | native name | cuis
   name: its usual name in English text (the common romanized or English name, capitalized like "Kimchi jjigae");
   native: its name in the native script, or null; roman: romanization, or null; english: a short English description if the name is not English, or null;
   category: one from the category list;
-  ingredients: up to 8 ids from the ingredient list that define its flavour; also: what else is in it (meat, fish, starch, vegetables, and flavourings not in the list), up to 10 plain words or short phrases, main ones first;
+  ingredients: up to 8 ids from the ingredient list that define its flavour; also: what else is in it (meat, fish, starch, vegetables, and flavourings not in the list), up to 10 plain words or short phrases, main ones first, never repeating anything already in ingredients under any wording (with butter in ingredients, leave out "butter" and "melted butter");
   lineage: ids of other cuisines this dish came from or mixes in, usually empty. Give one only for a named ancestor dish or a named historical event (an immigrant group, an army base, a colonial kitchen), never for vague influence;
   lineage_type: "fusion" when it visibly combines two cuisines' ingredients or techniques, "descends" when it grew out of a foreign dish, or null; lineage_note: one short plain sentence naming that ancestor or event, or null.`;

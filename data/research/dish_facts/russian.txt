@@ -9,7 +9,7 @@ syrniki|sour_cream|syrniki; cottage cheese pancakes; tvorog pancakes|tvorog; egg
 okroshka|kefir dill|okroshka; cold kvass soup; kefir okroshka|cucumber; radish; potato; hard-boiled egg; ham; kvass
 golubtsy|sour_cream|golubtsy; russian cabbage rolls|cabbage; ground beef and pork; rice; carrot; onion; tomato sauce
 ukha|dill bay_leaf|ukha; russian fish soup|perch or pike or salmon; potato; carrot; onion; black peppercorns
-rassolnik|pickled_cucumber|rassolnik; pickle soup|pearl barley; beef or kidneys; potato; carrot; onion; pickle brine
+rassolnik|pickled_cucumber|rassolnik; pickle soup|pearl barley; beef or kidneys; potato; carrot; onion
 chicken_kiev|butter dill|chicken kiev; chicken kyiv; kotleta po kievski|chicken breast; garlic; breadcrumbs; egg; flour; oil
 pozharsky_cutlets|butter|pozharsky cutlets; chicken cutlets russian|minced chicken; cream; white bread; breadcrumbs; egg
 kotlety||kotlety; russian meat patties; kotleti|ground beef and pork; bread soaked in milk; onion; egg; breadcrumbs

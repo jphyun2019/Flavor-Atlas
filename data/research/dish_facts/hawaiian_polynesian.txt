@@ -23,6 +23,6 @@ manapua|hoisin_sauce|manapua; char siu bao hawaii|flour; yeast; char siu pork; s
 squid_luau|coconut_milk|squid luau|squid or octopus; taro leaves; butter; onion
 pipikaula|soy_sauce hawaiian_salt|pipikaula; hawaiian beef jerky|beef flank; garlic; sugar; chili
 oxtail_soup|ginger|oxtail soup hawaii|oxtail; peanuts; shiitake; star anise; mustard greens; cilantro
-kulolo|coconut_milk|kulolo; taro coconut pudding|taro; brown sugar; coconut; ti leaves
+kulolo|coconut_milk|kulolo; taro coconut pudding|taro; brown sugar; ti leaves
 malasadas||malasadas; portuguese doughnuts hawaii|flour; yeast; eggs; evaporated milk; sugar; oil
 shave_ice|li_hing_mui|shave ice; hawaiian shaved ice|shaved ice; fruit syrups; ice cream; adzuki beans; mochi

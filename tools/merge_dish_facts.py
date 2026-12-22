@@ -21,10 +21,36 @@ def norm(s: str) -> str:
     return re.sub(r'[^\w]|_', '', s)
 
 
+# The same rule as web/src/game/also.ts: "also in it" never repeats one of the dish's own ingredients.
+FORM = set('fresh melted softened salted unsalted grated shredded chopped sliced minced toasted roasted extra virgin '
+           'juice zest wedge slice leaf'.split())
+SAME = {'clarified butter': 'ghee', 'tahini': 'sesame paste', 'coriander leaf': 'cilantro', 'green chili': 'chili',
+        'red chili': 'chili', 'long green chili': 'chili', 'large green chili': 'chili', 'chili pepper': 'chili',
+        'spring onion': 'scallion', 'green onion': 'scallion'}
+
+
+def key(s: str) -> str:
+    s = re.sub(r"[^\w' ]", ' ', re.sub(r'\(.*?\)', ' ', s.lower()).replace('_', ' '))
+    words = ['chili' if w in ('chilies', 'chiles', 'chile') else 'leaf' if w == 'leaves'
+             else w[:-1] if len(w) > 3 and w.endswith('s') and not w.endswith('ss') else w for w in s.split()]
+    full = ' '.join(words)
+    if full in SAME:
+        return SAME[full]
+    kept = ' '.join(w for w in words if w not in FORM) or full
+    return SAME.get(kept, kept)
+
+
+def repeats(rest: list[str], names: list[str]) -> list[str]:
+    has = {key(n) for n in names}
+    return [a for a in rest if key(a) in has or any(key(p) in has for p in re.split(r' (?:or|and) ', a))]
+
+
 sg = json.loads((ROOT / 'data/signatures.json').read_text())
 cd = json.loads((ROOT / 'data/cuisine_data.json').read_text())
 new_ings = json.loads((ROOT / 'data/extra_ingredients.json').read_text())
 known_ings = {i['id'] for i in sg['ingredients']} | {i['id'] for i in cd['ingredients']} | {i['id'] for i in new_ings}
+
+ing_names = {i['id']: i['name'] for i in [*sg['ingredients'], *cd['ingredients'], *new_ings]}
 
 dishes = {}
 for cid, c in sg['cuisines'].items():
@@ -62,6 +88,10 @@ for f in sorted(FACTS.glob('*.txt')):
             ingredients[did] = list(dict.fromkeys(ids))
         if rest:
             also[did] = [a.strip() for a in rest.split(';') if a.strip()]
+            own_ings = ingredients.get(did, mine.get(did, []))
+            twice = repeats(also[did], [n for i in own_ings if i in known_ings for n in (i, ing_names[i])])
+            if twice:
+                errors.append(f'{f.name}:{n} {did} repeats its own ingredients in "also in it": {twice}')
         out, keys = [], set()
         own = {norm(dishes[did]['name']), norm(dishes[did].get('roman') or '')}
         for a in als.split(';'):
@@ -74,6 +104,11 @@ for f in sorted(FACTS.glob('*.txt')):
             keys.add(k); out.append(a)
         if out:
             aliases[did] = out[:MAX_ALIASES]
+
+for d in cd['dishes']:
+    twice = repeats(d.get('also', []), [n for i in d.get('flavors', []) if i in known_ings for n in (i, ing_names[i])])
+    if twice:
+        errors.append(f'cuisine_data.json {d["id"]} repeats its own ingredients in "also in it": {twice}')
 
 missing = [d for d in dishes if d not in seen]
 for e in errors:

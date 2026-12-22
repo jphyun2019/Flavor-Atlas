@@ -1,6 +1,7 @@
 // New dishes: the AI check (is it real, is it already listed, which cuisine, a cleaned draft) and the
 // submit that creates the pending dish with its sprite and first cook, all or nothing.
 // Spec: "New dishes" in docs/superpowers/specs/2026-12-17-cook-logging-and-ai-checks-design.md.
+import { withoutRepeats } from '../../src/game/also.js';
 import { buildIndex, norm, search } from '../../src/game/search.js';
 import { aiLeft, allowance, runAi, type Model } from './ai.js';
 import { CHECK_SYSTEM } from './checkPrompt.js';
@@ -166,10 +167,11 @@ async function checkOnce(s: Store, m: Model, uid: string, body: unknown, now: st
 
   // only cuisines on the map, and never its own
   const lineage = [...new Set(ans.draft.lineage.filter(c => c in sizes && c !== cuisine))].slice(0, 3);
+  const used = [...new Set(ans.draft.ingredients.filter(i => known.has(i)))].slice(0, 8);
   const draft = {
     cuisine, name: dname, native: ans.draft.native, roman: ans.draft.roman, english: ans.draft.english,
     category: CATEGORIES.includes(ans.draft.category) ? ans.draft.category : 'other',
-    ingredients: [...new Set(ans.draft.ingredients.filter(i => known.has(i)))].slice(0, 8), also: ans.draft.also,
+    ingredients: used, also: withoutRepeats(ans.draft.also, ingredients.filter(i => used.includes(i.id)).flatMap(i => [i.id, i.name])),
     lineage, lineageType: lineage.length ? ans.draft.lineageType : null, lineageNote: lineage.length ? ans.draft.lineageNote : null,
   };
   const close = ans.close_to.filter(i => byId.get(i)?.status === 'live').map(i => brief(byId.get(i)!));

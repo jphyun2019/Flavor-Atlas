@@ -55,7 +55,7 @@ bua_loy|coconut_milk pandan|bua loi; rice balls in coconut milk; bualoy|sticky r
 khanom_krok|coconut_milk|coconut pudding pancakes; khanom krok; coconut rice cakes|rice flour; sugar; scallion or corn; salt
 khao_niao_sangkhaya|coconut_milk pandan palm_sugar|sticky rice custard; sangkhaya; coconut custard sticky rice|sticky rice; eggs; salt
 khanom_buang|coconut|thai crispy pancakes; khanom bueang; thai crepes|rice flour and mung bean flour; meringue cream; egg yolk threads; sugar; dried shrimp
-khanom_tako|coconut_milk pandan|tako; coconut pandan pudding; khanom tako|mung bean or rice flour; sugar; water chestnuts or corn; pandan leaf cups
+khanom_tako|coconut_milk pandan|tako; coconut pandan pudding; khanom tako|mung bean or rice flour; sugar; water chestnuts or corn
 luk_chup|coconut_milk|luk chup; marzipan fruits; mung bean fruits|mung beans; sugar; agar; food colouring
 oh_eaw||o aew; oh eaw phuket; banana jelly shaved ice|banana and fig seed jelly; shaved ice; red beans; grass jelly; red syrup
 roti_gluay|condensed_milk|banana roti; roti kluay; thai pancake banana|flour dough; banana; egg; butter; sugar
