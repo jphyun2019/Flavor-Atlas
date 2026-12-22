@@ -21,6 +21,7 @@ new sprites, but it never controls points. See PLAN.md for the roadmap and curre
 | `geo/` | Node scripts: Patterson projection, territories (country, province and state to cuisine), climate zones, lakes, rasterization |
 | `tools/sprites.py` | Tree, shrub, rock and floating-object sprites (leaf-clump canopies, 3 to 4 variants each) -> `build/props.png` |
 | `tools/paint_map.py` | Paints the whole map at art-pixel resolution -> `dist/terrain.png`, `dist/info.png`, `build/art.json` |
+| `tools/plan_land.py` | Plans what each territory grows with its stars: building plot, animal and crop spots -> `web/src/generated/plots.json`; flowers -> `web/public/bloom.png` |
 | `tools/export_web.py` | Copies map outputs into the web app (`web/public/*.png`, `web/src/generated/*.json`) |
 | `tools/check_places.py` | Checks about 190 reference places land in the right cuisine and that no territory has enclosed patches |
 | `tools/screenshot.js` | Playwright screenshots of the site at fixed views; reports page errors |
@@ -44,8 +45,8 @@ npm test                                      # rules module unit tests (Vitest)
 npm run shots [url]                           # screenshots into build/shot_*.png (default url: dev server with ?debug)
 npx --prefix web vite-node tools/shots_cook.ts # cook, new-dish and queue screens against a mocked backend (see the file for the dev server line)
 npx --prefix web vite-node tools/film.ts [scene] # animation clips: newdish again feast rooms sprites map hud title queue phone (needs ffmpeg)
-npm run sprites && npm run paint && npm run export   # after changing tree sprites or map painting
-npm run all                                   # full map rebuild: geo + sprites + paint + export + check (about 4 minutes)
+npm run sprites && npm run paint && npm run export && npm run plan   # after changing tree sprites or map painting
+npm run all                                   # full map rebuild: geo + sprites + paint + export + plan + check (about 4 minutes)
 npm run check                                 # place and enclosed-patch checks
 ```
 
@@ -76,6 +77,8 @@ module (they start with `// @ts-nocheck`; new modules must be strict TypeScript)
 | `state.ts` | Mutable values shared across modules (`st.sel`, `st.anim`, ...) |
 | `menu.ts` | Title screen and the chef form (sign-up after first Google sign-in, and editing) |
 | `profile.ts` | Profile page from the avatar: rank, stats, favorite cuisine, home, icon picker |
+| `flagpole.ts` | Map icon of a cuisine: its flag on a pole and the row of five star slots |
+| `grow.ts`, `houses.ts` | What a land shows for its stars: flowers, crops and gold coast (painted in by `land.ts`), animals, and the stall, market or restaurant on its planned plot |
 | `minimap.ts` | Small world map for picking and showing a home (map units, same as the endpoint) |
 | `motion.ts`, `motion.css` | UI motion: `play`, `pop`, `hop`, `stagger`, `fillBar`, button presses; panels enter and leave in CSS |
 | `fx.ts` | Particles over the page (sparks, dust, steam, stars, XP orbs, confetti) |
@@ -141,6 +144,8 @@ Spec: `docs/superpowers/specs/2026-12-16-accounts-and-saves-design.md`. Supabase
 - Region fit uses each territory's main landmass plus nearby pieces (so Alaska does not stretch
   American); archipelagos add the nearest islands until 70% of the territory is in view.
 - Detroit sits on the US and Canada border; `check_places.py` may report it at some pixel sizes.
+- Flowers are not in `terrain.png`; a land has none until its first star. Flowers, animals and buildings are planned once for all
+  67 territories by `npm run plan` (after `npm run export`) and shown by star count.
 - Map changes need `npm run export` before the site sees them.
 - Vercel runs `web/api` as plain Node ESM without bundling, so relative imports in `web/api` and
   `web/src/game` must end in `.js` (TypeScript and Vite map them to the `.ts` files).

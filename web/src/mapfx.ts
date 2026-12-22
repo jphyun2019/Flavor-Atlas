@@ -6,7 +6,7 @@ import { RM } from './rm';
 
 type Ctx = CanvasRenderingContext2D;
 export interface MapDishObj { x: number; y: number; w: number; H: Hub; held?: boolean; d: { id: string; name: string }; n: number }
-export interface Hub { id: string; x: number; y: number; bx?: number; by?: number; c: { name: string } }
+export interface Hub { id: string; x: number; y: number; bx?: number; by?: number; c: { name: string }; cs: { stars: number }; stage?: number }
 
 /* ---------- particles, in map units; sizes in art pixels ---------- */
 interface P { x: number; y: number; vx: number; vy: number; g: number; t: number; life: number; frames: FrameSet; tone: Tone }

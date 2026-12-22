@@ -1,6 +1,7 @@
 // Coming back to the map after a cook was saved: the iris opens over the dish's land, the dish
 // drops in (or hops, if it was there already), and what it changed shows on the map: colour
 // spreading over a new cuisine, a landmark gaining its star.
+import { stageOf } from './houses';
 import { openCover } from './cover';
 import { DB as DB_, FS as FS_, HB as HB_ } from './world';
 import { LF, cloudsFor, regionGlow } from './land';
@@ -23,10 +24,18 @@ function takeArrival(): Arrival | null {
 
 const sleep = (ms: number) => new Promise<void>(r => setTimeout(r, RM ? 0 : ms));
 
+/** Before the map shows: a building that is about to gain a star still stands at its old size. */
+export function growBack(): void {
+  try {
+    const a = JSON.parse(sessionStorage.getItem(KEY) ?? 'null') as Arrival | null;
+    for (const id of a?.stars ?? []) if (HB[id]) HB[id].stage = stageOf(HB[id].cs.stars - 1);
+  } catch { /* no arrival to play */ }
+}
+
 /** Called once, when the map is painted. */
 export async function arrive(): Promise<void> {
   const a = takeArrival(), o = a ? DB[a.dish] : undefined;
-  if (!a || !o) { await openCover(); return; }
+  if (!a || !o) { for (const id of a?.stars ?? []) if (HB[id]) HB[id].stage = stageOf(HB[id].cs.stars); await openCover(); return; }
   // look at the dish, close enough to watch it land
   Object.assign(V, clampTo({ cx: o.x, cy: o.y - 10, S: clampS(Math.max(V.S, 2)) }));
   const H = o.H, isNew = a.newCuisine === H.id;
@@ -52,6 +61,7 @@ export async function arrive(): Promise<void> {
   for (const id of a.stars) {
     const h = HB[id];
     if (!h) continue;
+    h.stage = stageOf(h.cs.stars);
     hopHub(h);
     const bx = h.bx ?? h.x, by = (h.by ?? h.y) - 26 / V.S;
     mapSparks(bx, by, FS, 8, true);
