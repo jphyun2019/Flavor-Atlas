@@ -151,7 +151,6 @@
 .pz{display:flex;align-items:center;gap:8px;min-height:72px;box-sizing:border-box;color:#3a2e26;text-align:left;border:8px solid transparent;border-image:var(--a-tile) 5 fill / 10px;image-rendering:pixelated}
 .pz .pi{flex:none;display:grid;place-items:center;width:48px;height:48px}
 .pz .pi img{width:48px;height:48px}
-.pz .bdgc{height:56px;image-rendering:auto}
 .pz .pb{flex:1;min-width:0}
 .pz .pt{display:flex;align-items:baseline;justify-content:space-between;gap:6px;line-height:16px;min-height:16px}
 .pz b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;min-width:0;font-weight:400;line-height:16px;overflow:hidden;overflow-wrap:anywhere;hyphens:auto}

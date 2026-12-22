@@ -5,7 +5,7 @@ import { D, esc } from './core';
 import { currentState, player, setAvatar, signOut } from './player';
 import { closeX } from './art';
 import { asEl, canvas, imgHtml } from './pix';
-import { flagBadge, tierOf } from './landmark';
+import { flagPole } from './flagpole';
 import { onFlagLoad } from './flags';
 import { cuisineAt, homeView, mapReady } from './minimap';
 import { fillFlags, showChefForm, showMenu } from './menu';
@@ -47,7 +47,6 @@ function stats(): [string, number][] {
 export async function openProfile(): Promise<void> {
   const el = $('#profile'), p = player(), prof = p.profile, lv = currentState().level;
   const fav = (D.cuisines as Cuisine[]).find(c => c.id === prof?.favoriteCuisine) ?? null;
-  const favStars = fav ? currentState().cuisines[fav.id] : undefined;
   const since = prof?.createdAt ? new Date(prof.createdAt).toLocaleString('en-US', { month: 'long', year: 'numeric' }) : '';
   const hasHome = prof?.homeX != null && prof.homeY != null;
   el.innerHTML = `<div class="bh"><h2>${esc(prof?.chefName ?? 'Chef')}${prof?.username ? ` <small>@${esc(prof.username)}</small>` : ''}</h2>`
@@ -73,9 +72,9 @@ export async function openProfile(): Promise<void> {
   el.querySelector('.pav')!.append(deps.avatar());
   if (fav) {
     drawFav = () => {
-      const b = flagBadge(fav.id, tierOf(true, favStars?.stars ?? 0), 2);
-      b.style.width = '80px'; b.style.height = '108px';
-      el.querySelector('.fb')?.replaceChildren(b);
+      const f = flagPole(fav.id, true), { cv, c } = canvas(f.width, f.height);
+      c.drawImage(f, 0, 0);
+      el.querySelector('.fb')?.replaceChildren(asEl(cv, '', 3));
     };
     drawFav();
   }

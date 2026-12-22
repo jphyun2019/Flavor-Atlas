@@ -12,7 +12,7 @@ import { asEl, canvas, imgHtml, levelDisc, up } from './pix';
 import { dome } from './icons';
 import { silhouette } from './art';
 import { loadDex, type Dex } from './book';
-import { flagBadge, tierOf } from './landmark';
+import { flagPole } from './flagpole';
 import { PUFF, STAR, STEAM_T, burst, confetti, dust, mid, orbs, steam } from './fx';
 import { OUT, SPRING, hop, play, pop, tween } from './motion';
 import { RM } from './rm';
@@ -128,10 +128,9 @@ export async function celebrate(r: Reward, p: Party, sprite: HTMLCanvasElement):
   if (first) q('.pl').append(asEl(levelDisc(last!.level), '', 2));
   shown.forEach((z, i) => {
     if (z.kind === 'ingredient') return;
-    const b = flagBadge(z.id, tierOf(true, z.stars), 1.6), cv = canvas(b.width, b.height);
+    const b = flagPole(z.id, true), cv = canvas(b.width, b.height);
     cv.c.drawImage(b, 0, 0);
-    cv.cv.className = 'bdgc';
-    box.querySelectorAll('.pz')[i].querySelector('.pi')!.append(cv.cv);
+    box.querySelectorAll('.pz')[i].querySelector('.pi')!.append(asEl(cv.cv, 'bdgc'));
   });
 
   /* ---------- the timeline: skipping finishes whatever is playing and every wait after it ---------- */

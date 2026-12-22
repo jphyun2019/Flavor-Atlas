@@ -7,7 +7,8 @@ import { $, CNT, D, ING, REG, esc } from './core';
 import { V, ch, clampS, cw, fly } from './view';
 import { DSPR, ISPR, dImg, iImg } from './sprites';
 import { nextStar } from './game/rules';
-import { TIER_NAMES, flagBadge, tierOf } from './landmark';
+import { flagPole, starRow } from './flagpole';
+import { onFlagLoad } from './flags';
 import { imgHtml } from './pix';
 import { iTally } from './kit';
 import { buildHud, cookAgain, setSheetOpener } from './hud';
@@ -28,7 +29,6 @@ function focusRegion(H){const b=H.tb||[H.x-H.IR,H.y-H.IR,H.x+H.IR,H.y+H.IR],w=b[
  const aw=wide?cw-460:cw,ah=wide?ch-120:ch*.4,S=clampS(Math.min(2.2,aw/(w*1.45),ah/(h*1.45))); // small regions stop at a set zoom
  let cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2;if(wide)cx+=220/S;else cy+=ch*.27/S;fly({cx,cy,S})}
 function focusOn(o){if(o&&o.kind==='hub'){focusRegion(o);return}const S=clampS(Math.max(V.S,2.4));let cx=o.x,cy=o.y;if(wideLayout())cx+=200/S;else cy+=ch*.25/S;fly({cx,cy,S})}
-const TIER=TIER_NAMES;
 /* Cards use the dark linen panel of the rooms, with light ink. */
 const CLIP='';
 function head(title,nat,sub,hue,right=''){return `${CLIP}<div class="ph"><div class="tt"><h2>${esc(title)}</h2>${nat?`<span class="nat">${esc(nat)}</span>`:''}${sub?`<p class="sub">${esc(sub)}</p>`:''}</div>${right}<button class="x" aria-label="Close">×</button></div>`}
@@ -38,13 +38,16 @@ function tally(n){return `<span class="tl3" title="${esc(CNT[Math.min(3,n)]||'')
 const row=o=>`<button class="row" data-dish="${esc(o.d.id)}">${dImg(o.d.id)}<span class="nm"><b>${esc(o.d.name)}</b>${o.d.native&&o.d.native!==o.d.name?`<small>${esc(o.d.native)}</small>`:''}</span>${tally(o.n)}</button>`;
 const ingRow=f=>{const g=ING[f];return g?`<div class="row ing">${iImg(f)}<span class="nm"><b>${esc(g.name)}</b>${g.native?`<small>${esc(g.native)}</small>`:''}</span></div>`:''};
 const ingDot=f=>{const g=ING[f];return g?`<span class="ingd" data-tip="${esc(g.name)}">${iImg(f)}</span>`:''};
-function badgeImg(H){const t=tierOf(H.disc,H.cs.stars);return imgHtml(flagBadge(H.id,t,1.6),'badge').replace('alt=""',`alt="${esc(TIER[t])}" title="${esc(TIER[t])}"`)}
-function hubCard(H){const c=H.c,cs=H.cs,t=tierOf(H.disc,cs.stars);
- if(!H.disc)return head(c.name,c.native,REG[c.region].name,H.h,badgeImg(H))+`<p class="ink">Uncharted. Cook any ${esc(c.name)} dish to put it on the map.</p>`+
+const flagOf=H=>imgHtml(flagPole(H.id,H.disc),'flag');
+// flag pictures load on first use, so an open card swaps its flag in when the picture arrives
+onFlagLoad(()=>{const el=card.querySelector('.ph .flag');if(el&&st.sel?.kind==='hub')el.src=flagPole(st.sel.id,st.sel.disc).toDataURL()});
+const starsOf=n=>imgHtml(starRow(n),'stars').replace('alt=""',`alt="${n} of 5 stars"`);
+function hubCard(H){const c=H.c,cs=H.cs;
+ if(!H.disc)return head(c.name,c.native,REG[c.region].name,H.h,flagOf(H))+`<p class="ink">Uncharted. Cook any ${esc(c.name)} dish to put it on the map.</p>`+
   (H.links.length?`<h3>Your dishes linked here</h3><div class="rows">${H.links.map(row).join('')}</div>`:'');
  // progress toward the next star: region points on a bar, plus any staples still needed
  const nx=nextStar(c.size,cs),goal=nx?cs.points+nx.points:0;
- return head(c.name,c.native,REG[c.region].name,H.h,badgeImg(H))+
+ return head(c.name,c.native,REG[c.region].name,H.h,flagOf(H))+starsOf(cs.stars)+
  (nx?`<div class="rprog"><span class="bar"><i style="width:${Math.round(goal?cs.points/goal*100:100)}%"></i></span><p>${cs.points} / ${goal} points to ${nx.star} ★${nx.staples?` <span class="soft">and ${nx.staples} more staple${nx.staples==1?'':'s'}</span>`:''}</p></div>`:`<p class="rprog">All 5 ★</p>`)+
  `<div class="rows">${H.dishes.map(row).join('')}</div>`+
  (c.pantryOwned.length?`<h3>Pantry</h3><div class="ings">${c.pantryOwned.map(ingDot).join('')}</div>`:'')+
@@ -63,8 +66,8 @@ function fillHistory(id){const el=card.querySelector(`[data-hist="${CSS.escape(i
   el.innerHTML=rows.length?rows.map(c=>`<div class="hrow"><span class="hd">${esc(day(c.cookedAt))}</span><span class="hnote">${esc(c.note||'')}</span>${c.imported?'':`<button class="mb sm hdel" data-del="${esc(c.id)}">Delete</button>`}</div>`).join(''):'<p class="soft">No cooks yet.</p>'},
   ()=>{el.innerHTML='<p class="soft">Could not load your cooks.</p>'})}
 /* the card's parts arrive in order: picture first, then its rows, then bars fill */
-function cardIn(o){const pic=card.querySelector('.big img, .ph .badge');if(pic)pop(pic,80);
- stagger(card.querySelectorAll('.row, h3, .ings, .rprog'),24,14);fillBar(card.querySelector('.rprog .bar i'),260);
+function cardIn(o){const pic=card.querySelector('.big img, .ph .flag');if(pic)pop(pic,80);
+ stagger(card.querySelectorAll('.stars, .row, h3, .ings, .rprog'),24,14);fillBar(card.querySelector('.rprog .bar i'),260);
  if(o.kind==='dish'){const t=card.querySelector('.cnt .tl3');if(t)play(t,[{transform:'scale(2.2)',opacity:0},{transform:'scale(1)',opacity:1}],160,{delay:220,easing:'ease-in'})}}
 function select(o){st.sel=o;if(!o){card.hidden=true;return}card.innerHTML=o.kind==='dish'?dishCard(o):hubCard(o);card.hidden=false;card.scrollTop=0;cardIn(o);if(o.kind==='dish'&&player().signedIn)fillHistory(o.d.id)}
 // one name tag for things in the card that only show an icon
