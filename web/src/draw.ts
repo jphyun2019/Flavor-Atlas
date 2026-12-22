@@ -3,11 +3,12 @@
 import { st } from './state';
 import { RM, hash, hsl } from './core';
 import { BANNER_S, P2, U, V, ch, ctx, cw, dpr } from './view';
-import { CLOUDS, FB, FOAMB, LF, regionGlow, WSPR, boats, sailBoats, bugs, depthAtW, fish, flocks, glints, gulls, swimmers } from './land';
+import { CLOUDS, FB, FOAMB, LF, regionGlow, WSPR, boats, sailBoats, bugs, depthAtW, ownerAtW, fish, flocks, glints, gulls, swimmers } from './land';
 import { AR, FH, FS, FW, HB, WW, dishes, hubs } from './world';
 import { T } from './physics';
 import { hover, sDish } from './input';
 import { dishLabel, nameLabel } from './landmark';
+import { drawLife, houseOf, plotBox } from './grow';
 import { FLAG_AX, FLAG_AY, FLAG_H, FLAG_W, ROW_H, ROW_W, WAVES, flagPole, starRow } from './flagpole';
 import { drawGround, drawOver, drawPartingClouds, hubScale, poseOf, wisp } from './mapfx';
 function clearDishLabels(){}
@@ -68,10 +69,12 @@ function draw(){
     c.fillStyle='rgba(20,40,30,.16)';c.fillRect(x-2*u,y+16*u,4*u,u);
     c.fillStyle='#3a3046';c.fillRect(x,y,u,u);c.fillRect(x-2*u,y+(f?-u:0),2*u,u);c.fillRect(x+u,y+(f?-u:0),2*u,u)}}
   // butterflies over flower meadows (only when zoomed in enough to read)
-  if(V.S*FS>=1.4)for(const b of bugs){if(!inV(b.x,b.y,20))continue;const a=T*b.sp+b.p,x=Math.round((b.x+Math.cos(a)*b.r+Math.sin(a*2.3)*3*FS)/FS)*FS,y=Math.round((b.y+Math.sin(a*1.4)*b.r*.6-Math.abs(Math.sin(T*3+b.p))*2*FS)/FS)*FS,f=Math.sin(T*14+b.p)>0,u=FS;
+  if(V.S*FS>=1.4)for(const b of bugs){if(!inV(b.x,b.y,20))continue;b.H??=hubs[ownerAtW(b.x,b.y)]||0;if(!b.H||!b.H.disc||!b.H.cs.stars)continue; // where flowers grow
+   const a=T*b.sp+b.p,x=Math.round((b.x+Math.cos(a)*b.r+Math.sin(a*2.3)*3*FS)/FS)*FS,y=Math.round((b.y+Math.sin(a*1.4)*b.r*.6-Math.abs(Math.sin(T*3+b.p))*2*FS)/FS)*FS,f=Math.sin(T*14+b.p)>0,u=FS;
    c.fillStyle=b.c;if(f){c.fillRect(x-u,y,u,u);c.fillRect(x+u,y,u,u)}else{c.fillRect(x-u,y,u,u);c.fillRect(x+u,y,u,u);c.fillRect(x-u,y-u,u,u);c.fillRect(x+u,y-u,u,u)}c.fillStyle='#3a2a20';c.fillRect(x,y,u,u)}
  }
  }
+ if(st.mapLoaded)drawLife(c,hubs,FS,T,inV,hubScale);
  // fog of war clouds, snapped to the art-pixel grid
  if(st.mapLoaded){for(const o of CLOUDS){const w=o.s.width*FS,h=o.s.height*FS,x=Math.round((o.x+(RM?0:Math.sin(T*.04*o.v/6+o.p)*40))/FS)*FS,y=Math.round(o.y/FS)*FS;if(!inV(x,y,w))continue;c.globalAlpha=.2;c.drawImage(o.s.shadow,x-w/2+6*FS,y-h/2+14*FS,w,h);c.globalAlpha=.9;c.drawImage(o.s,x-w/2,y-h/2,w,h)}c.globalAlpha=1}
  drawPartingClouds(c,FS);
@@ -112,7 +115,9 @@ function draw(){
  for(const H of bord){const force=H===st.sel||H===hover;
   const[ax,ay]=P2(H.bx??H.x,H.by??H.y),x=Math.round(ax),y=Math.round(ay);
   const lb=nameLabel(H.c.name,H.h,H.disc);
-  const top=y-FLAG_AY*FK,ly=y+2,sy=ly+lb.cssH-2,w=Math.max(FLAG_W*FK,lb.cssW,H.disc?ROW_W*FK:0),bottom=H.disc?sy+ROW_H*FK:ly+lb.cssH;
+  // the pole stands on the ground, or on the roof of the building
+  const hs=houseOf(H),u=FS*V.S,foot=hs?Math.round(y-(plotBox(H).up-2)*u):y;
+  const top=foot-FLAG_AY*FK,ly=y+2+(hs?Math.round(plotBox(H).down*u):0),sy=ly+lb.cssH-2,w=Math.max(FLAG_W*FK,lb.cssW,H.disc?ROW_W*FK:0),bottom=H.disc?sy+ROW_H*FK:ly+lb.cssH;
   const box=[x-w/2,top,x+w/2,bottom];
   const onScreen=!(x<-w||x>cw+w||bottom<-20||top>ch+20);
   // shown unless zoomed out too far or crowded out by a flag placed before it
@@ -120,14 +125,14 @@ function draw(){
   // ease in and out instead of popping (no easing with reduced motion)
   H.va=RM?(show?1:0):(H.va??0)+((show?1:0)-(H.va??0))*.2;
   if(!onScreen||H.va<.02){if(!show)H.va=onScreen?H.va:0;continue}
-  if(show){placed.push(box);H.bb=box;H.bpx=w/2+6;H.btp=y-top;H.bbp=bottom-y}
+  if(show){placed.push(box);H.bb=box;H.bpx=w/2+6;H.btp=hs?y-foot+20:y-top;H.bbp=bottom-y}
   const e=H.va*H.va*(3-2*H.va),sc=(.6+.4*e)*hubScale(H);
   c.globalAlpha=e;
-  const px=x-poleX*FK/2-FLAG_AX*FK,fw=Math.round(FLAG_W*sc)*FK,fh=Math.round(FLAG_H*sc)*FK;
-  if(force){c.fillStyle='rgba(255,236,170,.45)';c.beginPath();c.ellipse(px+FLAG_AX*FK,y,18,6,0,0,7);c.fill()}
+  const px=x-(hs?0:poleX*FK/2)-FLAG_AX*FK,fw=Math.round(FLAG_W*sc)*FK,fh=Math.round(FLAG_H*sc)*FK;
+  if(force){c.fillStyle='rgba(255,236,170,.45)';c.beginPath();c.ellipse(hs?x:px+FLAG_AX*FK,y,hs?15*u:18,hs?5*u:6,0,0,7);c.fill()}
   const fr=RM?0:Math.floor(T*7+H.x*.013)%WAVES;
   c.imageSmoothingEnabled=false;
-  c.drawImage(flagPole(H.id,H.disc,fr),px,y-FLAG_AY*sc*FK,fw,fh);
+  c.drawImage(flagPole(H.id,H.disc,fr),px,foot-FLAG_AY*sc*FK,fw,fh);
   c.drawImage(lb,Math.round(x-lb.cssW/2),ly,lb.cssW,lb.cssH);
   if(H.disc)c.drawImage(starRow(H.cs.stars),Math.round(x-ROW_W*FK/2),sy,ROW_W*FK,ROW_H*FK);c.globalAlpha=1}
  // dish names last, skipping any that would cover a landmark or another name

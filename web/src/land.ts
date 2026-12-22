@@ -4,10 +4,11 @@ import { st } from './state';
 import { AR, FH, FS, FW, WH, WW, dishes, hubs } from './world';
 import { G, outline, rc, toCanvas } from './sprites';
 import { hash } from './core';
+import { growPixel, plantCrops } from './grow';
 /* land: painted offline by tools/paint_map.py (terrain.png). Here we only recolour territories
    (uncharted cuisines are muted, cooked ones get a tint and a coloured border) and stamp the trees,
    leaving room around dishes. info.png: R = owner+1, G = water depth px, B = inland distance px. */
-const NPX=FW*FH,OWNI=new Uint8Array(NPX),DEP=new Uint8Array(NPX),INL=new Uint8Array(NPX);
+const NPX=FW*FH,OWNI=new Uint8Array(NPX),DEP=new Uint8Array(NPX),INL=new Uint8Array(NPX),BLM=new Uint8Array(NPX); // BLM: flowers, star count x 16 + colour
 const idmap=AR.ids.map(id=>hubs.findIndex(H=>H.id===id));
 const LF={cv:document.createElement('canvas')};LF.cv.width=FW;LF.cv.height=FH;LF.x=LF.cv.getContext('2d');
 st.BASE=null;st.ATL=null;st.ATLI=null;st.ATLS=null;let landReady=false;st.mapLoaded=false;st.composeJob=null;
@@ -17,7 +18,9 @@ let FOAMB=new Map();const FB=128;
 function loadImg(src){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>rej(new Error('could not load '+src.slice(0,40)));im.src=src})}
 function readPixels(im){const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);return x.getImageData(0,0,im.width,im.height)}
 function* composeSteps(){
- const out=LF.x.createImageData(FW,FH),d=out.data,s=st.BASE.data,mute=hubs.map(H=>!H.disc);
+ const out=LF.x.createImageData(FW,FH),d=out.data,s=st.BASE.data,mute=hubs.map(H=>!H.disc),lvl=hubs.map(H=>H.disc?H.cs.stars:0);
+ // 1 on the last pixel of a territory, 2 on the one inside it, else 0
+ const edgeOf=(i,j,k,o)=>{if(i<2||j<2||i>=FW-2||j>=FH-2)return 0;if(OWNI[k+1]!==o||OWNI[k-1]!==o||OWNI[k+FW]!==o||OWNI[k-FW]!==o)return 1;return OWNI[k+2]!==o||OWNI[k-2]!==o||OWNI[k+2*FW]!==o||OWNI[k-2*FW]!==o?2:0};
  for(let j=0;j<FH;j++){
   for(let i=0;i<FW;i++){const k=j*FW+i,p=k*4,o=OWNI[k];let r=s[p],g=s[p+1],b=s[p+2];
    if(o){const hi=idmap[o-1],H=hubs[hi];
@@ -32,14 +35,17 @@ function* composeSteps(){
      else{r*=.62;g*=.62;b*=.66}}
     else if(!mute[hi]){const o2=i+2<FW?OWNI[k+2]:o,o3=j+2<FH?OWNI[k+2*FW]:o,o4=i>1?OWNI[k-2]:o,o5=j>1?OWNI[k-2*FW]:o;
      if((o2&&o2!==o)||(o3&&o3!==o)||(o4&&o4!==o)||(o5&&o5!==o)){const t=H.tint;r+=(t[0]-r)*.45;g+=(t[1]-g)*.45;b+=(t[2]-b)*.45}}}
-   d[p]=r;d[p+1]=g;d[p+2]=b;d[p+3]=255}
+   d[p]=r;d[p+1]=g;d[p+2]=b;d[p+3]=255;
+   if(o){const n=lvl[idmap[o-1]];if(n)growPixel(d,p,BLM[k]>>4,BLM[k]&15,n,n>=5?edgeOf(i,j,k,o):0)}}
   if(j%90===89)yield}
- // trees and rocks, back to front, kept clear of dishes
+ plantCrops(d,FW,hubs,FS);
+ // trees and rocks, back to front, kept clear of dishes and buildings
  const DS=dishes.map(o=>[(o.H.x+(o.off?o.off[0]:0))/FS,(o.H.y+(o.off?o.off[1]:0))/FS]);
  const A=st.ATL.data,AW=st.ATL.width;let n=0;
  for(const[x,y,t,ow]of AR.props){const m=AR.meta[t];if(!m)continue;const[ax,ay,w,h,base]=m;
   if(DS.some(([dx,dy])=>Math.abs(dx-x)<w*.5+14&&y-dy>-12&&y-dy<h+10))continue;
-  const hi=idmap[ow],mu=hi<0||mute[hi],x0=Math.round(x-w/2),y0=Math.round(y-base);
+  const hi=idmap[ow],pl=hubs[hi];if(pl?.disc&&Math.abs(pl.bx/FS-x)<w*.45+12&&y-pl.by/FS>-24&&y-pl.by/FS<h+4)continue;
+  const mu=hi<0||mute[hi],x0=Math.round(x-w/2),y0=Math.round(y-base);
   // ground colour under the tree: grass blades over the roots are drawn from it, and leaves lean toward it
   const gp=(Math.min(FH-1,Math.round(y)+1)*FW+Math.max(0,Math.min(FW-1,Math.round(x))))*4,G0=d[gp],G1=d[gp+1],G2=d[gp+2];
   for(let v=0;v<h;v++){const Y=y0+v;if(Y<0||Y>=FH)continue;for(let u=0;u<w;u++){const X=x0+u;if(X<0||X>=FW)continue;const q=((ay+v)*AW+ax+u)*4,al=A[q+3];if(!al)continue;const p=(Y*FW+X)*4;
@@ -122,4 +128,4 @@ function regionGlow(H){
   else if(near(I,J,2)){d[p]=255;d[p+1]=200;d[p+2]=64;d[p+3]=255}
   else if(near(I,J,3)){d[p]=58;d[p+1]=32;d[p+2]=12;d[p+3]=170}}        // dark edge so the gold reads on any ground
  x.putImageData(im,0,0);const g={cv,x:X0*FS,y:Y0*FS,w:w*FS,h:h*FS};GLOWS.set(H,g);return g}
-export { CLOUDS, cloudsFor, regionGlow, NPX, OWNI, DEP, INL, idmap, LF, landReady, ownerAtW, depthAtW, FOAMB, FB, loadImg, readPixels, composeSteps, recompose, WSPR, boats, placeBoats, sailBoats, swimmers, glints, fish, petals, BUGC, bugs, flocks, gulls };
+export { BLM, CLOUDS, cloudsFor, regionGlow, NPX, OWNI, DEP, INL, idmap, LF, landReady, ownerAtW, depthAtW, FOAMB, FB, loadImg, readPixels, composeSteps, recompose, WSPR, boats, placeBoats, sailBoats, swimmers, glints, fish, petals, BUGC, bugs, flocks, gulls };

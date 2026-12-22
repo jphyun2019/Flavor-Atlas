@@ -1,5 +1,6 @@
 // @ts-nocheck
 // Ported from the single-file page; types are added module by module (see PLAN.md).
+import { plotBox } from './grow';
 import { st } from './state';
 import { FH, FS, FW, dishes, hubs, layoutDishes, layoutHubs } from './world';
 import { D, RM } from './core';
@@ -45,20 +46,23 @@ function computeTD(){TW=Math.ceil(FW/TG);TH=Math.ceil(FH/TG);const own=new Int16
 const tdAt=(x,y)=>{if(!TD)return 99;const i=Math.floor(x/FS/TG),j=Math.floor(y/FS/TG);return i<0||j<0||i>=TW||j>=TH?0:TD[j*TW+i]*TG*FS};
 function drift(){if(!TD)return;
  for(const H of hubs){if(!H.disc)continue;const R0=H.R0,M=H.margin;
-  const bOn=V.S>=BANNER_S,bhw=bOn?Math.min(R0,(H.bpx||60)/V.S):0,bt=bOn?Math.min(R0*.9,(H.btp||16)/V.S):0,bb=bOn?Math.min(R0*.6,(H.bbp||16)/V.S):0;
+  const bOn=V.S>=BANNER_S,pb=plotBox(H),bhw=Math.max(pb.hw*FS,bOn?Math.min(R0,(H.bpx||60)/V.S):0),bt=Math.max(pb.up*FS,bOn?Math.min(R0*.9,(H.btp||16)/V.S):0),bb=Math.max(pb.down*FS,bOn?Math.min(R0,(H.bbp||16)/V.S):0);
   for(const o of H.dishes){if(o.held||!o.off)continue;const sx=H.x+o.off[0],sy=H.y+o.off[1]+14;let fx=0,fy=0;
    for(const q of H.dishes){if(q===o||!q.off)continue;const dx=sx-(H.x+q.off[0]),dy=(sy-(H.y+q.off[1]+14))/.8,d=Math.hypot(dx,dy)||.01;if(d<R0){const k=(R0-d)/R0;fx+=dx/d*k;fy+=dy/d*k}}
    const t=tdAt(sx,sy);if(t<M){const g=TG*FS,gx=tdAt(sx+g,sy)-tdAt(sx-g,sy),gy=tdAt(sx,sy+g)-tdAt(sx,sy-g),gl=Math.hypot(gx,gy)||1,k=(M-t)/M*1.6;fx+=gx/gl*k;fy+=gy/gl*k}
-   if(bOn){const dw=o.w*.55,cx=sx,cy=sy-14,ox=Math.min(cx+dw,H.bx+bhw)-Math.max(cx-dw,H.bx-bhw),oy=Math.min(cy+dw,H.by+bb)-Math.max(cy-dw,H.by-bt);
-    if(ox>0&&oy>0){if(ox<oy*1.4)fx+=Math.sign(cx-H.bx||1)*1.5;else fy+=Math.sign(cy-H.by||1)*1.5}}
+   if(bhw){const dw=o.w*.55,cx=sx,cy=sy-14,ox=Math.min(cx+dw,H.bx+bhw)-Math.max(cx-dw,H.bx-bhw),oy=Math.min(cy+dw,H.by+bb)-Math.max(cy-dw,H.by-bt);
+    if(ox>0&&oy>0){if(ox<oy*1.4)fx+=Math.sign(cx-H.bx||1)*4;else fy+=Math.sign(cy-H.by||1)*4}}
    const f=Math.hypot(fx,fy);if(f<.02)continue;const st=Math.min(.35,f*.25),nx=sx+fx/f*st,ny=sy+fy/f*st;
-   if(ownerAtW(nx,ny)===hubs.indexOf(H)&&tdAt(nx,ny)>0){o.off[0]=nx-H.x;o.off[1]=ny-14-H.y}}}}
+   if(ownerAtW(nx,ny)===hubs.indexOf(H)&&tdAt(nx,ny)>0){o.off[0]=nx-H.x;o.off[1]=ny-14-H.y}
+   // at the coast: slide along it instead of stopping
+   else if(ownerAtW(nx,sy)===hubs.indexOf(H)&&tdAt(nx,sy)>0)o.off[0]=nx-H.x;
+   else if(ownerAtW(sx,ny)===hubs.indexOf(H)&&tdAt(sx,ny)>0)o.off[1]=ny-14-H.y}}}
 function dropDish(o){const[x,y]=ownSpot(o,o.x,o.y+14);o.off=[x-o.H.x,y-o.H.y-14]}
 function step(){
  if(!RM)T+=1/60;
  dishes.forEach(o=>{if(o.held)return;const[tx,ty]=target(o);o.vx+=(tx-o.x)*.05;o.vy+=(ty-o.y)*.05});
  for(let i=0;i<dishes.length;i++)for(let j=i+1;j<dishes.length;j++){
-  const a=dishes[i],b=dishes[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy*.72)||.01,m=(a.w+b.w)*.55;
+  const a=dishes[i],b=dishes[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||.01,m=(a.w+b.w)*.55;
   if(d<m){const p=(m-d)/d*.2,qx=dx*p,qy=dy*p*1.2;a.vx-=qx;a.vy-=qy;b.vx+=qx;b.vy+=qy}
  }
  dishes.forEach(o=>{if(o.held)return;o.vx*=.85;o.vy*=.85;o.x+=o.vx;o.y+=o.vy});
