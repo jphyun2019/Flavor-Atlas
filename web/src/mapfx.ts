@@ -89,7 +89,7 @@ export function poseOf(o: MapDishObj): Pose {
 /* ---------- landmarks bounce when picked or when they gain a star ---------- */
 const hubMoves = new Map<Hub, number>();
 export function hopHub(H: Hub): void { if (!RM) hubMoves.set(H, performance.now()); }
-/** Extra scale for a landmark badge. */
+/** Extra scale for a cuisine flag. */
 export function hubScale(H: Hub): number {
   const t0 = hubMoves.get(H);
   if (t0 === undefined) return 1;

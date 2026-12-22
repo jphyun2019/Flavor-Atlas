@@ -289,17 +289,8 @@ motifs(TUFT, 9, .62, 7, inner & GREEN, grass_col)
 tall = L & (smooth_noise(22, 91) + (smooth_noise(9, 93) - .5) * .3 > .63) & inner & np.isin(bio, [0, 1, 2, 5])
 tall = ndi.binary_opening(tall, disk(2))
 motifs([["l..", "d.l", "d.d"], [".l.", "ld.", "dd."], ["..l", "l.d", "d.d"], ["l.l", "d.d", "d.d"]], 6, .75, 95, tall, grass_col)
-# 3) flowers: dense in meadows, scattered across grass
-FL = [hx('#ffffff'), hx('#ffd84a'), hx('#ff8db0'), hx('#b994ff'), hx('#ff9d4d'), hx('#ff5d6c')]
-def flower_col(ch, ty, tx, ci):
-    if ch == 'c': return np.repeat(hx('#ffe9a0')[None], len(ty), 0)
-    if ch == 's': return grass_col('d', ty, tx, ci)
-    return np.array(FL)[ci % len(FL)]
-FLOW = [[".p.", "pcp", ".p.", ".s."], ["p.....", ".....p", "...p..", "..s..."], [".p..p.", "pcp.s.", ".p...."], ["..p.", ".pcp", "..s."]]
-fl_ok = inner & np.isin(bio, [0, 2, 5])
-motifs(FLOW, 7, .5, 9, fl_ok & meadow, flower_col)
-motifs(FLOW, 13, .14, 19, fl_ok & ~meadow, flower_col)
-motifs([["p"], [".p", "p."]], 11, .12, 29, inner & np.isin(bio, [1, 6]), lambda ch, ty, tx, ci: np.array([hx('#fff3b0'), hx('#e8e0ff')])[ci % 2])
+# flowers are not painted here: tools/plan_land.py keeps them in their own image, because each
+# territory shows only as many as its stars earned
 
 del rk, patch, dws; gc.collect()
 mem('water decorations (baked, desi')

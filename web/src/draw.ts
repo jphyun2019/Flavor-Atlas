@@ -7,31 +7,12 @@ import { CLOUDS, FB, FOAMB, LF, regionGlow, WSPR, boats, sailBoats, bugs, depthA
 import { AR, FH, FS, FW, HB, WW, dishes, hubs } from './world';
 import { T } from './physics';
 import { hover, sDish } from './input';
-import { flagBadge, flagBox, dishLabel, nameLabel, tierOf } from './landmark';
+import { dishLabel, nameLabel } from './landmark';
+import { FLAG_AX, FLAG_AY, FLAG_H, FLAG_W, ROW_H, ROW_W, WAVES, flagPole, starRow } from './flagpole';
 import { drawGround, drawOver, drawPartingClouds, hubScale, poseOf, wisp } from './mapfx';
 function clearDishLabels(){}
 /* drawing */
 function label(c,txt,x,y,font,fill,stroke='rgba(255,250,238,.95)'){c.font=font;c.lineWidth=4;c.strokeStyle=stroke;c.lineJoin='round';c.strokeText(txt,x,y);c.fillStyle=fill;c.fillText(txt,x,y)}
-// 7 x 7 pixel star, drawn at 2 screen px per pixel under charted banners
-const STAR=['...#...','..###..','#######','.#####.','..###..','.##.##.','.#...#.'];
-function stars(c,n,x,y,H){const p=2,w=7*p,gap=3,x0=Math.round(x-(5*w+4*gap)/2),y0=Math.round(y);
- const tw=5*w+4*gap+10,tx=x0-5;c.fillStyle=hsl(H.h,55,28);c.fillRect(tx,y0-4,tw,w+7);c.fillStyle='#fff4dc';c.fillRect(tx+2,y0-3,tw-4,w+4);c.strokeStyle='#2a1a10';c.lineWidth=2;c.strokeRect(tx,y0-4,tw,w+7);
- for(let k=0;k<5;k++){const sx=x0+k*(w+gap);
-  for(let r=0;r<7;r++)for(let q=0;q<7;q++){if(STAR[r][q]!=='#')continue;
-   const edge=r===0||q===0||q===6||r===6||STAR[r-1]?.[q]!=='#'||STAR[r+1]?.[q]!=='#'||STAR[r][q-1]!=='#'||STAR[r][q+1]!=='#';
-   c.fillStyle=edge?(k<n?'#8a5a12':'#7d6a55'):(k<n?(r<3?'#ffd75e':'#f2b632'):'#f3ead6');c.fillRect(sx+q*p,y0+r*p,p,p)}}}
-function banner(c,H,x,y){
- c.font="700 15px 'Pixelify Sans',monospace";const tw=c.measureText(H.c.name).width;
- if(!H.disc){label(c,H.c.name,x,y,"600 15px 'Pixelify Sans',monospace",hsl(H.h,25,30),'rgba(255,255,255,.9)');H.bb=[x-tw/2-4,y-10,x+tw/2+4,y+10];return}
- const bw=tw+(H.disc?46:22),bh=24,x0=Math.round(x-bw/2),y0=Math.round(y-bh/2);
- const fill=H.disc?hsl(H.h,55,44):'#f6f3ea',dark=H.disc?hsl(H.h,55,28):'#9aa6a8';
- c.fillStyle=dark;c.fillRect(x0-8,y0+5,10,bh);c.fillRect(x0+bw-2,y0+5,10,bh);
- c.fillStyle='rgba(40,25,10,.25)';c.fillRect(x0+3,y0+3,bw,bh);
- c.fillStyle=fill;c.fillRect(x0,y0,bw,bh);c.strokeStyle='#2a1a10';c.lineWidth=2;c.strokeRect(x0+1,y0+1,bw-2,bh-2);
- c.font="700 15px 'Pixelify Sans',monospace";c.fillStyle=H.disc?'#fff':'#5d6a6c';c.textAlign='left';c.fillText(H.c.name,x0+11,y0+bh/2+1);
- if(H.disc){const bx=x0+bw-28;c.fillStyle='#fff4dc';c.fillRect(bx,y0+4,22,bh-8);c.strokeRect(bx,y0+4,22,bh-8);c.font="800 13px Nunito,sans-serif";c.fillStyle='#2c2116';c.textAlign='center';c.fillText(String(H.dishes.length),bx+11,y0+bh/2+1)}
- c.textAlign='center';H.bb=[x0-8,y0,x0+bw+8,y0+bh];
-}
 // outlines around a dish's own shape, drawn behind it: one-pixel gold for a staple (lit from the
 // upper left), one-pixel light for the selected dish, or light outside the gold when it is both
 const RIM={n:28,o:2},rims=new WeakMap();
@@ -127,15 +108,14 @@ function draw(){
  const placed=[],bord=[...hubs].sort((p,q)=>(q===st.sel||q===hover)-(p===st.sel||p===hover)||q.dishes.length-p.dishes.length||(q.c.size||0)-(p.c.size||0));
  const hitR=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];
  hubs.forEach(H=>H.bb=null);
- const BK=1.25,BB=flagBox(BK); // one steady size at every zoom, drawn at screen resolution
+ const FK=2,poleX=15; // flags keep one size at every zoom, 2 screen px per art px; the pole stands left of the name's centre
  for(const H of bord){const force=H===st.sel||H===hover;
   const[ax,ay]=P2(H.bx??H.x,H.by??H.y),x=Math.round(ax),y=Math.round(ay);
-  const tier=tierOf(H.disc,H.cs.stars);
   const lb=nameLabel(H.c.name,H.h,H.disc);
-  const left=x-BB.ax,top=y-BB.ay,ly=y+4,w=Math.max(BB.w,lb.cssW),bottom=ly+lb.cssH;
+  const top=y-FLAG_AY*FK,ly=y+2,sy=ly+lb.cssH-2,w=Math.max(FLAG_W*FK,lb.cssW,H.disc?ROW_W*FK:0),bottom=H.disc?sy+ROW_H*FK:ly+lb.cssH;
   const box=[x-w/2,top,x+w/2,bottom];
   const onScreen=!(x<-w||x>cw+w||bottom<-20||top>ch+20);
-  // shown unless zoomed out too far or crowded out by a badge placed before it
+  // shown unless zoomed out too far or crowded out by a flag placed before it
   const show=onScreen&&(force||(V.S>=BANNER_S&&!placed.some(q=>hitR(box,q))));
   // ease in and out instead of popping (no easing with reduced motion)
   H.va=RM?(show?1:0):(H.va??0)+((show?1:0)-(H.va??0))*.2;
@@ -143,10 +123,13 @@ function draw(){
   if(show){placed.push(box);H.bb=box;H.bpx=w/2+6;H.btp=y-top;H.bbp=bottom-y}
   const e=H.va*H.va*(3-2*H.va),sc=(.6+.4*e)*hubScale(H);
   c.globalAlpha=e;
-  if(force){c.fillStyle='rgba(255,236,170,.45)';c.beginPath();c.ellipse(x,y,BB.w*.4,BB.w*.12,0,0,7);c.fill()}
-  const bg=flagBadge(H.id,tier,BK);
-  c.imageSmoothingEnabled=true;c.drawImage(bg,x-BB.ax*sc,y-BB.ay*sc,BB.w*sc,BB.h*sc);c.imageSmoothingEnabled=false;
-  c.drawImage(lb,Math.round(x-lb.cssW/2),ly,lb.cssW,lb.cssH);c.globalAlpha=1}
+  const px=x-poleX*FK/2-FLAG_AX*FK,fw=Math.round(FLAG_W*sc)*FK,fh=Math.round(FLAG_H*sc)*FK;
+  if(force){c.fillStyle='rgba(255,236,170,.45)';c.beginPath();c.ellipse(px+FLAG_AX*FK,y,18,6,0,0,7);c.fill()}
+  const fr=RM?0:Math.floor(T*7+H.x*.013)%WAVES;
+  c.imageSmoothingEnabled=false;
+  c.drawImage(flagPole(H.id,H.disc,fr),px,y-FLAG_AY*sc*FK,fw,fh);
+  c.drawImage(lb,Math.round(x-lb.cssW/2),ly,lb.cssW,lb.cssH);
+  if(H.disc)c.drawImage(starRow(H.cs.stars),Math.round(x-ROW_W*FK/2),sy,ROW_W*FK,ROW_H*FK);c.globalAlpha=1}
  // dish names last, skipping any that would cover a landmark or another name
  dl.sort((a,b)=>b.pri-a.pri);
  for(const L of dl){let box=[L.x+2,L.y+2,L.x+L.lb.cssW-2,L.y+L.lb.cssH-2];if(!L.pri&&placed.some(q=>hitR(box,q)))continue;

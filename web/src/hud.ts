@@ -17,6 +17,7 @@ import { spriteCanvas } from './spriteCanvas';
 import { initMenu, menuOpen, showMenu, startScreens } from './menu';
 import { initProfile, openProfile } from './profile';
 import { clearLabels } from './landmark';
+import { goldStar } from './flagpole';
 import { installArt } from './art';
 import { initBook, openBook } from './book';
 import { initPantry, openPantry } from './pantry';
@@ -266,6 +267,8 @@ export function buildHud(): void {
   $('#xpFill').style.width = (LV.next ? (LV.into / LV.next) * 100 : 100) + '%';
   $('#me').title = LV.next ? `Level ${LV.level}: ${LV.into} of ${LV.next} XP` : `Level ${LV.level}`;
   $('#goldIcon').replaceChildren(asEl(iCoin()));
+  $('#starIcon').replaceChildren(asEl(goldStar(), '', 3));
+  $('#starN').textContent = String(Object.values(currentState().cuisines).reduce((a, c) => a + c.stars, 0));
   const d = new Date();
   $('#dateTxt').textContent = `${d.toLocaleString('en-US', { weekday: 'short' })} ${d.getMonth() + 1}.${String(d.getDate()).padStart(2, '0')}`;
   drawAvatar();
@@ -287,7 +290,7 @@ export function buildHud(): void {
       startScreens();
       // the HUD slides in from its edges and the XP bar fills
       void play($('#me'), [{ transform: 'translateX(-40px)', opacity: 0 }, { transform: 'none', opacity: 1 }], 260);
-      for (const id of ['#gold', '#today']) void play($(id), [{ transform: 'translateY(-40px)', opacity: 0 }, { transform: 'none', opacity: 1 }], 260, { delay: 60 });
+      for (const id of ['#stars', '#gold', '#today']) void play($(id), [{ transform: 'translateY(-40px)', opacity: 0 }, { transform: 'none', opacity: 1 }], 260, { delay: 60 });
       void play($('#quests'), [{ transform: 'translateX(-40px)', opacity: 0 }, { transform: 'none', opacity: 1 }], 260, { delay: 80 });
       void play($('#dock'), [{ translate: '0 100px' }, { translate: '0 -6px', offset: 0.7 }, { translate: '0 0' }], 320, { delay: 80 });
       fillBar($('#xpFill'), 300);
