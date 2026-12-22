@@ -145,6 +145,11 @@ const DA={
   stamp(g,5,9,['..ab..','.abba.','abaabb','.bbab.'],{'a':'#e8b890','b':'#c88a60'});
   rc(g,8,14,2,1,'#4a8a2a');
   rc(g,16,11,2,1,'#4a8a2a');},
+ // drawn by the AI, fish cakes taken out, picked by Jonny
+ tteokbokki(g){tray(g,'#c8301a');
+  [[6,5],[1,7],[11,8],[3,11],[10,14],[1,14]].forEach(([x,y])=>stamp(g,x,y,['.....dddddd','.dddwwcccrd','dwwcccrrrrd','drrrrrrrmd.','.ddddddddd.'],{'d':'#5a1408','w':'#fff0d8','c':'#f3d9b0','r':'#e04a28','m':'#a82010'}));
+  stamp(g,15,11,['..xxxx..','.xeeeex.','xeeyyyex','xeyyyokx','xkeeeekx','.xxxxxx.'],{'x':'#3a2010','e':'#ffffff','y':'#f0a020','o':'#d07810','k':'#d8cbb0'});
+  [[9,10],[7,16],[14,7]].forEach(([x,y])=>stamp(g,x,y,['an','nn'],{'a':'#8ad048','n':'#3a8a28'}));},
 };
 
 /* ingredient templates */
