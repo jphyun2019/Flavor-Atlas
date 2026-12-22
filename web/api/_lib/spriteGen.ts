@@ -14,7 +14,7 @@ import { PIECES, PLAN_ASK, SPRITE_EXAMPLE, SPRITE_SYSTEM, drawAsk } from './spri
 import type { CatalogDish, DishCheck, Store } from './store.js';
 import { normName } from './validate.js';
 
-export const SPRITE_MODEL = 'claude-opus-5-5';
+export const SPRITE_MODEL = 'claude-opus-5-6';
 /** Options at least this alike (share of equal cells) to a stored sprite are dropped as copies. */
 export const NEAR_COPY = 0.9;
 const HOLD_MS = 24 * 3600_000;
