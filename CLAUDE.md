@@ -79,6 +79,7 @@ module (they start with `// @ts-nocheck`; new modules must be strict TypeScript)
 | `profile.ts` | Profile page from the avatar: rank, stats, favorite cuisine, home, icon picker |
 | `flagpole.ts` | Map icon of a cuisine: its flag on a pole and the row of five star slots |
 | `grow.ts`, `houses.ts` | What a land shows for its stars: flowers, crops and gold coast (painted in by `land.ts`), animals, and the stall, market or restaurant on its planned plot |
+| `unlocks.ts`, `game/unlocks.ts` | What each star unlocks: 1 boat with the land's flag, 2 profile bunting, 3 pantry jar, 4 gold flag, 5 its most cooked dish in gold (`topDish`; on a tie the first to that count keeps it) |
 | `minimap.ts` | Small world map for picking and showing a home (map units, same as the endpoint) |
 | `motion.ts`, `motion.css` | UI motion: `play`, `pop`, `hop`, `stagger`, `fillBar`, button presses; panels enter and leave in CSS |
 | `fx.ts` | Particles over the page (sparks, dust, steam, stars, XP orbs, confetti) |

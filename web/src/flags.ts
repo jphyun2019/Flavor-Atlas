@@ -42,5 +42,34 @@ export function flagImg(code: string): HTMLCanvasElement | null {
   im.src = url;
   return null;
 }
+const colors = new Map<string, string[]>();
+/** A cuisine's flag colours, up to three, the largest first; warm cloth until its flags have loaded. */
+export function flagColors(id: string): string[] {
+  const hit = colors.get(id);
+  if (hit) return hit;
+  const codes = FLAGS[id] ?? [], ims = codes.map(flagImg), n = 24, count = new Map<string, number>();
+  if (!codes.length || ims.some(i => !i)) return ['#c9563c', '#f3e2c0', '#e0a02c'];
+  const cv = document.createElement('canvas');
+  cv.width = cv.height = n;
+  const c = cv.getContext('2d', { willReadFrequently: true })!;
+  c.imageSmoothingEnabled = false;   // blended edges would add colours the flag does not have
+  for (const im of ims) {
+    c.drawImage(im!, 0, 0, n, n);
+    const d = c.getImageData(0, 0, n, n).data;
+    for (let i = 0; i < d.length; i += 4) {
+      const k = '#' + [d[i], d[i + 1], d[i + 2]].map(v => v.toString(16).padStart(2, '0')).join('');
+      count.set(k, (count.get(k) ?? 0) + 1);
+    }
+  }
+  const rgb = (h: string) => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const far = (a: string, b: string) => Math.hypot(...rgb(a).map((v, i) => v - rgb(b)[i])) > 90;
+  const out: string[] = [];
+  for (const [k, v] of [...count].sort((a, b) => b[1] - a[1])) if (out.length < 3 && v >= n * n * ims.length * 0.012 && out.every(o => far(o, k))) out.push(k);
+  // white leads no flag's bunting: a colour comes first
+  const lead = out.findIndex(k => { const v = rgb(k); return Math.max(...v) - Math.min(...v) > 60; });
+  if (lead > 0) out.unshift(...out.splice(lead, 1));
+  colors.set(id, out);
+  return out;
+}
 /** Run f whenever another flag finishes loading (to redraw cached badges). */
 export function onFlagLoad(f: () => void): void { waiting.add(f); }

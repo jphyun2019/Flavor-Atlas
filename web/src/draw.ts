@@ -10,6 +10,7 @@ import { hover, sDish } from './input';
 import { dishLabel, nameLabel } from './landmark';
 import { drawLife, drawLitHouse, houseOf, plotBox } from './grow';
 import { litShape } from './pix';
+import { BOAT_CX, BOAT_CY, BOAT_H, BOAT_W, flagBoat } from './unlocks';
 import { FLAG_AX, FLAG_AY, FLAG_H, FLAG_W, ROW_H, ROW_W, WAVES, flagPole, starRow } from './flagpole';
 import { drawGround, drawOver, drawPartingClouds, hubScale, poseOf, wisp } from './mapfx';
 function clearDishLabels(){}
@@ -49,7 +50,7 @@ function draw(){
  for(const o of boats){if(!inV(o.x,o.y,60))continue;const s_=24*FS,bob=RM?0:Math.round(Math.sin(T*1.4+o.p)*1.5)*FS,cx=Math.cos(o.h),sy=Math.sin(o.h)*.6,X=Math.round(o.x/FS)*FS,Y=Math.round(o.y/FS)*FS;
   // wake: a fading trail of pixels behind the stern
   for(let k=1;k<=6;k++){const d=(6+k*5)*FS,a=.62-k*.08,wx=Math.round((o.x-cx*d)/FS)*FS,wy=Math.round((o.y+s_*.22-sy*d)/FS)*FS,sp=Math.round(k*.6+1)*FS;c.fillStyle=`rgba(255,255,255,${a})`;c.fillRect(wx-sp,wy-sp*.5,FS*2,FS);c.fillRect(wx+sp,wy+sp*.5,FS*2,FS)}
-  c.drawImage(cx<0?WSPR.boatL:WSPR.boat,X-s_/2,Y-s_/2+bob,s_,s_);const ph=RM?0:(T*1.2+o.p)%2,rr=Math.round((s_*.3+ph*FS*3)/FS)*FS;c.fillStyle=`rgba(255,255,255,${.6-ph*.28})`;c.fillRect(X-rr,Y+s_*.22+bob,rr*2,FS)}
+  {const hull=cx<0?WSPR.boatL:WSPR.boat;if(o.of)c.drawImage(flagBoat(o.of.id,hull,cx<0,RM?0:Math.floor(T*4+o.p)),X-BOAT_CX*FS,Y-BOAT_CY*FS+bob,BOAT_W*FS,BOAT_H*FS);else c.drawImage(hull,X-s_/2,Y-s_/2+bob,s_,s_)}const ph=RM?0:(T*1.2+o.p)%2,rr=Math.round((s_*.3+ph*FS*3)/FS)*FS;c.fillStyle=`rgba(255,255,255,${.6-ph*.28})`;c.fillRect(X-rr,Y+s_*.22+bob,rr*2,FS)}
  // surface strokes: designed 4-frame shimmer, one per jittered cell, tinted by depth
  {const Gs=46,st=V.S<.22?3:V.S<.4?2:1,gx0=Math.floor(vx0/Gs)-1,gx1=Math.ceil(vx1/Gs)+1,gy0=Math.floor(vy0/Gs)-1,gy1=Math.ceil(vy1/Gs)+1;
   for(let gy=gy0;gy<=gy1;gy+=st)for(let gx=gx0;gx<=gx1;gx+=st){const h=hash(gx+500,gy+500);if(h<.3)continue;const x=gx*Gs+hash(gy+9,gx+3)*Gs,y=gy*Gs+hash(gx+7,gy+11)*Gs;const dp=depthAtW(x,y);if(dp<6)continue;

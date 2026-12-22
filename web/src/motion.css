@@ -149,6 +149,7 @@
 .aw[data-k="cuisine"] i{background:#6fae4a;box-shadow:0 0 0 2px #0b0806,inset 0 2px 0 #a4d67e}
 .aw[data-k="inglevel"] i{background:#4a7ac8;box-shadow:0 0 0 2px #0b0806,inset 0 2px 0 #8fb4ec}
 .aw span{flex:1;min-width:0}
+.aw small{display:block;font:var(--t-body);line-height:18px;color:var(--dsoft)}
 .aw b{flex:none;font:var(--t-name);font-weight:400;color:#ffd864}
 .pz em{flex:none;font-style:normal;color:#4f7a2c}
 .pz small{white-space:nowrap}

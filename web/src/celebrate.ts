@@ -16,6 +16,7 @@ import { flagShort } from './flagpole';
 import { PUFF, STAR, STEAM_T, burst, confetti, dust, mid, orbs, steam } from './fx';
 import { OUT, SPRING, hop, play, pop, tween } from './motion';
 import { RM } from './rm';
+import { UNLOCKS } from './game/unlocks';
 
 const ISPR = ISPR_ as Record<string, HTMLCanvasElement>;
 const ING = ING_ as Record<string, { name: string }>;
@@ -94,7 +95,7 @@ function spans(n: number): number[] {
   }
   return out;
 }
-const awardHtml = (a: Award, dex: Dex, span: number) => `<div class="aw" style="--s:${span}" data-k="${a.kind}"><i></i><span>${esc(awardText(a, dex))}</span><b>+${num(a.xp)}</b></div>`;
+const awardHtml = (a: Award, dex: Dex, span: number) => `<div class="aw" style="--s:${span}" data-k="${a.kind}"><i></i><span>${esc(awardText(a, dex))}${a.kind === 'star' ? `<small>${esc(UNLOCKS[a.n - 1]?.name ?? '')}</small>` : ''}</span><b>+${num(a.xp)}</b></div>`;
 function gainHtml(g: Gain, dex: Dex, span: number): string {
   const name = g.kind === 'ingredient' ? ingName(g.id, dex) : czName(g.id);
   const pic = g.kind === 'ingredient' ? imgHtml(up(ingPic(g.id)), 'spr up') : '';

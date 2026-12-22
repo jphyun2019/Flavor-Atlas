@@ -7,9 +7,12 @@ import { $, CNT, D, REG, esc } from './core';
 import { V, ch, clampS, cw, fly } from './view';
 import { DSPR, ISPR, dImg, iImg } from './sprites';
 import { nextStar } from './game/rules';
-import { flagPole, starRow } from './flagpole';
+import { flagPole, starSlot } from './flagpole';
 import { onFlagLoad } from './flags';
 import { imgHtml } from './pix';
+import { UNLOCKS } from './game/unlocks';
+import { bunting, flagBoat, goldOf, jarOf } from './unlocks';
+import { WSPR } from './land';
 import { iTally } from './kit';
 import { buildHud, cookAgain, setSheetOpener, setVisit } from './hud';
 import { ingName, ingNative, ingPic } from './dex';
@@ -42,14 +45,19 @@ const ingRow=f=>`<div class="row ing">${iPic(f)}<span class="nm"><b>${esc(ingNam
 const ingDot=f=>`<span class="ingd" data-tip="${esc(ingName(f))}">${iPic(f)}</span>`;
 const flagOf=H=>imgHtml(flagPole(H.id,H.disc),'flag');
 // flag pictures load on first use, so an open card swaps its flag in when the picture arrives
-onFlagLoad(()=>{const el=card.querySelector('.ph .flag');if(el&&st.sel?.kind==='hub')el.src=flagPole(st.sel.id,st.sel.disc).toDataURL()});
-const starsOf=n=>imgHtml(starRow(n),'stars').replace('alt=""',`alt="${n} of 5 stars"`);
+onFlagLoad(()=>{const el=card.querySelector('.ph .flag');if(el&&st.sel?.kind==='hub')el.src=flagPole(st.sel.id,st.sel.disc).toDataURL();
+ const ul=card.querySelector('.unl');if(ul&&st.sel?.kind==='hub')ul.outerHTML=unlocksOf(st.sel)});
+/* the five stars, each under a picture of what it unlocks; the ones to come are dark shapes */
+const unlockPic=(H,id)=>id==='boat'?flagBoat(H.id,WSPR.boat,false,0):id==='bunting'?bunting([H.id],40):id==='jar'?jarOf(H.id):id==='flag'?flagPole(H.id,true,0,true)
+ :H.gold?H.gold.spr:goldOf((H.dishes.find(o=>o.d.status==='live')||H.dishes[0]).spr);
+const unlocksOf=H=>`<div class="unl" role="group" aria-label="${H.cs.stars} of 5 stars">${UNLOCKS.map(u=>{const on=H.cs.stars>=u.star;
+ return `<span class="ul${on?'':' off'}" data-tip="${esc(u.all)}" role="img" aria-label="${u.star} star${u.star>1?'s':''}: ${esc(u.all)}${on?'':', not yet'}"><span class="up">${imgHtml(unlockPic(H,u.id))}</span>${imgHtml(starSlot(on),'us')}</span>`}).join('')}</div>`;
 function hubCard(H){const c=H.c,cs=H.cs;
  if(!H.disc)return head(c.name,c.native,REG[c.region].name,H.h,flagOf(H))+`<p class="ink">Uncharted. Cook any ${esc(c.name)} dish to put it on the map.</p>`+
   (H.links.length?`<h3>Your dishes linked here</h3><div class="rows">${H.links.map(row).join('')}</div>`:'');
  // progress toward the next star: region points on a bar, plus any staples still needed
  const nx=nextStar(c.size,cs),goal=nx?cs.points+nx.points:0;
- return head(c.name,c.native,REG[c.region].name,H.h,flagOf(H))+starsOf(cs.stars)+
+ return head(c.name,c.native,REG[c.region].name,H.h,flagOf(H))+unlocksOf(H)+
  (nx?`<div class="rprog"><span class="bar"><i style="width:${Math.round(goal?cs.points/goal*100:100)}%"></i></span><p>${cs.points} / ${goal} points to ${nx.star} ★${nx.staples?` <span class="soft">and ${nx.staples} more staple${nx.staples==1?'':'s'}</span>`:''}</p></div>`:`<p class="rprog">All 5 ★</p>`)+
  `<div class="rows">${H.dishes.map(row).join('')}</div>`+
  (c.pantryOwned.length?`<h3>Pantry</h3><div class="ings">${c.pantryOwned.map(ingDot).join('')}</div>`:'')+
@@ -69,7 +77,7 @@ function fillHistory(id){const el=card.querySelector(`[data-hist="${CSS.escape(i
   ()=>{el.innerHTML='<p class="soft">Could not load your cooks.</p>'})}
 /* the card's parts arrive in order: picture first, then its rows, then bars fill */
 function cardIn(o){const pic=card.querySelector('.big img, .ph .flag');if(pic)pop(pic,80);
- stagger(card.querySelectorAll('.stars, .row, h3, .ings, .rprog'),24,14);fillBar(card.querySelector('.rprog .bar i'),260);
+ stagger(card.querySelectorAll('.ul, .row, h3, .ings, .rprog'),24,14);fillBar(card.querySelector('.rprog .bar i'),260);
  if(o.kind==='dish'){const t=card.querySelector('.cnt .tl3');if(t)play(t,[{transform:'scale(2.2)',opacity:0},{transform:'scale(1)',opacity:1}],160,{delay:220,easing:'ease-in'})}}
 function select(o){st.sel=o;if(!o){card.hidden=true;return}card.innerHTML=o.kind==='dish'?dishCard(o):hubCard(o);card.hidden=false;card.scrollTop=0;cardIn(o);if(o.kind==='dish'&&player().signedIn)fillHistory(o.d.id)}
 // one name tag for things in the card that only show an icon
