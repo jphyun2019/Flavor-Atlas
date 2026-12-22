@@ -23,6 +23,7 @@ describe('AI caps', () => {
   });
   it('prices tokens', () => {
     expect(costMicros('claude-opus-5-5', 1e6, 1e6, 0)).toBe(24_000_000);
+    expect(costMicros('claude-opus-5-6', 1e6, 1e6, 1e6)).toBe(24_200_000);
     expect(costMicros('claude-sonnet-5-5', 1e6, 0, 1e6)).toBe(2_100_000);
   });
   it('allows 5 sprite sets a day, then player_limit', async () => {
