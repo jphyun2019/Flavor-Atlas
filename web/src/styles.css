@@ -154,8 +154,8 @@ button.row:hover{background:rgba(242,182,50,.16)}
  #chefName{font:var(--t-body)}
  .xp{width:80px}
  #today{display:none}
- #gold,#stars{right:12px;top:calc(20px + env(safe-area-inset-top,0px))}
- #stars{right:88px}
+ #gold,#stars{right:8px;top:calc(20px + env(safe-area-inset-top,0px))}
+ #stars{right:80px}
  #quests{top:calc(116px + env(safe-area-inset-top,0px));left:16px}
  #dock{left:4px;right:4px;transform:none;bottom:calc(4px + env(safe-area-inset-bottom,0px));justify-content:space-between;gap:0;border-width:10px;border-image-width:10px}
  .dk{--d:44px}

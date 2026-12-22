@@ -59,6 +59,14 @@ export function flagPole(id: string, charted: boolean, frame = 0): HTMLCanvasEle
   return cv;
 }
 
+/** The flag on a short pole, 30 x 24, for a row where the whole pole does not fit. */
+export function flagShort(id: string): HTMLCanvasElement {
+  const { cv, c } = canvas(FLAG_W, 24), full = flagPole(id, true);
+  c.drawImage(full, 0, 0, FLAG_W, 23, 0, 0, FLAG_W, 23);
+  c.drawImage(full, 0, FLAG_H - 1, FLAG_W, 1, 0, 23, FLAG_W, 1);
+  return cv;
+}
+
 const STAR = ['...k...', '..kyk..', 'kkkykkk', 'kyyyyok', '.kyyok.', 'kyokook', 'kkk.kkk'];
 const EARNED: Pal = { k: '#5a3408', y: '#ffd23a', o: '#e09a1c' };
 const EMPTY: Pal = { k: '#2a1a10', y: '#6e523a', o: '#5c4430' };

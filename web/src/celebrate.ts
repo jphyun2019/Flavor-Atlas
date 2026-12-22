@@ -12,7 +12,8 @@ import { asEl, canvas, imgHtml, levelDisc, up } from './pix';
 import { dome } from './icons';
 import { silhouette } from './art';
 import { loadDex, type Dex } from './book';
-import { flagPole } from './flagpole';
+import { onFlagLoad } from './flags';
+import { flagShort } from './flagpole';
 import { PUFF, STAR, STEAM_T, burst, confetti, dust, mid, orbs, steam } from './fx';
 import { OUT, SPRING, hop, play, pop, tween } from './motion';
 import { RM } from './rm';
@@ -103,6 +104,10 @@ function gainHtml(g: Gain, dex: Dex, span: number): string {
     + `<span class="pt"><span class="pv">${valueText(g, g.kind === 'ingredient' ? g.level : g.stars)}</span><small>${countText(g)}</small></span></span></div>`;
 }
 
+const drawFlag = (pi: HTMLElement) => pi.replaceChildren(asEl(flagShort(pi.dataset.flag!), 'bdgc'));
+// flag pictures can arrive after the scene has opened
+onFlagLoad(() => document.querySelectorAll<HTMLElement>('#party [data-flag]').forEach(drawFlag));
+
 /** Runs the scene; resolves when the player closes it. */
 export async function celebrate(r: Reward, p: Party, sprite: HTMLCanvasElement): Promise<void> {
   const box = $('#party'), dex = await loadDex().catch(() => ({ ingredients: {} }) as Dex);
@@ -128,9 +133,9 @@ export async function celebrate(r: Reward, p: Party, sprite: HTMLCanvasElement):
   if (first) q('.pl').append(asEl(levelDisc(last!.level), '', 2));
   shown.forEach((z, i) => {
     if (z.kind === 'ingredient') return;
-    const b = flagPole(z.id, true), cv = canvas(b.width, b.height);
-    cv.c.drawImage(b, 0, 0);
-    box.querySelectorAll('.pz')[i].querySelector('.pi')!.append(asEl(cv.cv, 'bdgc'));
+    const pi = box.querySelectorAll<HTMLElement>('.pz')[i].querySelector<HTMLElement>('.pi')!;
+    pi.dataset.flag = z.id;
+    drawFlag(pi);
   });
 
   /* ---------- the timeline: skipping finishes whatever is playing and every wait after it ---------- */
