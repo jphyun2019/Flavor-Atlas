@@ -161,7 +161,7 @@ button.row:hover{background:rgba(242,182,50,.16)}
  .dk .lb{display:none!important}
  #card{top:auto;left:8px;right:8px;width:auto;bottom:calc(84px + env(safe-area-inset-bottom,0px));max-height:56%}
  #sheet{top:calc(96px + env(safe-area-inset-top,0px));width:calc(100% - 16px);bottom:calc(84px + env(safe-area-inset-bottom,0px))}
- #toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+ #toast{width:max-content;max-width:calc(100% - 16px);white-space:normal;text-align:center;bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 }
 
 /* ---------- full-size rooms: dish book and pantry ---------- */
@@ -444,9 +444,24 @@ img.spr.up2{width:144px;height:144px}
 #card .mb[data-again]{margin-top:8px}
 .hist{display:flex;flex-direction:column;gap:2px}
 .hrow{display:flex;align-items:center;gap:12px;min-height:40px}
-.hd{flex:none;width:110px}
-.hnote{flex:1;color:var(--dsoft);overflow:hidden;text-overflow:ellipsis}
-.hdel.sure{border-image:var(--a-btn) 4 fill / 8px}
+.hd{flex:1;display:flex;flex-direction:column;gap:2px;padding:4px 0}
+.hnote{color:var(--dsoft);overflow-wrap:anywhere}
+.hph{flex:none;width:48px;height:48px;display:grid;place-items:center;border:6px solid transparent;border-image:var(--a-btn-dark) 4 fill / 8px;image-rendering:pixelated}
+.hph .px{width:32px;height:32px}
+.hph:hover,.hph:focus-visible{filter:brightness(1.2)}
+.hph:disabled,.mb:disabled{opacity:.5;cursor:default}
+.hph.on{border:0;padding:4px;background:#0f0b09;box-shadow:inset 0 0 0 2px #6d4f22}
+/* photos are the one thing here that is not pixel art */
+.hph.on img,.phb,.phf img.pht{image-rendering:auto;object-fit:cover;display:block}
+.hph.on img{width:40px;height:40px}
+.phf{flex:none;display:flex;align-items:center;gap:8px;min-height:52px}
+.phf img.pht{width:52px;height:52px;padding:4px;background:#0f0b09;box-shadow:inset 0 0 0 2px #6d4f22}
+.phf .mb{gap:8px}
+.phf .mb .px{width:32px;height:32px}
+#photo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:12;box-shadow:0 0 0 100vmax rgba(14,9,6,.6);width:min(720px,calc(100% - 24px));max-height:calc(100% - 24px);display:flex;flex-direction:column;padding:0}
+#photo .bh{gap:8px}
+.phb{width:100%;min-height:120px;max-height:calc(100dvh - 220px);object-fit:contain;background:#0f0b09}
+.hdel.sure,#photo .mb.sure{border-image:var(--a-btn) 4 fill / 8px}
 .dk .bdg{position:absolute;right:-4px;top:-6px;min-width:22px;height:22px;padding:0 4px;display:grid;place-items:center;font:var(--t-body);line-height:16px;color:var(--cream);background:#b8323c;box-shadow:0 0 0 2px #2a1a12}
 .qb{gap:16px}
 .qg{display:flex;flex-direction:column;gap:12px}

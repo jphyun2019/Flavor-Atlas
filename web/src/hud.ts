@@ -6,7 +6,7 @@ import { DSPR as DSPR_, ISPR as ISPR_ } from './sprites';
 import { dishes, hubs as hubs_ } from './world';
 import { boxOf, fly, viewFor } from './view';
 import { currentState, isAdmin, markNoticesSeen, player } from './player';
-import { initCook, openCook, rewardNote, showNote, takeReward } from './cook';
+import { initCook, openCook, rewardNote, showNote, takePhotoFailure, takeReward } from './cook';
 import { revealed } from './cover';
 import { burst, mid } from './fx';
 import { liveIcon } from './icons';
@@ -277,10 +277,12 @@ function afterSave(): void {
     : n.kind === 'merged' ? `Your dish was merged into ${dishName(n.into ?? '')}. Its cooks moved there.`
     : `${dishName(n.dish)} was not approved. Its cooks stay in your history.`);
   const r = takeReward();
+  const noPhoto = takePhotoFailure();
+  if (noPhoto) news.unshift('Your photo did not save, but the cook did. Open the dish and press the camera to add it.');
   if (r) {
     const { title, lines } = rewardNote(r, ingName);
     const mine = player().dishes.find(d => d.id === r.id);
     showNote(title, [...lines, ...news], mine ? spriteCanvas(mine.id, mine.sprite) : undefined);
-  } else if (news.length) showNote('From the dish queue', news);
+  } else if (news.length) showNote(noPhoto ? 'Cook saved' : 'From the dish queue', news);
   void markNoticesSeen(player().notices.map(n => n.id));
 }

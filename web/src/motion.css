@@ -12,24 +12,24 @@
 .leaf{position:fixed;z-index:9;pointer-events:none;image-rendering:pixelated}
 
 /* ---------- panels ---------- */
-#book,#pantry,#profile,#cook,#queue,#questRoom,#sheet,#card,#travel,#questList,#toast,#note,#menu,#signup,#party{
+#book,#pantry,#profile,#cook,#queue,#questRoom,#sheet,#card,#travel,#questList,#toast,#note,#photo,#menu,#signup,#party{
  transition:opacity .16s var(--out),translate .24s var(--spring),scale .24s var(--spring),display .16s allow-discrete}
-#book[hidden],#pantry[hidden],#profile[hidden],#cook[hidden],#queue[hidden],#questRoom[hidden],#sheet[hidden],#card[hidden],#travel[hidden],#questList[hidden],#toast[hidden],#note[hidden],#menu[hidden],#signup[hidden],#party[hidden]{
+#book[hidden],#pantry[hidden],#profile[hidden],#cook[hidden],#queue[hidden],#questRoom[hidden],#sheet[hidden],#card[hidden],#travel[hidden],#questList[hidden],#toast[hidden],#note[hidden],#photo[hidden],#menu[hidden],#signup[hidden],#party[hidden]{
  opacity:0;pointer-events:none;transition-timing-function:ease-in;transition-duration:.12s}
 #book[hidden],#pantry[hidden],#profile[hidden],#cook[hidden],#queue[hidden],#questRoom[hidden],#sheet[hidden],#travel[hidden],#toast[hidden]{translate:0 20px}
 #card[hidden]{translate:32px 0}
 #questList[hidden]{translate:-16px 0}
-#note[hidden],#signup[hidden]{scale:.94}
+#note[hidden],#photo[hidden],#signup[hidden]{scale:.94}
 @starting-style{
  #book,#pantry,#profile,#cook,#queue,#questRoom,#sheet,#travel{opacity:0;translate:0 28px}
  #card{opacity:0;translate:48px 0}
  #questList{opacity:0;translate:-24px 0}
  #toast{opacity:0;translate:0 16px}
- #note,#signup{opacity:0;scale:.9}
+ #note,#photo,#signup{opacity:0;scale:.9}
  #menu,#party{opacity:0}
 }
 /* the box shadow that dims the screen must not grow with the panel */
-#note,#signup{transform-origin:50% 50%}
+#note,#photo,#signup{transform-origin:50% 50%}
 /* two rooms in the middle of a page turn: both stay put */
 #stage .turning{transition:none!important;translate:none!important;opacity:1!important}
 #stage .turning.leaving{pointer-events:none}

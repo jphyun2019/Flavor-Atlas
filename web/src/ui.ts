@@ -14,9 +14,10 @@ import { UNLOCKS } from './game/unlocks';
 import { bunting, flagBoat, goldOf, jarOf } from './unlocks';
 import { WSPR } from './land';
 import { iTally } from './kit';
-import { buildHud, cookAgain, setSheetOpener, setVisit } from './hud';
+import { buildHud, cookAgain, setSheetOpener, setVisit, toast } from './hud';
 import { ingName, ingNative, ingPic } from './dex';
 import { cookHistory, player, reloadKeepingView, removeCook } from './player';
+import { photoSlot, wirePhotos } from './photo';
 import { dust, mid } from './fx';
 import { fillBar, play, pop, stagger } from './motion';
 /* Earth mode: put each dish on its own cuisine's land, spread out (farthest-point picks) */
@@ -73,7 +74,7 @@ function dishCard(o){const d=o.d,H=o.H;
 const day=s=>s?new Date(s).toLocaleString('en-US',{month:'short',day:'numeric',year:'numeric'}):'Imported';
 function fillHistory(id){const el=card.querySelector(`[data-hist="${CSS.escape(id)}"]`);if(!el)return;
  cookHistory(id).then(rows=>{if(!el.isConnected)return;
-  el.innerHTML=rows.length?rows.map(c=>`<div class="hrow"><span class="hd">${esc(day(c.cookedAt))}</span><span class="hnote">${esc(c.note||'')}</span>${c.imported?'':`<button class="mb sm hdel" data-del="${esc(c.id)}">Delete</button>`}</div>`).join(''):'<p class="soft">No cooks yet.</p>'},
+  el.innerHTML=rows.length?rows.map(c=>`<div class="hrow">${photoSlot(c)}<span class="hd">${esc(day(c.cookedAt))}${c.note?`<span class="hnote">${esc(c.note)}</span>`:''}</span>${c.imported?'':`<button class="mb sm hdel" data-del="${esc(c.id)}">Delete</button>`}</div>`).join(''):'<p class="soft">No cooks yet.</p>';void wirePhotos(el,rows,DB[id]?.d.name||'',toast)},
   ()=>{el.innerHTML='<p class="soft">Could not load your cooks.</p>'})}
 /* the card's parts arrive in order: picture first, then its rows, then bars fill */
 function cardIn(o){const pic=card.querySelector('.big img, .ph .flag');if(pic)pop(pic,80);

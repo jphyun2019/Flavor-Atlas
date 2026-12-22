@@ -25,7 +25,7 @@ new sprites, but it never controls points. See PLAN.md for the roadmap and curre
 | `tools/export_web.py` | Copies map outputs into the web app (`web/public/*.png`, `web/src/generated/*.json`) |
 | `tools/check_places.py` | Checks about 190 reference places land in the right cuisine and that no territory has enclosed patches |
 | `tools/screenshot.js` | Playwright screenshots of the site at fixed views; reports page errors |
-| `tools/mock_game.ts` | The site with a pretend backend (cooks scored by the real rules), shared by `shots_cook.ts` and `film.ts` |
+| `tools/mock_game.ts` | The site with a pretend backend (cooks scored by the real rules), shared by `shots_cook.ts`, `shots_photo.ts` and `film.ts` |
 | `tools/film.ts` | Films the animations by stepping the page's clock -> `build/film/<scene>.mp4` and its frames |
 | `web/` | The site: Vite + TypeScript |
 | `legacy/` | The old single-file Claude artifact page and its build script, kept for reference only |
@@ -44,6 +44,7 @@ npm run site                                  # typecheck + production build int
 npm test                                      # rules module unit tests (Vitest)
 npm run shots [url]                           # screenshots into build/shot_*.png (default url: dev server with ?debug)
 npx --prefix web vite-node tools/shots_cook.ts # cook, new-dish and queue screens against a mocked backend (see the file for the dev server line)
+npx --prefix web vite-node tools/shots_photo.ts # cook photos: add, view, replace, remove, and a failed upload (same dev server)
 npx --prefix web vite-node tools/film.ts [scene] # animation clips: newdish again feast rooms sprites map hud title queue phone (needs ffmpeg)
 npm run sprites && npm run paint && npm run export && npm run plan   # after changing tree sprites or map painting
 npm run all                                   # full map rebuild: geo + sprites + paint + export + plan + check (about 4 minutes)
@@ -80,6 +81,7 @@ module (they start with `// @ts-nocheck`; new modules must be strict TypeScript)
 | `flagpole.ts` | Map icon of a cuisine: its flag on a pole and the row of five star slots |
 | `grow.ts`, `houses.ts` | What a land shows for its stars: flowers, crops and gold coast (painted in by `land.ts`), animals, and the stall, market or restaurant on its planned plot |
 | `unlocks.ts`, `game/unlocks.ts` | What each star unlocks: 1 boat with the land's flag, 2 profile bunting, 3 pantry jar, 4 gold flag, 5 its most cooked dish in gold (`topDish`; on a tie the first to that count keeps it) |
+| `photo.ts` | Photos on cooks: choosing, shrinking before the upload, thumbnails on the dish card and the large view |
 | `minimap.ts` | Small world map for picking and showing a home (map units, same as the endpoint) |
 | `motion.ts`, `motion.css` | UI motion: `play`, `pop`, `hop`, `stagger`, `fillBar`, button presses; panels enter and leave in CSS |
 | `fx.ts` | Particles over the page (sparks, dust, steam, stars, XP orbs, confetti) |
@@ -139,6 +141,8 @@ Spec: `docs/superpowers/specs/2026-12-16-accounts-and-saves-design.md`. Supabase
   write with `SUPABASE_SERVICE_ROLE_KEY`, which must never get a `VITE_` prefix.
 - Abuse limits live in `web/api/_lib/handlers.ts` (`COOKS_PER_DAY`, body and note size). Adding
   dishes and ingredients is admin-only (`ADMIN_USER_IDS`) until the AI check exists.
+- Cook photos live in the private bucket `cook-photos` (path in `cooks.photo_path`), written only by
+  `PATCH /api/cooks/:id` (`_lib/photo.ts`), read through links that expire. They never affect points.
 - The site loads the session and save in `web/src/player.ts` before the map modules import.
   `npm run dev` has no `/api`; use `vercel dev` or mock the API (signed out works without it).
 

@@ -1,6 +1,7 @@
 // Endpoint logic, independent of HTTP and of Supabase so it can be tested with memStore.
 import { RULES_VERSION } from '../../src/game/tables.js';
 import { aiLeft, allowance } from './ai.js';
+import { dropPhoto } from './photo.js';
 import { recompute } from './progress.js';
 import { SPRITE_MODEL } from './spriteGen.js';
 import { TakenError, type Profile, type Store } from './store.js';
@@ -192,6 +193,7 @@ export async function deleteCook(s: Store, uid: string, id: string, now: string)
   const mine = await s.cooks(uid);
   const gone = mine.find(c => c.id === id);
   if (!gone || !(await s.deleteCook(uid, id))) return err(404, 'no such cook');
+  if (gone.photo) await dropPhoto(s, gone.photo);
   // the avatar must stay a dish they have cooked
   if (!mine.some(c => c.id !== id && c.dish === gone.dish) && (await s.profile(uid))?.avatarDish === gone.dish) {
     await s.upsertProfile({ id: uid, avatarDish: null });

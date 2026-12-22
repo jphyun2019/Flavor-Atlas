@@ -1,7 +1,7 @@
 // A signed-in game with a mocked backend (no Supabase, no AI, no key), for the scripts that take
 // screenshots (shots_cook.ts) and film animations (film.ts).
 import { createRequire } from 'node:module';
-import { mkdirSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import CD from '../data/cuisine_data.json';
 import { dataFileState, inputsFromData } from '../web/src/game/fromData';
 import { derive } from '../web/src/game/rules';
@@ -16,6 +16,17 @@ const UID = '00000000-0000-4000-8000-0000000000ad';
 const NOW = new Date().toISOString();
 const HAND = new Set(['bulgogi', 'pajeon', 'sundubu_jjigae', 'jjajangmyeon', 'miyeokguk', 'doenjang_jjigae', 'budae_jjigae', 'gyeran_jjim', 'tteokguk', 'galbitang']);
 mkdirSync('build', { recursive: true });
+/** The picture used for cook photos: put your own at build/photo.jpg, or a plain one is drawn. */
+export const PHOTO = 'build/photo.jpg';
+async function photoFile(b: any): Promise<Buffer> {
+  if (!existsSync(PHOTO)) {
+    const p = await b.newPage({ viewport: { width: 1200, height: 900 } });
+    await p.setContent('<body style="margin:0;background:radial-gradient(circle at 50% 55%,#c8501e 0 24%,#8e2f12 25% 38%,#f4efe6 39% 47%,#6d4a34 48%)">');
+    writeFileSync(PHOTO, await p.screenshot({ type: 'jpeg', quality: 85 }));
+    await p.close();
+  }
+  return readFileSync(PHOTO);
+}
 
 const st = dataFileState();
 export const progress = { xp: st.xp, cuisines: st.cuisines, ingredients: st.ingredients, dishes: st.dishes, awards: st.awards };
@@ -73,7 +84,9 @@ const withStars = (s: typeof progress, stars: Record<string, number> = {}): type
 const xpAt = (level: number) => LEVEL_COST.slice(0, level - 1).reduce((a, b) => a + b, 0);
 
 export const errs: string[] = [];
-export async function page(b: any, w: number, h: number, opts: { pending?: number | null; reward?: unknown; spike?: boolean; clock?: boolean; signedOut?: boolean; /** Star counts to show instead of the scored ones. */ stars?: Record<string, number>; /** Start this far below a level. */ below?: [level: number, xp: number] } = {}): Promise<any> {
+/** Every photo the page sent. */
+export const uploads: Buffer[] = [];
+export async function page(b: any, w: number, h: number, opts: { pending?: number | null; reward?: unknown; spike?: boolean; clock?: boolean; signedOut?: boolean; /** Star counts to show instead of the scored ones. */ stars?: Record<string, number>; /** Start this far below a level. */ below?: [level: number, xp: number]; /** Photo uploads fail. */ noPhotos?: boolean } = {}): Promise<any> {
   const p = await b.newPage({ viewport: { width: w, height: h } });
   p.on('pageerror', (e: Error) => errs.push(e.message));
   if (opts.clock) await p.clock.install();
@@ -85,13 +98,22 @@ export async function page(b: any, w: number, h: number, opts: { pending?: numbe
     localStorage.setItem('sb-mock-auth-token', JSON.stringify({ access_token: 'x', refresh_token: 'y', token_type: 'bearer', expires_in: 86400, expires_at: exp, user: { id: uid, aud: 'authenticated', role: 'authenticated' } }));
     if (reward) sessionStorage.setItem('fa.reward', JSON.stringify(reward));
   }, [UID, opts.reward ?? null]);
+  const photo = await photoFile(b);
+  let c3Photo: string | null = 'me/c3/a.jpg';
   await p.route('https://mock.supabase.test/**', async (r: any) => {
-    const u = new URL(r.request().url()), sel = u.searchParams.get('select') ?? '';
+    const u = new URL(r.request().url());
+    if (u.pathname === '/storage/v1/object/sign/cook-photos') {
+      const paths = r.request().postDataJSON().paths as string[];
+      await r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(paths.map(path => ({ path, error: null, signedURL: `/object/sign/cook-photos/${path}?token=t` }))) });
+      return;
+    }
+    if (u.pathname.startsWith('/storage/v1/object/sign/')) { await r.fulfill({ status: 200, contentType: 'image/jpeg', body: photo }); return; }
+    const sel = u.searchParams.get('select') ?? '';
     const one = (r.request().headers().accept ?? '').includes('vnd.pgrst.object');
     let body: unknown = [];
     if (u.pathname.endsWith('/cooks')) {
       body = sel.startsWith('dish') ? [...cooks, ...RESEARCHED.map(d => ({ dish: d.id })), ...extra.map(dish => ({ dish }))] : [
-        { id: 'c3', cooked_at: '2026-12-15T23:10:00Z', note: 'Added extra garlic, less sugar.', imported: false },
+        { id: 'c3', cooked_at: '2026-12-15T23:10:00Z', note: 'Added extra garlic, less sugar.', imported: false, photo_path: c3Photo },
         { id: 'c2', cooked_at: '2026-12-02T00:30:00Z', note: null, imported: false },
         { id: 'c1', cooked_at: null, note: null, imported: true },
       ];
@@ -109,6 +131,14 @@ export async function page(b: any, w: number, h: number, opts: { pending?: numbe
       const dish = r.request().postDataJSON().dish as string, before = saveWith(extra, lift);
       extra.push(dish);
       await r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ cook: { id: 'n', dish }, before, progress: saveWith(extra, lift) }) });
+      return;
+    }
+    if (path.startsWith('/api/cooks/') && r.request().method() === 'PATCH') {
+      const sent = (r.request().headers()['content-type'] ?? '') === 'image/jpeg', buf = r.request().postDataBuffer() as Buffer | null;
+      if (sent) uploads.push(buf ?? Buffer.alloc(0));
+      const path2 = sent ? `me/${path.split('/').pop()}/${uploads.length}.jpg` : null;
+      if (path.endsWith('/c3') && !opts.noPhotos) c3Photo = path2;
+      await r.fulfill({ status: opts.noPhotos ? 500 : 200, contentType: 'application/json', body: JSON.stringify(opts.noPhotos ? { error: 'server error' } : { photo: path2 }) });
       return;
     }
     const map: Record<string, unknown> = {
