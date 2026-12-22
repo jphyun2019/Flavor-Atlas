@@ -5,6 +5,8 @@ import GEOJ from './generated/geo.json';
 import { st } from './state';
 import { $, D, REG, hash, hslRgb } from './core';
 import { DSPR, seedOf } from './sprites';
+import { topDish, unlocked } from './game/unlocks';
+import { goldOf } from './unlocks';
 import { currentState } from './player';
 /* ===== world ===== */
 const AR=ARTJ,GEO=GEOJ;
@@ -42,5 +44,9 @@ hubs.forEach(H=>{H.rt=hslRgb(REG[H.c.region].hue,55,58)});
 const discN=hubs.filter(H=>H.disc).length;
 const GS=currentState();
 hubs.forEach(H=>{H.cs=GS.cuisines[H.id]||{points:0,staples:0,dishes:0,stars:0}});
+
+// five stars: the cuisine's most cooked dish turns gold wherever its sprite shows
+hubs.forEach(H=>{if(!H.disc||!unlocked('dish',H.cs.stars))return;const o=DB[topDish(H.dishes.filter(o=>o.d.status==='live').map(o=>o.d))];
+ if(o){H.gold=o;o.spr=DSPR[o.d.id]=goldOf(DSPR[o.d.id])}});
 
 export { AR, GEO, FS, FW, FH, WW, WH, MODE, byReg, hubs, HB, layoutHubs, DB, dishes, layoutDishes, discN };

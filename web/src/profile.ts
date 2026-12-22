@@ -9,7 +9,9 @@ import { flagPole } from './flagpole';
 import { onFlagLoad } from './flags';
 import { cuisineAt, homeView, mapReady } from './minimap';
 import { fillFlags, showChefForm, showMenu } from './menu';
-import { fillBar, hop, stagger, tween } from './motion';
+import { fillBar, hop, play, stagger, tween } from './motion';
+import { unlocked } from './game/unlocks';
+import { bunting } from './unlocks';
 
 const $ = <T extends HTMLElement = HTMLElement>(s: string): T => document.querySelector(s) as T;
 interface Cuisine { id: string; name: string; native: string }
@@ -26,9 +28,9 @@ export interface ProfileDeps {
 }
 
 let deps: ProfileDeps;
-let drawFav: () => void = () => {};
+let drawFav: () => void = () => {}, drawBunting: () => void = () => {};
 // flags load on first use; draw the favorite's badge again once its flag is in
-onFlagLoad(() => drawFav());
+onFlagLoad(() => { drawFav(); drawBunting(); });
 export function initProfile(d: ProfileDeps): void { deps = d; }
 
 const num = (n: number) => n.toLocaleString('en-US');
@@ -44,6 +46,10 @@ function stats(): [string, number][] {
   ];
 }
 
+/** Cuisines whose colours hang on the profile (two stars and up), most stars first. */
+const buntingOf = (): string[] => Object.entries(currentState().cuisines).filter(([, c]) => unlocked('bunting', c.stars))
+  .sort((a, b) => b[1].stars - a[1].stars || b[1].points - a[1].points).map(([id]) => id);
+
 export async function openProfile(): Promise<void> {
   const el = $('#profile'), p = player(), prof = p.profile, lv = currentState().level;
   const fav = (D.cuisines as Cuisine[]).find(c => c.id === prof?.favoriteCuisine) ?? null;
@@ -52,6 +58,7 @@ export async function openProfile(): Promise<void> {
   el.innerHTML = `<div class="bh"><h2>${esc(prof?.chefName ?? 'Chef')}${prof?.username ? ` <small>@${esc(prof.username)}</small>` : ''}</h2>`
     + `<button class="mb sm" data-a="edit">Edit</button>`
     + `<button class="x" aria-label="Close">${imgHtml(closeX(), 'px')}</button></div>`
+    + (buntingOf().length ? '<div class="bunt" aria-hidden="true"></div>' : '')
     + `<div class="pf">`
     + `<div class="pid"><span class="pav"></span><div class="plv"><b>${esc(lv.rank)}</b><span>Level ${lv.level}</span>`
     + `<div class="xp"><i style="width:${lv.next ? (lv.into / lv.next) * 100 : 100}%"></i></div>`
@@ -112,6 +119,9 @@ export async function openProfile(): Promise<void> {
   el.querySelector<HTMLElement>('[data-a="menu"]')!.onclick = () => { close(); showMenu(); };
   el.querySelector<HTMLElement>('[data-a="out"]')!.onclick = () => void signOut();
   el.hidden = false;
+  drawBunting = () => { const b = el.querySelector('.bunt'); if (b?.clientWidth) b.replaceChildren(asEl(bunting(buntingOf(), b.clientWidth >> 1))); };
+  drawBunting();
+  void play(el.querySelector('.bunt') ?? el.querySelector('.pid')!, [{ transform: 'translateY(-16px)', opacity: 0 }, { transform: 'translateY(4px)', opacity: 1, offset: 0.7 }, { transform: 'none' }], 260);
   stagger(el.querySelectorAll('.pid, .st, .pc, .pfoot'), 35);
   fillBar(el.querySelector<HTMLElement>('.plv .xp i'), 200);
   // the four numbers count up together

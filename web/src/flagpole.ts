@@ -2,6 +2,8 @@
 // star slots below. Pixel art at one art pixel per canvas pixel, shown at 2x like every sprite.
 import { FLAGS, flagImg, onFlagLoad } from './flags';
 import { canvas, put, sprite, type Pal } from './pix';
+import { currentState } from './player';
+import { unlocked } from './game/unlocks';
 
 const CLOTH_W = 24, CLOTH_H = 16;
 /** Size of a flag on its pole; the foot of the pole is at (FLAG_AX, FLAG_AY). */
@@ -11,6 +13,7 @@ export const WAVES = 8;
 
 const LINE = '#2e1a0e';
 const POLE: Pal = { k: LINE, l: '#d9a866', d: '#8a5a34', y: '#ffd23a', o: '#c98a1a' };
+const GILT: Pal = { k: '#4a2a08', l: '#ffe070', d: '#d08c1c', y: '#fff4b0', o: '#f2b632' };
 const STONE: Pal = { k: '#2b2826', l: '#8a8580', d: '#5c5753', y: '#a8a39c', o: '#6a6560' };
 
 /** The cuisine's flags on one cloth: one whole, two or three side by side, or four in quarters. */
@@ -34,16 +37,26 @@ function cloth(id: string, charted: boolean): HTMLCanvasElement {
   return cv;
 }
 
+/** The cuisine's flag as plain cloth, 24 x 16. */
+export const flagCloth = (id: string): HTMLCanvasElement => cloth(id, true);
+
 const flags = new Map<string, HTMLCanvasElement>();
 onFlagLoad(() => flags.clear());
 
-/** A cuisine's flag on its pole. Grey until its first dish. `frame` steps through the ripple. */
-export function flagPole(id: string, charted: boolean, frame = 0): HTMLCanvasElement {
-  const f = ((frame % WAVES) + WAVES) % WAVES, key = `${id}:${charted}:${f}`, hit = flags.get(key);
+/** A cuisine's flag on its pole. Grey until its first dish; gilded from its fourth star. `frame` steps through the ripple. */
+export function flagPole(id: string, charted: boolean, frame = 0, gold = charted && unlocked('flag', currentState().cuisines[id]?.stars ?? 0)): HTMLCanvasElement {
+  const f = ((frame % WAVES) + WAVES) % WAVES, key = `${id}:${charted}:${gold}:${f}`, hit = flags.get(key);
   if (hit) return hit;
-  const { cv, c } = canvas(FLAG_W, FLAG_H), wood = charted ? POLE : STONE, line = charted ? LINE : STONE.k;
+  const { cv, c } = canvas(FLAG_W, FLAG_H), wood = gold ? GILT : charted ? POLE : STONE, line = wood.k;
   sprite(c, ['.kk.', 'kyok', ...Array<string>(28).fill('kldk'), '.kk.'], wood, 0, 0);
   const art = cloth(id, charted);
+  if (gold) {
+    // a gold hem, two pixels deep at the fly
+    const g = art.getContext('2d')!;
+    put(g, 0, 0, '#ffe070', CLOTH_W, 1);
+    put(g, 0, CLOTH_H - 1, '#e0a02c', CLOTH_W, 1);
+    for (let y = 0; y < CLOTH_H; y++) put(g, CLOTH_W - 2, y, y % 2 ? '#d08c1c' : '#ffe070', 2, 1);
+  }
   // each column of the cloth hangs 0 to 2 px lower as the ripple runs away from the pole
   const dip = (i: number) => i < 2 ? 0 : Math.round((1 - Math.cos(((i - 2) / 12 - f / WAVES) * Math.PI * 2)) * Math.min(1, i / 8));
   for (let i = 0; i < CLOTH_W; i++) {
@@ -87,6 +100,13 @@ export function starRow(earned: number): HTMLCanvasElement {
   return cv;
 }
 
+/** One star slot, earned or empty. */
+export function starSlot(on: boolean): HTMLCanvasElement {
+  if (on) return goldStar();
+  const { cv, c } = canvas(7, 7);
+  sprite(c, STAR, EMPTY, 0, 0);
+  return cv;
+}
 /** One gold star, for counts. */
 export function goldStar(): HTMLCanvasElement {
   const { cv, c } = canvas(7, 7);

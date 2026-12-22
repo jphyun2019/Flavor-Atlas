@@ -67,11 +67,13 @@ function saveWith(extra: string[], lift: number): typeof progress {
   const s = derive(dishes, [...log, ...extra.map(dishId => ({ dishId, at: null, loggedAt: null, imported: true }))], data);
   return { xp: s.xp + lift, cuisines: s.cuisines, ingredients: s.ingredients, dishes: s.dishes, awards: s.awards };
 }
+/** The save with some cuisines moved to a star count, to look at what stars unlock. */
+const withStars = (s: typeof progress, stars: Record<string, number> = {}): typeof progress => ({ ...s, cuisines: { ...s.cuisines, ...Object.fromEntries(Object.entries(stars).map(([id, n]) => [id, { ...(s.cuisines[id] ?? { points: 0, staples: 0, dishes: 1 }), stars: n }])) } });
 /** XP at which a level starts. */
 const xpAt = (level: number) => LEVEL_COST.slice(0, level - 1).reduce((a, b) => a + b, 0);
 
 export const errs: string[] = [];
-export async function page(b: any, w: number, h: number, opts: { pending?: number | null; reward?: unknown; spike?: boolean; clock?: boolean; signedOut?: boolean; /** Start this far below a level. */ below?: [level: number, xp: number] } = {}): Promise<any> {
+export async function page(b: any, w: number, h: number, opts: { pending?: number | null; reward?: unknown; spike?: boolean; clock?: boolean; signedOut?: boolean; /** Star counts to show instead of the scored ones. */ stars?: Record<string, number>; /** Start this far below a level. */ below?: [level: number, xp: number] } = {}): Promise<any> {
   const p = await b.newPage({ viewport: { width: w, height: h } });
   p.on('pageerror', (e: Error) => errs.push(e.message));
   if (opts.clock) await p.clock.install();
@@ -110,7 +112,7 @@ export async function page(b: any, w: number, h: number, opts: { pending?: numbe
       return;
     }
     const map: Record<string, unknown> = {
-      '/api/me': { ...me(opts.pending ?? null), progress: saveWith(extra, lift) }, '/api/sprites/draft': OPTIONS, '/api/admin/pending': QUEUE,
+      '/api/me': { ...me(opts.pending ?? null), progress: withStars(saveWith(extra, lift), opts.stars) }, '/api/sprites/draft': OPTIONS, '/api/admin/pending': QUEUE,
       '/api/dishes/check': { verdict: 'new', checkId: 'k1', reason: 'A Korean home side dish of potatoes braised with soy and garlic; not on the list yet.', close: [{ id: 'gamja_jorim', name: 'Gamja jorim', native: '감자조림', cuisines: ['korean'], sprite: null }],
         draft: { cuisine: 'korean', name: 'Gamja bokkeum', native: '감자볶음', roman: 'gamja bokkeum', english: 'Stir-fried potato strips', category: 'side', ingredients: ['sesame_oil', 'garlic'] } },
     };

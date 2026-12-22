@@ -13,6 +13,9 @@ import { burst, mid } from './fx';
 import { fillBar, hop, play, pop, stagger } from './motion';
 import { endTurn, turn } from './pages';
 import { RM } from './rm';
+import { unlocked } from './game/unlocks';
+import { jarOf } from './unlocks';
+import { onFlagLoad } from './flags';
 
 const ISPR = ISPR_ as Record<string, HTMLCanvasElement>;
 const DSPR = DSPR_ as Record<string, HTMLCanvasElement>;
@@ -59,8 +62,14 @@ function stock(ids: string[], cap = Infinity): string {
   return out.join('');
 }
 
-function cubby(label: string, ids: string[]): string {
-  return `<div class="cub"><span class="lab">${esc(label)}</span><div class="stock">${stock(ids)}</div></div>`;
+/** Three stars: a jar in the cuisine's colours at the head of its shelf. */
+const keepsake = (id: string, name: string): string => unlocked('jar', GS.cuisines[id]?.stars ?? 0)
+  ? `<button class="it keep" data-jar="${esc(id)}" data-name="${esc(name)} jar" aria-label="${esc(name)} jar">${imgHtml(up(jarOf(id)), 'spr up')}</button>` : '';
+// flag pictures load on first use, so a jar takes its colours when they arrive
+onFlagLoad(() => document.querySelectorAll<HTMLElement>('#pantry [data-jar]').forEach(b => { b.innerHTML = imgHtml(up(jarOf(b.dataset.jar!)), 'spr up'); }));
+
+function cubby(id: string, label: string, ids: string[]): string {
+  return `<div class="cub"><span class="lab">${esc(label)}</span><div class="stock">${keepsake(id, label)}${stock(ids)}</div></div>`;
 }
 
 function cubbies(): string {
@@ -70,7 +79,7 @@ function cubbies(): string {
     const mine = (id: string) => dex!.cuisines[id].pantry.filter(i => used.has(i)).length;
     const cookedIn = (id: string) => cookedList.filter(o => o.d.cuisine === id).length;
     cs.sort((a, b) => cookedIn(b.id) - cookedIn(a.id) || mine(b.id) - mine(a.id));
-    return cs.map(c => cubby(c.name, dex!.cuisines[c.id].pantry)).join('');
+    return cs.map(c => cubby(c.id, c.name, dex!.cuisines[c.id].pantry)).join('');
   }
   const byType = new Map<string, string[]>();
   for (const id of Object.keys(dex.ingredients)) {
@@ -125,7 +134,7 @@ function stockUp(): void {
   const sh = $('#pantry').querySelector<HTMLElement>('.shelves');
   if (!sh || RM) return;
   const R = sh.getBoundingClientRect();
-  for (const e of sh.querySelectorAll<HTMLElement>('.it.got')) {
+  for (const e of sh.querySelectorAll<HTMLElement>('.it.got, .it.keep')) {
     const r = e.getBoundingClientRect();
     if (r.top > R.bottom) continue;
     void play(e.firstElementChild!, [{ transform: 'translateY(-40px)', opacity: 0 }, { transform: 'none', opacity: 1, offset: 0.55 }, { transform: 'translateY(-6px)', offset: 0.75 }, { transform: 'none' }], 300, { delay: 60 + (r.left - R.left) * 0.2 + (r.top - R.top) * 0.35, easing: 'ease-in' });
@@ -218,6 +227,8 @@ export function initPantry(): void {
     if (t.closest('.x')) { p.hidden = true; clear(); return; }
     const m = t.closest<HTMLElement>('[data-mode]');
     if (m) { void flipMode(m.dataset.mode as 'cuisine' | 'type'); return; }
+    const k = t.closest<HTMLElement>('.it.keep');
+    if (k) { clear(); bounce(k); return; }
     const j = t.closest<HTMLElement>('.it.got');
     if (j) {
       pinned = j.dataset.ing!;
@@ -249,10 +260,11 @@ export function initPantry(): void {
   p.addEventListener('pointerover', e => {
     const dsh = (e.target as HTMLElement).closest<HTMLElement>('.pnote .dsh');
     if (dsh) { placeTag(dsh); return; }
-    const it = (e.target as HTMLElement).closest<HTMLElement>('.it.got');
+    const it = (e.target as HTMLElement).closest<HTMLElement>('.it.got, .it.keep');
     if (!it) return;
     clearTimeout(swapTimer);
     placeTag(it);   // hover names it; only a click opens the note
+    if (it.classList.contains('keep')) return;
     const st = it.closest<HTMLElement>('.stock')!;
     // after a swap the shelf holds still until the pointer leaves it
     if (behind(it) && !st.dataset.held) swapTimer = window.setTimeout(() => {
@@ -262,9 +274,9 @@ export function initPantry(): void {
     }, 280);
   });
   p.addEventListener('pointerout', e => {
-    const from = (e.target as HTMLElement).closest<HTMLElement>('.it.got, .pnote .dsh');
+    const from = (e.target as HTMLElement).closest<HTMLElement>('.it.got, .it.keep, .pnote .dsh');
     if (!from) return;
-    const to = (e.relatedTarget as HTMLElement | null)?.closest?.('.it.got, .pnote .dsh');
+    const to = (e.relatedTarget as HTMLElement | null)?.closest?.('.it.got, .it.keep, .pnote .dsh');
     if (to) return;
     const tg = tag(); if (tg) tg.hidden = true;
     clearTimeout(swapTimer);

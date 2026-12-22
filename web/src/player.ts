@@ -13,7 +13,7 @@ import { closeCover } from './cover';
 /** A cooked dish in the shape the map modules read (that of cuisine_data.json's dishes). */
 export interface MapDish {
   id: string; name: string; native: string | null; english: string | null; roman: string | null; cuisine: string;
-  count: number; flavors: string[]; lineage: string[]; lineageType: string | null; lineageNote: string | null;
+  count: number; /** When its latest cook was logged; null if every cook is undated. */ last: string | null; flavors: string[]; lineage: string[]; lineageType: string | null; lineageNote: string | null;
   also: string[]; note: string | null;
   /** AI-drawn steps, a hand-sprite marker, or null (plain plate) until someone picks one. */
   sprite: SpriteData | null;
@@ -89,10 +89,13 @@ export async function loadPlayer(): Promise<void> {
     session = (await db.auth.getSession()).data.session;
     if (!session) return;
     const me = (await api('/api/me')) as { profile: PlayerProfile; progress: SavedProgress; notices?: Notice[]; pendingCount?: number; ai?: AiLeft };
-    const cooks = await db.from('cooks').select('dish').eq('player', session.user.id).is('deleted_at', null).limit(10000);
+    const cooks = await db.from('cooks').select('dish, logged_at').eq('player', session.user.id).is('deleted_at', null).limit(10000);
     if (cooks.error) throw cooks.error;
-    const count = new Map<string, number>();
-    for (const c of cooks.data as { dish: string }[]) count.set(c.dish, (count.get(c.dish) ?? 0) + 1);
+    const count = new Map<string, number>(), last = new Map<string, string>();
+    for (const c of cooks.data as { dish: string; logged_at?: string | null }[]) {
+      count.set(c.dish, (count.get(c.dish) ?? 0) + 1);
+      if (c.logged_at && !(Date.parse(last.get(c.dish) ?? '') >= Date.parse(c.logged_at))) last.set(c.dish, c.logged_at);
+    }
     const ids = [...count.keys()], found: Record<string, unknown>[] = [];
     // batches keep the request URL short however many dishes the player has cooked
     for (let i = 0; i < ids.length; i += 150) {
@@ -103,7 +106,7 @@ export async function loadPlayer(): Promise<void> {
     }
     const dishes = found.map((r): MapDish => ({
       id: r.id as string, name: r.name as string, native: (r.native as string) ?? null, english: (r.english as string) ?? null,
-      roman: (r.roman as string) ?? null, cuisine: (r.cuisines as string[])[0], count: count.get(r.id as string) ?? 0,
+      roman: (r.roman as string) ?? null, cuisine: (r.cuisines as string[])[0], count: count.get(r.id as string) ?? 0, last: last.get(r.id as string) ?? null,
       flavors: r.ingredients as string[], ...lineageOf(r), also: (r.also as string[]) ?? [], note: (r.note as string) ?? null,
       sprite: storedSprite(r.id as string, r.sprite), status: (r.status as MapDish['status']) ?? 'live',
     }));

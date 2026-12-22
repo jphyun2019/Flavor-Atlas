@@ -4,6 +4,7 @@ import { st } from './state';
 import { AR, FH, FS, FW, WH, WW, dishes, hubs } from './world';
 import { G, outline, rc, toCanvas } from './sprites';
 import { hash } from './core';
+import { unlocked } from './game/unlocks';
 import { growPixel, plantCrops } from './grow';
 /* land: painted offline by tools/paint_map.py (terrain.png). Here we only recolour territories
    (uncharted cuisines are muted, cooked ones get a tint and a coloured border) and stamp the trees,
@@ -91,9 +92,17 @@ function cloudsFor(H){const g=regionGlow(H),out=[];if(!g)return out;const G=150;
  return out}
 // boats sail open water between depth 18 and 80, turning away from shallows and the deep ocean
 const BOAT_D0=18,BOAT_D1=80,boatOk=(x,y)=>{if(x<40||y<40||x>WW-40||y>WH-40)return false;const d=depthAtW(x,y);return d>=BOAT_D0&&d<=BOAT_D1};
-function placeBoats(){placeClouds();boats.length=0;for(let n=0;n<8000&&boats.length<28;n++){const x=hash(n,301)*WW,y=hash(307,n)*WH,dp=depthAtW(x,y);if(dp<22||dp>70)continue;if(boats.some(b=>Math.hypot(b.x-x,b.y-y)<520))continue;boats.push({x,y,p:hash(n,311)*6.28,h:hash(n,313)*6.28,v:8+hash(317,n)*6,w:hash(n,319)*100})}}
+function placeBoats(){placeClouds();boats.length=0;for(let n=0;n<8000&&boats.length<28;n++){const x=hash(n,301)*WW,y=hash(307,n)*WH,dp=depthAtW(x,y);if(dp<22||dp>70)continue;if(boats.some(b=>Math.hypot(b.x-x,b.y-y)<520))continue;boats.push({x,y,p:hash(n,311)*6.28,h:hash(n,313)*6.28,v:8+hash(317,n)*6,w:hash(n,319)*100})}flagBoats()}
+/* a boat for every cuisine with a star, on the open water nearest its land; it stays around there */
+function flagBoats(){const own=hubs.filter(H=>H.disc&&unlocked('boat',H.cs.stars));if(!own.length)return;
+ const sea=[];for(let y=60;y<WH-40;y+=26)for(let x=60;x<WW-40;x+=26){const d=depthAtW(x,y);if(d>=24&&d<=60)sea.push([x,y])}
+ for(const H of own){let best=null,bd=1e9;for(const[x,y]of sea){const d=Math.hypot(x-H.x,y-H.y);if(d<bd&&!boats.some(b=>b.of&&Math.hypot(b.x-x,b.y-y)<150)){bd=d;best=[x,y]}}
+  if(!best)continue;const[x,y]=best,s=hubs.indexOf(H);
+  for(let i=boats.length-1;i>=0;i--)if(!boats[i].of&&Math.hypot(boats[i].x-x,boats[i].y-y)<240)boats.splice(i,1);
+  boats.push({x,y,ox:x,oy:y,of:H,p:hash(s,331)*6.28,h:hash(s,337)*6.28,v:7+hash(331,s)*3,w:hash(s,341)*100})}}
 function sailBoats(dt){if(dt<=0)return;dt=Math.min(dt,.1);
  for(const b of boats){b.w+=dt;b.h+=Math.sin(b.w*.23+b.p)*.12*dt; // slow wander
+  if(b.of&&Math.hypot(b.ox-b.x,b.oy-b.y)>170){const to=Math.atan2(b.oy-b.y,b.ox-b.x);b.h+=Math.sign(Math.sin(to-b.h))*.35*dt} // back toward its own coast
   const step=b.v*dt,ahead=b.v*2.5;
   if(!boatOk(b.x+Math.cos(b.h)*ahead,b.y+Math.sin(b.h)*ahead*.6)){ // look ahead; turn toward the side that is open
    let t=0;for(let k=1;k<=12&&!t;k++)for(const sg of [1,-1]){const h=b.h+sg*k*.26;if(boatOk(b.x+Math.cos(h)*ahead,b.y+Math.sin(h)*ahead*.6)){t=sg*k*.26;break}}
