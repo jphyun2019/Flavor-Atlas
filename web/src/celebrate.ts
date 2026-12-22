@@ -28,7 +28,7 @@ export const SIZES: Record<string, Size> = Object.fromEntries((D.cuisines as { i
 /** More gains than this are counted, not listed. */
 const MAX_GAINS = 10;
 
-export interface Reward { id: string; name: string; pending: boolean; before: SavedProgress | null; after: SavedProgress }
+export interface Reward { id: string; name: string; pending: boolean; /** Its dish just left the queue, so cooks logged earlier pay now. */ approved?: boolean; before: SavedProgress | null; after: SavedProgress }
 
 /* ---------- light rays: a slow pixel sunburst behind the dish ---------- */
 const RAY = 150;
@@ -110,8 +110,8 @@ onFlagLoad(() => document.querySelectorAll<HTMLElement>('#party [data-flag]').fo
 /** Runs the scene; resolves when the player closes it. */
 export async function celebrate(r: Reward, p: Party, sprite: HTMLCanvasElement): Promise<void> {
   const box = $('#party'), dex = await loadDex().catch(() => ({ ingredients: {} }) as Dex);
-  const big = !r.pending && (p.firstCook || p.staple);
-  const tag = r.pending ? 'Waits for approval' : p.staple ? 'Staple' : p.firstCook ? 'New dish' : 'Cooked again';
+  const big = !r.pending && (p.firstCook || p.staple || r.approved === true);
+  const tag = r.pending ? 'Waits for approval' : r.approved ? 'Approved' : p.staple ? 'Staple' : p.firstCook ? 'New dish' : 'Cooked again';
   const light = rays(big);
   const shown = p.gains.slice(0, MAX_GAINS), more = p.gains.length - shown.length;
   const awardSpans = spans(p.awards.length), gainSpans = spans(shown.filter(g => g.kind === 'ingredient').length);

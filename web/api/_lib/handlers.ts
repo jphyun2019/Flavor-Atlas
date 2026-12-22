@@ -2,7 +2,7 @@
 import { RULES_VERSION } from '../../src/game/tables.js';
 import { aiLeft, allowance } from './ai.js';
 import { dropPhoto } from './photo.js';
-import { recompute } from './progress.js';
+import { approvalRewards, recompute } from './progress.js';
 import { SPRITE_MODEL } from './spriteGen.js';
 import { TakenError, type Profile, type Store } from './store.js';
 import { checkCook, normName, parseOffset, slugId } from './validate.js';
@@ -13,6 +13,8 @@ export interface Result { status: number; body: unknown }
 export const COOKS_PER_DAY = 20;
 /** Imports a player may log a day: a write limit only, imports pay in full (Jonny, 2026-12-21). */
 export const IMPORTS_PER_DAY = 100;
+/** Approved dishes that get their own reward scene on one load; more than this are only listed. */
+export const APPROVALS_SHOWN = 5;
 const NOTE_MAX = 500;
 const BAD_NAME = /[\u0000-\u001f<>*%,()"\\]/;
 const ID = /^[a-z0-9_]{1,64}$/;
@@ -56,7 +58,13 @@ export async function getMe(s: Store, uid: string, now: string, signInName?: str
   let progress = await s.progress(uid);
   if (!progress || progress.rulesVersion < RULES_VERSION) progress = await recompute(s, uid, now);
   // shown until the site marks them seen (PATCH /api/profile { seenNotices }), so a lost response loses none
-  const notices = await s.notices(uid);
+  const unseen = await s.notices(uid);
+  const approved = [...new Set(unseen.filter(n => n.kind === 'approved').map(n => n.dish))].slice(0, APPROVALS_SHOWN);
+  const rewards = await approvalRewards(s, uid, approved, progress);
+  const notices = unseen.map(n => {
+    const reward = n.kind === 'approved' ? rewards[approved.indexOf(n.dish)] : null;
+    return reward ? { ...n, reward } : n;
+  });
   // AI uses left today (null: unlimited), for the counters in the cook panel
   const [checks, sprites] = await Promise.all([aiLeft(s, uid, 'check', now, admin), aiLeft(s, uid, 'sprite', now, admin)]);
   const ai = { checks, sprites };

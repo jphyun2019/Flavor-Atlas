@@ -34,6 +34,16 @@ const shot = async (p: any, n: string) => { await p.waitForTimeout(400); await p
   await shot(p, 'card_history');
   await p.close();
 
+  for (const [name, w, h] of [['approved', 1280, 800], ['phone_approved', 390, 844]] as const) {
+    p = await page(b, w, h, { approved: true });
+    await p.waitForSelector('#party:not([hidden])');
+    await p.waitForTimeout(12000); await shot(p, name);
+    await p.click('#party [data-a="go"]');
+    await p.waitForFunction(() => document.getElementById('party')!.hidden && document.getElementById('cover')!.hidden);
+    await p.waitForTimeout(1500); await shot(p, `${name}_map`);
+    await p.close();
+  }
+
   p = await page(b, 1280, 800, { pending: 3 });
   await shot(p, 'admin_badge');
   await p.click('#queueChip'); await p.waitForSelector('.qd'); await shot(p, 'queue');

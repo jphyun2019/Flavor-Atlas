@@ -90,7 +90,7 @@ module (they start with `// @ts-nocheck`; new modules must be strict TypeScript)
 | `travel.ts`, `chart.ts` | Travel page: the sea chart, courses and dish ideas for new lands (`game/ideas.ts` picks them from `generated/ideas.json`, good first dishes from `data/research/first_dishes.txt` ahead of the rest; they never give points) |
 | `dex.ts` | Loads the signature lists; names and pictures of any ingredient (a plain container until it has a sprite) |
 | `cover.ts` | Loading cover: the pot and the pixel iris, also closed over the reload after a save |
-| `celebrate.ts`, `game/party.ts` | Reward scene after a cook; `partyOf` lists what changed between two server snapshots (XP and the awards that paid it, region and ingredient bars) |
+| `celebrate.ts`, `game/party.ts` | Reward scene after a cook, and on the next load after a queued dish is approved (`approvalRewards` in `api/_lib/progress.ts` reruns the rules with the dish still waiting to get the save before it); `partyOf` lists what changed between two server snapshots (XP and the awards that paid it, region and ingredient bars) |
 | `arrive.ts`, `mapfx.ts` | Back on the map after a cook: the dish lands, colour spreads, stars pop; map particles and dish poses |
 
 `window.__fa` (a debug hook used by test scripts) exists only in dev or with `?debug` in the URL.

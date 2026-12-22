@@ -86,12 +86,17 @@ const xpAt = (level: number) => LEVEL_COST.slice(0, level - 1).reduce((a, b) => 
 export const errs: string[] = [];
 /** Every photo the page sent. */
 export const uploads: Buffer[] = [];
-export async function page(b: any, w: number, h: number, opts: { pending?: number | null; reward?: unknown; spike?: boolean; clock?: boolean; signedOut?: boolean; /** Star counts to show instead of the scored ones. */ stars?: Record<string, number>; /** Start this far below a level. */ below?: [level: number, xp: number]; /** Photo uploads fail. */ noPhotos?: boolean } = {}): Promise<any> {
+export async function page(b: any, w: number, h: number, opts: { pending?: number | null; reward?: unknown; spike?: boolean; clock?: boolean; signedOut?: boolean; /** Star counts to show instead of the scored ones. */ stars?: Record<string, number>; /** Start this far below a level. */ below?: [level: number, xp: number]; /** Photo uploads fail. */ noPhotos?: boolean; /** The new dish, cooked twice, was just approved. */ approved?: boolean } = {}): Promise<any> {
   const p = await b.newPage({ viewport: { width: w, height: h } });
   p.on('pageerror', (e: Error) => errs.push(e.message));
   if (opts.clock) await p.clock.install();
   // the save this page plays with; POST /api/cooks adds to it, and it survives the reload
-  const extra: string[] = [], lift = opts.below ? xpAt(opts.below[0]) - opts.below[1] - progress.xp : 0;
+  const extra: string[] = opts.approved ? [NEW_DISH.id as string, NEW_DISH.id as string] : [], lift = opts.below ? xpAt(opts.below[0]) - opts.below[1] - progress.xp : 0;
+  let notices: unknown[] = [];
+  if (opts.approved) {
+    const was = saveWith([], lift), waiting = { cooks: 2, rewarded: 0, staple: false, first: null };
+    notices = [{ id: UID, kind: 'approved', dish: NEW_DISH.id, into: null, createdAt: NOW, reward: { before: { ...was, dishes: { ...was.dishes, [NEW_DISH.id as string]: waiting } }, after: saveWith(extra, lift) } }];
+  }
   p.setDefaultTimeout(90000);
   if (!opts.signedOut) await p.addInitScript(([uid, reward]: [string, unknown]) => {
     const exp = Math.floor(Date.now() / 1000) + 86400;
@@ -141,8 +146,9 @@ export async function page(b: any, w: number, h: number, opts: { pending?: numbe
       await r.fulfill({ status: opts.noPhotos ? 500 : 200, contentType: 'application/json', body: JSON.stringify(opts.noPhotos ? { error: 'server error' } : { photo: path2 }) });
       return;
     }
+    if (path === '/api/profile' && r.request().postDataJSON()?.seenNotices) notices = [];
     const map: Record<string, unknown> = {
-      '/api/me': { ...me(opts.pending ?? null), progress: withStars(saveWith(extra, lift), opts.stars) }, '/api/sprites/draft': OPTIONS, '/api/admin/pending': QUEUE,
+      '/api/me': { ...me(opts.pending ?? null), notices, progress: withStars(saveWith(extra, lift), opts.stars) }, '/api/sprites/draft': OPTIONS, '/api/admin/pending': QUEUE,
       '/api/dishes/check': { verdict: 'new', checkId: 'k1', reason: 'A Korean home side dish of potatoes braised with soy and garlic; not on the list yet.', close: [{ id: 'gamja_jorim', name: 'Gamja jorim', native: '감자조림', cuisines: ['korean'], sprite: null }],
         draft: { cuisine: 'korean', name: 'Gamja bokkeum', native: '감자볶음', roman: 'gamja bokkeum', english: 'Stir-fried potato strips', category: 'side', ingredients: ['sesame_oil', 'garlic'] } },
     };
