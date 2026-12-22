@@ -69,7 +69,7 @@ print('plots.json:', len(plots), 'plots; too small for a building:', tight or 'n
 # ---------------------------------------------------------------- flowers
 # They spread out from a few patches. Each territory is ranked on its own, so a small island goes
 # from bare to full bloom just like a big country.
-SHARE = (.14, .30, .50, .70, .88)      # share of a territory's tiles in flower, from 1 to 5 stars
+SHARE = (.14, .28, .42, .54, .66)      # share of a territory's tiles in flower, from 1 to 5 stars
 TG = 7                                 # at most one motif per tile
 FLOW = [[".p.", "pcp", ".p.", ".s."], ["p.....", ".....p", "...p..", "..s..."], [".p..p.", "pcp.s.", ".p...."], ["..p.", ".pcp", "..s."], [".p.", "pcp", ".ps"]]
 gy, gx = np.mgrid[0:H // TG, 0:W // TG]
