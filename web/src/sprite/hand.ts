@@ -3,6 +3,9 @@
 // ingredients, and the ingredient templates. Pure (no DOM) so tests and the server can draw them.
 import { SZ, G, px, at, el, rc, sh, inE, scat, strands, dot, swirl, mound, hash, K, bowl, pot, plate, curryPlate, tray } from './engine.js';
 
+/** A sprite plotted pixel by pixel: 24 rows of colour letters, '.' is empty. */
+const art=(g,rows,pal)=>rows.forEach((r,y)=>[...r].forEach((k,x)=>px(g,x,y,pal[k])));
+
 const DA={
  sundubu_jjigae(g,R){const C=pot(g,{fill:'#d23f26'},R);scat(g,R,C,3,K.tofu,3,3);K.yolk(g,11,9);scat(g,R,C,4,K.green,2);scat(g,R,C,5,dot('#f37042'))},
  jjajangmyeon(g,R){const C=bowl(g,{fill:'#f0d184',band:'#c9302c'});strands(g,R,C,4,['#f6e2a6','#d9b465'],7,13);el(g,12,9.4,5.6,2.4,(x,y)=>(x+y)%5==0?'#4d3626':'#2a1b13');K.cuke(g,10,7);K.cuke(g,13,7);px(g,12,6,'#c8eca2')},
@@ -48,6 +51,32 @@ const DA={
  carbonara(g,R){plate(g);mound(g,12,12.4,7.8,4,'#f2d27c',swirl);const M=inE(12,12,7,3.4);scat(g,R,M,5,(g,x,y)=>{rc(g,x,y,2,2,'#c76f4c');px(g,x,y,'#f6dccc')},2,2);scat(g,R,M,8,dot('#2b2420'));scat(g,R,M,4,dot('#fff6dc'))},
  shrimp_scampi(g,R){plate(g);mound(g,11,12.6,7,3.8,'#f0cf7a',swirl);const M=inE(11,12.2,6.4,3.2);scat(g,R,M,3,K.shrimp,3,2);scat(g,R,M,6,dot('#3f8f2c'));el(g,19,12.4,2.4,1.7,'#f6dc3a');px(g,19,12,'#fff6b0')},
  risotto(g,R){plate(g);el(g,12,12.6,8,3.9,(x,y)=>(x*3+y*5)%4==0?'#fbf0cf':y>13?'#dcc590':'#e9d6a2');const M=inE(12,12.4,7.2,3.3);scat(g,R,M,4,K.mush,3,2);scat(g,R,M,5,dot('#3f8f2c'))},
+ mango_pomelo_sago(g){art(g,[
+  '........................',
+  '..........e...ee........',
+  '.........eEe.eeE........',
+  '.........eEEeEE.........',
+  '......pp..eEEE.lm.......',
+  '.....PpplllEllmmMpp.....',
+  '....pPpllmmMlmmmMpPp....',
+  '....ppPlmmmMlmmmMPpp....',
+  '....PplmmmMMpPmMMppP....',
+  '....RRRRRRRRRRRRRRRr....',
+  '....rrmmmMMpPmmmMrrr....',
+  '.....WWsWWWWsWWWWVV.....',
+  '.....WWWWsWWWWsWWsV.....',
+  '.....WsWWWWsWWWsWVV.....',
+  '....hWWWsWWWWsWWWWVV....',
+  '....hWsWWWsWWWWsWWVV....',
+  '....hYYWWWWYYWWWYYZZ....',
+  '....hYYYWYYYYYWYYYZZ....',
+  '....yYYYYYYYyYYYYYZZ....',
+  '....YYyYYYYYYYyYYZZZ....',
+  '.....ZYYYyYYYYYZZZZ.....',
+  '......bbbbbbbbbbbb......',
+  '........................',
+  '........................',
+ ],{e:'#6fbf4a',E:'#3d8a34',l:'#ffc64d',m:'#f9a326',M:'#dd7a14',L:'#ffe08a',p:'#fbd3c2',P:'#ec958a',R:'#d9efe4',r:'#a5cbbb',W:'#fdf8ee',V:'#e3d9ca',s:'#dcbfa6',h:'#ffffff',Y:'#f8cf45',y:'#ffe685',Z:'#dea42b',b:'#a5cbbb'})},
 };
 
 /* ingredient templates */
