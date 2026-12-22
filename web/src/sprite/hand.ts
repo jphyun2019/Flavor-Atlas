@@ -126,6 +126,25 @@ const DA={
  siu_mai(g){ steamer(g);
      const b = (x, y) => stamp(g, x, y, ['..mmooMM..', '.mMoOOomM.', 'yymMOOmMyy', 'yyyymMyyyu', 'yYyyYyyYuu', 'uYyyYyyYu.', '.uuuuuuu..'], { o: '#ffa53a', O: '#ec661a', m: '#e0a684', M: '#b57352', y: '#ffe07a', Y: '#dba232', u: '#a06f1a' });
      b(7, 5); b(1, 9); b(13, 9); steamerFront(g); },
+ // drawn by the AI, picked by Jonny
+ elote(g){plate(g);
+  stamp(g,15,15,['GLLLLLG','DGLLLGD','.DGGGD.','..DDD..'],{'G':'#3a8a2a','L':'#b8e060','D':'#2a6a1a'});
+  [[3,7],[1,11]].forEach(([x,y])=>stamp(g,x,y,['....ooooooooooooo.','...oyywwkyyrwwykyo','tttokwcckbkwcckrko','uuuokbkkskbkkskkbo','...osbsssbsssbssso','....ooooooooooooo.'],{'o':'#5a3418','y':'#f8d860','w':'#fff0c0','k':'#e8b828','r':'#c83a1a','t':'#c89a5a','c':'#ffffff','b':'#8a5a2a','u':'#8a6a3a','s':'#b88418'}))},
+ // drawn by the AI, picked by Jonny
+ okonomiyaki(g){skillet(g);
+  el(g,10,14,7,5,(x,y)=>(y+.5-14)/5>.45?'#5a2c10':'#8a4a1c');
+  el(g,10,13,7,4.5,(x,y)=>(y+.5-13)/4.5>.45?'#a8602a':(x+.5-10)/7+(y+.5-13)/4.5<-.55?'#f0b860':'#d89040');
+  el(g,10,12.5,5.5,3.5,(x,y)=>(x+.5-10)/5.5+(y+.5-12.5)/3.5<-.55?'#9a4a22':'#6a2c14');
+  line(g,6,14,10,10,'#fff4d8');
+  line(g,9,15,13,11,'#fff4d8');
+  line(g,7,10,12,15,'#fff4d8');
+  line(g,5,12,7,14,'#fff4d8');
+  stamp(g,11,10,['......n','....nnn','..nnnnn','nnnnnnn','..nnnnn','....nnn','......n'],{'n':'#26262c'});
+  stamp(g,13,10,['....ddd','..ddSSo','ddSSsso','dyyysso','.dgyysd','..dyygd','...deed'],{'d':'#3a1a0c','S':'#9a4a22','o':'#d89040','s':'#6a2c14','y':'#f0d890','g':'#8ab040','e':'#8a4a1c'});
+  line(g,15,12,18,12,'#fff4d8');
+  stamp(g,5,9,['..ab..','.abba.','abaabb','.bbab.'],{'a':'#e8b890','b':'#c88a60'});
+  rc(g,8,14,2,1,'#4a8a2a');
+  rc(g,16,11,2,1,'#4a8a2a');},
 };
 
 /* ingredient templates */
