@@ -470,15 +470,13 @@ const DA={
    for (const [x, y] of [[2, 9], [9, 8], [16, 10]]) { rc(g, x, y, 6, 3, '#fff0c0'); rc(g, x + 1, y + 1, 3, 1, '#ffc83e'); px(g, x + 5, y + 3, '#fff0c0'); px(g, x + 1, y + 3, '#fff0c0'); }
    K.leaf(g, 5, 8); K.leaf(g, 12, 11); K.leaf(g, 18, 8); stamp(g, 11, 7, ['aa'], { a: '#d060a0' }); },
  tamales(g) { plate(g);
-   // two unwrapped tamales, the front one cut to show its filling, under red chile sauce and crumbled cheese
+   // two unwrapped tamales, the front one cut to show its filling, with a dish of red chile sauce
    const log = (x0, y0, x1, y1) => { rod(g, x0, y0, x1, y1, 3.8, () => '#96601c');
      rod(g, x0, y0, x1, y1, 3, (d, t) => d < -1.4 ? '#fff0ac' : d > 1.4 ? '#d89a34' : Math.floor(t) % 4 === 1 ? '#f0c054' : '#ffd668'); };
-   const sauce = (x, y) => stamp(g, x, y, ['..rrrrr..', '.rRRrrrr.', 'rRrrrrrrd', 'rrrdrrdrd', '.dd.rd.d.', '....d....'], { r: '#d03a1e', R: '#ff7a50', d: '#96200e' });
-   log(8, 9, 17.5, 6.5); sauce(8, 4);
-   log(6, 15, 15.5, 12.5); sauce(5, 10);
-   el(g, 16.4, 12.4, 2.9, 3.5, '#96601c'); el(g, 16.4, 12.4, 2.1, 2.7, '#ffe08a'); rc(g, 16, 11, 2, 3, '#a8441e'); px(g, 16, 11, '#e07848'); px(g, 17, 13, '#6e2810');
-   for (const [x, y] of [[10, 5], [13, 6], [15, 5], [7, 11], [10, 12], [11, 10]]) px(g, x, y, '#fffdf0');
-   K.leaf(g, 12, 4); K.leaf(g, 8, 10); K.leaf(g, 19, 15); },
+   log(7.5, 9, 16.5, 6.5); log(5, 14.5, 12.5, 12.5);
+   el(g, 13, 12.4, 2.9, 3.5, '#96601c'); el(g, 13, 12.4, 2.1, 2.7, '#ffe08a'); rc(g, 12, 11, 2, 3, '#a8441e'); px(g, 12, 11, '#e07848'); px(g, 13, 13, '#6e2810');
+   el(g, 18.6, 14.6, 3.6, 2.7, '#7a4422'); el(g, 18.6, 14, 3.4, 2.2, '#c98450'); rc(g, 17, 13, 4, 2, '#d03a1e'); rc(g, 17, 13, 2, 1, '#ff7a50');
+   K.leaf(g, 9, 17); K.leaf(g, 11, 17); },
  jollof_rice(g) { plate(g); el(g, 11, 12.6, 8.4, 5, '#8a2a0c');
    el(g, 11, 11.4, 8, 5.4, (x, y) => { const k = (x * 3 + y * 5) % 7, c = k === 0 ? '#ffa860' : k === 3 ? '#c84a18' : '#ec6a28'; return y > 14 ? sh(c, -.16) : c; });
    stamp(g, 11, 7, ['....kkkk...', '..kkhhggk..', '.khhgggmmk.', 'khhggmgmdk.', 'khggmgmmdk.', '.kgmmmddk..', '..kkkkkwwk.', '......kwwWk', '.......kkk.'], { k: '#4e200a', h: '#f0a050', g: '#c06a2a', m: '#9c4c1a', d: '#743210', w: '#fffaf0', W: '#c9b99c' });
