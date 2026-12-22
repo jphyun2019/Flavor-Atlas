@@ -154,7 +154,7 @@
 .pz .bdgc{height:56px;image-rendering:auto}
 .pz .pb{flex:1;min-width:0}
 .pz .pt{display:flex;align-items:baseline;justify-content:space-between;gap:6px;line-height:16px;min-height:16px}
-.pz b{display:block;font-weight:400;line-height:16px;max-height:48px;overflow:hidden}
+.pz b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;min-width:0;font-weight:400;line-height:16px;overflow:hidden;overflow-wrap:anywhere;hyphens:auto}
 .pz .pv{flex:none;color:#a03a28}
 .pz[data-k="cuisine"] .pv{color:#a8700f}
 .pz .bar{display:block;position:relative;height:8px;margin:5px 2px 4px;background:#3a2e26;box-shadow:0 0 0 2px #3a2e26}
@@ -183,7 +183,9 @@
  .lul,.lub b,.plu.rank .lub b{font:var(--t-name);width:110px}
  .lun{font-size:48px}
  .aw{grid-column:1/-1}
- .pz{grid-column:span 3}
+ .pz{grid-column:span 3;gap:4px}
+ .pz .pi{width:40px}
+ .pz .pi img{margin:0 -4px}
  .pz[data-k="cuisine"],.pz:last-child:nth-child(even){grid-column:1/-1}
 }
 @media (max-height:760px){.pin{padding-bottom:16px}.serve{height:164px}.serve .rays{margin:-143px -105px}.serve .sp{margin:-14px 0}}

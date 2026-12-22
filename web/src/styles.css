@@ -171,7 +171,9 @@ button.row:hover{background:rgba(242,182,50,.16)}
 /* header band: indigo cloth with a steam-curl pattern, edged in dark and brass */
 .bh{display:flex;align-items:center;gap:12px;height:52px;padding:0 8px 0 16px;flex:none;
  background:var(--a-band) 0 0/32px 52px repeat-x;box-shadow:0 2px 0 rgba(8,5,3,.6)}
-.bh h2{margin:0;font:var(--t-title);color:var(--cream);text-shadow:0 2px 0 #24130b;flex:1}
+.bh h2{margin:0;font:var(--t-title);color:var(--cream);text-shadow:0 2px 0 #24130b;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* the bar holds one line: titles stay short, and dish names go in the panel under it, where they can wrap */
+.bh>:not(h2){flex:none}
 .bh .x{width:36px;height:36px;display:grid;place-items:center;border:6px solid transparent;border-image:var(--a-btn-dark) 4 fill / 8px;image-rendering:pixelated}
 .bh .x img{width:20px;height:20px}
 .bh .x:hover{filter:brightness(1.25)}
@@ -405,7 +407,7 @@ select.tx{font:var(--t-body);appearance:none;-webkit-appearance:none;cursor:poin
 .hits{display:flex;flex-direction:column;gap:2px}
 .hit{display:flex;align-items:center;gap:12px;min-height:56px;padding:4px 8px;text-align:left;color:var(--cream)}
 .hit:hover,.hit:focus-visible{background:rgba(255,240,220,.07)}
-.hit .nm{flex:1;display:flex;flex-direction:column}
+.hit .nm{flex:1;min-width:0;overflow-wrap:anywhere;display:flex;flex-direction:column}
 .hit .nm b{font:var(--t-name)}
 .hit .nm small,.dc small{color:var(--dsoft)}
 .hit .soft{color:var(--dsoft)}
@@ -418,8 +420,10 @@ img.spr.up2{width:144px;height:144px}
 .hit .cz{flex:none;width:150px}
 .pend{color:var(--brassL)}
 .dc{display:flex;align-items:center;gap:16px;padding:4px 0}
-.dc>div{display:flex;flex-direction:column;gap:4px}
-.dc b{font:var(--t-title)}
+.dc>img{flex:none}
+.dc>div{min-width:0;overflow-wrap:anywhere;display:flex;flex-direction:column;gap:4px}
+.dc b,.dn{font:var(--t-title)}
+.dn{display:block;overflow-wrap:anywhere}
 .fl1{font:var(--t-body);color:var(--cream);margin-top:4px}
 .opts{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;padding:8px 0}
 .opt{border:10px solid transparent;border-image:var(--a-tile) 5 fill / 10px;image-rendering:pixelated;padding:4px}
