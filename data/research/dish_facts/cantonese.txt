@@ -1,44 +1,44 @@
-char_siu|hoisin_sauce five_spice honey fermented_tofu soy_sauce|cha siu; char siu pork; chinese bbq pork; barbecued pork; chasu
-siu_yuk|five_spice fermented_tofu|siu yuk; crispy pork belly; roast pork belly; chinese roast pork; crispy roast pork
-soy_sauce_chicken|soy_sauce dark_soy rock_sugar star_anise|see yau gai; soy chicken; si yau gai; soya sauce chicken
-white_cut_chicken|ginger scallion_oil|bak cheet gai; white chicken; poached chicken; hainan style chicken cantonese; ginger scallion chicken
-sweet_and_sour_pork|ketchup rice_vinegar|gu lou yuk; sweet sour pork; sweet n sour pork; goo lou yuk
+char_siu|hoisin_sauce five_spice honey fermented_tofu soy_sauce|cha siu; char siu pork; chinese bbq pork; barbecued pork; chasu|pork shoulder; sugar; Shaoxing wine; garlic
+siu_yuk|five_spice fermented_tofu|siu yuk; crispy pork belly; roast pork belly; chinese roast pork; crispy roast pork|pork belly; salt; vinegar; sugar; mustard
+soy_sauce_chicken|soy_sauce dark_soy rock_sugar star_anise|see yau gai; soy chicken; si yau gai; soya sauce chicken|whole chicken; ginger; scallion; Shaoxing wine
+white_cut_chicken|ginger scallion_oil|bak cheet gai; white chicken; poached chicken; hainan style chicken cantonese; ginger scallion chicken|whole chicken; scallion; salt; ice water
+sweet_and_sour_pork|ketchup rice_vinegar|gu lou yuk; sweet sour pork; sweet n sour pork; goo lou yuk|pork; bell pepper; pineapple; onion; sugar; cornstarch
 wonton_noodle_soup|=|wonton mein; wanton noodles; wonton noodles; won ton soup; wantan mee
-beef_chow_fun|soy_sauce dark_soy oyster_sauce|gon chow ngau ho; beef ho fun; chow fun; dry fried beef noodles; beef hor fun
-lo_mein|oyster_sauce soy_sauce sesame_oil|lo mien; low mein; tossed noodles; lao mian
-cheung_fun|soy_sauce sesame_oil hoisin_sauce|chee cheong fun; rice noodle roll; cheong fun; chang fen; steamed rice roll
-clay_pot_rice|lap_cheong soy_sauce dark_soy|bo zai fan; claypot rice; pot rice; bao zai fan; clay pot rice sausage
-cantonese_fried_rice|soy_sauce|cantonese fried rice; chinese fried rice; egg fried rice; house fried rice
-century_egg_pork_congee|white_pepper ginger|pei daan sau yuk juk; century egg congee; pidan congee; rice porridge; jook
-choy_sum_oyster_sauce|oyster_sauce|choy sum; chinese greens oyster sauce; yau choy; gai lan oyster sauce
-steamed_egg|soy_sauce|chinese steamed egg; water egg; zing seoi daan; egg custard savory
-steamed_pork_patty_salted_egg|soy_sauce|steamed meat cake; pork patty salted egg; ham daan jing yuk beng; steamed pork cake
-fermented_tofu_water_spinach|fermented_tofu fresh_chili|water spinach fermented bean curd; ong choy; tung choy; kangkung fermented tofu
-chu_hou_beef_brisket|hoisin_sauce star_anise dried_tangerine_peel|beef brisket stew; ngau naam; chu hou sauce brisket; cantonese beef stew
-cantonese_steamed_fish|soy_sauce ginger|steamed whole fish; hong kong steamed fish; ginger scallion fish; jing yu
-old_fire_soup|dried_tangerine_peel|lou fo tong; slow cooked soup; cantonese soup; long boiled soup
-winter_melon_soup|dried_shrimp ginger|dung gwa tong; winter melon soup; wax gourd soup; dong gua tang
-har_gow|sesame_oil white_pepper|har gau; ha gow; shrimp dumplings; crystal shrimp dumpling; xia jiao
-siu_mai|soy_sauce sesame_oil white_pepper|shumai; shao mai; siew mai; siomai; pork dumpling
-cha_siu_bao|hoisin_sauce oyster_sauce|char siu bao; bbq pork bun; cha siu bau; steamed pork bun; chashu bao
-lo_bak_go|lap_cheong dried_shrimp|turnip cake; radish cake; lo bak gou; luo bo gao; daikon cake
-lo_mai_gai|lap_cheong dried_shrimp oyster_sauce|sticky rice lotus leaf; nor mai gai; glutinous rice chicken; lotus leaf rice
-phoenix_claws|douchi five_spice|chicken feet; fung zao; dim sum chicken feet; black bean chicken feet
-steamed_spareribs_black_bean|douchi|pai gwat; black bean spare ribs; steamed ribs; dim sum ribs
-wu_gok|five_spice|taro puff; wu kok; fried taro dumpling; taro croquette
-ham_sui_gok|dried_shrimp|ham sui kok; fried glutinous dumpling; salty water dumpling; ham sui gau
-lai_wong_bao||custard bun; nai wong bao; lai wong bau; milk custard bun
-wo_tip|soy_sauce rice_vinegar|potstickers; guo tie; pan fried dumplings; wor tip
-cantonese_spring_rolls|oyster_sauce|chun gyun; spring rolls; egg rolls chinese; fried spring roll
-salt_and_pepper_squid|five_spice fresh_chili|jiu yim squid; salt pepper squid; fried squid; pepper salt squid
-salt_and_pepper_shrimp|five_spice fresh_chili|jiu yim ha; salt pepper prawns; fried prawns; pepper salt shrimp
-salt_and_pepper_tofu|five_spice fresh_chili|jiu yim tofu; salt pepper tofu; fried tofu; pepper salt bean curd
-red_bean_soup|dried_tangerine_peel rock_sugar|hung dau sa; red bean dessert; adzuki bean soup; tong sui
-black_sesame_soup|sesame_seeds rock_sugar|zi ma wu; black sesame paste; sesame soup; chi ma wu
-dau_fu_fa|ginger|douhua; tofu pudding; tau foo fah; dou fu hua; tofu flower
+beef_chow_fun|soy_sauce dark_soy oyster_sauce|gon chow ngau ho; beef ho fun; chow fun; dry fried beef noodles; beef hor fun|wide rice noodles; beef; bean sprouts; scallion; onion; yellow chives
+lo_mein|oyster_sauce soy_sauce sesame_oil|lo mien; low mein; tossed noodles; lao mian|egg noodles; pork or shrimp; bok choy; carrot; garlic; scallion
+cheung_fun|soy_sauce sesame_oil hoisin_sauce|chee cheong fun; rice noodle roll; cheong fun; chang fen; steamed rice roll|rice flour; tapioca starch; shrimp or beef; scallion; dried shrimp
+clay_pot_rice|lap_cheong soy_sauce dark_soy|bo zai fan; claypot rice; pot rice; bao zai fan; clay pot rice sausage|rice; chicken; shiitake; bok choy; scallion; ginger
+cantonese_fried_rice|soy_sauce|cantonese fried rice; chinese fried rice; egg fried rice; house fried rice|day-old rice; egg; char siu; shrimp; peas; scallion
+century_egg_pork_congee|white_pepper ginger|pei daan sau yuk juk; century egg congee; pidan congee; rice porridge; jook|rice; century egg; lean pork; scallion
+choy_sum_oyster_sauce|oyster_sauce|choy sum; chinese greens oyster sauce; yau choy; gai lan oyster sauce|choy sum; garlic; oil; sugar
+steamed_egg|soy_sauce|chinese steamed egg; water egg; zing seoi daan; egg custard savory|eggs; warm water; scallion; oil
+steamed_pork_patty_salted_egg|soy_sauce|steamed meat cake; pork patty salted egg; ham daan jing yuk beng; steamed pork cake|ground pork; salted duck egg; water chestnuts; cornstarch; scallion
+fermented_tofu_water_spinach|fermented_tofu fresh_chili|water spinach fermented bean curd; ong choy; tung choy; kangkung fermented tofu|water spinach; garlic; sugar; oil
+chu_hou_beef_brisket|hoisin_sauce star_anise dried_tangerine_peel|beef brisket stew; ngau naam; chu hou sauce brisket; cantonese beef stew|beef brisket; tendon; daikon; chu hou paste; rock sugar; ginger
+cantonese_steamed_fish|soy_sauce ginger|steamed whole fish; hong kong steamed fish; ginger scallion fish; jing yu|whole white fish; scallion; cilantro; hot oil; sugar
+old_fire_soup|dried_tangerine_peel|lou fo tong; slow cooked soup; cantonese soup; long boiled soup|pork bones; carrot or lotus root; red dates; goji berries; dried figs
+winter_melon_soup|dried_shrimp ginger|dung gwa tong; winter melon soup; wax gourd soup; dong gua tang|winter melon; pork; shiitake; dried scallop; chicken stock
+har_gow|sesame_oil white_pepper|har gau; ha gow; shrimp dumplings; crystal shrimp dumpling; xia jiao|shrimp; wheat starch; tapioca starch; bamboo shoots; lard
+siu_mai|soy_sauce sesame_oil white_pepper|shumai; shao mai; siew mai; siomai; pork dumpling|pork; shrimp; wonton wrappers; shiitake; crab roe
+cha_siu_bao|hoisin_sauce oyster_sauce|char siu bao; bbq pork bun; cha siu bau; steamed pork bun; chashu bao|char siu; flour; yeast; sugar; soy sauce
+lo_bak_go|lap_cheong dried_shrimp|turnip cake; radish cake; lo bak gou; luo bo gao; daikon cake|daikon; rice flour; dried shiitake; scallion; white pepper
+lo_mai_gai|lap_cheong dried_shrimp oyster_sauce|sticky rice lotus leaf; nor mai gai; glutinous rice chicken; lotus leaf rice|sticky rice; chicken; shiitake; salted egg yolk; lotus leaf
+phoenix_claws|douchi five_spice|chicken feet; fung zao; dim sum chicken feet; black bean chicken feet|chicken feet; oyster sauce; garlic; chili; sugar
+steamed_spareribs_black_bean|douchi|pai gwat; black bean spare ribs; steamed ribs; dim sum ribs|pork spare ribs; garlic; cornstarch; chili; taro
+wu_gok|five_spice|taro puff; wu kok; fried taro dumpling; taro croquette|taro; wheat starch; ground pork; shrimp; shiitake; lard
+ham_sui_gok|dried_shrimp|ham sui kok; fried glutinous dumpling; salty water dumpling; ham sui gau|sticky rice flour; pork; preserved radish; shiitake; Chinese chives; sugar
+lai_wong_bao||custard bun; nai wong bao; lai wong bau; milk custard bun|egg yolks; custard powder; milk powder; flour; butter; sugar
+wo_tip|soy_sauce rice_vinegar|potstickers; guo tie; pan fried dumplings; wor tip|ground pork; napa cabbage; dumpling wrappers; scallion; ginger; garlic
+cantonese_spring_rolls|oyster_sauce|chun gyun; spring rolls; egg rolls chinese; fried spring roll|spring roll wrappers; pork or shrimp; cabbage; carrot; shiitake; bean sprouts
+salt_and_pepper_squid|five_spice fresh_chili|jiu yim squid; salt pepper squid; fried squid; pepper salt squid|squid; cornstarch; garlic; scallion; white pepper
+salt_and_pepper_shrimp|five_spice fresh_chili|jiu yim ha; salt pepper prawns; fried prawns; pepper salt shrimp|shell-on shrimp; cornstarch; garlic; scallion; white pepper
+salt_and_pepper_tofu|five_spice fresh_chili|jiu yim tofu; salt pepper tofu; fried tofu; pepper salt bean curd|firm tofu; cornstarch; garlic; scallion; white pepper
+red_bean_soup|dried_tangerine_peel rock_sugar|hung dau sa; red bean dessert; adzuki bean soup; tong sui|adzuki beans; lotus seeds; sago
+black_sesame_soup|sesame_seeds rock_sugar|zi ma wu; black sesame paste; sesame soup; chi ma wu|rice; water
+dau_fu_fa|ginger|douhua; tofu pudding; tau foo fah; dou fu hua; tofu flower|soy milk; gypsum; cornstarch; brown sugar syrup
 mango_pomelo_sago|coconut_milk condensed_milk|yeung chi gam lo; mango sago; mango pomelo dessert; mango sago pomelo|mango; pomelo; sago pearls; evaporated milk; sugar
-double_skin_milk||seung pei nai; milk pudding; double layer milk; shuang pi nai
-sweet_potato_ginger_soup|ginger rock_sugar|ginger sweet potato soup; faan syu tong sui; sweet potato dessert soup
-baked_pork_chop_rice|ketchup worcestershire_sauce|guk zyu paa faan; hong kong baked pork chop rice; cha chaan teng rice
-hong_kong_french_toast|condensed_milk peanut_butter golden_syrup|sai do si; hk french toast; hong kong toast
-african_chicken|curry_powder coconut_milk paprika|galinha africana; macau african chicken; african chicken macau
+double_skin_milk||seung pei nai; milk pudding; double layer milk; shuang pi nai|water buffalo milk; egg whites; sugar
+sweet_potato_ginger_soup|ginger rock_sugar|ginger sweet potato soup; faan syu tong sui; sweet potato dessert soup|sweet potato; red dates
+baked_pork_chop_rice|ketchup worcestershire_sauce|guk zyu paa faan; hong kong baked pork chop rice; cha chaan teng rice|pork chop; egg fried rice; tomato sauce; onion; mozzarella; peas
+hong_kong_french_toast|condensed_milk peanut_butter golden_syrup|sai do si; hk french toast; hong kong toast|white bread; eggs; butter; oil
+african_chicken|curry_powder coconut_milk paprika|galinha africana; macau african chicken; african chicken macau|chicken; garlic; shallot; peanuts; chili; potato

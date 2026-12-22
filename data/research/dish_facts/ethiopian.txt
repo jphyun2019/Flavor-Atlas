@@ -1,37 +1,37 @@
-injera||injera; enjera; teff flatbread; ethiopian bread
-doro_wat|berbere niter_kibbeh|doro wat; doro wot; chicken stew ethiopian; tsebhi derho
-key_wat|berbere niter_kibbeh|key wat; siga wat; zigni; red beef stew
-kitfo|mitmita niter_kibbeh|kitfo; ethiopian tartare; kitfo leb leb
-tibs|niter_kibbeh awaze|tibs; tebs; sauteed meat ethiopian; shekla tibs
-shiro|berbere niter_kibbeh|shiro; shiro wat; chickpea stew
-misir_wat|berbere niter_kibbeh|misir wat; red lentil stew; misir wot
-beyaynetu|berbere niter_kibbeh|beyaynetu; vegan platter ethiopian; fasting platter
-kik_alicha|turmeric|kik alicha; yellow split pea stew
-gomen|niter_kibbeh|gomen; collard greens ethiopian; hamli
-chechebsa|berbere niter_kibbeh|chechebsa; kita firfir
-firfir|berbere niter_kibbeh|firfir; fitfit; injera firfir
-genfo|niter_kibbeh berbere|genfo; ga'at; barley porridge
-tere_siga|mitmita awaze|tere siga; raw beef; gored gored
-sambusa_ethiopian|berbere|sambusa; ethiopian samosa
-azifa||azifa; lentil salad
-enkulal_firfir|berbere|enkulal firfir; ethiopian scrambled eggs
-dulet|mitmita niter_kibbeh|dulet; minced tripe liver
-fatira||fatira; ethiopian pancake honey
-tihilo|berbere|tihilo; barley dumplings tigray
-fata_eritrean|berbere|fata; eritrean bread yogurt
-ful_ethiopian|berbere|ful; fuul; fava beans ethiopia
-makleel||makleel
-canjeero||canjeero; laxoox; somali flatbread
-sabaayad||sabaayad; somali chapati
-bariis_iskukaris|xawaash|bariis iskukaris; somali rice
-muqmad||muqmad; oodkac; somali dried meat
-cambuulo||cambuulo; somali beans
-xalwo|cardamom|xalwo; somali halwa
-maraq|xawaash|maraq; somali soup
-nafaqo||nafaqo; potato egg fritter
-kac_kac|cardamom|kac kac; somali fried dough
-malawah|cardamom|malawah; somali crepe
-gashaato|cardamom|gashaato; coconut candy
-baasto_suugo|xawaash|baasto; pasta somali; suugo
-lasagna_ethiopian|berbere|ethiopian lasagna; eritrean lasagna
-pasta_al_sugo_berbere|berbere|pasta al sugo; pasta berbere
+injera||injera; enjera; teff flatbread; ethiopian bread|teff flour; water; fermented starter
+doro_wat|berbere niter_kibbeh|doro wat; doro wot; chicken stew ethiopian; tsebhi derho|chicken; onion; hard-boiled eggs; garlic; ginger; injera
+key_wat|berbere niter_kibbeh|key wat; siga wat; zigni; red beef stew|beef; red onion; garlic; ginger; injera
+kitfo|mitmita niter_kibbeh|kitfo; ethiopian tartare; kitfo leb leb|raw minced beef; ayib cheese; gomen; injera
+tibs|niter_kibbeh awaze|tibs; tebs; sauteed meat ethiopian; shekla tibs|beef or lamb; onion; jalapeño; rosemary; tomato; garlic
+shiro|berbere niter_kibbeh|shiro; shiro wat; chickpea stew|chickpea flour; onion; garlic; tomato; injera
+misir_wat|berbere niter_kibbeh|misir wat; red lentil stew; misir wot|red lentils; red onion; garlic; ginger; tomato; injera
+beyaynetu|berbere niter_kibbeh|beyaynetu; vegan platter ethiopian; fasting platter|injera; lentils; split peas; collard greens; cabbage; beetroot
+kik_alicha|turmeric|kik alicha; yellow split pea stew|yellow split peas; onion; garlic; ginger; oil
+gomen|niter_kibbeh|gomen; collard greens ethiopian; hamli|collard greens; onion; garlic; ginger; green chili
+chechebsa|berbere niter_kibbeh|chechebsa; kita firfir|torn flatbread; wheat flour; honey; yogurt
+firfir|berbere niter_kibbeh|firfir; fitfit; injera firfir|torn injera; onion; tomato; garlic; green chili
+genfo|niter_kibbeh berbere|genfo; ga'at; barley porridge|barley flour; water; yogurt
+tere_siga|mitmita awaze|tere siga; raw beef; gored gored|raw beef; injera; mustard
+sambusa_ethiopian|berbere|sambusa; ethiopian samosa|lentils or ground beef; thin pastry; onion; green chili; oil
+azifa||azifa; lentil salad|green lentils; mustard; lime; onion; green chili
+enkulal_firfir|berbere|enkulal firfir; ethiopian scrambled eggs|eggs; onion; tomato; green chili; butter
+dulet|mitmita niter_kibbeh|dulet; minced tripe liver|lamb tripe; lamb liver; beef; onion; green chili; cardamom
+fatira||fatira; ethiopian pancake honey|thin wheat dough; eggs; honey; oil
+tihilo|berbere|tihilo; barley dumplings tigray|roasted barley flour; beef stew; onion; tomato; garlic
+fata_eritrean|berbere|fata; eritrean bread yogurt|torn bread; yogurt; tomato; onion; clarified butter
+ful_ethiopian|berbere|ful; fuul; fava beans ethiopia|fava beans; onion; tomato; green chili; cumin; yogurt
+makleel||makleel|lamb or goat; salt; hot stones
+canjeero||canjeero; laxoox; somali flatbread|flour; cornmeal; yeast; water; sugar
+sabaayad||sabaayad; somali chapati|flour; oil; water; salt
+bariis_iskukaris|xawaash|bariis iskukaris; somali rice|basmati rice; goat or lamb; onion; raisins; bell pepper; banana
+muqmad||muqmad; oodkac; somali dried meat|dried beef or camel; ghee; dates; cardamom
+cambuulo||cambuulo; somali beans|adzuki beans; sesame oil; sugar; rice
+xalwo|cardamom|xalwo; somali halwa|sugar; cornstarch; ghee; nutmeg; peanuts; water
+maraq|xawaash|maraq; somali soup|goat or lamb; potato; carrot; onion; cabbage; lime
+nafaqo||nafaqo; potato egg fritter|boiled egg; mashed potato; breadcrumbs; cilantro; oil
+kac_kac|cardamom|kac kac; somali fried dough|flour; sugar; egg; milk; yeast; oil
+malawah|cardamom|malawah; somali crepe|flour; egg; milk; sugar; honey; butter
+gashaato|cardamom|gashaato; coconut candy|coconut; sugar; oil; water
+baasto_suugo|xawaash|baasto; pasta somali; suugo|spaghetti; ground beef; tomato; bell pepper; onion; banana
+lasagna_ethiopian|berbere|ethiopian lasagna; eritrean lasagna|pasta sheets; ground beef; tomato; onion; cheese; milk
+pasta_al_sugo_berbere|berbere|pasta al sugo; pasta berbere|spaghetti; tomato; onion; garlic; beef; oil

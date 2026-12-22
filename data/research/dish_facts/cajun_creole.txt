@@ -1,26 +1,26 @@
-gumbo|cajun_seasoning file_powder andouille bay_leaf|gumbo; chicken andouille gumbo; seafood gumbo
-jambalaya|cajun_seasoning andouille bay_leaf|jambalaya; creole jambalaya; cajun jambalaya
-crawfish_etouffee|cajun_seasoning butter|etouffee; crawfish etouffee; shrimp etouffee
-red_beans_and_rice|andouille bay_leaf|red beans and rice; red beans monday
-po_boy|remoulade hot_sauce|po boy; poboy; po' boy sandwich
-boudin|cajun_seasoning|boudin; boudin balls; cajun sausage
-beignets||beignets; new orleans beignets
-shrimp_creole|cajun_seasoning bay_leaf|shrimp creole
-crawfish_boil|cajun_seasoning|crawfish boil; crayfish boil; mudbugs
-dirty_rice|cajun_seasoning|dirty rice; rice dressing
-muffuletta|olive mortadella provolone|muffuletta; muffaletta
-bananas_foster|cinnamon|bananas foster
-pralines|pecan|pralines; new orleans pralines
-maque_choux|cayenne|maque choux; corn maque choux
-oysters_rockefeller|parsley butter|oysters rockefeller
-chargrilled_oysters|butter parmigiano|chargrilled oysters; grilled oysters
-barbecue_shrimp|worcestershire_sauce butter|bbq shrimp new orleans
-shrimp_remoulade|remoulade creole_mustard|shrimp remoulade
-blackened_redfish|cajun_seasoning butter|blackened redfish; blackened fish
-cracklins|cajun_seasoning|cracklins; gratons
-gumbo_zherbes|file_powder|gumbo z'herbes; green gumbo
-turtle_soup|sherry|turtle soup
-sauce_piquant|cayenne|sauce piquante
-courtbouillon|bay_leaf|courtbouillon; catfish courtbouillon
-bread_pudding|whisky|bread pudding whiskey sauce
-yaka_mein|soy_sauce cajun_seasoning|yaka mein; old sober
+gumbo|cajun_seasoning file_powder andouille bay_leaf|gumbo; chicken andouille gumbo; seafood gumbo|chicken or shrimp; okra; onion; celery; bell pepper; rice
+jambalaya|cajun_seasoning andouille bay_leaf|jambalaya; creole jambalaya; cajun jambalaya|rice; chicken; shrimp; onion; celery; bell pepper
+crawfish_etouffee|cajun_seasoning butter|etouffee; crawfish etouffee; shrimp etouffee|crawfish tails; flour; onion; celery; bell pepper; rice
+red_beans_and_rice|andouille bay_leaf|red beans and rice; red beans monday|kidney beans; rice; ham hock; onion; celery; bell pepper
+po_boy|remoulade hot_sauce|po boy; poboy; po' boy sandwich|fried shrimp or oysters or roast beef; French bread; lettuce; tomato; pickles
+boudin|cajun_seasoning|boudin; boudin balls; cajun sausage|pork; pork liver; rice; onion; scallion; sausage casing
+beignets||beignets; new orleans beignets|flour; yeast; evaporated milk; egg; powdered sugar; oil
+shrimp_creole|cajun_seasoning bay_leaf|shrimp creole|shrimp; tomato; onion; celery; bell pepper; rice
+crawfish_boil|cajun_seasoning|crawfish boil; crayfish boil; mudbugs|live crawfish; corn on the cob; potato; lemon; garlic; smoked sausage
+dirty_rice|cajun_seasoning|dirty rice; rice dressing|rice; chicken livers; ground pork; onion; celery; bell pepper
+muffuletta|olive mortadella provolone|muffuletta; muffaletta|round sesame loaf; salami; ham; mozzarella; giardiniera; garlic
+bananas_foster|cinnamon|bananas foster|bananas; butter; brown sugar; rum; vanilla ice cream
+pralines|pecan|pralines; new orleans pralines|sugar; brown sugar; cream; butter
+maque_choux|cayenne|maque choux; corn maque choux|corn; bell pepper; onion; tomato; cream; bacon fat
+oysters_rockefeller|parsley butter|oysters rockefeller|oysters; spinach; breadcrumbs; scallion; Pernod
+chargrilled_oysters|butter parmigiano|chargrilled oysters; grilled oysters|oysters; garlic; parsley; lemon; French bread
+barbecue_shrimp|worcestershire_sauce butter|bbq shrimp new orleans|head-on shrimp; black pepper; garlic; lemon; beer; French bread
+shrimp_remoulade|remoulade creole_mustard|shrimp remoulade|boiled shrimp; lettuce; celery; scallion; paprika
+blackened_redfish|cajun_seasoning butter|blackened redfish; blackened fish|redfish fillet; paprika; thyme; lemon
+cracklins|cajun_seasoning|cracklins; gratons|pork belly with skin; lard; salt
+gumbo_zherbes|file_powder|gumbo z'herbes; green gumbo|mustard greens; collards; spinach; onion; celery; rice
+turtle_soup|sherry|turtle soup|turtle meat; tomato; hard-boiled egg; onion; celery; lemon
+sauce_piquant|cayenne|sauce piquante|alligator or chicken or turtle; tomato; onion; celery; bell pepper; rice
+courtbouillon|bay_leaf|courtbouillon; catfish courtbouillon|catfish; tomato; onion; celery; bell pepper; rice
+bread_pudding|whisky|bread pudding whiskey sauce|French bread; milk; eggs; sugar; raisins; butter
+yaka_mein|soy_sauce cajun_seasoning|yaka mein; old sober|spaghetti; beef; boiled egg; scallion; beef broth; hot sauce

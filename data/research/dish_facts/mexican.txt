@@ -1,67 +1,67 @@
-tacos_al_pastor|achiote guajillo cilantro lime|al pastor; tacos al pastor; pastor tacos; trompo tacos
-mole_poblano|ancho mexican_chocolate cinnamon sesame_seeds clove|mole; mole poblano; mole sauce
-tamales|guajillo lard|tamales; tamal; pork tamales
-pozole|guajillo oregano lime|pozole; posole; pozole rojo
-enchiladas|guajillo queso_fresco|enchiladas; enchiladas rojas; enchiladas verdes
-cochinita_pibil|achiote sour_orange habanero|cochinita pibil; pibil; yucatan pork
-chilaquiles|guajillo queso_fresco cilantro|chilaquiles; chilaquiles verdes; chilaquiles rojos
-carnitas|lard oregano|carnitas; michoacan carnitas
-guacamole|lime cilantro serrano|guacamole; guac; avocado dip
-quesadillas|epazote|quesadillas; quesadilla
-chiles_en_nogada|walnut cinnamon|chiles en nogada; walnut sauce poblano
-chiles_rellenos|poblano|chiles rellenos; stuffed poblano
-elote|cotija lime chili_powder|elote; esquites; mexican street corn
-birria|guajillo ancho cinnamon clove|birria; birria tacos; quesabirria
-huevos_rancheros|serrano|huevos rancheros; ranch eggs
-frijoles_refritos|lard epazote|refried beans; frijoles refritos
-salsa_verde|serrano cilantro|salsa verde; green salsa; tomatillo salsa
-sopes|queso_fresco|sopes; sope
-tlayuda|lard queso_fresco|tlayuda; oaxacan pizza
-sopa_de_tortilla|ancho epazote|tortilla soup; sopa azteca
-arroz_rojo|cumin|mexican rice; arroz rojo; spanish rice mexican
-menudo|guajillo oregano|menudo; pancita; tripe soup mexican
-flautas|queso_fresco|flautas; taquitos
-tostadas|lime|tostadas; tostada
-pico_de_gallo|lime cilantro serrano|pico de gallo; salsa fresca
-carne_asada|lime|carne asada; grilled steak mexican
-frijoles_charros|chorizo jalapeno|charro beans; frijoles charros
-huevos_a_la_mexicana|serrano|huevos a la mexicana; mexican scrambled eggs
-molletes||molletes; bean cheese rolls
-sopa_de_lima|lime habanero|sopa de lima; lime soup yucatan
-albondigas_soup|cumin mint|albondigas soup; meatball soup mexican
-torta_ahogada|chile_de_arbol|torta ahogada; drowned sandwich
-cemita_poblana|chipotle_in_adobo|cemita; cemita poblana
-pambazo|guajillo|pambazo
-gorditas|queso_fresco|gorditas; gordita
-huaraches|queso_fresco|huarache; huaraches
-tlacoyos|queso_fresco|tlacoyo; tlacoyos
-mole_verde|pumpkin_seed cilantro epazote|mole verde; green mole
-aguachile|lime serrano|aguachile; shrimp aguachile
-machaca|jalapeno|machaca; machaca con huevo
-chapulines|lime chili_powder|chapulines; grasshoppers
-tikin_xic|achiote sour_orange|tikin xic; tikin xik; achiote fish
-enmoladas|mexican_chocolate ancho|enmoladas
-pupusas|pickled_cabbage|pupusas; pupusa; salvadoran pupusas
-churros_mexican|cinnamon|churros mexican
-buenuelos|piloncillo cinnamon|bunuelos; mexican bunuelos
-cocadas|coconut|cocadas; coconut candy
-cajeta|vanilla|cajeta; goat milk caramel
-champurrado|mexican_chocolate piloncillo cinnamon|champurrado; chocolate atole
-paletas||paletas; mexican popsicles
-queso_fundido|chorizo|queso fundido; choriqueso
-rajas_con_crema|poblano|rajas con crema; poblano strips cream
-enfrijoladas|queso_fresco|enfrijoladas
-tacos_de_canasta|guajillo|tacos de canasta; basket tacos
-pipian|pumpkin_seed|pipian; pumpkin seed mole
-escamoles|epazote|escamoles; ant larvae
-sopa_de_fideo||sopa de fideo; noodle soup mexican
-tinga_de_pollo|chipotle_in_adobo|tinga; chicken tinga
-nopalitos|lime cilantro|nopalitos; cactus salad
-memelas|lard|memelas; memela
-panuchos|achiote|panuchos
-salbutes|achiote|salbutes
-papadzules|pumpkin_seed epazote|papadzules
-relleno_negro|achiote dried_chili|relleno negro; black turkey stew
-huevos_motulenos||huevos motulenos
-poc_chuc|sour_orange|poc chuc; citrus grilled pork
-queso_relleno||queso relleno; stuffed edam
+tacos_al_pastor|achiote guajillo cilantro lime|al pastor; tacos al pastor; pastor tacos; trompo tacos|pork shoulder; corn tortillas; pineapple; onion; garlic; vinegar
+mole_poblano|ancho mexican_chocolate cinnamon sesame_seeds clove|mole; mole poblano; mole sauce|turkey or chicken; mulato and pasilla chiles; almonds; raisins; tomato; tortilla
+tamales|guajillo lard|tamales; tamal; pork tamales|masa; pork or chicken; corn husks; garlic; broth
+pozole|guajillo oregano lime|pozole; posole; pozole rojo|hominy; pork; garlic; cabbage or lettuce; radish; onion
+enchiladas|guajillo queso_fresco|enchiladas; enchiladas rojas; enchiladas verdes|corn tortillas; chicken; onion; crema; tomatillo or tomato; garlic
+cochinita_pibil|achiote sour_orange habanero|cochinita pibil; pibil; yucatan pork|pork shoulder; banana leaf; garlic; pickled red onion; cumin; corn tortillas
+chilaquiles|guajillo queso_fresco cilantro|chilaquiles; chilaquiles verdes; chilaquiles rojos|fried corn tortillas; salsa; crema; onion; eggs or chicken
+carnitas|lard oregano|carnitas; michoacan carnitas|pork shoulder; orange; milk or cola; garlic; bay leaf; corn tortillas
+guacamole|lime cilantro serrano|guacamole; guac; avocado dip|avocado; onion; tomato
+quesadillas|epazote|quesadillas; quesadilla|corn or flour tortillas; Oaxaca cheese; squash blossoms or mushrooms
+chiles_en_nogada|walnut cinnamon|chiles en nogada; walnut sauce poblano|poblano chiles; ground pork; apple; pear; peach; almonds; goat cheese; pomegranate seeds
+chiles_rellenos|poblano|chiles rellenos; stuffed poblano|Oaxaca cheese or ground pork; egg batter; tomato sauce; flour; oil
+elote|cotija lime chili_powder|elote; esquites; mexican street corn|corn on the cob; mayonnaise; crema
+birria|guajillo ancho cinnamon clove|birria; birria tacos; quesabirria|goat or beef; garlic; vinegar; tomato; onion; corn tortillas
+huevos_rancheros|serrano|huevos rancheros; ranch eggs|eggs; corn tortillas; tomato salsa; refried beans; onion
+frijoles_refritos|lard epazote|refried beans; frijoles refritos|pinto or black beans; onion; garlic
+salsa_verde|serrano cilantro|salsa verde; green salsa; tomatillo salsa|tomatillo; onion; garlic
+sopes|queso_fresco|sopes; sope|thick masa base; refried beans; chicken or chorizo; lettuce; crema; salsa
+tlayuda|lard queso_fresco|tlayuda; oaxacan pizza|large corn tortilla; black beans; Oaxaca cheese; tasajo; cabbage; avocado
+sopa_de_tortilla|ancho epazote|tortilla soup; sopa azteca|fried tortilla strips; tomato; chicken broth; avocado; cheese; pasilla chile
+arroz_rojo|cumin|mexican rice; arroz rojo; spanish rice mexican|long-grain rice; tomato; onion; garlic; carrot and peas; chicken broth
+menudo|guajillo oregano|menudo; pancita; tripe soup mexican|beef tripe; cow's foot; hominy; onion; garlic; lime
+flautas|queso_fresco|flautas; taquitos|corn tortillas; shredded chicken or beef; lettuce; crema; salsa; oil
+tostadas|lime|tostadas; tostada|fried corn tortilla; refried beans; chicken or ceviche; lettuce; crema; salsa
+pico_de_gallo|lime cilantro serrano|pico de gallo; salsa fresca|tomato; onion; salt
+carne_asada|lime|carne asada; grilled steak mexican|skirt or flank steak; garlic; onion; corn tortillas; guacamole
+frijoles_charros|chorizo jalapeno|charro beans; frijoles charros|pinto beans; bacon; tomato; onion; garlic; cilantro
+huevos_a_la_mexicana|serrano|huevos a la mexicana; mexican scrambled eggs|eggs; tomato; onion; oil
+molletes||molletes; bean cheese rolls|bolillo roll; refried beans; melted cheese; pico de gallo
+sopa_de_lima|lime habanero|sopa de lima; lime soup yucatan|chicken or turkey; fried tortilla strips; tomato; bell pepper; onion; oregano
+albondigas_soup|cumin mint|albondigas soup; meatball soup mexican|ground beef; rice; tomato; carrot; potato; zucchini
+torta_ahogada|chile_de_arbol|torta ahogada; drowned sandwich|birote roll; pork carnitas; refried beans; tomato sauce; pickled onion
+cemita_poblana|chipotle_in_adobo|cemita; cemita poblana|sesame roll; breaded beef or pork; Oaxaca cheese; avocado; pápalo; onion
+pambazo|guajillo|pambazo|white bread roll; potato; chorizo; lettuce; crema; queso fresco
+gorditas|queso_fresco|gorditas; gordita|thick masa pocket; chicharrón or picadillo; beans; lettuce; salsa
+huaraches|queso_fresco|huarache; huaraches|oblong masa base; beans; grilled beef; salsa; onion; nopales
+tlacoyos|queso_fresco|tlacoyo; tlacoyos|blue corn masa; fava beans or refried beans; nopales; onion; salsa
+mole_verde|pumpkin_seed cilantro epazote|mole verde; green mole|chicken or pork; tomatillo; hoja santa; green chiles; garlic; masa
+aguachile|lime serrano|aguachile; shrimp aguachile|raw shrimp; cucumber; red onion; cilantro
+machaca|jalapeno|machaca; machaca con huevo|dried shredded beef; eggs; tomato; onion; flour tortillas
+chapulines|lime chili_powder|chapulines; grasshoppers|grasshoppers; garlic; salt; corn tortillas
+tikin_xic|achiote sour_orange|tikin xic; tikin xik; achiote fish|whole snapper or grouper; banana leaf; garlic; tomato; onion; oregano
+enmoladas|mexican_chocolate ancho|enmoladas|corn tortillas; mole sauce; chicken; queso fresco; crema; onion
+pupusas|pickled_cabbage|pupusas; pupusa; salvadoran pupusas|corn masa; cheese; refried beans; chicharrón; loroco; tomato salsa
+churros_mexican|cinnamon|churros mexican|flour; water; butter; sugar; egg; oil
+buenuelos|piloncillo cinnamon|bunuelos; mexican bunuelos|flour; egg; sugar; oil
+cocadas|coconut|cocadas; coconut candy|sugar; milk; egg yolks
+cajeta|vanilla|cajeta; goat milk caramel|goat's milk; sugar; baking soda; cinnamon
+champurrado|mexican_chocolate piloncillo cinnamon|champurrado; chocolate atole|masa harina; water or milk; anise
+paletas||paletas; mexican popsicles|fruit; sugar; water or cream; lime; chili powder
+queso_fundido|chorizo|queso fundido; choriqueso|Oaxaca or Chihuahua cheese; onion; poblano; flour tortillas
+rajas_con_crema|poblano|rajas con crema; poblano strips cream|crema; onion; corn; cheese
+enfrijoladas|queso_fresco|enfrijoladas|corn tortillas; black bean sauce; crema; onion; chicken
+tacos_de_canasta|guajillo|tacos de canasta; basket tacos|corn tortillas; potato; beans; chicharrón; oil
+pipian|pumpkin_seed|pipian; pumpkin seed mole|chicken; tomatillo; chiles; sesame seeds; garlic; onion
+escamoles|epazote|escamoles; ant larvae|ant larvae; butter; onion; serrano chile; corn tortillas
+sopa_de_fideo||sopa de fideo; noodle soup mexican|thin vermicelli; tomato; onion; garlic; chicken broth
+tinga_de_pollo|chipotle_in_adobo|tinga; chicken tinga|shredded chicken; tomato; onion; garlic; tostadas
+nopalitos|lime cilantro|nopalitos; cactus salad|cactus paddles; tomato; onion; queso fresco
+memelas|lard|memelas; memela|thick masa base; black beans; queso fresco; salsa
+panuchos|achiote|panuchos|black bean-stuffed tortilla; turkey or chicken; pickled red onion; avocado; lettuce; habanero
+salbutes|achiote|salbutes|puffed corn tortilla; turkey or chicken; pickled red onion; avocado; lettuce; tomato
+papadzules|pumpkin_seed epazote|papadzules|corn tortillas; hard-boiled eggs; tomato sauce; habanero; onion
+relleno_negro|achiote dried_chili|relleno negro; black turkey stew|turkey; ground pork; hard-boiled egg; tomato; garlic; masa
+huevos_motulenos||huevos motulenos|fried eggs; corn tortillas; black beans; ham; peas; fried plantain
+poc_chuc|sour_orange|poc chuc; citrus grilled pork|thin pork; grilled onion; garlic; tomato salsa; black beans; corn tortillas
+queso_relleno||queso relleno; stuffed edam|Edam cheese; ground pork; raisins; olives; almonds; white corn gravy

@@ -1,17 +1,17 @@
-kabuli_pulao|cardamom cumin black_pepper|kabuli palaw; kabuli pulao; afghan pilaf; qabili palaw
-chalau|cumin|chalau; chalow; afghan white rice
-mantu|yogurt mint qurut|mantu; afghan dumplings; mantoo
-aushak|yogurt mint|aushak; ashak; leek dumplings
-qormah|turmeric|qorma; afghan qormah; korma afghan
-bolani|cilantro|bolani; boulani; stuffed flatbread afghan
-afghan_kabab|chili_flakes|afghan kabab; tikka kabab; seekh kabab afghan
-borani_banjan|yogurt mint|borani banjan; eggplant yogurt
-aush|yogurt mint qurut|aush; afghan noodle soup; ash afghan
-shorwa|turmeric|shorwa; afghan soup; lamb soup
-firni|cardamom rosewater pistachio|firni; afghan custard
-kofta_afghan|turmeric|kofta afghan; meatball stew
-chopan_kabab|lamb_tail_fat|chopan kabab; shepherd's kebab; lamb chop kebab
-gosh_e_fil|cardamom pistachio|gosh e fil; elephant ear pastry
-sheer_yakh|cardamom rosewater pistachio|sheer yakh; afghan ice cream
-mastawa|qurut|mastawa; afghan rice with qurut
-haft_mewa||haft mewa; seven fruit compote; nowruz fruit
+kabuli_pulao|cardamom cumin black_pepper|kabuli palaw; kabuli pulao; afghan pilaf; qabili palaw|lamb; basmati rice; carrots; raisins; onion; almonds
+chalau|cumin|chalau; chalow; afghan white rice|basmati rice; oil; salt
+mantu|yogurt mint qurut|mantu; afghan dumplings; mantoo|ground lamb or beef; onion; dumpling wrappers; split peas; tomato; garlic
+aushak|yogurt mint|aushak; ashak; leek dumplings|Chinese chives or leeks; dumpling wrappers; ground beef; tomato; garlic
+qormah|turmeric|qorma; afghan qormah; korma afghan|lamb or chicken; onion; tomato; garlic; oil
+bolani|cilantro|bolani; boulani; stuffed flatbread afghan|flour dough; potato or leek; scallion; oil
+afghan_kabab|chili_flakes|afghan kabab; tikka kabab; seekh kabab afghan|lamb; onion; garlic; naan
+borani_banjan|yogurt mint|borani banjan; eggplant yogurt|eggplant; tomato; onion; garlic
+aush|yogurt mint qurut|aush; afghan noodle soup; ash afghan|wheat noodles; ground beef; chickpeas; kidney beans; spinach; garlic
+shorwa|turmeric|shorwa; afghan soup; lamb soup|lamb on the bone; potato; carrot; onion; tomato; naan
+firni|cardamom rosewater pistachio|firni; afghan custard|milk; sugar; cornstarch
+kofta_afghan|turmeric|kofta afghan; meatball stew|ground lamb or beef; onion; tomato; garlic; egg
+chopan_kabab|lamb_tail_fat|chopan kabab; shepherd's kebab; lamb chop kebab|lamb chops; salt; naan
+gosh_e_fil|cardamom pistachio|gosh e fil; elephant ear pastry|flour; egg; milk; powdered sugar; oil
+sheer_yakh|cardamom rosewater pistachio|sheer yakh; afghan ice cream|milk; cream; sugar; salep
+mastawa|qurut|mastawa; afghan rice with qurut|short-grain rice; lamb; chickpeas; mung beans; orange peel
+haft_mewa||haft mewa; seven fruit compote; nowruz fruit|raisins; dried apricots; senjed; walnuts; almonds; pistachios

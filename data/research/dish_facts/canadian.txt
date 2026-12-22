@@ -1,25 +1,25 @@
-poutine|cheese_curds gravy|poutine; fries gravy cheese curds
-bannock||bannock; frybread; inuit bannock; scone bread
-montreal_smoked_meat|yellow_mustard|montreal smoked meat; smoked meat sandwich; schwartz smoked meat
-peameal_bacon_sandwich|yellow_mustard|peameal bacon; back bacon sandwich; canadian bacon sandwich
-soupe_aux_pois|savory|soupe aux pois; french canadian pea soup
-halifax_donair|condensed_milk|donair; halifax donair; sweet garlic sauce
-nanaimo_bars||nanaimo bars; nanaimo bar
-beavertails|cinnamon|beavertails; beaver tails pastry
-jiggs_dinner|savory|jiggs dinner; cooked dinner newfoundland
-cretons|allspice clove|cretons; pork spread quebec
-pate_chinois||pate chinois; quebec shepherd's pie
-maple_taffy|maple_syrup|maple taffy; tire d'erable; sugar on snow
-toutons|molasses|toutons; fried bread dough newfoundland
-fried_cod_tongues||cod tongues
-cedar_plank_salmon|maple_syrup|cedar plank salmon
-hodge_podge||hodge podge; nova scotia vegetable stew
-bouilli|savory|bouilli; acadian boiled dinner
-ploye||ploye; buckwheat pancake
-steamie|yellow_mustard|steamie; steame; quebec hot dog
-rappie_pie||rappie pie; rapure
-fish_and_brewis||fish and brewis
-oreilles_de_crisse|maple_syrup|oreilles de crisse; fried pork rinds quebec
-pemmican||pemmican
-hawaiian_pizza||hawaiian pizza; ham pineapple pizza
-ginger_beef|ginger soy_sauce|ginger beef; calgary ginger beef
+poutine|cheese_curds gravy|poutine; fries gravy cheese curds|french fries
+bannock||bannock; frybread; inuit bannock; scone bread|flour; baking powder; lard; water
+montreal_smoked_meat|yellow_mustard|montreal smoked meat; smoked meat sandwich; schwartz smoked meat|cured smoked beef brisket; rye bread; dill pickle
+peameal_bacon_sandwich|yellow_mustard|peameal bacon; back bacon sandwich; canadian bacon sandwich|peameal bacon; cornmeal; kaiser roll
+soupe_aux_pois|savory|soupe aux pois; french canadian pea soup|yellow split peas; salt pork; onion; carrot; bay leaf
+halifax_donair|condensed_milk|donair; halifax donair; sweet garlic sauce|spiced ground beef; pita; tomato; onion; vinegar; garlic powder
+nanaimo_bars||nanaimo bars; nanaimo bar|chocolate; graham cracker crumbs; coconut; custard powder; butter; walnuts
+beavertails|cinnamon|beavertails; beaver tails pastry|whole wheat dough; yeast; sugar; oil
+jiggs_dinner|savory|jiggs dinner; cooked dinner newfoundland|salt beef; potato; carrot; cabbage; turnip; pease pudding
+cretons|allspice clove|cretons; pork spread quebec|ground pork; onion; milk; breadcrumbs; garlic
+pate_chinois||pate chinois; quebec shepherd's pie|ground beef; corn; mashed potato; onion; butter
+maple_taffy|maple_syrup|maple taffy; tire d'erable; sugar on snow|clean snow
+toutons|molasses|toutons; fried bread dough newfoundland|bread dough; salt pork fat; butter
+fried_cod_tongues||cod tongues|cod tongues; flour; salt pork scrunchions
+cedar_plank_salmon|maple_syrup|cedar plank salmon|salmon; cedar plank; lemon; mustard; dill
+hodge_podge||hodge podge; nova scotia vegetable stew|new potatoes; carrots; green beans; peas; cream; butter
+bouilli|savory|bouilli; acadian boiled dinner|beef; salt pork; cabbage; new potatoes; carrots; yellow beans
+ploye||ploye; buckwheat pancake|buckwheat flour; wheat flour; baking powder; water
+steamie|yellow_mustard|steamie; steame; quebec hot dog|steamed hot dog; bun; coleslaw; onion; relish
+rappie_pie||rappie pie; rapure|grated potato; chicken; chicken broth; onion; salt pork
+fish_and_brewis||fish and brewis|salt cod; hard tack; salt pork scrunchions; onion
+oreilles_de_crisse|maple_syrup|oreilles de crisse; fried pork rinds quebec|salt pork; oil
+pemmican||pemmican|dried bison meat; tallow; saskatoon berries
+hawaiian_pizza||hawaiian pizza; ham pineapple pizza|pizza dough; ham or back bacon; pineapple; tomato sauce; mozzarella
+ginger_beef|ginger soy_sauce|ginger beef; calgary ginger beef|beef strips; cornstarch batter; carrot; onion; sugar; vinegar

@@ -1,47 +1,47 @@
-fish_and_chips|malt_vinegar|fish and chips; fish n chips; chippy; fish & chips
-sunday_roast|horseradish mustard gravy|sunday roast; roast dinner; yorkshire pudding; roast beef dinner
-full_breakfast|brown_sauce|full english; full irish; fry up; english breakfast; ulster fry
-shepherds_pie|worcestershire_sauce|shepherd's pie; shepherds pie; lamb mince pie
-cottage_pie|worcestershire_sauce|cottage pie; beef mince potato pie
-irish_stew|thyme|irish stew; lamb stew irish
-colcannon|butter|colcannon; mashed potatoes cabbage
-boxty|butter|boxty; irish potato pancake
-haggis|black_pepper whisky|haggis; haggis neeps tatties; burns night haggis
-bangers_and_mash|gravy mustard|bangers and mash; sausage and mash
-toad_in_the_hole|gravy|toad in the hole; sausage yorkshire pudding
-cullen_skink||cullen skink; smoked haddock soup
-scotch_egg|mustard|scotch egg; scotch eggs
-chicken_tikka_masala|garam_masala|chicken tikka masala; ctm; tikka masala
-cawl||cawl; welsh stew; lamb leek soup
-welsh_rarebit|cheddar mustard worcestershire_sauce stout|welsh rarebit; welsh rabbit; cheese on toast
-cranachan|whisky honey|cranachan; raspberry oat cream
-bubble_and_squeak||bubble and squeak; leftover fry
-laverbread|laver|laverbread; bara lawr; seaweed puree
-bacon_butty|brown_sauce|bacon butty; bacon sandwich; bacon sarnie
-chip_butty|malt_vinegar|chip butty; chip sandwich
-beans_on_toast||beans on toast; baked beans toast
-kedgeree|curry_powder|kedgeree; smoked haddock rice
-lancashire_hotpot|worcestershire_sauce|lancashire hotpot; lamb hotpot
-scouse||scouse; liverpool stew; lobscouse
-jellied_eels|malt_vinegar|jellied eels; eel jelly
-champ|butter|champ; scallion mash; poundies
-dublin_coddle||dublin coddle; coddle
-bacon_and_cabbage|mustard|bacon and cabbage; irish bacon cabbage
-crubeens||crubeens; pigs trotters
-seafood_chowder||irish seafood chowder; seafood chowder
-stovies||stovies; scottish potato stew
-cock_a_leekie||cock a leekie; chicken leek soup
-scotch_broth||scotch broth; barley soup
-clootie_dumpling|cinnamon|clootie dumpling; scottish steamed pudding
-spotted_dick|suet|spotted dick; suet pudding
-jam_roly_poly|suet|jam roly poly; roly poly pudding
-trifle|sherry|trifle; english trifle
-scottish_tablet|butter|tablet; scottish tablet
-arbroath_smokie||arbroath smokie; smoked haddock
-glamorgan_sausage|cheddar|glamorgan sausage; welsh vegetarian sausage
-welsh_cakes|nutmeg|welsh cakes; bakestones
-soda_farl||soda farl; potato farl; soda bread farl
-bread_and_butter_pudding|nutmeg|bread and butter pudding; bread pudding british
-chicken_balti|garam_masala|balti; chicken balti; birmingham balti
-mulligatawny|curry_powder|mulligatawny; mulligatawny soup
-coronation_chicken|curry_powder mayonnaise fruit_chutney|coronation chicken; curried chicken salad
+fish_and_chips|malt_vinegar|fish and chips; fish n chips; chippy; fish & chips|cod or haddock; flour; beer; potato; mushy peas; tartar sauce
+sunday_roast|horseradish mustard gravy|sunday roast; roast dinner; yorkshire pudding; roast beef dinner|roast beef; potato; flour; eggs; milk; carrots
+full_breakfast|brown_sauce|full english; full irish; fry up; english breakfast; ulster fry|bacon; sausages; eggs; baked beans; black pudding; grilled tomato
+shepherds_pie|worcestershire_sauce|shepherd's pie; shepherds pie; lamb mince pie|ground lamb; mashed potato; onion; carrot; peas; stock
+cottage_pie|worcestershire_sauce|cottage pie; beef mince potato pie|ground beef; mashed potato; onion; carrot; peas; stock
+irish_stew|thyme|irish stew; lamb stew irish|lamb or mutton; potato; onion; carrot; parsley
+colcannon|butter|colcannon; mashed potatoes cabbage|potato; kale or cabbage; scallion; milk
+boxty|butter|boxty; irish potato pancake|raw and mashed potato; flour; buttermilk; baking soda
+haggis|black_pepper whisky|haggis; haggis neeps tatties; burns night haggis|sheep's offal; oatmeal; suet; onion; turnip; potato
+bangers_and_mash|gravy mustard|bangers and mash; sausage and mash|pork sausages; potato; onion; butter; milk
+toad_in_the_hole|gravy|toad in the hole; sausage yorkshire pudding|pork sausages; flour; eggs; milk; onion
+cullen_skink||cullen skink; smoked haddock soup|smoked haddock; potato; onion or leek; milk; butter
+scotch_egg|mustard|scotch egg; scotch eggs|egg; sausage meat; breadcrumbs; flour
+chicken_tikka_masala|garam_masala|chicken tikka masala; ctm; tikka masala|chicken; yogurt; tomato; cream; ginger; garlic
+cawl||cawl; welsh stew; lamb leek soup|lamb; leek; potato; swede; carrot; parsley
+welsh_rarebit|cheddar mustard worcestershire_sauce stout|welsh rarebit; welsh rabbit; cheese on toast|bread; butter; flour; egg yolk
+cranachan|whisky honey|cranachan; raspberry oat cream|toasted oats; raspberries; whipped cream
+bubble_and_squeak||bubble and squeak; leftover fry|leftover potato; cabbage; Brussels sprouts; butter
+laverbread|laver|laverbread; bara lawr; seaweed puree|oatmeal; bacon fat; cockles; bacon
+bacon_butty|brown_sauce|bacon butty; bacon sandwich; bacon sarnie|back bacon; white bread; butter
+chip_butty|malt_vinegar|chip butty; chip sandwich|chips; white bread; butter
+beans_on_toast||beans on toast; baked beans toast|baked beans; toast; butter; cheddar
+kedgeree|curry_powder|kedgeree; smoked haddock rice|smoked haddock; rice; hard-boiled egg; onion; butter; parsley
+lancashire_hotpot|worcestershire_sauce|lancashire hotpot; lamb hotpot|lamb; potato; onion; stock; butter; thyme
+scouse||scouse; liverpool stew; lobscouse|beef or lamb; potato; carrot; onion; pickled red cabbage
+jellied_eels|malt_vinegar|jellied eels; eel jelly|eel; fish stock; nutmeg; lemon
+champ|butter|champ; scallion mash; poundies|potato; scallion; milk
+dublin_coddle||dublin coddle; coddle|pork sausages; bacon; potato; onion; parsley
+bacon_and_cabbage|mustard|bacon and cabbage; irish bacon cabbage|boiling bacon; cabbage; potato; parsley sauce
+crubeens||crubeens; pigs trotters|pig's trotters; onion; carrot; bay leaf; breadcrumbs
+seafood_chowder||irish seafood chowder; seafood chowder|smoked and white fish; mussels; potato; leek; cream; brown soda bread
+stovies||stovies; scottish potato stew|potato; roast meat leftovers; onion; beef dripping
+cock_a_leekie||cock a leekie; chicken leek soup|chicken; leek; rice or barley; prunes
+scotch_broth||scotch broth; barley soup|lamb or mutton; pearl barley; carrot; turnip; leek; split peas
+clootie_dumpling|cinnamon|clootie dumpling; scottish steamed pudding|flour; suet; currants and raisins; treacle; breadcrumbs
+spotted_dick|suet|spotted dick; suet pudding|flour; currants; sugar; milk; custard
+jam_roly_poly|suet|jam roly poly; roly poly pudding|flour; raspberry jam; milk; custard
+trifle|sherry|trifle; english trifle|sponge fingers; custard; whipped cream; fruit; jelly
+scottish_tablet|butter|tablet; scottish tablet|sugar; condensed milk; milk
+arbroath_smokie||arbroath smokie; smoked haddock|haddock; salt; hardwood smoke
+glamorgan_sausage|cheddar|glamorgan sausage; welsh vegetarian sausage|leek; breadcrumbs; egg; parsley; mustard
+welsh_cakes|nutmeg|welsh cakes; bakestones|flour; butter; currants; egg; sugar
+soda_farl||soda farl; potato farl; soda bread farl|flour; buttermilk; baking soda; salt
+bread_and_butter_pudding|nutmeg|bread and butter pudding; bread pudding british|bread; butter; eggs; milk; raisins; sugar
+chicken_balti|garam_masala|balti; chicken balti; birmingham balti|chicken; onion; tomato; bell pepper; ginger; garlic
+mulligatawny|curry_powder|mulligatawny; mulligatawny soup|chicken or lamb; lentils; onion; carrot; apple; rice
+coronation_chicken|curry_powder mayonnaise fruit_chutney|coronation chicken; curried chicken salad|chicken; dried apricots; raisins; almonds

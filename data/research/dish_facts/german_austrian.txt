@@ -1,46 +1,46 @@
-wiener_schnitzel|lemon|wiener schnitzel; schnitzel; veal schnitzel; viennese schnitzel
-bratwurst|mustard marjoram|bratwurst; brat; nuremberg bratwurst; thuringer bratwurst
-sauerbraten|wine_vinegar juniper_berry bay_leaf clove|sauerbraten; sour roast; pot roast german
-kasespatzle|butter|kasespatzle; cheese spaetzle; spatzle; kaesespaetzle
-currywurst|curry_powder ketchup|currywurst; curry sausage
-rouladen|mustard dill_pickle bacon|rouladen; rinderrouladen; beef rolls
-knodel|nutmeg parsley|knodel; knoedel; kloesse; potato dumplings; semmelknodel
-kartoffelsalat|mustard wine_vinegar|kartoffelsalat; german potato salad
-tafelspitz|horseradish chive|tafelspitz; boiled beef viennese
-kaiserschmarrn||kaiserschmarrn; shredded pancake; emperor's mess
-sauerkraut|caraway juniper_berry|sauerkraut; sour cabbage
-schweinshaxe|caraway|schweinshaxe; pork knuckle; eisbein; haxe
-maultaschen|nutmeg|maultaschen; swabian ravioli
-kartoffelpuffer||kartoffelpuffer; reibekuchen; potato pancakes german
-rotkohl|clove bay_leaf|rotkohl; blaukraut; red cabbage
-bratkartoffeln|bacon|bratkartoffeln; fried potatoes german
-weisswurst|mustard|weisswurst; white sausage bavarian
-schweinebraten|caraway|schweinebraten; bavarian roast pork
-eintopf|marjoram|eintopf; german stew
-labskaus|dill_pickle|labskaus; corned beef hash
-konigsberger_klopse|capers|konigsberger klopse; meatballs caper sauce
-gruenkohl|mustard|grunkohl; kale with pinkel; gruenkohl
-himmel_und_aad||himmel und aad; heaven and earth
-rosti|butter|rosti; roesti; swiss hash brown
-spargel|butter|spargel; white asparagus; asparagus hollandaise
-kohlrouladen|caraway|kohlrouladen; german cabbage rolls
-leberkase|mustard|leberkase; leberkaese; meatloaf bavarian
-jagerschnitzel|dried_porcini|jagerschnitzel; hunter schnitzel
-rollmops|dill_pickle|rollmops; pickled herring rolls
-saumagen|marjoram|saumagen; pig stomach
-rote_grutze||rote grutze; red fruit pudding
-schupfnudeln|caraway|schupfnudeln; finger noodles
-dampfnudel||dampfnudel; steamed yeast dumpling
-frittatensuppe|chive|frittatensuppe; pancake soup
-griessnockerlsuppe|chive|griessnockerlsuppe; semolina dumpling soup
-leberknodelsuppe|marjoram|leberknodelsuppe; liver dumpling soup
-tiroler_grostl|caraway|tiroler grostl; tyrolean hash
-kaspressknodel||kaspressknodel; cheese dumplings
-marillenknodel||marillenknodel; apricot dumplings
-germknodel|poppy_seed|germknodel; yeast dumpling poppy
-palatschinken||palatschinken; austrian crepes
-brettljause|horseradish|brettljause; austrian cold platter
-kasekrainer|mustard|kasekrainer; cheese sausage
-blutwurst|marjoram|blutwurst; blood sausage german
-salzburger_nockerl||salzburger nockerl; salzburg souffle
-soljanka|dill_pickle|soljanka; solyanka german
+wiener_schnitzel|lemon|wiener schnitzel; schnitzel; veal schnitzel; viennese schnitzel|veal; breadcrumbs; egg; flour; clarified butter
+bratwurst|mustard marjoram|bratwurst; brat; nuremberg bratwurst; thuringer bratwurst|pork; casing; sauerkraut; bread roll; nutmeg
+sauerbraten|wine_vinegar juniper_berry bay_leaf clove|sauerbraten; sour roast; pot roast german|beef roast; red wine; carrot; onion; gingersnaps; raisins
+kasespatzle|butter|kasespatzle; cheese spaetzle; spatzle; kaesespaetzle|flour; eggs; Emmental or bergkäse; fried onion
+currywurst|curry_powder ketchup|currywurst; curry sausage|pork sausage; tomato sauce; paprika; french fries
+rouladen|mustard dill_pickle bacon|rouladen; rinderrouladen; beef rolls|beef; onion; carrot; red wine; beef stock
+knodel|nutmeg parsley|knodel; knoedel; kloesse; potato dumplings; semmelknodel|potato or stale bread; egg; flour; milk; onion
+kartoffelsalat|mustard wine_vinegar|kartoffelsalat; german potato salad|waxy potatoes; onion; beef broth; oil; chives
+tafelspitz|horseradish chive|tafelspitz; boiled beef viennese|beef rump; carrot; celery root; leek; apple; potato
+kaiserschmarrn||kaiserschmarrn; shredded pancake; emperor's mess|eggs; flour; milk; raisins; butter; powdered sugar
+sauerkraut|caraway juniper_berry|sauerkraut; sour cabbage|cabbage; salt; onion; apple; bacon
+schweinshaxe|caraway|schweinshaxe; pork knuckle; eisbein; haxe|pork knuckle; garlic; onion; dark beer; potato dumplings
+maultaschen|nutmeg|maultaschen; swabian ravioli|pasta dough; ground pork; spinach; bread; onion; broth
+kartoffelpuffer||kartoffelpuffer; reibekuchen; potato pancakes german|potato; onion; egg; flour; applesauce; oil
+rotkohl|clove bay_leaf|rotkohl; blaukraut; red cabbage|red cabbage; apple; onion; vinegar; sugar
+bratkartoffeln|bacon|bratkartoffeln; fried potatoes german|potato; onion; butter; parsley; marjoram
+weisswurst|mustard|weisswurst; white sausage bavarian|veal; pork back fat; parsley; lemon; pretzel
+schweinebraten|caraway|schweinebraten; bavarian roast pork|pork shoulder; onion; dark beer; garlic; carrot; dumplings
+eintopf|marjoram|eintopf; german stew|potato; carrot; lentils or peas; smoked sausage; leek; celery root
+labskaus|dill_pickle|labskaus; corned beef hash|corned beef; potato; beetroot; onion; fried egg; herring
+konigsberger_klopse|capers|konigsberger klopse; meatballs caper sauce|ground veal; cream; egg; anchovy; lemon; potato
+gruenkohl|mustard|grunkohl; kale with pinkel; gruenkohl|kale; Pinkel sausage; smoked pork; onion; oats; potato
+himmel_und_aad||himmel und aad; heaven and earth|blood sausage; potato; apple; onion; butter
+rosti|butter|rosti; roesti; swiss hash brown|potato; salt; lard
+spargel|butter|spargel; white asparagus; asparagus hollandaise|white asparagus; egg yolks; ham; potato; lemon
+kohlrouladen|caraway|kohlrouladen; german cabbage rolls|cabbage; ground beef and pork; onion; breadcrumbs; bacon; gravy
+leberkase|mustard|leberkase; leberkaese; meatloaf bavarian|pork; beef; bacon; onion; marjoram; bread roll
+jagerschnitzel|dried_porcini|jagerschnitzel; hunter schnitzel|pork cutlet; mushrooms; cream; onion; bacon
+rollmops|dill_pickle|rollmops; pickled herring rolls|pickled herring; onion; vinegar; mustard seeds
+saumagen|marjoram|saumagen; pig stomach|pig's stomach; pork; potato; onion; egg; nutmeg
+rote_grutze||rote grutze; red fruit pudding|red berries; cherries; sugar; cornstarch; vanilla sauce
+schupfnudeln|caraway|schupfnudeln; finger noodles|potato; flour; egg; sauerkraut; bacon
+dampfnudel||dampfnudel; steamed yeast dumpling|flour; yeast; milk; butter; sugar; vanilla sauce
+frittatensuppe|chive|frittatensuppe; pancake soup|beef broth; eggs; flour; milk; parsley
+griessnockerlsuppe|chive|griessnockerlsuppe; semolina dumpling soup|semolina; egg; butter; beef broth; nutmeg
+leberknodelsuppe|marjoram|leberknodelsuppe; liver dumpling soup|beef liver; stale bread; egg; onion; beef broth; parsley
+tiroler_grostl|caraway|tiroler grostl; tyrolean hash|potato; beef or pork; bacon; onion; fried egg
+kaspressknodel||kaspressknodel; cheese dumplings|stale bread; mountain cheese; egg; onion; milk; beef broth
+marillenknodel||marillenknodel; apricot dumplings|apricots; curd or potato dough; breadcrumbs; butter; sugar
+germknodel|poppy_seed|germknodel; yeast dumpling poppy|yeast dough; plum jam; butter; powdered sugar
+palatschinken||palatschinken; austrian crepes|flour; eggs; milk; apricot jam; powdered sugar
+brettljause|horseradish|brettljause; austrian cold platter|cured ham; bacon; cheese; pickles; rye bread; liptauer
+kasekrainer|mustard|kasekrainer; cheese sausage|pork; Emmental; garlic; casing; bread roll
+blutwurst|marjoram|blutwurst; blood sausage german|pig's blood; pork; pork fat; onion; casing
+salzburger_nockerl||salzburger nockerl; salzburg souffle|egg whites; egg yolks; sugar; flour; lingonberry jam
+soljanka|dill_pickle|soljanka; solyanka german|sausage; ham; tomato paste; bell pepper; onion; sour cream

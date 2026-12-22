@@ -1,45 +1,45 @@
-ghormeh_sabzi|dried_lime fenugreek_leaf parsley turmeric|ghormeh sabzi; gormeh sabzi; persian herb stew; qormeh sabzi
-fesenjan|walnut pomegranate_molasses|fesenjan; fesenjoon; pomegranate walnut stew
-tahdig|saffron|tahdig; tah dig; crispy rice; persian crispy rice
-chelo_kabab|saffron sumac|chelo kebab; koobideh; kabab koobideh; persian kebab
-zereshk_polo|barberry saffron|zereshk polo; barberry rice; zereshk polo ba morgh
-ash_reshteh|kashk dill parsley mint|ash reshteh; ash e reshteh; persian noodle soup
-khoresh_gheimeh|dried_lime turmeric|gheimeh; khoresh gheimeh; yellow split pea stew
-baghali_polo|dill saffron|baghali polo; dill fava rice
-sabzi_polo|dill parsley cilantro saffron|sabzi polo; herb rice; sabzi polo mahi
-kuku_sabzi|parsley dill cilantro barberry|kuku sabzi; kookoo sabzi; herb frittata
-tahchin|saffron yogurt barberry|tahchin; tah chin; saffron rice cake
-abgoosht|dried_lime turmeric|abgoosht; dizi; lamb chickpea stew
-kashk_e_bademjan|kashk mint walnut|kashke bademjan; kashk bademjan; eggplant dip whey
-mirza_ghasemi|turmeric|mirza ghasemi; smoked eggplant eggs
-joojeh_kabab|saffron yogurt|joojeh kabab; jujeh kabab; saffron chicken kebab
-salad_shirazi|verjuice mint|salad shirazi; shirazi salad; cucumber tomato salad
-faloodeh|rosewater|faloodeh; paloodeh; rose sorbet noodles
-khoresh_bademjan|dried_lime turmeric|khoresh bademjan; eggplant stew
-dolma_persian|advieh|dolmeh; persian dolma
-bastani_sonnati|saffron rosewater pistachio|bastani; saffron ice cream; persian ice cream
-kabab_barg|saffron sumac|kabab barg; barg kebab; fillet kebab
-mast_o_khiar|yogurt mint|mast o khiar; yogurt cucumber; maast khiar
-kotlet_persian|turmeric|kotlet; persian cutlets
-zoolbia|rosewater saffron|zoolbia; zulbia; persian jalebi
-bamieh|rosewater|bamieh; persian fried dough
-halim|cinnamon|halim persian; wheat meat porridge
-sholeh_zard|saffron rosewater cardamom|sholeh zard; saffron rice pudding
-khoresh_karafs|mint parsley|khoresh karafs; celery stew
-ghalieh_mahi|tamarind cilantro fenugreek_leaf|ghalieh mahi; fish tamarind stew
-loobia_polo|advieh|loobia polo; green bean rice
-adas_polo|advieh|adas polo; lentil rice
-kalam_polo|dill|kalam polo; cabbage rice shiraz
-shirin_polo|saffron|shirin polo; sweet rice; jeweled rice
-albaloo_polo|saffron|albaloo polo; sour cherry rice
-estamboli_polo|turmeric|estamboli polo; tomato rice persian
-morasa_polo|saffron barberry pistachio|morasa polo; jeweled rice persian
-kaleh_pacheh|cinnamon|kale pache; kaleh pacheh; sheep head soup
-borani|yogurt|borani; borani esfanaj; yogurt spinach dip
-ash_e_doogh|mint|ash e doogh; yogurt soup persian
-ranginak|walnut cinnamon|ranginak; date walnut dessert
-gaz|pistachio rosewater|gaz; persian nougat
-sohan|saffron pistachio|sohan; qom sohan; saffron brittle
-shir_berenj|rosewater|shir berenj; persian rice pudding
-lavashak||lavashak; fruit leather persian
-salad_olivieh||olivieh; salad olivieh; persian potato salad
+ghormeh_sabzi|dried_lime fenugreek_leaf parsley turmeric|ghormeh sabzi; gormeh sabzi; persian herb stew; qormeh sabzi|lamb or beef; kidney beans; cilantro; leek or chives; onion; rice
+fesenjan|walnut pomegranate_molasses|fesenjan; fesenjoon; pomegranate walnut stew|chicken or duck; onion; saffron; sugar; rice
+tahdig|saffron|tahdig; tah dig; crispy rice; persian crispy rice|basmati rice; yogurt; oil or butter; flatbread or potato
+chelo_kabab|saffron sumac|chelo kebab; koobideh; kabab koobideh; persian kebab|ground lamb or beef; onion; basmati rice; grilled tomato; butter
+zereshk_polo|barberry saffron|zereshk polo; barberry rice; zereshk polo ba morgh|chicken; basmati rice; onion; butter; sugar; tomato paste
+ash_reshteh|kashk dill parsley mint|ash reshteh; ash e reshteh; persian noodle soup|flat wheat noodles; kidney beans; chickpeas; lentils; spinach; fried onion
+khoresh_gheimeh|dried_lime turmeric|gheimeh; khoresh gheimeh; yellow split pea stew|lamb or beef; yellow split peas; tomato paste; onion; french fries; cinnamon
+baghali_polo|dill saffron|baghali polo; dill fava rice|basmati rice; fava beans; lamb shank; onion; butter
+sabzi_polo|dill parsley cilantro saffron|sabzi polo; herb rice; sabzi polo mahi|basmati rice; white fish; chives; garlic; butter
+kuku_sabzi|parsley dill cilantro barberry|kuku sabzi; kookoo sabzi; herb frittata|eggs; chives; walnuts; flour; fenugreek leaves
+tahchin|saffron yogurt barberry|tahchin; tah chin; saffron rice cake|basmati rice; chicken; egg yolks; butter; onion
+abgoosht|dried_lime turmeric|abgoosht; dizi; lamb chickpea stew|lamb; chickpeas; white beans; potato; tomato; flatbread
+kashk_e_bademjan|kashk mint walnut|kashke bademjan; kashk bademjan; eggplant dip whey|eggplant; onion; garlic; oil; flatbread
+mirza_ghasemi|turmeric|mirza ghasemi; smoked eggplant eggs|smoked eggplant; tomato; garlic; eggs; butter
+joojeh_kabab|saffron yogurt|joojeh kabab; jujeh kabab; saffron chicken kebab|chicken; onion; lemon; basmati rice; grilled tomato
+salad_shirazi|verjuice mint|salad shirazi; shirazi salad; cucumber tomato salad|cucumber; tomato; onion; olive oil
+faloodeh|rosewater|faloodeh; paloodeh; rose sorbet noodles|thin starch noodles; sugar; lime juice; ice; sour cherry syrup
+khoresh_bademjan|dried_lime turmeric|khoresh bademjan; eggplant stew|eggplant; lamb or beef; tomato; onion; unripe grapes; rice
+dolma_persian|advieh|dolmeh; persian dolma|grape leaves; rice; ground beef; split peas; herbs; pomegranate molasses
+bastani_sonnati|saffron rosewater pistachio|bastani; saffron ice cream; persian ice cream|milk; cream; sugar; egg yolks; salep
+kabab_barg|saffron sumac|kabab barg; barg kebab; fillet kebab|beef or lamb tenderloin; onion; lemon; basmati rice; grilled tomato
+mast_o_khiar|yogurt mint|mast o khiar; yogurt cucumber; maast khiar|cucumber; walnuts; raisins; dried rose petals
+kotlet_persian|turmeric|kotlet; persian cutlets|ground beef; potato; onion; egg; breadcrumbs; oil
+zoolbia|rosewater saffron|zoolbia; zulbia; persian jalebi|starch; yogurt; flour; sugar syrup; oil
+bamieh|rosewater|bamieh; persian fried dough|flour; eggs; butter; sugar syrup; saffron; oil
+halim|cinnamon|halim persian; wheat meat porridge|wheat; turkey or lamb; butter; sugar; sesame seeds
+sholeh_zard|saffron rosewater cardamom|sholeh zard; saffron rice pudding|rice; sugar; butter; almonds; cinnamon
+khoresh_karafs|mint parsley|khoresh karafs; celery stew|celery; lamb or beef; onion; dried lime or lemon; turmeric; rice
+ghalieh_mahi|tamarind cilantro fenugreek_leaf|ghalieh mahi; fish tamarind stew|white fish or grouper; garlic; onion; turmeric; chili; rice
+loobia_polo|advieh|loobia polo; green bean rice|basmati rice; green beans; beef or lamb; tomato paste; onion; potato
+adas_polo|advieh|adas polo; lentil rice|basmati rice; lentils; raisins; dates; onion; ground beef
+kalam_polo|dill|kalam polo; cabbage rice shiraz|basmati rice; cabbage; small meatballs; onion; turmeric; basil
+shirin_polo|saffron|shirin polo; sweet rice; jeweled rice|basmati rice; candied orange peel; carrot; almonds; pistachios; chicken
+albaloo_polo|saffron|albaloo polo; sour cherry rice|basmati rice; sour cherries; chicken or meatballs; sugar; almonds; butter
+estamboli_polo|turmeric|estamboli polo; tomato rice persian|rice; tomato; potato; beef or lamb; onion; green beans
+morasa_polo|saffron barberry pistachio|morasa polo; jeweled rice persian|basmati rice; candied orange peel; almonds; carrot; raisins; sugar
+kaleh_pacheh|cinnamon|kale pache; kaleh pacheh; sheep head soup|sheep's head and trotters; onion; garlic; lemon; turmeric; flatbread
+borani|yogurt|borani; borani esfanaj; yogurt spinach dip|spinach or eggplant or beet; garlic; onion; walnuts; olive oil
+ash_e_doogh|mint|ash e doogh; yogurt soup persian|yogurt; chickpeas; rice; fresh herbs; small meatballs; garlic
+ranginak|walnut cinnamon|ranginak; date walnut dessert|dates; flour; butter; pistachios; cardamom
+gaz|pistachio rosewater|gaz; persian nougat|sugar; egg whites; almonds; gaz-angebin syrup
+sohan|saffron pistachio|sohan; qom sohan; saffron brittle|sugar; butter; sprouted wheat flour; honey; cardamom; almonds
+shir_berenj|rosewater|shir berenj; persian rice pudding|rice; milk; cream; cardamom; honey or jam
+lavashak||lavashak; fruit leather persian|sour plums or apricots or cherries; salt
+salad_olivieh||olivieh; salad olivieh; persian potato salad|potato; chicken; eggs; pickled cucumber; peas; mayonnaise

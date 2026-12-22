@@ -1,47 +1,47 @@
-asado|chimichurri salsa_criolla|asado; argentine bbq; parrilla
-choripan|chimichurri|choripan; chorizo sandwich
-bife_de_chorizo|chimichurri|bife de chorizo; sirloin steak argentine
-provoleta|provolone oregano chili_flakes|provoleta; grilled provolone
-milanesa|parsley|milanesa; argentine schnitzel
-milanesa_a_la_napolitana|mozzarella oregano|milanesa napolitana; napolitana
-empanada_criolla|cumin paprika|empanadas; empanadas criollas; beef empanadas
-locro|paprika cumin|locro; argentine corn stew
-humita|basil paprika|humita; humitas
-carbonada|bay_leaf|carbonada; carbonada criolla
-puchero||puchero argentine; boiled dinner
-guiso_de_lentejas|chorizo paprika|guiso de lentejas; lentil stew argentine
-matambre_relleno|parsley|matambre; stuffed flank
-noquis_del_29||noquis; gnocchi argentine
-sorrentinos||sorrentinos; round ravioli
-canelones||canelones; cannelloni argentine
-sandwich_de_miga||sandwich de miga; crustless sandwich
-lomito|chimichurri|lomito; steak sandwich cordoba
-revuelto_gramajo||revuelto gramajo; potato egg ham scramble
-ensalada_rusa|mayonnaise|ensalada rusa argentine
-pastel_de_papa|cumin paprika|pastel de papa; argentine shepherd's pie
-picada|provolone|picada; charcuterie argentine
-torta_frita||torta frita; fried dough argentine
-panqueque_dulce_de_leche|dulce_de_leche|panqueque dulce de leche; crepes dulce de leche
-queso_y_dulce|quince_paste|queso y dulce; vigilante; martin fierro
-morcilla_argentine||morcilla argentina; blood sausage argentine
-chivito|mayonnaise|chivito; uruguay sandwich
-olimpico|mayonnaise|olimpico; uruguayan club sandwich
-asado_de_tira|chimichurri|asado de tira; short ribs argentine
-mbeju||mbeju; cassava cheese cake
-soo_yosopy|oregano|so'o yosopy; beef soup paraguay
-kiveve||kiveve; pumpkin puree paraguay
-vori_vori||vori vori; corn dumpling soup
-pastel_de_choclo|cumin paprika|pastel de choclo; corn pie chile
-cazuela_chilena|oregano|cazuela; chilean stew
-porotos_granados|basil paprika|porotos granados; bean corn squash stew
-charquican|merken|charquican; chilean jerky stew
-completo|mayonnaise|completo; chilean hot dog
-chorrillana||chorrillana; fries beef eggs
-pastel_de_jaiba||pastel de jaiba; crab pie chile
-machas_a_la_parmesana||machas parmesana; razor clams parmesan
-paila_marina|merken|paila marina; seafood stew chile
-caldillo_de_congrio|cilantro|caldillo de congrio; conger eel soup
-sopaipillas|pebre|sopaipillas; pumpkin fritters chile
-barros_luco||barros luco; steak cheese sandwich
-ensalada_chilena|cilantro|ensalada chilena; tomato onion salad
-fugazzeta|oregano mozzarella|fugazzeta; onion cheese pizza
+asado|chimichurri salsa_criolla|asado; argentine bbq; parrilla|beef ribs and flank; chorizo; morcilla; sweetbreads; coarse salt
+choripan|chimichurri|choripan; chorizo sandwich|grilled pork chorizo; crusty bread
+bife_de_chorizo|chimichurri|bife de chorizo; sirloin steak argentine|strip steak; coarse salt; french fries
+provoleta|provolone oregano chili_flakes|provoleta; grilled provolone|olive oil; bread
+milanesa|parsley|milanesa; argentine schnitzel|thin beef or veal; breadcrumbs; egg; garlic; lemon
+milanesa_a_la_napolitana|mozzarella oregano|milanesa napolitana; napolitana|breaded beef cutlet; ham; tomato sauce; french fries
+empanada_criolla|cumin paprika|empanadas; empanadas criollas; beef empanadas|ground or hand-cut beef; onion; hard-boiled egg; green olives; wheat dough
+locro|paprika cumin|locro; argentine corn stew|hominy; squash; white beans; beef; pork; chorizo
+humita|basil paprika|humita; humitas|fresh corn; onion; bell pepper; cheese; milk; corn husks
+carbonada|bay_leaf|carbonada; carbonada criolla|beef; squash; corn; potato; peaches or dried apricots; onion
+puchero||puchero argentine; boiled dinner|beef shank; potato; squash; corn; cabbage; carrot
+guiso_de_lentejas|chorizo paprika|guiso de lentejas; lentil stew argentine|lentils; beef; bacon; potato; carrot; onion
+matambre_relleno|parsley|matambre; stuffed flank|flank steak; hard-boiled eggs; carrot; spinach; garlic; bell pepper
+noquis_del_29||noquis; gnocchi argentine|potato; flour; egg; tomato sauce; cheese
+sorrentinos||sorrentinos; round ravioli|egg pasta; ham; mozzarella; ricotta; tomato sauce
+canelones||canelones; cannelloni argentine|crepes; spinach; ricotta; béchamel; tomato sauce
+sandwich_de_miga||sandwich de miga; crustless sandwich|crustless white bread; ham; cheese; butter; lettuce
+lomito|chimichurri|lomito; steak sandwich cordoba|beef tenderloin; bread; ham; cheese; egg; tomato
+revuelto_gramajo||revuelto gramajo; potato egg ham scramble|shoestring potatoes; eggs; ham; peas; onion
+ensalada_rusa|mayonnaise|ensalada rusa argentine|potato; carrot; peas
+pastel_de_papa|cumin paprika|pastel de papa; argentine shepherd's pie|ground beef; mashed potato; onion; hard-boiled egg; olives; cheese
+picada|provolone|picada; charcuterie argentine|salami; ham; olives; cheese cubes; bread; peanuts
+torta_frita||torta frita; fried dough argentine|flour; beef fat; salt; water; sugar
+panqueque_dulce_de_leche|dulce_de_leche|panqueque dulce de leche; crepes dulce de leche|flour; eggs; milk; butter; sugar
+queso_y_dulce|quince_paste|queso y dulce; vigilante; martin fierro|semi-soft cheese; sweet potato paste
+morcilla_argentine||morcilla argentina; blood sausage argentine|pork blood; pork fat; onion; rice or breadcrumbs; spices
+chivito|mayonnaise|chivito; uruguay sandwich|thin beef steak; bun; ham; bacon; mozzarella; egg
+olimpico|mayonnaise|olimpico; uruguayan club sandwich|white bread; ham; cheese; lettuce; tomato; hard-boiled egg
+asado_de_tira|chimichurri|asado de tira; short ribs argentine|flanken-cut beef short ribs; coarse salt
+mbeju||mbeju; cassava cheese cake|cassava starch; Paraguay cheese; pork fat; milk
+soo_yosopy|oregano|so'o yosopy; beef soup paraguay|pounded beef; rice; onion; bell pepper; tomato
+kiveve||kiveve; pumpkin puree paraguay|pumpkin; cornmeal; Paraguay cheese; milk; onion
+vori_vori||vori vori; corn dumpling soup|cornmeal and cheese balls; chicken or beef broth; onion; tomato; carrot
+pastel_de_choclo|cumin paprika|pastel de choclo; corn pie chile|ground corn; ground beef; chicken; hard-boiled egg; olives; onion
+cazuela_chilena|oregano|cazuela; chilean stew|beef or chicken; potato; pumpkin; corn on the cob; rice; carrot
+porotos_granados|basil paprika|porotos granados; bean corn squash stew|cranberry beans; corn; squash; onion; garlic
+charquican|merken|charquican; chilean jerky stew|beef or charqui; potato; squash; corn; onion; fried egg
+completo|mayonnaise|completo; chilean hot dog|frankfurter; bun; avocado; tomato; sauerkraut
+chorrillana||chorrillana; fries beef eggs|french fries; sliced beef; onion; fried eggs; sausage
+pastel_de_jaiba||pastel de jaiba; crab pie chile|crab; bread soaked in milk; onion; cream; cheese
+machas_a_la_parmesana||machas parmesana; razor clams parmesan|razor clams; Parmesan; white wine; butter; lemon
+paila_marina|merken|paila marina; seafood stew chile|mussels; clams; fish; shrimp; white wine; onion
+caldillo_de_congrio|cilantro|caldillo de congrio; conger eel soup|conger eel; potato; tomato; onion; white wine; cream
+sopaipillas|pebre|sopaipillas; pumpkin fritters chile|pumpkin; flour; lard or butter; oil
+barros_luco||barros luco; steak cheese sandwich|sliced beef; melted cheese; marraqueta or pan frica
+ensalada_chilena|cilantro|ensalada chilena; tomato onion salad|tomato; onion; olive oil
+fugazzeta|oregano mozzarella|fugazzeta; onion cheese pizza|pizza dough; onion; olive oil

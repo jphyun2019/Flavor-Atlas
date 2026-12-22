@@ -1,25 +1,25 @@
-tsampa|butter|tsampa; roasted barley flour; zanba; barley flour dough
-momo|sepen ginger|momos; tibetan dumplings; mog mog; tibetan momo; steamed momo
-thukpa|sepen ginger|thukpa; tibetan noodle soup; thugpa; noodle soup
-thenthuk|sepen ginger|thenthuk; pulled noodle soup; hand pulled noodle soup; thentuk
-gyathuk|sepen soy_sauce|gya thuk; gyathuk; chinese style noodle soup tibetan
-sha_phaley|sepen|shabaley; sha phaley; meat pie tibetan; fried meat bread; sha bhaley
-balep_korkun|butter|balep; tibetan bread; pan bread; balep korkun
-tingmo|ginger|tingmo; steamed bread; tibetan steamed bun; ting mo
-amdo_balep|butter|amdo bread; amdo balep; baked bread amdo
-numtrak_balep|butter|numtrak; fried bread tibetan; numtrak balep
-logo_momo|butter|logo momo; steamed bread rolls
-shabtra|dried_chili ginger|shabtra; sha bra; stir fried beef tibetan
-shamdre|ginger|shamdre; meat rice stew; tibetan meat rice
-dresil|butter droma|dresil; sweet rice; losar rice; droma rice
-khapse|butter|khapse; losar cookies; fried cookies tibetan; kapse
-laphing|chili_oil soy_sauce black_vinegar|la phing; laphing; cold mung bean noodles; spicy jelly noodles
-bhatsa_marku|butter yak_cheese|bhatsa marku; pasta with butter and cheese; tibetan pasta
-dried_yak_meat|dried_chili|yak jerky; dried yak; sha kampo; dried meat
-sho|yogurt|sho; yak yogurt; tibetan yogurt; zho
-gyuma|sepen|gyuma; blood sausage tibetan; rgyu ma
-mokthuk|sepen|mok thuk; momo soup; dumpling soup tibetan; mothuk
-lunggoi_katsa|sepen|lug go katsa; sheep head stew; lunggoi
-guthuk|sepen|gu thuk; losar soup; nine ingredient soup; guthuk soup
-tsam_thuk|butter yak_cheese|tsamthuk; barley porridge; tsampa soup
-thue|butter yak_cheese|thue; butter cake; tibetan cheese cake
+tsampa|butter|tsampa; roasted barley flour; zanba; barley flour dough|roasted barley flour; salted tea; dried cheese; sugar
+momo|sepen ginger|momos; tibetan dumplings; mog mog; tibetan momo; steamed momo|ground yak or beef; onion; garlic; cilantro; wheat dough
+thukpa|sepen ginger|thukpa; tibetan noodle soup; thugpa; noodle soup|wheat noodles; yak or beef; radish; onion; garlic; spinach
+thenthuk|sepen ginger|thenthuk; pulled noodle soup; hand pulled noodle soup; thentuk|hand-pulled flat noodles; yak or mutton; radish; spinach; onion; garlic
+gyathuk|sepen soy_sauce|gya thuk; gyathuk; chinese style noodle soup tibetan|egg noodles; beef or yak; bone broth; scallion; garlic
+sha_phaley|sepen|shabaley; sha phaley; meat pie tibetan; fried meat bread; sha bhaley|wheat dough; ground beef or yak; cabbage; onion; ginger; oil
+balep_korkun|butter|balep; tibetan bread; pan bread; balep korkun|barley or wheat flour; baking powder; water
+tingmo|ginger|tingmo; steamed bread; tibetan steamed bun; ting mo|flour; yeast; scallion; garlic; oil
+amdo_balep|butter|amdo bread; amdo balep; baked bread amdo|wheat flour; yeast; milk; salt
+numtrak_balep|butter|numtrak; fried bread tibetan; numtrak balep|wheat flour; milk; sugar; oil
+logo_momo|butter|logo momo; steamed bread rolls|wheat flour; yeast; water; salt
+shabtra|dried_chili ginger|shabtra; sha bra; stir fried beef tibetan|beef or yak; onion; bell pepper; garlic; tomato
+shamdre|ginger|shamdre; meat rice stew; tibetan meat rice|yak or beef; rice; potato; onion; garlic; yogurt
+dresil|butter droma|dresil; sweet rice; losar rice; droma rice|rice; sugar; raisins; dried apricots; cashews
+khapse|butter|khapse; losar cookies; fried cookies tibetan; kapse|flour; sugar; milk; egg; oil
+laphing|chili_oil soy_sauce black_vinegar|la phing; laphing; cold mung bean noodles; spicy jelly noodles|mung bean starch jelly; garlic; wheat gluten; scallion; cilantro
+bhatsa_marku|butter yak_cheese|bhatsa marku; pasta with butter and cheese; tibetan pasta|wheat dough shells; brown sugar; roasted barley flour
+dried_yak_meat|dried_chili|yak jerky; dried yak; sha kampo; dried meat|yak; salt; Sichuan pepper
+sho|yogurt|sho; yak yogurt; tibetan yogurt; zho|yak milk; sugar; droma
+gyuma|sepen|gyuma; blood sausage tibetan; rgyu ma|yak or sheep's blood; barley flour or rice; minced meat; intestine; onion
+mokthuk|sepen|mok thuk; momo soup; dumpling soup tibetan; mothuk|small meat dumplings; ground beef or yak; onion; radish; ginger; broth
+lunggoi_katsa|sepen|lug go katsa; sheep head stew; lunggoi|sheep's head; ginger; garlic; curry powder; fenugreek; onion
+guthuk|sepen|gu thuk; losar soup; nine ingredient soup; guthuk soup|wheat dough balls; yak or beef; radish; dried cheese; peas; spinach
+tsam_thuk|butter yak_cheese|tsamthuk; barley porridge; tsampa soup|roasted barley flour; yak or beef broth; radish; salt
+thue|butter yak_cheese|thue; butter cake; tibetan cheese cake|brown sugar; roasted barley flour

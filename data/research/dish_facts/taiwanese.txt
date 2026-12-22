@@ -1,35 +1,35 @@
-lu_rou_fan|soy_sauce five_spice fried_shallot rock_sugar|braised pork rice; lu ro fan; minced pork rice; taiwanese pork rice; lo bah png
-taiwanese_beef_noodle_soup|doubanjiang star_anise soy_sauce suancai|beef noodle soup; niu rou mian; taiwan beef noodles; hong shao niu rou mian
-oyster_omelet|chili_sauce|o a tsian; oyster omelette; oh ah jian; taiwanese oyster omelet
-three_cup_chicken|sesame_oil soy_sauce shaoxing thai_basil|san bei ji; three cup chicken; 3 cup chicken; sanbeiji
-stinky_tofu|suancai chili_sauce|chou dou fu; stinky tofu; fermented tofu fried; taiwanese stinky tofu
-gua_bao|pork_floss ground_peanut suancai cilantro|gua bao; kua pao; taiwanese hamburger; pork belly bun; tiger bites pig
-danzai_noodles|fried_shallot black_vinegar|dan zai mian; tan tsai noodles; slack season noodles; tainan noodles
-taiwanese_chicken_cutlet|five_spice white_pepper|zha ji pai; taiwanese fried chicken; giant chicken cutlet; hot star chicken
-oyster_vermicelli|black_vinegar white_pepper|o a mi sua; oyster mee sua; misua with oysters; intestine vermicelli
-scallion_pancake_taiwanese|sesame_oil|cong you bing; scallion pancake; green onion pancake; cong zhua bing
-ba_wan|chili_sauce|bah wan; ba wan; taiwanese meatball; rou yuan; taiwanese dumpling
-tian_bu_la|chili_sauce|tian bu la; tempura taiwanese; fried fish cake; tenpura
-taiwanese_shaved_ice|condensed_milk|mango shaved ice; baobing; snow ice; chuo bing; xue hua bing
-tube_rice_pudding|soy_sauce fried_shallot|tong zai mi gao; tube rice cake; sticky rice tube
-fish_ball_soup|white_pepper|yu wan tang; fishball soup; fish ball soup taiwan
-turkey_rice|fried_shallot|huo ji rou fan; chiayi turkey rice; turkey over rice
-taiwanese_sausage_sticky_rice_sausage||da chang bao xiao chang; sausage in sausage; taiwanese sausage; big intestine wraps small intestine
-iron_eggs|soy_sauce five_spice|tie dan; iron eggs; tamsui iron eggs
-sweet_potato_balls||di gua qiu; sweet potato balls; qq balls; sweet potato puffs
-taiwanese_popcorn_chicken|five_spice white_pepper thai_basil|yan su ji; salty crispy chicken; taiwanese fried chicken; popcorn chicken
-pig_blood_cake|ground_peanut cilantro|zhu xue gao; pig blood rice cake; blood cake
-aiyu_jelly|lemon honey|ai yu; aiyu jelly; jelly fig; aiyu bing
-taiwanese_biandang|soy_sauce five_spice|bian dang; bento taiwan; taiwanese bento; railway bento
-milkfish_soup|ginger|shi mu yu tang; milkfish soup; milkfish belly; sabahi soup
-herbal_pork_rib_soup|shaoxing|yao dun pai gu; herbal ribs soup; medicinal pork ribs
-tofu_pudding|ginger|dou hua; douhua; tau hua; tofu pudding taiwan
-taro_balls||yu yuan; taro balls; jiufen taro balls; taro ball dessert
-coffin_bread||guan cai ban; coffin toast; coffin board; tainan coffin bread
-pidan_tofu|soy_sauce pork_floss|pi dan dou fu; century egg tofu; preserved egg tofu
-ding_bian_cuo|dried_shrimp|ding bian cuo; ding bian hu taiwan; keelung pot edge
-lu_wei|soy_sauce star_anise five_spice|lu wei; braised snacks; luwei; soy braised snacks
-peanut_ice_cream_roll|ground_peanut cilantro|run bing ice cream; peanut ice cream burrito; peanut ice cream roll
-tea_eggs|soy_sauce star_anise five_spice|cha ye dan; tea eggs; marbled eggs; tea leaf eggs
-fried_chicken_wing_rice||ji chi bao fan; stuffed chicken wing; chicken wing rice
-dan_bing|soy_sauce|dan bing; egg crepe; taiwanese egg pancake; danbing
+lu_rou_fan|soy_sauce five_spice fried_shallot rock_sugar|braised pork rice; lu ro fan; minced pork rice; taiwanese pork rice; lo bah png|pork belly; rice; boiled egg; shiitake; rice wine; pickled radish
+taiwanese_beef_noodle_soup|doubanjiang star_anise soy_sauce suancai|beef noodle soup; niu rou mian; taiwan beef noodles; hong shao niu rou mian|beef shank; wheat noodles; tomato; bok choy; ginger; rock sugar
+oyster_omelet|chili_sauce|o a tsian; oyster omelette; oh ah jian; taiwanese oyster omelet|small oysters; eggs; sweet potato starch; garland chrysanthemum or bok choy; ketchup
+three_cup_chicken|sesame_oil soy_sauce shaoxing thai_basil|san bei ji; three cup chicken; 3 cup chicken; sanbeiji|chicken thigh; garlic; ginger; rock sugar; chili
+stinky_tofu|suancai chili_sauce|chou dou fu; stinky tofu; fermented tofu fried; taiwanese stinky tofu|fermented tofu; cabbage; garlic; soy sauce; oil
+gua_bao|pork_floss ground_peanut suancai cilantro|gua bao; kua pao; taiwanese hamburger; pork belly bun; tiger bites pig|pork belly; steamed bun; soy sauce; sugar; five-spice
+danzai_noodles|fried_shallot black_vinegar|dan zai mian; tan tsai noodles; slack season noodles; tainan noodles|wheat noodles; minced pork; shrimp; bean sprouts; cilantro; garlic
+taiwanese_chicken_cutlet|five_spice white_pepper|zha ji pai; taiwanese fried chicken; giant chicken cutlet; hot star chicken|chicken breast; sweet potato starch; garlic; soy sauce; egg; oil
+oyster_vermicelli|black_vinegar white_pepper|o a mi sua; oyster mee sua; misua with oysters; intestine vermicelli|thin wheat vermicelli; oysters; pork intestine; starch; garlic; cilantro
+scallion_pancake_taiwanese|sesame_oil|cong you bing; scallion pancake; green onion pancake; cong zhua bing|flour; scallion; egg; lard or oil; soy sauce
+ba_wan|chili_sauce|bah wan; ba wan; taiwanese meatball; rou yuan; taiwanese dumpling|rice flour and sweet potato starch; pork; bamboo shoots; shiitake; cilantro; garlic
+tian_bu_la|chili_sauce|tian bu la; tempura taiwanese; fried fish cake; tenpura|fish paste; starch; sugar; daikon; oil
+taiwanese_shaved_ice|condensed_milk|mango shaved ice; baobing; snow ice; chuo bing; xue hua bing|shaved ice; fresh mango; mango ice cream; sugar syrup
+tube_rice_pudding|soy_sauce fried_shallot|tong zai mi gao; tube rice cake; sticky rice tube|sticky rice; pork; shiitake; dried shrimp; egg; sweet chili sauce
+fish_ball_soup|white_pepper|yu wan tang; fishball soup; fish ball soup taiwan|fish balls; ground pork; celery; broth; starch
+turkey_rice|fried_shallot|huo ji rou fan; chiayi turkey rice; turkey over rice|shredded turkey; rice; turkey fat; soy sauce; pickled radish
+taiwanese_sausage_sticky_rice_sausage||da chang bao xiao chang; sausage in sausage; taiwanese sausage; big intestine wraps small intestine|sticky rice sausage; pork sausage; garlic; pickled mustard greens; cilantro; cucumber
+iron_eggs|soy_sauce five_spice|tie dan; iron eggs; tamsui iron eggs|chicken or quail eggs; tea leaves; star anise; sugar
+sweet_potato_balls||di gua qiu; sweet potato balls; qq balls; sweet potato puffs|sweet potato; tapioca starch; sugar; oil
+taiwanese_popcorn_chicken|five_spice white_pepper thai_basil|yan su ji; salty crispy chicken; taiwanese fried chicken; popcorn chicken|chicken thigh; sweet potato starch; garlic; soy sauce; rice wine; oil
+pig_blood_cake|ground_peanut cilantro|zhu xue gao; pig blood rice cake; blood cake|sticky rice; pig's blood; soy sauce; sweet chili sauce
+aiyu_jelly|lemon honey|ai yu; aiyu jelly; jelly fig; aiyu bing|aiyu fig seeds; water; ice; lime
+taiwanese_biandang|soy_sauce five_spice|bian dang; bento taiwan; taiwanese bento; railway bento|rice; fried pork chop; braised egg; braised tofu; pickled mustard greens; cabbage
+milkfish_soup|ginger|shi mu yu tang; milkfish soup; milkfish belly; sabahi soup|milkfish belly; rice wine; scallion; salt
+herbal_pork_rib_soup|shaoxing|yao dun pai gu; herbal ribs soup; medicinal pork ribs|pork ribs; dang gui; goji berries; red dates; cinnamon
+tofu_pudding|ginger|dou hua; douhua; tau hua; tofu pudding taiwan|soft tofu; brown sugar syrup; peanuts; tapioca pearls; red beans
+taro_balls||yu yuan; taro balls; jiufen taro balls; taro ball dessert|taro; sweet potato; sweet potato starch; sugar syrup; red beans; shaved ice
+coffin_bread||guan cai ban; coffin toast; coffin board; tainan coffin bread|thick toast; chicken; shrimp; milk; carrot and peas; squid
+pidan_tofu|soy_sauce pork_floss|pi dan dou fu; century egg tofu; preserved egg tofu|century egg; silken tofu; scallion; bonito flakes; sesame oil
+ding_bian_cuo|dried_shrimp|ding bian cuo; ding bian hu taiwan; keelung pot edge|rice batter; shrimp; squid; bamboo shoots; lily buds; cabbage
+lu_wei|soy_sauce star_anise five_spice|lu wei; braised snacks; luwei; soy braised snacks|dried tofu; seaweed; chicken wings; pig's ear; egg; scallion
+peanut_ice_cream_roll|ground_peanut cilantro|run bing ice cream; peanut ice cream burrito; peanut ice cream roll|thin flour wrapper; taro and pineapple ice cream; maltose
+tea_eggs|soy_sauce star_anise five_spice|cha ye dan; tea eggs; marbled eggs; tea leaf eggs|eggs; black tea; cinnamon
+fried_chicken_wing_rice||ji chi bao fan; stuffed chicken wing; chicken wing rice|boneless chicken wing; fried rice; egg; scallion; soy sauce
+dan_bing|soy_sauce|dan bing; egg crepe; taiwanese egg pancake; danbing|flour; egg; scallion; starch; ham or cheese; sweet chili sauce

@@ -1,66 +1,66 @@
-sushi|rice_vinegar soy_sauce wasabi gari|nigiri; nigirizushi; maki; maki roll; sushi roll; makizushi
-sashimi|soy_sauce wasabi|raw fish; sliced raw fish; otsukuri; tuna sashimi; salmon sashimi
+sushi|rice_vinegar soy_sauce wasabi gari|nigiri; nigirizushi; maki; maki roll; sushi roll; makizushi|short-grain rice; raw fish; shrimp; sugar; nori
+sashimi|soy_sauce wasabi|raw fish; sliced raw fish; otsukuri; tuna sashimi; salmon sashimi|raw tuna or salmon or bream; daikon; shiso
 ramen|=|shoyu ramen; tonkotsu ramen; miso ramen; shio ramen; japanese noodle soup; rahmen
-tempura|dashi soy_sauce mirin|tenpura; shrimp tempura; ebi tempura; vegetable tempura; battered fried shrimp
+tempura|dashi soy_sauce mirin|tenpura; shrimp tempura; ebi tempura; vegetable tempura; battered fried shrimp|shrimp; sweet potato; eggplant; flour; egg; daikon
 udon|=|udon noodles; udon soup; kake udon; thick wheat noodles; sanuki udon
-soba|mentsuyu wasabi|soba noodles; buckwheat noodles; zaru soba; kake soba; cold soba
+soba|mentsuyu wasabi|soba noodles; buckwheat noodles; zaru soba; kake soba; cold soba|buckwheat noodles; scallion; nori; daikon
 miso_soup|=|miso; misoshiru; miso shiru; japanese miso soup; tofu miso soup
-yakitori|soy_sauce mirin sake shichimi_togarashi|grilled chicken skewers; chicken skewers; yakitori skewers; negima; tare chicken
-tonkatsu|tonkatsu_sauce karashi|pork katsu; tonkatsu pork; breaded pork cutlet; katsu; pork cutlet
-onigiri|nori umeboshi|rice ball; rice balls; omusubi; nigirimeshi; japanese rice ball
-curry_rice|curry_roux|japanese curry; kare raisu; curry raisu; kare rice; katsu curry; japanese curry rice
-gyoza|soy_sauce rice_vinegar chili_oil ginger|gyōza; japanese dumplings; potstickers; yaki gyoza; pan fried dumplings
-okonomiyaki|tonkatsu_sauce japanese_mayonnaise katsuobushi aonori|okonomi yaki; japanese pancake; savory pancake; osaka okonomiyaki; hiroshima okonomiyaki; japanese pizza
-nikujaga|soy_sauce mirin sake dashi|niku jaga; meat and potatoes; japanese beef stew; beef and potato stew
-tamagoyaki|dashi mirin soy_sauce|tamago; dashimaki tamago; rolled omelette; japanese omelette; tamago yaki
-sukiyaki|soy_sauce mirin sake|suki yaki; japanese hot pot; beef hot pot; sukiyaki nabe
-gyudon|soy_sauce mirin dashi beni_shoga|gyu don; beef bowl; beef rice bowl; yoshinoya beef bowl
-takoyaki|tonkatsu_sauce japanese_mayonnaise katsuobushi aonori beni_shoga|tako yaki; octopus balls; octopus dumplings; octopus fritters
-karaage|soy_sauce ginger sake|kara age; japanese fried chicken; tori karaage; chicken karaage; karage
+yakitori|soy_sauce mirin sake shichimi_togarashi|grilled chicken skewers; chicken skewers; yakitori skewers; negima; tare chicken|chicken thigh; chicken offal; scallion; sugar; salt
+tonkatsu|tonkatsu_sauce karashi|pork katsu; tonkatsu pork; breaded pork cutlet; katsu; pork cutlet|pork loin; panko; egg; flour; cabbage; rice
+onigiri|nori umeboshi|rice ball; rice balls; omusubi; nigirimeshi; japanese rice ball|short-grain rice; salted salmon or tuna mayo; salt
+curry_rice|curry_roux|japanese curry; kare raisu; curry raisu; kare rice; katsu curry; japanese curry rice|beef or pork or chicken; potato; carrot; onion; rice; fukujinzuke
+gyoza|soy_sauce rice_vinegar chili_oil ginger|gyōza; japanese dumplings; potstickers; yaki gyoza; pan fried dumplings|ground pork; cabbage; garlic chives; garlic; gyoza wrappers
+okonomiyaki|tonkatsu_sauce japanese_mayonnaise katsuobushi aonori|okonomi yaki; japanese pancake; savory pancake; osaka okonomiyaki; hiroshima okonomiyaki; japanese pizza|cabbage; flour; egg; pork belly; nagaimo; scallion
+nikujaga|soy_sauce mirin sake dashi|niku jaga; meat and potatoes; japanese beef stew; beef and potato stew|beef or pork; potato; onion; carrot; shirataki; sugar
+tamagoyaki|dashi mirin soy_sauce|tamago; dashimaki tamago; rolled omelette; japanese omelette; tamago yaki|eggs; sugar; oil
+sukiyaki|soy_sauce mirin sake|suki yaki; japanese hot pot; beef hot pot; sukiyaki nabe|thin-sliced beef; tofu; napa cabbage; negi; shirataki; raw egg
+gyudon|soy_sauce mirin dashi beni_shoga|gyu don; beef bowl; beef rice bowl; yoshinoya beef bowl|thin-sliced beef; onion; rice; sugar; egg
+takoyaki|tonkatsu_sauce japanese_mayonnaise katsuobushi aonori beni_shoga|tako yaki; octopus balls; octopus dumplings; octopus fritters|octopus; flour; egg; dashi; tempura scraps; scallion
+karaage|soy_sauce ginger sake|kara age; japanese fried chicken; tori karaage; chicken karaage; karage|chicken thigh; potato starch; garlic; lemon; oil
 yakisoba|=|yaki soba; fried noodles; japanese stir fried noodles; sauce yakisoba
-oyakodon|dashi soy_sauce mirin|oyako don; chicken and egg rice bowl; chicken egg bowl; parent and child bowl
-omurice|ketchup|omu rice; omelette rice; omelet rice; rice omelette
-oden|dashi soy_sauce karashi|oden stew; japanese fish cake stew; oden hot pot; fishcake stew
-shabu_shabu|ponzu sesame_paste kombu|shabu shabu; shabushabu; japanese hot pot; swish swish; beef hot pot
-natto|soy_sauce karashi|nattō; fermented soybeans; natto rice; sticky soybeans
-katsudon|dashi soy_sauce mirin|katsu don; pork cutlet bowl; tonkatsu bowl; katsudon bowl
-yakiniku|soy_sauce sesame_oil mirin|japanese bbq; japanese barbecue; yakiniku bbq; grilled meat
-teppanyaki|soy_sauce butter|teppan yaki; hibachi; japanese steakhouse; iron griddle grill; hibachi grill
-kushikatsu|tonkatsu_sauce|kushiage; kushi katsu; fried skewers; deep fried skewers; osaka skewers
-somen|mentsuyu|sōmen; somen noodles; cold somen; nagashi somen; thin wheat noodles
-agedashi_tofu|dashi soy_sauce mirin katsuobushi|agedashi dofu; agedashi; fried tofu in broth; deep fried tofu
-hambagu|ketchup worcestershire_sauce|hambagu steak; hamburg steak; japanese hamburger steak; hambaagu; salisbury steak japanese
-shogayaki|ginger soy_sauce mirin sake|shogayaki; shoga yaki; ginger pork; pork ginger; buta shoga yaki
-tsukune|soy_sauce mirin sake|chicken meatball skewer; chicken meatballs; tsukune yakitori
-yakizakana|soy_sauce|grilled fish; shioyaki; salt grilled fish; saba shioyaki; grilled mackerel
-inarizushi|soy_sauce mirin rice_vinegar|inari; inari sushi; inari zushi; fried tofu sushi; tofu pocket sushi
-dorayaki|honey|dora yaki; red bean pancake; doraemon pancake; anko pancake
-chirashizushi|rice_vinegar soy_sauce wasabi|chirashi; chirashi sushi; chirashi bowl; scattered sushi
-takikomi_gohan|dashi soy_sauce mirin sake|takikomi; mixed rice; seasoned rice; japanese mixed rice
-chawanmushi|dashi mirin soy_sauce|chawan mushi; steamed egg custard; savory egg custard; japanese egg custard
-unagi_kabayaki|soy_sauce mirin sake sansho|unagi; kabayaki; grilled eel; unadon; unaju; eel rice
-mochi|soy_sauce|rice cake; daifuku; mochi rice cake; japanese rice cake; kinako mochi
-chanko_nabe|dashi soy_sauce miso|chanko; sumo stew; sumo hot pot; chankonabe
-naporitan|ketchup butter|napolitan; spaghetti napolitan; napolitan spaghetti; ketchup spaghetti
-taco_rice|chili_powder cumin hot_sauce|takoraisu; okinawa taco rice; taco rice bowl
-tsukemen|soy_sauce katsuobushi|tsuke men; dipping ramen; dipping noodles
-chicken_nanban|rice_vinegar soy_sauce japanese_mayonnaise|chicken nanban; nanban chicken; tartar fried chicken; miyazaki chicken
-korokke|tonkatsu_sauce|croquette; japanese croquette; potato croquette; korroke
-hayashi_rice|worcestershire_sauce red_wine butter|hayashi raisu; hashed beef rice; hayashi beef
-hiyayakko|soy_sauce katsuobushi ginger|hiya yakko; cold tofu; chilled tofu; hiyayako
-yudofu|kombu ponzu soy_sauce|yu dofu; simmered tofu; hot tofu; kyoto yudofu
-tendon|soy_sauce mirin dashi|ten don; tempura bowl; tempura rice bowl; tempura donburi
-chazuke|dashi nori wasabi umeboshi|ochazuke; cha zuke; tea rice; tea over rice; dashi chazuke
-kitsune_udon|dashi soy_sauce mirin|kitsune; fox udon; fried tofu udon; aburaage udon
-tonjiru|miso dashi shichimi_togarashi|ton jiru; butajiru; pork miso soup; pork and vegetable miso soup
-katsuo_tataki|ponzu ginger soy_sauce|katsuo tataki; seared bonito; bonito tataki; tataki
-doria|butter|rice gratin; japanese doria; seafood doria; baked rice gratin
-nikuman|soy_sauce sesame_oil ginger|niku man; pork bun; steamed pork bun; chuka man
-menchi_katsu|tonkatsu_sauce|menchikatsu; minced meat cutlet; ground meat katsu; breaded meat patty
-monjayaki|worcestershire_sauce dashi aonori|monja; monja yaki; tokyo monja; runny pancake
-butadon|soy_sauce mirin sake|buta don; pork bowl; pork rice bowl; obihiro butadon
-kaisendon|soy_sauce wasabi|kaisen don; seafood bowl; sashimi bowl; seafood rice bowl; chirashi don
-jingisukan|soy_sauce ginger|genghis khan; jingisukan bbq; hokkaido lamb bbq; mutton barbecue
-edamame|fleur_de_sel|eda mame; soybeans in pods; salted soybeans; boiled green soybeans
-taiyaki|vanilla|tai yaki; fish shaped cake; fish waffle; red bean fish cake
-dango|soy_sauce|mitarashi dango; hanami dango; rice dumplings on a stick; sweet rice dumplings
+oyakodon|dashi soy_sauce mirin|oyako don; chicken and egg rice bowl; chicken egg bowl; parent and child bowl|chicken; egg; onion; rice; mitsuba
+omurice|ketchup|omu rice; omelette rice; omelet rice; rice omelette|eggs; rice; chicken; onion; butter
+oden|dashi soy_sauce karashi|oden stew; japanese fish cake stew; oden hot pot; fishcake stew|daikon; boiled egg; fish cakes; konjac; tofu; kombu
+shabu_shabu|ponzu sesame_paste kombu|shabu shabu; shabushabu; japanese hot pot; swish swish; beef hot pot|thin-sliced beef; napa cabbage; tofu; enoki and shiitake; negi; udon
+natto|soy_sauce karashi|nattō; fermented soybeans; natto rice; sticky soybeans|fermented soybeans; scallion; rice; raw egg
+katsudon|dashi soy_sauce mirin|katsu don; pork cutlet bowl; tonkatsu bowl; katsudon bowl|breaded pork cutlet; egg; onion; rice; sugar
+yakiniku|soy_sauce sesame_oil mirin|japanese bbq; japanese barbecue; yakiniku bbq; grilled meat|sliced beef; beef offal; garlic; onion; cabbage; rice
+teppanyaki|soy_sauce butter|teppan yaki; hibachi; japanese steakhouse; iron griddle grill; hibachi grill|beef steak; shrimp; cabbage; onion; bean sprouts; garlic
+kushikatsu|tonkatsu_sauce|kushiage; kushi katsu; fried skewers; deep fried skewers; osaka skewers|pork; onion; lotus root; shrimp; panko; cabbage
+somen|mentsuyu|sōmen; somen noodles; cold somen; nagashi somen; thin wheat noodles|somen noodles; scallion; ginger; myoga; ice
+agedashi_tofu|dashi soy_sauce mirin katsuobushi|agedashi dofu; agedashi; fried tofu in broth; deep fried tofu|silken tofu; potato starch; daikon; scallion; ginger
+hambagu|ketchup worcestershire_sauce|hambagu steak; hamburg steak; japanese hamburger steak; hambaagu; salisbury steak japanese|ground beef and pork; onion; panko; egg; milk; red wine
+shogayaki|ginger soy_sauce mirin sake|shogayaki; shoga yaki; ginger pork; pork ginger; buta shoga yaki|thin-sliced pork; onion; cabbage; sugar
+tsukune|soy_sauce mirin sake|chicken meatball skewer; chicken meatballs; tsukune yakitori|ground chicken; scallion; egg yolk; ginger; panko; sugar
+yakizakana|soy_sauce|grilled fish; shioyaki; salt grilled fish; saba shioyaki; grilled mackerel|mackerel or saury or salmon; salt; daikon; lemon
+inarizushi|soy_sauce mirin rice_vinegar|inari; inari sushi; inari zushi; fried tofu sushi; tofu pocket sushi|fried tofu pouches; short-grain rice; sugar; sesame seeds
+dorayaki|honey|dora yaki; red bean pancake; doraemon pancake; anko pancake|flour; eggs; sugar; adzuki bean paste
+chirashizushi|rice_vinegar soy_sauce wasabi|chirashi; chirashi sushi; chirashi bowl; scattered sushi|sushi rice; raw fish; shrimp; salmon roe; egg strips; shiitake
+takikomi_gohan|dashi soy_sauce mirin sake|takikomi; mixed rice; seasoned rice; japanese mixed rice|rice; chicken; shiitake; carrot; burdock; fried tofu
+chawanmushi|dashi mirin soy_sauce|chawan mushi; steamed egg custard; savory egg custard; japanese egg custard|eggs; shrimp; chicken; shiitake; ginkgo nuts; kamaboko
+unagi_kabayaki|soy_sauce mirin sake sansho|unagi; kabayaki; grilled eel; unadon; unaju; eel rice|freshwater eel; sugar; rice
+mochi|soy_sauce|rice cake; daifuku; mochi rice cake; japanese rice cake; kinako mochi|sticky rice; kinako; adzuki bean paste; nori
+chanko_nabe|dashi soy_sauce miso|chanko; sumo stew; sumo hot pot; chankonabe|chicken; fish or chicken meatballs; napa cabbage; tofu; mushrooms; udon
+naporitan|ketchup butter|napolitan; spaghetti napolitan; napolitan spaghetti; ketchup spaghetti|spaghetti; sausage; bell pepper; onion; mushrooms; Parmesan
+taco_rice|chili_powder cumin hot_sauce|takoraisu; okinawa taco rice; taco rice bowl|ground beef; rice; lettuce; tomato; cheese; salsa
+tsukemen|soy_sauce katsuobushi|tsuke men; dipping ramen; dipping noodles|thick ramen noodles; pork and fish broth; chashu; marinated egg; nori; scallion
+chicken_nanban|rice_vinegar soy_sauce japanese_mayonnaise|chicken nanban; nanban chicken; tartar fried chicken; miyazaki chicken|chicken thigh; egg; flour; sugar; tartar sauce; cabbage
+korokke|tonkatsu_sauce|croquette; japanese croquette; potato croquette; korroke|potato; ground beef; onion; panko; egg; cabbage
+hayashi_rice|worcestershire_sauce red_wine butter|hayashi raisu; hashed beef rice; hayashi beef|thin-sliced beef; onion; mushrooms; demi-glace; tomato; rice
+hiyayakko|soy_sauce katsuobushi ginger|hiya yakko; cold tofu; chilled tofu; hiyayako|silken tofu; scallion
+yudofu|kombu ponzu soy_sauce|yu dofu; simmered tofu; hot tofu; kyoto yudofu|tofu; scallion; ginger; katsuobushi
+tendon|soy_sauce mirin dashi|ten don; tempura bowl; tempura rice bowl; tempura donburi|shrimp; vegetables; flour; egg; rice; sugar
+chazuke|dashi nori wasabi umeboshi|ochazuke; cha zuke; tea rice; tea over rice; dashi chazuke|rice; green tea; salted salmon; rice crackers; sesame seeds
+kitsune_udon|dashi soy_sauce mirin|kitsune; fox udon; fried tofu udon; aburaage udon|udon noodles; fried tofu; kamaboko; scallion; sugar
+tonjiru|miso dashi shichimi_togarashi|ton jiru; butajiru; pork miso soup; pork and vegetable miso soup|pork belly; daikon; carrot; burdock; konjac; tofu
+katsuo_tataki|ponzu ginger soy_sauce|katsuo tataki; seared bonito; bonito tataki; tataki|bonito; garlic; scallion; onion; shiso
+doria|butter|rice gratin; japanese doria; seafood doria; baked rice gratin|rice; béchamel; shrimp or chicken; onion; mushrooms; cheese
+nikuman|soy_sauce sesame_oil ginger|niku man; pork bun; steamed pork bun; chuka man|flour; yeast; ground pork; onion; shiitake; bamboo shoots
+menchi_katsu|tonkatsu_sauce|menchikatsu; minced meat cutlet; ground meat katsu; breaded meat patty|ground beef and pork; onion; cabbage; panko; egg; flour
+monjayaki|worcestershire_sauce dashi aonori|monja; monja yaki; tokyo monja; runny pancake|flour; cabbage; squid or cod roe; mochi; tempura scraps; dried shrimp
+butadon|soy_sauce mirin sake|buta don; pork bowl; pork rice bowl; obihiro butadon|pork loin or belly; rice; sugar; scallion; green peas
+kaisendon|soy_sauce wasabi|kaisen don; seafood bowl; sashimi bowl; seafood rice bowl; chirashi don|rice; raw tuna and salmon; sweet shrimp; salmon roe; squid; shiso
+jingisukan|soy_sauce ginger|genghis khan; jingisukan bbq; hokkaido lamb bbq; mutton barbecue|lamb or mutton; onion; bean sprouts; cabbage; apple; garlic
+edamame|fleur_de_sel|eda mame; soybeans in pods; salted soybeans; boiled green soybeans|young soybeans in the pod
+taiyaki|vanilla|tai yaki; fish shaped cake; fish waffle; red bean fish cake|flour; egg; milk; sugar; adzuki bean paste or custard
+dango|soy_sauce|mitarashi dango; hanami dango; rice dumplings on a stick; sweet rice dumplings|sticky and plain rice flour; sugar; potato starch; kinako

@@ -1,31 +1,31 @@
-xiaolongbao|ginger shaoxing black_vinegar|soup dumplings; xiao long bao; xlb; shanghai soup dumplings; xiaolong bao
-shengjianbao|ginger sesame_seeds black_vinegar|sheng jian bao; pan fried soup buns; shanghai pan fried buns; shengjian
-lions_head_meatballs|shaoxing soy_sauce ginger|shi zi tou; lion head; lions head; giant meatballs; yangzhou meatballs
-hongshao_rou|dark_soy shaoxing rock_sugar star_anise|hong shao rou; red braised pork; braised pork belly; red cooked pork; shanghai braised pork
-dongpo_pork|shaoxing dark_soy rock_sugar|dongpo rou; dong po pork; hangzhou braised pork; dongporou
-west_lake_fish_in_vinegar|black_vinegar ginger soy_sauce|xi hu cu yu; west lake vinegar fish; hangzhou fish; vinegar fish
-longjing_shrimp|longjing_tea shaoxing|long jing xia ren; dragon well shrimp; tea shrimp; longjing tea shrimp
-squirrel_mandarin_fish|ketchup black_vinegar|song shu gui yu; squirrel fish; sweet and sour mandarin fish; suzhou squirrel fish
-yangzhou_fried_rice|shaoxing|yeung chow fried rice; yang chow fried rice; special fried rice; yangzhou chao fan
-nanjing_salted_duck|star_anise huajiao ginger|yan shui ya; salted duck; nanjing duck; brine duck
-scallion_oil_noodles|scallion_oil soy_sauce dark_soy|cong you ban mian; scallion noodles; shanghai scallion noodles; green onion oil noodles
-shanghai_wonton|dried_shrimp lard white_pepper|xiao hun tun; small wontons; shanghai wontons; wonton soup
-shanghai_fried_noodles|dark_soy soy_sauce|cu chao mian; shanghai noodles; thick fried noodles; shanghai chow mein
-shanghai_fried_rice_cakes|soy_sauce dark_soy|chao nian gao; stir fried rice cakes; nian gao; shanghai rice cakes
-steamed_hairy_crab|black_vinegar ginger|da zha xie; hairy crab; mitten crab; chinese mitten crab; steamed crab
-beggars_chicken|shaoxing soy_sauce star_anise|jiao hua ji; beggar chicken; clay baked chicken; hangzhou beggars chicken
-shanghai_smoked_fish|soy_sauce rock_sugar five_spice shaoxing|xun yu; smoked fish; shanghai fried fish; sweet fried fish
-crystal_shrimp|shaoxing|shui jing xia ren; crystal prawns; river shrimp; stir fried shrimp
-jiaxing_zongzi|soy_sauce dark_soy|zongzi; zong zi; rice dumpling; jiaxing zongzi; sticky rice dumpling
-ningbo_tangyuan|sesame_seeds lard|tang yuan; tangyuan; glutinous rice balls; black sesame rice balls; ningbo rice balls
-west_lake_water_shield_soup|jinhua_ham|chun cai tang; water shield soup; xi hu chun cai geng
-song_sao_fish_soup|black_vinegar jinhua_ham white_pepper|song sao yu geng; sister song fish soup; hangzhou fish soup
-dazhu_gansi|jinhua_ham dried_shrimp|da zhu gan si; braised tofu shreds; yangzhou tofu shreds; dried tofu threads
-tangbao|ginger black_vinegar|tang bao; soup bun; jingjiang soup bun; big soup dumpling
-duck_blood_vermicelli_soup|white_pepper|ya xue fen si tang; duck blood soup; nanjing vermicelli soup
-yellow_croaker_noodle_soup|meigancai white_pepper|huang yu mian; yellow croaker noodles; fish noodle soup
-fish_head_tofu_casserole|ginger white_pepper|sha guo yu tou dou fu; fish head soup; fish head tofu soup
-youbao_shrimp|shaoxing soy_sauce|you bao xia; oil exploded shrimp; crispy river shrimp; shanghai shrimp
-shanghai_shaomai|soy_sauce dark_soy|nuo mi shao mai; sticky rice shumai; glutinous rice siu mai; shanghai siu mai
-dried_vegetable_pork|meigancai shaoxing dark_soy|mei cai kou rou; braised pork with preserved vegetables; gan cai men rou; meigan cai pork
-luo_song_tang|canned_tomatoes tomato_paste|shanghai borscht; luo song tang; luosong soup
+xiaolongbao|ginger shaoxing black_vinegar|soup dumplings; xiao long bao; xlb; shanghai soup dumplings; xiaolong bao|ground pork; pork skin aspic; thin dough; scallion; sugar
+shengjianbao|ginger sesame_seeds black_vinegar|sheng jian bao; pan fried soup buns; shanghai pan fried buns; shengjian|ground pork; pork skin aspic; yeast dough; scallion
+lions_head_meatballs|shaoxing soy_sauce ginger|shi zi tou; lion head; lions head; giant meatballs; yangzhou meatballs|pork belly; water chestnuts; napa cabbage or bok choy; egg; starch; scallion
+hongshao_rou|dark_soy shaoxing rock_sugar star_anise|hong shao rou; red braised pork; braised pork belly; red cooked pork; shanghai braised pork|pork belly; soy sauce; ginger; scallion
+dongpo_pork|shaoxing dark_soy rock_sugar|dongpo rou; dong po pork; hangzhou braised pork; dongporou|pork belly; soy sauce; ginger; scallion
+west_lake_fish_in_vinegar|black_vinegar ginger soy_sauce|xi hu cu yu; west lake vinegar fish; hangzhou fish; vinegar fish|grass carp; sugar; Shaoxing wine; starch
+longjing_shrimp|longjing_tea shaoxing|long jing xia ren; dragon well shrimp; tea shrimp; longjing tea shrimp|river shrimp; egg white; starch
+squirrel_mandarin_fish|ketchup black_vinegar|song shu gui yu; squirrel fish; sweet and sour mandarin fish; suzhou squirrel fish|mandarin fish; starch; sugar; pine nuts; peas; oil
+yangzhou_fried_rice|shaoxing|yeung chow fried rice; yang chow fried rice; special fried rice; yangzhou chao fan|rice; egg; shrimp; ham; peas; scallion
+nanjing_salted_duck|star_anise huajiao ginger|yan shui ya; salted duck; nanjing duck; brine duck|duck; salt; scallion; osmanthus
+scallion_oil_noodles|scallion_oil soy_sauce dark_soy|cong you ban mian; scallion noodles; shanghai scallion noodles; green onion oil noodles|thin wheat noodles; scallion; sugar; oil
+shanghai_wonton|dried_shrimp lard white_pepper|xiao hun tun; small wontons; shanghai wontons; wonton soup|ground pork; thin wrappers; egg strips; seaweed; scallion; broth
+shanghai_fried_noodles|dark_soy soy_sauce|cu chao mian; shanghai noodles; thick fried noodles; shanghai chow mein|thick wheat noodles; pork; bok choy; shiitake; sugar
+shanghai_fried_rice_cakes|soy_sauce dark_soy|chao nian gao; stir fried rice cakes; nian gao; shanghai rice cakes|sliced rice cakes; pork; napa cabbage or shepherd's purse; bamboo shoots; shiitake
+steamed_hairy_crab|black_vinegar ginger|da zha xie; hairy crab; mitten crab; chinese mitten crab; steamed crab|hairy crab; sugar; perilla leaves
+beggars_chicken|shaoxing soy_sauce star_anise|jiao hua ji; beggar chicken; clay baked chicken; hangzhou beggars chicken|whole chicken; pork; shiitake; lotus leaf; clay; ginger
+shanghai_smoked_fish|soy_sauce rock_sugar five_spice shaoxing|xun yu; smoked fish; shanghai fried fish; sweet fried fish|grass carp; ginger; star anise; scallion; oil
+crystal_shrimp|shaoxing|shui jing xia ren; crystal prawns; river shrimp; stir fried shrimp|river shrimp; egg white; starch; vinegar
+jiaxing_zongzi|soy_sauce dark_soy|zongzi; zong zi; rice dumpling; jiaxing zongzi; sticky rice dumpling|sticky rice; pork belly; salted egg yolk; bamboo leaves; sugar
+ningbo_tangyuan|sesame_seeds lard|tang yuan; tangyuan; glutinous rice balls; black sesame rice balls; ningbo rice balls|sticky rice flour; sugar; osmanthus
+west_lake_water_shield_soup|jinhua_ham|chun cai tang; water shield soup; xi hu chun cai geng|water shield; chicken breast; chicken broth
+song_sao_fish_soup|black_vinegar jinhua_ham white_pepper|song sao yu geng; sister song fish soup; hangzhou fish soup|mandarin fish or perch; egg yolk; bamboo shoots; shiitake; ginger; starch
+dazhu_gansi|jinhua_ham dried_shrimp|da zhu gan si; braised tofu shreds; yangzhou tofu shreds; dried tofu threads|pressed tofu; chicken; bamboo shoots; pea shoots; chicken broth
+tangbao|ginger black_vinegar|tang bao; soup bun; jingjiang soup bun; big soup dumpling|crab meat and roe; pork; pork skin aspic; thin dough
+duck_blood_vermicelli_soup|white_pepper|ya xue fen si tang; duck blood soup; nanjing vermicelli soup|duck blood; duck gizzard and liver; mung bean vermicelli; fried tofu; cilantro; duck broth
+yellow_croaker_noodle_soup|meigancai white_pepper|huang yu mian; yellow croaker noodles; fish noodle soup|yellow croaker; wheat noodles; bamboo shoots; pickled greens; ginger; scallion
+fish_head_tofu_casserole|ginger white_pepper|sha guo yu tou dou fu; fish head soup; fish head tofu soup|bighead carp head; tofu; bamboo shoots; Shaoxing wine; scallion; glass noodles
+youbao_shrimp|shaoxing soy_sauce|you bao xia; oil exploded shrimp; crispy river shrimp; shanghai shrimp|river shrimp; sugar; ginger; scallion; oil
+shanghai_shaomai|soy_sauce dark_soy|nuo mi shao mai; sticky rice shumai; glutinous rice siu mai; shanghai siu mai|sticky rice; pork; shiitake; wheat wrappers; bamboo shoots
+dried_vegetable_pork|meigancai shaoxing dark_soy|mei cai kou rou; braised pork with preserved vegetables; gan cai men rou; meigan cai pork|pork belly; rock sugar; ginger; star anise
+luo_song_tang|canned_tomatoes tomato_paste|shanghai borscht; luo song tang; luosong soup|beef; cabbage; potato; carrot; onion; red sausage

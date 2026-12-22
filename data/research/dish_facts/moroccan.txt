@@ -1,24 +1,24 @@
-couscous|ras_el_hanout smen saffron|couscous; kuskus; seksu; couscous royale; seven vegetable couscous
-tagine|ras_el_hanout saffron ginger|tagine; tajine; moroccan stew; lamb tagine
-chicken_tagine|preserved_lemon olive saffron ginger|chicken tagine; djaj mqualli; chicken with preserved lemon and olives
-kefta_tagine|cumin paprika cilantro|kefta tagine; meatball tagine; kefta mkaouara
-mrouzia|ras_el_hanout honey cinnamon smen|mrouzia; lamb honey raisins; eid tagine
-harira|ginger turmeric cilantro parsley|harira; moroccan lentil soup; ramadan soup
-bissara|cumin olive_oil paprika|bissara; besara; fava bean soup
-zaalouk|cumin paprika olive_oil|zaalouk; zalouk; eggplant tomato salad
-taktouka|cumin paprika|taktouka; roasted pepper tomato salad
-maakouda|cumin|maakouda; potato fritters moroccan
-msemen|smen|msemen; rghaif; moroccan square pancake
-baghrir|honey|baghrir; thousand hole pancake; moroccan crumpet
-harcha||harcha; semolina flatbread
-sfenj||sfenj; moroccan doughnut
-seffa|cinnamon almond|seffa; sweet vermicelli couscous; seffa medfouna
-sellou|almond sesame_seeds|sellou; sfouf; slilou
-chebakia|honey sesame_seeds orange_blossom_water|chebakia; shebakia; honey sesame cookies
-briouat|almond orange_blossom_water|briouat; briwat; triangle pastries
-tanjia|preserved_lemon smen cumin|tanjia; tangia; marrakech tanjia
-rfissa|ras_el_hanout fenugreek saffron|rfissa; msemen chicken lentils
-sardines_mchermel|chermoula|stuffed sardines; sardines chermoula
-fish_chermoula|chermoula preserved_lemon|fish chermoula; hout chermoula; fish tagine
-brochettes|cumin paprika|brochettes; moroccan kebab; qodban
-babbouche|ras_el_hanout|babbouche; ghlal; snail soup
+couscous|ras_el_hanout smen saffron|couscous; kuskus; seksu; couscous royale; seven vegetable couscous|semolina couscous; lamb; carrot; zucchini; chickpeas; turnip
+tagine|ras_el_hanout saffron ginger|tagine; tajine; moroccan stew; lamb tagine|lamb; onion; prunes; almonds; garlic; cinnamon
+chicken_tagine|preserved_lemon olive saffron ginger|chicken tagine; djaj mqualli; chicken with preserved lemon and olives|chicken; onion; garlic; cilantro; parsley; turmeric
+kefta_tagine|cumin paprika cilantro|kefta tagine; meatball tagine; kefta mkaouara|ground beef or lamb; tomato; eggs; onion; garlic; olive oil
+mrouzia|ras_el_hanout honey cinnamon smen|mrouzia; lamb honey raisins; eid tagine|lamb neck or shank; raisins; almonds; saffron; onion
+harira|ginger turmeric cilantro parsley|harira; moroccan lentil soup; ramadan soup|lentils; chickpeas; tomato; lamb; celery; flour or vermicelli
+bissara|cumin olive_oil paprika|bissara; besara; fava bean soup|dried split fava beans; garlic; lemon; bread
+zaalouk|cumin paprika olive_oil|zaalouk; zalouk; eggplant tomato salad|eggplant; tomato; garlic; cilantro; parsley; lemon
+taktouka|cumin paprika|taktouka; roasted pepper tomato salad|green peppers; tomato; garlic; olive oil; cilantro
+maakouda|cumin|maakouda; potato fritters moroccan|potato; egg; garlic; parsley; flour; turmeric
+msemen|smen|msemen; rghaif; moroccan square pancake|flour; semolina; butter; oil; honey
+baghrir|honey|baghrir; thousand hole pancake; moroccan crumpet|semolina; flour; yeast; butter
+harcha||harcha; semolina flatbread|semolina; butter; milk; baking powder
+sfenj||sfenj; moroccan doughnut|flour; yeast; water; salt; oil
+seffa|cinnamon almond|seffa; sweet vermicelli couscous; seffa medfouna|vermicelli or couscous; powdered sugar; butter; raisins; chicken
+sellou|almond sesame_seeds|sellou; sfouf; slilou|toasted flour; honey; butter; anise; cinnamon
+chebakia|honey sesame_seeds orange_blossom_water|chebakia; shebakia; honey sesame cookies|flour; almonds; anise; cinnamon; saffron; oil
+briouat|almond orange_blossom_water|briouat; briwat; triangle pastries|warqa pastry; honey; cinnamon; sugar; oil
+tanjia|preserved_lemon smen cumin|tanjia; tangia; marrakech tanjia|beef or lamb shank; garlic; saffron; olive oil
+rfissa|ras_el_hanout fenugreek saffron|rfissa; msemen chicken lentils|chicken; lentils; torn msemen; onion; ginger
+sardines_mchermel|chermoula|stuffed sardines; sardines chermoula|fresh sardines; flour; garlic; lemon; cilantro; oil
+fish_chermoula|chermoula preserved_lemon|fish chermoula; hout chermoula; fish tagine|white fish; potato; tomato; bell pepper; olives; carrot
+brochettes|cumin paprika|brochettes; moroccan kebab; qodban|lamb or beef cubes; onion; parsley; garlic; bread
+babbouche|ras_el_hanout|babbouche; ghlal; snail soup|snails; licorice root; anise; thyme; orange peel

@@ -1,57 +1,57 @@
-cevapi|kaymak|cevapi; cevapcici; cevapcici; bosnian kebab
-pljeskavica|kaymak paprika|pljeskavica; serbian burger; balkan burger
-sarma|pickled_cabbage paprika|sarma; sarmale; cabbage rolls balkan
-ajvar|paprika|ajvar; red pepper relish; ajvar spread
-shopska_salad|white_cheese|shopska salad; shopska salata; bulgarian salad
-musaka_balkan|yogurt|musaka; balkan moussaka; potato moussaka
-tarator|yogurt dill walnut|tarator; cold cucumber yogurt soup
-mici||mici; mititei; romanian skinless sausages
-mamaliga|sour_cream white_cheese|mamaliga; romanian polenta
-ciorba|lovage sour_cream|ciorba; romanian sour soup; ciorba de burta
-tavce_gravce|paprika|tavce gravce; macedonian baked beans
-pasulj|paprika|pasulj; serbian bean soup
-kebapche|paprika|kebapche; bulgarian kebab
-bob_chorba|paprika|bob chorba; bulgarian bean soup
-punjene_paprike|paprika|punjene paprike; stuffed peppers balkan; ardei umpluti
-djuvec|paprika|djuvec; gyuvech; balkan vegetable rice stew
-tave_kosi|yogurt|tave kosi; albanian lamb yogurt
-black_risotto||crni rizot; black risotto; squid ink risotto
-lyutenitsa|paprika|lyutenitsa; lutenica; pepper tomato relish
-kavarma|paprika|kavarma; bulgarian pork stew
-prebranac|paprika|prebranac; baked beans serbian
-strukli|sour_cream|strukli; struklji; zagorje strukli
-cufte|paprika|qofte; kyufte; cufte; balkan meatballs
-karadjordjeva_snicla|kaymak|karadjordjeva snicla; stuffed schnitzel
-salata_de_boeuf|pickled_vegetables|salata de boeuf; romanian olivier
-brodet|paprika|brodet; brudet; adriatic fish stew
-gulas_balkan|paprika|gulas; balkan goulash
-shkembe_chorba|paprika|shkembe chorba; tripe soup bulgarian
-snezhanka|yogurt dill walnut|snezhanka; snow white salad
-mish_mash|white_cheese|mish mash; bulgarian eggs peppers
-patatnik||patatnik; rhodope potato cake
-razhnjici||raznjici; skewers serbian
-podvarak|pickled_cabbage|podvarak; sauerkraut roast
-klepe|yogurt|klepe; bosnian dumplings
-zganci||zganci; buckwheat zganci
-jota|pickled_cabbage|jota; istrian bean sauerkraut soup
-obara||obara; slovenian stew
-zlikrofi||zlikrofi; idrija dumplings
-pasticada|prosciutto|pasticada; dalmatian beef stew
-fis_paprikas|paprika|fis paprikas; fish paprikash
-zagrebacki_odrezak||zagrebacki odrezak; zagreb schnitzel
-cobanac|paprika|cobanac; shepherds stew
-buzara||buzara; mussels buzara
-octopus_salad||octopus salad; salata od hobotnice
-ferges|white_cheese|ferges; tirana ferges
-ciorba_de_perisoare|lovage|ciorba de perisoare; meatball soup
-tochitura||tochitura; romanian pork stew
-zacusca||zacusca; vegetable spread romanian
-salata_de_vinete||salata de vinete; eggplant salad romanian
-papanasi|sour_cream|papanasi; romanian doughnuts
-mekitsi|white_cheese|mekitsi; mekici; bulgarian fried dough
-fritule||fritule; croatian doughnuts
-palacinke||palacinke; balkan crepes
-tufahija|walnut|tufahija; stuffed poached apples
-ustipci|kaymak|ustipci; fried dough balkan
-pindjur||pindjur; macedonian relish
-boza||boza; fermented millet drink
+cevapi|kaymak|cevapi; cevapcici; cevapcici; bosnian kebab|ground beef and lamb; garlic; lepinja flatbread; onion; ajvar
+pljeskavica|kaymak paprika|pljeskavica; serbian burger; balkan burger|ground beef; ground pork; ground lamb; onion; lepinja flatbread; ajvar
+sarma|pickled_cabbage paprika|sarma; sarmale; cabbage rolls balkan|ground pork and beef; rice; onion; smoked meat
+ajvar|paprika|ajvar; red pepper relish; ajvar spread|roasted red peppers; eggplant; garlic; sunflower oil; vinegar
+shopska_salad|white_cheese|shopska salad; shopska salata; bulgarian salad|tomato; cucumber; pepper; onion; parsley; sunflower oil
+musaka_balkan|yogurt|musaka; balkan moussaka; potato moussaka|potato; ground pork or beef; onion; eggs; tomato
+tarator|yogurt dill walnut|tarator; cold cucumber yogurt soup|cucumber; garlic; sunflower oil; water
+mici||mici; mititei; romanian skinless sausages|ground beef; ground pork; ground lamb; garlic; baking soda; thyme; mustard
+mamaliga|sour_cream white_cheese|mamaliga; romanian polenta|cornmeal; butter; water; salt
+ciorba|lovage sour_cream|ciorba; romanian sour soup; ciorba de burta|beef or tripe; carrot; celery root; onion; sour bran or lemon
+tavce_gravce|paprika|tavce gravce; macedonian baked beans|white beans; onion; dried red pepper; garlic; oil
+pasulj|paprika|pasulj; serbian bean soup|white beans; smoked pork ribs; onion; carrot; garlic
+kebapche|paprika|kebapche; bulgarian kebab|ground pork and beef; cumin; black pepper; french fries
+bob_chorba|paprika|bob chorba; bulgarian bean soup|white beans; onion; carrot; tomato; mint; peppers
+punjene_paprike|paprika|punjene paprike; stuffed peppers balkan; ardei umpluti|bell peppers; ground pork and beef; rice; tomato sauce; onion
+djuvec|paprika|djuvec; gyuvech; balkan vegetable rice stew|rice; peppers; tomato; eggplant; onion; pork
+tave_kosi|yogurt|tave kosi; albanian lamb yogurt|lamb; eggs; rice; butter; garlic; flour
+black_risotto||crni rizot; black risotto; squid ink risotto|cuttlefish; squid ink; rice; white wine; onion; garlic
+lyutenitsa|paprika|lyutenitsa; lutenica; pepper tomato relish|roasted red peppers; tomato; eggplant; garlic; sunflower oil
+kavarma|paprika|kavarma; bulgarian pork stew|pork; onion; peppers; mushrooms; tomato; red wine
+prebranac|paprika|prebranac; baked beans serbian|white beans; onion; garlic; oil; bay leaf
+strukli|sour_cream|strukli; struklji; zagorje strukli|flour dough; cottage cheese; eggs; butter
+cufte|paprika|qofte; kyufte; cufte; balkan meatballs|ground beef and pork; onion; egg; bread; garlic; parsley
+karadjordjeva_snicla|kaymak|karadjordjeva snicla; stuffed schnitzel|veal or pork; breadcrumbs; egg; flour; tartar sauce
+salata_de_boeuf|pickled_vegetables|salata de boeuf; romanian olivier|beef; potato; carrot; peas; mayonnaise; hard-boiled egg
+brodet|paprika|brodet; brudet; adriatic fish stew|mixed fish; tomato; onion; white wine; garlic; polenta
+gulas_balkan|paprika|gulas; balkan goulash|beef; onion; tomato; garlic; red wine
+shkembe_chorba|paprika|shkembe chorba; tripe soup bulgarian|tripe; milk; garlic; vinegar; chili; oil
+snezhanka|yogurt dill walnut|snezhanka; snow white salad|cucumber; garlic; sunflower oil
+mish_mash|white_cheese|mish mash; bulgarian eggs peppers|eggs; red peppers; tomato; onion; parsley
+patatnik||patatnik; rhodope potato cake|potato; onion; savory; mint; white cheese
+razhnjici||raznjici; skewers serbian|pork or veal cubes; onion; oil; bread
+podvarak|pickled_cabbage|podvarak; sauerkraut roast|turkey or pork; bacon; onion; lard
+klepe|yogurt|klepe; bosnian dumplings|dough; ground beef; onion; garlic; paprika
+zganci||zganci; buckwheat zganci|buckwheat flour; pork cracklings; salt
+jota|pickled_cabbage|jota; istrian bean sauerkraut soup|beans; potato; smoked pork; garlic; bay leaf
+obara||obara; slovenian stew|chicken; carrot; celery root; potato; onion; buckwheat dumplings
+zlikrofi||zlikrofi; idrija dumplings|egg dough; potato; onion; lard; chives; marjoram
+pasticada|prosciutto|pasticada; dalmatian beef stew|beef; red wine; prunes; vinegar; onion; gnocchi
+fis_paprikas|paprika|fis paprikas; fish paprikash|carp and catfish; onion; tomato; hot pepper; noodles
+zagrebacki_odrezak||zagrebacki odrezak; zagreb schnitzel|veal; ham; cheese; breadcrumbs; egg
+cobanac|paprika|cobanac; shepherds stew|beef; pork; game; onion; hot pepper; red wine; dumplings
+buzara||buzara; mussels buzara|mussels or scampi; garlic; white wine; parsley; breadcrumbs; olive oil
+octopus_salad||octopus salad; salata od hobotnice|octopus; potato; onion; olive oil; vinegar; parsley
+ferges|white_cheese|ferges; tirana ferges|peppers; tomato; butter; flour; garlic
+ciorba_de_perisoare|lovage|ciorba de perisoare; meatball soup|ground pork meatballs; rice; carrot; onion; bran sour; tomato
+tochitura||tochitura; romanian pork stew|pork; garlic; wine; mămăligă; fried egg; brined cheese
+zacusca||zacusca; vegetable spread romanian|eggplant; roasted red peppers; onion; tomato; sunflower oil
+salata_de_vinete||salata de vinete; eggplant salad romanian|roasted eggplant; onion; sunflower oil; mayonnaise
+papanasi|sour_cream|papanasi; romanian doughnuts|fresh cow's cheese; flour; egg; semolina; blueberry or sour cherry jam
+mekitsi|white_cheese|mekitsi; mekici; bulgarian fried dough|flour; yogurt; egg; yeast; powdered sugar; oil
+fritule||fritule; croatian doughnuts|flour; yogurt; raisins; rum; lemon zest; powdered sugar
+palacinke||palacinke; balkan crepes|flour; eggs; milk; apricot jam; walnuts
+tufahija|walnut|tufahija; stuffed poached apples|apples; sugar; lemon; whipped cream
+ustipci|kaymak|ustipci; fried dough balkan|flour; yeast; egg; milk; oil
+pindjur||pindjur; macedonian relish|roasted peppers; eggplant; tomato; garlic; sunflower oil
+boza||boza; fermented millet drink|millet; wheat or corn flour; sugar; yeast

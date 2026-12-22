@@ -1,29 +1,29 @@
-bobotie|curry_powder fruit_chutney turmeric bay_leaf|bobotie; bobotie mince; cape malay bobotie
-boerewors|coriander_seed nutmeg clove|boerewors; boerie; farmer sausage; boerewors roll
-bunny_chow|curry_powder garam_masala|bunny chow; bunny; durban bunny chow
-biltong|coriander_seed black_pepper worcestershire_sauce|biltong; south african jerky
-pap||pap; mieliepap; phutu; ugali south africa
-chakalaka|curry_powder|chakalaka; spicy relish south african
-potjiekos||potjiekos; potjie; pot stew
-vetkoek||vetkoek; fat cake; magwinya
-cape_malay_curry|curry_powder cinnamon cardamom|cape malay curry; malay chicken curry
-tomato_bredie|cinnamon clove|tomato bredie; tamatiebredie; lamb tomato stew
-braaibroodjie|fruit_chutney|braaibroodjie; braai sandwich
-koeksisters|ginger cinnamon|koeksisters; koeksister; syrup plaited doughnut
-sosaties|curry_powder fruit_chutney|sosaties; sosatie; cape malay skewers
-umngqusho||umngqusho; samp and beans
-waterblommetjie_bredie|nutmeg|waterblommetjie bredie; water lily stew
-mala_mogodu|curry_powder|mala mogodu; tripe; mogodu
-kota|atchar|kota; spatlo; township sandwich
-gatsby|peri_peri_sauce|gatsby; cape town gatsby
-dombolo||dombolo; dumpling bread; ujeqe
-yellow_rice|turmeric cinnamon|yellow rice; geelrys; borrie rice
-denningvleis|tamarind bay_leaf allspice|denningvleis; tamarind lamb stew
-morogo||morogo; wild spinach
-chicken_feet|curry_powder|walkie talkies; chicken feet; maotwana
-pickled_fish|curry_powder turmeric|pickled fish; cape malay pickled fish; ingelegde vis
-frikkadelle|nutmeg|frikkadelle; frikkadel; south african meatballs
-peri_peri_chicken|peri_peri_sauce|peri peri chicken; piri piri chicken; nandos chicken
-durban_curry|curry_powder|durban curry; mutton curry durban
-durban_breyani|garam_masala|breyani; durban biryani
-koesisters|cinnamon cardamom|koesisters; cape malay koesister
+bobotie|curry_powder fruit_chutney turmeric bay_leaf|bobotie; bobotie mince; cape malay bobotie|ground beef or lamb; egg; milk; bread; raisins; onion
+boerewors|coriander_seed nutmeg clove|boerewors; boerie; farmer sausage; boerewors roll|beef; pork; pork fat; vinegar; casing
+bunny_chow|curry_powder garam_masala|bunny chow; bunny; durban bunny chow|hollowed white bread loaf; mutton or beans; potato; onion; tomato; carrot salad
+biltong|coriander_seed black_pepper worcestershire_sauce|biltong; south african jerky|beef; vinegar; salt; brown sugar
+pap||pap; mieliepap; phutu; ugali south africa|white maize meal; water; salt
+chakalaka|curry_powder|chakalaka; spicy relish south african|onion; tomato; bell pepper; carrot; baked beans; chili
+potjiekos||potjiekos; potjie; pot stew|lamb or beef; potato; carrot; onion; mushrooms; red wine
+vetkoek||vetkoek; fat cake; magwinya|flour; yeast; sugar; curried mince or jam; oil
+cape_malay_curry|curry_powder cinnamon cardamom|cape malay curry; malay chicken curry|chicken or lamb; onion; tomato; potato; dried apricots; ginger
+tomato_bredie|cinnamon clove|tomato bredie; tamatiebredie; lamb tomato stew|lamb; tomato; onion; potato; sugar; garlic
+braaibroodjie|fruit_chutney|braaibroodjie; braai sandwich|white bread; cheddar; tomato; onion; butter
+koeksisters|ginger cinnamon|koeksisters; koeksister; syrup plaited doughnut|flour; butter; buttermilk; sugar syrup; lemon; oil
+sosaties|curry_powder fruit_chutney|sosaties; sosatie; cape malay skewers|lamb; dried apricots; onion; bell pepper; vinegar; bay leaf
+umngqusho||umngqusho; samp and beans|samp; sugar beans; onion; potato; butter
+waterblommetjie_bredie|nutmeg|waterblommetjie bredie; water lily stew|water hawthorn buds; lamb; potato; onion; sorrel or lemon
+mala_mogodu|curry_powder|mala mogodu; tripe; mogodu|beef or sheep tripe; intestines; onion; potato; pap
+kota|atchar|kota; spatlo; township sandwich|quarter bread loaf; french fries; polony; russian sausage; cheese; fried egg
+gatsby|peri_peri_sauce|gatsby; cape town gatsby|long bread roll; french fries; masala steak or polony; lettuce; tomato; vinegar
+dombolo||dombolo; dumpling bread; ujeqe|flour; yeast; sugar; salt
+yellow_rice|turmeric cinnamon|yellow rice; geelrys; borrie rice|rice; raisins; sugar; butter; cardamom
+denningvleis|tamarind bay_leaf allspice|denningvleis; tamarind lamb stew|lamb; onion; garlic; cloves; black peppercorns; brown sugar
+morogo||morogo; wild spinach|wild greens; onion; tomato; potato; peanuts
+chicken_feet|curry_powder|walkie talkies; chicken feet; maotwana|chicken feet and heads; onion; tomato; pap; chili
+pickled_fish|curry_powder turmeric|pickled fish; cape malay pickled fish; ingelegde vis|snoek or yellowtail; onion; vinegar; sugar; bay leaf; garlic
+frikkadelle|nutmeg|frikkadelle; frikkadel; south african meatballs|ground beef; bread; onion; egg; coriander; vinegar
+peri_peri_chicken|peri_peri_sauce|peri peri chicken; piri piri chicken; nandos chicken|chicken; lemon; garlic; paprika; oil
+durban_curry|curry_powder|durban curry; mutton curry durban|mutton; potato; onion; tomato; curry leaves; ginger
+durban_breyani|garam_masala|breyani; durban biryani|rice; mutton or chicken; brown lentils; potato; yogurt; fried onion
+koesisters|cinnamon cardamom|koesisters; cape malay koesister|flour; potato; yeast; aniseed; tangerine peel; coconut

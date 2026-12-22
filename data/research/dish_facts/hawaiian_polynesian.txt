@@ -1,28 +1,28 @@
-kokoda|coconut_milk lime|kokoda; fijian ceviche
-palusami|coconut_milk|palusami; taro leaves coconut cream; lu sipi
-rourou|coconut_milk|rourou; taro leaf fiji
-poke|soy_sauce sesame_oil limu hawaiian_salt|poke; poke bowl; ahi poke; shoyu poke
-lomi_salmon|hawaiian_salt|lomi lomi salmon; lomi salmon
-laulau|ti_leaf hawaiian_salt|laulau; lau lau
-poi||poi; taro paste
-haupia|coconut_milk|haupia; coconut pudding hawaii
-loco_moco|gravy|loco moco; hamburger rice gravy egg
-spam_musubi|soy_sauce furikake|spam musubi; musubi
-saimin|dashi soy_sauce|saimin; hawaiian noodle soup
-chicken_long_rice|ginger|chicken long rice
-chicken_katsu|tonkatsu_sauce|chicken katsu hawaii; katsu plate lunch
-kalbi|soy_sauce sesame_oil|kalbi; korean short ribs hawaii; kalbi ribs
-shoyu_chicken|soy_sauce ginger|shoyu chicken
-teriyaki_beef|teriyaki_sauce|teriyaki beef; beef teriyaki hawaii
-huli_huli_chicken|soy_sauce ginger|huli huli chicken
-mochiko_chicken|soy_sauce|mochiko chicken
-garlic_shrimp|butter|garlic shrimp; north shore shrimp
-portuguese_bean_soup|linguica|portuguese bean soup hawaii
-macaroni_salad|mayonnaise|mac salad; macaroni salad hawaii
-manapua|hoisin_sauce|manapua; char siu bao hawaii
-squid_luau|coconut_milk|squid luau
-pipikaula|soy_sauce hawaiian_salt|pipikaula; hawaiian beef jerky
-oxtail_soup|ginger|oxtail soup hawaii
-kulolo|coconut_milk|kulolo; taro coconut pudding
-malasadas||malasadas; portuguese doughnuts hawaii
-shave_ice|li_hing_mui|shave ice; hawaiian shaved ice
+kokoda|coconut_milk lime|kokoda; fijian ceviche|raw white fish; tomato; onion; cucumber; chili; cilantro
+palusami|coconut_milk|palusami; taro leaves coconut cream; lu sipi|taro leaves; onion; corned beef
+rourou|coconut_milk|rourou; taro leaf fiji|taro leaves; onion; garlic; chili; prawns
+poke|soy_sauce sesame_oil limu hawaiian_salt|poke; poke bowl; ahi poke; shoyu poke|raw ahi tuna; sweet onion; scallion; inamona; rice
+lomi_salmon|hawaiian_salt|lomi lomi salmon; lomi salmon|salted salmon; tomato; sweet onion; scallion
+laulau|ti_leaf hawaiian_salt|laulau; lau lau|pork; butterfish; taro leaves
+poi||poi; taro paste|taro root; water
+haupia|coconut_milk|haupia; coconut pudding hawaii|cornstarch or arrowroot; sugar; water
+loco_moco|gravy|loco moco; hamburger rice gravy egg|hamburger patty; white rice; fried egg; onion
+spam_musubi|soy_sauce furikake|spam musubi; musubi|Spam; rice; nori; sugar
+saimin|dashi soy_sauce|saimin; hawaiian noodle soup|wheat egg noodles; char siu; kamaboko; egg; scallion; Spam
+chicken_long_rice|ginger|chicken long rice|chicken; glass noodles; chicken broth; garlic; scallion
+chicken_katsu|tonkatsu_sauce|chicken katsu hawaii; katsu plate lunch|chicken thigh; panko; egg; flour; rice; macaroni salad
+kalbi|soy_sauce sesame_oil|kalbi; korean short ribs hawaii; kalbi ribs|flanken-cut short ribs; sugar; garlic; ginger; scallion
+shoyu_chicken|soy_sauce ginger|shoyu chicken|chicken thighs; brown sugar; garlic; vinegar; rice
+teriyaki_beef|teriyaki_sauce|teriyaki beef; beef teriyaki hawaii|thin-sliced beef; ginger; garlic; rice
+huli_huli_chicken|soy_sauce ginger|huli huli chicken|chicken; brown sugar; ketchup; pineapple juice; garlic
+mochiko_chicken|soy_sauce|mochiko chicken|chicken thigh; sweet rice flour; cornstarch; egg; sugar; garlic
+garlic_shrimp|butter|garlic shrimp; north shore shrimp|shell-on shrimp; garlic; olive oil; lemon; paprika; rice
+portuguese_bean_soup|linguica|portuguese bean soup hawaii|kidney beans; ham hock; potato; carrot; cabbage; macaroni
+macaroni_salad|mayonnaise|mac salad; macaroni salad hawaii|elbow macaroni; carrot; onion; milk; vinegar
+manapua|hoisin_sauce|manapua; char siu bao hawaii|flour; yeast; char siu pork; sugar
+squid_luau|coconut_milk|squid luau|squid or octopus; taro leaves; butter; onion
+pipikaula|soy_sauce hawaiian_salt|pipikaula; hawaiian beef jerky|beef flank; garlic; sugar; chili
+oxtail_soup|ginger|oxtail soup hawaii|oxtail; peanuts; shiitake; star anise; mustard greens; cilantro
+kulolo|coconut_milk|kulolo; taro coconut pudding|taro; brown sugar; coconut; ti leaves
+malasadas||malasadas; portuguese doughnuts hawaii|flour; yeast; eggs; evaporated milk; sugar; oil
+shave_ice|li_hing_mui|shave ice; hawaiian shaved ice|shaved ice; fruit syrups; ice cream; adzuki beans; mochi

@@ -1,83 +1,83 @@
 nasi_goreng|=|nasi goreng; indonesian fried rice; nasgor; nasi goreng special
 soto_ayam|=|soto ayam; indonesian chicken soup; chicken soto; soto lamongan
-rendang|coconut_milk lemongrass galangal turmeric dried_chili kerisik|beef rendang; rendang daging; randang; dry beef curry; padang rendang
-satay|kecap_manis peanuts|sate; satay ayam; sate ayam; chicken satay; satay skewers
-gado_gado|peanuts kecap_manis terasi|gado gado; indonesian salad peanut sauce; gado2
-bakso|white_pepper fried_shallot|bakso; meatball soup; baso; indonesian meatballs
-rawon|candlenut galangal lemongrass|rawon; black beef soup; keluak soup; rawon surabaya
-nasi_padang|coconut_milk dried_chili|nasi padang; padang food; masakan padang; padang rice
-nasi_uduk|coconut_milk lemongrass salam_leaf|nasi uduk; betawi coconut rice
-nasi_kuning|turmeric coconut_milk lemongrass|nasi kuning; yellow rice; turmeric coconut rice
-tumpeng|turmeric coconut_milk|tumpeng; rice cone; nasi tumpeng
-nasi_liwet|coconut_milk salam_leaf lemongrass|nasi liwet; solo liwet; sundanese rice
-nasi_campur|sambal|nasi campur; mixed rice; nasi campur bali
-mie_goreng|kecap_manis sambal|mi goreng; indonesian fried noodles; mie goreng jawa
-mie_ayam|kecap_manis|mie ayam; chicken noodles; bakmi ayam
-mie_aceh|cumin curry_powder|mie aceh; aceh noodles; spicy noodles aceh
-soto_betawi|coconut_milk|soto betawi; jakarta beef soup; coconut milk soto
-coto_makassar|peanuts tauco|coto makassar; makassar beef soup; coto mangkasara
-sop_buntut|nutmeg clove white_pepper|oxtail soup; sop buntut; indonesian oxtail
-sayur_asem|tamarind|sayur asem; sour vegetable soup; sayur asam
-sayur_lodeh|coconut_milk galangal|sayur lodeh; vegetable coconut curry; lodeh
-opor_ayam|coconut_milk candlenut lemongrass|opor ayam; chicken in coconut milk; white curry chicken
-gulai|coconut_milk turmeric|gulai; gulai kambing; indonesian curry; gule
-kari_ayam_indonesian|coconut_milk curry_powder|kare ayam; kari ayam; indonesian chicken curry
-tongseng|kecap_manis coconut_milk|tongseng; goat curry sweet; tongseng kambing
-rica_rica|birds_eye_chili ginger lemon_basil|rica rica; manado chili chicken; ayam rica rica
-woku|lemon_basil lemongrass turmeric|woku; woku belanga; manado herb fish
-ayam_goreng|turmeric coriander_seed|ayam goreng; indonesian fried chicken; ayam goreng kuning
-ayam_penyet|sambal|ayam penyet; smashed chicken; ayam geprek
-ayam_bakar|kecap_manis|ayam bakar; grilled chicken indonesian; bbq chicken indonesia
-pepes_ikan|turmeric candlenut lemon_basil|pepes ikan; banana leaf fish; pepes
-gudeg|palm_sugar coconut_milk|gudeg; jackfruit stew; gudeg jogja
-sambal_goreng_ati|sambal coconut_milk|sambal goreng ati; chicken liver sambal; sambel goreng
-dendeng_balado|dried_chili|dendeng balado; crispy beef chili; dendeng
-sate_padang|turmeric galangal cumin|sate padang; padang satay; satay padang
-sate_lilit|coconut terasi lemongrass|sate lilit; balinese satay; minced fish satay
-lawar|coconut terasi|lawar; balinese lawar; lawar bali
-pecel|peanuts kencur|pecel; nasi pecel; vegetable peanut sauce
-urap|coconut kencur|urap; urap urap; coconut vegetable salad
-rujak|palm_sugar tamarind terasi|rujak; rujak buah; fruit salad spicy
-ketoprak|peanuts kecap_manis|ketoprak; tofu vermicelli peanut sauce
-asinan|peanuts|asinan; asinan betawi; asinan bogor
-lontong_sayur|coconut_milk|lontong sayur; rice cake with vegetable curry
-bubur_ayam|fried_shallot white_pepper|bubur ayam; chicken porridge; indonesian congee
-tinutuan|lemon_basil|tinutuan; bubur manado; manado porridge
-pempek|tamarind palm_sugar|pempek; empek empek; palembang fish cake; cuko
-siomay|peanuts|siomay; siomay bandung; indonesian shumai
-batagor|peanuts|batagor; fried tofu fish dumpling; bakso tahu goreng
-tahu_gejrot|palm_sugar|tahu gejrot; cirebon tofu
-perkedel|nutmeg|perkedel; potato fritters; perkedel kentang
-tempe_goreng|coriander_seed|tempe mendoan; fried tempeh; tempe goreng
-tahu_isi||tahu isi; stuffed tofu; tahu isi goreng
-tumis_kangkung|terasi|tumis kangkung; stir fried water spinach; kangkung belacan
-sambal_terasi|terasi|sambal terasi; shrimp paste sambal; sambel terasi
-kerupuk||kerupuk; krupuk; prawn crackers; krupuk udang
-lumpia_semarang|tauco|lumpia semarang; semarang spring roll
-martabak_manis||terang bulan; martabak manis; sweet thick pancake; apam balik
-martabak_telur||martabak telur; egg martabak; savory martabak
-kerak_telor|dried_shrimp kerisik|kerak telor; betawi omelette
-serabi|coconut_milk|serabi; surabi; coconut pancake
-klepon|palm_sugar pandan coconut|klepon; pandan rice balls; kelepon
-onde_onde_indonesian|sesame_seeds|onde onde; sesame balls indonesian
-dadar_gulung|pandan coconut palm_sugar|dadar gulung; pandan crepe coconut; kuih dadar
-kolak|palm_sugar coconut_milk pandan|kolak; kolak pisang; banana coconut dessert
-es_campur|condensed_milk|es campur; mixed ice dessert; iced mix
-es_teler|coconut_milk condensed_milk|es teler; avocado jackfruit ice
-bubur_sumsum|coconut_milk palm_sugar|bubur sumsum; rice flour pudding
-bubur_candil|palm_sugar coconut_milk|bubur candil; biji salak
-getuk|coconut|getuk; cassava cake; gethuk
-cenil|coconut|cenil; cassava jelly balls
-lupis|palm_sugar coconut|lupis; glutinous rice cake palm sugar
-kue_lapis|pandan coconut_milk|kue lapis; layer cake steamed; lapis legit steamed
-nagasari|coconut_milk pandan|nagasari; banana leaf cake; kue nagasari
-kue_putu|palm_sugar coconut pandan|kue putu; putu bambu; bamboo cake
-dodol_indonesian|palm_sugar coconut_milk|dodol; dodol garut; sticky toffee indonesian
-papeda||papeda; sago porridge; papua sago
-ikan_kuah_kuning|turmeric lime|ikan kuah kuning; yellow fish soup; maluku fish
-bebek_goreng|turmeric|bebek goreng; fried duck; crispy duck indonesian
-kwetiau_goreng|kecap_manis|kwetiau goreng; fried flat noodles indonesian
-selat_solo|kecap_manis nutmeg|selat solo; solo salad; javanese steak salad
-bistik_jawa|kecap_manis nutmeg|bistik jawa; javanese beef steak
-semur_daging|kecap_manis nutmeg clove|semur daging; semur; sweet soy beef stew
-lontong_cap_go_meh|coconut_milk|lontong cap go meh; peranakan lontong
+rendang|coconut_milk lemongrass galangal turmeric dried_chili kerisik|beef rendang; rendang daging; randang; dry beef curry; padang rendang|beef; shallot; garlic; ginger; makrut lime leaf; turmeric leaf
+satay|kecap_manis peanuts|sate; satay ayam; sate ayam; chicken satay; satay skewers|chicken or goat or beef; shallot; garlic; lime; lontong
+gado_gado|peanuts kecap_manis terasi|gado gado; indonesian salad peanut sauce; gado2|cabbage; bean sprouts; tofu; tempeh; boiled egg; potato
+bakso|white_pepper fried_shallot|bakso; meatball soup; baso; indonesian meatballs|beef; tapioca starch; noodles; beef broth; garlic; celery leaf
+rawon|candlenut galangal lemongrass|rawon; black beef soup; keluak soup; rawon surabaya|beef; keluak nuts; shallot; makrut lime leaf; bean sprouts; salted egg
+nasi_padang|coconut_milk dried_chili|nasi padang; padang food; masakan padang; padang rice|steamed rice; beef rendang; fried chicken; cassava leaves; boiled egg; jackfruit curry
+nasi_uduk|coconut_milk lemongrass salam_leaf|nasi uduk; betawi coconut rice|rice; fried shallots; omelette strips; tempeh; fried chicken; sambal
+nasi_kuning|turmeric coconut_milk lemongrass|nasi kuning; yellow rice; turmeric coconut rice|rice; salam leaf; omelette strips; fried shallots; tempeh; fried chicken
+tumpeng|turmeric coconut_milk|tumpeng; rice cone; nasi tumpeng|rice; fried chicken; tempeh; urap vegetables; boiled egg; anchovies
+nasi_liwet|coconut_milk salam_leaf lemongrass|nasi liwet; solo liwet; sundanese rice|rice; shallot; garlic; chicken; anchovies; chayote
+nasi_campur|sambal|nasi campur; mixed rice; nasi campur bali|steamed rice; shredded chicken; satay; vegetables; boiled egg; peanuts
+mie_goreng|kecap_manis sambal|mi goreng; indonesian fried noodles; mie goreng jawa|egg noodles; chicken or shrimp; egg; cabbage; garlic; shallot
+mie_ayam|kecap_manis|mie ayam; chicken noodles; bakmi ayam|wheat noodles; chicken; mushrooms; bok choy; scallion; garlic oil
+mie_aceh|cumin curry_powder|mie aceh; aceh noodles; spicy noodles aceh|thick yellow noodles; beef or goat or shrimp; tomato; bean sprouts; cabbage; shallot
+soto_betawi|coconut_milk|soto betawi; jakarta beef soup; coconut milk soto|beef and offal; milk; tomato; potato; fried shallots; emping
+coto_makassar|peanuts tauco|coto makassar; makassar beef soup; coto mangkasara|beef and offal; rice-washing water; lemongrass; galangal; scallion; ketupat
+sop_buntut|nutmeg clove white_pepper|oxtail soup; sop buntut; indonesian oxtail|oxtail; potato; carrot; tomato; celery leaf; fried shallots
+sayur_asem|tamarind|sayur asem; sour vegetable soup; sayur asam|corn; long beans; chayote; melinjo; peanuts; young jackfruit
+sayur_lodeh|coconut_milk galangal|sayur lodeh; vegetable coconut curry; lodeh|chayote; eggplant; long beans; cabbage; tempeh; tofu
+opor_ayam|coconut_milk candlenut lemongrass|opor ayam; chicken in coconut milk; white curry chicken|chicken; shallot; garlic; galangal; coriander; ketupat
+gulai|coconut_milk turmeric|gulai; gulai kambing; indonesian curry; gule|goat or beef or fish; shallot; garlic; galangal; lemongrass; chili
+kari_ayam_indonesian|coconut_milk curry_powder|kare ayam; kari ayam; indonesian chicken curry|chicken; potato; shallot; garlic; lemongrass; turmeric
+tongseng|kecap_manis coconut_milk|tongseng; goat curry sweet; tongseng kambing|goat or mutton; cabbage; tomato; shallot; garlic; chili
+rica_rica|birds_eye_chili ginger lemon_basil|rica rica; manado chili chicken; ayam rica rica|chicken; shallot; garlic; lemongrass; lime; makrut lime leaf
+woku|lemon_basil lemongrass turmeric|woku; woku belanga; manado herb fish|fish or chicken; chili; candlenut; ginger; tomato; makrut lime leaf
+ayam_goreng|turmeric coriander_seed|ayam goreng; indonesian fried chicken; ayam goreng kuning|chicken; garlic; shallot; galangal; candlenut; oil
+ayam_penyet|sambal|ayam penyet; smashed chicken; ayam geprek|fried chicken; rice; cucumber; cabbage; tofu; tempeh
+ayam_bakar|kecap_manis|ayam bakar; grilled chicken indonesian; bbq chicken indonesia|chicken; shallot; garlic; chili; coriander; lime
+pepes_ikan|turmeric candlenut lemon_basil|pepes ikan; banana leaf fish; pepes|carp or mackerel; tomato; shallot; garlic; chili; banana leaf
+gudeg|palm_sugar coconut_milk|gudeg; jackfruit stew; gudeg jogja|young jackfruit; boiled egg; chicken; teak leaves; salam leaf; krecek
+sambal_goreng_ati|sambal coconut_milk|sambal goreng ati; chicken liver sambal; sambel goreng|chicken or beef liver; potato; petai; galangal; shallot; garlic
+dendeng_balado|dried_chili|dendeng balado; crispy beef chili; dendeng|thin-sliced beef; red chili; shallot; garlic; lime
+sate_padang|turmeric galangal cumin|sate padang; padang satay; satay padang|beef or tongue; rice flour gravy; garlic; ginger; lontong; fried shallots
+sate_lilit|coconut terasi lemongrass|sate lilit; balinese satay; minced fish satay|minced fish or pork; shallot; garlic; turmeric; makrut lime leaf; palm sugar
+lawar|coconut terasi|lawar; balinese lawar; lawar bali|green beans; minced pork; pork blood; shallot; garlic; chili
+pecel|peanuts kencur|pecel; nasi pecel; vegetable peanut sauce|spinach; bean sprouts; long beans; tempeh; palm sugar; peyek
+urap|coconut kencur|urap; urap urap; coconut vegetable salad|spinach; bean sprouts; long beans; cabbage; chili; garlic
+rujak|palm_sugar tamarind terasi|rujak; rujak buah; fruit salad spicy|green mango; pineapple; jicama; cucumber; chili; peanuts
+ketoprak|peanuts kecap_manis|ketoprak; tofu vermicelli peanut sauce|tofu; rice vermicelli; bean sprouts; lontong; garlic; kerupuk
+asinan|peanuts|asinan; asinan betawi; asinan bogor|cabbage; bean sprouts; tofu; vinegar; chili; palm sugar
+lontong_sayur|coconut_milk|lontong sayur; rice cake with vegetable curry|lontong; chayote; long beans; boiled egg; tofu; fried shallots
+bubur_ayam|fried_shallot white_pepper|bubur ayam; chicken porridge; indonesian congee|rice; shredded chicken; cakwe; soybeans; scallion; kerupuk
+tinutuan|lemon_basil|tinutuan; bubur manado; manado porridge|rice; pumpkin; corn; cassava; water spinach; spinach
+pempek|tamarind palm_sugar|pempek; empek empek; palembang fish cake; cuko|mackerel or featherback; tapioca starch; egg; vinegar; chili; cucumber
+siomay|peanuts|siomay; siomay bandung; indonesian shumai|mackerel; tapioca starch; potato; cabbage; tofu; boiled egg
+batagor|peanuts|batagor; fried tofu fish dumpling; bakso tahu goreng|tofu; mackerel; tapioca starch; wonton skin; kecap manis; lime
+tahu_gejrot|palm_sugar|tahu gejrot; cirebon tofu|fried tofu; shallot; bird's eye chili; garlic; tamarind; vinegar
+perkedel|nutmeg|perkedel; potato fritters; perkedel kentang|potato; egg; ground beef; fried shallots; celery leaf
+tempe_goreng|coriander_seed|tempe mendoan; fried tempeh; tempe goreng|tempeh; garlic; turmeric; rice flour; scallion; oil
+tahu_isi||tahu isi; stuffed tofu; tahu isi goreng|tofu; bean sprouts; carrot; cabbage; flour batter; oil
+tumis_kangkung|terasi|tumis kangkung; stir fried water spinach; kangkung belacan|water spinach; garlic; shallot; chili; oyster sauce
+sambal_terasi|terasi|sambal terasi; shrimp paste sambal; sambel terasi|red chili; bird's eye chili; tomato; shallot; palm sugar; lime
+kerupuk||kerupuk; krupuk; prawn crackers; krupuk udang|tapioca starch; shrimp or fish; garlic; oil
+lumpia_semarang|tauco|lumpia semarang; semarang spring roll|bamboo shoots; chicken; shrimp; egg; spring roll wrapper; garlic
+martabak_manis||terang bulan; martabak manis; sweet thick pancake; apam balik|flour; egg; yeast; butter; chocolate sprinkles; peanuts and cheese
+martabak_telur||martabak telur; egg martabak; savory martabak|thin dough; duck or chicken eggs; ground beef; scallion; curry spices
+kerak_telor|dried_shrimp kerisik|kerak telor; betawi omelette|sticky rice; duck egg; fried shallots; galangal; chili
+serabi|coconut_milk|serabi; surabi; coconut pancake|rice flour; palm sugar syrup; pandan; yeast
+klepon|palm_sugar pandan coconut|klepon; pandan rice balls; kelepon|sticky rice flour; salt
+onde_onde_indonesian|sesame_seeds|onde onde; sesame balls indonesian|sticky rice flour; mung bean paste; sugar; oil
+dadar_gulung|pandan coconut palm_sugar|dadar gulung; pandan crepe coconut; kuih dadar|flour; egg; coconut milk
+kolak|palm_sugar coconut_milk pandan|kolak; kolak pisang; banana coconut dessert|banana; sweet potato; cassava; sugar palm fruit
+es_campur|condensed_milk|es campur; mixed ice dessert; iced mix|shaved ice; young coconut; grass jelly; jackfruit; avocado; syrup
+es_teler|coconut_milk condensed_milk|es teler; avocado jackfruit ice|avocado; jackfruit; young coconut; shaved ice; syrup
+bubur_sumsum|coconut_milk palm_sugar|bubur sumsum; rice flour pudding|rice flour; pandan; salt
+bubur_candil|palm_sugar coconut_milk|bubur candil; biji salak|sticky rice flour; sweet potato; pandan; tapioca starch
+getuk|coconut|getuk; cassava cake; gethuk|cassava; palm sugar; butter; salt
+cenil|coconut|cenil; cassava jelly balls|cassava starch; palm sugar syrup; food colouring
+lupis|palm_sugar coconut|lupis; glutinous rice cake palm sugar|sticky rice; banana leaf; pandan
+kue_lapis|pandan coconut_milk|kue lapis; layer cake steamed; lapis legit steamed|rice flour; tapioca starch; sugar; food colouring
+nagasari|coconut_milk pandan|nagasari; banana leaf cake; kue nagasari|banana; rice flour; tapioca starch; sugar; banana leaf
+kue_putu|palm_sugar coconut pandan|kue putu; putu bambu; bamboo cake|rice flour; salt
+dodol_indonesian|palm_sugar coconut_milk|dodol; dodol garut; sticky toffee indonesian|sticky rice flour; sugar; pandan
+papeda||papeda; sago porridge; papua sago|sago starch; water; yellow fish soup
+ikan_kuah_kuning|turmeric lime|ikan kuah kuning; yellow fish soup; maluku fish|tuna or mackerel; lemongrass; shallot; garlic; candlenut; lemon basil
+bebek_goreng|turmeric|bebek goreng; fried duck; crispy duck indonesian|duck; garlic; galangal; coriander; sambal; oil
+kwetiau_goreng|kecap_manis|kwetiau goreng; fried flat noodles indonesian|flat rice noodles; beef or shrimp; egg; bean sprouts; choy sum; garlic
+selat_solo|kecap_manis nutmeg|selat solo; solo salad; javanese steak salad|beef; potato; carrot; green beans; boiled egg; lettuce
+bistik_jawa|kecap_manis nutmeg|bistik jawa; javanese beef steak|beef; potato; carrot; green beans; onion; garlic
+semur_daging|kecap_manis nutmeg clove|semur daging; semur; sweet soy beef stew|beef; potato; shallot; garlic; tomato; fried shallots
+lontong_cap_go_meh|coconut_milk|lontong cap go meh; peranakan lontong|lontong; opor chicken; chayote stew; boiled egg; soybean powder; sambal goreng ati

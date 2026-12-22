@@ -1,72 +1,72 @@
-butter_chicken|garam_masala kasuri_methi butter ginger|murgh makhani; butter chicken masala; chicken makhani; makhani chicken
-dal_makhani|garam_masala kasuri_methi butter|dal makhani; maa ki dal; black lentils butter; makhani dal
-chole_bhature|garam_masala anardana tamarind|chole bhature; chhole bhature; chickpea curry with fried bread; chana bhatura
-biryani|garam_masala saffron mint fried_onion ghee|biryani; biriyani; briyani; chicken biryani; mutton biryani
-rogan_josh|chili_powder fennel_seed ginger|rogan josh; roghan josh; kashmiri lamb curry; rogan gosht
-palak_paneer|garam_masala cumin ginger|palak paneer; spinach paneer; saag paneer
-samosa|cumin coriander_seed amchur garam_masala|samosa; samosas; potato samosa; singara
-rajma|garam_masala cumin ginger|rajma chawal; kidney bean curry; rajma masala
-aloo_paratha|ghee cumin|aloo paratha; potato paratha; stuffed paratha
-sarson_ka_saag|ghee ginger|sarson da saag; mustard greens curry; saag
-makki_di_roti|ghee|makki ki roti; cornmeal flatbread; makki roti
-chana_masala|garam_masala anardana cumin|chana masala; chole masala; chickpea curry; chole
-kulfi|cardamom saffron|kulfi; indian ice cream; malai kulfi; pista kulfi
-lassi|cardamom|lassi; sweet lassi; yogurt drink; namkeen lassi
-pani_puri|tamarind mint chaat_masala|pani puri; golgappa; puchka; gol gappe
-aloo_gobi|turmeric cumin|aloo gobi; potato cauliflower curry; aloo gobhi
-malai_kofta|garam_masala cardamom|malai kofta; paneer kofta curry; kofta in cream
-shahi_paneer|garam_masala cardamom|shahi paneer; royal paneer; paneer in cream
-matar_paneer|garam_masala|matar paneer; mutter paneer; peas paneer curry
-aloo_matar|cumin turmeric|aloo matar; potato peas curry; aloo mutter
-baingan_bharta|mustard_oil cumin|baingan bharta; smoked eggplant curry; baingan ka bharta
-bhindi_masala|amchur cumin turmeric|bhindi masala; okra masala; bhindi fry
-panchratna_dal|cumin ghee|panchmel dal; five lentil dal; panchratna dal
-khichdi|cumin ghee turmeric|khichdi; kitchari; khichri; rice lentil porridge
-jeera_rice|cumin ghee|jeera rice; cumin rice; zeera rice
-kheer|cardamom saffron|kheer; rice pudding indian; payasam north; chawal ki kheer
-jalebi|saffron|jalebi; jilebi; zalebi; jalebi syrup spirals
-gulab_jamun|cardamom rosewater khoya|gulab jamun; gulaab jamun; milk dumplings syrup
-rabri|cardamom saffron|rabri; rabdi; thickened milk dessert
-gajar_ka_halwa|cardamom ghee khoya|gajar halwa; carrot halwa; gajar ka halwa
-barfi|cardamom khoya|barfi; burfi; kaju barfi; milk fudge
-ladoo|cardamom ghee|laddu; ladoo; besan ladoo; motichoor ladoo
-peda|cardamom khoya|peda; pedha; mathura peda
-malpua|cardamom fennel_seed|malpua; malpura; indian pancakes syrup
-pinni|ghee jaggery|pinni; punjabi pinni; atta pinni
-sheer_korma|cardamom saffron|sheer korma; seviyan; vermicelli pudding
-korma|garam_masala cardamom yogurt|korma; chicken korma; navratan korma; qorma
-dum_aloo|chili_powder fennel_seed|dum aloo; kashmiri dum aloo; baby potato curry
-kadai_chicken|coriander_seed kasuri_methi|kadai chicken; karahi chicken; kadhai murgh
-saag_gosht|garam_masala ginger|saag gosht; lamb spinach curry; palak gosht
-egg_curry|garam_masala turmeric|egg curry; anda curry; egg masala
-kadhi_pakora|turmeric fenugreek|kadhi pakora; punjabi kadhi; yogurt curry dumplings
-amritsari_fish|ajwain chili_powder|amritsari fish; fish pakora; amritsari machhi
-lachha_paratha|ghee|lachha paratha; laccha paratha; layered paratha
-gobi_paratha|ghee|gobi paratha; cauliflower paratha
-puri||puri; poori; fried bread puffed
-kachori|fennel_seed asafoetida|kachori; khasta kachori; pyaaz kachori
-aloo_tikki|chaat_masala amchur tamarind mint|aloo tikki; potato patty; tikki chaat
-dahi_vada|chaat_masala tamarind|dahi vada; dahi bhalla; dahi bara
-raita|cumin mint|raita; boondi raita; cucumber raita
-chicken_manchurian|soy_sauce chili_sauce ginger|chicken manchurian; manchurian chicken; indo chinese chicken
-gobi_manchurian|soy_sauce chili_sauce ginger|gobi manchurian; cauliflower manchurian
-chilli_chicken|soy_sauce chili_sauce fresh_chili|chilli chicken; chili chicken; indo chinese chilli chicken
-hakka_noodles|soy_sauce chili_sauce rice_vinegar|hakka noodles; indian chow mein; veg hakka noodles
-chicken_lollipop|chili_sauce soy_sauce|chicken lollipop; lollipop chicken; indo chinese wings
-railway_mutton_curry|garam_masala tamarind|railway mutton curry; railway lamb curry; anglo indian curry
-dal_baati_churma|ghee jaggery|dal baati; dal bati churma; rajasthani baati
-laal_maas|dried_chili ghee yogurt|laal maas; lal maas; red mutton curry; rajasthani mutton
-gatte_ki_sabzi|yogurt asafoetida|gatte ki sabzi; gram flour dumpling curry
-ker_sangri|amchur cumin dried_chili|ker sangri; desert beans; rajasthani ker sangri
-mawa_kachori|cardamom khoya|mawa kachori; sweet kachori; jodhpur kachori
-ghewar|ghee saffron|ghewar; ghevar; rajasthani honeycomb sweet
-mirchi_vada|fresh_chili|mirchi vada; mirchi bada; chili fritter
-galouti_kebab|garam_masala kewra_water saffron|galouti kebab; galawati kebab; lucknow kebab
-gushtaba|yogurt cardamom fennel_seed|gushtaba; kashmiri meatballs yogurt
-rista|chili_powder fennel_seed|rista; kashmiri red meatballs
-tabak_maaz|fennel_seed|tabak maaz; fried lamb ribs kashmir
-yakhni|fennel_seed cardamom yogurt|yakhni; kashmiri yakhni; yogurt lamb curry
-haak_saag|mustard_oil asafoetida|haak; haak saag; kashmiri collard greens
-modur_pulav|saffron cardamom ghee|modur pulav; kashmiri sweet pulao
-papdi_chaat|chaat_masala tamarind mint|papdi chaat; papri chaat; chaat
-litti_chokha|mustard_oil ghee|litti chokha; bihari litti; sattu balls
+butter_chicken|garam_masala kasuri_methi butter ginger|murgh makhani; butter chicken masala; chicken makhani; makhani chicken|chicken; tomato; cream; yogurt; cashews; garlic
+dal_makhani|garam_masala kasuri_methi butter|dal makhani; maa ki dal; black lentils butter; makhani dal|black lentils; kidney beans; tomato; cream; ginger; garlic
+chole_bhature|garam_masala anardana tamarind|chole bhature; chhole bhature; chickpea curry with fried bread; chana bhatura|chickpeas; onion; tomato; ginger; flour; yogurt
+biryani|garam_masala saffron mint fried_onion ghee|biryani; biriyani; briyani; chicken biryani; mutton biryani|basmati rice; chicken or mutton; yogurt; onion; ginger; garlic
+rogan_josh|chili_powder fennel_seed ginger|rogan josh; roghan josh; kashmiri lamb curry; rogan gosht|lamb; yogurt; ghee; asafoetida; cardamom
+palak_paneer|garam_masala cumin ginger|palak paneer; spinach paneer; saag paneer|spinach; paneer; onion; tomato; garlic; cream
+samosa|cumin coriander_seed amchur garam_masala|samosa; samosas; potato samosa; singara|flour pastry; potato; green peas; ginger; green chili; oil
+rajma|garam_masala cumin ginger|rajma chawal; kidney bean curry; rajma masala|kidney beans; tomato; onion; garlic; rice
+aloo_paratha|ghee cumin|aloo paratha; potato paratha; stuffed paratha|whole wheat flour; potato; green chili; cilantro; onion; yogurt
+sarson_ka_saag|ghee ginger|sarson da saag; mustard greens curry; saag|mustard greens; spinach; maize flour; garlic; onion; green chili
+makki_di_roti|ghee|makki ki roti; cornmeal flatbread; makki roti|maize flour; water; ajwain; salt
+chana_masala|garam_masala anardana cumin|chana masala; chole masala; chickpea curry; chole|chickpeas; onion; tomato; ginger; garlic; green chili
+kulfi|cardamom saffron|kulfi; indian ice cream; malai kulfi; pista kulfi|milk; sugar; pistachios; almonds
+lassi|cardamom|lassi; sweet lassi; yogurt drink; namkeen lassi|yogurt; sugar or salt; water; cumin
+pani_puri|tamarind mint chaat_masala|pani puri; golgappa; puchka; gol gappe|semolina puris; potato; chickpeas; green chili; cumin; cilantro
+aloo_gobi|turmeric cumin|aloo gobi; potato cauliflower curry; aloo gobhi|potato; cauliflower; onion; tomato; ginger; cilantro
+malai_kofta|garam_masala cardamom|malai kofta; paneer kofta curry; kofta in cream|paneer; potato; cream; cashews; tomato; onion
+shahi_paneer|garam_masala cardamom|shahi paneer; royal paneer; paneer in cream|paneer; cream; cashews; onion; tomato; yogurt
+matar_paneer|garam_masala|matar paneer; mutter paneer; peas paneer curry|green peas; paneer; tomato; onion; ginger; garlic
+aloo_matar|cumin turmeric|aloo matar; potato peas curry; aloo mutter|potato; green peas; tomato; onion; ginger
+baingan_bharta|mustard_oil cumin|baingan bharta; smoked eggplant curry; baingan ka bharta|roasted eggplant; onion; tomato; garlic; green chili; cilantro
+bhindi_masala|amchur cumin turmeric|bhindi masala; okra masala; bhindi fry|okra; onion; tomato; green chili; ginger
+panchratna_dal|cumin ghee|panchmel dal; five lentil dal; panchratna dal|five mixed lentils; tomato; ginger; garam masala; dried chili
+khichdi|cumin ghee turmeric|khichdi; kitchari; khichri; rice lentil porridge|rice; moong dal; ginger; potato; peas; asafoetida
+jeera_rice|cumin ghee|jeera rice; cumin rice; zeera rice|basmati rice; bay leaf; cilantro
+kheer|cardamom saffron|kheer; rice pudding indian; payasam north; chawal ki kheer|milk; rice; sugar; almonds; pistachios; raisins
+jalebi|saffron|jalebi; jilebi; zalebi; jalebi syrup spirals|flour; yogurt; sugar syrup; ghee; cardamom
+gulab_jamun|cardamom rosewater khoya|gulab jamun; gulaab jamun; milk dumplings syrup|flour; sugar syrup; milk; ghee or oil
+rabri|cardamom saffron|rabri; rabdi; thickened milk dessert|full-fat milk; sugar; pistachios; almonds
+gajar_ka_halwa|cardamom ghee khoya|gajar halwa; carrot halwa; gajar ka halwa|carrot; milk; sugar; cashews; raisins
+barfi|cardamom khoya|barfi; burfi; kaju barfi; milk fudge|sugar; milk; cashews or pistachios; ghee
+ladoo|cardamom ghee|laddu; ladoo; besan ladoo; motichoor ladoo|chickpea flour; sugar; cashews; raisins
+peda|cardamom khoya|peda; pedha; mathura peda|sugar; milk; pistachios; ghee
+malpua|cardamom fennel_seed|malpua; malpura; indian pancakes syrup|flour; milk; sugar syrup; semolina; ghee
+pinni|ghee jaggery|pinni; punjabi pinni; atta pinni|whole wheat flour; almonds; raisins; edible gum
+sheer_korma|cardamom saffron|sheer korma; seviyan; vermicelli pudding|milk; vermicelli; dates; ghee; sugar; pistachios
+korma|garam_masala cardamom yogurt|korma; chicken korma; navratan korma; qorma|chicken or mutton; onion; cashews or almonds; cream; ginger; garlic
+dum_aloo|chili_powder fennel_seed|dum aloo; kashmiri dum aloo; baby potato curry|baby potatoes; yogurt; dry ginger; mustard oil; asafoetida
+kadai_chicken|coriander_seed kasuri_methi|kadai chicken; karahi chicken; kadhai murgh|chicken; bell pepper; onion; tomato; dried chili; ginger
+saag_gosht|garam_masala ginger|saag gosht; lamb spinach curry; palak gosht|lamb or mutton; spinach; mustard greens; onion; garlic; tomato
+egg_curry|garam_masala turmeric|egg curry; anda curry; egg masala|boiled eggs; onion; tomato; ginger; garlic; green chili
+kadhi_pakora|turmeric fenugreek|kadhi pakora; punjabi kadhi; yogurt curry dumplings|yogurt; chickpea flour; onion; dried chili; asafoetida; rice
+amritsari_fish|ajwain chili_powder|amritsari fish; fish pakora; amritsari machhi|sole or catfish; chickpea flour; ginger; garlic; lemon; oil
+lachha_paratha|ghee|lachha paratha; laccha paratha; layered paratha|whole wheat flour; salt; water
+gobi_paratha|ghee|gobi paratha; cauliflower paratha|whole wheat flour; cauliflower; ginger; green chili; cilantro
+puri||puri; poori; fried bread puffed|whole wheat flour; salt; oil
+kachori|fennel_seed asafoetida|kachori; khasta kachori; pyaaz kachori|flour; moong dal or onion; coriander; chili powder; oil
+aloo_tikki|chaat_masala amchur tamarind mint|aloo tikki; potato patty; tikki chaat|potato; green peas; yogurt; green chili; onion; oil
+dahi_vada|chaat_masala tamarind|dahi vada; dahi bhalla; dahi bara|urad dal; yogurt; cumin; ginger; mint chutney
+raita|cumin mint|raita; boondi raita; cucumber raita|yogurt; cucumber or boondi; onion; tomato; cilantro
+chicken_manchurian|soy_sauce chili_sauce ginger|chicken manchurian; manchurian chicken; indo chinese chicken|chicken; cornstarch; garlic; scallion; bell pepper; onion
+gobi_manchurian|soy_sauce chili_sauce ginger|gobi manchurian; cauliflower manchurian|cauliflower; cornstarch; flour; garlic; scallion; onion
+chilli_chicken|soy_sauce chili_sauce fresh_chili|chilli chicken; chili chicken; indo chinese chilli chicken|chicken; cornstarch; bell pepper; onion; garlic; scallion
+hakka_noodles|soy_sauce chili_sauce rice_vinegar|hakka noodles; indian chow mein; veg hakka noodles|wheat noodles; cabbage; carrot; bell pepper; garlic; scallion
+chicken_lollipop|chili_sauce soy_sauce|chicken lollipop; lollipop chicken; indo chinese wings|frenched chicken wings; cornstarch; egg; ginger; garlic; flour
+railway_mutton_curry|garam_masala tamarind|railway mutton curry; railway lamb curry; anglo indian curry|mutton; potato; onion; coconut milk; ginger; garlic
+dal_baati_churma|ghee jaggery|dal baati; dal bati churma; rajasthani baati|wheat dough balls; mixed lentils; garlic; dried chili; cardamom; cumin
+laal_maas|dried_chili ghee yogurt|laal maas; lal maas; red mutton curry; rajasthani mutton|mutton; garlic; onion; cloves; coriander
+gatte_ki_sabzi|yogurt asafoetida|gatte ki sabzi; gram flour dumpling curry|chickpea flour; chili powder; cumin; turmeric; ginger; onion
+ker_sangri|amchur cumin dried_chili|ker sangri; desert beans; rajasthani ker sangri|ker berries; sangri beans; yogurt; mustard oil; raisins; ajwain
+mawa_kachori|cardamom khoya|mawa kachori; sweet kachori; jodhpur kachori|flour; ghee; sugar syrup; almonds; pistachios
+ghewar|ghee saffron|ghewar; ghevar; rajasthani honeycomb sweet|flour; milk; sugar syrup; rabri; almonds
+mirchi_vada|fresh_chili|mirchi vada; mirchi bada; chili fritter|large green chilies; potato; chickpea flour; amchur; oil
+galouti_kebab|garam_masala kewra_water saffron|galouti kebab; galawati kebab; lucknow kebab|minced mutton; raw papaya; roasted chickpea flour; ghee; fried onion; paratha
+gushtaba|yogurt cardamom fennel_seed|gushtaba; kashmiri meatballs yogurt|pounded mutton; mutton fat; ghee; dried mint; ginger
+rista|chili_powder fennel_seed|rista; kashmiri red meatballs|pounded mutton; mutton fat; cockscomb or saffron; ginger; shallot
+tabak_maaz|fennel_seed|tabak maaz; fried lamb ribs kashmir|lamb ribs; milk; ghee; ginger; cardamom
+yakhni|fennel_seed cardamom yogurt|yakhni; kashmiri yakhni; yogurt lamb curry|mutton; ghee; dried mint; dry ginger; cloves
+haak_saag|mustard_oil asafoetida|haak; haak saag; kashmiri collard greens|collard greens; dried chili; green chili; salt
+modur_pulav|saffron cardamom ghee|modur pulav; kashmiri sweet pulao|basmati rice; sugar; milk; cashews; raisins; cinnamon
+papdi_chaat|chaat_masala tamarind mint|papdi chaat; papri chaat; chaat|crisp flour wafers; potato; chickpeas; yogurt; sev; onion
+litti_chokha|mustard_oil ghee|litti chokha; bihari litti; sattu balls|wheat dough; roasted gram flour; eggplant; potato; tomato; garlic

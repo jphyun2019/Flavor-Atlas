@@ -1,29 +1,29 @@
 mapo_tofu|=|ma po tofu; mapo doufu; mabo tofu; pockmarked tofu; spicy tofu
 dan_dan|=|dan dan mian; dandan noodles; dan dan noodles; dandanmian; tan tan men
 shuizhu_yu|=|shui zhu yu; water boiled fish; sichuan boiled fish; fish in chili oil; boiled fish
-shuizhu_rou|doubanjiang dried_chili huajiao chili_flakes|shui zhu rou pian; water boiled pork; boiled pork slices; pork in chili oil
+shuizhu_rou|doubanjiang dried_chili huajiao chili_flakes|shui zhu rou pian; water boiled pork; boiled pork slices; pork in chili oil|sliced pork; bean sprouts; napa cabbage; garlic; starch; celery
 chongqing_xiaomian|=|chongqing noodles; xiao mian; chongqing small noodles; spicy chongqing noodles
 kaoyu|=|kao yu; grilled fish; wanzhou grilled fish; chongqing grilled fish; roast fish
 hui_guo_rou|doubanjiang douchi tianmianjiang soy_sauce shaoxing ginger|twice cooked pork; hui guo rou; double cooked pork; return to pot pork|pork belly; garlic sprouts or leek; green pepper; sugar
-yuxiang_qiezi|pickled_chili doubanjiang black_vinegar ginger|yu xiang qie zi; fish fragrant eggplant; garlic eggplant; spicy eggplant; yuxiang eggplant
-yuxiang_rousi|pickled_chili doubanjiang black_vinegar ginger|yu xiang rou si; fish fragrant pork; shredded pork garlic sauce; yuxiang pork
-kung_pao_chicken|dried_chili huajiao black_vinegar peanuts|gong bao chicken; kung po chicken; gongbao jiding; kung pao; gung bao chicken
-dry_fried_green_beans|yacai dried_chili huajiao|gan bian si ji dou; dry fried string beans; sichuan green beans; dry fried beans
-la_zi_ji|dried_chili huajiao ginger|la zi ji; chongqing chicken; dry chili chicken; chili chicken; spicy chicken bites
-sichuan_hot_pot|doubanjiang dried_chili huajiao chili_oil sesame_oil|mala hot pot; chongqing hot pot; huoguo; spicy hot pot; sichuan huoguo
-mao_xue_wang|doubanjiang dried_chili huajiao chili_oil|mao xue wang; duck blood stew; spicy blood stew; chongqing mao xue wang
-fuqi_feipian|chili_oil huajiao soy_sauce peanuts|fu qi fei pian; husband and wife lung slices; couple lung slices; beef offal salad
-kou_shui_ji|chili_oil huajiao black_vinegar sesame_paste|kou shui ji; saliva chicken; mouth watering chicken; drool chicken
-bobo_ji|chili_oil huajiao sesame_seeds|bo bo ji; chicken skewers in chili oil; bowl chicken; leshan bobo chicken
-suan_cai_yu|suancai pickled_chili huajiao ginger|suan cai yu; fish with pickled greens; sour cabbage fish; pickled fish soup
-suan_la_fen|chili_oil black_vinegar huajiao peanuts|suan la fen; hot and sour glass noodles; sweet potato noodle soup; hot and sour noodles
-hongyou_chaoshou|chili_oil huajiao soy_sauce black_vinegar|hong you chao shou; wontons in red oil; spicy wontons; chili oil wontons; sichuan wontons
-zhong_shui_jiao|chili_oil soy_sauce|zhong dumplings; zhong shui jiao; sweet chili oil dumplings; chengdu dumplings
-guokui|huajiao cumin|guo kui; sichuan flatbread; guokui bread; chengdu pastry
-zhangcha_ya|huajiao shaoxing|tea smoked duck; zhang cha ya; camphor tea duck; smoked duck
-liangmian|chili_oil black_vinegar sesame_paste huajiao|ji si liang mian; sichuan cold noodles; chicken cold noodles; spicy cold noodles
-bang_bang_chicken|sesame_paste chili_oil huajiao|bang bang ji; bang bang chicken; bon bon chicken; shredded chicken sesame sauce
-mala_xiang_guo|doubanjiang dried_chili huajiao chili_oil|ma la xiang guo; mala dry pot; spicy stir fry pot; xiang guo
-douhua_fan|chili_oil soy_sauce|dou hua fan; tofu pudding rice; tofu flower rice; douhua
-ants_climbing_a_tree|doubanjiang soy_sauce|ma yi shang shu; ants on a tree; glass noodles with pork; ants climbing tree
-sweet_water_noodles|chili_oil sesame_paste soy_sauce|tian shui mian; sweet water noodles; chengdu sweet noodles; thick sweet noodles
+yuxiang_qiezi|pickled_chili doubanjiang black_vinegar ginger|yu xiang qie zi; fish fragrant eggplant; garlic eggplant; spicy eggplant; yuxiang eggplant|eggplant; garlic; ground pork; sugar; scallion
+yuxiang_rousi|pickled_chili doubanjiang black_vinegar ginger|yu xiang rou si; fish fragrant pork; shredded pork garlic sauce; yuxiang pork|pork; wood ear mushrooms; bamboo shoots; garlic; sugar; scallion
+kung_pao_chicken|dried_chili huajiao black_vinegar peanuts|gong bao chicken; kung po chicken; gongbao jiding; kung pao; gung bao chicken|chicken; scallion; garlic; ginger; sugar; starch
+dry_fried_green_beans|yacai dried_chili huajiao|gan bian si ji dou; dry fried string beans; sichuan green beans; dry fried beans|green beans; ground pork; garlic; scallion; oil
+la_zi_ji|dried_chili huajiao ginger|la zi ji; chongqing chicken; dry chili chicken; chili chicken; spicy chicken bites|chicken; garlic; sesame seeds; scallion; oil
+sichuan_hot_pot|doubanjiang dried_chili huajiao chili_oil sesame_oil|mala hot pot; chongqing hot pot; huoguo; spicy hot pot; sichuan huoguo|beef tallow; sliced beef; tripe; lotus root; tofu; garlic
+mao_xue_wang|doubanjiang dried_chili huajiao chili_oil|mao xue wang; duck blood stew; spicy blood stew; chongqing mao xue wang|duck blood; tripe; luncheon meat; eel; bean sprouts; garlic
+fuqi_feipian|chili_oil huajiao soy_sauce peanuts|fu qi fei pian; husband and wife lung slices; couple lung slices; beef offal salad|beef shank; tripe; beef heart and tongue; celery; cilantro; sesame seeds
+kou_shui_ji|chili_oil huajiao black_vinegar sesame_paste|kou shui ji; saliva chicken; mouth watering chicken; drool chicken|poached chicken; garlic; peanuts; sesame seeds; scallion; sugar
+bobo_ji|chili_oil huajiao sesame_seeds|bo bo ji; chicken skewers in chili oil; bowl chicken; leshan bobo chicken|chicken; chicken gizzards; lotus root; potato; tofu skin; chicken broth
+suan_cai_yu|suancai pickled_chili huajiao ginger|suan cai yu; fish with pickled greens; sour cabbage fish; pickled fish soup|grass carp or snakehead; egg white; garlic; starch; scallion
+suan_la_fen|chili_oil black_vinegar huajiao peanuts|suan la fen; hot and sour glass noodles; sweet potato noodle soup; hot and sour noodles|sweet potato noodles; minced pork; soybeans; preserved vegetables; garlic; cilantro
+hongyou_chaoshou|chili_oil huajiao soy_sauce black_vinegar|hong you chao shou; wontons in red oil; spicy wontons; chili oil wontons; sichuan wontons|ground pork; thin wonton wrappers; garlic; scallion; sugar
+zhong_shui_jiao|chili_oil soy_sauce|zhong dumplings; zhong shui jiao; sweet chili oil dumplings; chengdu dumplings|ground pork; dumpling wrappers; garlic; sugar; ginger
+guokui|huajiao cumin|guo kui; sichuan flatbread; guokui bread; chengdu pastry|wheat flour; pork or beef; lard; scallion; sesame seeds
+zhangcha_ya|huajiao shaoxing|tea smoked duck; zhang cha ya; camphor tea duck; smoked duck|whole duck; tea leaves; camphor leaves; ginger; steamed buns
+liangmian|chili_oil black_vinegar sesame_paste huajiao|ji si liang mian; sichuan cold noodles; chicken cold noodles; spicy cold noodles|thin wheat noodles; bean sprouts; cucumber; shredded chicken; garlic; sugar
+bang_bang_chicken|sesame_paste chili_oil huajiao|bang bang ji; bang bang chicken; bon bon chicken; shredded chicken sesame sauce|poached chicken; cucumber; sesame seeds; scallion; sugar
+mala_xiang_guo|doubanjiang dried_chili huajiao chili_oil|ma la xiang guo; mala dry pot; spicy stir fry pot; xiang guo|beef or shrimp; lotus root; potato; cauliflower; mushrooms; garlic
+douhua_fan|chili_oil soy_sauce|dou hua fan; tofu pudding rice; tofu flower rice; douhua|soft tofu; rice; garlic; scallion; cilantro
+ants_climbing_a_tree|doubanjiang soy_sauce|ma yi shang shu; ants on a tree; glass noodles with pork; ants climbing tree|mung bean noodles; ground pork; garlic; ginger; scallion
+sweet_water_noodles|chili_oil sesame_paste soy_sauce|tian shui mian; sweet water noodles; chengdu sweet noodles; thick sweet noodles|thick wheat noodles; brown sugar; garlic; sesame seeds; peanuts

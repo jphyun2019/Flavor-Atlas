@@ -1,53 +1,53 @@
-pierogi|sour_cream|pierogi; perogies; pierogies; pierogi ruskie
-bigos|juniper_berry bay_leaf allspice dried_porcini|bigos; hunter's stew; polish stew
-zurek|marjoram|zurek; sour rye soup; zur
-borscht|dill sour_cream|borscht; borsch; borshch; beet soup; barszcz
-golabki||golabki; cabbage rolls; holubtsi; balandeliai
-kotlet_schabowy||kotlet schabowy; polish pork cutlet
-placki_ziemniaczane|sour_cream|potato pancakes; placki; draniki; deruny
-rosol|parsley|rosol; polish chicken soup
-kielbasa|marjoram|kielbasa; polish sausage; kovbasa
-varenyky|sour_cream|varenyky; vareniki; ukrainian dumplings
-cepelinai|sour_cream|cepelinai; zeppelins; lithuanian dumplings
-saltibarsciai|dill kefir|saltibarsciai; cold beet soup; chlodnik; pink soup
-paczki||paczki; polish doughnuts
-kugelis|sour_cream|kugelis; potato pudding
-pelekie_zirni||pelekie zirni; grey peas bacon
-mulgipuder||mulgipuder; potato barley mash
-kepta_duona||kepta duona; fried garlic bread
-nalesniki|quark|nalesniki; polish crepes; nalysnyky
-flaki|marjoram|flaki; polish tripe soup
-kopytka||kopytka; potato dumplings polish
-kluski_slaskie||kluski slaskie; silesian dumplings
-pyzy||pyzy; potato dumplings
-uszka|dried_porcini|uszka; mushroom dumplings
-zapiekanka||zapiekanka; polish pizza baguette
-kaszanka|marjoram|kaszanka; blood sausage polish
-mizeria|dill sour_cream|mizeria; cucumber salad sour cream
-sledz||sledz; herring polish; herring in oil
-zrazy|dill_pickle|zrazy; beef roulades polish
-faworki||faworki; chrust; angel wings
-oscypek|cranberry|oscypek; smoked sheep cheese
-golonka|horseradish|golonka; pork knuckle polish
-zupa_pomidorowa|dill|tomato soup polish; zupa pomidorowa
-kholodets|horseradish|kholodets; meat jelly; studzienina; aspic
-halushky|salo|halushky; galushki; ukrainian dumplings
-banosh|salo sour_cream|banosh; hutsul cornmeal
-kutia|poppy_seed|kutia; kutya; christmas wheat
-bograch|paprika|bograch; hutsul goulash
-koldunai|sour_cream|koldunai; lithuanian ravioli
-bulviniai_vedarai||vedarai; potato sausage
-spurgos||spurgos; lithuanian doughnuts
-rupjmaizes_kartojums||rupjmaizes kartojums; rye bread dessert
-skabenu_zupa|sorrel|sorrel soup; skabenu zupa; shchavel
-herring_under_a_fur_coat||herring under a fur coat; shuba; dressed herring
-verivorst|lingonberry|verivorst; estonian blood sausage
-kama|kefir|kama; roasted grain flour
-kohuke||kohuke; curd snack bar
-rosolje||rosolje; beet herring salad
-mulgikapsad||mulgikapsad; sauerkraut barley stew
-hernesupp||hernesupp; estonian pea soup
-kiluvoileib|dill|kiluvoileib; sprat sandwich
-eesti_kartulisalat|dill_pickle|estonian potato salad; kartulisalat
-verashchaka||verashchaka; machanka
-varskes_apkepas|quark|varskes apkepas; curd casserole
+pierogi|sour_cream|pierogi; perogies; pierogies; pierogi ruskie|flour dough; potato; twaróg cheese; onion; butter
+bigos|juniper_berry bay_leaf allspice dried_porcini|bigos; hunter's stew; polish stew|sauerkraut; cabbage; pork; kielbasa; prunes; red wine
+zurek|marjoram|zurek; sour rye soup; zur|fermented rye starter; white sausage; hard-boiled egg; potato; garlic; bacon
+borscht|dill sour_cream|borscht; borsch; borshch; beet soup; barszcz|beetroot; cabbage; potato; beef; carrot; tomato
+golabki||golabki; cabbage rolls; holubtsi; balandeliai|cabbage; ground pork; rice; tomato sauce; onion
+kotlet_schabowy||kotlet schabowy; polish pork cutlet|pork loin; breadcrumbs; egg; flour; lard
+placki_ziemniaczane|sour_cream|potato pancakes; placki; draniki; deruny|potato; onion; egg; flour; oil
+rosol|parsley|rosol; polish chicken soup|chicken; egg noodles; carrot; parsley root; leek; onion
+kielbasa|marjoram|kielbasa; polish sausage; kovbasa|pork; garlic; black pepper; sausage casing; smoke
+varenyky|sour_cream|varenyky; vareniki; ukrainian dumplings|flour dough; potato or cabbage or cherries; onion; butter
+cepelinai|sour_cream|cepelinai; zeppelins; lithuanian dumplings|grated potato; ground pork; onion; bacon; potato starch
+saltibarsciai|dill kefir|saltibarsciai; cold beet soup; chlodnik; pink soup|beetroot; cucumber; hard-boiled egg; scallion; boiled potato
+paczki||paczki; polish doughnuts|flour; yeast; egg yolks; rose hip jam; butter; sugar glaze
+kugelis|sour_cream|kugelis; potato pudding|grated potato; bacon; eggs; milk; onion
+pelekie_zirni||pelekie zirni; grey peas bacon|grey peas; smoked bacon; onion; kefir
+mulgipuder||mulgipuder; potato barley mash|potato; pearl barley; bacon; onion; butter
+kepta_duona||kepta duona; fried garlic bread|rye bread; garlic; oil; cheese; mayonnaise
+nalesniki|quark|nalesniki; polish crepes; nalysnyky|flour; eggs; milk; sugar; butter
+flaki|marjoram|flaki; polish tripe soup|beef tripe; beef broth; carrot; celery root; ginger; paprika
+kopytka||kopytka; potato dumplings polish|potato; flour; egg; onion; bacon
+kluski_slaskie||kluski slaskie; silesian dumplings|potato; potato starch; egg; gravy
+pyzy||pyzy; potato dumplings|raw and cooked potato; potato starch; ground meat; onion; bacon
+uszka|dried_porcini|uszka; mushroom dumplings|flour dough; onion; breadcrumbs; butter
+zapiekanka||zapiekanka; polish pizza baguette|baguette; mushrooms; cheese; ketchup; onion
+kaszanka|marjoram|kaszanka; blood sausage polish|pig's blood; buckwheat; pork offal; onion; casing
+mizeria|dill sour_cream|mizeria; cucumber salad sour cream|cucumber; lemon; salt; sugar
+sledz||sledz; herring polish; herring in oil|salted herring; onion; oil or sour cream; apple; vinegar
+zrazy|dill_pickle|zrazy; beef roulades polish|beef; bacon; mustard; onion; rye bread
+faworki||faworki; chrust; angel wings|flour; egg yolks; sour cream; spirit; powdered sugar; lard
+oscypek|cranberry|oscypek; smoked sheep cheese|smoked sheep's milk cheese
+golonka|horseradish|golonka; pork knuckle polish|pork knuckle; onion; carrot; beer; mustard; bay leaf
+zupa_pomidorowa|dill|tomato soup polish; zupa pomidorowa|tomato; chicken broth; sour cream; rice or noodles; carrot
+kholodets|horseradish|kholodets; meat jelly; studzienina; aspic|pork trotters; beef or chicken; garlic; carrot; bay leaf
+halushky|salo|halushky; galushki; ukrainian dumplings|flour; egg; onion; butter
+banosh|salo sour_cream|banosh; hutsul cornmeal|cornmeal; bryndza; mushrooms; butter
+kutia|poppy_seed|kutia; kutya; christmas wheat|wheat berries; honey; walnuts; raisins
+bograch|paprika|bograch; hutsul goulash|beef; pork; potato; onion; carrot; bell pepper
+koldunai|sour_cream|koldunai; lithuanian ravioli|flour dough; ground pork or lamb; onion; butter
+bulviniai_vedarai||vedarai; potato sausage|potato; bacon; onion; milk; pork casing
+spurgos||spurgos; lithuanian doughnuts|curd cheese; flour; eggs; sugar; powdered sugar; oil
+rupjmaizes_kartojums||rupjmaizes kartojums; rye bread dessert|rye bread crumbs; whipped cream; cranberry or lingonberry jam; sugar; cinnamon
+skabenu_zupa|sorrel|sorrel soup; skabenu zupa; shchavel|pork; potato; barley; hard-boiled egg; sour cream
+herring_under_a_fur_coat||herring under a fur coat; shuba; dressed herring|salted herring; beetroot; potato; carrot; mayonnaise; egg
+verivorst|lingonberry|verivorst; estonian blood sausage|pig's blood; barley; pork; onion; marjoram; casing
+kama|kefir|kama; roasted grain flour|roasted barley flour; rye flour; oat flour; pea flour; sugar; berries
+kohuke||kohuke; curd snack bar|sweet curd; chocolate glaze; sugar; butter; vanilla
+rosolje||rosolje; beet herring salad|beetroot; salted herring; potato; pickles; apple; sour cream
+mulgikapsad||mulgikapsad; sauerkraut barley stew|sauerkraut; pork; pearl barley; onion; sugar
+hernesupp||hernesupp; estonian pea soup|split peas; smoked pork; barley; carrot; onion
+kiluvoileib|dill|kiluvoileib; sprat sandwich|rye bread; pickled sprats; butter; hard-boiled egg; scallion
+eesti_kartulisalat|dill_pickle|estonian potato salad; kartulisalat|potato; carrot; peas; sausage; egg; mayonnaise
+verashchaka||verashchaka; machanka|pork ribs; sausage; onion; beet kvass; flour; allspice
+varskes_apkepas|quark|varskes apkepas; curd casserole|eggs; semolina; sugar; raisins; sour cream
