@@ -1,7 +1,7 @@
 // @ts-nocheck
 // The hand-made sprites (drawn in code, ported from the single-file page): DA for dishes, IA for
 // ingredients, and the ingredient templates. Pure (no DOM) so tests and the server can draw them.
-import { SZ, G, px, at, el, rc, sh, inE, scat, strands, dot, swirl, mound, hash, K, bowl, pot, plate, curryPlate, tray, stamp, line, skillet, board, basket, basketFront, steamer, steamerFront, sleeveFront } from './engine.js';
+import { SZ, G, px, at, el, rc, sh, inE, scat, strands, dot, swirl, mound, hash, K, bowl, pot, plate, curryPlate, tray, stamp, line, skillet, board, basket, basketFront, steamer, steamerFront, sleeveFront, noodles, glassBowl } from './engine.js';
 
 /** A sprite plotted pixel by pixel: 24 rows of colour letters, '.' is empty. */
 const art=(g,rows,pal)=>rows.forEach((r,y)=>[...r].forEach((k,x)=>px(g,x,y,pal[k])));
@@ -17,6 +17,12 @@ const skewer=(g,x,y)=>{line(g,x,y+2,x+19,y+2,'#e8c48a');for(let i=0;i<3;i++)stam
 /** A chip standing up, h pixels tall. */
 const chip=(g,x,y,h)=>{rc(g,x,y,2,h,'#f5c242');rc(g,x,y,1,h,'#fff0a8');rc(g,x+2,y+1,1,h,'#9a6420');px(g,x+1,y,'#fff0a8')};
 const lemon=(g,x,y)=>stamp(g,x,y,['LLLL','YwwY','.YY.'],{L:'#ffe94a',Y:'#e0b820',w:'#fffbe0'});
+/** The same stamp at several spots; a third value of 1 flips it. */
+const each=(g,at,rows,pal)=>at.forEach(([x,y,f])=>stamp(g,x,y,rows,pal,!!f));
+/** A thin French fry standing up, h pixels tall. */
+const fry=(g,x,y,h)=>{rc(g,x,y,2,h,'#f0b840');rc(g,x,y,1,h,'#ffe08a');px(g,x+1,y,'#ffe08a')};
+/** A curled shrimp and its colours. */
+const SHRIMP=['..oooo..', '.ohphpo.', 'ohpoophr', 'opo..oRr', 'ohpo....', '.oppo...'],SHRIMP_C={ o: '#b8421e', h: '#ffd2b0', p: '#f58a52', r: '#ff6a3a', R: '#d84420' };
 
 const DA={
  sundubu_jjigae(g,R){const C=pot(g,{fill:'#d23f26'},R);scat(g,R,C,3,K.tofu,3,3);K.yolk(g,11,9);scat(g,R,C,4,K.green,2);scat(g,R,C,5,dot('#f37042'))},
@@ -150,6 +156,164 @@ const DA={
   [[6,5],[1,7],[11,8],[3,11],[10,14],[1,14]].forEach(([x,y])=>stamp(g,x,y,['.....dddddd','.dddwwcccrd','dwwcccrrrrd','drrrrrrrmd.','.ddddddddd.'],{'d':'#5a1408','w':'#fff0d8','c':'#f3d9b0','r':'#e04a28','m':'#a82010'}));
   stamp(g,15,11,['..xxxx..','.xeeeex.','xeeyyyex','xeyyyokx','xkeeeekx','.xxxxxx.'],{'x':'#3a2010','e':'#ffffff','y':'#f0a020','o':'#d07810','k':'#d8cbb0'});
   [[9,10],[7,16],[14,7]].forEach(([x,y])=>stamp(g,x,y,['an','nn'],{'a':'#8ad048','n':'#3a8a28'}));},
+ // common dishes from around the world
+ sushi(g) { board(g);
+   const nig = ['..kkkkkk.', '.kaabaabk', 'kabaabaak', 'kccccccck', 'kwwwwwwsk', 'kwwwwwssk', '.kkkkkkk.'];
+   stamp(g, 2, 5, nig, { k: '#8a4a30', a: '#ff9a5e', b: '#ffd9b8', c: '#e0703a', w: '#fffdf4', s: '#d8d0bc' });
+   stamp(g, 12, 5, nig, { k: '#7a2430', a: '#e0405a', b: '#ff8a98', c: '#a82440', w: '#fffdf4', s: '#d8d0bc' });
+   const maki = f => ({ n: '#20332c', N: '#3c5a4a', w: '#fffdf4', s: '#d8d0bc', f, F: sh(f, .4) });
+   const M = ['.NNNN.', 'NwwwwN', 'nwFfwn', 'nwffsn', 'nwsssn', 'nnnnnn', '.nnnn.'];
+   stamp(g, 2, 12, M, maki('#7cc04a')); stamp(g, 8, 12, M, maki('#f07a42')); stamp(g, 14, 12, M, maki('#f2c030'));
+   stamp(g, 20, 16, ['ga', 'gg'], { g: '#7cb045', a: '#b4dc78' }); },
+ onigiri(g) { plate(g);
+   each(g, [[11, 3], [2, 6]], ['.....ddd....', '....dwwwd...', '...dwwwwcd..', '...dwwwwcd..', '..dwwwwwwcd.', '..dwwwwwwcd.', '.dwwnnnnwwcd', '.dwwnNnnwccd', 'dwwwnNnnwccd', 'dwwcnNnnccpd', 'dcccnnnncppd', '.dddddddddd.'], { d: '#9a8f78', w: '#fffef8', c: '#e9e2d0', p: '#cfc5ac', n: '#1e2f28', N: '#3f5c4c' });
+   stamp(g, 15, 15, ['.yyy.', 'yhhyY', 'yhyyY', '.YYY.'], { y: '#f6cc30', h: '#ffee94', Y: '#c8941c' }); },
+ tempura(g) { basket(g);
+   stamp(g, 9, 1, ['...gg...', '..gGgg..', '.gGgGgg.', '.ggGggg.', '.gGgGgg.', '..hGgh..', '..hhgg..', '...hg...'], { g: '#4a9a3a', G: '#8ccc5e', h: '#f8d890' });
+   const S = ['.......rR.r', '......rRRrR', '.......RRr.', '.....hhkR..', '....hwghk..', '...hwggdk..', '..hwghgdk..', '.hwggdgk...', '.hgwggdk...', 'hwggdgk....', 'hggdgk.....', '.hggdk.....', '..kkk......'], P = { r: '#ff7a48', R: '#d04422', h: '#ffeab0', w: '#fff6d8', g: '#f2c264', d: '#d0903a', k: '#9a5c20' };
+   each(g, [[12, 2], [1, 1, 1], [6, 4]], S, P);
+   basketFront(g); },
+ takoyaki(g) { tray(g, '#e8d4a8');
+   each(g, [[1, 4], [8, 4], [15, 4], [1, 11], [8, 11], [15, 11]], ['..kkkk.', '.ksssSk', 'kswsswk', 'ksswwsk', 'kgsnssk', 'kgggSgk', '.kgggk.', '..kkk..'], { k: '#5a2c10', s: '#8a3f16', S: '#6a2c0e', w: '#fff4d8', g: '#e0a050', n: '#5aa03a' });
+   line(g, 18, 1, 20, 6, '#e8c890'); px(g, 18, 1, '#fff0c8'); },
+ omurice(g) { plate(g);
+   el(g, 12, 13, 8.6, 5, '#b87a18');
+   el(g, 12, 11.8, 8.6, 5.2, (x, y) => y > 14 ? '#e0a42a' : x + y * 1.6 < 21 ? '#fff0a0' : '#fcd24a');
+   const P = { r: '#d8281c', R: '#ff6a50' };
+   stamp(g, 5, 8, ['..R....R....R.', '.Rrr..Rrr..Rrr', '.r.rr.r.rr.r.r', 'rr..rrr..rrr..', '.....r....r...'], P);
+   K.leaf(g, 18, 15); K.leaf(g, 20, 14); K.tom(g, 4, 15); },
+ bibimbap(g) { bowl(g, { body: '#b98a4e', rim: '#e0b878', fill: '#fbf3e0' });
+   // six toppings in wedges round a fried egg
+   const W = ['#4a9a38', '#f08a2a', '#8a4e2a', '#f4e8b0', '#c8402a', '#7a5a40'];
+   el(g, 12, 9.2, 9, 4.6, (x, y) => { const a = (Math.atan2((y + .5 - 9.2) * 2, x + .5 - 12) / Math.PI / 2 + 1.04) % 1, c = W[Math.floor(a * 6) % 6]; return (x + y * 2) % 4 === 0 ? sh(c, .3) : (x + y * 2) % 4 === 2 ? sh(c, -.16) : c; });
+   stamp(g, 8, 5, ['..wwww..', '.wwwwww.', 'wwyyyyww', 'wwyYyyww', 'cwyyyoww', '.cwooww.', '..cccc..'], { w: '#fffef6', c: '#dcd2b8', y: '#ffb020', Y: '#ffe08a', o: '#e8860e' }); },
+ kung_pao_chicken(g) { plate(g); el(g, 12, 14.4, 8.6, 3.8, '#7a2a10');
+   const C = ['.kkkk.', 'khhgmk', 'khgmmk', 'kgmmdk', '.kkkk.'], P = { k: '#5a2008', h: '#f6b46a', g: '#d8803a', m: '#b85e24', d: '#8a3e14' };
+   each(g, [[9, 6], [4, 8], [14, 8], [9, 11], [3, 13], [15, 13]], C, P);
+   for (const [x, y] of [[13, 7], [2, 11], [8, 16]]) stamp(g, x, y, ['..rR', 'rRRx', 'xx..'], { r: '#f04a30', R: '#c01e14', x: '#7a0e0a' });
+   for (const [x, y] of [[8, 9], [14, 12], [12, 16], [18, 12]]) stamp(g, x, y, ['nnN', 'NNd'], { n: '#fff4d0', N: '#f0d090', d: '#b88a4a' });
+   for (const [x, y] of [[7, 7], [13, 10], [7, 12], [13, 15]]) stamp(g, x, y, ['ab', 'ba'], { a: '#c4ec90', b: '#4a9a34' }); },
+ yangzhou_fried_rice(g) { plate(g); el(g, 12, 12.6, 8.4, 5.4, '#b88430');
+   el(g, 12, 11.4, 8, 5.6, (x, y) => { const k = (x * 3 + y * 5) % 7; const c = k === 0 ? '#fff6d4' : k === 3 ? '#e0b458' : '#f6dc98'; return y > 14 ? sh(c, -.14) : c; });
+   for (const [x, y] of [[8, 8], [14, 9], [5, 12], [11, 13], [17, 13]]) stamp(g, x, y, ['ab', 'bc'], { a: '#b0e070', b: '#5aac3a', c: '#3a7a28' });
+   for (const [x, y] of [[11, 7], [6, 10], [16, 11], [8, 14]]) rc(g, x, y, 2, 1, '#f07a28');
+   for (const [x, y] of [[10, 10], [14, 14]]) { rc(g, x, y, 3, 2, '#ffd23a'); rc(g, x, y, 2, 1, '#fff09a'); }
+   stamp(g, 14, 4, SHRIMP, SHRIMP_C, true); stamp(g, 3, 13, SHRIMP, SHRIMP_C); },
+ tom_yum_goong(g) { bowl(g, { body: '#f4efe4', band: '#3a6ea8', fill: '#f4b064' });
+   for (const [x, y] of [[5, 10], [10, 12], [15, 11], [12, 8]]) rc(g, x, y, 2, 1, '#e8602a');
+   stamp(g, 4, 5, SHRIMP, SHRIMP_C); stamp(g, 13, 7, SHRIMP, SHRIMP_C, true);
+   stamp(g, 9, 10, ['.mmm.', 'mMmmd', '.www.'], { m: '#c89868', M: '#f0d0a0', d: '#8a5c34', w: '#fff2d8' });
+   K.leaf(g, 11, 7); K.leaf(g, 17, 12); K.chili(g, 7, 12); K.chili(g, 14, 13);
+   line(g, 14, 2, 11, 6, '#d8e88a'); line(g, 15, 2, 12, 6, '#9ab84a'); },
+ butter_chicken(g) { curryPlate(g, '#e8742a', '#f79a48');
+   each(g, [[13, 10], [17, 12], [12, 14]], ['.hhh.', 'hggmd', 'gmmdd', '.ddd.'], { h: '#ffc884', g: '#f09440', m: '#cc6420', d: '#98420f' });
+   for (const [x, y] of [[18, 11], [19, 11], [11, 13], [12, 13], [13, 13], [17, 16], [18, 16], [19, 15]]) px(g, x, y, '#fff4e0');
+   K.leaf(g, 16, 14); K.leaf(g, 7, 8); },
+ biryani(g) { pot(g, { body: '#a85a34', fill: '#e0a030' });
+   el(g, 12, 8.4, 8.2, 5.6, (x, y) => { const k = (x + y * 3) % 8; const c = k < 2 ? '#fffdf2' : k === 4 ? '#f58a24' : k === 6 ? '#fff0c0' : '#ffc93e'; return y > 11 ? sh(c, -.16) : c; }, (x, y) => y < 13);
+   stamp(g, 4, 5, ['..kkkk..wW', '.khhggkwwW', 'khhggmmw..', 'khgmgmdk..', '.kgmmdk...', '..kkkk....'], { k: '#6a2a0c', h: '#f0a050', g: '#d0702a', m: '#b05018', d: '#8a3a10', w: '#fffaf0', W: '#d0c0a0' });
+   for (const [x, y] of [[15, 6], [17, 9], [12, 9]]) rc(g, x, y, 3, 1, '#9a4a1c');
+   K.leaf(g, 13, 3); K.leaf(g, 10, 11); K.leaf(g, 18, 6); },
+ samosa(g) { plate(g);
+   const S = ['......kk......', '.....khhk.....', '....khhggk....', '....khgggk....', '...khhgggdk...', '...khggbgdk...', '..khhgggggdk..', '..khgbggggdk..', '.khhggggbgddk.', '.kgggggggggdk.', 'kLlLlLlLlLlLdk', '.kdkdkdkdkdkk.'], P = { k: '#7a4212', h: '#ffd884', g: '#ecaa48', d: '#c07a26', b: '#b06a20', L: '#ffe6a4', l: '#d08c34' };
+   stamp(g, 9, 2, S, P); stamp(g, 1, 5, S, P);
+   el(g, 17.5, 16.5, 3.6, 2.2, '#d8d0c0'); rc(g, 16, 15, 4, 2, '#5aa838'); rc(g, 16, 15, 2, 1, '#a4dc70'); },
+ masala_dosa(g) { plate(g);
+   for (let t = 1; t < 23; t++) { const y = 10 - Math.round(t * .22); for (let u = 0; u < 7; u++) { const c = ['#ffe2a0', '#f8c870', '#eeae50', '#e29a3c', '#d08430', '#b86c22', '#8a4a14'][u]; px(g, t, y + u, u > 0 && u < 5 && (t * 2 + u * 3) % 9 === 0 ? '#b06420' : c); } }
+   stamp(g, 1, 9, ['.kk.', 'kyyk', 'kyok', 'kygk', 'kyyk', 'kyok', '.kk.'], { k: '#8a4a14', y: '#ffd850', o: '#e89a20', g: '#6cb83c' });
+   el(g, 7.5, 16.8, 3.4, 2, '#b8b0a0'); el(g, 7.5, 16.4, 2.5, 1.3, '#fffdf0'); px(g, 7, 16, '#6cb83c');
+   el(g, 15.5, 16, 3.6, 2.2, '#b8b0a0'); el(g, 15.5, 15.6, 2.7, 1.5, '#d8642a'); px(g, 14, 15, '#ffa860'); px(g, 16, 15, '#3e8e30'); },
+ hummus(g) { plate(g);
+   el(g, 12, 14.2, 9, 4.6, '#b8904e');
+   el(g, 12, 13.6, 9, 4.6, '#fbeac0'); el(g, 12, 13.8, 6.6, 3.2, '#d4ae68'); el(g, 12, 14.2, 6.4, 2.9, '#f2d89c');
+   el(g, 12, 14.4, 4.4, 1.7, '#d09a14'); el(g, 11.4, 14, 3.2, 1, '#f8d440');
+   for (const [x, y] of [[9, 12], [12, 13], [14, 12]]) stamp(g, x, y, ['.aa.', 'abbc', '.cc.'], { a: '#fff4cc', b: '#eec480', c: '#9a6a2c' });
+   for (const [x, y] of [[4, 14], [6, 16], [17, 16], [19, 13]]) rc(g, x, y, 2, 1, '#d0482a');
+   K.leaf(g, 7, 10); K.leaf(g, 14, 16);
+   stamp(g, 13, 2, ['....ddd..', '..ddwwwd.', '.dwwcwwbd', 'dwwwwwcwd', 'dcwbwwwcd', 'dccwwwccd', '.dccwccd.', '..ddddd..'], { d: '#9a6630', w: '#fbe4b0', c: '#e6be7c', b: '#b87a3a' }); },
+ falafel(g) { basket(g);
+   const B = ['..kkkk..', '.khhggk.', 'khhgmggk', 'khgggmgk', 'kgmggddk', 'kggmgddk', '.kddddk.', '..kkkk..'], P = { k: '#5a3010', h: '#e8ae58', g: '#b87a30', m: '#8a5420', d: '#8a5420' };
+   stamp(g, 8, 2, B, P); stamp(g, 1, 5, B, P);
+   stamp(g, 15, 5, ['..kkkk..', '.kgGgGk.', 'kgGLgGgk', 'kGgGgLGk', 'kgLgGgGk', 'kGgGLgGk', '.kgGgGk.', '..kkkk..'], { k: '#6a3c14', g: '#8cbc48', G: '#6a9a34', L: '#c8e486' });
+   stamp(g, 8, 8, B, P); K.leaf(g, 6, 4); K.leaf(g, 16, 3); basketFront(g); },
+ paella(g) { skillet(g, '#f2b426');
+   for (let y = 11; y < 19; y++) for (let x = 3; x < 19; x++) if (inE(11, 14.6, 8.2, 3.7)(x, y)) { const k = (x * 3 + y * 5) % 7; if (k === 0) px(g, x, y, '#ffe48a'); if (k === 4) px(g, x, y, '#d88e18'); }
+   // Valencian paella: chicken, flat green beans, butter beans and rosemary, no seafood
+   each(g, [[3, 9], [11, 8], [8, 13]], ['.kkkkk.', 'khhggmk', 'khgggmk', 'kggmmdk', '.kkkkk.'], { k: '#6a2e0c', h: '#ffc878', g: '#e08c3a', m: '#c06a24', d: '#94481a' });
+   for (const [x, y] of [[9, 11], [4, 15], [15, 14], [14, 17]]) { line(g, x, y, x + 3, y - 1, '#7cc84a'); line(g, x, y + 1, x + 3, y, '#3e8a30'); }
+   for (const [x, y] of [[8, 16], [16, 12], [6, 14]]) { rc(g, x, y, 2, 1, '#fffbe8'); px(g, x + 1, y + 1, '#d8c89c'); }
+   for (const [x, y] of [[13, 13], [6, 17]]) rc(g, x, y, 2, 1, '#e03a22');
+   stamp(g, 8, 6, ['g..g..', '.gGg.g', 'GgGgG.', '..g.g.'], { g: '#4a8a4a', G: '#8abc7a' }); },
+ spaghetti_and_meatballs(g) { plate(g); noodles(g, 12, 12.6, 8.6, 4.8, '#f0c45a', '#ffe89a');
+   el(g, 12, 9.8, 6.4, 3.2, '#a81e10'); el(g, 12, 9.4, 6, 2.8, '#dc3a20');
+   for (const [x, y] of [[5, 12], [6, 13], [17, 12], [16, 13], [12, 13]]) rc(g, x, y, 2, 2, '#dc3a20');
+   each(g, [[5, 6], [13, 6], [9, 3]], ['.kkkk.', 'khhggk', 'khgmgk', 'kgmgdk', 'kggddk', '.kkkk.'], { k: '#4e200c', h: '#d08a54', g: '#a05c30', m: '#7e4220', d: '#7e4220' });
+   K.leaf(g, 11, 9); K.leaf(g, 12, 2); for (const [x, y] of [[8, 10], [15, 11], [10, 11]]) px(g, x, y, '#fff6dc'); },
+ tiramisu(g) { plate(g);
+   stamp(g, 3, 3, [
+    '.....ccccccccccc..', '....cCcccCccccccc.', '...ccccCcccccCccc.', '..cCcccccccCcccccc', '.ccccCccccccccCcww', 'cccccccccCccccwwww', 'wwwwwwwwwwwwwwwwWs', 'wwwwwwwwwwwwwwwWss', 'sSssSssSssSssSsSsw', 'ssSssSssSssSssSsww', 'wwwwwwwwwwwwwwwwWs', 'sSssSssSssSssSsSs.', 'ssSssSssSssSssSs..', 'WWWWWWWWWWWWWWW...'],
+    { c: '#5c2e16', C: '#8a5230', w: '#fff6e0', W: '#e6d2ac', s: '#c08a50', S: '#8e5a2c' });
+   rc(g, 8, 1, 2, 3, '#7a4222'); rc(g, 8, 1, 1, 3, '#a86a40'); K.leaf(g, 10, 2); },
+ french_onion_soup(g) { bowl(g, { body: '#a86034', rim: '#d0925c', fill: '#7a3c14' });
+   el(g, 12, 9.6, 7.8, 3.4, '#a8641c'); el(g, 12, 8.8, 7.8, 3.6, (x, y) => x + y * 2 < 24 ? '#ffe690' : (x * 5 + y * 3) % 11 === 0 ? '#c87a20' : '#f8c848');
+   for (const [x, y, n] of [[4, 11, 4], [7, 13, 2], [15, 12, 5], [18, 10, 3]]) { rc(g, x, y, 2, n, '#f8c848'); px(g, x, y + n - 1, '#ffe690'); px(g, x + 1, y + n - 1, '#d0902a'); }
+   for (const [x, y] of [[8, 8], [13, 10], [15, 7]]) { rc(g, x, y, 2, 1, '#b8661a'); }
+   K.leaf(g, 11, 7); },
+ steak_frites(g) { plate(g);
+   for (const [x, y, n] of [[14, 7, 7], [16, 5, 9], [18, 6, 8], [20, 8, 6]]) fry(g, x, y, n);
+   for (const [x, y] of [[13, 14], [15, 12], [16, 16]]) for (let t = 0; t < 6; t++) { px(g, x + t, y - (t >> 1), '#ffe08a'); px(g, x + t, y + 1 - (t >> 1), '#e0982c'); }
+   stamp(g, 1, 7, ['...kkkkkk.....', '..khhgggkkk...', '.khgxggxgghk..', 'khgxggxggxghk.', 'kgxggxggxgggk.', 'kgggxggxggxgdk', 'kfggggxggxggdk', '.kfddgggxgddfk', '..kfffdddddfk.', '...kkkkkkkkk..'], { k: '#3a1608', h: '#c87a4a', g: '#96502a', x: '#4e220e', d: '#723616', f: '#f0d0a0' });
+   stamp(g, 6, 9, ['yYy', 'yyo'], { y: '#ffe878', Y: '#fff8c8', o: '#e0b030' }); K.leaf(g, 4, 17); },
+ hamburger(g) { tray(g, '#fbf3e0');
+   // checked paper under the burger
+   for (let y = 10; y < 18; y++) for (let x = 2; x < 22; x++) if (((x >> 1) + (y >> 1)) % 2) px(g, x, y, '#e8604a');
+   stamp(g, 3, 1, ['.....hhhhhhh......', '...hhshhshhhbb....', '..hshhhbbbsbbbb...', '.hhhhsbbbbbbsbbb..', '.hhbbbbbsbbbbbbd..', 'hbbbbbbbbbbbbbbdd.', 'dbbbbbbbbbbbbbddd.', 'gLgGgLLgGgLgGgLgGg', '.rRrrrrrRrrrrrRrr.', 'yyyyyyyyyyyyyyyyyy', 'mMmmyymMmmmymmMmmm', 'mmmMmyMmmmMmmmmmnn', '.nnnnnnnnnnnnnnnn.', 'hbbbbbbbbbbbbbbbdd', '.bbbbbbbbbbbbbddd.', '..dddddddddddddd..'],
+    { h: '#ffcf7e', b: '#e09a40', d: '#b06a22', s: '#fff6da', g: '#5cb038', G: '#3c8428', L: '#a0dc60', r: '#e8402a', R: '#ff8466', y: '#ffc428', m: '#8a4a22', M: '#b06c3c', n: '#5c2c10' }); },
+ hot_dog(g) { plate(g);
+   stamp(g, 1, 6, ['..hhhhhhhhhhhhhhhhhh..', '.hbbbbbbbbbbbbbbbbbbd.', '.rRRRRRRRRRRRRRRRRRRr.', 'rRryyrrryyrrryyrrryyrr', 'rryrryryrryryrryryrryx', 'rrrrrryyrrryyrrryyrrrx', '.xxxxxxxxxxxxxxxxxxxx.', 'hhhhhhhhhhhhhhhhhhhhbd', 'hbbbbbbbbbbbbbbbbbbbdd', '.bbbbbbbbbbbbbbbbbddd.', '..dddddddddddddddddd..'], { h: '#ffdc96', b: '#eaac56', d: '#b87430', r: '#c84a2a', R: '#f08a60', x: '#82260f', y: '#ffd63a' }); },
+ mac_and_cheese(g) { skillet(g, '#c8741a'); el(g, 11, 13.4, 8, 3.8, '#e0921e');
+   const A = ['.yhhy.', 'yyyyyo', 'yo..yo', 'oo..oo'], B = ['yh..yh', 'yy..yo', 'yyhyyo', '.oooo.'], P = { y: '#ffd040', h: '#fff2a8', o: '#b8640e' };
+   each(g, [[8, 8], [3, 10], [14, 10], [8, 15]], A, P); each(g, [[9, 11], [3, 14], [14, 14]], B, P);
+   for (const [x, y] of [[7, 9], [15, 9], [9, 15], [12, 14]]) px(g, x, y, '#4a9a34'); },
+ pancakes(g) { plate(g);
+   for (const y of [14, 11.4, 8.8, 6.2]) { el(g, 12, y + 1.6, 8, 3.2, '#9a5a1e'); el(g, 12, y + .8, 8, 3.2, '#f8dc9c'); el(g, 12, y, 8, 3.2, (x) => x < 8 ? '#e8b05a' : '#d08e3c'); }
+   el(g, 12, 6, 5.6, 2, '#a04e10'); el(g, 11.4, 5.7, 4.6, 1.3, '#d07a24');
+   for (const [x, y, n] of [[6, 7, 5], [10, 8, 8], [16, 7, 6]]) { rc(g, x, y, 2, n, '#a04e10'); rc(g, x, y, 1, n - 1, '#d88a34'); }
+   stamp(g, 10, 3, ['YYYy', 'yyyo', 'yyyo'], { Y: '#fffad0', y: '#ffe676', o: '#d8a82c' }); },
+ buffalo_wings(g) { basket(g);
+   for (const x of [18, 20]) { rc(g, x, 4, 2, 9, '#8cc850'); rc(g, x, 4, 1, 9, '#c8ec90'); }
+   // a flat bent at the joint, and a plump drumette with the end of its bone showing
+   const P = { k: '#6a1a08', h: '#ffc078', g: '#f4702a', o: '#dc4e1c', d: '#a8300e', w: '#fffaf0', W: '#d8c8a8' };
+   const D = ['..kkkk.....', '.khhggkk...', 'khhgggogk..', 'khgggoogkw.', 'kggogoodkwW', '.kgoodkk.W.', '..kkkk.....'], F = ['.kkk....kkk.', 'khhgk..khggk', 'khggokkhgook', '.kggogggoodk', '..kgooooddk.', '...kkddddk..', '.....kkkk...'];
+   stamp(g, 6, 1, F, P); stamp(g, 1, 5, D, P, true); stamp(g, 9, 7, D, P);
+   basketFront(g); },
+ bbq_ribs(g) { board(g);
+   stamp(g, 1, 4, ['..kkkkkkkkkkkkkkkkkk..', '.khhghhhghhhghhhghhhk.', 'khhggkhggkhggkhggkhggk', 'khggmkggmkggmkggmkggmk', 'khgmmkgmmkgmmkgmmkgmmk', 'kggmmkgmmkgmmkgmmkgmmk', 'kgmmdkmmdkmmdkmmdkmmdk', 'kmmddkmddkmddkmddkmddk', '.kkkkkkkkkkkkkkkkkkkk.', '..wW..wW..wW..wW..wW..', '..wW..wW..wW..wW..wW..', '..WW..WW..WW..WW..WW..'], { k: '#3e1208', h: '#f0844a', g: '#c04c22', m: '#962e14', d: '#6e1e0c', w: '#fffaf0', W: '#d4c4a4' }); },
+ nachos(g) { tray(g, '#e8d4a8');
+   const T = ['....kk....', '...khyk...', '..khyyyk..', '.khyyoyyk.', 'khyyyyyyok', '.kkkkkkkk.'], P = { k: '#a86a1c', h: '#fff0a8', y: '#f8cc58', o: '#d89a30' };
+   each(g, [[2, 4], [12, 4], [7, 2], [1, 9], [13, 10], [6, 9]], T, P);
+   for (const [x, y] of [[5, 8], [9, 7], [14, 8], [4, 13], [11, 13], [17, 14]]) { rc(g, x, y, 4, 2, '#ffa01e'); rc(g, x, y, 2, 1, '#ffd060'); px(g, x + 1, y + 2, '#ffa01e'); }
+   for (const [x, y] of [[8, 5], [16, 11], [3, 11]]) stamp(g, x, y, ['.g.', 'gLg', '.g.'], { g: '#3e8e30', L: '#d8f0a0' });
+   for (const [x, y] of [[13, 7], [7, 12], [18, 9], [10, 15]]) rc(g, x, y, 2, 2, '#dc3a26');
+   el(g, 12, 10.5, 2.6, 1.6, '#fffef6'); px(g, 13, 11, '#d8d0c0'); },
+ quesadillas(g) { plate(g);
+   const Q = ['.........kkk..', '......kkkhhgk.', '...kkkhhgbggdk', '.kkhhgbgggggdk', 'khhggggggbggdk', 'kyygbgggggbgdk', '.kYyyygggggddk', '..kryYyyyggddk', '...kggryYyyyyk', '....kkkgggYryk', '.......kkkkkk.'], P = { k: '#8a5420', h: '#ffeabc', g: '#f4d090', b: '#b47834', d: '#d8a858', y: '#f8a01a', Y: '#ffd85a', r: '#d83a24' };
+   stamp(g, 9, 2, Q, P); stamp(g, 1, 6, Q, P);
+   el(g, 18.4, 15.8, 3.4, 2.4, '#b8b0a0'); rc(g, 16, 15, 5, 2, '#d8361e'); rc(g, 16, 15, 2, 1, '#ff8a68'); px(g, 19, 15, '#5cb038'); },
+ guacamole(g) {
+   const T = ['....kk....', '...khyk...', '..khyyyk..', '.khyyoyyk.', 'khyyyyyyok', 'khyyyyyyok', '.kkkkkkkk.'], P = { k: '#a86a1c', h: '#fff0a8', y: '#f8cc58', o: '#d89a30' };
+   stamp(g, 11, 1, T, P); stamp(g, 3, 2, T, P);
+   bowl(g, { body: '#6e6a68', rim: '#8e8a86', fill: '#4e7a24' });
+   el(g, 12, 9.4, 8, 3.8, (x, y) => (x + y * 2) % 6 === 0 ? '#c4e478' : y > 10 ? '#6ea834' : '#8cc446');
+   for (const [x, y] of [[7, 9], [14, 8], [11, 11], [17, 10]]) K.tom(g, x, y);
+   for (const [x, y] of [[10, 8], [15, 11], [6, 11]]) rc(g, x, y, 2, 1, '#f0dcec');
+   K.leaf(g, 12, 7); rc(g, 7, 17, 1, 1, '#8e8a86'); rc(g, 15, 16, 1, 1, '#54504e'); },
+ ceviche(g) { glassBowl(g, '#f0dc98');
+   each(g, [[9, 4], [3, 6], [15, 7], [9, 9]], ['wwww.', 'wwwcp', 'wccpp', '.qqq.'], { w: '#ffffff', c: '#f2e6da', p: '#d8bfae', q: '#a88a70' });
+   stamp(g, 12, 5, SHRIMP, SHRIMP_C); stamp(g, 4, 9, ['yYy', 'yyy'], { y: '#f4b41e', Y: '#ffe07a' });
+   for (const [x, y] of [[7, 6], [14, 10]]) stamp(g, x, y, ['.aaa.', 'a...a', 'b....'], { a: '#e060b0', b: '#a83a80' });
+   K.leaf(g, 8, 10); K.leaf(g, 12, 3); K.chili(g, 6, 11);
+   stamp(g, 17, 2, ['.ggg.', 'gLwLg', 'gwLwg', 'gLwLg', '.ggg.'], { g: '#4a9a34', L: '#a8dc60', w: '#f0fad0' }); },
 };
 
 /* ingredient templates */
