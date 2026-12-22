@@ -1,0 +1,71 @@
+# First dishes to cook from each cuisine, shown on the travel page: cuisine|dishes, best introduction first.
+# Hand-picked: well known, close to the heart of the cuisine, and doable in a normal home kitchen
+# on a first try (no deep project cooking, rare cuts or special equipment). Ids are from signatures.json.
+# tools/export_dex.py checks them and puts them ahead of the other core dishes in generated/ideas.json.
+korean|bulgogi kimchi_bokkeumbap bibimbap japchae doenjang_jjigae kimchi_jjigae
+japanese|gyudon miso_soup curry_rice oyakodon onigiri yakisoba
+northern_chinese|moo_shu_pork zhajiangmian pork_chive_dumplings guobaorou
+sichuan|mapo_tofu kung_pao_chicken dan_dan yuxiang_qiezi dry_fried_green_beans
+cantonese|cantonese_fried_rice sweet_and_sour_pork choy_sum_oyster_sauce steamed_egg beef_chow_fun soy_sauce_chicken
+jiangnan|scallion_oil_noodles yangzhou_fried_rice hongshao_rou shanghai_fried_noodles lions_head_meatballs
+hunan|xiaochao_rou xiaochao_huangniurou maos_braised_pork dongan_chicken
+fujian|shaxian_peanut_noodles lychee_pork oyster_omelette fujian_braised_noodles satay_noodles
+yunnan|yunnan_rice_noodle_soup pineapple_rice cold_rice_noodles_yunnan steam_pot_chicken
+hainanese|wenchang_chicken coconut_chicken_hot_pot hainan_rice_noodles
+taiwanese|three_cup_chicken lu_rou_fan taiwanese_popcorn_chicken dan_bing taiwanese_beef_noodle_soup tea_eggs
+xinjiang|dapanji kawap polo_xinjiang laghman
+tibetan|thukpa thenthuk shabtra momo dresil
+mongolian|tsuivan budaatai_khuurga guriltai_shul khuushuur buuz
+vietnamese|bun_thit_nuong goi_cuon thit_kho ca_kho_to banh_mi pho
+thai|pad_kra_pao khao_pad gaeng_keow_wan pad_thai tom_kha_gai pad_see_ew
+lao|larb ping_gai som_tam_lao khao_piak_sen nam_khao
+cambodian|lok_lak bai_sach_chrouk lort_cha samlor_kari sach_ko_ang
+burmese|ohn_no_khao_swe nan_gyi_thoke shan_khao_swe htamin_gyaw wet_tha_hin
+malaysian_singaporean|nasi_goreng_kampung mee_goreng_mamak kari_ayam hainanese_chicken_rice laksa nasi_lemak
+indonesian|nasi_goreng mie_goreng soto_ayam gado_gado satay opor_ayam
+filipino|adobo pancit_bihon sinigang tinola lumpiang_shanghai bistek_tagalog
+pakistani|karahi dal_tadka chapli_kebab aloo_gosht_pakistani chana_chaat chicken_tikka_pakistani
+north_indian|chana_masala butter_chicken dal_tadka aloo_gobi palak_paneer rajma
+nepali|dal_bhat momo_nepali sekuwa bara
+bengali|khichuri alur_dom machher_jhol begun_bhaja luchi kosha_mangsho
+south_indian|lemon_rice sambar coconut_chutney kerala_fish_curry curd_rice upma
+sri_lankan|parippu kukul_mas_curry pol_sambol sri_lankan_fish_curry kiribath kottu_roti
+turkish|menemen mercimek_corbasi kofte cacik tavuk_sis karniyarik
+georgian|lobio shkmeruli chakhokhbili kharcho badrijani_nigvzit mtsvadi
+levantine|hummus shish_taouk shakshuka_levantine tabbouleh mujaddara fattoush
+persian|joojeh_kabab kuku_sabzi salad_shirazi zereshk_polo khoresh_gheimeh mast_o_khiar
+central_asian|plov shurpa dimlama achichuk shashlik
+afghan|kabuli_pulao borani_banjan bolani qormah afghan_kabab
+arabian|kabsa saleeg machboos mutabbaq
+moroccan|chicken_tagine harira kefta_tagine zaalouk couscous brochettes
+egyptian|koshari shorbet_ads ful_medames kofta_egyptian macarona_bechamel taameya
+west_african|chicken_yassa jollof_rice maafe red_red alloco kelewele
+nigerian|jollof_rice_nigerian nigerian_stew dodo nigerian_fried_rice suya efo_riro
+ethiopian|misir_wat kik_alicha tibs gomen shiro doro_wat
+east_african|pilau_swahili sukuma_wiki kachumbari wali_wa_nazi ugali chips_mayai
+south_african|bobotie chakalaka cape_malay_curry durban_curry bunny_chow sosaties
+british_irish|shepherds_pie bangers_and_mash irish_stew full_breakfast chicken_tikka_masala welsh_rarebit
+nordic|swedish_meatballs lohikeitto pytt_i_panna frikadeller raggmunk smorrebrod
+french|ratatouille croque_monsieur omelette french_onion_soup steak_frites coq_au_vin
+german_austrian|wiener_schnitzel kartoffelpuffer kartoffelsalat bratkartoffeln kasespatzle bratwurst
+eastern_european|placki_ziemniaczane kotlet_schabowy borscht zupa_pomidorowa nalesniki pierogi
+russian|beef_stroganoff olivier_salad syrniki blini shchi kotlety
+hungarian|chicken_paprikash goulash lecso porkolt nokedli
+spanish|tortilla_espanola gambas_al_ajillo pan_con_tomate patatas_bravas gazpacho paella
+portuguese|bacalhau_a_bras caldo_verde bifana ameijoas_a_bulhao_pato frango_piri_piri canja_de_galinha
+italian|spaghetti_aglio_olio carbonara cacio_e_pepe penne_arrabbiata amatriciana minestrone
+balkan|shopska_salad cevapi djuvec punjene_paprike musaka_balkan pasulj
+greek|souvlaki horiatiki tzatziki keftedes avgolemono fasolada
+american|hamburger pancakes chili_con_carne spaghetti_and_meatballs meatloaf buffalo_wings
+southern_soul|shrimp_and_grits mac_and_cheese collard_greens_southern smothered_pork_chops potato_salad fried_chicken
+cajun_creole|jambalaya shrimp_creole red_beans_and_rice dirty_rice gumbo bananas_foster
+mexican|guacamole quesadillas tinga_de_pollo huevos_rancheros enchiladas pico_de_gallo
+caribbean|picadillo ropa_vieja pollo_guisado tostones pelau moros_y_cristianos
+jamaican|jerk_chicken curry_chicken rice_and_peas brown_stew_chicken fried_plantains
+peruvian|lomo_saltado arroz_chaufa ceviche aji_de_gallina tallarines_verdes causa_rellena
+brazilian|moqueca strogonoff arroz_e_feijao farofa brigadeiro feijao_tropeiro
+argentine|milanesa choripan bife_de_chorizo provoleta guiso_de_lentejas completo
+canadian|poutine ginger_beef peameal_bacon_sandwich soupe_aux_pois hawaiian_pizza
+inuit|suaasat smoked_arctic_char caribou_stew bannock
+hawaiian_polynesian|poke loco_moco garlic_shrimp spam_musubi kokoda chicken_katsu
+australian|chicken_parma aussie_burger grilled_barramundi bbq_prawns smashed_avocado_toast sausage_sizzle
