@@ -1,6 +1,6 @@
 # Sharing: postcards, public maps, following and recaps
 
-Status: waiting for Jonny's approval. Phase 8 of PLAN.md, widened by him on 2026-12-23.
+Status: approved by Jonny on 2026-12-23, except the look of the monthly recap (redrawn, waiting for him). Phase 8 of PLAN.md, widened by him on 2026-12-23.
 Mockups: project files `sharing/` (their throwaway source is in `sharing/src/`).
 
 ## Why
@@ -16,7 +16,7 @@ Posting a cook should take no effort, look good outside the game, and bring peop
 **Not now:** comments, direct messages, leaderboards, push or email notices, contact import.
 
 **It has failed if** someone's private cook, photo, home or real name reaches the public by surprise; if people stop
-logging because others watch; or if likes and follows become a way to earn points.
+logging because others watch; or if likes become a way to farm gold.
 
 ## Decided with Jonny
 
@@ -25,6 +25,10 @@ logging because others watch; or if likes and follows become a way to earn point
 - Order: public profile, share cards, following with feed and likes, recaps.
 - The look is postcards.
 - The monthly recap uses photos and learns from Beli's Plated. The five pictures below are proposed, not yet approved.
+- Private cooks count on the public map and only stay out of the feed.
+- Imports and backlogged cooks never go in the feed.
+- Each like gives the player who likes 1 gold.
+- No short explaining subtitles on the pictures.
 
 Everything else here is Claude's call unless it says otherwise.
 
@@ -84,12 +88,11 @@ name, username, icon, rank, level, bunting, favorite cuisine, counts of cooks, d
 book of what they cooked; their postcards. The toolbar holds only Dishes and Postcards. A bar at the top reads "Mina's map" with
 Follow and Your map; signed out, it reads Follow and Start your own.
 
-**What never leaves the server:** email, exact home pin, coins, quests, bounties, courses, pantry, private cooks, notes and
+**What never leaves the server:** email, exact home pin, coins, quests, bounties, courses, pantry, which cooks are private, notes and
 photos of cooks that were not posted, who they follow.
 
-- **Private cooks leave no trace.** The server reruns the rules over the cooks that are not private and sends that map, so a
-  dish cooked only in private, and any star it brought, is absent. Rank and level are the real ones. A card's
-  earned line is left out when the star or land it names is not on the public map.
+- **Private cooks count.** The public map is the chef's real map: a private cook adds its dish and its stars there. Its note, photo and
+  date are never sent, and it never becomes a postcard.
 - **Old cooks** show on the map and in the dish book as dishes and counts, without their notes or photos.
 - **The home** on the map would give the pin away, because a house stands in its country. It is left out unless the
   chef turns on "Show my home", and then stands at the middle of the land, never at the pin.
@@ -132,8 +135,9 @@ switches.
 **Finding chefs:** search by exact username or the start of one, or open a link. Follow is one tap and needs no
 approval, because public maps are public. Follower and following counts are public, the lists are only yours.
 
-**No points.** Likes, followers, saves and visits give no XP, coins, stars or quest progress. Follow, like and save work from
-level 1.
+**Gold for liking.** Liking a postcard gives the liker 1 gold, through the rules module as the award `like:<post>`, so liking the same card again
+pays nothing and an unlike takes nothing back. At most 20 gold a day come from likes (Claude's limit, told to Jonny), and liking your own card is not possible.
+Being liked, followed, saved or visited gives nothing. No XP or stars come from any of it. Follow, like and save work from level 1.
 
 ### When a cook posts
 
@@ -141,7 +145,7 @@ level 1.
 |---|---|
 | Normal cook, chef public | Posts when logged |
 | "Keep private" on | Never posts. The switch is on the log form and later on the dish card, and remembers nothing: each cook starts as public |
-| Import without a date | Never posts |
+| Imported, or dated before the day it is logged | Never posts, also when dated yesterday |
 | Dish waiting for approval | Posts when approved, with the date it was cooked. Rejected: never |
 | Sixth or later cook of the day (no reward) | Posts, without an earned line |
 | Cook deleted, or made private later | Post, likes and its picture address go at once |
@@ -164,34 +168,28 @@ The log form's "only you see it" under Photo becomes "followers see it" or "only
 
 ## 4. Recaps
 
-Beli's yearly Plated works because of three things: a wall of the person's own photos, one dry paragraph made from their real
-data, and an invitation with their name on every picture. Ours is monthly, uses the same three, and adds the map.
+Beli's yearly Plated works because it is built from the person's own photos and real data, with their name on every picture. Ours is monthly, does the
+same, and adds the map.
 
 A recap opens on the 1st for the month before, if it has at least three dated cooks. It plays as five full-screen pictures, tapped through,
 each with Share. It stays under Yours, and is worked out from the log each time, so nothing is stored.
 
-1. **Calendar.** A wall calendar on a checked cloth. Each day cooked shows its photo, or the sprite on the land's colour; "+1" for more
-   dishes that day. Below: most cooks in a day, and your usual day.
-2. **Lands.** The real map with a dotted route through the lands in the order first cooked, and up to six photo cards with counts and a "New"
-   tag. More than six: the top five and "and 3 more".
-3. **Dish of the month.** Most cooked this month, then most liked, then with a photo, then newest. Its best photo full width, a postcard
-   below with three facts.
-4. **Letter.** The photo wall behind a typed letter.
-5. **Scrapbook.** Up to five photos taped to a page, stickers of other dishes, and the totals: cooks, dishes, lands, stars. This is
-   the picture to post if only one is posted, so it opens first in the share sheet.
+Trends used: real printed things in place of slides (Spotify 2026 shows its lists as a receipt, trading cards and a vinyl box), photo subjects cut
+out with a white edge and overlapping, oversized lettering, and food packaging. Each picture is one object that exists in a kitchen or
+shop, and its words are the words that object would carry. No headlines about the data, no one-line comments.
 
-**Choosing photos:** liked most first, then one per dish, then one per land. A star on any photo in the recap swaps it. **Few photos:** below
-three, the wall, scrapbook and land cards use sprites on coloured tiles, and the recap offers to add photos to cooks.
+1. **Wall calendar.** Tin strip and nail, the most cooked land's map as its picture, and each cook's plate cut out and placed on its day. Several cooks in a day overlap. Cooks without a photo use the sprite as a sticker.
+2. **Road atlas page.** The real map with grid letters, folds, the route in the order lands were first cooked, plates tied to their lands by string, and far lands in an inset box. Below, the index: every dish under its land, with its count and map square. More than about 16 dishes: the most cooked of each land, then "and 4 more".
+3. **Packet.** The most cooked dish as a packet on a shop shelf: native name in large letters, the photo, land and stars, ingredients, days cooked, count. Ties: most liked, then with a photo, then newest. Two packet layouts and colours taken from the land's flag, so months differ. A dish without a native name uses its name.
+4. **Receipt.** The pantry on a till receipt: up to 16 signature ingredients with their pictures and the number of cooks each was in, then the totals (cooks, dishes, lands, new stars). Photo booth strips behind it.
+5. **Table.** The month's plates from above on a printed oilcloth, crowding the month's name. Opens first in the share sheet. Up to nine plates; the cloth changes with the month.
 
-**The letter** is filled in from written lines, not by an AI, so it cannot invent a fact. About 40 lines, each with a condition ("only if one
-dish was cooked three times or more") and two or three wordings. It picks five to seven, most unusual first, and does not repeat a line from the last
-two months. Dry and plain, no puns. Example:
+**Cutting out plates.** The AI photo check (step 3) also returns where the plate or pot sits, as an ellipse, stored with the photo's state. The browser cuts along it.
+In the mockups the ellipses were set by hand, so **try this on 20 real photos before building the recap**. When there is no clear plate, the photo is used as a
+square print with a white edge in the same place. Private photos are not sent to the check, so in the chef's own recap they are square prints.
 
-> Hello from December. I cooked 19 times. Three of those were doenjang jjigae, so if you came over, you had doenjang jjigae.
-> Sunday the 13th was the big one, with three dishes. Then I took two days off. I opened the gochugaru 9 times and the
-> oyster sauce once. Back in January, Jonny.
-
-Jonny approves the lines before they ship. Other chefs are named only if they are public and follow back.
+**Choosing photos:** liked most first, then one per dish, then one per land. Pressing a photo in the recap swaps it. **Few photos:** sprites fill in, and
+with none the table and packet use large sprites. The recap offers to add photos to cooks.
 
 **Private cooks** count in your own recap but are left out of every picture until "Include private cooks" is turned on.
 
@@ -228,9 +226,9 @@ separate `viewer` for who is signed in. While visiting, `signedIn` is false for 
 works from the root of a domain, which is how it is hosted. Sign-in must return to the same address.
 
 New strict modules: `postcard.ts` (layout and drawing), `sharesheet.ts`, `visit.ts`, `post.ts` (the page), `mailboats.ts`, `recap.ts` and `recapart.ts`; pure ones in
-`game/`: `recap.ts` (facts from the log) and `letter.ts`. The public save is one pure function, `publicSave`, beside the rules, so what is left out is tested in one place.
+`game/`: `recap.ts` (facts from the log). The public save is one pure function, `publicSave`, beside the rules, so what is left out is tested in one place.
 
-`RULES_VERSION` does not change: no score changes.
+`RULES_VERSION` goes up in step 3, for the gold from likes. Nothing else changes a score.
 
 ## Steps
 
@@ -239,12 +237,12 @@ Each is its own pull request, shown with screenshots and confirmed before the ne
 1. **Public map.** Visibility question, `cooks.private` and its switch, `/@name`, link previews.
 2. **Share cards.** Postcard, its three relatives, share sheet, the place-name list for approval.
 3. **Post page.** Posts, feed, follow, like, save, "After", boats, photo check, block, report.
-4. **Monthly recap.** Five pictures and the letter lines for approval. Year in review later in 2027.
+4. **Monthly recap.** Five pictures, after the plate cutting test. Year in review later in 2027.
 
 ## Checks
 
-- Unit: `publicSave` never contains a private cook, coin, pin or note (tested by listing every key allowed); every row of the posting table; block and Only me on
-  every route; limits; recap facts for months with 0, 3 and 60 cooks and for time zones around midnight; no letter line can appear without its facts.
+- Unit: `publicSave` never contains a coin, pin, note or date, nor says which cooks are private (tested by listing every key allowed); every row of the posting table; block and Only me on
+  every route; limits; recap facts for months with 0, 3 and 60 cooks and for time zones around midnight; gold from likes is paid once per card and stops at 20 a day.
 - Screens: card in both sizes for the longest dish name, no native name, no note, a tall and a wide photo, one and four flag colours; a
   visit at phone and computer size, signed in and out; recap with no photos, three and thirty.
 - By hand, with Jonny: share to Instagram from a real phone; a link pasted into iMessage, Instagram and Discord.
