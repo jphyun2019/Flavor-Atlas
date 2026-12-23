@@ -12,7 +12,7 @@ import { drawLife, drawLitHouse, houseOf, plotBox } from './grow';
 import { litShape } from './pix';
 import { drawBalloons, drawBought, drawCranes, drawHome, drawPets, drawSwimming, drawTravel } from './fleet';
 import { drawDusk, drawLighthouses, drawLights, sky } from './sky';
-import { drawWeather } from './weather';
+import { drawLightning, drawWeather, drawWet } from './weather';
 import { drawAurora, drawCompass, drawFallingStars, drawSerpent } from './wonders';
 import { BOAT_CX, BOAT_CY, BOAT_H, BOAT_W, flagBoat } from './unlocks';
 import { FLAG_AX, FLAG_AY, FLAG_H, FLAG_W, ROW_H, ROW_W, WAVES, flagPole, starRow } from './flagpole';
@@ -38,6 +38,7 @@ function draw(){
  c.fillStyle='#1c5cb8';{const[x0,y0]=U(0,0),[x1,y1]=U(cw,ch);c.fillRect(x0-10,y0-10,x1-x0+20,y1-y0+20)}
  if(st.mapLoaded)c.drawImage(LF.cv,0,0,FW*FS,FH*FS);
  drawGround(c);
+ if(st.mapLoaded)drawWet(c,(x,y,m=40)=>{const[ax,ay]=U(0,0),[bx,by]=U(cw,ch);return x>ax-m&&x<bx+m&&y>ay-m&&y<by+m},V.S);
  // the selected cuisine's land is lit up (other cuisines stay as they are)
  {const sH=st.sel?(st.sel.kind==='hub'?st.sel:st.sel.H):null,g=st.mapLoaded&&sH?regionGlow(sH):null;if(sH!==glowH){glowH=sH;glowT=performance.now()}if(g){const on=Math.min(1,(performance.now()-glowT)/240);c.globalAlpha=RM?1:on*(.8+.2*Math.sin(T*2.2));c.drawImage(g.cv,g.x,g.y,g.w,g.h);c.globalAlpha=1}}
  const [vx0,vy0]=U(0,0),[vx1,vy1]=U(cw,ch),inV=(x,y,m=40)=>x>vx0-m&&x<vx1+m&&y>vy0-m&&y<vy1+m;
@@ -88,7 +89,7 @@ function draw(){
  // fog of war clouds, snapped to the art-pixel grid
  if(st.mapLoaded){for(const o of CLOUDS){const w=o.s.width*FS,h=o.s.height*FS,x=Math.round((o.x+(RM?0:Math.sin(T*.04*o.v/6+o.p)*40))/FS)*FS,y=Math.round(o.y/FS)*FS;if(!inV(x,y,w))continue;c.globalAlpha=.2;c.drawImage(o.s.shadow,x-w/2+6*FS,y-h/2+14*FS,w,h);c.globalAlpha=.9;c.drawImage(o.s,x-w/2,y-h/2,w,h)}c.globalAlpha=1}
  drawPartingClouds(c,FS);
- if(st.mapLoaded){drawWeather(c,T,inV,V.S);drawDusk(c,vx0,vy0,vx1,vy1);drawAurora(c,T,vx0,vx1,vy0,vy1);drawLights(c,T,inV,V.S,skyFlies);drawFallingStars(c,T,vx0,vx1,vy0,vy1)}
+ if(st.mapLoaded){drawWeather(c,T,inV,V.S);drawDusk(c,vx0,vy0,vx1,vy1);drawLightning(c,T,inV,V.S);drawAurora(c,T,vx0,vx1,vy0,vy1);drawLights(c,T,inV,V.S,skyFlies);drawFallingStars(c,T,vx0,vx1,vy0,vy1)}
  c.setTransform(dpr,0,0,dpr,0,0);c.textAlign='center';c.textBaseline='middle';
  const fH=st.sel?(st.sel.kind==='hub'?st.sel:st.sel.H):null,hH=hover?(hover.kind==='hub'?hover:hover.H):null;
  c.setLineDash([6,6]);c.lineDashOffset=-T*14;

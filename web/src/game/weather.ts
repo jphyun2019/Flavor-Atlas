@@ -2,7 +2,7 @@
 // What falls depends on how far north or south a front is and on the month. Pure; weather.ts draws it.
 
 export type Sky = 'rain' | 'snow' | 'fog';
-export interface Front { x: number; y: number; kind: Sky; seed: number }
+export interface Front { x: number; y: number; kind: Sky; seed: number; /** The way it drifts: 1 east, -1 west. */ dir: 1 | -1 }
 const FRONTS = 15;
 /** Steady numbers from 0 to 1. */
 const roll = (n: number, k: number): number => { const s = Math.sin(n * 127.1 + k * 311.7) * 43758.5453; return s - Math.floor(s); };
@@ -18,7 +18,7 @@ export function frontsAt(at: number, month: number, W: number, H: number): Front
   return Array.from({ length: FRONTS }, (_, n) => {
     const v = 0.08 + 0.8 * ((n + roll(n, 1) * 0.8) / FRONTS), kind = kindAt(v, month, roll(n, 2)), wide = W + 900;
     // trade winds blow west near the equator, the rest blows east
-    const speed = (5 + roll(n, 3) * 6) * (v > 0.45 && v < 0.72 ? -1 : 1);
-    return { x: ((((roll(n, 4) * wide + at * speed) % wide) + wide) % wide) - 450, y: v * H, kind, seed: n };
+    const dir = v > 0.45 && v < 0.72 ? -1 : 1, speed = (5 + roll(n, 3) * 6) * dir;
+    return { x: ((((roll(n, 4) * wide + at * speed) % wide) + wide) % wide) - 450, y: v * H, kind, seed: n, dir };
   });
 }

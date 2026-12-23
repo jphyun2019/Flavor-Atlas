@@ -74,6 +74,9 @@ after a speed check on a real phone.
 
 - Weather: 15 fronts of rain, snow or fog drift over the world. Where they are follows the clock, and the kind follows
   the latitude and the month (`game/weather.ts`). Nothing about it is saved. Off switch next to the night's.
+  Rain splashes on land, rings on water and leaves puddles; some rain fronts are storms with lightning, the others have
+  a rainbow by day. Snow settles on the ground and the trees for a while. Lightning is small, never the whole screen, and off
+  with reduced motion.
 - Northern lights stand over the far north and the far south at night, and a shooting star falls now and then.
 - The sea serpent has a new spot in the deep ocean every day; it comes up, swims a stretch and goes under again.
 - The gold compass lies in the South Atlantic.
