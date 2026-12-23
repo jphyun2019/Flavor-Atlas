@@ -203,7 +203,7 @@ with none the table and packet use large sprites. The recap offers to add photos
 | Table or column | Holds |
 |---|---|
 | `cooks.private` | boolean, default false |
-| `profiles.visibility`, `profiles.show_home` | `public` or `private` (default `private`); boolean, default false |
+| `profiles.visibility`, `profiles.show_home` | `public`, `private` or null (not asked yet, treated as private); boolean, default false |
 | `posts` | id, cook (unique, deleted with it), player, dish, created_at, award keys this cook earned, after_post, photo state (`none`, `waiting`, `ok`, `refused`), hidden_at |
 | `follows`, `blocks` | the two players, created_at |
 | `likes`, `saves` | post or dish, player, created_at |
@@ -214,7 +214,7 @@ Posts keep award keys such as `star:korean:4`, never XP or coin values. Stars on
 
 **Server.** One new function, `web/api/social.ts`, with rewrites for its routes, like `admin.ts`. There are 10 functions today and Vercel's free plan has
 refused deployments with more than 12. It serves the public chef, posts, feed, follow, like, save, block, report, link page and preview picture.
-- The link page returns the built `index.html` with the title, description and preview tags for that chef or post, and "noindex".
+- People get the built `index.html`. Link crawlers, told apart by their user agent, get a small page with the title, description and preview tags for that chef or post. Both carry "noindex".
 - The public chef response is cached 60 seconds at Vercel's edge, so going private takes up to a minute.
 - Previews are drawn as plain pixels with the existing PNG writer, map crops made ahead by a new tool (one per cuisine, in full colour), and the pixel font
   exported as bitmaps. The feed's land pictures use the same crops, because a visitor's own map shows uncharted lands grey.
@@ -234,9 +234,9 @@ New strict modules: `postcard.ts` (layout and drawing), `sharesheet.ts`, `visit.
 
 Each is its own pull request, shown with screenshots and confirmed before the next.
 
-1. **Public map.** Visibility question, `cooks.private` and its switch, `/@name`, link previews.
+1. **Public map.** Visibility question, `/@name`, link previews.
 2. **Share cards.** Postcard, its three relatives, share sheet, the place-name list for approval.
-3. **Post page.** Posts, feed, follow, like, save, "After", boats, photo check, block, report.
+3. **Post page.** `cooks.private` and its switch (private cooks count on the map, so it does nothing before there is a feed), posts, feed, follow, like, save, "After", boats, photo check, block, report.
 4. **Monthly recap.** Five pictures, after the plate cutting test. Year in review later in 2027.
 
 ## Checks
