@@ -393,11 +393,11 @@ button.row:hover{background:rgba(242,182,50,.16)}
  .plv .xp{width:140px}
 }
 /* ---------- cooked it, dish queue, notes ---------- */
-#cook,#queue,#questRoom,#travel{position:absolute;top:calc(124px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(640px,calc(100% - 48px));max-height:calc(100% - 236px - env(safe-area-inset-top,0px));z-index:4;display:flex;flex-direction:column;padding:0}
-#queue,#travel,#questRoom{width:min(860px,calc(100% - 48px))}
+#cook,#queue,#questRoom,#travel,#shop{position:absolute;top:calc(124px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(640px,calc(100% - 48px));max-height:calc(100% - 236px - env(safe-area-inset-top,0px));z-index:4;display:flex;flex-direction:column;padding:0}
+#queue,#travel,#shop,#questRoom{width:min(860px,calc(100% - 48px))}
 #spike{position:absolute;top:calc(124px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(860px,calc(100% - 48px));max-height:calc(100% - 236px - env(safe-area-inset-top,0px));z-index:5;display:flex;flex-direction:column;padding:0}
 #spike figure{margin:0;text-align:center}
-#stage:has(#cook:not([hidden])) #quests,#stage:has(#queue:not([hidden])) #quests,#stage:has(#questRoom:not([hidden])) #quests,#stage:has(#travel:not([hidden])) #quests{visibility:hidden}
+#stage:has(#cook:not([hidden])) #quests,#stage:has(#queue:not([hidden])) #quests,#stage:has(#questRoom:not([hidden])) #quests,#stage:has(#travel:not([hidden])) #quests,#stage:has(#shop:not([hidden])) #quests{visibility:hidden}
 #cook .bh,#queue .bh,#note .bh{gap:8px}
 .cb{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:16px;scrollbar-width:thin;scrollbar-color:#4a3f37 transparent}
 .cb p{margin:0}
@@ -472,7 +472,7 @@ img.spr.up2{width:144px;height:144px}
 .qa{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .qa .qm{width:200px}
 @media (max-width:640px){
- #cook,#queue,#questRoom,#travel{top:calc(112px + env(safe-area-inset-top,0px));width:calc(100% - 16px);max-height:calc(100% - 200px)}
+ #cook,#queue,#questRoom,#travel,#shop{top:calc(112px + env(safe-area-inset-top,0px));width:calc(100% - 16px);max-height:calc(100% - 200px)}
  .hit .cz{width:auto}
  .hit .cz span{display:none}
  img.spr.up2{width:96px;height:96px}
@@ -570,3 +570,37 @@ img.spr.up2{width:144px;height:144px}
  .qc .mb,.qc .qk{grid-column:2;grid-row:2;justify-self:start}
 }
 
+
+/* ---------- shop page: the quests page's cards, four to a row, with moving pictures on sea or grass ---------- */
+.spage .tcs{grid-template-columns:repeat(4,1fr)}
+.sc{position:relative;justify-content:flex-start;gap:6px;min-height:0;padding:0;color:#3a2e26}
+.sp{display:grid;place-items:center;width:100%;height:92px;overflow:hidden;background:#3f8fd0;box-shadow:inset 0 0 0 2px #2c6aa8}
+.sc.animal .sp:is([data-pic=cat],[data-pic=dog]){background:#7cb452;box-shadow:inset 0 0 0 2px #5a9038}
+.sp canvas{image-rendering:pixelated}
+.sc.animal .sp{height:84px}
+.sc.own .sp{height:104px}
+.sf{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:10px;min-height:32px;color:#7a6552}
+.sc .cn{color:#8a5a10}
+.sc .mb .cn{color:#ffe28a;margin-left:8px}
+.sc .mb{height:32px;padding:0 10px;border-width:4px 6px}
+.sn{position:absolute;right:4px;top:4px;padding:0 6px;font:var(--t-body);color:var(--cream);background:#2a1a12}
+.sc.sure{border-image:var(--a-leg) 6 fill / 12px}
+.sc.short{filter:none;cursor:default}
+.sc.short .sp{opacity:.6}
+.sc.took{border-image:var(--a-tile-lock) 5 fill / 10px;color:var(--dsoft);filter:none;cursor:default}
+.sc.busy,.pc.busy{filter:brightness(.92)}
+.own .see{width:100%}
+.own.away .sp{opacity:.35}
+.pl{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:36px;min-width:0;color:#3a2e26}
+.pl span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-bottom:2px solid #b99b72}
+.pl:hover span{border-color:#3a2e26}
+.pl .qf{width:30px;height:24px;flex:none}
+.spage .pcs{grid-template-columns:repeat(5,1fr)}
+.pc{min-height:96px;color:#3a2e26}
+.pc .qf{width:60px;height:48px}
+.pc.now{border-image:var(--a-leg) 6 fill / 12px}
+@media (max-width:640px){
+ .spage .tcs,.spage .pcs{grid-template-columns:repeat(2,1fr)}
+ .spage .tc{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0;gap:6px}
+ .spage .tc.pc{min-height:88px;padding:0 4px;justify-content:center}
+}

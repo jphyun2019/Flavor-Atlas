@@ -214,6 +214,26 @@ export const iMap = (): HTMLCanvasElement => icon([
   '................',
 ], { k: '#5a3a1a', A: '#fff0c8', B: '#e9cf98', g: '#7fae4a', r: '#c0392b', X: '#c0392b' });
 
+/** A stall with a striped awning: the shop. */
+export const iShop = (): HTMLCanvasElement => icon([
+  '................',
+  '..kkkkkkkkkkkk..',
+  '.krrwwrrwwrrwwk.',
+  '.krrwwrrwwrrwwk.',
+  'krrrwwrrwwrrwwWk',
+  'kRRRWWRRWWRRWWWk',
+  '.kRRkWWkRRkWWkk.',
+  '..kkkkkkkkkkkk..',
+  '..kbkddddddkbk..',
+  '..kbkdyodgodkk..',
+  '..kbkyoogggkbk..',
+  '.kkkkkkkkkkkkkk.',
+  '.kBBBBBBBBBBBBk.',
+  '.kbbbcbbbbcbbbk.',
+  '.kbbbcbbbbcbbbk.',
+  '.kkkkkkkkkkkkkk.',
+], { k: '#3a1e10', r: '#d8433c', R: '#a82c34', w: '#fff6e0', W: '#dcc9a4', b: '#b0753c', B: '#e0aa6a', c: '#8a5628', d: '#4a2a18', y: '#ffd860', o: '#f0953a', g: '#7cba48' });
+
 /** An envelope with a red seal: share. */
 export const iLetter = (): HTMLCanvasElement => icon([
   '................',

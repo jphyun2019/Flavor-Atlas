@@ -18,8 +18,8 @@ Last updated 2026-12-15. Work top to bottom; stop after each step for Jonny's re
 | Yes | Accounts and saves: Supabase schema, Google sign-in, shared catalog, endpoints (`docs/superpowers/specs/2026-12-16-accounts-and-saves-design.md`) |
 | Yes | Game feel pass: motion for the whole UI and map, reward scene, landing on the map (see Motion in CLAUDE.md) |
 | Yes | Cook logging with the AI checks, dish queue and AI sprites; photos on cooks; star unlocks; travel page |
-| Review | Phase 6 step 1: monthly quests, weekly tasks and coins (`docs/superpowers/specs/2026-12-22-quests-and-coins-design.md`) |
-| Next | Phase 6 step 2: the shop with boats and critters |
+| Yes | Phase 6 step 1: monthly quests, weekly tasks and coins (`docs/superpowers/specs/2026-12-22-quests-and-coins-design.md`) |
+| Review | Phase 6 step 2: the shop with four boats and five animals (same spec) |
 
 ## Decisions already made
 
@@ -171,7 +171,7 @@ written specifically: "Cook a noodle dish from Southeast Asia", "Cook 2 Peruvian
 for the first time", "Make bulgogi a staple". Unfinished quests expire with no penalty.
 
 **Coin** (derived from the log, cosmetics only): new dish 10, region star 20 x star, ingredient level
-5 x level, weekly tasks 10 each, quests 30 to 100, events. Prices of the first eight cosmetics are in the spec.
+5 x level, weekly tasks 10 each, quests 30 to 100, events. Shop prices are in the spec.
 
 **Cosmetics to build first:**
 - Map: restaurant styles for landmarks (noodle bar, trattoria, taco truck, hanok tea house), boats

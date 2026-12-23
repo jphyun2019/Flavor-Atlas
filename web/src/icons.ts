@@ -1,6 +1,6 @@
 // Moving versions of the toolbar icons (16 x 16 frames cut from the same hand-placed pixels), the
 // simmering pot shown while something loads, and the serving dome of the reward scene.
-import { K, iBasket, iBook, iJar, iLetter, iMap, iPot, iScroll } from './kit';
+import { K, iBasket, iBook, iJar, iLetter, iMap, iPot, iScroll, iShop } from './kit';
 import { canvas, inDisc, put, sprite } from './pix';
 import { RM } from './rm';
 
@@ -62,11 +62,13 @@ function bookFrames(): Frames {
 const jarFrames = (): Frames => { const s = iJar(); return [0, -1, 0, -1].map((d, i) => shift(s, [[0, 4, i === 3 ? 1 : 0, d], [4, 16, 0, 0]])); };
 /** A ripple runs across the folds of the map. */
 const mapFrames = (): Frames => { const s = iMap(); return [0, 1, 2, 3].map(k => columns(s, [[0, 6, k === 0 ? -1 : 0], [6, 11, k === 1 ? -1 : 0], [11, 16, k === 2 ? -1 : 0]])); };
+/** The awning flaps along its edge. */
+const shopFrames = (): Frames => { const s = iShop(); return [0, 1, 2, 1].map(k => { const cv = shift(s, [[0, 7, 0, 0], [7, 16, 0, 0]]), c = cv.getContext('2d')!; if (k) { const x = k === 1 ? 1 : 8; c.clearRect(x, 1, 7, 6); c.drawImage(s, x, 1, 7, 5, x, 2, 7, 5); c.drawImage(s, x, 1, 7, 1, x, 1, 7, 1); } return cv; }); };
 const letterFrames = (): Frames => { const s = iLetter(); return [[0, 0], [0, -1], [1, -2], [0, -1]].map(([dx, dy]) => shift(s, [[2, 16, dx, dy]])); };
 /** The produce bounces in the basket. */
 const basketFrames = (): Frames => { const s = iBasket(); return [0, -1, 0, 0].map((d, i) => { const { cv, c } = canvas(16, 16); c.drawImage(s, 0, 0); if (d) { c.clearRect(4, 2, 9, 5); c.drawImage(s, 4, 3, 9, 5, 4, 2, 9, 5); } if (i === 2) c.drawImage(s, 0, 0); return cv; }); };
 
-const MAKE: Record<string, () => Frames> = { E: potFrames, '1': scrollFrames, '2': bookFrames, '3': jarFrames, '4': mapFrames, '5': letterFrames, '6': basketFrames };
+const MAKE: Record<string, () => Frames> = { E: potFrames, '1': scrollFrames, '2': bookFrames, '3': jarFrames, '4': mapFrames, '5': shopFrames, '6': letterFrames, '7': basketFrames };
 
 /** A toolbar icon that plays while its button is hovered or focused, and once when used. */
 export function liveIcon(key: string, still: HTMLCanvasElement): { el: HTMLCanvasElement; bind: (b: HTMLElement) => void; once: () => void } {

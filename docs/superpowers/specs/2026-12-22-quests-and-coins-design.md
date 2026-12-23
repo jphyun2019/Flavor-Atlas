@@ -106,5 +106,13 @@ rules module spec.
 ## Step 2: the shop
 
 Sampan 150, fishing trawler 250, junk with red sails 400, viking longship 600, wandering cat 150,
-sea turtles 300, flock of cranes 500, whale 800. Several can be owned and each switched on or off.
-Purchases are final. Jonny reviews the art of all eight first.
+wandering dog 150, sea turtles 300, flock of cranes 500, whale 800. Up to 3 of each, at the same price
+each time. Purchases are final.
+
+- A boat flies the flag of any land with a star and sails off its coast, or flies none and roams. An
+  animal lives in (or off) any charted land; it starts in the best one. Moving a thing and putting it
+  away are free.
+- Coins left are always the coins the awards paid minus the prices of what is owned (`game/shop.ts`).
+  The server saves what is owned in `progress.shop`; `POST /api/me` takes `buy` and `arrange`.
+- Plain boats went from 28 to 10, since lands with a star and the shop add their own.
+- `web/src/shopart.ts` holds the drawings, `fleet.ts` puts them on the map, `shop.ts` is the page.

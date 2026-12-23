@@ -2,6 +2,7 @@
 // result. Players can read their snapshot but never write it.
 import { awardXp, coinsOf, derive, keptXp, type GameState } from '../../src/game/rules.js';
 import { addDays, claim, keepDone, needsPick, swapped, withPicks, type QuestRef, type QuestSet, type Standing } from '../../src/game/quests.js';
+import { spentOn, type Owned } from '../../src/game/shop.js';
 import { levelFor, RULES_VERSION } from '../../src/game/tables.js';
 import type { Snapshot } from '../../src/game/party.js';
 import type { Cook, Dish } from '../../src/game/types.js';
@@ -47,8 +48,9 @@ export function dayOf(said: string | null | undefined, now: string): string {
 }
 
 /** Rerun the rules over the player's whole log and save the snapshot. With `today`, quests are picked for a
- *  week or month that has none yet; `swap` trades one of a month's quests and `take` claims the reward of a finished one. */
-export async function recompute(store: Store, player: string, now: string, today?: string, change: { swap?: { period: string; slot: string }; take?: QuestRef } = {}): Promise<ProgressRow> {
+ *  week or month that has none yet; `swap` trades one of a month's quests and `take` claims the reward of a finished one; `shop`
+ *  works out what the player owns from what they owned, their coins and their lands (null: nothing changes). */
+export async function recompute(store: Store, player: string, now: string, today?: string, change: { swap?: { period: string; slot: string }; take?: QuestRef; shop?: (owned: Owned[], coins: number, lands: GameState['cuisines']) => Owned[] | null } = {}): Promise<ProgressRow> {
   const [{ score, standing }, old] = await Promise.all([scorer(store, player), store.progress(player)]);
   let sets = old?.quests ?? [];
   if (today && needsPick(sets, today)) sets = withPicks(sets, standing(), player, today);
@@ -58,10 +60,11 @@ export async function recompute(store: Store, player: string, now: string, today
   const gs = score(sets);
   // XP is earned once per award key and kept, even if the cook behind it is later deleted
   const kept = keptXp(old?.awards ?? [], gs.awards);
+  const had = old?.shop ?? [], coins = coinsOf(kept.awards), shop = change.shop?.(had, coins - spentOn(had), gs.cuisines) ?? had;
   const row: ProgressRow = {
-    player, xp: kept.xp, level: levelFor(kept.xp).level, gold: coinsOf(kept.awards),
+    player, xp: kept.xp, level: levelFor(kept.xp).level, gold: coins - spentOn(shop),
     cuisines: gs.cuisines, ingredients: gs.ingredients, dishes: gs.dishes,
-    quests: keepDone(gs.quests, kept.awards), awards: kept.awards, rulesVersion: RULES_VERSION, updatedAt: now,
+    quests: keepDone(gs.quests, kept.awards), shop, awards: kept.awards, rulesVersion: RULES_VERSION, updatedAt: now,
   };
   await store.saveProgress(row);
   return row;

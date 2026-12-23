@@ -27,10 +27,11 @@ import { installArt } from './art';
 import { initBook, openBook } from './book';
 import { initPantry, openPantry, openPantryAt } from './pantry';
 import { initQuests, openQuests, questCount, questListHtml, questsIn, toClaim } from './quests';
+import { initShop, openShop } from './shop';
 import { initTravel, openTravel } from './travel';
 import { ingName, loadDex } from './dex';
 import { asEl, canvas, disc, discShadow, levelDisc, put, ringOf } from './pix';
-import { K, installKit, iBook, iCoin, iJar, iClip, iMap, iPot, iScroll, slotCanvas } from './kit';
+import { K, installKit, iBook, iCoin, iJar, iClip, iMap, iPot, iScroll, iShop, slotCanvas } from './kit';
 
 // sprites.ts and world.ts are still untyped; give their exports the shapes used here.
 const DSPR = DSPR_ as Record<string, HTMLCanvasElement>;
@@ -153,6 +154,12 @@ function payOut(from: { x: number; y: number }, coins: number, xp: number): void
     if (up) { cheer(); await levelUp({ level: LV.level, rank: LV.rank, newRank: LV.rank !== was.rank }); }
   });
 }
+/** Coins spent in the shop: the count runs down. */
+function coinsOut(coins: number): void {
+  const n = $('#goldN'), left = player().gold;
+  void hop($('#goldIcon'), 8);
+  void tween(RM ? 0 : 420, u => { n.textContent = Math.round(left + coins * (1 - u)).toLocaleString('en-US'); }).then(() => { n.textContent = player().gold.toLocaleString('en-US'); });
+}
 function showLevel(): void {
   $('#rank').textContent = LV.rank;
   $('#xpTxt').textContent = LV.next ? `${LV.into.toLocaleString('en-US')} / ${LV.next.toLocaleString('en-US')} XP` : 'Max level';
@@ -171,14 +178,19 @@ let visit: (cuisine: string) => void = () => {};
 export function setVisit(f: (cuisine: string) => void): void {
   visit = f;
 }
-const ROOMS = ['#book', '#pantry', '#sheet', '#profile', '#cook', '#queue', '#questRoom', '#travel'];
+/** Fly to a spot on the map (set by ui.ts). */
+let look: (at: { x: number; y: number }) => void = () => {};
+export function setLook(f: typeof look): void {
+  look = f;
+}
+const ROOMS = ['#book', '#pantry', '#sheet', '#profile', '#cook', '#queue', '#questRoom', '#travel', '#shop'];
 /** Only one full-size room at a time. */
 function closeRooms(keep: string): void {
   endTurn();
   for (const r of ROOMS) if (r !== keep) $(r).hidden = true;
 }
 /** The order rooms sit in, so turning to a later one goes forward. */
-const ORDER = ['#profile', '#cook', '#questRoom', '#book', '#pantry', '#travel', '#sheet', '#queue'];
+const ORDER = ['#profile', '#cook', '#questRoom', '#book', '#pantry', '#travel', '#shop', '#sheet', '#queue'];
 /** Open a room (it rises in, styles in motion.css), or turn over to it from the room already open,
  *  like a page. Opening a room closes the map card; the same key again closes the room. */
 function room(sel: string, open: () => Promise<void>): void {
@@ -213,13 +225,14 @@ function syncDock(): void {
   if ($('#queue').hidden && waiting === 0) $('#queueChip').hidden = true;
 }
 
-// every button opens a page; the shop (PLAN.md Phase 6) and Share (Phase 8) join when they have one
+// every button opens a page; Share (PLAN.md Phase 8) joins when it has one
 const ITEMS: DockItem[] = [
   { key: 'E', label: 'Cooked it', icon: iPot, act: () => room('#cook', () => openCook()), main: true, room: '#cook' },
   { key: '1', label: 'Quests', icon: iScroll, act: () => room('#questRoom', openQuests), room: '#questRoom' },
   { key: '2', label: 'Dish book', icon: iBook, act: () => room('#book', () => openBook()), room: '#book' },
   { key: '3', label: 'Pantry', icon: iJar, act: () => room('#pantry', () => openPantry()), room: '#pantry' },
   { key: '4', label: 'Travel', icon: iMap, act: () => room('#travel', () => openTravel()), room: '#travel' },
+  { key: '5', label: 'Shop', icon: iShop, act: () => room('#shop', openShop), room: '#shop' },
 ];
 /** Jonny's queue: a chip under the quests, shown to admins only while dishes are waiting (not on the dock). */
 const openQ = () => room('#queue', () => openQueue());
@@ -278,6 +291,7 @@ export function buildHud(): void {
   initBook();
   initPantry();
   initQuests({ go: openGoal, paid: payOut });
+  initShop({ spent: coinsOut, see: at => look(at) });
   initTravel({ visit: id => visit(id), cook: cookAgain });
   void loadDex(); // names of ingredients outside the first pantry
   initCook(toast);
