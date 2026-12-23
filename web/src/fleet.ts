@@ -59,7 +59,11 @@ export function itemPic(item: ItemId, land: string | null, t: number): HTMLCanva
 /* ---------- places ---------- */
 interface Hub { id: string; x: number; y: number; bx?: number; by?: number }
 /** A spot on the map, in map units, for the nth owned thing. */
-interface Thing { n: number; item: ItemId; x: number; y: number; seed: number }
+interface Thing {
+  n: number; item: ItemId; x: number; y: number; seed: number; place: string | null;
+  /** Roaming things: heading, and what a pet is doing until when. */
+  h: number; doing: 'walk' | 'sit' | 'nap'; until: number;
+}
 let things: Thing[] = [];
 type Boat = { x: number; y: number; ox?: number; oy?: number; of?: Hub; p: number; h: number; v: number; w: number; bought?: ItemId; flag?: string | null; n?: number };
 const fleet = boats as Boat[];
@@ -100,14 +104,18 @@ export function settleShop(): void {
   // boats already sailing stay where they are
   const was = new Map(fleet.filter(b => b.bought).map(b => [b.n!, b]));
   for (let i = fleet.length - 1; i >= 0; i--) if (fleet[i].bought) fleet.splice(i, 1);
+  const old = new Map(things.map(q => [q.n, q])), charted = placesFor('cat', currentState().cuisines);
   things = [];
   owned.forEach((o: Owned, n) => {
     if (!o.out) return;
-    const H = land(o.place ?? best), seed = hash(n, 947);
+    // an animal without a home sets out from a different land each day
+    const boat = o.item in BOATS, from = o.place ?? (boat ? best : charted[Math.floor(hash(n + 1, new Date().getDate() + 7) * charted.length)]);
+    const H = land(from), seed = hash(n, 947), stay = old.get(n);
+    if (stay && stay.item === o.item && stay.place === o.place) { things.push(stay); return; }
     if (!H) return;
-    if (o.item in BOATS) {
-      const old = was.get(n);
-      if (old && old.flag === o.place) { fleet.push(old); return; }
+    if (boat) {
+      const now = was.get(n);
+      if (now && now.flag === o.place) { fleet.push(now); return; }
       const at = seaBy(H.x, H.y, 24, 60, fleet.filter(b => b.of || b.bought), 130);
       if (at) fleet.push({ ...at, ...(o.place ? { ox: at.x, oy: at.y, of: H } : {}), p: seed * 6.28, h: hash(n, 953) * 6.28, v: 7 + seed * 3, w: seed * 100, bought: o.item, flag: o.place, n });
       return;
@@ -117,11 +125,53 @@ export function settleShop(): void {
       : o.item === 'turtles' ? seaBy(H.x, H.y, 14, 34, [...things, ...fleet.filter(b => b.of || b.bought)], 130)
       : o.item === 'whale' ? seaBy(H.x, H.y, 60, 160, things, 260) ?? seaBy(H.x, H.y, 26, 160, things, 180)
       : { x: H.x, y: H.y + kin.length * 40 * FS };
-    if (at) things.push({ n, item: o.item, ...at, seed });
+    if (at) things.push({ n, item: o.item, ...at, seed, place: o.place, h: seed * 6.28, doing: 'walk', until: 0 });
   });
 }
 /** Where the nth owned thing is now. */
 export const whereIs = (n: number): { x: number; y: number } | undefined => fleet.find(b => b.bought && b.n === n) ?? things.find(q => q.n === n);
+
+/* ---------- roaming ---------- */
+const isGround = (x: number, y: number) => [[0, 3], [-7, 0], [7, 0], [0, -5]].every(([i, j]) => ownerAtW(x + i * FS, y + j * FS) >= 0);
+/** Ground for a pet to walk on: not behind a land's flag or its name. */
+const isOpen = (x: number, y: number) => isGround(x, y) && !(hubs as { ax: number; ay: number }[]).some(H => Math.abs(x - H.ax - 6 * FS) < 24 * FS && Math.abs(y - H.ay) < 26 * FS);
+const isSea = (d0: number, d1: number) => (x: number, y: number) => { const d = depthAtW(x, y); return x > 60 && y > 60 && x < WW - 60 && y < WH - 60 && d >= d0 && d <= d1; };
+const isSky = (x: number, y: number) => x > 300 && y > 250 && x < WW - 300 && y < WH - 300;
+/** One step along its heading, turning toward the open side when the way ahead is closed. */
+function wander(q: Thing, speed: number, dt: number, open: (x: number, y: number) => boolean): void {
+  const at = (h: number, d: number): [number, number] => [q.x + Math.cos(h) * d, q.y + Math.sin(h) * d * 0.6];
+  const ahead = 14 * FS;
+  if (!open(...at(q.h, ahead))) {
+    for (let k = 1; k <= 12; k++) {
+      const side = [1, -1].find(s => open(...at(q.h + s * k * 0.26, ahead)));
+      if (side) { q.h += side * Math.min(k * 0.26, 2.4 * dt); break; }
+    }
+  }
+  const [x, y] = at(q.h, speed * dt);
+  if (open(x, y) || !open(q.x, q.y)) { q.x = x; q.y = y; } else q.h += 2.4 * dt;
+}
+let last = 0;
+/** Move everything that has no home. */
+function roam(t: number): void {
+  const dt = Math.min(0.1, t - last);
+  last = t;
+  if (RM || dt <= 0) return;
+  for (const q of things) {
+    if (q.place) continue;
+    if (!PETS[q.item]) {
+      q.h += Math.sin(t * 0.13 + q.seed * 9) * 0.1 * dt;
+      wander(q, q.item === 'cranes' ? 14 : 5, dt, q.item === 'cranes' ? isSky : q.item === 'whale' ? isSea(26, 255) : isSea(10, 80));
+      continue;
+    }
+    if (t > q.until) {
+      // a walk, then a sit or a nap, but never under a dish
+      const free = isOpen(q.x, q.y) && !(dishes as { x: number; y: number }[]).some(o => Math.hypot(o.x - q.x, o.y - q.y) < 19 * FS), luck = Math.random();
+      if (q.doing === 'walk' && free) { q.doing = luck < 0.3 ? 'nap' : 'sit'; q.until = t + 4 + luck * 6; }
+      else { q.doing = 'walk'; q.h += (luck - 0.5) * 2.4; q.until = t + 6 + luck * 12; }
+    }
+    if (q.doing === 'walk') wander(q, 9, dt, isOpen(q.x, q.y) ? isOpen : isGround);
+  }
+}
 
 /* ---------- on the map ---------- */
 type Seen = (x: number, y: number, m?: number) => boolean;
@@ -134,6 +184,7 @@ export function drawBought(c: Ctx, o: Boat, x: number, y: number, left: boolean,
 }
 /** Turtles and whales, under the boats. */
 export function drawSwimming(c: Ctx, t: number, seen: Seen): void {
+  roam(t);
   for (const q of things) {
     if (q.item === 'turtles' && seen(q.x, q.y, 90)) {
       // one leads, two small ones follow on the same slow loop
@@ -160,8 +211,8 @@ function makeRoom(t: number): void {
   if (Math.abs(t - looked) < 1) return;
   looked = t;
   for (const q of things) {
-    if (!PETS[q.item] || !(dishes as { x: number; y: number }[]).some(o => Math.hypot(o.x - q.x, o.y - q.y) < 17 * FS)) continue;
-    const H = land(player().shop[q.n]?.place ?? '');
+    if (!q.place || !PETS[q.item] || !(dishes as { x: number; y: number }[]).some(o => Math.hypot(o.x - q.x, o.y - q.y) < 17 * FS)) continue;
+    const H = land(q.place);
     if (H) Object.assign(q, groundBy(H, things.filter(o => o !== q)));
   }
 }
@@ -172,7 +223,8 @@ export function drawPets(c: Ctx, t: number, seen: Seen): void {
     const set = PETS[q.item];
     if (!set || !seen(q.x, q.y, 50)) continue;
     const u = RM ? 7 : (t + q.seed * 26) % 26, step = Math.floor(t * 5) % 2;
-    const [dx, f, left] = u < 5 ? [-5 + u * 2, step, false] : u < 12 ? [5, 2 + (Math.floor(t * 1.5) % 4 === 0 ? 1 : 0), false] : u < 17 ? [5 - (u - 12) * 2, step, true] : [-5, 4, true];
+    const sit = 2 + (Math.floor(t * 1.5) % 4 === 0 ? 1 : 0), away = !q.place && !RM;
+    const [dx, f, left] = away ? [0, q.doing === 'walk' ? step : q.doing === 'sit' ? sit : 4, Math.cos(q.h) < 0] : u < 5 ? [-5 + u * 2, step, false] : u < 12 ? [5, sit, false] : u < 17 ? [5 - (u - 12) * 2, step, true] : [-5, 4, true];
     const cv = gridPic(set[f], left), x = q.x + dx * FS - (cv.width / 2) * FS, y = q.y + (6 - cv.height) * FS;
     c.fillStyle = 'rgba(30,20,10,.24)';
     c.fillRect(snap(x + FS), snap(y) + (cv.height - 1) * FS, (cv.width - 2) * FS, 2 * FS);

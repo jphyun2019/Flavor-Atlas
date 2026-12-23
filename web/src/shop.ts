@@ -48,16 +48,16 @@ function ownedHtml(): string {
   const all = player().shop;
   if (!all.length) return '';
   return `<section class="qset"><div class="th"><b>Yours</b></div><div class="tcs">${all.map((o, n) => {
-    const flag = o.place ? imgHtml(flagShort(o.place), 'px qf') : '', word = o.place ? nameOf(o.place) : 'No flag';
+    const flag = o.place ? imgHtml(flagShort(o.place), 'px qf') : '', word = o.place ? nameOf(o.place) : kindOf(o.item) === 'boat' ? 'No flag' : 'Anywhere';
     return `<div class="tc sc own ${kindOf(o.item)}${o.out ? '' : ' away'}" data-n="${n}"><button class="see" data-a="see" aria-label="Show it on the map"${o.out ? '' : ' disabled'}>${pic(o.item, kindOf(o.item) === 'boat' ? o.place : null)}</button>`
       + `<button class="pl" data-a="place" aria-label="${kindOf(o.item) === 'boat' ? 'Flag' : 'Lives in'}: ${esc(word)}">${flag}<span>${esc(word)}</span></button><button class="mb sm" data-a="out">${o.out ? 'Put away' : 'Bring out'}</button></div>`;
   }).join('')}</div></section>`;
 }
 function placeHtml(n: number): string {
   const o = player().shop[n], boat = kindOf(o.item) === 'boat';
-  const one = (id: string | null) => `<button class="tc pc${o.place === id ? ' now' : ''}" data-place="${id ?? ''}">${id ? imgHtml(flagShort(id), 'px qf') : ''}<span class="td">${id ? esc(nameOf(id)) : 'No flag'}</span></button>`;
+  const one = (id: string | null) => `<button class="tc pc${o.place === id ? ' now' : ''}" data-place="${id ?? ''}">${id ? imgHtml(flagShort(id), 'px qf') : ''}<span class="td">${id ? esc(nameOf(id)) : boat ? 'No flag' : 'Anywhere'}</span></button>`;
   return `<section class="qset"><div class="th"><b>${boat ? 'Which flag?' : 'Which land?'}</b><span class="soft">${boat ? 'Lands with a star' : ''}</span><button class="mb sm" data-a="back">Back</button></div>`
-    + `<div class="tcs pcs">${boat ? one(null) : ''}${placesFor(o.item, currentState().cuisines).map(one).join('')}</div></section>`;
+    + `<div class="tcs pcs">${one(null)}${placesFor(o.item, currentState().cuisines).map(one).join('')}</div></section>`;
 }
 function draw(): void {
   const old = room().querySelector('.spage'), at = old?.classList.contains('where') === (placing !== null) ? old!.scrollTop : 0;

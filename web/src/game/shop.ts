@@ -4,13 +4,21 @@
 import { SHOP_MAX, SHOP_PRICE } from './tables.js';
 
 export type ItemId = keyof typeof SHOP_PRICE;
-/** A boat can fly the flag of a land with a star; an animal lives in or off any charted land. */
+/** A boat can fly the flag of a land with a star; an animal can live in or off any charted land. Both can roam. */
 export type ItemKind = 'boat' | 'animal';
 export const SHOP: { id: ItemId; name: string; kind: ItemKind }[] = [
   { id: 'sampan', name: 'Sampan', kind: 'boat' },
+  { id: 'longtail', name: 'Market longtail', kind: 'boat' },
+  { id: 'outrigger', name: 'Outrigger canoe', kind: 'boat' },
   { id: 'trawler', name: 'Fishing trawler', kind: 'boat' },
+  { id: 'gondola', name: 'Gondola', kind: 'boat' },
+  { id: 'reedboat', name: 'Reed boat', kind: 'boat' },
   { id: 'junk', name: 'Junk with red sails', kind: 'boat' },
+  { id: 'dhow', name: 'Dhow', kind: 'boat' },
   { id: 'longship', name: 'Viking longship', kind: 'boat' },
+  { id: 'dragonboat', name: 'Dragon boat', kind: 'boat' },
+  { id: 'steamer', name: 'Paddle steamer', kind: 'boat' },
+  { id: 'turtleship', name: 'Turtle ship', kind: 'boat' },
   { id: 'cat', name: 'Wandering cat', kind: 'animal' },
   { id: 'dog', name: 'Wandering dog', kind: 'animal' },
   { id: 'turtles', name: 'Sea turtles', kind: 'animal' },
@@ -23,7 +31,7 @@ export const kindOf = (id: ItemId): ItemKind => itemOf(id)!.kind;
 /** One bought thing. Things are never sold, so its place in the list is its number. */
 export interface Owned {
   item: ItemId;
-  /** The land whose flag a boat flies (null: none, it roams), or where an animal lives. */
+  /** The land whose flag a boat flies or where an animal lives; null: no flag, or no home, and it roams. */
   place: string | null;
   /** False while it is put away. */
   out: boolean;
@@ -51,6 +59,6 @@ export function buy(owned: Owned[], item: ItemId, coins: number, lands: Lands): 
 export function arrange(owned: Owned[], n: number, to: { place?: string | null; out?: boolean }, lands: Lands): Owned[] | null {
   const o = owned[n];
   if (!o) return null;
-  if (to.place !== undefined && !(to.place === null ? kindOf(o.item) === 'boat' : placesFor(o.item, lands).includes(to.place))) return null;
+  if (to.place !== undefined && to.place !== null && !placesFor(o.item, lands).includes(to.place)) return null;
   return owned.map((x, i) => (i === n ? { ...x, ...(to.place !== undefined ? { place: to.place } : {}), ...(to.out !== undefined ? { out: to.out } : {}) } : x));
 }

@@ -105,12 +105,14 @@ rules module spec.
 
 ## Step 2: the shop
 
-Sampan 150, fishing trawler 250, junk with red sails 400, viking longship 600, wandering cat 150,
-wandering dog 150, sea turtles 300, flock of cranes 500, whale 800. Up to 3 of each, at the same price
-each time. Purchases are final.
+Boats: sampan 150, market longtail 200, outrigger canoe 200, fishing trawler 250, gondola 300, reed boat 350,
+junk with red sails 400, dhow 450, viking longship 600, dragon boat 700, paddle steamer 900, turtle ship 1,200.
+Animals: wandering cat 150, wandering dog 150, sea turtles 300, flock of cranes 500, whale 800. Up to 3 of each,
+at the same price each time. Purchases are final.
 
 - A boat flies the flag of any land with a star and sails off its coast, or flies none and roams. An
-  animal lives in (or off) any charted land; it starts in the best one. Moving a thing and putting it
+  animal lives in (or off) any charted land; it starts in the best one, or it
+  can wander anywhere. Moving a thing and putting it
   away are free.
 - Coins left are always the coins the awards paid minus the prices of what is owned (`game/shop.ts`).
   The server saves what is owned in `progress.shop`; `POST /api/me` takes `buy` and `arrange`.

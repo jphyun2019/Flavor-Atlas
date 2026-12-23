@@ -1,12 +1,12 @@
 // Country flags for cuisine badges: the main 1 to 4 countries of each cuisine, most important first.
 // Flag art: flag-icons (MIT, https://github.com/lipis/flag-icons), square versions.
 const URLS = import.meta.glob<string>(
-  '/node_modules/flag-icons/flags/1x1/{kr,kp,jp,cn,hk,mo,tw,np,bt,mn,vn,th,la,kh,mm,my,sg,id,ph,pk,in,bd,lk,tr,ge,lb,sy,jo,ps,ir,uz,kz,kg,tj,af,sa,ye,ae,om,ma,eg,sn,gh,ci,ml,ng,et,er,ke,tz,za,gb,ie,se,no,dk,fi,fr,de,at,pl,ua,cz,sk,ru,hu,es,pt,it,rs,hr,ba,bg,gr,us,mx,cu,pr,do,tt,jm,pe,br,ar,uy,ca,gl,ws,to,fj,pf,au}.svg',
+  '/node_modules/flag-icons/flags/1x1/{kr,jp,cn,hk,mo,tw,np,bt,mn,vn,th,la,kh,mm,my,sg,id,ph,pk,in,bd,lk,tr,ge,lb,sy,jo,ps,ir,uz,kz,kg,tj,af,sa,ye,ae,om,ma,eg,sn,gh,ci,ml,ng,et,er,ke,tz,za,gb,ie,se,no,dk,fi,fr,de,at,pl,ua,cz,sk,ru,hu,es,pt,it,rs,hr,ba,bg,gr,us,mx,cu,pr,do,tt,jm,pe,br,ar,uy,ca,gl,ws,to,fj,pf,au}.svg',
   { query: '?url', import: 'default', eager: true },
 );
 
 export const FLAGS: Record<string, string[]> = {
-  korean: ['kr', 'kp'], japanese: ['jp'], northern_chinese: ['cn'], sichuan: ['cn'], cantonese: ['cn', 'hk', 'mo'],
+  korean: ['kr'], japanese: ['jp'], northern_chinese: ['cn'], sichuan: ['cn'], cantonese: ['cn', 'hk', 'mo'],
   jiangnan: ['cn'], hunan: ['cn'], fujian: ['cn'], yunnan: ['cn'], hainanese: ['cn'], taiwanese: ['tw'], xinjiang: ['cn'],
   tibetan: ['cn', 'np', 'bt'], mongolian: ['mn'], vietnamese: ['vn'], thai: ['th'], lao: ['la'], cambodian: ['kh'],
   burmese: ['mm'], malaysian_singaporean: ['my', 'sg'], indonesian: ['id'], filipino: ['ph'], pakistani: ['pk'],
