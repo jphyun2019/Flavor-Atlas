@@ -4,7 +4,7 @@ import {
   BACKDATE_DAYS, COOK_XP, DAILY_CAP, ingredientLevel, ingredientLevelXp, NEW_CUISINE_XP, REGION_POINTS, REGION_STAR_XP,
   REPEAT_XP, STAPLE_BONUS_XP, STAPLE_COOKS, STAR_POINTS, STAR_STAPLES,
   LEVEL_COST, levelFor, type Level, ingredientLevelCoin, NEW_DISH_COIN, QUEST_PAY, REGION_STAR_COIN, TASK_COIN, WEEK_BONUS_COIN,
-  COURSE_COIN, COURSE_COOKS, COURSE_DONE_XP, COURSE_XP,
+  BOUNTY_XP, COURSE_COIN, COURSE_COOKS, COURSE_DONE_XP, COURSE_XP,
 } from './tables.js';
 import { courseRun, type Course } from './course.js';
 import { questRun, type QuestSet } from './quests.js';
@@ -56,7 +56,7 @@ export interface GameState {
    * Keys of every award this log earns, each paid once per player ever: `cook:<dish>:<n>`,
    * `staple:<dish>`, `cuisine:<cuisine>`, `star:<cuisine>:<k>`, `inglevel:<ingredient>:<k>`,
    * `quest:<month>:<size>`, `task:<week>:<n>`, `week:<week>` (all three tasks),
-   * `course:<cuisine>:<n>`, `coursedone:<cuisine>`.
+   * `course:<cuisine>:<n>`, `coursedone:<cuisine>`, `bounty:<month>`.
    * The server keeps keys already paid when a later log no longer earns them (see keptXp).
    */
   awards: string[];
@@ -79,6 +79,7 @@ export function awardXp(key: string): number {
     case 'quest': return QUEST_PAY[b as keyof typeof QUEST_PAY]?.xp ?? 0;
     case 'course': return Number.isInteger(n) && n >= 1 && n <= COURSE_COOKS ? COURSE_XP : 0;
     case 'coursedone': return a ? COURSE_DONE_XP : 0;
+    case 'bounty': return a ? BOUNTY_XP : 0;
     default: return 0;
   }
 }

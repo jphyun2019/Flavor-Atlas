@@ -71,7 +71,7 @@ const setBar = (bar: Element, from: number, to: number) => {
 const starsText = (n: number) => '★'.repeat(n);
 /** A quest or a course: one bar, finished at its end. */
 const oneBar = (g: Gain): g is Extract<Gain, { kind: 'quest' | 'course' }> => g.kind === 'quest' || g.kind === 'course';
-const valueText = (g: Gain, n: number) => g.kind === 'course' ? (n ? 'Course finished' : '') : g.kind === 'quest' ? (n ? 'Ready to claim' : '') : g.kind === 'ingredient' ? `Lv ${n}` : starsText(n);
+const valueText = (g: Gain, n: number) => g.kind === 'course' ? (n ? 'Course finished' : '') : g.kind === 'quest' ? (n ? 'Ready to claim' : g.set === 'bounty' ? 'Bounty' : '') : g.kind === 'ingredient' ? `Lv ${n}` : starsText(n);
 /** The numbers beside a gain's bar: how far it is, or the staples a full bar still waits for. */
 function countText(g: Gain, r: MeterRun = g.runs.at(-1)!, at = r.at): string {
   if (r.goal === null) return '';

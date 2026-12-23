@@ -164,6 +164,13 @@ export async function setCourse(land: string): Promise<void> {
   P.gold = r.progress.gold ?? 0;
 }
 
+/** Pay for one of this month's bounties. */
+export async function takeBounty(slot: string): Promise<void> {
+  const r = (await api(`/api/me?today=${today()}`, { method: 'POST', body: JSON.stringify({ bounty: slot }) })) as { progress: SavedProgress };
+  P.state.quests = r.progress.quests ?? [];
+  P.gold = r.progress.gold ?? 0;
+}
+
 const back = () => location.origin + location.pathname;
 
 export async function signInGoogle(): Promise<void> {

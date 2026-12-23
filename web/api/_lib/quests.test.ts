@@ -7,7 +7,7 @@ import type { ProgressRow } from './store.js';
 const A = '00000000-0000-0000-0000-00000000000a';
 const me = async (s: ReturnType<typeof memStore>, now: string, today?: string) => ((await getMe(s, A, now, undefined, false, today)).body as { progress: ProgressRow }).progress;
 const cook = (s: ReturnType<typeof memStore>, at: string, now: string, dish = 'bulgogi') => postCook(s, A, { dish, at, clientId: crypto.randomUUID() }, now);
-const periods = (p: ProgressRow | null) => p?.quests.map(q => q.period);
+const periods = (p: ProgressRow | null) => p?.quests.filter(q => q.kind !== 'bounty').map(q => q.period);
 
 describe('dayOf', () => {
   it('takes the player\'s day only when it can be right somewhere', () => {
@@ -22,7 +22,7 @@ describe('dayOf', () => {
 describe('quests and coins on the server', () => {
   it('has none before they start, then picks and keeps them', async () => {
     const s = memStore();
-    expect((await me(s, '2026-12-23T12:00:00.000Z')).quests).toEqual([]);
+    expect(periods(await me(s, '2026-12-23T12:00:00.000Z'))).toEqual([]);
     const p = await me(s, '2027-01-04T12:00:00.000Z');
     expect(periods(p)).toEqual(['2027-01-04', '2027-01']);
     expect((await me(s, '2027-01-05T12:00:00.000Z')).quests).toEqual(p.quests);
