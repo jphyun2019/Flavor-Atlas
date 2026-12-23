@@ -124,8 +124,6 @@ export async function postQuest(s: Store, uid: string, body: unknown, now: strin
 
 /** The map's size in its own units (the Patterson world in geo.json); a home must lie inside it. */
 export const MAP_W = 10200, MAP_H = 4541;
-/** What the chef looks like: skin, hair style and hair colour by number (chefart.ts draws them). */
-const LOOK = /^[0-4]-[0-4]-[0-5]$/;
 const coord = (v: unknown, max: number): v is number => typeof v === 'number' && Number.isFinite(v) && v >= 0 && v <= max;
 
 export async function patchProfile(s: Store, uid: string, body: unknown, now: string): Promise<Result> {
@@ -168,10 +166,6 @@ export async function patchProfile(s: Store, uid: string, body: unknown, now: st
     if (body.favoriteCuisine !== null && (typeof body.favoriteCuisine !== 'string' || !ID.test(body.favoriteCuisine)
       || !(body.favoriteCuisine in (await s.cuisineSizes())))) return err(400, 'favoriteCuisine must be a known cuisine');
     patch.favoriteCuisine = body.favoriteCuisine as string | null;
-  }
-  if (body.look !== undefined) {
-    if (typeof body.look !== 'string' || !LOOK.test(body.look)) return err(400, 'look must be skin, hair style and hair colour, like 1-0-1');
-    patch.look = body.look;
   }
   const old = (await s.profile(uid)) ?? (await s.upsertProfile({ id: uid }));
   if (body.onboarded !== undefined) {

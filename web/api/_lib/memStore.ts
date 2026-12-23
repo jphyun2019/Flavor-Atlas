@@ -106,7 +106,7 @@ export function memStore(seed: Partial<MemSeed> = {}): Store & {
       return clone([...profiles.values()].find(p => p.username === name) ?? null);
     },
     async upsertProfile(p) {
-      const old = profiles.get(p.id) ?? { id: p.id, chefName: null, username: null, avatarDish: null, look: null, homeX: null, homeY: null, favoriteCuisine: null, onboardedAt: null, createdAt: '2026-12-16T00:00:00.000Z' };
+      const old = profiles.get(p.id) ?? { id: p.id, chefName: null, username: null, avatarDish: null, homeX: null, homeY: null, favoriteCuisine: null, onboardedAt: null, createdAt: '2026-12-16T00:00:00.000Z' };
       const row = { ...old, ...p };
       if (row.username && [...profiles.values()].some(o => o.id !== p.id && o.username === row.username)) throw new TakenError('username taken');
       profiles.set(p.id, row);

@@ -38,7 +38,6 @@ img.spr.up{width:96px;height:96px}
 #me{position:absolute;left:max(16px,env(safe-area-inset-left,0px));top:calc(16px + env(safe-area-inset-top,0px));display:flex;align-items:center}
 #avatar{flex:none;position:relative;z-index:1;width:100px;height:100px}
 #me .who{display:flex;flex-direction:column;gap:4px;margin-left:-24px;padding:4px 12px 6px 24px}
-#avatar.framed+.who{padding-left:36px}
 #chefName{font:var(--t-name)}
 #rank{color:var(--dsoft)}
 #xpTxt{color:var(--brassL);line-height:16px}
@@ -360,17 +359,8 @@ button.row:hover{background:rgba(242,182,50,.16)}
 .bunt{flex:none;height:44px;margin:4px 8px -8px;overflow:hidden}
 .pf{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:16px;padding:16px;scrollbar-width:thin;scrollbar-color:#4a3f37 transparent}
 .pid{display:flex;align-items:center;gap:16px}
-.pav{width:100px;height:100px;flex:none}
-.pav canvas,#avatar canvas{width:124px!important;height:124px!important;margin:-12px;display:block}
-/* the chef, and what can be changed about them */
+.pav canvas{width:100px!important;height:100px!important}
 .pf>*{flex:none}
-.chef{display:flex;gap:16px;align-items:flex-start}
-.cpic{flex:none;display:grid;place-items:end center;width:112px;height:144px;padding-bottom:12px;background:linear-gradient(#8ecbe8 0 74%,#7cb452 74%);box-shadow:inset 0 0 0 2px #2a1a12}
-.crows{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
-.cr{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;align-items:center}
-.cos{display:flex;flex-wrap:wrap;gap:6px}
-.dot{width:32px;height:32px;background:var(--c);box-shadow:inset 0 0 0 2px #2a1a12,inset 4px 4px 0 rgba(255,255,255,.25)}
-.dot.on{box-shadow:inset 0 0 0 2px #2a1a12,0 0 0 2px #2a1a12,0 0 0 4px #f2c14e}
 .plv{display:flex;flex-direction:column;gap:4px}
 .plv b{font:var(--t-title)}
 .plv .xp{width:220px}
@@ -393,13 +383,6 @@ button.row:hover{background:rgba(242,182,50,.16)}
 .pick button.on{border-image:var(--a-btn) 4 fill / 10px}
 .pfoot{display:flex;align-items:center;gap:8px}
 .pfoot .soft{flex:1;color:var(--dsoft)}
-@media (max-width:640px){
- .chef{flex-direction:column;align-items:center}
- .crows{width:100%}
- .cr{grid-template-columns:1fr;gap:4px;justify-items:center}
- .cos{justify-content:center}
- .cr>span:empty{display:none}
-}
 @media (max-width:640px){
  #signup{width:calc(100% - 16px);max-height:calc(100% - 16px)}
  .cf{padding:12px 8px}
@@ -595,13 +578,10 @@ img.spr.up2{width:144px;height:144px}
 .sp{display:grid;place-items:center;width:100%;height:92px;overflow:hidden;background:#3f8fd0;box-shadow:inset 0 0 0 2px #2c6aa8}
 .sp:is([data-pic=cat],[data-pic=dog],[data-pic=fox],[data-pic=redpanda],[data-pic=capybara],[data-pic=penguins],[data-pic=elephant],[data-pic=caravan],[data-pic=train],[data-pic=tent],[data-pic=cottage],[data-pic=farmhouse]){background:#7cb452;box-shadow:inset 0 0 0 2px #5a9038}
 .sp canvas{image-rendering:pixelated}
-.sc:is(.hat,.apron) .sp{background:#c9a878;box-shadow:inset 0 0 0 2px #9a7648}
-.sc.frame .sp{height:140px;background:#4a3a30;box-shadow:inset 0 0 0 2px #2a1a12}
 .sc:is(.travel,.home) .sp{height:112px}
 .stabs{flex:none;flex-wrap:wrap;justify-content:center;padding:12px 12px 4px}
 .sc.animal .sp{height:84px}
 .sc.own .sp{height:112px}
-.sc.own.frame .sp{height:140px}
 .sf{margin-top:auto;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 10px;min-height:32px;color:#7a6552}
 .sc .cn{color:#8a5a10}
 .sc .mb .cn{color:#ffe28a;margin-left:8px}

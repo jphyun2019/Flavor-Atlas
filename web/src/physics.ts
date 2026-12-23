@@ -52,7 +52,7 @@ function drift(){if(!TD)return;
    const t=tdAt(sx,sy);if(t<M){const g=TG*FS,gx=tdAt(sx+g,sy)-tdAt(sx-g,sy),gy=tdAt(sx,sy+g)-tdAt(sx,sy-g),gl=Math.hypot(gx,gy)||1,k=(M-t)/M*1.6;fx+=gx/gl*k;fy+=gy/gl*k}
    if(bhw){const dw=o.w*.55,cx=sx,cy=sy-14,ox=Math.min(cx+dw,H.bx+bhw)-Math.max(cx-dw,H.bx-bhw),oy=Math.min(cy+dw,H.by+bb)-Math.max(cy-dw,H.by-bt);
     if(ox>0&&oy>0){if(ox<oy*1.4)fx+=Math.sign(cx-H.bx||1)*4;else fy+=Math.sign(cy-H.by||1)*4}}
-   // the chef's home keeps its spot
+   // the player's home keeps its spot
    const hm=st.home;if(hm){const cx=sx,cy=sy-14,ox=o.w*.5+hm.hw*FS-Math.abs(cx-hm.x),oy=o.w*.55+(hm.up+6)*FS/2-Math.abs(cy-hm.y+(hm.up-6)*FS/2);if(ox>0&&oy>0){if(ox<oy)fx+=Math.sign(cx-hm.x||1)*4;else fy+=Math.sign(cy-hm.y+hm.up*FS/2||1)*4}}
    const f=Math.hypot(fx,fy);if(f<.02)continue;const sp=Math.min(.35,f*.25),nx=sx+fx/f*sp,ny=sy+fy/f*sp;
    if(ownerAtW(nx,ny)===hubs.indexOf(H)&&tdAt(nx,ny)>0){o.off[0]=nx-H.x;o.off[1]=ny-14-H.y}
