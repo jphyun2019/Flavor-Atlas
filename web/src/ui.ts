@@ -54,14 +54,14 @@ const unlockPic=(H,id)=>id==='boat'?flagBoat(H.id,WSPR.boat,false,0):id==='bunti
 const unlocksOf=H=>`<div class="unl" role="group" aria-label="${H.cs.stars} of 5 stars">${UNLOCKS.map(u=>{const on=H.cs.stars>=u.star;
  return `<span class="ul${on?'':' off'}" data-tip="${esc(u.all)}" role="img" aria-label="${u.star} star${u.star>1?'s':''}: ${esc(u.all)}${on?'':', not yet'}"><span class="up">${imgHtml(unlockPic(H,u.id))}</span>${imgHtml(starSlot(on),'us')}</span>`}).join('')}</div>`;
 function hubCard(H){const c=H.c,cs=H.cs;
- if(!H.disc)return head(c.name,c.native,REG[c.region].name,H.h,flagOf(H))+`<p class="ink">Uncharted. Cook any ${esc(c.name)} dish to put it on the map.</p>`+
-  (H.links.length?`<h3>Your dishes linked here</h3><div class="rows">${H.links.map(row).join('')}</div>`:'');
+ if(!H.disc)return head(c.name,c.native,REG[c.region].name,H.h,flagOf(H))+`<p class="ink">Uncharted.${player().visiting?'':` Cook any ${esc(c.name)} dish to put it on the map.`}</p>`+
+  (H.links.length?`<h3>Dishes linked here</h3><div class="rows">${H.links.map(row).join('')}</div>`:'');
  // progress toward the next star: region points on a bar, plus any staples still needed
  const nx=nextStar(c.size,cs),goal=nx?cs.points+nx.points:0;
  return head(c.name,c.native,REG[c.region].name,H.h,flagOf(H))+unlocksOf(H)+
- (nx?`<div class="rprog"><span class="bar"><i style="width:${Math.round(goal?cs.points/goal*100:100)}%"></i></span><p>${cs.points} / ${goal} points to ${nx.star} ★${nx.staples?` <span class="soft">and ${nx.staples} more staple${nx.staples==1?'':'s'}</span>`:''}</p></div>`:`<p class="rprog">All 5 ★</p>`)+
+ (player().visiting?'':nx?`<div class="rprog"><span class="bar"><i style="width:${Math.round(goal?cs.points/goal*100:100)}%"></i></span><p>${cs.points} / ${goal} points to ${nx.star} ★${nx.staples?` <span class="soft">and ${nx.staples} more staple${nx.staples==1?'':'s'}</span>`:''}</p></div>`:`<p class="rprog">All 5 ★</p>`)+
  `<div class="rows">${H.dishes.map(row).join('')}</div>`+
- (c.pantryOwned.length?`<h3>Pantry</h3><div class="ings">${c.pantryOwned.map(ingDot).join('')}</div>`:'')+
+ (c.pantryOwned.length&&!player().visiting?`<h3>Pantry</h3><div class="ings">${c.pantryOwned.map(ingDot).join('')}</div>`:'')+
  (H.links.length?`<h3>Linked from other cuisines</h3><div class="rows">${H.links.map(row).join('')}</div>`:'')}
 function dishCard(o){const d=o.d,H=o.H;
  return head(d.name,d.native&&d.native!==d.name?d.native:'',d.roman?`${d.roman}, ${d.english}`:d.english,H.h)+

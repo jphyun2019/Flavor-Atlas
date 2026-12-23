@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite';
 
-// Relative base so the built site works from any path (GitHub Pages, Vercel, a subfolder).
+// The site is served from the root of its domain, and pages such as /@name load the same files.
 export default defineConfig({
-  base: './',
+  base: '/',
   build: { outDir: 'dist', assetsInlineLimit: 0, chunkSizeWarningLimit: 900 },
 });

@@ -39,10 +39,10 @@ export function publicSave(p: PublicProfile, s: Save | null, live: string[], hom
   };
 }
 
-/** The visited chef's save in the shape the map modules read. */
+/** The visited chef's save in the shape the map modules read. How far they are into the level is not known, so its ring is full. */
 export function stateOf(c: PublicChef): GameState {
   return {
-    xp: 0, level: { level: c.level, rank: c.rank, into: 0, next: c.level === MAX_LEVEL ? null : 1 },
+    xp: 0, level: { level: c.level, rank: c.rank, into: 1, next: c.level === MAX_LEVEL ? null : 1 },
     cuisines: c.cuisines, ingredients: {} as Record<string, IngredientState>,
     dishes: Object.fromEntries(Object.entries(c.dishes).map(([id, d]) => [id, { cooks: d.cooks, rewarded: d.cooks, staple: d.staple, first: null }])),
     events: [], awards: Array.from({ length: c.stars }, (_, i) => `star:any:${i + 1}`), quests: [], courses: [],

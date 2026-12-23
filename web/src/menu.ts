@@ -26,7 +26,7 @@ export function initMenu(toast: (msg: string) => void, saved: (p: PlayerProfile)
 
 /** True while the title screen or the chef form covers the game (the toolbar keys stay off). */
 export const menuOpen = (): boolean => !$('#menu').hidden || !$('#signup').hidden;
-function cover(on: boolean): void {
+export function cover(on: boolean): void {
   $('#app').classList.toggle('covered', on);
 }
 
@@ -119,8 +119,18 @@ function hideMenu(): void {
 }
 
 /* ---------- chef form: name, home, favorite cuisine ---------- */
+/** Everyone or Only me, the one pressed in red. */
+export const whoHtml = (open: boolean): string => `<span class="seg who2">${[['public', 'Everyone'], ['private', 'Only me']].map(([k, name]) => `<button type="button" data-who="${k}" class="${(k === 'public') === open ? 'on' : ''}" aria-pressed="${(k === 'public') === open}">${name}</button>`).join('')}</span>`;
+export function onWho(root: HTMLElement, pick: (open: boolean) => void): void {
+  root.querySelectorAll<HTMLElement>('[data-who]').forEach((b, _i, all) => {
+    b.onclick = () => { all.forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', String(x === b)); }); pick(b.dataset.who === 'public'); };
+  });
+}
+/** What is wrong with a name or a username, or null. */
+export const nameProblem = (n: string, u: string): { at: 'n' | 'u'; text: string } | null => !NAME_OK(n) ? { at: 'n', text: 'Use 2 to 24 characters, without < > * % , ( ) " or \\.' }
+  : !USER_OK(u) ? { at: 'u', text: 'Usernames are 3 to 20 letters, numbers or _.' } : null;
 const USER_OK = (u: string) => /^[a-z0-9_]{3,20}$/.test(u);
-const suggestUsername = (name: string) => name.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 20);
+export const suggestUsername = (name: string) => name.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 20);
 const NAME_OK = (n: string) => n.length >= 2 && n.length <= 24 && !/[\u0000-\u001f<>*%,()"\\]/.test(n);
 
 /** A flag slot, filled in by fillFlags once that flag has loaded. */
@@ -145,7 +155,9 @@ onFlagLoad(() => { fillFlags($('#signup')); fillFlags($('#profile')); });
 export function showChefForm(fresh: boolean): void {
   const f = $('#signup'), prof = player().profile;
   let home = prof?.homeX != null && prof.homeY != null ? { x: prof.homeX, y: prof.homeY } : null;
-  let fav = prof?.favoriteCuisine ?? null;
+  let fav = prof?.favoriteCuisine ?? null, homeShown = prof?.showHome === true;
+  // a new chef starts on Everyone; one who was never asked stays on Only me until they choose
+  let open = prof?.visibility ? prof.visibility === 'public' : fresh;
   const groups = REGIONS.map(r => {
     const list = CUISINES.filter(c => c.region === r.id);
     return `<h4>${esc(r.name)}</h4>` + list.map(c =>
@@ -156,6 +168,9 @@ export function showChefForm(fresh: boolean): void {
     + `<form class="cf" novalidate>`
     + `<div class="names"><label class="fr"><span class="fl1">Name</span><input name="n" maxlength="24" autocomplete="name" spellcheck="false" value="${esc(prof?.chefName ?? '')}"></label>`
     + `<label class="fr"><span class="fl1">Username</span><span class="at"><i>@</i><input name="u" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" value="${esc(prof?.username ?? suggestUsername(prof?.chefName ?? ''))}"></span></label></div>`
+    + `<p class="uwarn" hidden>Links to @${esc(prof?.username ?? '')} will stop working.</p>`
+    + `<div class="fr visf"><span class="fl1">Who can visit your map</span>${whoHtml(open)}`
+    + `<button type="button" class="chk" role="checkbox" data-home aria-checked="${homeShown}"${open ? '' : ' hidden'}><i></i>Show my home</button></div>`
     + `<div class="fr"><span class="fl1">Home</span><b class="pickd" id="homeName"></b></div>`
     + `<div class="mapw"><p class="mload">Loading map</p><span class="mtag" hidden></span></div>`
     + `<div class="fr"><span class="fl1">Favorite cuisine</span><b class="pickd" id="favName"></b></div>`
@@ -192,6 +207,10 @@ export function showChefForm(fresh: boolean): void {
     f.querySelectorAll<HTMLElement>('.cz').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', String(x === b)); });
     showFav();
   });
+  const homeBox = f.querySelector<HTMLElement>('[data-home]')!;
+  onWho(f, on => { open = on; homeBox.hidden = !on; });
+  homeBox.onclick = () => { homeShown = !homeShown; homeBox.setAttribute('aria-checked', String(homeShown)); };
+  uInput.addEventListener('input', () => { f.querySelector<HTMLElement>('.uwarn')!.hidden = prof?.visibility !== 'public' || uInput.value.trim().toLowerCase() === prof.username; });
   const close = () => { f.hidden = true; cover(!$('#menu').hidden); };
   f.querySelector<HTMLElement>('.x')?.addEventListener('click', close);
   f.querySelector<HTMLElement>('[data-a="cancel"]')?.addEventListener('click', close);
@@ -203,21 +222,16 @@ export function showChefForm(fresh: boolean): void {
     e.preventDefault();
     if (busy) return;
     const n = input.value.trim().replace(/\s+/g, ' ');
-    if (!NAME_OK(n)) {
-      errEl.textContent = 'Use 2 to 24 characters, without < > * % , ( ) " or \\.';
-      input.focus();
-      return;
-    }
-    const u = uInput.value.trim().toLowerCase();
-    if (!USER_OK(u)) {
-      errEl.textContent = 'Usernames are 3 to 20 letters, numbers or _.';
-      uInput.focus();
+    const u = uInput.value.trim().toLowerCase(), bad = nameProblem(n, u);
+    if (bad) {
+      errEl.textContent = bad.text;
+      (bad.at === 'n' ? input : uInput).focus();
       return;
     }
     busy = true;
     errEl.textContent = '';
     try {
-      const saved = await saveProfile({ chefName: n, username: u, home, favoriteCuisine: fav, ...(fresh ? { onboarded: true as const } : {}) });
+      const saved = await saveProfile({ chefName: n, username: u, home, favoriteCuisine: fav, visibility: open ? 'public' : 'private', showHome: homeShown, ...(fresh ? { onboarded: true as const } : {}) });
       afterSave(saved);
       close();
       if (fresh) { toastFn(`Welcome, ${saved.chefName}.`); confetti(innerWidth * 0.3, innerHeight * 0.6, 40, 640); confetti(innerWidth * 0.7, innerHeight * 0.6, 40, 640); }
@@ -236,6 +250,7 @@ export function showChefForm(fresh: boolean): void {
 /** At load: new chefs go straight to sign-up, signed-in chefs straight to their map, and only
  *  signed-out visitors see the title screen (it stays reachable from the profile). */
 export function startScreens(): void {
+  if (player().visiting) return;
   if (needsSignup()) showChefForm(true);
   else if (!player().signedIn) showMenu();
 }

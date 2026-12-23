@@ -2,7 +2,7 @@
 // and what they cook most fondly; the icon picker; edit, main menu and sign out. Numbers come from
 // the saved progress (the rules module), never from this page.
 import { D, esc } from './core';
-import { currentState, player, setAvatar, signOut } from './player';
+import { currentState, player, setAvatar, signOut, type PlayerProfile } from './player';
 import { closeX } from './art';
 import { asEl, canvas, imgHtml } from './pix';
 import { flagPole } from './flagpole';
@@ -33,6 +33,7 @@ let drawFav: () => void = () => {}, drawBunting: () => void = () => {};
 onFlagLoad(() => { drawFav(); drawBunting(); });
 export function initProfile(d: ProfileDeps): void { deps = d; }
 
+const copyLink = (url: string): Promise<boolean> => navigator.clipboard ? navigator.clipboard.writeText(url).then(() => true, () => false) : Promise.resolve(false);
 const num = (n: number) => n.toLocaleString('en-US');
 
 function stats(): [string, number][] {
@@ -50,32 +51,41 @@ function stats(): [string, number][] {
 const buntingOf = (): string[] => Object.entries(currentState().cuisines).filter(([, c]) => unlocked('bunting', c.stars))
   .sort((a, b) => b[1].stars - a[1].stars || b[1].points - a[1].points).map(([id]) => id);
 
+/** Their own address to hand out, or that nobody can visit. */
+function linkHtml(p: PlayerProfile | null): string {
+  const on = p?.visibility === 'public' && p.username;
+  return `<section class="pc plink"><h3>Your map's link</h3>${on
+    ? `<div><a href="/@${esc(p.username)}">${esc(location.host)}/@${esc(p.username)}</a><button class="mb sm" data-a="copy">Copy link</button></div>`
+    : `<div><span>Only you can see your map.</span><button class="mb sm" data-a="edit">Change</button></div>`}</section>`;
+}
+
 export async function openProfile(): Promise<void> {
   const el = $('#profile'), p = player(), prof = p.profile, lv = currentState().level;
   const fav = (D.cuisines as Cuisine[]).find(c => c.id === prof?.favoriteCuisine) ?? null;
   const since = prof?.createdAt ? new Date(prof.createdAt).toLocaleString('en-US', { month: 'long', year: 'numeric' }) : '';
-  const hasHome = prof?.homeX != null && prof.homeY != null;
+  const visit = player().visiting, hasHome = !visit && prof?.homeX != null && prof.homeY != null;
   el.innerHTML = `<div class="bh"><h2>${esc(prof?.chefName ?? 'Chef')}${prof?.username ? ` <small>@${esc(prof.username)}</small>` : ''}</h2>`
-    + `<button class="mb sm" data-a="edit">Edit</button>`
+    + (visit ? '' : `<button class="mb sm" data-a="edit">Edit</button>`)
     + `<button class="x" aria-label="Close">${imgHtml(closeX(), 'px')}</button></div>`
     + (buntingOf().length ? '<div class="bunt" aria-hidden="true"></div>' : '')
     + `<div class="pf">`
     + `<div class="pid"><span class="pav"></span><div class="plv"><b>${esc(lv.rank)}</b><span>Level ${lv.level}</span>`
-    + `<div class="xp"><i style="width:${lv.next ? (lv.into / lv.next) * 100 : 100}%"></i></div>`
-    + `<span class="soft">${lv.next ? `${num(lv.into)} / ${num(lv.next)} XP` : 'Max level'}</span></div></div>`
+    + (visit ? '</div></div>' : `<div class="xp"><i style="width:${lv.next ? (lv.into / lv.next) * 100 : 100}%"></i></div>`
+      + `<span class="soft">${lv.next ? `${num(lv.into)} / ${num(lv.next)} XP` : 'Max level'}</span></div></div>`)
     + `<div class="pst">${stats().map(([k, v]) => `<div class="st"><b>${num(v)}</b><span>${k}</span></div>`).join('')}</div>`
     + `<div class="pcards">`
     + `<section class="pc"><h3>Favorite cuisine</h3>${fav
       ? `<div class="pfav"><span class="fb"></span><div><b>${esc(fav.name)}</b><span class="soft">${esc(fav.native)}</span></div></div>`
       : `<p class="soft">None picked yet.</p>`}</section>`
-    + `<section class="pc"><h3>Home</h3>${hasHome
+    + (visit ? '</div></div>' : `<section class="pc"><h3>Home</h3>${hasHome
       ? `<div class="phome"><span class="hv"></span><b class="hn"></b></div>`
       : `<p class="soft">Not set yet.</p>`}</section>`
     + `</div>`
+    + linkHtml(prof)
     + `<section class="pc picon"><h3>Icon</h3>${deps.cooked.length ? '<div class="pick"></div>' : '<p class="soft">Cook a dish to use it as your icon.</p>'}</section>`
     + `<div class="pfoot"><span class="soft">${since ? `Cooking since ${esc(since)}` : ''}</span>`
     + `<button class="mb sm" data-a="menu">Main menu</button><button class="mb sm" data-a="out">Sign out</button></div>`
-    + `</div>`;
+    + `</div>`);
   el.querySelector('.pav')!.append(deps.avatar());
   if (fav) {
     drawFav = () => {
@@ -94,7 +104,7 @@ export async function openProfile(): Promise<void> {
   }
   const grid = el.querySelector('.pick');
   const current = prof?.avatarDish;
-  for (const o of deps.cooked) {
+  for (const o of grid ? deps.cooked : []) {
     const b = document.createElement('button');
     b.title = o.d.name;
     b.setAttribute('aria-label', o.d.name);
@@ -115,9 +125,11 @@ export async function openProfile(): Promise<void> {
   fillFlags(el);
   const close = () => { el.hidden = true; };
   el.querySelector<HTMLElement>('.x')!.onclick = close;
-  el.querySelector<HTMLElement>('[data-a="edit"]')!.onclick = () => { close(); showChefForm(false); };
-  el.querySelector<HTMLElement>('[data-a="menu"]')!.onclick = () => { close(); showMenu(); };
-  el.querySelector<HTMLElement>('[data-a="out"]')!.onclick = () => void signOut();
+  const on = (a: string, f: () => void) => el.querySelectorAll<HTMLElement>(`[data-a="${a}"]`).forEach(b => { b.onclick = f; });
+  on('edit', () => { close(); showChefForm(false); });
+  on('menu', () => { close(); showMenu(); });
+  on('out', () => void signOut());
+  on('copy', () => void copyLink(`${location.origin}/@${prof!.username}`).then(ok => deps.toast(ok ? 'Link copied.' : 'Could not copy. Select the link instead.')));
   el.hidden = false;
   drawBunting = () => { const b = el.querySelector('.bunt'); if (b?.clientWidth) b.replaceChildren(asEl(bunting(buntingOf(), b.clientWidth >> 1))); };
   drawBunting();

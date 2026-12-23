@@ -31,7 +31,7 @@ function frame(now){
  draw();requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
-Promise.all([loadImg(AR.terrain||'terrain.png'),loadImg(AR.info||'info.png'),loadImg(AR.atlas),loadImg('bloom.png')]).then(([tIm,iIm,aIm,bIm])=>{
+Promise.all([...[AR.terrain||'terrain.png',AR.info||'info.png',AR.atlas,'bloom.png'].map(f=>loadImg('/'+f))]).then(([tIm,iIm,aIm,bIm])=>{
  const inf=readPixels(iIm).data;for(let k=0;k<NPX;k++){OWNI[k]=inf[k*4];DEP[k]=inf[k*4+1];INL[k]=inf[k*4+2]}
  {const b=readPixels(bIm).data;for(let k=0;k<NPX;k++)BLM[k]=b[k*4]<<4|b[k*4+1]}
  {const bx=hubs.map(()=>[1e9,1e9,-1e9,-1e9]);for(let j=0;j<FH;j+=2)for(let i=0;i<FW;i+=2){const v=OWNI[j*FW+i];if(!v)continue;const hi=idmap[v-1];if(hi<0)continue;const q=bx[hi];if(i<q[0])q[0]=i;if(j<q[1])q[1]=j;if(i>q[2])q[2]=i;if(j>q[3])q[3]=j}

@@ -454,7 +454,7 @@ function drawTrack(c: Ctx, w: Way, front: number): void {
 export function settleHome(): boolean {
   const was = JSON.stringify(st.home ?? null), item = using(player().shop, 'home') as keyof typeof HOMES | null, best = placesFor('cat', currentState().cuisines)[0];
   st.home = null;
-  const prof = player().profile, pin = prof?.homeX != null && prof.homeY != null ? { x: prof.homeX, y: prof.homeY } : land(best);
+  const prof = player().profile, shown = player().visiting?.chef?.homeLand, pin = shown ? land(shown) : prof?.homeX != null && prof.homeY != null ? { x: prof.homeX, y: prof.homeY } : land(best);
   if (item && pin) {
     const g = HOMES[item][0], hw = g.w / 2, up = g.h, on = (x: number, y: number) => ownerAtW(x, y) as number;
     // the land under the pin, or the nearest one for a pin just off the coast

@@ -195,11 +195,12 @@ Día de Muertos, Thanksgiving, winter baking.
 
 ## Phase 8: Sharing
 
-- Share cards rendered in the game's pixel style at 1080 x 1350 (post) and 1080 x 1920 (story),
-  personalised with avatar, chef name, rank, card theme and cuisine colours, plus a copy-caption
-  button: new dish (with photo), region charted, star-up, rank-up, monthly recap, year in review.
-- Public chef profile at a real URL: map, rank, stars, collection, recent cooks, read-only, with
-  link-preview images. Feeds, follows and likes wait until the game is public with accounts.
+Design: `docs/superpowers/specs/2026-12-23-sharing-design.md` (approved 2026-12-23). Phase 7 is skipped for now. One pull request per step:
+
+1. Public map at `/@username`: built, waiting for Jonny (his merge also needs the `public_profiles` migration applied first).
+2. Share cards: the postcard and its relatives, share sheet.
+3. Post page: feed, follow, like, save, the "keep private" switch, photo check, block and report.
+4. Monthly recap.
 
 ## Phase 9: "Tell the chef" in the site
 
