@@ -22,8 +22,21 @@ const only = process.env.ONLY?.split(',');
   const to = async (p: any, x: number, y: number, S: number) => { await p.evaluate(([cx, cy, s]: number[]) => (window as any).__fa.fly({ cx, cy, S: s }), [x, y, S]); await p.waitForTimeout(1900); };
   run('weather', 1280, 800, { stars: MANY }, async p => {
     await shot(p, 'weather_world');
-    const fr = frontsAt(await p.evaluate(() => Date.now() / 1000), new Date().getMonth(), 10200, 4541).filter(f => f.x > 700 && f.x < 9500);
-    for (const kind of ['rain', 'snow', 'fog']) { const f = fr.filter(q => q.kind === kind).sort((a, b) => Math.abs(a.x - 6500) - Math.abs(b.x - 6500))[0]; if (f) { await to(p, f.x, f.y - 30, 1.7); await shot(p, `weather_${kind}`, 200); } }
+    // move the weather's clock to when a front of each kind is over a charted land
+    const lands: [number, number][] = await p.evaluate(() => Object.values((window as any).__fa.HB).filter((H: any) => H.disc).map((H: any) => [H.bx ?? H.x, H.by ?? H.y]));
+    await p.evaluate(() => { const get = Date.prototype.getTime; Date.prototype.getTime = function () { return get.call(this) + ((window as any).__ahead ?? 0); }; });
+    const from = Date.now() / 1000, month = new Date().getMonth();
+    for (const kind of ['rain', 'storm', 'snow', 'fog']) {
+      let best = { far: 1e9, ahead: 0, x: 0, y: 0, seed: 0 };
+      for (let ahead = 0; ahead < 4000; ahead += 10) for (const f of frontsAt(from + ahead, month, 10200, 4541)) {
+        if ((f.kind === 'rain' && f.seed % 2 === 0 ? 'storm' : f.kind) !== kind) continue;
+        for (const [x, y] of lands) { const far = Math.hypot(f.x - x, f.y - y); if (far < best.far) best = { far, ahead, x: f.x, y: f.y, seed: f.seed }; }
+      }
+      await p.evaluate((ms: number) => { (window as any).__ahead = ms; }, (best.ahead - (Date.now() / 1000 - from)) * 1000);
+      await to(p, best.x, best.y - 40, 1.7);
+      if (kind === 'storm') await p.waitForFunction((n: number) => { const u = ((window as any).__fa.clock() + n * 3.7) % (7 + (n % 5)); return u > 0.01 && u < 0.08; }, best.seed, { polling: 'raf' });
+      await shot(p, `weather_${kind}`, kind === 'storm' ? 0 : 300);
+    }
   });
   run('wonders', 1280, 800, { stars: MANY }, async p => { const w = await p.evaluate(() => (window as any).__fa.wonders()); await to(p, w.serpent.x, w.serpent.y, 2.4); await p.waitForFunction(() => { const s = (window as any).__fa.clock() % 26; return s > 9 && s < 15; }); await shot(p, 'serpent', 0); await to(p, w.compass.x, w.compass.y, 2); await shot(p, 'compass'); await p.click('#avatar'); await p.locator('[data-sw="weather"]').scrollIntoViewIfNeeded(); await shot(p, 'profile_all'); });
   run('phone_all', 390, 844, { stars: MANY }, async p => { await p.click('#avatar'); await p.locator('[data-sw="weather"]').scrollIntoViewIfNeeded(); await shot(p, 'phone_all'); });

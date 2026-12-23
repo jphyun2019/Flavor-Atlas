@@ -18,6 +18,9 @@ const depthAtW=(x,y)=>{const i=Math.floor(x/FS),j=Math.floor(y/FS);if(i<0||j<0||
 let FOAMB=new Map();const FB=128;
 function loadImg(src){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>rej(new Error('could not load '+src.slice(0,40)));im.src=src})}
 function readPixels(im){const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);return x.getImageData(0,0,im.width,im.height)}
+/* every tree and rock that stands on the painted map, in art pixels (weather lays snow on them) */
+export interface Planted{x:number;y:number;w:number;h:number;t:string}
+let planted:Planted[]=[];
 function* composeSteps(){
  const out=LF.x.createImageData(FW,FH),d=out.data,s=st.BASE.data,mute=hubs.map(H=>!H.disc),lvl=hubs.map(H=>H.disc?H.cs.stars:0);
  // 1 on the last pixel of a territory, 2 on the one inside it, else 0
@@ -42,14 +45,14 @@ function* composeSteps(){
  plantCrops(d,FW,hubs,FS);
  // trees and rocks, back to front, kept clear of dishes and buildings
  const DS=dishes.map(o=>[(o.H.x+(o.off?o.off[0]:0))/FS,(o.H.y+(o.off?o.off[1]:0))/FS]);
- const A=st.ATL.data,AW=st.ATL.width;let n=0;
+ const A=st.ATL.data,AW=st.ATL.width,up:Planted[]=[];let n=0;
  for(const[x,y,t,ow]of AR.props){const m=AR.meta[t];if(!m)continue;const[ax,ay,w,h,base]=m;
   if(DS.some(([dx,dy])=>Math.abs(dx-x)<w*.5+14&&y-dy>-12&&y-dy<h+10))continue;
   const hi=idmap[ow],pl=hubs[hi];if(pl?.disc&&Math.abs(pl.bx/FS-x)<w*.45+12&&y-pl.by/FS>-24&&y-pl.by/FS<h+4)continue;
   // nothing grows on or in front of the player's home
   const hm=st.home;if(hm&&Math.abs(hm.x/FS-x)<w*.45+hm.hw&&y-hm.y/FS>-hm.up&&y-hm.y/FS<h+6)continue;
   if(st.lamps?.some(q=>Math.abs(q.x/FS-x)<w*.45+7&&y-q.y/FS>-22&&y-q.y/FS<h+4))continue; // lighthouses stand clear
-  const mu=hi<0||mute[hi],x0=Math.round(x-w/2),y0=Math.round(y-base);
+  const mu=hi<0||mute[hi],x0=Math.round(x-w/2),y0=Math.round(y-base);up.push({x:x0,y:y0,w,h,t});
   // ground colour under the tree: grass blades over the roots are drawn from it, and leaves lean toward it
   const gp=(Math.min(FH-1,Math.round(y)+1)*FW+Math.max(0,Math.min(FW-1,Math.round(x))))*4,G0=d[gp],G1=d[gp+1],G2=d[gp+2];
   for(let v=0;v<h;v++){const Y=y0+v;if(Y<0||Y>=FH)continue;for(let u=0;u<w;u++){const X=x0+u;if(X<0||X>=FW)continue;const q=((ay+v)*AW+ax+u)*4,al=A[q+3];if(!al)continue;const p=(Y*FW+X)*4;
@@ -61,7 +64,7 @@ function* composeSteps(){
    r+=(G0-r)*.08;g+=(G1-g)*.08;b+=(G2-b)*.08;
    d[p]=r;d[p+1]=g;d[p+2]=b}}
   if(++n%400===0)yield}
- LF.x.putImageData(out,0,0);landReady=true;
+ LF.x.putImageData(out,0,0);planted=up;landReady=true;
 }
 function recompose(){st.composeJob=composeSteps()}
 const WSPR={};
@@ -140,4 +143,4 @@ function regionGlow(H){
   else if(near(I,J,2)){d[p]=255;d[p+1]=200;d[p+2]=64;d[p+3]=255}
   else if(near(I,J,3)){d[p]=58;d[p+1]=32;d[p+2]=12;d[p+3]=170}}        // dark edge so the gold reads on any ground
  x.putImageData(im,0,0);const g={cv,x:X0*FS,y:Y0*FS,w:w*FS,h:h*FS};GLOWS.set(H,g);return g}
-export { BLM, CLOUDS, CLOUDSPR, cloudsFor, regionGlow, NPX, OWNI, DEP, INL, idmap, LF, landReady, ownerAtW, depthAtW, FOAMB, FB, loadImg, readPixels, composeSteps, recompose, WSPR, boats, placeBoats, sailBoats, swimmers, glints, fish, petals, BUGC, bugs, flocks, gulls };
+export { planted, BLM, CLOUDS, cloudsFor, regionGlow, NPX, OWNI, DEP, INL, idmap, LF, landReady, ownerAtW, depthAtW, FOAMB, FB, loadImg, readPixels, composeSteps, recompose, WSPR, boats, placeBoats, sailBoats, swimmers, glints, fish, petals, BUGC, bugs, flocks, gulls };
