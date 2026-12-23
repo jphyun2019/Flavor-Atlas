@@ -73,7 +73,8 @@ function chartWidth(box: HTMLElement): number {
   return Math.floor(Math.max(300, Math.min(box.clientWidth - pad, Math.max(280, (room * MAP_W) / MAP_H))) / 2);
 }
 
-export async function openTravel(): Promise<void> {
+/** `to`: a land to plot the course to right away. */
+export async function openTravel(to?: string): Promise<void> {
   const el = $('#travel');
   el.innerHTML = `<div class="bh"><h2>Travel</h2><button class="x" aria-label="Close">${imgHtml(closeX(), 'px')}</button></div>`
     + `<div class="cb tb"><div class="tm"><span class="mtag" hidden></span></div><div class="tp"></div></div>`;
@@ -103,7 +104,7 @@ export async function openTravel(): Promise<void> {
   const top = [...n].sort((a, b) => b[1] - a[1])[0]?.[0];
   if (p?.homeX != null && p.homeY != null) chart.setHome(p.homeX, p.homeY);
   else if (top) chart.setHome(hubOf(top).ax, hubOf(top).ay);
-  panel();
+  if (to) go(to); else panel();
   await chart.load();
 }
 

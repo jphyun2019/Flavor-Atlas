@@ -69,17 +69,29 @@ export async function getMe(s: Store, uid: string, now: string, signInName?: str
   return ok(admin ? { profile, progress, notices, ai, pendingCount: (await s.pendingDishes()).length } : { profile, progress, notices, ai });
 }
 
-/** POST /api/me { swap: { period, slot } }: trade one unfinished quest of this month for another, once a month. */
-export async function postSwap(s: Store, uid: string, body: unknown, now: string, today?: string | null): Promise<Result> {
+/** POST /api/me { claim: { kind, period, slot } }: take the reward of a finished quest, also after its week or month. */
+async function postClaim(s: Store, uid: string, at: Record<string, unknown>, now: string, day: string): Promise<Result> {
+  const { kind, period, slot } = at;
+  if ((kind !== 'week' && kind !== 'month') || typeof period !== 'string' || typeof slot !== 'string') return err(400, 'expected { claim: { kind, period, slot } }');
+  const quest = (await ready(s, uid, now, day)).quests.find(x => x.kind === kind && x.period === period)?.quests.find(q => q.slot === slot);
+  if (!quest) return err(404, 'no such quest');
+  if (quest.claimed) return err(409, 'that reward is already claimed');
+  if (!quest.done) return err(409, 'that quest is not finished');
+  return ok({ progress: await recompute(s, uid, now, day, { take: { kind, period, slot } }) });
+}
+
+/** POST /api/me { claim } (above) or { swap: { period, slot } }: trade one unfinished quest of this month for another, once a month. */
+export async function postQuest(s: Store, uid: string, body: unknown, now: string, today?: string | null): Promise<Result> {
+  if (isObj(body) && isObj(body.claim)) return postClaim(s, uid, body.claim, now, dayOf(today, now));
   const swap = isObj(body) && isObj(body.swap) ? body.swap : null;
-  if (!swap || typeof swap.period !== 'string' || typeof swap.slot !== 'string') return err(400, 'expected { swap: { period, slot } }');
+  if (!swap || typeof swap.period !== 'string' || typeof swap.slot !== 'string') return err(400, 'expected a claim or a swap');
   const day = dayOf(today, now), { period, slot } = swap as { period: string; slot: string };
   const set = (await ready(s, uid, now, day)).quests.find(x => x.kind === 'month' && x.period === period);
   const quest = set?.quests.find(q => q.slot === slot);
   if (!set || !quest || period !== day.slice(0, 7)) return err(404, 'no such quest this month');
   if (set.swapped) return err(409, 'this month\'s swap is used');
   if (quest.done) return err(409, 'that quest is already done');
-  return ok({ progress: await recompute(s, uid, now, day, { period, slot }) });
+  return ok({ progress: await recompute(s, uid, now, day, { swap: { period, slot } }) });
 }
 
 /** The map's size in its own units (the Patterson world in geo.json); a home must lie inside it. */

@@ -12,7 +12,8 @@ or this month, and coins give those cooks something to spend. Coins only ever bu
 
 - Quests are specific ("Cook 2 Peruvian dishes") and picked from the player's own progress.
 - Unfinished quests expire with no penalty. No streaks, no reminders.
-- The server picks quests and pays them. A client can only ask for the month's one swap.
+- The server picks quests and pays them. A client can only ask for the month's one swap and to
+  claim a finished quest.
 - No new points are stored: progress on a quest is worked out from the log every time.
 
 ## Monthly quests
@@ -42,12 +43,26 @@ Monday to Sunday, three tasks at 10 coins each and 10 more for all three. No XP.
 2. One about variety: 2 cuisines, 2 parts of the world, a dish never made, or a dish made only once.
 3. One prompt: a kind of dish, or an ingredient the player already uses.
 
+## Claiming
+
+Added 2026-12-22 at Jonny's ask. A finished quest pays only when the player claims it on the quests
+page; a week's extra 10 coins come with its third claim. Rewards wait as long as it takes: a set with an
+unclaimed reward is kept, and shows under "From before" once its week or month is over.
+The server checks that the quest is finished and not yet claimed (`POST /api/me { claim }`).
+
+## The page
+
+Cards like the travel page's, three to a row, each with a picture of what it asks for. A finished card has a
+gold frame and a Claim button; the reward flies to the coin counter and the XP bar. A card that is not finished
+turns to the page that helps with it: the cook page (with the dish filled in), the travel page at that land, the dish
+book for rare dishes, or the pantry at that ingredient. The toolbar and the chip show how many rewards wait.
+
 ## What counts
 
 - The cook's own local date decides its week and month, up to 7 days late like any cook.
 - Undated imports never count. Cooks over the daily cap of 5 do not count.
 - A cook of a dish waiting for approval counts once it is approved, for the week it was cooked.
-  Sets are kept for 92 days for this.
+  Sets are kept for at least 92 days for this.
 - Every reward has an award key that is paid once and kept even if the cook is deleted:
   `quest:<month>:<size>`, `task:<monday>:<1 to 3>`, `week:<monday>`.
 
@@ -86,7 +101,7 @@ rules module spec.
   by `tools/export_dex.py`.
 - `web/src/game/rules.ts`: `derive` replays the quests with the log and adds their award keys.
 - `web/api/_lib/progress.ts`: picks new sets when a week or month starts, on load or on a cook.
-  `GET /api/me?today=` gives the player's local date; `POST /api/me` swaps.
+  `GET /api/me?today=` gives the player's local date; `POST /api/me` claims and swaps.
 
 ## Step 2: the shop
 

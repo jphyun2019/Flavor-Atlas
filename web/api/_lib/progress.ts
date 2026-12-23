@@ -1,7 +1,7 @@
 // Progress snapshots: the server reruns the rules module over a player's cook log and saves the
 // result. Players can read their snapshot but never write it.
 import { awardXp, coinsOf, derive, keptXp, type GameState } from '../../src/game/rules.js';
-import { addDays, keepDone, needsPick, swapped, withPicks, type QuestSet, type Standing } from '../../src/game/quests.js';
+import { addDays, claim, keepDone, needsPick, swapped, withPicks, type QuestRef, type QuestSet, type Standing } from '../../src/game/quests.js';
 import { levelFor, RULES_VERSION } from '../../src/game/tables.js';
 import type { Snapshot } from '../../src/game/party.js';
 import type { Cook, Dish } from '../../src/game/types.js';
@@ -47,12 +47,14 @@ export function dayOf(said: string | null | undefined, now: string): string {
 }
 
 /** Rerun the rules over the player's whole log and save the snapshot. With `today`, quests are picked for a
- *  week or month that has none yet; `swap` trades one of a month's quests. */
-export async function recompute(store: Store, player: string, now: string, today?: string, swap?: { period: string; slot: string }): Promise<ProgressRow> {
+ *  week or month that has none yet; `swap` trades one of a month's quests and `take` claims the reward of a finished one. */
+export async function recompute(store: Store, player: string, now: string, today?: string, change: { swap?: { period: string; slot: string }; take?: QuestRef } = {}): Promise<ProgressRow> {
   const [{ score, standing }, old] = await Promise.all([scorer(store, player), store.progress(player)]);
   let sets = old?.quests ?? [];
   if (today && needsPick(sets, today)) sets = withPicks(sets, standing(), player, today);
+  const { swap, take } = change;
   if (swap) sets = swapped(sets, standing(), player, swap.period, swap.slot, now) ?? sets;
+  if (take) sets = claim(sets, take) ?? sets;
   const gs = score(sets);
   // XP is earned once per award key and kept, even if the cook behind it is later deleted
   const kept = keptXp(old?.awards ?? [], gs.awards);

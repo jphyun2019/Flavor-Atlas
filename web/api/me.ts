@@ -1,4 +1,4 @@
-import { getMe, postSwap } from './_lib/handlers.js';
+import { getMe, postQuest } from './_lib/handlers.js';
 import { body, isAdmin, route } from './_lib/http.js';
 import { supabaseStore } from './_lib/supabaseStore.js';
 
@@ -7,5 +7,5 @@ const today = (req: Request) => new URL(req.url).searchParams.get('today');
 
 export default route({
   GET: (req, uid, who) => getMe(supabaseStore(), uid, new Date().toISOString(), who.name, isAdmin(uid), today(req)),
-  POST: async (req, uid) => postSwap(supabaseStore(), uid, await body(req), new Date().toISOString(), today(req)),
+  POST: async (req, uid) => postQuest(supabaseStore(), uid, await body(req), new Date().toISOString(), today(req)),
 });

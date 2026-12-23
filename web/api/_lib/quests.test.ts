@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { getMe, postCook, postSwap } from './handlers.js';
+import { getMe, postCook, postQuest } from './handlers.js';
 import { memStore } from './memStore.js';
 import { approvalRewards, dayOf, recompute } from './progress.js';
 import type { ProgressRow } from './store.js';
@@ -32,7 +32,7 @@ describe('quests and coins on the server', () => {
     // still Sunday, and still last week, in New York
     expect(periods(await me(s, '2027-01-04T03:00:00.000Z', '2027-01-03'))).toEqual(['2027-01', '2026-12-28']);
   });
-  it('pays coins and tasks for a cook, and answers with the save that already had the quests', async () => {
+  it('pays a cook at once and its task when claimed, and answers with the save that already had the quests', async () => {
     const s = memStore();
     const r = (await cook(s, '2027-01-04T19:00:00-05:00', '2027-01-05T00:05:00.000Z')).body as { before: ProgressRow; progress: ProgressRow };
     expect(r.before.quests[0].quests[0]).toMatchObject({ goal: { t: 'cooks', of: 3 }, n: 0 });
@@ -41,7 +41,17 @@ describe('quests and coins on the server', () => {
     await cook(s, '2027-01-04T19:10:00-05:00', '2027-01-05T00:15:00.000Z');
     const last = (await cook(s, '2027-01-04T19:20:00-05:00', '2027-01-05T00:25:00.000Z')).body as { progress: ProgressRow };
     expect(last.progress.quests[0].quests[0]).toMatchObject({ n: 3, done: true });
-    expect(last.progress.awards).toContain('task:2027-01-04:1');
+    expect(last.progress.awards).not.toContain('task:2027-01-04:1');
+    const now = '2027-01-12T12:00:00.000Z', take = (slot: string) => postQuest(s, A, { claim: { kind: 'week', period: '2027-01-04', slot } }, now);
+    const got = await take('1'); // a week later
+    expect(got.status).toBe(200);
+    const p = (got.body as { progress: ProgressRow }).progress;
+    expect(p.gold).toBe(last.progress.gold + 10);
+    expect(p.awards).toContain('task:2027-01-04:1');
+    expect((await take('1')).status).toBe(409);
+    expect((await take('9')).status).toBe(404);
+    expect((await postQuest(s, A, { claim: { kind: 'day' } }, now)).status).toBe(400);
+    expect((await s.progress(A))!.gold).toBe(p.gold);
   });
   it('starts the new week for a cook logged from a page left open over the weekend', async () => {
     const s = memStore();
@@ -60,10 +70,10 @@ describe('quests and coins on the server', () => {
   it('swaps one quest a month', async () => {
     const s = memStore(), now = '2027-01-05T12:00:00.000Z';
     const was = (await me(s, now)).quests.find(q => q.kind === 'month')!;
-    const swap = (slot: string, period = '2027-01') => postSwap(s, A, { swap: { period, slot } }, now);
+    const swap = (slot: string, period = '2027-01') => postQuest(s, A, { swap: { period, slot } }, now);
     expect((await swap('small', '2026-12')).status).toBe(404);
     expect((await swap('1')).status).toBe(404);
-    expect((await postSwap(s, A, {}, now)).status).toBe(400);
+    expect((await postQuest(s, A, {}, now)).status).toBe(400);
     const r = await swap('small');
     expect(r.status).toBe(200);
     const next = (r.body as { progress: ProgressRow }).progress.quests.find(q => q.kind === 'month')!;

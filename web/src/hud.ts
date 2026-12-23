@@ -8,12 +8,14 @@ import { boxOf, fly, viewFor } from './view';
 import { currentState, isAdmin, markNoticesSeen, player } from './player';
 import { initCook, openCook, rewardNote, showNote, takePhotoFailure, takeReward } from './cook';
 import { arrivalOf, arrive, growBack, sendArrival } from './arrive';
-import { SIZES, celebrate } from './celebrate';
+import { SIZES, celebrate, levelUp } from './celebrate';
 import { closeCover, revealed } from './cover';
 import { partyOf } from './game/party';
-import { burst, mid } from './fx';
+import type { Goal } from './game/quests';
+import { RM } from './rm';
+import { burst, mid, orbs } from './fx';
 import { liveIcon } from './icons';
-import { fillBar, hop, play, press, stagger } from './motion';
+import { fillBar, hop, play, press, stagger, tween } from './motion';
 import { endTurn, turn } from './pages';
 import { initQueue, openQueue } from './queue';
 import { spriteCanvas } from './spriteCanvas';
@@ -23,8 +25,8 @@ import { clearLabels } from './landmark';
 import { goldStar } from './flagpole';
 import { installArt } from './art';
 import { initBook, openBook } from './book';
-import { initPantry, openPantry } from './pantry';
-import { initQuests, openQuests, questCount, questListHtml, questsIn } from './quests';
+import { initPantry, openPantry, openPantryAt } from './pantry';
+import { initQuests, openQuests, questCount, questListHtml, questsIn, toClaim } from './quests';
 import { initTravel, openTravel } from './travel';
 import { ingName, loadDex } from './dex';
 import { asEl, canvas, disc, discShadow, levelDisc, put, ringOf } from './pix';
@@ -35,8 +37,7 @@ const DSPR = DSPR_ as Record<string, HTMLCanvasElement>;
 const ISPR = ISPR_ as Record<string, HTMLCanvasElement>;
 const hubs = hubs_ as unknown[];
 const $ = <T extends HTMLElement = HTMLElement>(s: string): T => document.querySelector(s) as T;
-const GS = currentState();
-const LV = GS.level;
+let LV = currentState().level;
 
 /* ---------- toast for things that come in later phases ---------- */
 let toastTimer = 0;
@@ -101,7 +102,7 @@ function cheer(): void {
 
 /* ---------- quests: a small chip that opens a short list (the page is quests.ts) ---------- */
 function buildQuests(): void {
-  $('#questN').textContent = questCount();
+  showClaims();
   $('#questIcon').replaceChildren(asEl(iScroll()));
   const chip = $('#questChip'), list = $('#questList');
   chip.onclick = () => {
@@ -109,6 +110,54 @@ function buildQuests(): void {
     chip.setAttribute('aria-expanded', String(!list.hidden));
     if (!list.hidden) { list.innerHTML = questListHtml(); questsIn(list); }
   };
+  list.onclick = () => { list.hidden = true; chip.setAttribute('aria-expanded', 'false'); if ($('#questRoom').hidden) room('#questRoom', openQuests); };
+}
+/** How many quests are done, and a badge for rewards to claim, on the chip and the toolbar. */
+function showClaims(): void {
+  const n = toClaim();
+  $('#questN').textContent = questCount();
+  for (const b of document.querySelectorAll<HTMLElement>('#questC, .dk[data-key="1"] .bdg')) {
+    b.hidden = n === 0;
+    b.textContent = String(n);
+    b.setAttribute('aria-label', `${n} to claim`);
+  }
+}
+/** The page that helps with a quest: its dish, its land, its ingredient, or the cook log. */
+function openGoal(g: Goal): void {
+  if (g.t === 'staple') cookAgain(g.dish);
+  else if (g.t === 'dish' && g.cuisine && g.rare) room('#book', () => openBook(g.cuisine));
+  else if (g.t === 'star' || (g.t === 'dish' && g.cuisine)) room('#travel', () => openTravel(g.cuisine));
+  else if (g.t === 'chart' || (g.t === 'dish' && g.first)) room('#travel', () => openTravel());
+  else if ((g.t === 'use' || g.t === 'level') && currentState().ingredients[g.ingredient]) room('#pantry', () => openPantryAt(g.ingredient));
+  else room('#cook', () => openCook());
+}
+/** A claimed reward flies from its card to the coins and to the XP bar, which count up. */
+function payOut(from: { x: number; y: number }, coins: number, xp: number): void {
+  const was = LV, gold = player().gold;
+  LV = currentState().level;
+  showClaims();
+  if (coins > 0) {
+    const n = $('#goldN'), icon = $('#goldIcon');
+    orbs(from, () => mid(icon), 6 + Math.round(coins / 10), () => {});
+    void tween(RM ? 0 : 620, () => {})
+      .then(() => { void hop(icon, 8); return tween(RM ? 0 : 320, u => { n.textContent = Math.round(gold - coins * (1 - u)).toLocaleString('en-US'); }); })
+      .then(() => { n.textContent = player().gold.toLocaleString('en-US'); });
+  }
+  if (xp <= 0) return;
+  orbs(from, () => mid($('#me .xp')), 4 + Math.round(xp / 12), () => {});
+  void tween(RM ? 0 : 640, () => {}).then(async () => {
+    showLevel();
+    drawAvatar();
+    const up = LV.level > was.level;
+    fillBar($('#xpFill'), 0, up || !was.next ? 0 : (was.into / was.next) * 100);
+    if (up) { cheer(); await levelUp({ level: LV.level, rank: LV.rank, newRank: LV.rank !== was.rank }); }
+  });
+}
+function showLevel(): void {
+  $('#rank').textContent = LV.rank;
+  $('#xpTxt').textContent = LV.next ? `${LV.into.toLocaleString('en-US')} / ${LV.next.toLocaleString('en-US')} XP` : 'Max level';
+  $('#xpFill').style.width = (LV.next ? (LV.into / LV.next) * 100 : 100) + '%';
+  $('#me').title = LV.next ? `Level ${LV.level}: ${LV.into} of ${LV.next} XP` : `Level ${LV.level}`;
 }
 
 /* ---------- dock ---------- */
@@ -170,7 +219,7 @@ const ITEMS: DockItem[] = [
   { key: '1', label: 'Quests', icon: iScroll, act: () => room('#questRoom', openQuests), room: '#questRoom' },
   { key: '2', label: 'Dish book', icon: iBook, act: () => room('#book', () => openBook()), room: '#book' },
   { key: '3', label: 'Pantry', icon: iJar, act: () => room('#pantry', () => openPantry()), room: '#pantry' },
-  { key: '4', label: 'Travel', icon: iMap, act: () => room('#travel', openTravel), room: '#travel' },
+  { key: '4', label: 'Travel', icon: iMap, act: () => room('#travel', () => openTravel()), room: '#travel' },
 ];
 /** Jonny's queue: a chip under the quests, shown to admins only while dishes are waiting (not on the dock). */
 const openQ = () => room('#queue', () => openQueue());
@@ -196,7 +245,7 @@ function buildDock(): void {
     const b = document.createElement('button');
     b.className = 'dk' + (it.main ? ' main' : '');
     b.setAttribute('aria-label', `${it.label} (${it.key})`);
-    b.innerHTML = `<span class="lb">${esc(it.label)}</span>`;
+    b.innerHTML = `<span class="lb">${esc(it.label)}</span>${it.key === '1' ? '<b class="bdg" hidden></b>' : ''}`;
     const live = liveIcon(it.key, it.icon());
     live.el.className = 'px ic';
     b.prepend(asEl(slotCanvas(it.key, it.main), 'tile'), live.el);
@@ -209,6 +258,7 @@ function buildDock(): void {
   $('#queueIcon').replaceChildren(asEl(iClip()));
   $('#queueChip').onclick = openQ;
   setBadge(player().pendingCount ?? 0);
+  showClaims();
   // rooms can also close from their own X or Escape, so watch them
   const mo = new MutationObserver(syncDock);
   for (const r of ROOMS) mo.observe($(r), { attributes: true, attributeFilter: ['hidden'] });
@@ -227,7 +277,7 @@ export function buildHud(): void {
   installArt();
   initBook();
   initPantry();
-  initQuests();
+  initQuests({ go: openGoal, paid: payOut });
   initTravel({ visit: id => visit(id), cook: cookAgain });
   void loadDex(); // names of ingredients outside the first pantry
   initCook(toast);
@@ -236,10 +286,7 @@ export function buildHud(): void {
   const showName = () => { $('#chefName').textContent = player().signedIn ? (player().profile?.chefName ?? 'Chef') : 'Sign in'; };
   showName();
   $('#avatar').setAttribute('aria-label', player().signedIn ? 'Your profile' : 'Main menu');
-  $('#rank').textContent = LV.rank;
-  $('#xpTxt').textContent = LV.next ? `${LV.into.toLocaleString('en-US')} / ${LV.next.toLocaleString('en-US')} XP` : 'Max level';
-  $('#xpFill').style.width = (LV.next ? (LV.into / LV.next) * 100 : 100) + '%';
-  $('#me').title = LV.next ? `Level ${LV.level}: ${LV.into} of ${LV.next} XP` : `Level ${LV.level}`;
+  showLevel();
   $('#goldN').textContent = player().gold.toLocaleString('en-US');
   $('#goldIcon').replaceChildren(asEl(iCoin()));
   $('#starIcon').replaceChildren(asEl(goldStar(), '', 3));

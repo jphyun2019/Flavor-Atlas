@@ -129,6 +129,20 @@ export async function openPantry(): Promise<void> {
   if (!p.classList.contains('turning')) stockUp();
 }
 
+/** Opens at one ingredient, with its note out. */
+export async function openPantryAt(id: string): Promise<void> {
+  const p = $('#pantry');
+  p.hidden = true;
+  await openPantry();
+  const jar = p.querySelector<HTMLElement>(`.it.got[data-ing="${CSS.escape(id)}"]`);
+  if (!jar) return;
+  jar.scrollIntoView({ block: 'center' });
+  pinned = id;
+  pinnedJar = jar;
+  if (behind(jar)) swapTo(jar.closest<HTMLElement>('.stock'), true);
+  show(id);
+}
+
 /** The jars you know drop onto their shelves, left to right. */
 function stockUp(): void {
   const sh = $('#pantry').querySelector<HTMLElement>('.shelves');

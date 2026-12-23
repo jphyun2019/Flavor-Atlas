@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import CD from '../../../data/cuisine_data.json';
 import { inputsFromData } from './fromData.js';
 import { FIRST_USES, REGION } from './questbook.js';
-import { addDays, daysLeft, keepDone, needsPick, questText, swapped, weekOf, withPicks, type Goal, type Quest, type QuestSet, type Standing } from './quests.js';
+import { addDays, claim, daysLeft, keepDone, needsPick, questText, swapped, weekOf, withPicks, type Goal, type Quest, type QuestSet, type Standing } from './quests.js';
 import { awardCoin, awardXp, coinsOf, derive } from './rules.js';
 import type { Cook, Dish } from './types.js';
 
@@ -81,11 +81,25 @@ describe('progress', () => {
   });
 });
 
+const taken = (s: QuestSet): QuestSet => ({ ...s, quests: s.quests.map(x => ({ ...x, claimed: true as const })) });
 describe('pay', () => {
   const week: QuestSet = { kind: 'week', period: '2027-01-04', quests: [q('1', { t: 'cooks', of: 3 }), q('2', { t: 'cuisines', of: 2 }), q('3', { t: 'dish', of: 1, category: 'soup' })] };
-  it('pays each task once and the week when all three are done', () => {
+  it('pays nothing until a finished quest is claimed', () => {
+    const log = [on('soup1', '2027-01-04')], s = run(log, week);
+    expect(s.quests[0].quests[2]).toMatchObject({ done: true });
+    expect(s.awards.filter(k => k.startsWith('task:'))).toEqual([]);
+    const at = { kind: 'week', period: '2027-01-04' } as const;
+    expect(run(log, claim(s.quests, { ...at, slot: '3' })![0]).awards).toContain('task:2027-01-04:3');
+    expect(claim(s.quests, { ...at, slot: '1' })).toBeNull();
+    expect(claim(s.quests, { ...at, slot: '9' })).toBeNull();
+    expect(claim(claim(s.quests, { ...at, slot: '3' })!, { ...at, slot: '3' })).toBeNull();
+  });
+  it('forgets a claim on a quest that is not finished', () => {
+    expect(run([], taken(week)).quests[0].quests.some(x => x.claimed)).toBe(false);
+  });
+  it('pays each task once and the week when all three are claimed', () => {
     const three = [on('soup1', '2027-01-04'), on('thai1', '2027-01-05'), on('taco', '2027-01-06')];
-    const keys = (log: Cook[]) => run(log, week).awards.filter(k => /^(task|week):/.test(k));
+    const keys = (log: Cook[]) => run(log, taken(week)).awards.filter(k => /^(task|week):/.test(k));
     expect(keys(three.slice(0, 2))).toEqual(['task:2027-01-04:3', 'task:2027-01-04:2']);
     expect(keys([...three, on('soup1', '2027-01-07')])).toEqual(['task:2027-01-04:3', 'task:2027-01-04:2', 'task:2027-01-04:1', 'week:2027-01-04']);
     expect(coinsOf(keys(three))).toBe(40);
@@ -94,13 +108,13 @@ describe('pay', () => {
   it('pays quests by size', () => {
     expect(['small', 'medium', 'big'].map(s => [awardCoin(`quest:2027-01:${s}`), awardXp(`quest:2027-01:${s}`)])).toEqual([[30, 60], [60, 100], [100, 150]]);
     expect(awardCoin('quest:2027-01:huge')).toBe(0);
-    const s = run([on('soup1', '2027-01-02')], month(q('small', { t: 'cooks', of: 1 })));
+    const s = run([on('soup1', '2027-01-02')], taken(month(q('small', { t: 'cooks', of: 1 }))));
     expect(s.awards).toContain('quest:2027-01:small');
     expect(s.xp).toBe(s.awards.reduce((t, k) => t + awardXp(k), 0));
   });
   it('keeps a paid quest done after its cook is deleted', () => {
     const set = month(q('small', { t: 'cooks', of: 1 }));
-    expect(keepDone([set], ['quest:2027-01:small'])[0].quests[0]).toMatchObject({ n: 1, done: true });
+    expect(keepDone([set], ['quest:2027-01:small'])[0].quests[0]).toMatchObject({ n: 1, done: true, claimed: true });
     expect(keepDone([set], [])[0].quests[0].done).toBe(false);
   });
   it('pays coins for past cooking', () => {
@@ -161,6 +175,14 @@ describe('picks', () => {
     const had = withPicks([], standing(), 'p', '2027-01-04');
     expect(withPicks(had, standing(), 'p', '2027-01-20').filter(s => s.kind === 'week').map(s => s.period)).toEqual(['2027-01-18', '2027-01-11', '2027-01-04']);
     expect(withPicks([], standing(), 'p', '2027-01-20').filter(s => s.kind === 'week').map(s => s.period)).toEqual(['2027-01-18']);
+  });
+});
+
+describe('old sets', () => {
+  it('stay until their finished quests are claimed', () => {
+    const old = month(q('small', { t: 'cooks', of: 1 }, { done: true })), has = (s: QuestSet) => withPicks([s], standing(), 'p', '2027-08-02').some(x => x.period === '2027-01');
+    expect(has(old)).toBe(true);
+    expect(has(taken(old))).toBe(false);
   });
 });
 
