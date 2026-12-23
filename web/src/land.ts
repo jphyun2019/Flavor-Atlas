@@ -70,7 +70,7 @@ const WSPR={};
  const m=document.createElement('canvas');m.width=WSPR.boat.width;m.height=WSPR.boat.height;const mx=m.getContext('2d');mx.translate(m.width,0);mx.scale(-1,1);mx.drawImage(WSPR.boat,0,0);WSPR.boatL=m}
 const boats:any[]=[];
 /* fog of war: drifting pixel clouds over cuisines you have not cooked from yet */
-const CLOUDS=[],CLOUDSPR=[];
+const CLOUDS:any[]=[],CLOUDSPR:HTMLCanvasElement[]=[];
 {const mk=(w,h,blobs)=>{const cv=document.createElement('canvas');cv.width=w;cv.height=h;const x=cv.getContext('2d');
   const inD=(r,X,Y)=>{const dy=Y+.5;if(dy<=-r||dy>=r)return false;const hh=Math.round(Math.sqrt(r*r-dy*dy));return X>=-hh&&X<hh};
   const k=(X,Y)=>blobs.some(([cx,cy,r])=>inD(r,X-cx,Y-cy));
@@ -140,4 +140,4 @@ function regionGlow(H){
   else if(near(I,J,2)){d[p]=255;d[p+1]=200;d[p+2]=64;d[p+3]=255}
   else if(near(I,J,3)){d[p]=58;d[p+1]=32;d[p+2]=12;d[p+3]=170}}        // dark edge so the gold reads on any ground
  x.putImageData(im,0,0);const g={cv,x:X0*FS,y:Y0*FS,w:w*FS,h:h*FS};GLOWS.set(H,g);return g}
-export { BLM, CLOUDS, cloudsFor, regionGlow, NPX, OWNI, DEP, INL, idmap, LF, landReady, ownerAtW, depthAtW, FOAMB, FB, loadImg, readPixels, composeSteps, recompose, WSPR, boats, placeBoats, sailBoats, swimmers, glints, fish, petals, BUGC, bugs, flocks, gulls };
+export { BLM, CLOUDS, CLOUDSPR, cloudsFor, regionGlow, NPX, OWNI, DEP, INL, idmap, LF, landReady, ownerAtW, depthAtW, FOAMB, FB, loadImg, readPixels, composeSteps, recompose, WSPR, boats, placeBoats, sailBoats, swimmers, glints, fish, petals, BUGC, bugs, flocks, gulls };

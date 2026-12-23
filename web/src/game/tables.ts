@@ -100,7 +100,7 @@ export const SHOP_PRICE = {
   tent: 500, cottage: 1500, farmhouse: 4000,
 } as const;
 /** Stars from all cuisines together that change the whole map (game/mapstars.ts). */
-export const MAP_STARS = { lighthouses: 5, night: 10 } as const;
+export const MAP_STARS = { lighthouses: 5, night: 10, weather: 20, aurora: 35, serpent: 75, compass: 100 } as const;
 
 /** The level that opens each feature and shop item (Jonny, 2026-12-23). `swap` is a month's second quest swap and
  *  `courses` a second course at the same time. */
