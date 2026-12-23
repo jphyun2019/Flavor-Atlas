@@ -38,6 +38,7 @@ const only = process.env.ONLY?.split(',');
       await shot(p, `weather_${kind}`, kind === 'storm' ? 0 : 300);
     }
   });
+  for (const month of [1, 4, 7, 10]) run(`season${month}`, 1280, 800, { stars: MANY, month }, async p => { await shot(p, `season${month}_world`); await go(p, 'korean', 1.5); await shot(p, `season${month}_korean`); await go(p, 'italian', 0.9); await shot(p, `season${month}_europe`); await go(p, month === 7 ? 'argentine' : 'nordic', 1.6); await shot(p, `season${month}_far`); });
   run('wonders', 1280, 800, { stars: MANY }, async p => { const w = await p.evaluate(() => (window as any).__fa.wonders()); await to(p, w.serpent.x, w.serpent.y, 2.4); await p.waitForFunction(() => { const s = (window as any).__fa.clock() % 26; return s > 9 && s < 15; }); await shot(p, 'serpent', 0); await to(p, w.compass.x, w.compass.y, 2); await shot(p, 'compass'); await p.click('#avatar'); await p.locator('[data-sw="weather"]').scrollIntoViewIfNeeded(); await shot(p, 'profile_all'); });
   run('phone_all', 390, 844, { stars: MANY }, async p => { await p.click('#avatar'); await p.locator('[data-sw="weather"]').scrollIntoViewIfNeeded(); await shot(p, 'phone_all'); });
   run('aurora', 1280, 800, { stars: MANY, hour: 23 }, async p => { await shot(p, 'aurora_world'); await to(p, 5600, 700, 0.8); await shot(p, 'aurora'); });

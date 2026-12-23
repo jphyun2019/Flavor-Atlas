@@ -108,7 +108,7 @@ const xpAt = (level: number) => LEVEL_COST.slice(0, level - 1).reduce((a, b) => 
 export const errs: string[] = [];
 /** Every photo the page sent. */
 export const uploads: Buffer[] = [];
-export async function page(b: any, w: number, h: number, opts: { pending?: number | null; reward?: unknown; spike?: boolean; clock?: boolean; signedOut?: boolean; /** Star counts to show instead of the scored ones. */ stars?: Record<string, number>; /** Start this far below a level. */ below?: [level: number, xp: number]; /** Photo uploads fail. */ noPhotos?: boolean; /** The new dish, cooked twice, was just approved. */ approved?: boolean; /** Pretend it is this day, with its quests (from 2026-12-28). */ day?: string; /** Cooks already logged that day. */ cooked?: string[]; /** On course to this land since three days before. */ course?: string; /** This bounty was taken twelve days before. */ bounty?: Goal; /** Coins on top of the scored ones. */ coins?: number; /** Already bought. */ shop?: Owned[]; /** Home pin. */ home?: [number, number]; /** The next cook brings the tenth star. */ reach?: boolean; /** Hour of the day on the map, 13 if left out. */ hour?: number } = {}): Promise<any> {
+export async function page(b: any, w: number, h: number, opts: { pending?: number | null; reward?: unknown; spike?: boolean; clock?: boolean; signedOut?: boolean; /** Star counts to show instead of the scored ones. */ stars?: Record<string, number>; /** Start this far below a level. */ below?: [level: number, xp: number]; /** Photo uploads fail. */ noPhotos?: boolean; /** The new dish, cooked twice, was just approved. */ approved?: boolean; /** Pretend it is this day, with its quests (from 2026-12-28). */ day?: string; /** Cooks already logged that day. */ cooked?: string[]; /** On course to this land since three days before. */ course?: string; /** This bounty was taken twelve days before. */ bounty?: Goal; /** Coins on top of the scored ones. */ coins?: number; /** Already bought. */ shop?: Owned[]; /** Home pin. */ home?: [number, number]; /** The next cook brings the tenth star. */ reach?: boolean; /** Hour of the day on the map, 13 if left out. */ hour?: number; /** Month on the map from 1, now if left out. */ month?: number } = {}): Promise<any> {
   const p = await b.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: Number(process.env.SCALE ?? 1) });
   p.on('pageerror', (e: Error) => errs.push(e.message));
   if (opts.clock) await p.clock.install();
@@ -210,7 +210,7 @@ export async function page(b: any, w: number, h: number, opts: { pending?: numbe
     };
     await r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(map[path] ?? (path.startsWith('/api/admin/sprites/') ? OPTIONS : {})) });
   });
-  await p.goto(`${URL0}&hour=${opts.hour ?? 13}${opts.spike ? '&spike' : ''}`);
+  await p.goto(`${URL0}&hour=${opts.hour ?? 13}${opts.month ? `&month=${opts.month}` : ''}${opts.spike ? '&spike' : ''}`);
   await p.waitForFunction(() => (window as any).__fa && (window as any).__fa.ready(), null, { timeout: 90000 });
   await p.waitForTimeout(800);
   return p;

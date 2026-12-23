@@ -1,5 +1,6 @@
 // @ts-nocheck
 // Ported from the single-file page; types are added module by module (see PLAN.md).
+import { snowAtW } from './seasons';
 import { st } from './state';
 import { RM, hash, hsl } from './core';
 import { BANNER_S, P2, U, V, ch, ctx, cw, dpr } from './view';
@@ -12,7 +13,7 @@ import { drawLife, drawLitHouse, houseOf, plotBox } from './grow';
 import { litShape } from './pix';
 import { drawBalloons, drawBought, drawCranes, drawHome, drawPets, drawSwimming, drawTravel } from './fleet';
 import { drawDusk, drawLighthouses, drawLights, sky } from './sky';
-import { drawLightning, drawWeather, drawWet } from './weather';
+import { drawLeaves, drawLightning, drawWeather, drawWet } from './weather';
 import { drawAurora, drawCompass, drawFallingStars, drawSerpent } from './wonders';
 import { BOAT_CX, BOAT_CY, BOAT_H, BOAT_W, flagBoat } from './unlocks';
 import { FLAG_AX, FLAG_AY, FLAG_H, FLAG_W, ROW_H, ROW_W, WAVES, flagPole, starRow } from './flagpole';
@@ -79,7 +80,7 @@ function draw(){
     c.fillStyle='#3a3046';c.fillRect(x,y,u,u);c.fillRect(x-2*u,y+(f?-u:0),2*u,u);c.fillRect(x+u,y+(f?-u:0),2*u,u)}}
   // butterflies over flower meadows (only when zoomed in enough to read)
   }
- if(!RM||dark){if(V.S*FS>=1.4)for(const b of bugs){if(!inV(b.x,b.y,20))continue;b.H??=hubs[ownerAtW(b.x,b.y)]||0;if(!b.H||!b.H.disc||!b.H.cs.stars)continue; // where flowers grow
+ if(!RM||dark){if(V.S*FS>=1.4)for(const b of bugs){if(!inV(b.x,b.y,20))continue;b.H??=hubs[ownerAtW(b.x,b.y)]||0;if(snowAtW(b.x,b.y))continue;if(!b.H||!b.H.disc||!b.H.cs.stars)continue; // where flowers grow
    const a=(RM?0:T*(dark?.4:1))*b.sp+b.p,x=Math.round((b.x+Math.cos(a)*b.r+Math.sin(a*2.3)*3*FS)/FS)*FS,y=Math.round((b.y+Math.sin(a*1.4)*b.r*.6-Math.abs(Math.sin(T*3+b.p))*2*FS)/FS)*FS,f=Math.sin(T*14+b.p)>0,u=FS;
    if(dark){flies.push({x,y,p:b.p});continue}
    c.fillStyle=b.c;if(f){c.fillRect(x-u,y,u,u);c.fillRect(x+u,y,u,u)}else{c.fillRect(x-u,y,u,u);c.fillRect(x+u,y,u,u);c.fillRect(x-u,y-u,u,u);c.fillRect(x+u,y-u,u,u)}c.fillStyle='#3a2a20';c.fillRect(x,y,u,u)}
@@ -89,7 +90,7 @@ function draw(){
  // fog of war clouds, snapped to the art-pixel grid
  if(st.mapLoaded){for(const o of CLOUDS){const w=o.s.width*FS,h=o.s.height*FS,x=Math.round((o.x+(RM?0:Math.sin(T*.04*o.v/6+o.p)*40))/FS)*FS,y=Math.round(o.y/FS)*FS;if(!inV(x,y,w))continue;c.globalAlpha=.2;c.drawImage(o.s.shadow,x-w/2+6*FS,y-h/2+14*FS,w,h);c.globalAlpha=.9;c.drawImage(o.s,x-w/2,y-h/2,w,h)}c.globalAlpha=1}
  drawPartingClouds(c,FS);
- if(st.mapLoaded){drawWeather(c,T,inV,V.S);drawDusk(c,vx0,vy0,vx1,vy1);drawLightning(c,T,inV,V.S);drawAurora(c,T,vx0,vx1,vy0,vy1);drawLights(c,T,inV,V.S,skyFlies);drawFallingStars(c,T,vx0,vx1,vy0,vy1)}
+ if(st.mapLoaded){drawLeaves(c,T,vx0,vy0,vx1,vy1,V.S);drawWeather(c,T,inV,V.S);drawDusk(c,vx0,vy0,vx1,vy1);drawLightning(c,T,inV,V.S);drawAurora(c,T,vx0,vx1,vy0,vy1);drawLights(c,T,inV,V.S,skyFlies);drawFallingStars(c,T,vx0,vx1,vy0,vy1)}
  c.setTransform(dpr,0,0,dpr,0,0);c.textAlign='center';c.textBaseline='middle';
  const fH=st.sel?(st.sel.kind==='hub'?st.sel:st.sel.H):null,hH=hover?(hover.kind==='hub'?hover:hover.H):null;
  c.setLineDash([6,6]);c.lineDashOffset=-T*14;

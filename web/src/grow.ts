@@ -43,7 +43,7 @@ const COAST = rgb('#ffd24a'), COAST_IN = rgb('#d9921e');
 
 /** Flowers whose star count is reached, and gold along the edge of a five-star land. */
 export function growPixel(d: Uint8ClampedArray, p: number, need: number, col: number, stars: number, edge: number): void {
-  if (need && need <= stars) {
+  if (col && need && need <= stars) {
     if (col === 8) { d[p] *= 0.7; d[p + 1] *= 0.78; d[p + 2] *= 0.7; }
     else { const c = BLOOM[col - 1]; d[p] = c[0]; d[p + 1] = c[1]; d[p + 2] = c[2]; }
   }
@@ -53,6 +53,8 @@ export function growPixel(d: Uint8ClampedArray, p: number, need: number, col: nu
 const VEG: Pal = { a: '#c8ec8a', b: '#9ed05a', c: '#5f9a3a', d: '#3f7430', s: '#8a5a34', t: '#5f3c22' };
 const PADDY: Pal = { a: '#c8ec8a', b: '#9ed05a', c: '#7cba48', d: '#4f8f3a', s: '#74c2e4', t: '#4a9cc8' };
 const GRAIN: Pal = { a: '#fff0a0', b: '#ffd860', c: '#e8a02c', d: '#8a8a34', s: '#c4935a', t: '#a07238' };
+/** What a field looks like under snow. */
+const STUBBLE: Pal = { a: '#ffffff', b: '#f0f6fd', c: '#c9b88c', d: '#9a8a62', s: '#dbe6f4', t: '#a6badb' };
 const FIELDS = [VEG, PADDY, GRAIN];
 /** Three short rows of planting, each on its own strip of soil or water. */
 const FIELD = [
@@ -61,12 +63,13 @@ const FIELD = [
   '..ab..ab..ab..ab....', '.sbbcsbbcsbbcsbbcs..', '.sdcssdcssdcssdcss..', '..tttttttttttttttt..',
 ];
 const near = (H: Land, X: number, Y: number, r: number): boolean => H.dishes.some(o => Math.hypot(o.x - X, (o.y + o.w * 0.3 - Y) * 1.2) < r);
-export function plantCrops(d: Uint8ClampedArray, W: number, hubs: Land[], FS: number): void {
+export function plantCrops(d: Uint8ClampedArray, W: number, hubs: Land[], FS: number, snowAt: (i: number, j: number) => boolean): void {
   for (const H of hubs) for (const [x, y, k, need] of plots[H.id]?.crops ?? []) {
     if (starsOf(H) < need || near(H, x * FS, y * FS, 22 * FS)) continue;
+    const pal = snowAt(x, y) ? STUBBLE : FIELDS[k];
     FIELD.forEach((row, j) => [...row].forEach((ch, i) => {
       if (ch === '.') return;
-      const c = rgb(FIELDS[k][ch]), p = ((y - 6 + j) * W + x - 10 + i) * 4;
+      const c = rgb(pal[ch]), p = ((y - 6 + j) * W + x - 10 + i) * 4;
       d[p] = c[0]; d[p + 1] = c[1]; d[p + 2] = c[2];
     }));
   }

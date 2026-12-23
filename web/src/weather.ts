@@ -4,9 +4,10 @@
 import { RM, hash } from './core';
 import { depthAtW, ownerAtW, planted, type Planted } from './land';
 import { canvas, inDisc, type Ctx } from './pix';
-import { shows, sky } from './sky';
+import { drawFalling, treeArt, withSnow } from './seasons';
+import { monthNow, shows, sky } from './sky';
 import { st } from './state';
-import { AR, FS, WH, WW } from './world';
+import { FS, WH, WW } from './world';
 import { frontsAt, type Front, type Sky } from './game/weather';
 
 /** Half width and half height of the ground under a front, and how high its clouds hang, in art pixels. */
@@ -23,7 +24,7 @@ let nowAt = -1, now: Front[] = [];
 /** The fronts of this moment, worked out once a frame. */
 function fronts(): Front[] {
   const d = new Date(), at = d.getTime() / 1000;
-  if (at !== nowAt) { nowAt = at; now = frontsAt(at, d.getMonth(), WW, WH); }
+  if (at !== nowAt) { nowAt = at; now = frontsAt(at, monthNow(), WW, WH); }
   return now;
 }
 
@@ -147,24 +148,11 @@ const puddle = (v: number): HTMLCanvasElement => once(`u${v}`, () => {
   PUDDLES[v].forEach((row, y) => [...row].forEach((k, x) => { if (P[k]) { c.fillStyle = P[k]; c.fillRect(x, y, 1, 1); } }));
   return cv;
 });
-/** Snow on a tree or rock: along its top and on the lit side of every clump of leaves. */
+/** Snow on a tree or rock, as it looks this season. */
 const capped = (t: string, deep: boolean): HTMLCanvasElement => once(`t${t}${deep}`, () => {
-  const [ax, ay, w, h] = (AR.meta as unknown as Record<string, number[]>)[t], A = st.ATL!, { cv, c } = canvas(w, h);
-  const at = (x: number, y: number) => (y < 0 || x < 0 || x >= w || y >= h ? -1 : ((ay + y) * A.width + ax + x) * 4), solid = (x: number, y: number) => { const q = at(x, y); return q >= 0 && A.data[q + 3] === 255; };
-  const lum = (x: number, y: number) => { const q = at(x, y); return A.data[q] * 0.3 + A.data[q + 1] * 0.59 + A.data[q + 2] * 0.11; };
-  const all: number[] = [];
-  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (solid(x, y)) all.push(lum(x, y));
-  all.sort((a, b) => a - b);
-  const hi = all[Math.floor(all.length * (deep ? 0.72 : 0.86))], mid = all[Math.floor(all.length * (deep ? 0.52 : 0.74))], top = deep ? 3 : 2;
-  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-    if (!solid(x, y) || y > h * 0.86) continue;
-    let under = 0; while (under <= top && solid(x, y - under - 1)) under++;
-    // the first pixel stays: it is the outline
-    const l = lum(x, y), cap = under >= 1 && under <= top;
-    if (!cap && l < mid) continue;
-    c.fillStyle = cap ? (under === top ? '#c4d4ec' : '#f6faff') : l >= hi ? '#f0f6fe' : '#bccde6';
-    c.fillRect(x, y, 1, 1);
-  }
+  const a = treeArt(t), b = withSnow(a, deep), { cv, c } = canvas(a.w, a.h), out = c.createImageData(a.w, a.h);
+  for (let q = 0; q < a.d.length; q += 4) if (a.d[q] !== b.d[q] || a.d[q + 1] !== b.d[q + 1] || a.d[q + 2] !== b.d[q + 2]) { out.data[q] = b.d[q]; out.data[q + 1] = b.d[q + 1]; out.data[q + 2] = b.d[q + 2]; out.data[q + 3] = 255; }
+  c.putImageData(out, 0, 0);
   return cv;
 });
 /** Shadows, puddles and snow, right on the painted map: under the boats, buildings and animals. */
@@ -224,6 +212,9 @@ function snowfall(c: Ctx, f: Front, t: number): void {
     motif(c, snap(f.x + (Math.cos(a) * r * HW - f.dir * high * 0.3 + sway) * FS), snap(f.y + (Math.sin(a) * r * HH - high) * FS), FLAKES[size], size ? '#ffffff' : '#d4e2f6');
   }
 }
+
+/** Leaves and blossom from the trees in view, whether or not there is weather. */
+export const drawLeaves = (c: Ctx, t: number, x0: number, y0: number, x1: number, y1: number, scale: number): void => drawFalling(c, t, st.season == null || scale * FS < 0.8 ? [] : treesIn(x0 / FS, y0 / FS, x1 / FS, y1 / FS), scale);
 
 /* ---------- fog ---------- */
 /** A rolling bank: low puffs along the top, thinning out in torn strips below. */

@@ -1,5 +1,6 @@
 // How the pages show what a chef's level opens (game/levels.ts): the lock on things still closed, and the list
 // of what a level opened, in the level-up scene and on the profile. The server checks every level itself.
+import { seasonsPic } from './seasons';
 import { esc } from './core';
 import { gridPic, itemPic } from './fleet';
 import { BOATS } from './shopart';
@@ -27,8 +28,8 @@ const FEATURES: Record<Feature, [name: string, pic: () => HTMLCanvasElement]> = 
   pantry: ['Pantry by cuisine', iJar], course: ['Set course', iMap], bounty: ['Bounties', sPoster], swap: ['A second quest swap each month', sTicket], courses: ['Two courses at once', sBoat],
 };
 /** A map reward of the star total: its picture and name. */
-export const MAP_NAMES: Record<MapReward, string> = { lighthouses: 'Lighthouses', night: 'Day and night', weather: 'Rain, snow and fog', aurora: 'Northern lights', serpent: 'A sea serpent', compass: 'A gold compass' };
-const MAP_PICS: Record<MapReward, () => HTMLCanvasElement> = { lighthouses: lighthousePic, night: iMoon, weather: weatherPic, aurora: auroraPic, serpent: serpentPic, compass: compassPic };
+export const MAP_NAMES: Record<MapReward, string> = { lighthouses: 'Lighthouses', night: 'Day and night', weather: 'Rain, snow and fog', aurora: 'Northern lights', seasons: 'The four seasons', serpent: 'A sea serpent', compass: 'A gold compass' };
+const MAP_PICS: Record<MapReward, () => HTMLCanvasElement> = { lighthouses: lighthousePic, night: iMoon, weather: weatherPic, aurora: auroraPic, seasons: seasonsPic, serpent: serpentPic, compass: compassPic };
 export const mapRewardHtml = (r: MapReward): string => `<span class="op"><span class="opp tall">${imgHtml(MAP_PICS[r](), 'px')}</span>${MAP_NAMES[r]}</span>`;
 /** What some levels opened, features first: a picture and a name each, at most `max` of them. */
 export function openedHtml(all: Opening[], max = 6): string {
