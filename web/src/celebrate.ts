@@ -15,6 +15,7 @@ import { onFlagLoad } from './flags';
 import { flagShort } from './flagpole';
 import { iScroll } from './kit';
 import { coinHtml, goalText } from './quests';
+import { landName } from './course';
 import { PUFF, STAR, STEAM_T, burst, confetti, dust, mid, orbs, steam } from './fx';
 import { OUT, SPRING, hop, play, pop, tween } from './motion';
 import { RM } from './rm';
@@ -68,22 +69,26 @@ const setBar = (bar: Element, from: number, to: number) => {
   (bar.children[1] as HTMLElement).style.width = from + '%';
 };
 const starsText = (n: number) => '★'.repeat(n);
-const valueText = (g: Gain, n: number) => g.kind === 'quest' ? (n ? 'Ready to claim' : '') : g.kind === 'ingredient' ? `Lv ${n}` : starsText(n);
+/** A quest or a course: one bar, finished at its end. */
+const oneBar = (g: Gain): g is Extract<Gain, { kind: 'quest' | 'course' }> => g.kind === 'quest' || g.kind === 'course';
+const valueText = (g: Gain, n: number) => g.kind === 'course' ? (n ? 'Course finished' : '') : g.kind === 'quest' ? (n ? 'Ready to claim' : '') : g.kind === 'ingredient' ? `Lv ${n}` : starsText(n);
 /** The numbers beside a gain's bar: how far it is, or the staples a full bar still waits for. */
 function countText(g: Gain, r: MeterRun = g.runs.at(-1)!, at = r.at): string {
   if (r.goal === null) return '';
   if (r === g.runs.at(-1) && g.kind === 'cuisine' && g.staplesLeft && at >= r.goal) return `${g.staplesLeft} more staple${g.staplesLeft === 1 ? '' : 's'}`;
   return `${at} / ${r.goal}`;
 }
-/** The number a gain stood at before this cook, and stands at now: a star, a level, or 1 for a finished quest. */
-const wasAt = (g: Gain) => (g.kind === 'quest' ? 0 : g.was);
-const nowAt = (g: Gain) => (g.kind === 'quest' ? Number(g.done) : g.kind === 'ingredient' ? g.level : g.stars);
+/** The number a gain stood at before this cook, and stands at now: a star, a level, or 1 for a finished quest or course. */
+const wasAt = (g: Gain) => (oneBar(g) ? 0 : g.was);
+const nowAt = (g: Gain) => (oneBar(g) ? Number(g.done) : g.kind === 'ingredient' ? g.level : g.stars);
 const ingName = (id: string, dex: Dex) => ING[id]?.name ?? dex.ingredients[id]?.[0] ?? id.replace(/_/g, ' ');
 const NTH = ['First', 'Second', 'Third'];
 /** What an award was for, in a few words. */
 function awardText(a: Award, dex: Dex): string {
   switch (a.kind) {
     case 'cook': return a.n <= 3 ? `${NTH[a.n - 1]} cook` : 'Cooked again';
+    case 'course': return 'On course';
+    case 'coursedone': return 'Course finished';
     case 'staple': return 'New staple';
     case 'cuisine': return `${czName(a.id)} charted`;
     case 'star': return `${czName(a.id)} ${starsText(a.n)}`;
@@ -102,9 +107,9 @@ function spans(n: number): number[] {
 }
 const awardHtml = (a: Award, dex: Dex, span: number) => `<div class="aw" style="--s:${span}" data-k="${a.kind}"><i></i><span>${esc(awardText(a, dex))}${a.kind === 'star' ? `<small>${esc(UNLOCKS[a.n - 1]?.name ?? '')}</small>` : ''}</span><span class="am">${a.xp ? `<b>+${num(a.xp)}</b>` : ''}${a.coin ? coinHtml(a.coin) : ''}</span></div>`;
 function gainHtml(g: Gain, dex: Dex, span: number): string {
-  const name = g.kind === 'quest' ? goalText(g.goal) : g.kind === 'ingredient' ? ingName(g.id, dex) : czName(g.id);
+  const name = g.kind === 'course' ? `${landName(g.id)} course` : g.kind === 'quest' ? goalText(g.goal) : g.kind === 'ingredient' ? ingName(g.id, dex) : czName(g.id);
   const pic = g.kind === 'ingredient' ? imgHtml(up(ingPic(g.id)), 'spr up') : g.kind === 'quest' ? imgHtml(iScroll()) : '';
-  return `<div class="pz" style="--s:${span}" data-k="${g.kind}"><span class="pi">${pic}</span><span class="pb"><span class="pt"><b>${esc(name)}</b>${g.add && g.kind !== 'quest' ? `<em>+${g.add}</em>` : ''}</span>${barHtml(g.runs.at(-1)!)}`
+  return `<div class="pz" style="--s:${span}" data-k="${g.kind}"><span class="pi">${pic}</span><span class="pb"><span class="pt"><b>${esc(name)}</b>${g.add && !oneBar(g) ? `<em>+${g.add}</em>` : ''}</span>${barHtml(g.runs.at(-1)!)}`
     + `<span class="pt"><span class="pv">${valueText(g, nowAt(g))}</span><small>${countText(g)}</small></span></span></div>`;
 }
 
@@ -115,13 +120,13 @@ onFlagLoad(() => document.querySelectorAll<HTMLElement>('#party [data-flag]').fo
 /** Runs the scene; resolves when the player closes it. */
 export async function celebrate(r: Reward, p: Party, sprite: HTMLCanvasElement): Promise<void> {
   const box = $('#party'), dex = await loadDex().catch(() => ({ ingredients: {} }) as Dex);
-  const big = !r.pending && (p.firstCook || p.staple || r.approved === true);
+  const big = !r.pending && (p.firstCook || p.staple || r.approved === true || p.awards.some(a => a.kind === 'coursedone'));
   const tag = r.pending ? 'Waits for approval' : r.approved ? 'Approved' : p.staple ? 'Staple' : p.firstCook ? 'New dish' : 'Cooked again';
   const light = rays(big);
   const shown = p.gains.slice(0, MAX_GAINS), more = p.gains.length - shown.length;
   const awardSpans = spans(p.awards.length), gainSpans = spans(shown.filter(g => g.kind === 'ingredient').length);
-  // quests go two to a row, the odd one across
-  const quests = shown.filter(g => g.kind === 'quest'), questSpan = (g: Gain) => (quests.length % 2 && g === quests[0] ? 6 : 3);
+  // the course and quests go two to a row, the odd one across
+  const quests = shown.filter(oneBar), questSpan = (g: Gain) => (quests.length % 2 && g === quests[0] ? 6 : 3);
   const first: BarRun | undefined = p.runs[0], last = p.runs.at(-1);
   box.innerHTML = `<div class="pin"><div class="serve"><span class="sp">${imgHtml(up(sprite), 'spr')}</span><span class="dm"></span></div>`
     + `<p class="ptg${big ? ' gold' : ''}">${tag}</p><h2>${esc(r.name)}</h2>`
@@ -130,7 +135,7 @@ export async function celebrate(r: Reward, p: Party, sprite: HTMLCanvasElement):
     + (p.coins ? `<p class="pcn">+${coinHtml(p.coins)}</p>` : '')
     + (!first ? `<p class="pno">${r.pending ? 'It counts once the dish is approved.' : p.paid ? 'Logged in your history.' : 'Five of five rewarded cooks today. This one is saved without a reward.'}</p>` : '')
     + (p.awards.length ? `<div class="aws">${p.awards.map((a, i) => awardHtml(a, dex, awardSpans[i])).join('')}</div>` : '')
-    + (shown.length ? `<div class="pzs">${shown.map(g => gainHtml(g, dex, g.kind === 'ingredient' ? gainSpans.shift()! : g.kind === 'quest' ? questSpan(g) : 6)).join('')}</div>` : '')
+    + (shown.length ? `<div class="pzs">${shown.map(g => gainHtml(g, dex, g.kind === 'ingredient' ? gainSpans.shift()! : oneBar(g) ? questSpan(g) : 6)).join('')}</div>` : '')
     + (more > 0 ? `<span class="pmore">+${more}</span>` : '')
     + `<button class="mb main" data-a="go">To the map</button></div><div class="plu" hidden></div>`;
   const q = <T extends HTMLElement = HTMLElement>(s: string) => box.querySelector<T>(s)!;
@@ -139,7 +144,7 @@ export async function celebrate(r: Reward, p: Party, sprite: HTMLCanvasElement):
   cover.append(asEl(dome(), '', 4));
   if (first) q('.pl').append(asEl(levelDisc(last!.level), '', 2));
   shown.forEach((z, i) => {
-    if (z.kind !== 'cuisine') return;
+    if (z.kind !== 'cuisine' && z.kind !== 'course') return;
     const pi = box.querySelectorAll<HTMLElement>('.pz')[i].querySelector<HTMLElement>('.pi')!;
     pi.dataset.flag = z.id;
     drawFlag(pi);
@@ -303,7 +308,8 @@ export async function celebrate(r: Reward, p: Party, sprite: HTMLCanvasElement):
     void act(el, [{ transform: 'translateY(18px)', opacity: 0 }, { transform: 'none', opacity: 1 }], 160);
     void pop(el.querySelector('.pi')!, 60);
     if (g.kind === 'cuisine' && g.fresh) pay(`cuisine:${g.id}`);
-    const fill = fillGain(el, g, act, () => skipped, k => { if (g.kind !== 'quest') pay(`${g.kind === 'cuisine' ? 'star' : 'inglevel'}:${g.id}:${k}`); });
+    if (g.kind === 'course') pay(`course:${g.id}:${g.runs[0].at}`);
+    const fill = fillGain(el, g, act, () => skipped, k => { if (g.kind === 'course') pay(`coursedone:${g.id}`); else if (g.kind !== 'quest') pay(`${g.kind === 'cuisine' ? 'star' : 'inglevel'}:${g.id}:${k}`); });
     fills.push(fill);
     // regions take their turn; ingredients follow each other closely
     if (g.kind === 'cuisine') { await fill; await wait(120); } else await wait(170);
@@ -357,13 +363,14 @@ async function fillGain(el: HTMLElement, g: Gain, act: Act, skipped: () => boole
     if (run.to > run.from) await tween(g.runs.length > 1 ? 300 : 420, u => { const now = run.from + (run.to - run.from) * (1 - (1 - u) ** 2); setBar(bar, run.from, now); count(run, now); }, skipped);
     setBar(bar, run.from, run.to);
     count(run, run.to);
-    // a quest has one bar, and is finished at its end; stars and levels go on into the next bar
-    if (g.kind === 'quest' ? !g.done : i === g.runs.length - 1) break;
+    // a quest or course has one bar, and is finished at its end; stars and levels go on into the next bar
+    if (oneBar(g) ? !g.done : i === g.runs.length - 1) break;
     val.textContent = valueText(g, wasAt(g) + i + 1);
     if (skipped()) continue;
     reached(wasAt(g) + i + 1);
     const region = g.kind === 'cuisine', s = mid(region ? pic : val);
     burst(s.x, s.y, region ? { n: 8, frames: STAR, speed: 230, life: 0.6, from: 24 } : { n: 8, speed: 160, life: 0.4, from: 10 });
+    if (g.kind === 'course') { confetti(s.x, s.y, 40, 640); burst(s.x, s.y, { n: 10, frames: STAR, speed: 360, life: 0.8, from: 30 }); }
     void hop(pic, 10);
     await act(val, [{ transform: 'scale(2.4)', opacity: 0 }, { transform: 'scale(1)', opacity: 1 }], 160, { easing: 'ease-in' });
   }

@@ -4,6 +4,7 @@ import { dropPhoto } from './photo.js';
 import { approvalRewards, dayOf, ready, readyFor, recompute } from './progress.js';
 import { SPRITE_MODEL } from './spriteGen.js';
 import { TakenError, type Profile, type Store } from './store.js';
+import { setCourse } from '../../src/game/course.js';
 import { arrange, buy, itemOf } from '../../src/game/shop.js';
 import { checkCook, normName, parseOffset, slugId } from './validate.js';
 
@@ -107,10 +108,24 @@ async function postShop(s: Store, uid: string, body: Record<string, unknown>, no
   return no ? err(409, no) : ok({ progress });
 }
 
-/** POST /api/me { claim } or a shop request (above) or { swap: { period, slot } }: trade one unfinished quest of this month for another, once a month. */
+/** POST /api/me { course: cuisine }: pay to set course for a land, or turn back to one already paid for. */
+async function postCourse(s: Store, uid: string, land: unknown, now: string, day: string): Promise<Result> {
+  if (typeof land !== 'string' || !Object.hasOwn(await s.cuisineSizes(), land)) return err(400, 'no such cuisine');
+  let no: string | null = null;
+  const progress = await recompute(s, uid, now, day, { course: (courses, coins, lands) => {
+    const r = setCourse(courses, land, coins, lands, now, day);
+    if ('courses' in r) return r.courses;
+    no = { coins: 'not enough coins', now: 'that is your course already', done: 'that course is finished', stars: 'that land has too many stars' }[r.no];
+    return null;
+  } });
+  return no ? err(409, no) : ok({ progress });
+}
+
+/** POST /api/me { claim }, a shop request or a course (above) or { swap: { period, slot } }: trade one unfinished quest of this month for another, once a month. */
 export async function postQuest(s: Store, uid: string, body: unknown, now: string, today?: string | null): Promise<Result> {
   if (isObj(body) && isObj(body.claim)) return postClaim(s, uid, body.claim, now, dayOf(today, now));
   if (isObj(body) && (body.buy !== undefined || body.arrange !== undefined)) return postShop(s, uid, body, now, dayOf(today, now));
+  if (isObj(body) && body.course !== undefined) return postCourse(s, uid, body.course, now, dayOf(today, now));
   const swap = isObj(body) && isObj(body.swap) ? body.swap : null;
   if (!swap || typeof swap.period !== 'string' || typeof swap.slot !== 'string') return err(400, 'expected a claim or a swap');
   const day = dayOf(today, now), { period, slot } = swap as { period: string; slot: string };

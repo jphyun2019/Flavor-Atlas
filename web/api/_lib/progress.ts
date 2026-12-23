@@ -2,6 +2,7 @@
 // result. Players can read their snapshot but never write it.
 import { awardXp, coinsOf, derive, keptXp, type GameState } from '../../src/game/rules.js';
 import { addDays, claim, keepDone, needsPick, swapped, withPicks, type QuestRef, type QuestSet, type Standing } from '../../src/game/quests.js';
+import { keepSailed, paidForCourses, type Course } from '../../src/game/course.js';
 import { spentOn, type Owned } from '../../src/game/shop.js';
 import { levelFor, RULES_VERSION } from '../../src/game/tables.js';
 import type { Snapshot } from '../../src/game/party.js';
@@ -25,7 +26,7 @@ export function toRulesCook(c: CookRow): Cook {
 }
 
 /** Reads the player's whole log; the result scores it, with the cooks of `held` dishes paying nothing. */
-async function scorer(store: Store, player: string): Promise<{ score: (quests: QuestSet[], held?: string[]) => GameState; standing: () => Standing }> {
+async function scorer(store: Store, player: string): Promise<{ score: (quests: QuestSet[], courses: Course[], held?: string[]) => GameState; standing: () => Standing }> {
   const [cooks, gone] = await Promise.all([store.cooks(player), store.deletedCooks(player)]);
   const ids = [...new Set(cooks.map(c => c.dish))];
   const [catalog, size] = await Promise.all([store.dishes(ids), store.cuisineSizes()]);
@@ -37,8 +38,8 @@ async function scorer(store: Store, player: string): Promise<{ score: (quests: Q
     ...gone.filter(c => c.cookedAt !== null).map(c => ({ ...toRulesCook(c), pays: false, deleted: true })),
     ...cooks.map(c => ({ ...toRulesCook(c), pays: live.has(c.dish) && !held.includes(c.dish) })),
   ];
-  const score = (quests: QuestSet[], held: string[] = []) => derive(dishes, log(held), { size }, quests);
-  return { score, standing: () => ({ dishes: dishes.filter(d => live.has(d.id)), state: score([]), size }) };
+  const score = (quests: QuestSet[], courses: Course[], held: string[] = []) => derive(dishes, log(held), { size }, quests, courses);
+  return { score, standing: () => ({ dishes: dishes.filter(d => live.has(d.id)), state: score([], []), size }) };
 }
 
 /** The player's calendar day: the one they say it is when it can be right somewhere on Earth, else the UTC one. */
@@ -49,22 +50,24 @@ export function dayOf(said: string | null | undefined, now: string): string {
 
 /** Rerun the rules over the player's whole log and save the snapshot. With `today`, quests are picked for a
  *  week or month that has none yet; `swap` trades one of a month's quests and `take` claims the reward of a finished one; `shop`
- *  works out what the player owns from what they owned, their coins and their lands (null: nothing changes). */
-export async function recompute(store: Store, player: string, now: string, today?: string, change: { swap?: { period: string; slot: string }; take?: QuestRef; shop?: (owned: Owned[], coins: number, lands: GameState['cuisines']) => Owned[] | null } = {}): Promise<ProgressRow> {
+ *  works out what the player owns from what they owned, their coins and their lands (null: nothing changes), and
+ *  `course` the same for their courses. */
+export async function recompute(store: Store, player: string, now: string, today?: string, change: { swap?: { period: string; slot: string }; take?: QuestRef; shop?: (owned: Owned[], coins: number, lands: GameState['cuisines']) => Owned[] | null; course?: (courses: Course[], coins: number, lands: GameState['cuisines']) => Course[] | null } = {}): Promise<ProgressRow> {
   const [{ score, standing }, old] = await Promise.all([scorer(store, player), store.progress(player)]);
   let sets = old?.quests ?? [];
   if (today && needsPick(sets, today)) sets = withPicks(sets, standing(), player, today);
   const { swap, take } = change;
   if (swap) sets = swapped(sets, standing(), player, swap.period, swap.slot, now) ?? sets;
   if (take) sets = claim(sets, take) ?? sets;
-  const gs = score(sets);
+  const gs = score(sets, old?.courses ?? []);
   // XP is earned once per award key and kept, even if the cook behind it is later deleted
   const kept = keptXp(old?.awards ?? [], gs.awards);
-  const had = old?.shop ?? [], coins = coinsOf(kept.awards), shop = change.shop?.(had, coins - spentOn(had), gs.cuisines) ?? had;
+  const had = old?.shop ?? [], sailed = keepSailed(gs.courses, kept.awards), coins = coinsOf(kept.awards), left = coins - spentOn(had) - paidForCourses(sailed);
+  const shop = change.shop?.(had, left, gs.cuisines) ?? had, courses = change.course?.(sailed, left, gs.cuisines) ?? sailed;
   const row: ProgressRow = {
-    player, xp: kept.xp, level: levelFor(kept.xp).level, gold: coins - spentOn(shop),
+    player, xp: kept.xp, level: levelFor(kept.xp).level, gold: coins - spentOn(shop) - paidForCourses(courses),
     cuisines: gs.cuisines, ingredients: gs.ingredients, dishes: gs.dishes,
-    quests: keepDone(gs.quests, kept.awards), shop, awards: kept.awards, rulesVersion: RULES_VERSION, updatedAt: now,
+    quests: keepDone(gs.quests, kept.awards), shop, courses, awards: kept.awards, rulesVersion: RULES_VERSION, updatedAt: now,
   };
   await store.saveProgress(row);
   return row;
@@ -91,12 +94,12 @@ export async function approvalRewards(store: Store, player: string, dishes: stri
   if (!dishes.length) return [];
   const { score } = await scorer(store, player);
   const out: ({ before: Snapshot; after: Snapshot } | null)[] = [];
-  let gs = score(saved.quests), after: Snapshot = { xp: saved.xp, quests: saved.quests, cuisines: saved.cuisines, ingredients: saved.ingredients, dishes: saved.dishes, awards: saved.awards };
+  let gs = score(saved.quests, saved.courses), after: Snapshot = { xp: saved.xp, quests: saved.quests, courses: saved.courses, cuisines: saved.cuisines, ingredients: saved.ingredients, dishes: saved.dishes, awards: saved.awards };
   // backwards from today's save: each step puts one more dish back in the queue
   for (let i = dishes.length - 1; i >= 0; i--) {
-    const was = score(saved.quests, dishes.slice(i)), unpaid = new Set(was.awards), paid = new Set(gs.awards.filter(k => !unpaid.has(k)));
+    const was = score(saved.quests, saved.courses, dishes.slice(i)), unpaid = new Set(was.awards), paid = new Set(gs.awards.filter(k => !unpaid.has(k)));
     const awards = after.awards!.filter(k => !paid.has(k));
-    const before: Snapshot = { xp: awards.reduce((t, k) => t + awardXp(k), 0), quests: keepDone(was.quests, awards), cuisines: was.cuisines, ingredients: was.ingredients, dishes: was.dishes, awards };
+    const before: Snapshot = { xp: awards.reduce((t, k) => t + awardXp(k), 0), quests: keepDone(was.quests, awards), courses: keepSailed(was.courses, awards), cuisines: was.cuisines, ingredients: was.ingredients, dishes: was.dishes, awards };
     out.unshift((gs.dishes[dishes[i]]?.rewarded ?? 0) > (was.dishes[dishes[i]]?.rewarded ?? 0) ? { before, after } : null);
     gs = was; after = before;
   }
@@ -105,5 +108,5 @@ export async function approvalRewards(store: Store, player: string, dishes: stri
 
 /** The snapshot in the shape the site's modules read. Events are not saved. */
 export function toGameState(p: Pick<ProgressRow, 'xp' | 'cuisines' | 'ingredients' | 'dishes'>): GameState {
-  return { xp: p.xp, level: levelFor(p.xp), cuisines: p.cuisines, ingredients: p.ingredients, dishes: p.dishes, events: [], awards: [], quests: [] };
+  return { xp: p.xp, level: levelFor(p.xp), cuisines: p.cuisines, ingredients: p.ingredients, dishes: p.dishes, events: [], awards: [], quests: [], courses: [] };
 }

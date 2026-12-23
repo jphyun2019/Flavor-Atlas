@@ -128,7 +128,7 @@ function openGoal(g: Goal): void {
   if (g.t === 'staple') cookAgain(g.dish);
   else if (g.t === 'dish' && g.cuisine && g.rare) room('#book', () => openBook(g.cuisine));
   else if (g.t === 'star' || (g.t === 'dish' && g.cuisine)) room('#travel', () => openTravel(g.cuisine));
-  else if (g.t === 'chart' || (g.t === 'dish' && g.first)) room('#travel', () => openTravel());
+  else if (g.t === 'chart' || (g.t === 'dish' && g.first)) room('#travel', () => openTravel(null));
   else if ((g.t === 'use' || g.t === 'level') && currentState().ingredients[g.ingredient]) room('#pantry', () => openPantryAt(g.ingredient));
   else room('#cook', () => openCook());
 }
@@ -154,7 +154,7 @@ function payOut(from: { x: number; y: number }, coins: number, xp: number): void
     if (up) { cheer(); await levelUp({ level: LV.level, rank: LV.rank, newRank: LV.rank !== was.rank }); }
   });
 }
-/** Coins spent in the shop: the count runs down. */
+/** Coins spent: the count runs down. */
 function coinsOut(coins: number): void {
   const n = $('#goldN'), left = player().gold;
   void hop($('#goldIcon'), 8);
@@ -290,9 +290,9 @@ export function buildHud(): void {
   installArt();
   initBook();
   initPantry();
-  initQuests({ go: openGoal, paid: payOut });
+  initQuests({ go: openGoal, land: id => room('#travel', () => openTravel(id)), paid: payOut });
   initShop({ spent: coinsOut, see: at => look(at) });
-  initTravel({ visit: id => visit(id), cook: cookAgain });
+  initTravel({ visit: id => visit(id), cook: cookAgain, spent: coinsOut });
   void loadDex(); // names of ingredients outside the first pantry
   initCook(toast);
   initQueue(setBadge);

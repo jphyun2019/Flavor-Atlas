@@ -5,6 +5,7 @@ import { createClient, type Session, type SupabaseClient } from '@supabase/supab
 import CD from '../../data/cuisine_data.json';
 import { inputsFromData } from './game/fromData';
 import { derive, type GameState } from './game/rules';
+import type { Course } from './game/course';
 import type { QuestRef, QuestSet } from './game/quests';
 import type { ItemId, Owned } from './game/shop';
 import { levelFor } from './game/tables';
@@ -32,7 +33,7 @@ export interface ProfilePatch {
   chefName?: string; username?: string; avatarDish?: string | null; home?: { x: number; y: number } | null;
   favoriteCuisine?: string | null; onboarded?: true;
 }
-export interface SavedProgress { xp: number; cuisines: GameState['cuisines']; ingredients: GameState['ingredients']; dishes: GameState['dishes']; awards?: string[]; /** Coins to spend. */ gold?: number; quests?: QuestSet[]; /** What they bought. */ shop?: Owned[] }
+export interface SavedProgress { xp: number; cuisines: GameState['cuisines']; ingredients: GameState['ingredients']; dishes: GameState['dishes']; awards?: string[]; /** Coins to spend. */ gold?: number; quests?: QuestSet[]; /** What they bought. */ shop?: Owned[]; /** Courses they paid for. */ courses?: Course[] }
 /** Word from Jonny's queue about a dish this player proposed or cooked. */
 export interface Notice { id: string; kind: 'approved' | 'merged' | 'rejected'; dish: string; into: string | null; createdAt: string; /** The save before and after an approval that paid. */ reward?: { before: SavedProgress; after: SavedProgress } }
 
@@ -118,7 +119,7 @@ export async function loadPlayer(): Promise<void> {
     P = {
       signedIn: true, profile: me.profile, dishes, loadFailed: false, notices: me.notices ?? [], pendingCount: me.pendingCount ?? null,
       ai: me.ai ?? { checks: null, sprites: null },
-      state: { xp: pr.xp, level: levelFor(pr.xp), cuisines: pr.cuisines, ingredients: pr.ingredients, dishes: pr.dishes, events: [], awards: pr.awards ?? [], quests: pr.quests ?? [] },
+      state: { xp: pr.xp, level: levelFor(pr.xp), cuisines: pr.cuisines, ingredients: pr.ingredients, dishes: pr.dishes, events: [], awards: pr.awards ?? [], quests: pr.quests ?? [], courses: pr.courses ?? [] },
       gold: pr.gold ?? 0, shop: pr.shop ?? [],
     };
   } catch (e) {
@@ -155,6 +156,13 @@ async function shopAt(body: unknown): Promise<void> {
 }
 export const buyItem = (item: ItemId): Promise<void> => shopAt({ buy: item });
 export const arrangeItem = (n: number, to: { place?: string | null; out?: boolean }): Promise<void> => shopAt({ arrange: { n, ...to } });
+
+/** Pay to set course for a land, or turn back to one already paid for. */
+export async function setCourse(land: string): Promise<void> {
+  const r = (await api(`/api/me?today=${today()}`, { method: 'POST', body: JSON.stringify({ course: land }) })) as { progress: SavedProgress };
+  P.state.courses = r.progress.courses ?? [];
+  P.gold = r.progress.gold ?? 0;
+}
 
 const back = () => location.origin + location.pathname;
 

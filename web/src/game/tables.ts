@@ -51,7 +51,7 @@ export const RANKS = [
 export const MAX_LEVEL = 40;
 
 /** Bump when any scoring rule or number changes: saved progress with an older version is recomputed. */
-export const RULES_VERSION = 4;
+export const RULES_VERSION = 5;
 
 /** Levels up to this one cost 8% more each; every level after it costs 20% more, so Executive Chef takes
  *  about 5 years of 3 cooks a week with quests (Jonny, 2026-12-22). */
@@ -76,6 +76,15 @@ export const QUEST_PAY = {
 /** Each weekly task, and the extra for finishing all three. Coins only. */
 export const TASK_COIN = 10;
 export const WEEK_BONUS_COIN = 10;
+
+/** Set course (Jonny, 2026-12-22): the price, how many cooks it lasts, what each pays on top, and the last one's bonus. */
+export const COURSE_PRICE = 250;
+export const COURSE_COOKS = 8;
+export const COURSE_XP = 20;
+export const COURSE_COIN = 10;
+export const COURSE_DONE_XP = 100;
+/** A course can be set for a land with at most this many stars. */
+export const COURSE_MAX_STARS = 1;
 /** Shop prices in coins (Jonny, 2026-12-22) and how many of each a player can own. */
 export const SHOP_PRICE = {
   sampan: 150, longtail: 200, outrigger: 200, trawler: 250, gondola: 300, reedboat: 350, junk: 400, dhow: 450,
