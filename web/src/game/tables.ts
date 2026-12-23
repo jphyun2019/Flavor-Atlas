@@ -77,7 +77,11 @@ export const QUEST_PAY = {
 export const TASK_COIN = 10;
 export const WEEK_BONUS_COIN = 10;
 /** Shop prices in coins (Jonny, 2026-12-22) and how many of each a player can own. */
-export const SHOP_PRICE = { sampan: 150, trawler: 250, junk: 400, longship: 600, cat: 150, dog: 150, turtles: 300, cranes: 500, whale: 800 } as const;
+export const SHOP_PRICE = {
+  sampan: 150, longtail: 200, outrigger: 200, trawler: 250, gondola: 300, reedboat: 350, junk: 400, dhow: 450,
+  longship: 600, dragonboat: 700, steamer: 900, turtleship: 1200,
+  cat: 150, dog: 150, turtles: 300, cranes: 500, whale: 800,
+} as const;
 export const SHOP_MAX = 3;
 
 export interface Level {

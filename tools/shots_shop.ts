@@ -7,7 +7,9 @@ import type { Owned } from '../web/src/game/shop';
 
 const own = (item: Owned['item'], place: string | null, out = true): Owned => ({ item, place, out });
 const SOME = [own('longship', 'japanese'), own('junk', null), own('cat', 'korean'), own('sampan', 'thai', false)];
-const ALL = [own('longship', 'japanese'), own('junk', 'korean'), own('sampan', 'korean'), own('trawler', null), own('cat', 'korean'), own('dog', 'korean'), own('turtles', 'korean'), own('whale', 'japanese'), own('cranes', 'korean')];
+const ALL = [own('longship', 'japanese'), own('junk', 'korean'), own('sampan', 'korean'), own('trawler', null), own('cat', 'korean'), own('dog', 'korean'), own('turtles', 'korean'), own('whale', 'japanese'), own('cranes', 'korean'),
+  own('longtail', 'thai'), own('outrigger', 'thai'), own('gondola', 'thai'), own('reedboat', 'thai'), own('dhow', 'korean'), own('dragonboat', 'korean'), own('steamer', 'japanese'), own('turtleship', 'korean'),
+  own('cat', null), own('dog', null), own('turtles', null), own('whale', null), own('cranes', null)];
 const stars = { korean: 3, japanese: 2, thai: 1 };
 (async () => {
   const b = await chromium.launch();
@@ -26,12 +28,18 @@ const stars = { korean: 3, japanese: 2, thai: 1 };
     await p.click('.own[data-n="0"] [data-a="see"]'); await shot(p, `${tag}see`, 2500);
     await p.close();
   }));
-  const p = await page(b, 1280, 800, { stars, shop: ALL, coins: 4000 });
-  await p.waitForTimeout(2500); // dishes spread out, pets make room
-  for (const [i, n] of [[4, 'cat'], [5, 'dog'], [6, 'turtles'], [7, 'whale'], [3, 'trawler']] as const) { await flyTo(p, i); await shot(p, `map_${n}`, 900); }
-  // a whale surfaces every 16 seconds
-  await flyTo(p, 7);
-  for (let k = 0; k < 4; k++) await shot(p, `whale_${k}`, 3600);
+  const spots = [[4, 'cat'], [5, 'dog'], [6, 'turtles'], [3, 'trawler'], [9, 'longtail'], [16, 'turtleship'], [17, 'cat_roams'], [18, 'dog_roams'], [21, 'cranes_roam']] as const;
+  await Promise.all([async () => {
+    const p = await page(b, 1280, 800, { stars, shop: ALL, coins: 9900 });
+    await p.waitForTimeout(2500); // dishes spread out, pets make room
+    for (const [i, n] of spots) { await flyTo(p, i); await shot(p, `map_${n}`, 900); }
+    await p.click('.dk[data-key="5"]'); await p.click('.own[data-n="4"] [data-a="place"]'); await shot(p, 'lands');
+  }, async () => {
+    // a whale surfaces every 16 seconds
+    const p = await page(b, 1280, 800, { stars, shop: ALL, coins: 9900 });
+    await flyTo(p, 7);
+    for (let k = 0; k < 4; k++) await shot(p, `whale_${k}`, 3600);
+  }].map(f => f()));
   await b.close();
   console.log(errs.length ? errs : 'no page errors');
 })();

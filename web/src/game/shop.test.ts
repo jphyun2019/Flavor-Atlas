@@ -29,7 +29,8 @@ describe('shop', () => {
     const owned: Owned[] = [{ item: 'junk', place: null, out: true }, { item: 'cat', place: 'korean', out: true }];
     expect(arrange(owned, 0, { place: 'thai' }, LANDS)?.[0].place).toBe('thai');
     expect(arrange(owned, 0, { place: 'greek' }, LANDS)).toBeNull();
-    expect(arrange(owned, 1, { place: null }, LANDS)).toBeNull();
+    expect(arrange(owned, 1, { place: null }, LANDS)?.[1].place).toBeNull();
+    expect(arrange(owned, 1, { place: 'lao' }, LANDS)).toBeNull();
     expect(arrange(owned, 1, { out: false }, LANDS)?.[1]).toEqual({ item: 'cat', place: 'korean', out: false });
     expect(arrange(owned, 2, { out: false }, LANDS)).toBeNull();
   });
