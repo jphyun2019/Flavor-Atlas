@@ -197,7 +197,7 @@ Día de Muertos, Thanksgiving, winter baking.
 
 Design: `docs/superpowers/specs/2026-12-23-sharing-design.md` (approved 2026-12-23). Phase 7 is skipped for now. One pull request per step:
 
-1. Public map at `/@username`: built, waiting for Jonny (his merge also needs the `public_profiles` migration applied first).
+1. Public map at `/@username`: done, live 2026-12-23 (PR 25, migration `public_profiles` applied).
 2. Share cards: the postcard and its relatives, share sheet.
 3. Post page: feed, follow, like, save, the "keep private" switch, photo check, block and report.
 4. Monthly recap.
