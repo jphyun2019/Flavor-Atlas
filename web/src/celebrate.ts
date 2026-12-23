@@ -13,8 +13,7 @@ import { dome } from './icons';
 import { ingPic, loadDex, type Dex } from './dex';
 import { onFlagLoad } from './flags';
 import { flagShort } from './flagpole';
-import { iScroll } from './kit';
-import { coinHtml, goalText } from './quests';
+import { coinHtml, goalText, signHtml } from './quests';
 import { landName } from './course';
 import { PUFF, STAR, STEAM_T, burst, confetti, dust, mid, orbs, steam } from './fx';
 import { OUT, SPRING, hop, play, pop, tween } from './motion';
@@ -108,8 +107,8 @@ function spans(n: number): number[] {
 const awardHtml = (a: Award, dex: Dex, span: number) => `<div class="aw" style="--s:${span}" data-k="${a.kind}"><i></i><span>${esc(awardText(a, dex))}${a.kind === 'star' ? `<small>${esc(UNLOCKS[a.n - 1]?.name ?? '')}</small>` : ''}</span><span class="am">${a.xp ? `<b>+${num(a.xp)}</b>` : ''}${a.coin ? coinHtml(a.coin) : ''}</span></div>`;
 function gainHtml(g: Gain, dex: Dex, span: number): string {
   const name = g.kind === 'course' ? `${landName(g.id)} course` : g.kind === 'quest' ? goalText(g.goal) : g.kind === 'ingredient' ? ingName(g.id, dex) : czName(g.id);
-  const pic = g.kind === 'ingredient' ? imgHtml(up(ingPic(g.id)), 'spr up') : g.kind === 'quest' ? imgHtml(iScroll()) : '';
-  return `<div class="pz" style="--s:${span}" data-k="${g.kind}"><span class="pi">${pic}</span><span class="pb"><span class="pt"><b>${esc(name)}</b>${g.add && !oneBar(g) ? `<em>+${g.add}</em>` : ''}</span>${barHtml(g.runs.at(-1)!)}`
+  const pic = g.kind === 'ingredient' ? imgHtml(up(ingPic(g.id)), 'spr up') : g.kind === 'quest' ? signHtml(g.set) : '';
+  return `<div class="pz" style="--s:${span}" data-k="${g.kind}"${g.kind === 'quest' ? ` data-set="${g.set}"` : ''}><span class="pi">${pic}</span><span class="pb"><span class="pt"><b>${esc(name)}</b>${g.add && !oneBar(g) ? `<em>+${g.add}</em>` : ''}</span>${barHtml(g.runs.at(-1)!)}`
     + `<span class="pt"><span class="pv">${valueText(g, nowAt(g))}</span><small>${countText(g)}</small></span></span></div>`;
 }
 

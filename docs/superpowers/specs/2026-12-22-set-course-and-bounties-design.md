@@ -50,6 +50,12 @@ Parts: `web/src/game/bounty.ts` (the board and paying), a third kind of set in `
 follows it, `POST /api/me { bounty }`. Saved in `progress.quests`, so there is no new column; a taken bounty is
 never dropped from it, because the coins left are worked out from what was taken.
 
+## Looks
+
+Jonny asked for quests, bounties and courses to look different and more thematic (2026-12-23). Quests are kitchen order
+tickets on a steel rail (yellow when ready, stamped when claimed), bounties are wanted posters on a notice board, and
+a course is a strip of sea chart whose boat moves one stop per cook. Drawn in `web/src/paperart.ts`.
+
 ## Approaches considered
 
 - **Pay per cook for a fixed length (chosen):** every cook feels rewarded and the total is known up front.

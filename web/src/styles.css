@@ -608,15 +608,14 @@ img.spr.up2{width:144px;height:144px}
  .spage .tc.pc{min-height:88px;padding:0 4px;justify-content:center}
 }
 
-/* ---------- a course: eight marks, on the travel, quests and cook pages ---------- */
-.cmk{display:inline-flex;gap:8px;flex:none}
-.cmk i{width:14px;height:14px;background:#2c241f;box-shadow:0 0 0 2px #0b0806}
-.cmk i.on{background:#c9563c;box-shadow:0 0 0 2px #0b0806,inset 0 2px 0 #e8836a}
-.cmk.full i{background:#f2b632;box-shadow:0 0 0 2px #0b0806,inset 0 2px 0 #ffe48a}
-.cr{display:flex;align-items:center;gap:8px 16px;min-height:52px;margin:0 4px 12px;padding:6px 12px;color:var(--cream);background:#2c211a;box-shadow:0 0 0 2px #0b0806,inset 0 2px 0 #46352a}
+/* ---------- a course: its route, on the travel and quests pages ---------- */
+.cmk{flex:none;width:226px;height:34px}
+.cr{display:flex;align-items:center;gap:8px 16px;min-height:60px;margin:0 4px 12px;padding:0 4px;color:#4a2c14;border:10px solid transparent;border-image:var(--a-chart) 5 / 10px;background:var(--a-waves) 0 0/64px 40px border-box;image-rendering:pixelated}
 .ct{flex:1;min-width:0}
 .ct>span{display:block}
-.cr small{display:block;color:var(--dsoft)}
+.cr small{display:block;color:#7a5a34}
+.cr .cn{color:#8a4a08}
+.cr .ferr{color:#a02c1c}
 .cr .mb{flex:none}
 .cr .mb .cn{margin-left:8px;color:#ffe28a}
 .cr .mb.busy{filter:brightness(.8)}
@@ -640,11 +639,55 @@ p.onc:empty{display:none}
  .ct:has(>span){flex-basis:100%}
  .cr>.mb,.cr>.cp{margin-left:auto}
  .qc.cc{display:grid;grid-template-columns:48px 1fr auto}
- .qc.cc .cmk{grid-column:2/4;gap:6px}
- .qc.cc .cmk i{width:10px;height:10px}
+ .qc.cc .cmk{grid-column:2/4}
  .qc.cc .qp{grid-column:2/4;grid-row:3;justify-self:start}
  .qc.cc .qi{grid-row:1/4}
  .qc.cc[data-kind="bounty"] .qm{grid-column:2;width:100%}
  .qc.cc[data-kind="bounty"] .qp{grid-column:3;grid-row:2;justify-self:end}
  .qc.cc[data-kind="bounty"] .qi{grid-row:1/3}
+}
+
+/* ---------- quests are order tickets on a steel rail, bounties posters on a notice board, courses strips of sea chart (paperart.ts) ---------- */
+.sg{display:inline-block!important;width:24px;height:24px;margin-right:8px;vertical-align:-6px}
+.qpage .th b .sg{width:24px;height:24px}
+.tix{position:relative;padding-top:8px}
+.tix::before{content:"";position:absolute;z-index:1;left:-4px;right:-4px;top:0;height:18px;background:var(--a-rail) 0 0/16px 18px;pointer-events:none}
+.tix .qc{border-width:14px 6px 12px;border-image:var(--a-ticket) 3 3 6 3 fill / 6px 6px 12px 6px repeat}
+.tix .qc.ready{border-image:var(--a-ticket-gold) 3 3 6 3 fill / 6px 6px 12px 6px repeat}
+.tix .qc.took{border-image:var(--a-ticket-old) 3 3 6 3 fill / 6px 6px 12px 6px repeat;color:#3a3128}
+.tix .qp{align-self:stretch;margin-top:2px;padding-top:6px;background:repeating-linear-gradient(90deg,#b8ab94 0 6px,transparent 6px 10px) 0 0/100% 2px no-repeat}
+.tix .ready .qp{background-image:repeating-linear-gradient(90deg,#b8862c 0 6px,transparent 6px 10px)}
+.tix .qk{height:28px;padding:0 10px;line-height:24px;color:#8e2418;border:2px solid #8e2418}
+.board{border:10px solid transparent;border-image:var(--a-cubby) 5 / 10px;background:var(--a-boards) 0 0/48px 64px border-box;image-rendering:pixelated;padding:6px}
+.board .wp{border:8px solid transparent;border-image:var(--a-poster) 4 fill / 8px repeat;color:#3e2412}
+.board .wp.ready{border-image:var(--a-poster-gold) 4 fill / 8px repeat}
+.wp::before{content:"";position:absolute;left:50%;top:-4px;width:10px;height:12px;margin-left:-5px;background:var(--a-nail) 0 0/10px 12px}
+.by.wp{padding-top:12px}
+.by.wp .qk{color:#7a4208}
+.wp .qp i{font-style:normal}
+.wt{font:var(--t-title);letter-spacing:2px;color:#8e2418}
+.wp .qi{padding:4px 12px;height:auto;background:#d2ae70;box-shadow:0 0 0 2px #6e4826}
+.wp .qp{color:#6a4522}
+.wp small{color:#6a4522}
+.wp.cc::before,.wp.cc::after{left:8px;top:0;margin:0}
+.wp.cc::after{content:"";position:absolute;left:auto;right:8px;width:10px;height:12px;background:var(--a-nail) 0 0/10px 12px}
+.wp.cc .qi{margin-left:16px;padding:2px 6px}
+.wp.cc .qp{margin-right:16px}
+.board .wp.cc{min-height:76px}
+.qc.sea{min-height:80px;border-image:var(--a-chart) 5 / 10px;background:var(--a-waves) 0 0/64px 40px border-box;color:#4a2c14}
+.qc.sea .qp{color:#6a4522}
+.pz[data-k="course"]{border-image:var(--a-chart) 5 / 10px;background:var(--a-waves) 0 0/64px 40px border-box}
+.pz[data-k="quest"]{border-image:var(--a-ticket) 3 3 6 3 fill / 6px 6px 12px 6px repeat}
+.pz[data-set="bounty"]{border-image:var(--a-poster) 4 fill / 8px repeat}
+.pz .sg{margin:0}
+@media (max-width:640px){
+ .tix .qp,.tix .ready .qp{background:none;padding:0;margin:0;align-self:center}
+ .tix .qk{height:24px;line-height:20px}
+ .by.wp{grid-template-columns:58px minmax(0,1fr) auto}
+ .by .wt{grid-column:2/4;font:var(--t-name)}
+ .by.wp .qi{grid-row:1/4;align-self:center;padding:2px}
+ .by.wp .mb,.by.wp .qk,.by.wp .qp{grid-row:3}
+ .wp.cc .qi{margin-left:4px;padding:2px}
+ .wp.cc .qp{margin-right:0}
+ .wp.cc::after,.wp .qp i,.qpage .th .sg{display:none!important}
 }

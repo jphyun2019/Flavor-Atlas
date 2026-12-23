@@ -24,6 +24,7 @@ import { initProfile, openProfile } from './profile';
 import { clearLabels } from './landmark';
 import { goldStar } from './flagpole';
 import { installArt } from './art';
+import { installPapers } from './paperart';
 import { initBook, openBook } from './book';
 import { initPantry, openPantry, openPantryAt } from './pantry';
 import { initQuests, openQuests, questCount, questListHtml, questsIn, toClaim } from './quests';
@@ -289,6 +290,7 @@ function buildDock(): void {
 export function buildHud(): void {
   installKit();
   installArt();
+  installPapers();
   initBook();
   initPantry();
   initQuests({ go: openGoal, land: id => room('#travel', () => openTravel(id)), paid: payOut, spent: coinsOut });
