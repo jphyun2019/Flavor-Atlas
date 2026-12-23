@@ -107,8 +107,17 @@ rules module spec.
 
 Boats: sampan 150, market longtail 200, outrigger canoe 200, fishing trawler 250, gondola 300, reed boat 350,
 junk with red sails 400, dhow 450, viking longship 600, dragon boat 700, paddle steamer 900, turtle ship 1,200.
-Animals: wandering cat 150, wandering dog 150, sea turtles 300, flock of cranes 500, whale 800. Up to 3 of each,
-at the same price each time. Purchases are final.
+Animals: wandering cat 150, wandering dog 150, fox 200, red panda 250, capybara 250, sea turtles 300, penguin
+family 300, dolphins 400, flock of cranes 500, elephant 600, whale 800.
+Travel: hot air balloon 400 (in a flag's colours or plain), camel caravan 600, steam train 1,000 (its track fades in
+ahead and out behind). The caravan and the train go anywhere over land.
+Up to 3 of each of these, at the same price each time.
+Home: tent 500, cottage 1,500, farmhouse 4,000, each needing the one before. It stands at the home pin (or in the best
+land without one), with the chef in front.
+Looks: bandana 100, straw hat 150, beret 150, chef's hat 250, golden hat 400; white apron 100, striped 150, denim 200,
+checked 250; icon frames rope 100, bamboo 150, porcelain 200, laurel 300, tomato vine 400. One of each to buy, one
+home, hat, apron and frame in use at a time. The chef's skin and hair are free (`profiles.look`).
+Purchases are final.
 
 - A boat flies the flag of any land with a star and sails off its coast, or flies none and roams. An
   animal lives in (or off) any charted land; it starts in the best one, or it

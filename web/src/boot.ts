@@ -5,7 +5,7 @@ import { computeTD, drift, step, target } from './physics';
 import { U, V, boxOf, ch, clampS, cw, fly, viewFor } from './view';
 import { clampView } from './input';
 import { draw } from './draw';
-import { settleShop } from './fleet';
+import { settleHome, settleShop } from './fleet';
 import { BLM, DEP, FB, FOAMB, INL, LF, NPX, OWNI, idmap, landReady, loadImg, placeBoats, readPixels, recompose, regionGlow } from './land';
 import { AR, DB, FH, FS, FW, HB, dishes, hubs } from './world';
 import { earthDishSlots, focusOn, openSheet, select } from './ui';
@@ -35,7 +35,7 @@ Promise.all([loadImg(AR.terrain||'terrain.png'),loadImg(AR.info||'info.png'),loa
   hubs.forEach((H,hi)=>{const q=bx[hi];if(q[2]>=q[0])H.tb=[q[0]*FS,q[1]*FS,(q[2]+2)*FS,(q[3]+2)*FS]})}
  st.BASE=readPixels(tIm);st.ATL=readPixels(aIm);st.ATLI=aIm;{const c2=document.createElement('canvas');c2.width=aIm.width;c2.height=aIm.height;const x2=c2.getContext('2d');x2.drawImage(aIm,0,0);x2.globalCompositeOperation='source-in';x2.fillStyle='#0d2c55';x2.fillRect(0,0,c2.width,c2.height);st.ATLS=c2}LF.x.drawImage(tIm,0,0);st.mapLoaded=true;
  for(let j=0;j<FH;j+=1)for(let i=(j*3)%5;i<FW;i+=5){const k=j*FW+i;if(!OWNI[k]&&DEP[k]===1){const key=Math.floor(i/FB)+','+Math.floor(j/FB);let A=FOAMB.get(key);if(!A)FOAMB.set(key,A=[]);A.push(i,j)}}
- computeTD();settlePlots(hubs,FS);growBack();earthDishSlots();for(let i=0;i<900;i++)drift();dishes.forEach(o=>{[o.x,o.y]=target(o)});placeBoats();settleShop();recompose();
+ computeTD();settlePlots(hubs,FS);growBack();settleHome();earthDishSlots();for(let i=0;i<900;i++)drift();dishes.forEach(o=>{[o.x,o.y]=target(o)});placeBoats();settleShop();recompose();
 }).catch(e=>{console.error(e);void openCover();const h=$('#hint');if(h){h.textContent='Map image failed to load.';h.hidden=false}});
 if(import.meta.env.DEV||location.search.includes("debug"))window.__fa={select,regionGlow,DB,HB,openSheet,fly,viewFor,boxOf,ready:()=>landReady,view:()=>({...V}),focusOn};
 export { last, acc, tick, frame };

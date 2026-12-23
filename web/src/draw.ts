@@ -10,7 +10,7 @@ import { hover, sDish } from './input';
 import { dishLabel, nameLabel } from './landmark';
 import { drawLife, drawLitHouse, houseOf, plotBox } from './grow';
 import { litShape } from './pix';
-import { drawBought, drawCranes, drawPets, drawSwimming } from './fleet';
+import { drawBalloons, drawBought, drawCranes, drawHome, drawPets, drawSwimming, drawTravel } from './fleet';
 import { BOAT_CX, BOAT_CY, BOAT_H, BOAT_W, flagBoat } from './unlocks';
 import { FLAG_AX, FLAG_AY, FLAG_H, FLAG_W, ROW_H, ROW_W, WAVES, flagPole, starRow } from './flagpole';
 import { drawGround, drawOver, drawPartingClouds, hubScale, poseOf, wisp } from './mapfx';
@@ -78,7 +78,7 @@ function draw(){
    c.fillStyle=b.c;if(f){c.fillRect(x-u,y,u,u);c.fillRect(x+u,y,u,u)}else{c.fillRect(x-u,y,u,u);c.fillRect(x+u,y,u,u);c.fillRect(x-u,y-u,u,u);c.fillRect(x+u,y-u,u,u)}c.fillStyle='#3a2a20';c.fillRect(x,y,u,u)}
  }
  }
- if(st.mapLoaded){drawLife(c,hubs,FS,T,inV,hubScale);drawPets(c,T,inV);drawCranes(c,T,inV)}
+ if(st.mapLoaded){drawLife(c,hubs,FS,T,inV,hubScale);drawHome(c,T,inV);drawTravel(c,T,inV);drawPets(c,T,inV);drawCranes(c,T,inV);drawBalloons(c,T,inV)}
  // fog of war clouds, snapped to the art-pixel grid
  if(st.mapLoaded){for(const o of CLOUDS){const w=o.s.width*FS,h=o.s.height*FS,x=Math.round((o.x+(RM?0:Math.sin(T*.04*o.v/6+o.p)*40))/FS)*FS,y=Math.round(o.y/FS)*FS;if(!inV(x,y,w))continue;c.globalAlpha=.2;c.drawImage(o.s.shadow,x-w/2+6*FS,y-h/2+14*FS,w,h);c.globalAlpha=.9;c.drawImage(o.s,x-w/2,y-h/2,w,h)}c.globalAlpha=1}
  drawPartingClouds(c,FS);

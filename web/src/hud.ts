@@ -28,6 +28,9 @@ import { initBook, openBook } from './book';
 import { initPantry, openPantry, openPantryAt } from './pantry';
 import { initQuests, openQuests, questCount, questListHtml, questsIn, toClaim } from './quests';
 import { initShop, openShop } from './shop';
+import { FRAMES, FRAME_SIZE, type Frame } from './chefart';
+import { gridPic } from './fleet';
+import { using } from './game/shop';
 import { initTravel, openTravel } from './travel';
 import { ingName, loadDex } from './dex';
 import { asEl, canvas, disc, discShadow, levelDisc, put, ringOf } from './pix';
@@ -63,11 +66,11 @@ function chosenIcon(): string | null {
   return top ? top.d.id : null;
 }
 
-/** The avatar as a fresh 50 x 50 canvas shown at 2x. */
+/** The avatar as a fresh canvas shown at 2x, with room around it for a frame. */
 function avatarCanvas(): HTMLCanvasElement {
   // a wood ring with the XP filling it in gold, the chosen dish inside, the level in a red badge
-  const R = 22, cx = 24, cy = 24, frac = LV.next ? LV.into / LV.next : 1, seg = 36, lit = Math.round(frac * seg);
-  const { cv, c } = canvas(50, 50);
+  const R = 22, cx = FRAME_SIZE / 2, cy = cx, frac = LV.next ? LV.into / LV.next : 1, seg = 36, lit = Math.round(frac * seg);
+  const { cv, c } = canvas(FRAME_SIZE, FRAME_SIZE);
   discShadow(c, cx, cy, R);
   for (let y = -R; y < R; y++)
     for (let x = -R; x < R; x++) {
@@ -87,11 +90,14 @@ function avatarCanvas(): HTMLCanvasElement {
   disc(c, cx, cy, R - 7, { k: K.out, d: K.paperS, m: K.paper, l: K.paperL, h: '#fff8e0' });
   const ic = chosenIcon();
   if (ic) c.drawImage(DSPR[ic], cx - 12, cy - 13);
+  const worn = using(player().shop, 'frame') as Frame | null;
+  if (worn) c.drawImage(gridPic(FRAMES[worn]), 0, 0);
   c.drawImage(levelDisc(LV.level), cx + 7, cy + 7);
   return asEl(cv);
 }
 function drawAvatar(): void {
   $('#avatar').replaceChildren(avatarCanvas());
+  $('#avatar').classList.toggle('framed', using(player().shop, 'frame') !== null);
 }
 
 /** The avatar bounces with a ring of sparks (a new icon, a new chef). */
@@ -232,7 +238,7 @@ const ITEMS: DockItem[] = [
   { key: '2', label: 'Dish book', icon: iBook, act: () => room('#book', () => openBook()), room: '#book' },
   { key: '3', label: 'Pantry', icon: iJar, act: () => room('#pantry', () => openPantry()), room: '#pantry' },
   { key: '4', label: 'Travel', icon: iMap, act: () => room('#travel', () => openTravel()), room: '#travel' },
-  { key: '5', label: 'Shop', icon: iShop, act: () => room('#shop', openShop), room: '#shop' },
+  { key: '5', label: 'Shop', icon: iShop, act: () => room('#shop', () => openShop()), room: '#shop' },
 ];
 /** Jonny's queue: a chip under the quests, shown to admins only while dishes are waiting (not on the dock). */
 const openQ = () => room('#queue', () => openQueue());
@@ -291,7 +297,7 @@ export function buildHud(): void {
   initBook();
   initPantry();
   initQuests({ go: openGoal, paid: payOut });
-  initShop({ spent: coinsOut, see: at => look(at) });
+  initShop({ spent: coinsOut, see: at => look(at), worn: drawAvatar });
   initTravel({ visit: id => visit(id), cook: cookAgain });
   void loadDex(); // names of ingredients outside the first pantry
   initCook(toast);
@@ -310,7 +316,7 @@ export function buildHud(): void {
   drawAvatar();
   initMenu(toast, () => { showName(); drawAvatar(); cheer(); });
   initProfile({
-    avatar: avatarCanvas, cooked, sprites: DSPR, toast,
+    avatar: avatarCanvas, cooked, sprites: DSPR, toast, worn: drawAvatar, shop: () => { room('#shop', () => openShop('looks')); },
     pickIcon: id => { const was = icon; icon = id; drawAvatar(); cheer(); return () => { icon = was; drawAvatar(); }; },
   });
   $('#avatar').onclick = () => (player().signedIn ? room('#profile', openProfile) : showMenu());

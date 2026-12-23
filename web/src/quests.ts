@@ -40,7 +40,7 @@ const dayName = (day: string) => new Date(`${day}T12:00:00`).toLocaleString('en-
 const monthName = (period: string) => new Date(`${period}-15T12:00:00`).toLocaleString('en-US', { month: 'long' });
 const left = (s: QuestSet) => { const n = daysLeft(s, today()); return n === 1 ? 'last day' : `${n} days left`; };
 const titleOf = (s: QuestSet) => (s.kind === 'week' ? 'This week' : `${monthName(s.period)} quests`);
-export const coinHtml = (n: number): string => `<span class="cn">${n}${imgHtml(iCoin(), 'coin')}</span>`;
+export const coinHtml = (n: number): string => `<span class="cn">${n.toLocaleString('en-US')}${imgHtml(iCoin(), 'coin')}</span>`;
 /** What a full bar still waits for. */
 const waits = (g: Goal) => (g.t === 'star' ? 'needs a staple' : g.t === 'level' ? 'cook with it' : '');
 const countOf = (q: Quest) => (!q.done && q.n >= q.goal.of && waits(q.goal) ? waits(q.goal) : `${q.n}/${q.goal.of}`);

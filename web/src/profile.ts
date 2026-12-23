@@ -1,8 +1,11 @@
 // The profile page, opened from the avatar: who the chef is, how far they have come, where home is
 // and what they cook most fondly; the icon picker; edit, main menu and sign out. Numbers come from
 // the saved progress (the rules module), never from this page.
-import { D, esc } from './core';
-import { currentState, player, setAvatar, signOut } from './player';
+import { D, RM, esc } from './core';
+import { arrangeItem, currentState, player, saveProfile, setAvatar, signOut } from './player';
+import { HAIRS, SKINS, STYLES, chef, lookOf } from './chefart';
+import { gridPic, outfit, settleShop } from './fleet';
+import { itemOf, kindOf, type ItemKind } from './game/shop';
 import { closeX } from './art';
 import { asEl, canvas, imgHtml } from './pix';
 import { flagPole } from './flagpole';
@@ -25,6 +28,10 @@ export interface ProfileDeps {
   /** Show a new icon right away; returns a function that puts the old one back. */
   pickIcon: (id: string) => () => void;
   toast: (msg: string) => void;
+  /** A frame went on or off: draw the avatar again. */
+  worn: () => void;
+  /** Open the shop at hats, aprons and frames. */
+  shop: () => void;
 }
 
 let deps: ProfileDeps;
@@ -72,6 +79,7 @@ export async function openProfile(): Promise<void> {
       ? `<div class="phome"><span class="hv"></span><b class="hn"></b></div>`
       : `<p class="soft">Not set yet.</p>`}</section>`
     + `</div>`
+    + `<section class="pc pchef"><h3>Chef</h3><div class="chef"><span class="cpic"></span><div class="crows"></div></div></section>`
     + `<section class="pc picon"><h3>Icon</h3>${deps.cooked.length ? '<div class="pick"></div>' : '<p class="soft">Cook a dish to use it as your icon.</p>'}</section>`
     + `<div class="pfoot"><span class="soft">${since ? `Cooking since ${esc(since)}` : ''}</span>`
     + `<button class="mb sm" data-a="menu">Main menu</button><button class="mb sm" data-a="out">Sign out</button></div>`
@@ -92,6 +100,7 @@ export async function openProfile(): Promise<void> {
       if (hn) hn.textContent = cuisineAt(prof!.homeX!, prof!.homeY!)?.name ?? 'At sea';
     });
   }
+  chefRows(el);
   const grid = el.querySelector('.pick');
   const current = prof?.avatarDish;
   for (const o of deps.cooked) {
@@ -127,4 +136,59 @@ export async function openProfile(): Promise<void> {
   // the four numbers count up together
   const nums = [...el.querySelectorAll('.st b')], vals = stats().map(x => x[1]);
   void tween(600, u => nums.forEach((b, i) => { b.textContent = num(Math.round(vals[i] * (1 - (1 - u) ** 3))); }));
+}
+
+/** The chef and what can be changed about them: skin and hair are free, the rest comes from the shop. */
+let beat = 0;
+function chefRows(el: HTMLElement): void {
+  const pic = el.querySelector<HTMLElement>('.cpic')!, rows = el.querySelector<HTMLElement>('.crows')!;
+  const paint = () => pic.replaceChildren(asEl(gridPic(chef(...outfit(), 0)), '', 3));
+  const wear: [ItemKind, string][] = [['hat', 'Hat'], ['apron', 'Apron'], ['frame', 'Frame']];
+  const draw = () => {
+    const look = lookOf(player().profile?.look), shop = player().shop;
+    const line = (name: string, body: string) => `<div class="cr"><span class="soft">${name}</span><div class="cos">${body}</div></div>`;
+    const dots = (part: number, cols: string[], name: string) => cols.map((c, i) => `<button class="dot${look[part] === i ? ' on' : ''}" data-part="${part}" data-v="${i}" style="--c:${c}" aria-label="${name} ${i + 1}" aria-pressed="${look[part] === i}"></button>`).join('');
+    const word = (on: boolean, data: string, text: string) => `<button class="mb sm${on ? ' main' : ''}" ${data} aria-pressed="${on}">${esc(text)}</button>`;
+    rows.innerHTML = line('Skin', dots(0, SKINS.map(x => x[0]), 'Skin'))
+      + line('Hair', STYLES.map((name, i) => word(look[1] === i, `data-part="1" data-v="${i}"`, name)).join(''))
+      + (look[1] < 4 ? line('Colour', dots(2, HAIRS.map(x => x[0]), 'Hair colour')) : '')
+      + wear.map(([kind, name]) => {
+        const mine = shop.map((o, n) => ({ o, n })).filter(({ o }) => kindOf(o.item) === kind);
+        return mine.length ? line(name, word(!mine.some(({ o }) => o.out), `data-off="${kind}"`, 'None') + mine.map(({ o, n }) => word(o.out, `data-n="${n}"`, itemOf(o.item)!.name.replace(/ (apron|frame)$/, ''))).join('')) : '';
+      }).join('')
+      + '<div class="cr"><span></span><div class="cos"><button class="mb sm" data-shop>Shop for looks</button></div></div>';
+  };
+  let busy = false;
+  rows.onclick = async e => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('button');
+    if (!b || busy) return;
+    if (b.hasAttribute('data-shop')) { deps.shop(); return; }
+    busy = true;
+    try {
+      if (b.dataset.part) {
+        const look = lookOf(player().profile?.look);
+        look[Number(b.dataset.part)] = Number(b.dataset.v);
+        await saveProfile({ look: look.join('-') });
+      } else {
+        const shop = player().shop, n = b.dataset.n ? Number(b.dataset.n) : shop.findIndex(o => o.out && kindOf(o.item) === b.dataset.off);
+        if (n >= 0) await arrangeItem(n, { out: Boolean(b.dataset.n) });
+        settleShop();
+        deps.worn();
+        el.querySelector('.pav')!.replaceChildren(deps.avatar());
+      }
+      draw();
+      paint();
+      void hop(pic.firstElementChild!, 8);
+    } catch { deps.toast('That did not save. Try again.'); } finally { busy = false; }
+  };
+  draw();
+  paint();
+  // breathing and a blink now and then, while the page is open
+  clearInterval(beat);
+  if (!RM) beat = window.setInterval(() => {
+    if (el.hidden || !pic.isConnected) { clearInterval(beat); return; }
+    const k = Math.floor(performance.now() / 260) % 14, src = gridPic(chef(...outfit(), k === 6 ? 2 : k % 7 > 3 ? 1 : 0)), to = pic.querySelector('canvas')!, c = to.getContext('2d')!;
+    c.clearRect(0, 0, to.width, to.height);
+    c.drawImage(src, 0, 0);
+  }, 130);
 }

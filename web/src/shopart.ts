@@ -6,9 +6,9 @@ export interface Grid { w: number; h: number; px: (string | null)[] }
 /** `mast` is the top of its mast, where a flagpole is added. `sink` is the waterline row. */
 export interface Boat { frames: Grid[]; mast: [number, number]; sink: number; /** Rows the flagpole reaches below `mast`. */ pole: number }
 
-type Pal = Record<string, string>;
+export type Pal = Record<string, string>;
 
-class Art implements Grid {
+export class Art implements Grid {
   px: (string | null)[];
   constructor(public w: number, public h: number) { this.px = Array(w * h).fill(null); }
   at(x: number, y: number): string | null { return x < 0 || y < 0 || x >= this.w || y >= this.h ? null : this.px[y * this.w + x]; }
@@ -36,15 +36,15 @@ class Art implements Grid {
 const INK_WOOD = '#2e1a0e';
 /** Outline tone per colour; wood brown for anything not listed. */
 const INKS: Pal = {};
-const tones = (ink: string, ...cols: string[]): void => cols.forEach(c => { INKS[c] = ink; });
-const ink = (c: string): string => INKS[c] ?? INK_WOOD;
+export const tones = (ink: string, ...cols: string[]): void => cols.forEach(c => { INKS[c] = ink; });
+export const ink = (c: string): string => INKS[c] ?? INK_WOOD;
 
-const WOOD = { a: '#e0aa6a', b: '#c98a52', c: '#a86a3a', d: '#6e4526' };
-const OAK = { a: '#c4824a', b: '#965a34', c: '#754226', d: '#502c1a' };
-const RED = { a: '#f07a58', b: '#d8433c', c: '#a82c34', d: '#5c1420' };
-const CLOTH = { a: '#ffffff', b: '#fbf6ea', c: '#e0d3ba', d: '#6a5640' };
-const STRAW = { a: '#ffe9a8', b: '#ecc572', c: '#c4934a', d: '#6e4a20' };
-const BLUE = { a: '#7cb8e8', b: '#4a86c8', c: '#2f5f9e', d: '#1a3258' };
+export const WOOD = { a: '#e0aa6a', b: '#c98a52', c: '#a86a3a', d: '#6e4526' };
+export const OAK = { a: '#c4824a', b: '#965a34', c: '#754226', d: '#502c1a' };
+export const RED = { a: '#f07a58', b: '#d8433c', c: '#a82c34', d: '#5c1420' };
+export const CLOTH = { a: '#ffffff', b: '#fbf6ea', c: '#e0d3ba', d: '#6a5640' };
+export const STRAW = { a: '#ffe9a8', b: '#ecc572', c: '#c4934a', d: '#6e4a20' };
+export const BLUE = { a: '#7cb8e8', b: '#4a86c8', c: '#2f5f9e', d: '#1a3258' };
 tones(RED.d, RED.a, RED.b, RED.c);
 tones(CLOTH.d, CLOTH.a, CLOTH.b, CLOTH.c);
 tones(STRAW.d, STRAW.a, STRAW.b, STRAW.c);
@@ -175,7 +175,7 @@ function longship(f: number): Grid {
 }
 
 /** Lay one drawing over another. */
-const over = (g: Art, top: Art): void => { g.px = g.px.map((c, i) => top.px[i] ?? c); };
+export const over = (g: Art, top: Art): void => { g.px = g.px.map((c, i) => top.px[i] ?? c); };
 const SKINC = '#e8b080';
 
 /** A market boat: a garland on its tall bow, a striped awning, fruit in the middle, a long propeller shaft behind. */
@@ -380,7 +380,7 @@ export const BOATS: Record<string, Boat> = {
 };
 
 /* ---------- animals ---------- */
-const make = (rows: string[], pal: Pal): Grid => {
+export const make = (rows: string[], pal: Pal): Grid => {
   const w = Math.max(...rows.map(r => r.length));
   return new Art(w + 2, rows.length + 2).rows(rows, pal, 1, 1).line(ink);
 };
