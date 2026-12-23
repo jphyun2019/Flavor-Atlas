@@ -30,6 +30,8 @@ export interface Quest {
   /** Progress toward goal.of. */
   n: number;
   done: boolean;
+  /** The player took its reward; only then is it paid. A finished quest waits for this as long as it takes. */
+  claimed?: true;
   /** Set on a swapped quest: only cooks logged from this moment on count. */
   since?: string;
 }
@@ -100,7 +102,8 @@ function counts(g: Goal, c: QuestCook, i: number): string[] {
   }
 }
 
-/** Follows every quest through the replay. `earn` is called once when a quest (or a whole week) is finished. */
+/** Follows every quest through the replay. `earn` is called once for a quest that is finished and claimed,
+ *  and for a week whose three tasks all are. */
 export function questRun(sets: QuestSet[], earn: (key: string) => void): { cook: (c: QuestCook) => void; result: (end: Pick<QuestCook, 'cuisines' | 'ingredients'>) => QuestSet[] } {
   const runs = sets.map(s => ({ s, qs: s.quests.map(q => ({ q, seen: new Set<string>(), done: false })) }));
   let i = 0;
@@ -118,16 +121,17 @@ export function questRun(sets: QuestSet[], earn: (key: string) => void): { cook:
           r.done = g.t === 'star' ? c.dish.cuisines.includes(g.cuisine) && c.cuisines[g.cuisine]?.stars >= g.star
             : g.t === 'level' ? c.dish.flavors.includes(g.ingredient) && c.ingredients[g.ingredient]?.level >= g.level
             : count(r.q, r.seen) >= g.of;
-          if (!r.done) continue;
+          if (!r.done || !r.q.claimed) continue;
           earn(questKey(s, r.q.slot));
-          if (s.kind === 'week' && qs.every(x => x.done)) earn(weekKey(s));
+          if (s.kind === 'week' && qs.every(x => x.done && x.q.claimed)) earn(weekKey(s));
         }
       }
     },
     result: end => runs.map(({ s, qs }) => ({
       ...s, quests: qs.map(({ q, seen, done }) => {
         const g = q.goal, at = g.t === 'star' ? end.cuisines[g.cuisine]?.points ?? 0 : g.t === 'level' ? end.ingredients[g.ingredient]?.score ?? 0 : count(q, seen);
-        return { ...q, n: done ? g.of : Math.min(g.of, at), done };
+        const { claimed: took, ...rest } = q;
+        return { ...rest, n: done ? g.of : Math.min(g.of, at), done, ...(took && done ? { claimed: took } : {}) };
       }),
     })),
   };
@@ -136,8 +140,19 @@ export function questRun(sets: QuestSet[], earn: (key: string) => void): { cook:
 /** A paid quest stays done even if its cook is deleted, like the XP it gave. */
 export const keepDone = (sets: QuestSet[], awards: string[]): QuestSet[] => {
   const paid = new Set(awards);
-  return sets.map(s => ({ ...s, quests: s.quests.map(q => q.done || !paid.has(questKey(s, q.slot)) ? q : { ...q, n: q.goal.of, done: true }) }));
+  return sets.map(s => ({ ...s, quests: s.quests.map(q => paid.has(questKey(s, q.slot)) ? { ...q, n: q.goal.of, done: true, claimed: true } : q) }));
 };
+
+/* ---------- claiming ---------- */
+/** One quest, named the way a client asks for it. */
+export interface QuestRef { kind: QuestSet['kind']; period: string; slot: string }
+export const canClaim = (q: Quest): boolean => q.done && !q.claimed;
+/** Marks a finished quest as claimed; null when there is nothing to claim. */
+export function claim(sets: QuestSet[], at: QuestRef): QuestSet[] | null {
+  const s = sets.find(x => x.kind === at.kind && x.period === at.period), quest = s?.quests.find(q => q.slot === at.slot);
+  if (!s || !quest || !canClaim(quest)) return null;
+  return sets.map(x => x !== s ? x : { ...s, quests: s.quests.map(q => q === quest ? { ...q, claimed: true } : q) });
+}
 
 /* ---------- picking ---------- */
 /** What the picker looks at: the player's standing, without quests. `dishes` are the live ones they cooked. */
@@ -253,9 +268,9 @@ function missing(sets: QuestSet[], today: string): Pick<QuestSet, 'kind' | 'peri
 }
 export const needsPick = (sets: QuestSet[], today: string): boolean => missing(sets, today).length > 0;
 
-/** The player's sets with any new week or month picked, newest first, and long finished ones dropped. */
+/** The player's sets with any new week or month picked, newest first, and old ones dropped once nothing in them waits to be claimed. */
 export function withPicks(sets: QuestSet[], p: Standing, player: string, today: string): QuestSet[] {
-  const all = sets.filter(s => startOf(s) >= addDays(today, -KEEP_DAYS));
+  const all = sets.filter(s => startOf(s) >= addDays(today, -KEEP_DAYS) || s.quests.some(canClaim));
   for (const m of missing(all, today)) {
     const last = all.filter(s => s.kind === m.kind && s.period < m.period).sort((a, b) => b.period.localeCompare(a.period))[0];
     all.push(m.kind === 'week' ? pickWeek(p, player, m.period, last) : pickMonth(p, player, m.period, last));

@@ -5,7 +5,7 @@ import { createClient, type Session, type SupabaseClient } from '@supabase/supab
 import CD from '../../data/cuisine_data.json';
 import { inputsFromData } from './game/fromData';
 import { derive, type GameState } from './game/rules';
-import type { QuestSet } from './game/quests';
+import type { QuestRef, QuestSet } from './game/quests';
 import { levelFor } from './game/tables';
 import { storedSprite } from './sprite/stored';
 import type { SpriteData, Step } from './sprite/types';
@@ -137,6 +137,13 @@ export async function loadPlayer(): Promise<void> {
 export async function swapQuest(period: string, slot: string): Promise<void> {
   const r = (await api(`/api/me?today=${today()}`, { method: 'POST', body: JSON.stringify({ swap: { period, slot } }) })) as { progress: SavedProgress };
   P.state.quests = r.progress.quests ?? [];
+}
+
+/** Claim a finished quest. The save changes in place: modules hold on to the state object. */
+export async function claimQuest(at: QuestRef): Promise<void> {
+  const r = (await api(`/api/me?today=${today()}`, { method: 'POST', body: JSON.stringify({ claim: at }) })) as { progress: SavedProgress };
+  Object.assign(P.state, { xp: r.progress.xp, level: levelFor(r.progress.xp), awards: r.progress.awards ?? [], quests: r.progress.quests ?? [] });
+  P.gold = r.progress.gold ?? 0;
 }
 
 const back = () => location.origin + location.pathname;

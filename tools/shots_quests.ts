@@ -12,8 +12,13 @@ const DAY = '2027-01-05';
     let p = await page(b, w, h, { day: DAY, cooked: ['doenjang_jjigae'] });
     await p.click('#questChip'); await shot(p, `${tag}list`);
     await p.click('#questChip'); await p.click('.dk[data-key="1"]'); await p.mouse.move(5, 300); await shot(p, `${tag}page`);
-    await p.click('.qs'); await shot(p, `${tag}swap`);
-    await p.click('[data-a="sure"]'); await shot(p, `${tag}swapped`);
+    await p.click('[data-a="swap"]'); await shot(p, `${tag}swap`);
+    await p.click('.picking .qc:not(:disabled)'); await shot(p, `${tag}swapped`);
+    await p.click('.qc[data-slot="big"]'); await p.waitForTimeout(700); await shot(p, `${tag}goes_to`);
+    await p.close();
+    p = await page(b, w, h, { day: DAY, cooked: ['doenjang_jjigae', 'ramen', 'bulgogi'] });
+    await p.click('.dk[data-key="1"]'); await p.mouse.move(5, 300); await shot(p, `${tag}ready`);
+    await p.click('.qc.ready'); await p.waitForTimeout(350); await p.screenshot({ path: `build/quest_${tag}claiming.png` }); await p.waitForTimeout(800); await shot(p, `${tag}claimed`);
     await p.close();
     // the third cook of the week finishes tasks
     p = await page(b, w, h, { day: DAY, cooked: ['doenjang_jjigae', 'ramen'] });

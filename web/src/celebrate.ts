@@ -68,7 +68,7 @@ const setBar = (bar: Element, from: number, to: number) => {
   (bar.children[1] as HTMLElement).style.width = from + '%';
 };
 const starsText = (n: number) => '★'.repeat(n);
-const valueText = (g: Gain, n: number) => g.kind === 'quest' ? (n ? 'Done' : '') : g.kind === 'ingredient' ? `Lv ${n}` : starsText(n);
+const valueText = (g: Gain, n: number) => g.kind === 'quest' ? (n ? 'Ready to claim' : '') : g.kind === 'ingredient' ? `Lv ${n}` : starsText(n);
 /** The numbers beside a gain's bar: how far it is, or the staples a full bar still waits for. */
 function countText(g: Gain, r: MeterRun = g.runs.at(-1)!, at = r.at): string {
   if (r.goal === null) return '';
@@ -88,8 +88,6 @@ function awardText(a: Award, dex: Dex): string {
     case 'cuisine': return `${czName(a.id)} charted`;
     case 'star': return `${czName(a.id)} ${starsText(a.n)}`;
     case 'inglevel': return `${ingName(a.id, dex)} Lv\u00a0${a.n}`;
-    case 'quest': case 'task': return a.goal ? goalText(a.goal) : 'Quest done';
-    case 'week': return 'All weekly tasks';
     default: return 'Cooked it';
   }
 }
@@ -280,7 +278,6 @@ export async function celebrate(r: Reward, p: Party, sprite: HTMLCanvasElement):
       burst(s.x, s.y, { n: 8 + Math.min(8, hits), speed: 200 + 140 * size, life: 0.45, from: 14 });
       if (a.kind !== 'cook' && a.kind !== 'inglevel') burst(s.x, s.y, { n: 6, frames: STAR, speed: 260, life: 0.7, from: 16 });
       void act(dish, [{ transform: 'scale(1.06,.94)' }, { transform: 'translateY(-6px) scale(.98,1.03)' }, { transform: 'none' }], 200);
-      if (!a.xp) return; // a weekly task pays coins only
       orbs(s, () => { const b = bar!.getBoundingClientRect(), r = p.runs[run]; return { x: b.left + (b.width * r.from) / 100, y: b.top + b.height / 2 }; }, 4 + Math.round(a.xp / 5), () => {});
       await wait(620);
       if (!skipped) { const t = bar!.getBoundingClientRect(); burst(t.left + parseFloat((bar!.children[0] as HTMLElement).style.width) / 100 * t.width, t.top + t.height / 2, { n: 6, speed: 160, life: 0.3 }); }
@@ -306,7 +303,7 @@ export async function celebrate(r: Reward, p: Party, sprite: HTMLCanvasElement):
     void act(el, [{ transform: 'translateY(18px)', opacity: 0 }, { transform: 'none', opacity: 1 }], 160);
     void pop(el.querySelector('.pi')!, 60);
     if (g.kind === 'cuisine' && g.fresh) pay(`cuisine:${g.id}`);
-    const fill = fillGain(el, g, act, () => skipped, k => pay(g.kind === 'quest' ? g.id : `${g.kind === 'cuisine' ? 'star' : 'inglevel'}:${g.id}:${k}`));
+    const fill = fillGain(el, g, act, () => skipped, k => { if (g.kind !== 'quest') pay(`${g.kind === 'cuisine' ? 'star' : 'inglevel'}:${g.id}:${k}`); });
     fills.push(fill);
     // regions take their turn; ingredients follow each other closely
     if (g.kind === 'cuisine') { await fill; await wait(120); } else await wait(170);
@@ -374,6 +371,14 @@ async function fillGain(el: HTMLElement, g: Gain, act: Act, skipped: () => boole
 
 type Wait = (ms: number) => Promise<void>;
 type Act = (el: Element, k: Keyframe[], ms: number, o?: KeyframeAnimationOptions) => Promise<void>;
+/** The level-up band on its own, over whatever page is open. */
+export async function levelUp(l: { level: number; rank: string; newRank: boolean }): Promise<void> {
+  const el = document.createElement('div');
+  el.className = 'plu over';
+  $('#stage').append(el);
+  await levelBand(el, l, ms => tween(ms, () => {}), play, () => false);
+  el.remove();
+}
 /** Level up: a patterned band opens across the screen with the new level, then closes. */
 async function levelBand(el: HTMLElement, l: { level: number; rank: string; newRank: boolean }, wait: Wait, act: Act, skipped: () => boolean): Promise<void> {
   el.innerHTML = `<div class="lub"><span class="lul">Level up</span><span class="lun">${l.level}</span><b>${esc(l.rank)}</b></div>`;

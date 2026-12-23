@@ -5,7 +5,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import CD from '../data/cuisine_data.json';
 import { dataFileState, inputsFromData } from '../web/src/game/fromData';
 import { coinsOf, derive } from '../web/src/game/rules';
-import { swapped, withPicks, type QuestSet } from '../web/src/game/quests';
+import { claim, swapped, withPicks, type QuestSet } from '../web/src/game/quests';
 import { LEVEL_COST } from '../web/src/game/tables';
 import { PICKED } from '../web/src/sprite/drafts';
 import { EXAMPLES } from '../web/src/sprite/examples';
@@ -72,19 +72,20 @@ const RESEARCHED: Row[] = [
   { ...NEW_DISH, id: 'hui_guo_rou', name: 'Twice-cooked pork', native: '回锅肉', english: null, cuisines: ['sichuan'], ingredients: ['doubanjiang', 'douchi', 'tianmianjiang', 'soy_sauce', 'shaoxing', 'ginger'], also: ['pork belly', 'garlic sprouts or leek', 'green pepper', 'sugar'], sprite: steps('yakisoba') },
   { ...NEW_DISH, id: 'ramen', name: 'Ramen', native: 'ラーメン', english: null, cuisines: ['japanese'], ingredients: ['soy_sauce', 'chicken_stock', 'nori'], links: [{ type: 'descends', cuisine: 'northern_chinese', note: 'Grew out of Chinese wheat noodle soups sold in Yokohama.' }], sprite: steps('yakisoba') },
 ];
-/** Quests per pretend day, and the kinds of dishes that quests look at. */
-const picks: Record<string, QuestSet[]> = {};
+/** A pretend day with the quests picked for it, one per page. */
+interface Day { day: string; sets?: QuestSet[] }
+/** The kinds of dishes that quests look at. */
 const KIND_OF: Record<string, string> = { sundubu_jjigae: 'stew', doenjang_jjigae: 'stew', miyeokguk: 'soup', bulgogi: 'grill', ramen: 'noodle', gaeng_kari: 'stew' };
 /** The save as it stands after `extra` cooks, scored by the real rules; `lift` moves the XP so a level can be crossed. */
-function saveWith(extra: string[], lift: number, day?: string): typeof progress & { gold: number; quests: QuestSet[] } {
+function saveWith(extra: string[], lift: number, on?: Day): typeof progress & { gold: number; quests: QuestSet[] } {
   const { dishes, cooks: log, data } = inputsFromData(CD);
   dishes.push({ id: NEW_DISH.id as string, cuisines: ['mexican'], flavors: NEW_DISH.ingredients as string[], category: 'street' });
   // on a day with quests they are picked from the save without the new cooks, which are then dated that day
-  if (day) {
+  if (on) {
     for (const d of dishes) d.category ??= KIND_OF[d.id] ?? null;
-    picks[day] ??= withPicks([], { dishes, state: derive(dishes, log, data), size: data.size }, 'mock3', day);
+    on.sets ??= withPicks([], { dishes, state: derive(dishes, log, data), size: data.size }, 'mock3', on.day);
   }
-  const s = derive(dishes, [...log, ...extra.map((dishId, i) => day ? { dishId, at: `${day}T1${i}:00:00-05:00`, loggedAt: `${day}T2${i}:05:00.000Z`, imported: false } : { dishId, at: null, loggedAt: null, imported: true })], data, day ? picks[day] : []);
+  const s = derive(dishes, [...log, ...extra.map((dishId, i) => on ? { dishId, at: `${on.day}T1${i}:00:00-05:00`, loggedAt: `${on.day}T2${i}:05:00.000Z`, imported: false } : { dishId, at: null, loggedAt: null, imported: true })], data, on?.sets ?? []);
   return { gold: coinsOf(s.awards), quests: s.quests, xp: s.xp + lift, cuisines: s.cuisines, ingredients: s.ingredients, dishes: s.dishes, awards: s.awards };
 }
 /** The save with some cuisines moved to a star count, to look at what stars unlock. */
@@ -100,7 +101,7 @@ export async function page(b: any, w: number, h: number, opts: { pending?: numbe
   p.on('pageerror', (e: Error) => errs.push(e.message));
   if (opts.clock) await p.clock.install();
   // the save this page plays with; POST /api/cooks adds to it, and it survives the reload
-  if (opts.day) delete picks[opts.day];
+  const on: Day | undefined = opts.day ? { day: opts.day } : undefined;
   if (opts.day) await p.clock.setFixedTime(new Date(`${opts.day}T19:30:00`));
   const extra: string[] = opts.approved ? [NEW_DISH.id as string, NEW_DISH.id as string] : [...(opts.cooked ?? [])], lift = opts.below ? xpAt(opts.below[0]) - opts.below[1] - progress.xp : 0;
   let notices: unknown[] = [];
@@ -144,9 +145,9 @@ export async function page(b: any, w: number, h: number, opts: { pending?: numbe
   await p.route('**/api/**', async (r: any) => {
     const path = new URL(r.request().url()).pathname;
     if (path === '/api/cooks' && r.request().method() === 'POST') {
-      const dish = r.request().postDataJSON().dish as string, before = saveWith(extra, lift, opts.day);
+      const dish = r.request().postDataJSON().dish as string, before = saveWith(extra, lift, on);
       extra.push(dish);
-      await r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ cook: { id: 'n', dish }, before, progress: saveWith(extra, lift, opts.day) }) });
+      await r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ cook: { id: 'n', dish }, before, progress: saveWith(extra, lift, on) }) });
       return;
     }
     if (path.startsWith('/api/cooks/') && r.request().method() === 'PATCH') {
@@ -159,13 +160,15 @@ export async function page(b: any, w: number, h: number, opts: { pending?: numbe
     }
     if (path === '/api/profile' && r.request().postDataJSON()?.seenNotices) notices = [];
     if (path === '/api/me' && r.request().method() === 'POST') {
-      const { period, slot } = r.request().postDataJSON().swap, { dishes, cooks: log, data } = inputsFromData(CD);
-      picks[opts.day!] = swapped(picks[opts.day!], { dishes, state: derive(dishes, log, data), size: data.size }, 'mock', period, slot, NOW)!;
-      await r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ progress: saveWith(extra, lift, opts.day) }) });
+      const body = r.request().postDataJSON();
+      if (body.claim) on!.sets = claim(saveWith(extra, lift, on).quests, body.claim)!;
+      const { period, slot } = body.swap ?? {}, { dishes, cooks: log, data } = inputsFromData(CD);
+      if (body.swap) on!.sets = swapped(on!.sets!, { dishes, state: derive(dishes, log, data), size: data.size }, 'mock', period, slot, NOW)!;
+      await r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ progress: saveWith(extra, lift, on) }) });
       return;
     }
     const map: Record<string, unknown> = {
-      '/api/me': { ...me(opts.pending ?? null), notices, progress: withStars(saveWith(extra, lift, opts.day), opts.stars) }, '/api/sprites/draft': OPTIONS, '/api/admin/pending': QUEUE,
+      '/api/me': { ...me(opts.pending ?? null), notices, progress: withStars(saveWith(extra, lift, on), opts.stars) }, '/api/sprites/draft': OPTIONS, '/api/admin/pending': QUEUE,
       '/api/dishes/check': { verdict: 'new', checkId: 'k1', reason: 'A Korean home side dish of potatoes braised with soy and garlic; not on the list yet.', close: [{ id: 'gamja_jorim', name: 'Gamja jorim', native: '감자조림', cuisines: ['korean'], sprite: null }],
         draft: { cuisine: 'korean', name: 'Gamja bokkeum', native: '감자볶음', roman: 'gamja bokkeum', english: 'Stir-fried potato strips', category: 'side', ingredients: ['sesame_oil', 'garlic'] } },
     };

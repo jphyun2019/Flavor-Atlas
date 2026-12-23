@@ -10,7 +10,7 @@ export type Snapshot = Pick<GameState, 'xp' | 'cuisines' | 'ingredients' | 'dish
 
 /** One reason this cook paid XP or coins, from the award keys the server added to the save. `n` is the cook,
  *  star or level number. `other` stands for the whole amount when the keys do not explain it. */
-export interface Award { key: string; kind: 'cook' | 'staple' | 'cuisine' | 'star' | 'inglevel' | 'quest' | 'task' | 'week' | 'other'; id: string; n: number; xp: number; coin: number; /** What the quest or task asked for. */ goal?: Goal }
+export interface Award { key: string; kind: 'cook' | 'staple' | 'cuisine' | 'star' | 'inglevel' | 'other'; id: string; n: number; xp: number; coin: number }
 
 /** One stretch of the XP bar, inside a single level (percent of the bar). */
 export interface BarRun { level: number; from: number; to: number; xpFrom: number; xpTo: number; next: number | null }
@@ -62,14 +62,13 @@ function levelRuns(was: IngredientState | undefined, now: IngredientState): Mete
   return runs;
 }
 
-const KINDS: Award['kind'][] = ['cook', 'staple', 'cuisine', 'star', 'inglevel', 'quest', 'task', 'week', 'other'];
+const KINDS: Award['kind'][] = ['cook', 'staple', 'cuisine', 'star', 'inglevel', 'other'];
 /** The award keys the server added, with what each paid; `order` lists ids as the gains show them. */
 function awardsOf(before: Snapshot | null, after: Snapshot, xp: number, order: string[]): Award[] {
-  const goals = new Map((after.quests ?? []).flatMap(s => s.quests.map(q => [questKey(s, q.slot), q.goal] as const)));
   const had = new Set(before?.awards ?? []);
   const list = (after.awards ?? []).filter(k => !had.has(k)).map((key): Award => {
     const [kind, id, n] = key.split(':');
-    return { key, kind: kind as Award['kind'], id, n: Number(n ?? 1) || 1, xp: awardXp(key), coin: awardCoin(key), ...(goals.has(key) ? { goal: goals.get(key) } : {}) };
+    return { key, kind: kind as Award['kind'], id, n: Number(n ?? 1) || 1, xp: awardXp(key), coin: awardCoin(key) };
   }).filter(a => a.xp > 0 || a.coin > 0);
   if (list.reduce((t, a) => t + a.xp, 0) !== xp) return xp > 0 ? [{ key: 'other', kind: 'other', id: '', n: 1, xp, coin: 0 }] : [];
   return list.sort((a, b) => KINDS.indexOf(a.kind) - KINDS.indexOf(b.kind) || order.indexOf(a.id) - order.indexOf(b.id) || a.n - b.n);
