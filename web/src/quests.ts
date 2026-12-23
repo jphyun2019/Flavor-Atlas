@@ -12,6 +12,7 @@ import { STAR, burst, mid } from './fx';
 import { fillBar, hop, pop, stagger } from './motion';
 import { ApiError, claimQuest, currentState, player, swapQuest, today } from './player';
 import { spriteCanvas } from './spriteCanvas';
+import { courseCard, courseRow, sailing } from './course';
 import { awardCoin, awardXp } from './game/rules';
 import { FIRST_MONTH, FIRST_WEEK, canClaim, daysLeft, monthOf, questKey, questText, weekKey, weekOf, type Goal, type Quest, type QuestSet } from './game/quests';
 
@@ -60,7 +61,8 @@ function noneHtml(): string {
 export function questListHtml(): string {
   const { week, month, old } = current(), before = old.reduce((n, s) => n + s.quests.filter(canClaim).length, 0);
   const row = (q: Quest) => `<div class="q${q.done ? ' done' : ''}"><span class="qt">${esc(goalText(q.goal))}</span><i><b ${width(q)}></b></i><em>${q.claimed ? 'Claimed' : q.done ? 'Claim' : countOf(q)}</em></div>`;
-  return (before ? `<p class="qn done">${before} earlier reward${before === 1 ? '' : 's'} to claim</p>` : '')
+  const course = sailing();
+  return (course ? courseRow(course) : '') + (before ? `<p class="qn done">${before} earlier reward${before === 1 ? '' : 's'} to claim</p>` : '')
     + [week, month].filter((s): s is QuestSet => Boolean(s)).map(s => `<section class="qset"><h3>${esc(titleOf(s))} <small>${left(s)}</small></h3>${s.quests.map(row).join('')}</section>`).join('') + noneHtml();
 }
 /** The rows drop in and their bars fill. */
@@ -105,11 +107,12 @@ function setHtml(s: QuestSet): string {
 function pageHtml(): string {
   const { week, month, old } = current();
   const late = old.flatMap(s => s.quests.filter(canClaim).map(q => cardHtml(s, q)));
-  return (late.length ? `<section class="qset"><div class="th"><b>From before</b></div><div class="tcs">${late.join('')}</div></section>` : '')
+  const course = sailing();
+  return (course ? courseCard(course, imgHtml(flagShort(course.land), 'px qf')) : '') + (late.length ? `<section class="qset"><div class="th"><b>From before</b></div><div class="tcs">${late.join('')}</div></section>` : '')
     + (week ? setHtml(week) : '') + (month ? setHtml(month) : '') + noneHtml();
 }
 
-let act: { go: (g: Goal) => void; paid: (from: { x: number; y: number }, coins: number, xp: number) => void };
+let act: { go: (g: Goal) => void; land: (cuisine: string) => void; paid: (from: { x: number; y: number }, coins: number, xp: number) => void };
 const room = () => $('#questRoom');
 function draw(): void {
   const box = room().querySelector('.qpage'), at = box?.scrollTop ?? 0;
@@ -180,6 +183,7 @@ export function initQuests(a: typeof act): void {
       draw();
       if (trading) stagger(room().querySelectorAll('.picking .qc:not(:disabled)'), 50);
     } else if (!c) return;
+    else if (c.dataset.land) { e.stopPropagation(); act.land(c.dataset.land); }
     else if (trading) void onSwap(c);
     else if (c.classList.contains('ready')) void onClaim(c);
     else {

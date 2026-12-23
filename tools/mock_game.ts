@@ -5,7 +5,8 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import CD from '../data/cuisine_data.json';
 import { dataFileState, inputsFromData } from '../web/src/game/fromData';
 import { coinsOf, derive } from '../web/src/game/rules';
-import { claim, swapped, withPicks, type QuestSet } from '../web/src/game/quests';
+import { addDays, claim, swapped, withPicks, type QuestSet } from '../web/src/game/quests';
+import { paidForCourses, setCourse, type Course } from '../web/src/game/course';
 import { arrange, buy, spentOn, type Owned } from '../web/src/game/shop';
 import { LEVEL_COST } from '../web/src/game/tables';
 import { PICKED } from '../web/src/sprite/drafts';
@@ -74,11 +75,11 @@ const RESEARCHED: Row[] = [
   { ...NEW_DISH, id: 'ramen', name: 'Ramen', native: 'ラーメン', english: null, cuisines: ['japanese'], ingredients: ['soy_sauce', 'chicken_stock', 'nori'], links: [{ type: 'descends', cuisine: 'northern_chinese', note: 'Grew out of Chinese wheat noodle soups sold in Yokohama.' }], sprite: steps('yakisoba') },
 ];
 /** A pretend day with the quests picked for it, one per page. */
-interface Day { day: string; sets?: QuestSet[] }
+interface Day { day: string; sets?: QuestSet[]; courses?: Course[] }
 /** The kinds of dishes that quests look at. */
 const KIND_OF: Record<string, string> = { sundubu_jjigae: 'stew', doenjang_jjigae: 'stew', miyeokguk: 'soup', bulgogi: 'grill', ramen: 'noodle', gaeng_kari: 'stew' };
 /** The save as it stands after `extra` cooks, scored by the real rules; `lift` moves the XP so a level can be crossed. */
-function saveWith(extra: string[], lift: number, on?: Day): typeof progress & { gold: number; quests: QuestSet[] } {
+function saveWith(extra: string[], lift: number, on?: Day): typeof progress & { gold: number; quests: QuestSet[]; courses: Course[] } {
   const { dishes, cooks: log, data } = inputsFromData(CD);
   dishes.push({ id: NEW_DISH.id as string, cuisines: ['mexican'], flavors: NEW_DISH.ingredients as string[], category: 'street' });
   // on a day with quests they are picked from the save without the new cooks, which are then dated that day
@@ -86,8 +87,10 @@ function saveWith(extra: string[], lift: number, on?: Day): typeof progress & { 
     for (const d of dishes) d.category ??= KIND_OF[d.id] ?? null;
     on.sets ??= withPicks([], { dishes, state: derive(dishes, log, data), size: data.size }, 'mock3', on.day);
   }
-  const s = derive(dishes, [...log, ...extra.map((dishId, i) => on ? { dishId, at: `${on.day}T1${i}:00:00-05:00`, loggedAt: `${on.day}T2${i}:05:00.000Z`, imported: false } : { dishId, at: null, loggedAt: null, imported: true })], data, on?.sets ?? []);
-  return { gold: coinsOf(s.awards), quests: s.quests, xp: s.xp + lift, cuisines: s.cuisines, ingredients: s.ingredients, dishes: s.dishes, awards: s.awards };
+  // at most four cooks a day, the latest on that day
+  const back = (i: number) => addDays(on!.day, -Math.floor((extra.length - 1) / 4) + Math.floor(i / 4));
+  const s = derive(dishes, [...log, ...extra.map((dishId, i) => on ? { dishId, at: `${back(i)}T1${i % 4}:00:00-05:00`, loggedAt: `${back(i)}T2${i % 4}:05:00.000Z`, imported: false } : { dishId, at: null, loggedAt: null, imported: true })], data, on?.sets ?? [], on?.courses ?? []);
+  return { gold: coinsOf(s.awards), quests: s.quests, courses: s.courses, xp: s.xp + lift, cuisines: s.cuisines, ingredients: s.ingredients, dishes: s.dishes, awards: s.awards };
 }
 /** The save with some cuisines moved to a star count, to look at what stars unlock. */
 const withStars = (s: typeof progress, stars: Record<string, number> = {}): typeof progress => ({ ...s, cuisines: { ...s.cuisines, ...Object.fromEntries(Object.entries(stars).map(([id, n]) => [id, { ...(s.cuisines[id] ?? { points: 0, staples: 0, dishes: 1 }), stars: n }])) } });
@@ -97,16 +100,16 @@ const xpAt = (level: number) => LEVEL_COST.slice(0, level - 1).reduce((a, b) => 
 export const errs: string[] = [];
 /** Every photo the page sent. */
 export const uploads: Buffer[] = [];
-export async function page(b: any, w: number, h: number, opts: { pending?: number | null; reward?: unknown; spike?: boolean; clock?: boolean; signedOut?: boolean; /** Star counts to show instead of the scored ones. */ stars?: Record<string, number>; /** Start this far below a level. */ below?: [level: number, xp: number]; /** Photo uploads fail. */ noPhotos?: boolean; /** The new dish, cooked twice, was just approved. */ approved?: boolean; /** Pretend it is this day, with its quests (from 2026-12-28). */ day?: string; /** Cooks already logged that day. */ cooked?: string[]; /** Coins on top of the scored ones. */ coins?: number; /** Already bought. */ shop?: Owned[]; /** Home pin. */ home?: [number, number] } = {}): Promise<any> {
+export async function page(b: any, w: number, h: number, opts: { pending?: number | null; reward?: unknown; spike?: boolean; clock?: boolean; signedOut?: boolean; /** Star counts to show instead of the scored ones. */ stars?: Record<string, number>; /** Start this far below a level. */ below?: [level: number, xp: number]; /** Photo uploads fail. */ noPhotos?: boolean; /** The new dish, cooked twice, was just approved. */ approved?: boolean; /** Pretend it is this day, with its quests (from 2026-12-28). */ day?: string; /** Cooks already logged that day. */ cooked?: string[]; /** On course to this land since three days before. */ course?: string; /** Coins on top of the scored ones. */ coins?: number; /** Already bought. */ shop?: Owned[]; /** Home pin. */ home?: [number, number] } = {}): Promise<any> {
   const p = await b.newPage({ viewport: { width: w, height: h } });
   p.on('pageerror', (e: Error) => errs.push(e.message));
   if (opts.clock) await p.clock.install();
   // the save this page plays with; POST /api/cooks adds to it, and it survives the reload
-  const on: Day | undefined = opts.day ? { day: opts.day } : undefined;
+  const on: Day | undefined = opts.day ? { day: opts.day, courses: opts.course ? [{ land: opts.course, legs: [{ from: `${addDays(opts.day, -3)}T00:00:00Z`, day: addDays(opts.day, -3) }], n: 0 }] : [] } : undefined;
   if (opts.day) await p.clock.setFixedTime(new Date(`${opts.day}T19:30:00`));
   const extra: string[] = opts.approved ? [NEW_DISH.id as string, NEW_DISH.id as string] : [...(opts.cooked ?? [])], lift = opts.below ? xpAt(opts.below[0]) - opts.below[1] - progress.xp : 0;
   let shop = opts.shop ?? [];
-  const wallet = () => coinsOf(saveWith(extra, lift, on).awards) + (opts.coins ?? 0) - spentOn(shop);
+  const wallet = () => coinsOf(saveWith(extra, lift, on).awards) + (opts.coins ?? 0) - spentOn(shop) - paidForCourses(on?.courses ?? []);
   let notices: unknown[] = [];
   if (opts.approved) {
     const was = saveWith([], lift), waiting = { cooks: 2, rewarded: 0, staple: false, first: null };
@@ -169,6 +172,13 @@ export async function page(b: any, w: number, h: number, opts: { pending?: numbe
         if ('no' in r || !r.owned) { await r0(409, { error: 'no' }); return; }
         shop = r.owned;
         await r0(200, { progress: { ...withStars(saveWith(extra, lift, on), opts.stars), gold: wallet(), shop } });
+        return;
+      }
+      if (body.course) {
+        const was = saveWith(extra, lift, on), r = setCourse(was.courses, body.course, wallet(), was.cuisines, `${on!.day}T00:30:00Z`, on!.day);
+        if ('no' in r) { await r0(409, { error: r.no }); return; }
+        on!.courses = r.courses;
+        await r0(200, { progress: { ...saveWith(extra, lift, on), gold: wallet() } });
         return;
       }
       if (body.claim) on!.sets = claim(saveWith(extra, lift, on).quests, body.claim)!;

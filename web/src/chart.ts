@@ -27,6 +27,8 @@ export class Chart {
   private hover = -1;
   private marks: string[] = [];
   private to: string | null = null;
+  /** How far a course already set has come (0 to 1); null sails all the way out. */
+  private sailed: number | null = null;
   private from: { x: number; y: number } | null = null;
   private t0 = 0;
   private raf = 0;
@@ -113,8 +115,9 @@ export class Chart {
   setMarks(cuisines: string[]): void { this.marks = cuisines; this.draw(); }
 
   /** Plot a course to a cuisine (null clears it): the dashes run out, the boat follows and stays. */
-  plot(cuisine: string | null): void {
+  plot(cuisine: string | null, sailed: number | null = null): void {
     this.to = cuisine;
+    this.sailed = sailed;
     cancelAnimationFrame(this.raf);
     this.t0 = performance.now();
     if (RM || !cuisine) { this.t0 = -1e9; this.draw(); return; }
@@ -158,7 +161,8 @@ export class Chart {
     for (let k = 4; k < n * run - 4; k++) if (k % 7 < 4) { const [x, y] = at(k / n); put(c, Math.round(x), Math.round(y), RED, 2, 2); }
     if (run === 1) mark();
     // the boat sails most of the way out, then rides at anchor short of the cross
-    const stop = Math.max(0.3, 1 - 16 / d), u = Math.min(stop, (ms / (900 + d * 7)) * stop), [bx, by] = at(1 - (1 - u / stop) ** 2 > 0 ? (1 - (1 - u / stop) ** 2) * stop : 0);
+    // on a course that is set it has come as far as the cooks took it
+    const end = Math.max(0.3, 1 - 16 / d), stop = this.sailed === null ? end : Math.max(Math.min(0.12, 10 / d), end * this.sailed), u = Math.min(stop, (ms / (900 + d * 7)) * stop), [bx, by] = at(1 - (1 - u / stop) ** 2 > 0 ? (1 - (1 - u / stop) ** 2) * stop : 0);
     const bob = ms > 1e8 ? 0 : Math.round(Math.sin(ms / 420)), flip = x1 < x0;
     c.save();
     c.translate(Math.round(bx), Math.round(by) - 5 + bob);

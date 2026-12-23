@@ -2,6 +2,7 @@
 // memStore.ts implements it in memory for tests.
 import type { CuisineState, DishState, IngredientState } from '../../src/game/rules.js';
 import type { QuestSet } from '../../src/game/quests.js';
+import type { Course } from '../../src/game/course.js';
 import type { Owned } from '../../src/game/shop.js';
 import type { Size } from '../../src/game/types.js';
 import type { SpriteData, Step } from '../../src/sprite/types.js';
@@ -138,7 +139,7 @@ export interface ProgressRow {
   player: string;
   xp: number;
   level: number;
-  /** Coins to spend: every coin the awards ever paid, less what the shop took. */
+  /** Coins to spend: every coin the awards ever paid, less what the shop and courses took. */
   gold: number;
   cuisines: Record<string, CuisineState>;
   ingredients: Record<string, IngredientState>;
@@ -147,6 +148,8 @@ export interface ProgressRow {
   quests: QuestSet[];
   /** What the player bought. */
   shop: Owned[];
+  /** Courses the player paid for, with their progress. */
+  courses: Course[];
   /** Award keys already paid (cook:<dish>:<n>, star:<cuisine>:<k>, ...); never shrinks. */
   awards: string[];
   rulesVersion: number;

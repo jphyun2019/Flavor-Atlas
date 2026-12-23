@@ -607,3 +607,33 @@ img.spr.up2{width:144px;height:144px}
  .spage .tc{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0;gap:6px}
  .spage .tc.pc{min-height:88px;padding:0 4px;justify-content:center}
 }
+
+/* ---------- a course: eight marks, on the travel, quests and cook pages ---------- */
+.cmk{display:inline-flex;gap:8px;flex:none}
+.cmk i{width:14px;height:14px;background:#2c241f;box-shadow:0 0 0 2px #0b0806}
+.cmk i.on{background:#c9563c;box-shadow:0 0 0 2px #0b0806,inset 0 2px 0 #e8836a}
+.cmk.full i{background:#f2b632;box-shadow:0 0 0 2px #0b0806,inset 0 2px 0 #ffe48a}
+.cr{display:flex;align-items:center;gap:8px 16px;min-height:52px;margin:0 4px 12px;padding:6px 12px;color:var(--cream);background:#2c211a;box-shadow:0 0 0 2px #0b0806,inset 0 2px 0 #46352a}
+.ct{flex:1;min-width:0}
+.ct>span{display:block}
+.cr small{display:block;color:var(--dsoft)}
+.cr .mb{flex:none}
+.cr .mb .cn{margin-left:8px;color:#ffe28a}
+.cr .mb.busy{filter:brightness(.8)}
+.cp{flex:none;display:inline-flex;align-items:center;gap:8px;text-align:right}
+.qc.cc{width:100%;min-height:72px;flex-direction:row;justify-content:flex-start;gap:16px;padding:0 8px;text-align:left}
+.qc.cc .td{flex:1;min-height:0}
+.onc,.hit .nm .onc{color:#ffd864}
+.np{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;vertical-align:bottom}
+.np .cn{font:inherit}
+p.onc:empty{display:none}
+@media (max-width:640px){
+ .cr{flex-wrap:wrap}
+ .ct:has(>span){flex-basis:100%}
+ .cr>.mb,.cr>.cp{margin-left:auto}
+ .qc.cc{display:grid;grid-template-columns:48px 1fr auto}
+ .qc.cc .cmk{grid-column:2/4;gap:6px}
+ .qc.cc .cmk i{width:10px;height:10px}
+ .qc.cc .qp{grid-column:2/4;grid-row:3;justify-self:start}
+ .qc.cc .qi{grid-row:1/4}
+}

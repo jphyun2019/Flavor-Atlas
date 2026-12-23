@@ -145,7 +145,7 @@
 .aw,.pz{grid-column:span var(--s)}
 .aw{display:flex;align-items:center;gap:10px;min-height:28px;padding:2px 10px;text-align:left;line-height:18px;background:#2c211a;box-shadow:0 0 0 2px #0b0806,inset 0 2px 0 #46352a}
 .aw i{flex:none;width:8px;height:8px;background:#c9563c;box-shadow:0 0 0 2px #0b0806,inset 0 2px 0 #e8836a}
-.aw:is([data-k="staple"],[data-k="star"]) i{background:#f2b632;box-shadow:0 0 0 2px #0b0806,inset 0 2px 0 #ffe48a}
+.aw:is([data-k="staple"],[data-k="coursedone"],[data-k="star"]) i{background:#f2b632;box-shadow:0 0 0 2px #0b0806,inset 0 2px 0 #ffe48a}
 .aw[data-k="cuisine"] i{background:#6fae4a;box-shadow:0 0 0 2px #0b0806,inset 0 2px 0 #a4d67e}
 .aw[data-k="inglevel"] i{background:#4a7ac8;box-shadow:0 0 0 2px #0b0806,inset 0 2px 0 #8fb4ec}
 .aw span{flex:1;min-width:0}
@@ -159,7 +159,7 @@
 .pz[data-k="quest"]{min-height:60px}
 .pz[data-k="quest"] .pi{width:40px}
 .pz[data-k="quest"] .pi img{width:32px;height:32px}
-.pz[data-k="quest"] .pv{color:#4f7a2c}
+.pz:is([data-k="quest"],[data-k="course"]) .pv{color:#4f7a2c}
 .pz em{flex:none;font-style:normal;color:#4f7a2c}
 .pz small{white-space:nowrap}
 .pz{display:flex;align-items:center;gap:8px;min-height:72px;box-sizing:border-box;color:#3a2e26;text-align:left;border:8px solid transparent;border-image:var(--a-tile) 5 fill / 10px;image-rendering:pixelated}
@@ -199,7 +199,7 @@
  .pz{grid-column:span 3;gap:4px}
  .pz[data-k="ingredient"] .pi{width:40px}
  .pz .pi img{margin:0 -4px}
- .pz[data-k="cuisine"],.pz[data-k="quest"],.pz:last-child:nth-child(even){grid-column:1/-1}
+ .pz[data-k="cuisine"],.pz[data-k="course"],.pz[data-k="quest"],.pz:last-child:nth-child(even){grid-column:1/-1}
 }
 @media (max-height:850px){.pin{padding-bottom:16px}.serve{height:164px}.serve .rays{margin:-143px -105px}.serve .sp{margin:-14px 0}}
 

@@ -7,10 +7,15 @@ import { closeX } from './art';
 import { ingName, ingPic, ingShadow, loadDex, type Dex } from './dex';
 import { onFlagLoad } from './flags';
 import { flagShort, starRow } from './flagpole';
+import { landName, marksHtml, payHtml, nextPay, sailing } from './course';
+import { coinHtml } from './quests';
+import { STAR, burst, mid } from './fx';
+import { courseOf, isDone, offer } from './game/course';
+import { COURSE_COOKS, COURSE_DONE_XP, COURSE_PRICE, COURSE_XP } from './game/tables';
 import { ideasFor, voyages, type Idea, type Ideas } from './game/ideas';
-import { hop, stagger } from './motion';
+import { hop, pop, stagger } from './motion';
 import { imgHtml } from './pix';
-import { currentState, player } from './player';
+import { ApiError, currentState, player, setCourse } from './player';
 import { MAP_H, MAP_W } from './minimap';
 import { dishes as dishes_, hubs as hubs_ } from './world';
 
@@ -21,7 +26,9 @@ const $ = <T extends HTMLElement = HTMLElement>(s: string): T => document.queryS
 const hubOf = (id: string) => hubs.find(h => h.c.id === id)!;
 const regionName = (id: string) => (D.regions as { id: string; name: string }[]).find(r => r.id === id)?.name ?? '';
 
-let act: { visit: (cuisine: string) => void; cook: (dish: string) => void };
+let act: { visit: (cuisine: string) => void; cook: (dish: string) => void; spent: (coins: number) => void };
+/** The price was pressed once and asks to be sure; a course is being saved; what went wrong. */
+let sure = false, busy = false, sorry = '';
 let all: Ideas = {}, dex: Dex | null = null, plan: Idea[] = [], page = 0, dest: string | null = null, chart: Chart | null = null;
 const used = new Set(mine.flatMap(o => o.d.flavors));
 const names = new Map<string, [name: string, native: string]>();
@@ -45,6 +52,45 @@ function cardHtml(i: Idea, place: boolean): string {
     + `<span class="td">${esc(name)}</span>${!place && native && native !== name ? `<small>${esc(native)}</small>` : ''}<span class="tis">${ingsHtml(i)}</span></button>`;
 }
 
+/** The course to the chosen land: its offer, or how far it is. */
+function courseHtml(land: string): string {
+  if (!player().signedIn) return '';
+  const all = currentState().courses, c = courseOf(all, land), o = offer(all, land, currentState().cuisines), other = sailing();
+  if (o === 'stars') return '';
+  const box = (text: string, right: string) => `<div class="cr">${text}${sorry ? `<span class="ferr">${esc(sorry)}</span>` : right}</div>`;
+  const waits = other && other !== c ? `<small>Your ${esc(landName(other.land))} course will wait at ${other.n} of ${COURSE_COOKS}.</small>` : '';
+  if (c && isDone(c)) return box(`${marksHtml(c.n)}<span class="ct">Course finished</span>`, '');
+  if (c && o === 'now') return box(`${marksHtml(c.n)}<span class="ct">${c.n} of ${COURSE_COOKS}</span>`, `<span class="cp">Next cook ${nextPay(c)}</span>`);
+  if (c) return box(`${marksHtml(c.n)}<span class="ct">${c.n} of ${COURSE_COOKS}${waits}</span>`, '<button class="mb sm main" data-set>Sail on</button>');
+  const short = COURSE_PRICE - player().gold;
+  return box(`<span class="ct"><span>Your next ${COURSE_COOKS} cooks here each pay ${payHtml(COURSE_XP)}</span><span>The last one pays +${COURSE_DONE_XP} XP more</span>${waits}</span>`,
+    short > 0 ? `<span class="cp">${coinHtml(COURSE_PRICE)}<small>${short} more to go</small></span>` : `<button class="mb sm main" data-set>${sure ? 'Pay' : 'Set course'} ${coinHtml(COURSE_PRICE)}</button>`);
+}
+async function onSet(b: HTMLElement): Promise<void> {
+  const land = dest!, had = player().gold, fresh = !courseOf(currentState().courses, land);
+  if (fresh && !sure) { sure = true; sorry = ''; drawCourse(); void hop($('#travel [data-set]'), 6); return; }
+  const from = mid(b);
+  busy = true;
+  b.classList.add('busy');
+  try { await setCourse(land); } catch (e) {
+    sorry = e instanceof ApiError && e.status < 500 ? 'Reload to see your course.' : 'That did not save. Try again.';
+  } finally { busy = sure = false; }
+  if (player().gold !== had) act.spent(had - player().gold);
+  if (dest !== land || $('#travel').hidden) return;
+  drawCourse();
+  if (sorry) { sorry = ''; return; }
+  burst(from.x, from.y, { n: 14, speed: 280, life: 0.5, from: 30 });
+  burst(from.x, from.y, { n: 6, frames: STAR, speed: 240, life: 0.7, from: 20 });
+  void pop($('#travel .cmk'), 0);
+  chart?.plot(land, sailedTo(land));
+}
+const drawCourse = () => { $('#travel .crs').innerHTML = courseHtml(dest!); };
+/** How far the boat is on a land's course; null when none is set. */
+function sailedTo(land: string | null): number | null {
+  const c = land && courseOf(currentState().courses, land);
+  return c && !isDone(c) ? c.n / COURSE_COOKS : null;
+}
+
 function panel(): void {
   const el = $('#travel .tp');
   if (!dest) {
@@ -55,7 +101,7 @@ function panel(): void {
   } else {
     const H = hubOf(dest), list = ideasFor(all, dest, used, cooked).slice(0, 3), stars = currentState().cuisines[dest]?.stars ?? 0;
     el.innerHTML = `<div class="th">${imgHtml(flagShort(dest), 'px')}<b>${esc(H.c.name)}</b><span class="soft">${H.disc ? imgHtml(starRow(stars), 'px').replace('alt=""', `alt="${stars} of 5 stars"`) : `Uncharted<i>, ${esc(regionName(H.c.region))}</i>`}</span>`
-      + `<span class="tb2"><button class="mb sm" data-back>Back</button><button class="mb sm main" data-sail>Set sail</button></span></div>`
+      + `<span class="tb2"><button class="mb sm" data-back>Back</button><button class="mb sm" data-sail>See on map</button></span></div><div class="crs">${courseHtml(dest)}</div>`
       + (list.length ? `<div class="tcs">${list.map(i => cardHtml(i, false)).join('')}</div>` : `<p class="soft">You have cooked every well-known dish here.</p>`);
     chart?.setMarks([]);
   }
@@ -63,18 +109,20 @@ function panel(): void {
 }
 function go(cuisine: string | null): void {
   dest = cuisine;
-  chart?.plot(cuisine);
+  sure = false;
+  sorry = '';
+  chart?.plot(cuisine, sailedTo(cuisine));
   panel();
 }
 
 /** The chart fills the page's width, but on short screens leaves room for the cards. */
 function chartWidth(box: HTMLElement): number {
-  const pad = 12, room = $('#stage').clientHeight - (innerWidth <= 640 ? 200 : 236) - 52 - 284;
+  const pad = 12, room = $('#stage').clientHeight - (innerWidth <= 640 ? 200 : 236) - 52 - 344;
   return Math.floor(Math.max(300, Math.min(box.clientWidth - pad, Math.max(280, (room * MAP_W) / MAP_H))) / 2);
 }
 
-/** `to`: a land to plot the course to right away. */
-export async function openTravel(to?: string): Promise<void> {
+/** `to`: a land to plot the course to right away; left out, the one being sailed; null: ideas for new lands. */
+export async function openTravel(to: string | null | undefined = sailing()?.land): Promise<void> {
   const el = $('#travel');
   el.innerHTML = `<div class="bh"><h2>Travel</h2><button class="x" aria-label="Close">${imgHtml(closeX(), 'px')}</button></div>`
     + `<div class="cb tb"><div class="tm"><span class="mtag" hidden></span></div><div class="tp"></div></div>`;
@@ -113,10 +161,14 @@ export function initTravel(a: typeof act): void {
   const el = $('#travel');
   el.addEventListener('click', e => {
     const t = e.target as HTMLElement, q = (s: string) => t.closest<HTMLElement>(s);
+    if (busy) return;
     if (q('.x')) { el.hidden = true; return; }
     if (q('[data-more]')) { page++; panel(); return; }
     if (q('[data-back]')) { go(null); return; }
     if (q('[data-sail]') && dest) { const to = dest; el.hidden = true; act.visit(to); return; }
+    const set = q('[data-set]');
+    if (set) { void onSet(set); return; }
+    if (sure) { sure = false; drawCourse(); }
     const c = q('[data-go]');
     if (c) { void hop(c, 6); go(c.dataset.go!); return; }
     const d = q('[data-cook]');

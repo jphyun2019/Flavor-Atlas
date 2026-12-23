@@ -4,11 +4,12 @@
 // the page reloads (the map modules read the save at load) and the reward shows once.
 // Spec: docs/superpowers/specs/2026-12-17-cook-logging-and-ai-checks-design.md
 import { D, esc } from './core';
+import { countsFor, landName, nextPay } from './course';
 import { loadDex } from './dex';
 import { buildIndex, search, type SearchIndex } from './game/search';
 import { levelFor } from './game/tables';
 import {
-  ApiError, checkDish, dishRow, drawSprites, logCook, player, playerDishes, setCookPhoto, submitDish,
+  ApiError, checkDish, dishRow, drawSprites, logCook, player, playerDishes, setCookPhoto, submitDish, today,
   type BriefDish, type CookBody, type DishDraft, type SavedProgress, type SpriteSet, type Verdict,
 } from './player';
 import { checkFailure, submitFailure } from './cookErrors';
@@ -131,10 +132,10 @@ function head(title: string, back = false): string {
 }
 
 function hitRow(p: Pick): string {
-  const n = cooked(p.id), seen = n > 0 || p.sprite !== undefined;
+  const course = countsFor(p, today()), n = cooked(p.id), seen = n > 0 || p.sprite !== undefined;
   return `<button class="hit" data-id="${esc(p.id)}">${sprImg(up(pickSprite(p)), 'spr' + (seen ? '' : ' dim'))}`
     + `<span class="nm"><b>${esc(p.name)}</b>${p.native && p.native !== p.name ? `<small>${esc(p.native)}</small>` : ''}`
-    + (p.status === 'pending' ? '<small class="pend">Waiting for approval</small>' : n ? `<small>Cooked ${n}x</small>` : '') + '</span>'
+    + (p.status === 'pending' ? '<small class="pend">Waiting for approval</small>' : n ? `<small>Cooked ${n}x</small>` : '') + (course ? `<small class="onc">Course: ${nextPay(course)}</small>` : '') + '</span>'
     + `<span class="cz">${flagIcon(p.cuisine)}<span>${esc(czName(p.cuisine))}</span></span>`
     + '</button>';
 }
@@ -221,6 +222,11 @@ function photoField(t: Target, busy = false, err = ''): string {
   return `<div class="phf"><img class="pht" src="${esc(t.photo.url)}" alt="Your photo"><button class="mb sm" data-a="photo">Change</button><button class="mb sm" data-a="nophoto">Remove</button>${err ? `<p class="ferr">${esc(err)}</p>` : ''}</div>`;
 }
 
+/** What the cook would add to the course being sailed, for the day chosen in the form. */
+function courseLine(t: Target, when = '0'): string {
+  const c = t.draft || when === 'import' ? null : countsFor(t.dish, atFor(Number(when)).slice(0, 10));
+  return c ? `On your ${esc(landName(c.land))} course: ${nextPay(c)}` : '';
+}
 function detailsHtml(t: Target, err = ''): string {
   const cv = spriteFor(t);
   const status = t.draft ? 'New dish, waits for approval' : t.dish.status === 'pending' ? 'Waiting for approval' : t.plate ? 'Sprite coming soon' : '';
@@ -228,7 +234,7 @@ function detailsHtml(t: Target, err = ''): string {
     + `<div class="cb"><div class="dc">${sprImg(up(cv), 'spr up')}<div><b>${esc(t.draft?.name ?? t.dish.name)}</b>`
     + `${t.dish.native && t.dish.native !== t.dish.name ? `<small>${esc(t.dish.native)}</small>` : ''}`
     + `<span class="cz">${flagIcon(t.dish.cuisine)}<span>${esc(czName(t.dish.cuisine))}</span></span>${status ? `<span class="pend">${esc(status)}</span>` : ''}</div></div>`
-    + `<label class="fl1" for="cd">When</label><select id="cd" class="tx">${dayOptions()}</select>`
+    + `<label class="fl1" for="cd">When</label><select id="cd" class="tx">${dayOptions()}</select><p class="onc" data-course>${courseLine(t)}</p>`
     + `<label class="fl1" for="cn">Note <span class="soft">(optional, only you see it)</span></label><textarea id="cn" class="tx" rows="3" maxlength="${NOTE_MAX}" placeholder="Less sugar next time"></textarea>`
     + `<span class="fl1">Photo <span class="soft">(optional, only you see it)</span></span>${photoField(t)}`
     + `<div class="ff">${err ? `<p class="ferr">${esc(err)}</p>` : '<span class="grow"></span>'}<button class="mb main" data-a="save">Save</button></div></div>`;
@@ -427,6 +433,7 @@ function onInput(e: Event): void {
     if (hits && fresh) { hits.replaceWith(fresh); fillFlags($('#cook')); }
   } else if (t.id === 'nn') newName = t.value;
   else if (t.id === 'nd') newDesc = t.value;
+  else if (t.id === 'cd' && screen.k === 'details') $('#cook').querySelector('[data-course]')!.innerHTML = courseLine(screen.t, t.value);
 }
 
 /** The picked sprite jumps up while the other two sink away. */

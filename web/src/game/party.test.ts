@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { partyOf as party, type Snapshot } from './party.js';
+import { derive } from './rules.js';
 import { ingredientLevel, LEVEL_COST } from './tables.js';
 
 const save = (xp: number, o: Partial<Snapshot> = {}): Snapshot => ({ xp, cuisines: {}, ingredients: {}, dishes: {}, ...o });
@@ -85,5 +86,18 @@ describe('partyOf', () => {
   it('falls back to one amount when the keys do not explain the XP', () => {
     expect(partyOf('a', save(100), save(140, { awards: ['cook:a:1'] })).awards).toEqual([{ key: 'other', kind: 'other', id: '', n: 1, xp: 40, coin: 0 }]);
     expect(partyOf('a', save(100), save(100)).awards).toEqual([]);
+  });
+});
+
+describe('a course', () => {
+  it('shows its progress and pays the last cook its bonus', () => {
+    const dishes = Array.from({ length: 8 }, (_, i) => ({ id: `p${i}`, cuisines: ['peruvian'], flavors: [] }));
+    const cooks = dishes.map((d, i) => ({ dishId: d.id, at: `2027-01-${10 + i}T12:00:00Z`, loggedAt: `2027-01-${10 + i}T12:05:00Z`, imported: false }));
+    const set = [{ land: 'peruvian', legs: [{ from: '2027-01-10T00:00:00Z', day: '2027-01-10' }], n: 0 }];
+    const save = (n: number) => derive(dishes, cooks.slice(0, n), { size: { peruvian: 2 } }, [], set);
+    const p = partyOf('p7', save(7), save(8), 'peruvian');
+    expect(p.gains.find(g => g.kind === 'course')).toMatchObject({ id: 'peruvian', done: true, add: 1, runs: [{ from: 87.5, to: 100, at: 8, goal: 8 }] });
+    expect(p.awards.map(a => a.key)).toEqual(expect.arrayContaining(['course:peruvian:8', 'coursedone:peruvian']));
+    expect(p.awards.reduce((t, a) => t + a.xp, 0)).toBe(p.xp);
   });
 });
