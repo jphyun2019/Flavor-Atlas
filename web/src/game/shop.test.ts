@@ -34,9 +34,9 @@ describe('shop', () => {
     expect(arrange(owned, 1, { out: false }, LANDS)?.[1]).toEqual({ item: 'cat', place: 'korean', out: false });
     expect(arrange(owned, 2, { out: false }, LANDS)).toBeNull();
   });
-  it('lets a balloon fly a flag, and keeps the train and what is worn without a place', () => {
+  it('lets a balloon fly a flag, and keeps the train and a home without a place', () => {
     expect(placesFor('balloon', LANDS)).toEqual(['korean', 'thai']);
-    for (const id of ['train', 'caravan', 'tent', 'beret', 'rope'] as const) expect(placesFor(id, LANDS)).toEqual([]);
+    for (const id of ['train', 'caravan', 'tent'] as const) expect(placesFor(id, LANDS)).toEqual([]);
   });
   it('sells homes in order, one each', () => {
     expect(buy([], 'cottage', 9999, LANDS)).toEqual({ no: 'needs' });
@@ -46,11 +46,6 @@ describe('shop', () => {
     const up = buy(tent.owned, 'cottage', 1500, LANDS) as { owned: Owned[] };
     expect(up.owned.map(o => o.out)).toEqual([false, true]);
     expect(using(up.owned, 'home')).toBe('cottage');
-  });
-  it('wears one hat at a time, beside one apron', () => {
-    const owned: Owned[] = [{ item: 'beret', place: null, out: true }, { item: 'whiteapron', place: null, out: true }, { item: 'toque', place: null, out: false }];
-    const on = arrange(owned, 2, { out: true }, LANDS)!;
-    expect(on.map(o => o.out)).toEqual([false, true, true]);
-    expect(using(arrange(on, 2, { out: false }, LANDS)!, 'hat')).toBeNull();
+    expect(arrange(up.owned, 0, { out: true }, LANDS)?.map(o => o.out)).toEqual([true, false]);
   });
 });

@@ -22,14 +22,14 @@ export interface MapDish {
   status: 'live' | 'hidden' | 'pending' | 'rejected';
 }
 export interface PlayerProfile {
-  id: string; chefName: string | null; username: string | null; avatarDish: string | null; /** Skin, hair style, hair colour (chefart.ts). */ look: string | null;
+  id: string; chefName: string | null; username: string | null; avatarDish: string | null;
   /** Home spot in map units, or null. */
   homeX: number | null; homeY: number | null;
   favoriteCuisine: string | null; onboardedAt: string | null; createdAt: string;
 }
 /** What the profile endpoint accepts; the server checks every field. */
 export interface ProfilePatch {
-  chefName?: string; username?: string; avatarDish?: string | null; look?: string; home?: { x: number; y: number } | null;
+  chefName?: string; username?: string; avatarDish?: string | null; home?: { x: number; y: number } | null;
   favoriteCuisine?: string | null; onboarded?: true;
 }
 export interface SavedProgress { xp: number; cuisines: GameState['cuisines']; ingredients: GameState['ingredients']; dishes: GameState['dishes']; awards?: string[]; /** Coins to spend. */ gold?: number; quests?: QuestSet[]; /** What they bought. */ shop?: Owned[] }

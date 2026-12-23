@@ -32,7 +32,6 @@ const stars = { korean: 3, japanese: 2, thai: 1 };
   }));
   const spots = [[0, 'home'], [1, 'train'], [2, 'caravan'], [3, 'balloon'], [4, 'balloon_roams'], [5, 'elephant'], [6, 'penguins'], [7, 'redpanda'], [8, 'capybara'], [9, 'fox'], [10, 'dolphins'], [11, 'turtleship'], [12, 'cat'], [13, 'cranes_roam']] as const;
   const map = [own('farmhouse', null), own('train', null), own('caravan', null), own('balloon', 'korean'), own('balloon', null), own('elephant', 'thai'), own('penguins', 'japanese'), own('redpanda', 'sichuan'), own('capybara', 'american'), own('fox', null), own('dolphins', 'japanese'), own('turtleship', 'korean'), own('cat', 'korean'), own('cranes', null)];
-  const worn = [own('strawhat', null, false), own('toque', null), own('checkapron', null), own('denimapron', null, false), own('laurel', null), own('tent', null)];
   await Promise.all([async () => {
     const p = await open(b, 1280, 800, { stars, shop: map, coins: 9900, home: ATLANTA });
     await p.waitForTimeout(2500); // dishes spread out, pets make room
@@ -40,13 +39,10 @@ const stars = { korean: 3, japanese: 2, thai: 1 };
     await flyTo(p, 1); await shot(p, 'map_train_2', 6000);
     await p.click('.dk[data-key="5"]'); await p.click('[data-tab="yours"]'); await shot(p, 'yours'); await p.click('.own[data-n="5"] [data-a="place"]'); await shot(p, 'lands');
   }, ...([['', 1280, 800], ['phone_', 390, 844]] as const).map(([tag, w, h]) => async () => {
-    const p = await open(b, w, h, { stars, shop: worn, coins: 9900, home: ATLANTA });
+    const p = await open(b, w, h, { stars, shop: [own('tent', null)], coins: 9900, home: ATLANTA });
     await p.click('.dk[data-key="5"]');
-    for (const k of ['animal', 'travel', 'home', 'looks']) { await p.click(`[data-tab="${k}"]`); await p.mouse.move(5, 300); await shot(p, `${tag}tab_${k}`); }
-    await p.evaluate(`document.querySelector('.spage').scrollTop = 9999`); await shot(p, `${tag}tab_frames`);
+    for (const k of ['animal', 'travel', 'home']) { await p.click(`[data-tab="${k}"]`); await p.mouse.move(5, 300); await shot(p, `${tag}tab_${k}`); }
     await p.click('#shop .x'); await p.click('#avatar'); await shot(p, `${tag}profile`, 1200);
-    await p.evaluate(`document.querySelector('.pchef').scrollIntoView({ block: 'center' })`);
-    await p.click('[data-part="1"][data-v="3"]'); await p.waitForTimeout(400); await p.click('.crows [data-n="0"]'); await shot(p, `${tag}chef`, 900);
   })].map(f => f()));
   await b.close();
   console.log(errs.length ? errs : 'no page errors');

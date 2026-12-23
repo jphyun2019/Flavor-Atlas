@@ -45,7 +45,7 @@ const PLAYER_DISHES: Row[] = [
 ];
 const cooks = CD.dishes.flatMap(d => Array.from({ length: d.count }, () => ({ dish: d.id })));
 const me = (pending: number | null) => ({
-  profile: { id: UID, chefName: 'Jonny', username: 'jonny', avatarDish: null, look: null as string | null, homeX: null, homeY: null, favoriteCuisine: 'korean', onboardedAt: NOW, createdAt: '2026-12-16T00:00:00Z' },
+  profile: { id: UID, chefName: 'Jonny', username: 'jonny', avatarDish: null, homeX: null, homeY: null, favoriteCuisine: 'korean', onboardedAt: NOW, createdAt: '2026-12-16T00:00:00Z' },
   progress, notices: [], ai: pending === null ? { checks: 2, sprites: 4 } : { checks: null, sprites: null },
   ...(pending === null ? {} : { pendingCount: pending }),
 });
@@ -161,7 +161,6 @@ export async function page(b: any, w: number, h: number, opts: { pending?: numbe
       await r.fulfill({ status: opts.noPhotos ? 500 : 200, contentType: 'application/json', body: JSON.stringify(opts.noPhotos ? { error: 'server error' } : { photo: path2 }) });
       return;
     }
-    if (path === '/api/profile' && r.request().postDataJSON()?.look) { await r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ profile: { ...me(null).profile, look: r.request().postDataJSON().look } }) }); return; }
     if (path === '/api/profile' && r.request().postDataJSON()?.seenNotices) notices = [];
     if (path === '/api/me' && r.request().method() === 'POST') {
       const body = r.request().postDataJSON(), r0 = (status: number, b: unknown) => r.fulfill({ status, contentType: 'application/json', body: JSON.stringify(b) });

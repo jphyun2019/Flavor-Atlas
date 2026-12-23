@@ -7,7 +7,7 @@ import { canvas, put, type Ctx } from './pix';
 import { currentState, player } from './player';
 import { BOATS, CAT, CRANE, DOG, HATCHLING, TURTLE, WHALE, type Grid } from './shopart';
 import { CAMELS, CAPYBARA, DOLPHIN, ELEPHANT, FOX, PENGUINS, REDPANDA, TRAIN, balloon } from './lifeart';
-import { FRAMES, HOMES, chef, tinyChef, type Apron, type Frame, type Hat } from './chefart';
+import { HOMES } from './homeart';
 import { plotBox } from './grow';
 import { st } from './state';
 import { wavingFlag } from './unlocks';
@@ -63,8 +63,6 @@ function balloonPic(land: string | null, t: number): HTMLCanvasElement {
   if (!g) inflated.set(key, g = balloon(land ? cloth(land) : ['#d8433c', '#fbf6ea', '#ffc83a'], f));
   return gridPic(g);
 }
-/** What the chef has on. */
-export const outfit = (): [string | null, Hat | null, Apron | null] => [player().profile?.look ?? null, using(player().shop, 'hat') as Hat | null, using(player().shop, 'apron') as Apron | null];
 /** Pictures side by side, standing on the same line. */
 function row(...cvs: HTMLCanvasElement[]): HTMLCanvasElement {
   const h = Math.max(...cvs.map(v => v.height)), { cv, c } = canvas(cvs.reduce((a, v) => a + v.width, 0), h);
@@ -78,10 +76,7 @@ export function itemPic(item: ItemId, land: string | null, t: number): HTMLCanva
   if (item in BOATS) return boatPic(item, land, false, t);
   const pet = PETS[item];
   if (pet) return gridPic(pet[t % 12 < 6 ? t % 2 : 2 + (t >> 1) % 2]);
-  const kind = kindOf(item);
-  if (kind === 'home') return gridPic(HOMES[item as keyof typeof HOMES][t % 4]);
-  if (kind === 'frame') return gridPic(FRAMES[item as Frame]);
-  if (kind === 'hat' || kind === 'apron') { const [look, hat, apron] = outfit(); return gridPic(chef(look, kind === 'hat' ? item as Hat : hat, kind === 'apron' ? item as Apron : apron, [0, 0, 0, 1, 1, 1, 0, 0, 2, 0, 1, 1][t % 12])); }
+  if (kindOf(item) === 'home') return gridPic(HOMES[item as keyof typeof HOMES][t % 4]);
   if (item === 'balloon') return balloonPic(land, t);
   if (item === 'caravan') return row(gridPic(CAMELS[1][(t >> 1) % 2]), gridPic(CAMELS[0][((t >> 1) + 1) % 2]));
   if (item === 'train') return row(gridPic(TRAIN[1].side[t % 4]), gridPic(TRAIN[0].side[t % 4]));
@@ -143,7 +138,7 @@ export function settleShop(): void {
   const old = new Map(things.map(q => [q.n, q])), charted = placesFor('cat', currentState().cuisines);
   things = [];
   owned.forEach((o: Owned, n) => {
-    if (!o.out || (kindOf(o.item) !== 'boat' && kindOf(o.item) !== 'animal' && kindOf(o.item) !== 'travel')) return;
+    if (!o.out || kindOf(o.item) === 'home') return;
     // an animal without a home sets out from a different land each day
     const boat = o.item in BOATS, from = o.place ?? (boat ? best : charted[Math.floor(hash(n + 1, new Date().getDate() + 7) * charted.length)]);
     const H = land(from), seed = hash(n, 947), stay = old.get(n);
@@ -454,7 +449,7 @@ function drawTrack(c: Ctx, w: Way, front: number): void {
   c.globalAlpha = 1;
 }
 
-/* ---------- the chef's home ---------- */
+/* ---------- the player's home ---------- */
 /** Finds the spot for the home that is in use: at the home pin, or in the best land, on dry ground clear of any flag. True when it changed. */
 export function settleHome(): boolean {
   const was = JSON.stringify(st.home ?? null), item = using(player().shop, 'home') as keyof typeof HOMES | null, best = placesFor('cat', currentState().cuisines)[0];
@@ -470,7 +465,7 @@ export function settleHome(): boolean {
   }
   return JSON.stringify(st.home) !== was;
 }
-/** The home, and the chef taking a few steps in front of it. */
+/** The home, with smoke from its fire. */
 export function drawHome(c: Ctx, t: number, seen: Seen): void {
   const hm = st.home as { x: number; y: number; hw: number; up: number; item: keyof typeof HOMES } | null;
   if (!hm || !seen(hm.x, hm.y, 160)) return;
@@ -478,8 +473,4 @@ export function drawHome(c: Ctx, t: number, seen: Seen): void {
   c.fillStyle = 'rgba(30,20,10,.22)';
   c.fillRect(hm.x - (hm.hw - 2) * FS, hm.y - 3 * FS, (cv.width - 3) * FS, 4 * FS);
   stamp(c, cv, hm.x - (cv.width / 2) * FS, hm.y - cv.height * FS);
-  const u = RM ? 8 : t % 24, dx = u < 4 ? -16 + u * 6 : u < 12 ? 8 : u < 16 ? 8 - (u - 12) * 6 : -16, moving = !RM && (u < 4 || (u >= 12 && u < 16)), step = moving ? Math.floor(t * 6) % 2 : 0;
-  const me = gridPic(tinyChef(...outfit(), step), u >= 12 && u < 16), x = hm.x + dx * FS, y = hm.y + 9 * FS;
-  c.fillRect(snap(x - 4 * FS), snap(y - FS), 8 * FS, 2 * FS);
-  stamp(c, me, x - 6 * FS, y - me.height * FS);
 }

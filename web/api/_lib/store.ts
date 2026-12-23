@@ -160,8 +160,6 @@ export interface Profile {
   /** Unique handle: 3 to 20 of a-z, 0-9 and _. */
   username: string | null;
   avatarDish: string | null;
-  /** The chef's skin, hair style and hair colour as numbers (`1-0-1`), or null until chosen. */
-  look: string | null;
   /** Home spot in map units (0 to 10200 across, 0 to 4541 down), or null. */
   homeX: number | null;
   homeY: number | null;
