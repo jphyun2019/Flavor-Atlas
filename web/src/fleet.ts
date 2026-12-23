@@ -456,11 +456,33 @@ export function settleHome(): boolean {
   st.home = null;
   const prof = player().profile, pin = prof?.homeX != null && prof.homeY != null ? { x: prof.homeX, y: prof.homeY } : land(best);
   if (item && pin) {
-    const g = HOMES[item][0], hw = g.w / 2, up = g.h, dry = (x: number, y: number) => [[-hw, 0], [hw, 0], [0, 6], [-hw, -up / 2], [hw, -up / 2]].every(([i, j]) => ownerAtW(x + i * FS, y + j * FS) >= 0);
-    const free = (x: number, y: number) => dry(x, y) && !(hubs as Hub[]).some(H => { const bx = H.bx ?? H.x, by = H.by ?? H.y; return Math.abs(x - bx) < (hw + 34) * FS && y - by > -34 * FS && y - by < (up + 26) * FS; });
-    find: for (const ok of [free, dry]) for (let r = 0; r < 260; r += 5) for (let k = 0; k < (r ? 24 : 1); k++) {
-      const x = pin.x + Math.cos(k * 0.2618) * r * FS, y = pin.y + Math.sin(k * 0.2618) * r * FS;
-      if (ok(x, y)) { st.home = { x: snap(x), y: snap(y), hw: Math.ceil(hw), up, item }; break find; }
+    const g = HOMES[item][0], hw = g.w / 2, up = g.h, on = (x: number, y: number) => ownerAtW(x, y) as number;
+    // the land under the pin, or the nearest one for a pin just off the coast
+    let own = -1;
+    for (let r = 0; r < 60 && own < 0; r += 3) for (let k = 0; k < (r ? 24 : 1) && own < 0; k++) own = on(pin.x + Math.cos(k * 0.2618) * r * FS, pin.y + Math.sin(k * 0.2618) * r * FS);
+    const all = (spots: number[][]) => (x: number, y: number) => spots.every(([i, j]) => { const o = on(x + i * FS, y + j * FS); return own < 0 ? o >= 0 : o === own; });
+    // on a small island only the ground floor needs land: the roof may stand against the sea
+    const roomy = all([[-hw, 0], [hw, 0], [0, 6], [-hw, -up / 2], [hw, -up / 2]]), base = all([[1 - hw, -1], [hw - 1, -1], [0, 1], [0, -8]]), narrow = all([[-hw * 0.7, -2], [hw * 0.7, -2], [0, 0]]), door = all([[-3, -2], [3, -2]]);
+    const clear = (x: number, y: number, side: number) => !(hubs as Hub[]).some(H => { const bx = H.bx ?? H.x, by = H.by ?? H.y; return Math.abs(x - bx) < (hw + side) * FS && y - by > -34 * FS && y - by < (up + 26) * FS; });
+    const around = (go: (x: number, y: number, r: number) => boolean) => {
+      for (let r = 0; r < 260; r += 5) for (let k = 0; k < (r ? 24 : 1); k++) if (go(pin.x + Math.cos(k * 0.2618) * r * FS, pin.y + Math.sin(k * 0.2618) * r * FS, r)) return;
+    };
+    const settle = (x: number, y: number) => { st.home = { x: snap(x), y: snap(y), hw: Math.ceil(hw), up, item }; };
+    for (const ok of [roomy, base]) if (!st.home) around((x, y) => { if (!ok(x, y) || !clear(x, y, 34)) return false; settle(x, y); return true; });
+    if (!st.home) { // no room beside the flag: the spot that hides least of the home, hanging over the shore as little as it can
+      let least = Infinity;
+      around((x, y, r) => {
+        const over = base(x, y) ? 0 : narrow(x, y) ? 0.1 : door(x, y) ? 0.25 : 1;
+        if (over === 1) return false;
+        let hid = 0;
+        for (const H of hubs as Hub[]) {
+          const w = Math.min(x / FS + hw, (H.bx ?? H.x) / FS + 18) - Math.max(x / FS - hw, (H.bx ?? H.x) / FS - 18), h = Math.min(y, (H.by ?? H.y) + 26 * FS) / FS - Math.max(y / FS - up, (H.by ?? H.y) / FS - 34);
+          if (w > 0 && h > 0) hid += w * h / (g.w * up);
+        }
+        const score = hid + over + r / 2000;
+        if (score < least) { least = score; settle(x, y); }
+        return false;
+      });
     }
   }
   return JSON.stringify(st.home) !== was;

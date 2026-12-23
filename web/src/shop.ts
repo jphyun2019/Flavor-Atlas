@@ -33,7 +33,7 @@ function tick(): void {
     const src = item in BOATS && !s.dataset.place ? gridPic(BOATS[item].frames[RM || still ? 0 : (beat >> (BOATS[item].frames.length === 2 ? 1 : 0)) % BOATS[item].frames.length]) : cv;
     let to = s.firstElementChild as HTMLCanvasElement | null;
     if (!to) { to = document.createElement('canvas'); to.className = 'px'; s.append(to); }
-    if (to.width !== src.width || to.height !== src.height) { to.width = src.width; to.height = src.height; const k = kindOf(item) === 'animal' && src.width < 22 ? 3 : 2; to.style.width = `${src.width * k}px`; to.style.height = `${src.height * k}px`; }
+    if (to.width !== src.width || to.height !== src.height) { to.width = src.width; to.height = src.height; const k = kindOf(item) === 'home' || (kindOf(item) === 'animal' && src.width < 22) ? 3 : 2; to.style.width = `${src.width * k}px`; to.style.height = `${src.height * k}px`; }
     const c = to.getContext('2d')!;
     c.clearRect(0, 0, to.width, to.height);
     c.drawImage(src, 0, 0);

@@ -22,84 +22,65 @@ const flowers = (g: Art, x: number, y: number, n: number): void => {
 };
 /** A canvas tent with a pot over a campfire. */
 function tent(f: number): Grid {
-  const W = 40, H = 28, g = new Art(W, H), t = new Art(W, H);
-  t.p(13, 1, OAK.b, 1, 5).p(14, 1, RED.b, 5, 2).p(14, 2, RED.c, 3, 2);
-  for (let j = 0; j < 19; j++) { const h = 1 + Math.round(j * 0.62); for (let x = -h; x <= h; x++) t.p(13 + x, 5 + j, Math.floor((x + 60 + (x < 0 ? 0 : 1)) / 4) % 2 ? (x < 0 ? RED.a : RED.b) : x < -1 ? CLOTH.a : x > 6 ? CLOTH.c : CLOTH.b); }
-  // the open flap shows a bedroll and a lamp
-  for (let j = 0; j < 12; j++) { const h = Math.round(j * 0.42); t.p(13 - h, 12 + j, j < 3 ? '#4a2c1c' : '#3a2216', h * 2 + 1); }
-  t.p(10, 21, BLUE.b, 6, 2).p(10, 21, CLOTH.a, 2).p(13, 16, GOLD.b, 1, 2);
+  const W = 26, H = 19, g = new Art(W, H), t = new Art(W, H);
+  t.p(9, 1, OAK.b, 1, 3).p(10, 1, RED.b, 3, 2);
+  for (let j = 0; j < 13; j++) { const h = 1 + Math.round(j * 0.55); for (let x = -h; x <= h; x++) t.p(9 + x, 4 + j, Math.floor((x + 61) / 3) % 2 ? (x < 0 ? CLOTH.a : x > 4 ? CLOTH.c : CLOTH.b) : x < 0 ? RED.a : RED.b); }
+  // the open flap shows a bedroll
+  for (let j = 0; j < 8; j++) { const h = Math.round(j * 0.4); t.p(9 - h, 9 + j, '#3a2216', h * 2 + 1); }
+  t.p(7, 15, BLUE.b, 5, 2).p(7, 15, CLOTH.a, 2);
   put(g, t);
-  g.p(3, 24, OAK.d).p(23, 24, OAK.d);
-  const fire = new Art(W, H).p(28, 14, OAK.b, 1, 10).p(36, 14, OAK.b, 1, 10).p(28, 13, OAK.a, 9).p(32, 14, '#5a6474').p(30, 15, '#6a7488', 5, 4).p(30, 15, '#98a4b8', 1, 3).p(29, 15, '#98a4b8', 7);
-  tones('#22283a', '#6a7488', '#98a4b8', '#5a6474');
-  put(g, fire);
-  g.p(29, 24, OAK.c, 7, 1).p(30, 25, OAK.a, 5, 1);
-  g.p(30, 21 - (f % 2), '#ffa030', 5, 3 + (f % 2)).p(31, 22 - (f % 2), '#ffe060', 3, 2).p(f % 2 ? 31 : 33, 19, '#ffa030', 1, 2);
-  smoke(g, 31, 9, f);
+  over(g, new Art(W, H).p(19, 9, OAK.d, 7).p(19, 10, OAK.b, 1, 8).p(25, 10, OAK.b, 1, 8).p(20, 11, '#22283a', 5, 4).p(21, 11, '#98a4b8', 3).p(21, 12, '#6a7488', 3, 2).p(22, 10, '#22283a'));
+  g.p(20, 18, OAK.d, 5).p(21, 16 - (f % 2), '#ffa030', 3, 2 + (f % 2)).p(22, 17, '#ffe060');
+  smoke(g, 21, 6, f);
   return g;
 }
 const thatch = (a: Art, cx: number, y: number, rows: number, h0: number, slope: number, p: { a: string; b: string; c: string }): void => {
-  for (let j = 0; j < rows; j++) { const h = h0 + Math.round(j * slope); for (let x = -h; x <= h; x++) a.p(cx + x, y + j, j === rows - 1 || (j % 4 === 3 && (x + j) % 5 < 3) ? p.c : j < 2 || x < -h + 3 || (j % 4 === 0 && (x + j * 2 + 60) % 6 < 2) ? p.a : p.b); }
+  for (let j = 0; j < rows; j++) { const h = h0 + Math.round(j * slope); for (let x = -h; x <= h; x++) a.p(cx + x, y + j, j === rows - 1 || (j % 3 === 2 && (x + j + 60) % 5 < 3) ? p.c : j < 1 || x < -h + 2 ? p.a : p.b); }
 };
-const pane = (a: Art, x: number, y: number, w = 4, h = 4): void => { a.p(x - 1, y - 1, OAK.b, w + 2, h + 2).p(x, y, '#ffe8a0', w, h).p(x, y, '#fff8e0', w >> 1, 1).p(x + (w >> 1), y, OAK.b, 1, h); };
+const pane = (a: Art, x: number, y: number, h = 3): void => { a.p(x - 1, y - 1, OAK.b, 5, h + 2).p(x, y, '#ffe8a0', 3, h).p(x, y, '#fff8e0', 2); };
 /** A thatched cottage with a flower bed. */
 function cottage(f: number): Grid {
-  const W = 40, H = 36, g = new Art(W, H);
-  put(g, new Art(W, H).p(27, 7, STONE.b, 5, 10).p(27, 7, STONE.a, 2, 9).p(26, 6, STONE.a, 7, 2).p(29, 11, STONE.c, 2).p(28, 14, STONE.c, 2));
-  const b = new Art(W, H).p(7, 19, CLOTH.a, 26, 12).p(28, 19, CLOTH.c, 5, 12).p(7, 29, STONE.b, 26, 3).p(8, 29, STONE.a, 5).p(16, 30, STONE.a, 4).p(25, 29, STONE.a, 4);
-  b.p(7, 19, OAK.b, 1, 10).p(32, 19, OAK.b, 1, 10).p(14, 19, OAK.b, 1, 10).p(24, 19, OAK.b, 1, 10);
-  put(g, b);
-  const d = new Art(W, H).p(17, 22, OAK.a, 5, 10).p(16, 23, OAK.b, 7, 9).p(17, 23, LEAF.b, 5, 9).p(17, 23, LEAF.a, 1, 9).p(20, 27, GOLD.b);
-  pane(d, 9, 22); pane(d, 27, 22);
-  d.p(8, 27, OAK.a, 6).p(26, 27, OAK.a, 6);
+  const W = 27, H = 25, g = new Art(W, H);
+  put(g, new Art(W, H).p(18, 4, STONE.b, 4, 8).p(18, 4, STONE.a, 1, 8).p(17, 4, STONE.a, 6, 2));
+  put(g, new Art(W, H).p(5, 13, CLOTH.a, 17, 7).p(19, 13, CLOTH.c, 3, 7).p(5, 13, OAK.b, 1, 7).p(21, 13, OAK.b, 1, 7).p(5, 20, STONE.b, 17, 2).p(6, 20, STONE.a, 4).p(17, 20, STONE.a, 3));
+  const d = new Art(W, H).p(11, 15, OAK.b, 5, 7).p(12, 16, LEAF.b, 3, 6).p(12, 16, LEAF.a, 1, 6).p(14, 19, GOLD.b);
+  pane(d, 7, 15); pane(d, 17, 15);
   over(g, d);
-  flowers(g, 8, 26, 3); flowers(g, 26, 26, 3);
   const r = new Art(W, H);
-  thatch(r, 19, 8, 12, 9, 0.78, STRAW);
+  thatch(r, 13, 5, 9, 6, 0.6, STRAW);
   put(g, r);
-  g.p(13, 32, STONE.a, 3).p(17, 32, STONE.a, 5).p(16, 34, STONE.b, 4).p(21, 34, STONE.a, 3);
-  flowers(g, 2, 31, 3); flowers(g, 32, 31, 3);
-  smoke(g, 28, 3, f);
+  g.p(12, 23, STONE.a, 3);
+  flowers(g, 5, 22, 3); flowers(g, 17, 22, 3);
+  smoke(g, 18, 1, f);
   return g;
 }
 /** A two-storey farmhouse with a porch, a vegetable bed and a picket fence. */
 function farmhouse(f: number): Grid {
-  const W = 58, H = 48, g = new Art(W, H);
-  put(g, new Art(W, H).p(42, 7, STONE.b, 5, 12).p(42, 7, STONE.a, 2, 11).p(41, 6, STONE.a, 7, 2).p(44, 10, STONE.c, 2));
+  const W = 36, H = 32, g = new Art(W, H);
+  put(g, new Art(W, H).p(25, 4, STONE.b, 4, 9).p(25, 4, STONE.a, 1, 9).p(24, 4, STONE.a, 6, 2));
   // the wing on the left, then the main house
-  const wing = new Art(W, H).p(5, 25, CLOTH.a, 18, 16).p(5, 39, STONE.b, 18, 3).p(6, 39, STONE.a, 4).p(14, 40, STONE.a, 4);
-  for (let y = 27; y < 39; y += 3) wing.p(5, y, CLOTH.c, 18);
-  put(g, wing);
+  put(g, new Art(W, H).p(3, 18, CLOTH.a, 10, 8).p(3, 26, STONE.b, 10, 2).p(4, 26, STONE.a, 3));
   const wr = new Art(W, H);
-  thatch(wr, 13, 17, 9, 7, 0.6, SLATE);
+  thatch(wr, 8, 12, 7, 4, 0.5, SLATE);
   put(g, wr);
-  const main = new Art(W, H).p(21, 17, CLOTH.a, 25, 24).p(41, 17, CLOTH.c, 5, 24).p(21, 39, STONE.b, 25, 3).p(22, 39, STONE.a, 5).p(31, 40, STONE.a, 4).p(39, 39, STONE.a, 4);
-  for (let y = 19; y < 39; y += 3) main.p(21, y, CLOTH.c, 25);
-  put(g, main);
+  put(g, new Art(W, H).p(13, 12, CLOTH.a, 15, 14).p(25, 12, CLOTH.c, 3, 14).p(13, 26, STONE.b, 15, 2).p(14, 26, STONE.a, 3).p(24, 26, STONE.a, 3));
   const top = new Art(W, H);
-  thatch(top, 33, 7, 12, 6, 0.86, SLATE);
+  thatch(top, 20, 4, 9, 4, 0.75, SLATE);
   put(g, top);
   const w = new Art(W, H);
-  pane(w, 9, 30, 5, 5); pane(w, 26, 21, 4, 4); pane(w, 37, 21, 4, 4); pane(w, 39, 33, 4, 4);
-  for (const x of [24, 31, 35, 42]) w.p(x, 21, BLUE.b, 1, 4);
-  w.p(7, 30, BLUE.b, 1, 5).p(15, 30, BLUE.b, 1, 5);
+  pane(w, 6, 21); pane(w, 15, 15); pane(w, 23, 15);
   over(g, w);
   // porch
-  const porch = new Art(W, H).p(24, 28, SLATE.a, 13).p(23, 29, SLATE.b, 15).p(22, 30, SLATE.c, 17);
-  porch.p(24, 31, CLOTH.a, 1, 11).p(36, 31, CLOTH.a, 1, 11).p(23, 41, WOOD.a, 15).p(23, 42, WOOD.b, 15);
-  put(g, porch);
-  over(g, new Art(W, H).p(28, 32, OAK.b, 6, 9).p(29, 33, RED.b, 4, 8).p(29, 33, RED.a, 1, 8).p(32, 37, GOLD.b));
-  flowers(g, 6, 37, 6);
-  g.p(27, 43, STONE.a, 4).p(32, 43, STONE.b, 3).p(28, 45, STONE.b, 5);
+  put(g, new Art(W, H).p(16, 20, SLATE.a, 9).p(15, 21, SLATE.b, 11).p(16, 22, CLOTH.a, 1, 6).p(24, 22, CLOTH.a, 1, 6).p(15, 28, WOOD.a, 11));
+  over(g, new Art(W, H).p(18, 22, OAK.b, 5, 6).p(19, 23, RED.b, 3, 5).p(19, 23, RED.a, 1, 5).p(21, 25, GOLD.b));
   // vegetable bed and fence
-  const bed = new Art(W, H).p(47, 37, '#7a4a2a', 10, 7).p(47, 39, '#5e3620', 10).p(47, 42, '#5e3620', 10);
-  put(g, bed);
-  for (const x of [48, 51, 54]) g.p(x, 36, LEAF.a, 2).p(x, 37, LEAF.b, 2).p(x, 38, '#ffa040').p(x, 40, LEAF.a, 2).p(x, 41, RED.b, 2);
-  const fence = new Art(W, H).p(1, 43, CLOTH.b, 22).p(38, 45, CLOTH.b, 19);
-  for (let x = 2; x < 23; x += 4) fence.p(x, 41, CLOTH.a, 2, 5);
-  for (let x = 39; x < 57; x += 4) fence.p(x, 43, CLOTH.a, 2, 5);
+  put(g, new Art(W, H).p(29, 24, '#7a4a2a', 5, 5).p(29, 26, '#5e3620', 5));
+  for (const x of [29, 32]) g.p(x, 23, LEAF.a, 2).p(x, 24, LEAF.b, 2).p(x, 25, '#ffa040', 2);
+  const fence = new Art(W, H).p(1, 29, CLOTH.b, 12);
+  for (let x = 1; x < 13; x += 3) fence.p(x, 28, CLOTH.a, 2, 3);
   put(g, fence);
-  smoke(g, 43, 3, f);
+  g.p(18, 30, STONE.a, 4);
+  smoke(g, 25, 1, f);
   return g;
 }
 const four = (draw: (f: number) => Grid): Grid[] => [0, 1, 2, 3].map(draw);
