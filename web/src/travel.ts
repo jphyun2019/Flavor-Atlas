@@ -65,9 +65,8 @@ function courseHtml(land: string): string {
   if (c && o === 'now') return box(`${marksHtml(c.n)}<span class="ct">${c.n} of ${COURSE_COOKS}</span>`, `<span class="cp">Next cook ${nextPay(c)}</span>`);
   if (c) return box(`${marksHtml(c.n)}<span class="ct">${c.n} of ${COURSE_COOKS}${waits}</span>`, '<button class="mb sm main" data-set>Sail on</button>');
   if (!open('course')) return box(`<span class="ct">Set course for extra XP here</span>`, lockOf('course'));
-  const short = COURSE_PRICE - player().gold;
   return box(`<span class="ct"><span>Your next ${COURSE_COOKS} cooks here each pay ${payHtml(COURSE_XP)}</span><span>The last one pays +${COURSE_DONE_XP} XP more</span>${waits}</span>`,
-    short > 0 ? `<span class="cp">${coinHtml(COURSE_PRICE)}<small>${short} more to go</small></span>` : `<button class="mb sm main" data-set>${sure ? 'Pay' : 'Set course'} ${coinHtml(COURSE_PRICE)}</button>`);
+    player().gold < COURSE_PRICE ? `<span class="cp">${coinHtml(COURSE_PRICE)}</span>` : `<button class="mb sm main" data-set>${sure ? 'Pay' : 'Set course'} ${coinHtml(COURSE_PRICE)}</button>`);
 }
 async function onSet(b: HTMLElement): Promise<void> {
   const land = dest!, had = player().gold, fresh = !courseOf(currentState().courses, land);
