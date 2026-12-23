@@ -19,7 +19,7 @@ Last updated 2026-12-15. Work top to bottom; stop after each step for Jonny's re
 | Yes | Game feel pass: motion for the whole UI and map, reward scene, landing on the map (see Motion in CLAUDE.md) |
 | Yes | Cook logging with the AI checks, dish queue and AI sprites; photos on cooks; star unlocks; travel page |
 | Yes | Phase 6 step 1: monthly quests, weekly tasks and coins (`docs/superpowers/specs/2026-12-22-quests-and-coins-design.md`) |
-| Review | Phase 6 step 2: the shop with twelve boats, eleven animals, a balloon, a caravan, a train and a home in three sizes (same spec) |
+| Yes | Phase 6 step 2: the shop with twelve boats, eleven animals, a balloon, a caravan, a train and a home in three sizes (same spec) |
 
 ## Decisions already made
 
