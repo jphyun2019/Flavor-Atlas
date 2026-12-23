@@ -65,7 +65,7 @@ const WSPR={};
 {const g=G();for(let y=15;y<=19;y++)rc(g,3+(y-15),y,18-2*(y-15),1,y==15?'#c98a52':y==19?'#6e4526':'#a86a3a');rc(g,11,4,1,11,'#6e4526');for(let y=5;y<=13;y++)rc(g,12,y,Math.round((y-4)*.8),1,y%3?'#fbf6ea':'#e8dcc8');rc(g,4,14,16,1,'#e0aa6a');WSPR.boat=toCanvas(outline(g));
  // mirrored copy for boats sailing left
  const m=document.createElement('canvas');m.width=WSPR.boat.width;m.height=WSPR.boat.height;const mx=m.getContext('2d');mx.translate(m.width,0);mx.scale(-1,1);mx.drawImage(WSPR.boat,0,0);WSPR.boatL=m}
-const boats=[];
+const boats:any[]=[];
 /* fog of war: drifting pixel clouds over cuisines you have not cooked from yet */
 const CLOUDS=[],CLOUDSPR=[];
 {const mk=(w,h,blobs)=>{const cv=document.createElement('canvas');cv.width=w;cv.height=h;const x=cv.getContext('2d');
@@ -92,7 +92,7 @@ function cloudsFor(H){const g=regionGlow(H),out=[];if(!g)return out;const G=150;
  return out}
 // boats sail open water between depth 18 and 80, turning away from shallows and the deep ocean
 const BOAT_D0=18,BOAT_D1=80,boatOk=(x,y)=>{if(x<40||y<40||x>WW-40||y>WH-40)return false;const d=depthAtW(x,y);return d>=BOAT_D0&&d<=BOAT_D1};
-function placeBoats(){placeClouds();boats.length=0;for(let n=0;n<8000&&boats.length<28;n++){const x=hash(n,301)*WW,y=hash(307,n)*WH,dp=depthAtW(x,y);if(dp<22||dp>70)continue;if(boats.some(b=>Math.hypot(b.x-x,b.y-y)<520))continue;boats.push({x,y,p:hash(n,311)*6.28,h:hash(n,313)*6.28,v:8+hash(317,n)*6,w:hash(n,319)*100})}flagBoats()}
+function placeBoats(){placeClouds();boats.length=0;for(let n=0;n<8000&&boats.length<10;n++){const x=hash(n,301)*WW,y=hash(307,n)*WH,dp=depthAtW(x,y);if(dp<22||dp>70)continue;if(boats.some(b=>Math.hypot(b.x-x,b.y-y)<520))continue;boats.push({x,y,p:hash(n,311)*6.28,h:hash(n,313)*6.28,v:8+hash(317,n)*6,w:hash(n,319)*100})}flagBoats()}
 /* a boat for every cuisine with a star, on the open water nearest its land; it stays around there */
 function flagBoats(){const own=hubs.filter(H=>H.disc&&unlocked('boat',H.cs.stars));if(!own.length)return;
  const sea=[];for(let y=60;y<WH-40;y+=26)for(let x=60;x<WW-40;x+=26){const d=depthAtW(x,y);if(d>=24&&d<=60)sea.push([x,y])}

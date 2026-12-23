@@ -18,6 +18,22 @@ export const BOAT_W = 28, BOAT_H = 31;
 export const BOAT_CX = 14, BOAT_CY = 19;
 export const BOAT_WAVES = 4;
 const FW = 14, FH = 9;
+/** A cuisine's flag on a pole at `mast`, its top at `top`, flying to the left or right. */
+export function wavingFlag(c: Ctx, id: string, mast: number, top: number, left: boolean, f: number): void {
+  const W = c.canvas.width, { cv: small, c: s } = canvas(FW, FH);
+  s.imageSmoothingEnabled = true;
+  s.imageSmoothingQuality = 'high';
+  s.drawImage(flagCloth(id), 0, 0, FW, FH);
+  const x0 = left ? mast - 1 - FW : mast + 2, dip = (i: number) => Math.round((1 - Math.cos((i / 9 - f / BOAT_WAVES) * Math.PI * 2)) / 2 * Math.min(1, i / 4));
+  for (let i = 0; i < FW; i++) {
+    const far = left ? FW - 1 - i : i, y = top + dip(far);
+    if (x0 + i < 0 || x0 + i >= W) continue;
+    put(c, x0 + i, y - 1, '#2e1a0e', 1, FH + 2);
+    c.drawImage(small, i, 0, 1, FH, x0 + i, y, 1, FH);
+  }
+  const end = left ? x0 - 1 : x0 + FW;
+  if (end >= 0 && end < W) put(c, end, top + dip(FW - 1), '#2e1a0e', 1, FH);
+}
 const boats = new Map<string, HTMLCanvasElement>();
 /** `hull` is the plain boat sprite, already facing the way it sails. The flag always reads left to right. */
 export function flagBoat(id: string, hull: HTMLCanvasElement, left: boolean, frame: number): HTMLCanvasElement {
@@ -27,19 +43,7 @@ export function flagBoat(id: string, hull: HTMLCanvasElement, left: boolean, fra
   c.drawImage(hull, BOAT_CX - 12, top);
   put(c, mast - 1, 0, '#2e1a0e', 3, top + 5);
   put(c, mast, 1, '#a8743c', 1, top + 4);
-  const { cv: small, c: s } = canvas(FW, FH);
-  s.imageSmoothingEnabled = true;
-  s.imageSmoothingQuality = 'high';
-  s.drawImage(flagCloth(id), 0, 0, FW, FH);
-  const x0 = left ? mast - 1 - FW : mast + 2, dip = (i: number) => Math.round((1 - Math.cos((i / 9 - f / BOAT_WAVES) * Math.PI * 2)) / 2 * Math.min(1, i / 4));
-  for (let i = 0; i < FW; i++) {
-    const far = left ? FW - 1 - i : i, y = 1 + dip(far);
-    if (x0 + i < 0 || x0 + i >= BOAT_W) continue;
-    put(c, x0 + i, y - 1, '#2e1a0e', 1, FH + 2);
-    c.drawImage(small, i, 0, 1, FH, x0 + i, y, 1, FH);
-  }
-  const end = left ? x0 - 1 : x0 + FW;
-  if (end >= 0 && end < BOAT_W) put(c, end, 1 + dip(FW - 1), '#2e1a0e', 1, FH);
+  wavingFlag(c, id, mast, 1, left, f);
   boats.set(key, cv);
   return cv;
 }

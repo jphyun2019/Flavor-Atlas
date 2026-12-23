@@ -14,7 +14,7 @@ import { UNLOCKS } from './game/unlocks';
 import { bunting, flagBoat, goldOf, jarOf } from './unlocks';
 import { WSPR } from './land';
 import { iTally } from './kit';
-import { buildHud, cookAgain, setSheetOpener, setVisit, toast } from './hud';
+import { buildHud, cookAgain, setLook, setSheetOpener, setVisit, toast } from './hud';
 import { ingName, ingNative, ingPic } from './dex';
 import { cookHistory, player, reloadKeepingView, removeCook } from './player';
 import { photoSlot, wirePhotos } from './photo';
@@ -113,6 +113,7 @@ function openSheet(){
 sheet.addEventListener('click',e=>{if(e.target.closest('.x'))sheet.hidden=true});
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(!sheet.hidden)sheet.hidden=true;else select(null)}});
 setSheetOpener(openSheet);
+setLook(at=>fly({cx:at.x,cy:at.y,S:clampS(Math.max(V.S,1.6))}));
 setVisit(id=>{const H=HB[id];select(H);focusOn(H)});
 buildHud();
 void DSPR;void ISPR;

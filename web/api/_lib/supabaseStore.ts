@@ -45,7 +45,7 @@ const profile = (r: Row): Profile => ({
 const progress = (r: Row): ProgressRow => ({
   player: r.player as string, xp: r.xp as number, level: r.level as number, gold: r.gold as number,
   cuisines: r.cuisines as ProgressRow['cuisines'], ingredients: r.ingredients as ProgressRow['ingredients'],
-  dishes: r.dishes as ProgressRow['dishes'], quests: (r.quests as ProgressRow['quests']) ?? [], awards: (r.awards as string[]) ?? [], rulesVersion: r.rules_version as number,
+  dishes: r.dishes as ProgressRow['dishes'], quests: (r.quests as ProgressRow['quests']) ?? [], shop: (r.shop as ProgressRow['shop']) ?? [], awards: (r.awards as string[]) ?? [], rulesVersion: r.rules_version as number,
   updatedAt: r.updated_at as string,
 });
 const PHOTOS = 'cook-photos';
@@ -158,7 +158,7 @@ export function supabaseStore(db: SupabaseClient = serviceClient()): Store {
     async saveProgress(p) {
       checkWrite(await db.from('progress').upsert({
         player: p.player, xp: p.xp, level: p.level, gold: p.gold, cuisines: p.cuisines, ingredients: p.ingredients,
-        dishes: p.dishes, quests: p.quests, awards: p.awards, rules_version: p.rulesVersion, updated_at: p.updatedAt,
+        dishes: p.dishes, quests: p.quests, shop: p.shop, awards: p.awards, rules_version: p.rulesVersion, updated_at: p.updatedAt,
       }));
     },
     async players() {

@@ -6,6 +6,7 @@ import CD from '../../data/cuisine_data.json';
 import { inputsFromData } from './game/fromData';
 import { derive, type GameState } from './game/rules';
 import type { QuestRef, QuestSet } from './game/quests';
+import type { ItemId, Owned } from './game/shop';
 import { levelFor } from './game/tables';
 import { storedSprite } from './sprite/stored';
 import type { SpriteData, Step } from './sprite/types';
@@ -31,12 +32,12 @@ export interface ProfilePatch {
   chefName?: string; username?: string; avatarDish?: string | null; home?: { x: number; y: number } | null;
   favoriteCuisine?: string | null; onboarded?: true;
 }
-export interface SavedProgress { xp: number; cuisines: GameState['cuisines']; ingredients: GameState['ingredients']; dishes: GameState['dishes']; awards?: string[]; /** Coins to spend. */ gold?: number; quests?: QuestSet[] }
+export interface SavedProgress { xp: number; cuisines: GameState['cuisines']; ingredients: GameState['ingredients']; dishes: GameState['dishes']; awards?: string[]; /** Coins to spend. */ gold?: number; quests?: QuestSet[]; /** What they bought. */ shop?: Owned[] }
 /** Word from Jonny's queue about a dish this player proposed or cooked. */
 export interface Notice { id: string; kind: 'approved' | 'merged' | 'rejected'; dish: string; into: string | null; createdAt: string; /** The save before and after an approval that paid. */ reward?: { before: SavedProgress; after: SavedProgress } }
 
 interface Player {
-  signedIn: boolean; profile: PlayerProfile | null; dishes: MapDish[]; state: GameState; /** Coins to spend. */ gold: number; loadFailed: boolean;
+  signedIn: boolean; profile: PlayerProfile | null; dishes: MapDish[]; state: GameState; /** Coins to spend. */ gold: number; /** What they bought. */ shop: Owned[]; loadFailed: boolean;
   notices: Notice[];
   /** Dishes waiting in the queue; only admins get a number. */
   pendingCount: number | null;
@@ -57,7 +58,7 @@ export function lineageOf(r: Record<string, unknown>): Pick<MapDish, 'lineage' |
 }
 
 const EMPTY = (): GameState => derive([], [], inputsFromData(CD).data);
-const NOBODY = { notices: [], pendingCount: null, ai: { checks: 0, sprites: 0 } };
+const NOBODY = { shop: [], notices: [], pendingCount: null, ai: { checks: 0, sprites: 0 } };
 let P: Player = { signedIn: false, profile: null, dishes: [], state: EMPTY(), gold: 0, loadFailed: false, ...NOBODY };
 let sb: SupabaseClient | null = null;
 let session: Session | null = null;
@@ -118,7 +119,7 @@ export async function loadPlayer(): Promise<void> {
       signedIn: true, profile: me.profile, dishes, loadFailed: false, notices: me.notices ?? [], pendingCount: me.pendingCount ?? null,
       ai: me.ai ?? { checks: null, sprites: null },
       state: { xp: pr.xp, level: levelFor(pr.xp), cuisines: pr.cuisines, ingredients: pr.ingredients, dishes: pr.dishes, events: [], awards: pr.awards ?? [], quests: pr.quests ?? [] },
-      gold: pr.gold ?? 0,
+      gold: pr.gold ?? 0, shop: pr.shop ?? [],
     };
   } catch (e) {
     console.warn('could not load your save', e);
@@ -145,6 +146,15 @@ export async function claimQuest(at: QuestRef): Promise<void> {
   Object.assign(P.state, { xp: r.progress.xp, level: levelFor(r.progress.xp), awards: r.progress.awards ?? [], quests: r.progress.quests ?? [] });
   P.gold = r.progress.gold ?? 0;
 }
+
+/** Buy an item, or move one already bought; the server says no when it is not allowed. */
+async function shopAt(body: unknown): Promise<void> {
+  const r = (await api(`/api/me?today=${today()}`, { method: 'POST', body: JSON.stringify(body) })) as { progress: SavedProgress };
+  P.gold = r.progress.gold ?? 0;
+  P.shop = r.progress.shop ?? [];
+}
+export const buyItem = (item: ItemId): Promise<void> => shopAt({ buy: item });
+export const arrangeItem = (n: number, to: { place?: string | null; out?: boolean }): Promise<void> => shopAt({ arrange: { n, ...to } });
 
 const back = () => location.origin + location.pathname;
 

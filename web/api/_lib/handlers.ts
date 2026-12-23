@@ -4,6 +4,7 @@ import { dropPhoto } from './photo.js';
 import { approvalRewards, dayOf, ready, readyFor, recompute } from './progress.js';
 import { SPRITE_MODEL } from './spriteGen.js';
 import { TakenError, type Profile, type Store } from './store.js';
+import { arrange, buy, itemOf } from '../../src/game/shop.js';
 import { checkCook, normName, parseOffset, slugId } from './validate.js';
 
 export interface Result { status: number; body: unknown }
@@ -80,9 +81,36 @@ async function postClaim(s: Store, uid: string, at: Record<string, unknown>, now
   return ok({ progress: await recompute(s, uid, now, day, { take: { kind, period, slot } }) });
 }
 
-/** POST /api/me { claim } (above) or { swap: { period, slot } }: trade one unfinished quest of this month for another, once a month. */
+/** POST /api/me { buy: item } or { arrange: { n, place?, out? } }: the shop, and what was bought there. */
+async function postShop(s: Store, uid: string, body: Record<string, unknown>, now: string, day: string): Promise<Result> {
+  let no: string | null = null, shop: NonNullable<Parameters<typeof recompute>[4]>['shop'];
+  if (body.buy !== undefined) {
+    const item = itemOf(body.buy);
+    if (!item) return err(400, 'no such item');
+    shop = (owned, coins, lands) => {
+      const r = buy(owned, item.id, coins, lands);
+      if ('owned' in r) return r.owned;
+      no = r.no === 'full' ? 'you have as many as you can own' : 'not enough coins';
+      return null;
+    };
+  } else {
+    const a = body.arrange;
+    if (!isObj(a) || !Number.isInteger(a.n) || (a.place !== undefined && a.place !== null && typeof a.place !== 'string') || (a.out !== undefined && typeof a.out !== 'boolean')) return err(400, 'expected { arrange: { n, place, out } }');
+    const n = a.n as number, to = { place: a.place as string | null | undefined, out: a.out as boolean | undefined };
+    shop = (owned, _coins, lands) => {
+      const r = arrange(owned, n, to, lands);
+      if (!r) no = 'it cannot go there';
+      return r;
+    };
+  }
+  const progress = await recompute(s, uid, now, day, { shop });
+  return no ? err(409, no) : ok({ progress });
+}
+
+/** POST /api/me { claim } or a shop request (above) or { swap: { period, slot } }: trade one unfinished quest of this month for another, once a month. */
 export async function postQuest(s: Store, uid: string, body: unknown, now: string, today?: string | null): Promise<Result> {
   if (isObj(body) && isObj(body.claim)) return postClaim(s, uid, body.claim, now, dayOf(today, now));
+  if (isObj(body) && (body.buy !== undefined || body.arrange !== undefined)) return postShop(s, uid, body, now, dayOf(today, now));
   const swap = isObj(body) && isObj(body.swap) ? body.swap : null;
   if (!swap || typeof swap.period !== 'string' || typeof swap.slot !== 'string') return err(400, 'expected a claim or a swap');
   const day = dayOf(today, now), { period, slot } = swap as { period: string; slot: string };

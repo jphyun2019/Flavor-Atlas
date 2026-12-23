@@ -3,8 +3,8 @@
 // darkest tone of the material it touches.
 
 export interface Grid { w: number; h: number; px: (string | null)[] }
-/** `mast` is where the cuisine's flag flies from: the top of a boat's pole. `sink` is the waterline row. */
-export interface Boat { frames: Grid[]; mast: [number, number]; sink: number }
+/** `mast` is the top of its mast, where a flagpole is added. `sink` is the waterline row. */
+export interface Boat { frames: Grid[]; mast: [number, number]; sink: number; /** Rows the flagpole reaches below `mast`. */ pole: number }
 
 type Pal = Record<string, string>;
 
@@ -175,10 +175,10 @@ function longship(f: number): Grid {
 }
 
 export const BOATS: Record<string, Boat> = {
-  sampan: { frames: [sampan(0), sampan(1)], mast: [25, 6], sink: 20 },
-  trawler: { frames: [trawler()], mast: [16, 2], sink: 23 },
-  junk: { frames: [junk()], mast: [17, 2], sink: 28 },
-  longship: { frames: [0, 1, 2, 3].map(longship), mast: [20, 1], sink: 24 },
+  sampan: { frames: [sampan(0), sampan(1)], mast: [25, 6], sink: 20, pole: 10 },
+  trawler: { frames: [trawler()], mast: [16, 2], sink: 23, pole: 2 },
+  junk: { frames: [junk()], mast: [17, 2], sink: 28, pole: 2 },
+  longship: { frames: [0, 1, 2, 3].map(longship), mast: [20, 1], sink: 24, pole: 2 },
 };
 
 /* ---------- animals ---------- */
@@ -197,6 +197,17 @@ export const CAT: Grid[] = [
   make(['..h..h..', '..hooo..', '..eooe..', '..owwo..', '..hoWn..', '.hoOww..', 'ooOoww..', 'oohooo..', '.oowwww.'], FUR),
   make(['..h..h..', '..hooo..', '..eooe..', '..owwo..', 'o.hoWn..', 'ohoOww..', '.oOoww..', '.ohooo..', '.oowwww.'], FUR),
   make(['..hh.h..h..', '.hoOohooo..', 'hoOooocooc.', 'oOoooooWwo.', '.ooWWWwwn..'], FUR),
+];
+
+const COAT: Pal = { w: '#fffaf0', W: '#ddd0bc', b: '#a8683a', B: '#7c4826', e: '#2e1a0e', r: '#d8433c', t: '#f08a98' };
+tones('#4a2a16', COAT.w, COAT.W, COAT.b, COAT.B, COAT.t);
+/** Walk (2), sit (2, the tail wags), lie down. */
+export const DOG: Grid[] = [
+  make(['w.......bwwb.', 'ww.....bbwwbb', '.w.....Beweb.', '.w......wwwwe', '.wwwbbwwrrww.', '..wbbbbwwww..', '..wwbbwwwwW..', '..w.W..w.W...', '..w.W..w.W...'], COAT),
+  make(['........bwwb.', 'ww.....bbwwbb', 'ww.....Beweb.', '.w......wwwwe', '.wwwbbwwrrww.', '..wbbbbwwww..', '..wwbbwwwwW..', '...wW...wW...', '...wW...wW...'], COAT),
+  make(['...bwwb.', '..bbwwbb', '..Beweb.', '...wwwwe', '...rrtw.', '..wbww..', '.wbbwwW.', 'wwbbwwW.', '.wwwwwww'], COAT),
+  make(['...bwwb.', '..bbwwbb', '..Beweb.', '...wwwwe', '...rrtw.', 'w.wbww..', 'wwbbwwW.', '.wbbwwW.', '.wwwwwww'], COAT),
+  make(['......bwwb.', '.....bbwwbb', '.wwbbwBeweb', 'wwbbbbwwwwe', '.wwwwWWwww.'], COAT),
 ];
 
 const SEA: Pal = { a: '#c8e88a', b: '#8cc45a', c: '#5a9446', d: '#3c6c3c', s: '#f0dc9a', S: '#cdae68', e: '#24402a', m: '#a8d070' };

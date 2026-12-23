@@ -10,6 +10,7 @@ import { hover, sDish } from './input';
 import { dishLabel, nameLabel } from './landmark';
 import { drawLife, drawLitHouse, houseOf, plotBox } from './grow';
 import { litShape } from './pix';
+import { drawBought, drawCranes, drawPets, drawSwimming } from './fleet';
 import { BOAT_CX, BOAT_CY, BOAT_H, BOAT_W, flagBoat } from './unlocks';
 import { FLAG_AX, FLAG_AY, FLAG_H, FLAG_W, ROW_H, ROW_W, WAVES, flagPole, starRow } from './flagpole';
 import { drawGround, drawOver, drawPartingClouds, hubScale, poseOf, wisp } from './mapfx';
@@ -46,11 +47,12 @@ function draw(){
   c.fillStyle='rgba(255,255,255,.45)';const rr=Math.round((w*.5+(RM?0:(T*.9+ph)%2)*FS*2)/FS)*FS;c.fillRect(x-rr,y+h*.5,rr*2,FS);
   {const sx=Math.round(x/FS)*FS,sy=Math.round((y+h*.5+4*FS)/FS)*FS,rw=Math.max(2,Math.round(w*.5/FS))*FS;c.fillStyle='rgba(6,34,78,.2)';c.fillRect(sx-rw,sy-FS,rw*2,FS*2);c.fillRect(sx-rw+FS,sy-2*FS,rw*2-2*FS,FS*4);c.fillRect(sx-rw+3*FS,sy-3*FS,rw*2-6*FS,FS*6)}
   c.drawImage(st.ATLI,m[0],m[1],m[2],m[3],x-w/2,y-h/2+bob,w,h)}
+ drawSwimming(c,T,inV);
  if(!RM){sailBoats(T-lastT)}lastT=T;
  for(const o of boats){if(!inV(o.x,o.y,60))continue;const s_=24*FS,bob=RM?0:Math.round(Math.sin(T*1.4+o.p)*1.5)*FS,cx=Math.cos(o.h),sy=Math.sin(o.h)*.6,X=Math.round(o.x/FS)*FS,Y=Math.round(o.y/FS)*FS;
   // wake: a fading trail of pixels behind the stern
   for(let k=1;k<=6;k++){const d=(6+k*5)*FS,a=.62-k*.08,wx=Math.round((o.x-cx*d)/FS)*FS,wy=Math.round((o.y+s_*.22-sy*d)/FS)*FS,sp=Math.round(k*.6+1)*FS;c.fillStyle=`rgba(255,255,255,${a})`;c.fillRect(wx-sp,wy-sp*.5,FS*2,FS);c.fillRect(wx+sp,wy+sp*.5,FS*2,FS)}
-  {const hull=cx<0?WSPR.boatL:WSPR.boat;if(o.of)c.drawImage(flagBoat(o.of.id,hull,cx<0,RM?0:Math.floor(T*4+o.p)),X-BOAT_CX*FS,Y-BOAT_CY*FS+bob,BOAT_W*FS,BOAT_H*FS);else c.drawImage(hull,X-s_/2,Y-s_/2+bob,s_,s_)}const ph=RM?0:(T*1.2+o.p)%2,rr=Math.round((s_*.3+ph*FS*3)/FS)*FS;c.fillStyle=`rgba(255,255,255,${.6-ph*.28})`;c.fillRect(X-rr,Y+s_*.22+bob,rr*2,FS)}
+  {const hull=cx<0?WSPR.boatL:WSPR.boat;if(o.bought)drawBought(c,o,X,Y+bob,cx<0,T);else if(o.of)c.drawImage(flagBoat(o.of.id,hull,cx<0,RM?0:Math.floor(T*4+o.p)),X-BOAT_CX*FS,Y-BOAT_CY*FS+bob,BOAT_W*FS,BOAT_H*FS);else c.drawImage(hull,X-s_/2,Y-s_/2+bob,s_,s_)}const ph=RM?0:(T*1.2+o.p)%2,rr=Math.round((s_*.3+ph*FS*3)/FS)*FS;c.fillStyle=`rgba(255,255,255,${.6-ph*.28})`;c.fillRect(X-rr,Y+s_*.22+bob,rr*2,FS)}
  // surface strokes: designed 4-frame shimmer, one per jittered cell, tinted by depth
  {const Gs=46,st=V.S<.22?3:V.S<.4?2:1,gx0=Math.floor(vx0/Gs)-1,gx1=Math.ceil(vx1/Gs)+1,gy0=Math.floor(vy0/Gs)-1,gy1=Math.ceil(vy1/Gs)+1;
   for(let gy=gy0;gy<=gy1;gy+=st)for(let gx=gx0;gx<=gx1;gx+=st){const h=hash(gx+500,gy+500);if(h<.3)continue;const x=gx*Gs+hash(gy+9,gx+3)*Gs,y=gy*Gs+hash(gx+7,gy+11)*Gs;const dp=depthAtW(x,y);if(dp<6)continue;
@@ -76,7 +78,7 @@ function draw(){
    c.fillStyle=b.c;if(f){c.fillRect(x-u,y,u,u);c.fillRect(x+u,y,u,u)}else{c.fillRect(x-u,y,u,u);c.fillRect(x+u,y,u,u);c.fillRect(x-u,y-u,u,u);c.fillRect(x+u,y-u,u,u)}c.fillStyle='#3a2a20';c.fillRect(x,y,u,u)}
  }
  }
- if(st.mapLoaded)drawLife(c,hubs,FS,T,inV,hubScale);
+ if(st.mapLoaded){drawLife(c,hubs,FS,T,inV,hubScale);drawPets(c,T,inV);drawCranes(c,T,inV)}
  // fog of war clouds, snapped to the art-pixel grid
  if(st.mapLoaded){for(const o of CLOUDS){const w=o.s.width*FS,h=o.s.height*FS,x=Math.round((o.x+(RM?0:Math.sin(T*.04*o.v/6+o.p)*40))/FS)*FS,y=Math.round(o.y/FS)*FS;if(!inV(x,y,w))continue;c.globalAlpha=.2;c.drawImage(o.s.shadow,x-w/2+6*FS,y-h/2+14*FS,w,h);c.globalAlpha=.9;c.drawImage(o.s,x-w/2,y-h/2,w,h)}c.globalAlpha=1}
  drawPartingClouds(c,FS);
