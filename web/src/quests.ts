@@ -18,7 +18,7 @@ import { awardCoin, awardXp } from './game/rules';
 import { lockOf, myLevel, open } from './opens';
 import { swapsAt } from './game/levels';
 import { boardOf, openBounty } from './game/bounty';
-import { BOUNTY_DAYS, BOUNTY_PRICE, BOUNTY_XP } from './game/tables';
+import { BOUNTY_PRICE, BOUNTY_XP } from './game/tables';
 import { FIRST_MONTH, FIRST_WEEK, addDays, canClaim, daysLeft, monthOf, questKey, questText, swapsUsed, weekKey, weekOf, type Goal, type Quest, type QuestSet } from './game/quests';
 
 const $ = <T extends HTMLElement = HTMLElement>(s: string): T => document.querySelector(s) as T;
@@ -148,8 +148,8 @@ function boardHtml(): string {
   if (openBounty(all, day)) return `<section class="qset">${head(left(board))}<p class="qn">You can choose one once the bounty you have is finished.</p></section>`;
   const short = BOUNTY_PRICE - player().gold;
   const card = (q: Quest) => `<button class="tc qc by wp" data-kind="bounty" data-period="${board.period}" data-slot="${q.slot}"${short > 0 ? ' disabled' : ' data-take'}><span class="wt">Wanted</span><span class="qi">${picHtml(q.goal)}</span><span class="td">${esc(goalText(q.goal))}</span>`
-    + (short > 0 ? `<span class="qk">${short} more to go</span>` : `<span class="mb sm main">${sure === q.slot ? 'Pay ' : ''}${coinHtml(BOUNTY_PRICE)}</span>`) + `<span class="qp"><span><i>Reward </i>${BOUNTY_XP} XP</span></span></button>`;
-  return `<section class="qset bys">${head(left(board).replace(' left', '<i> left</i>'))}<p class="qn">Choose one for ${coinHtml(BOUNTY_PRICE)} and the other two are gone. You have ${BOUNTY_DAYS} days to finish it.</p><div class="tcs board">${board.quests.map(card).join('')}</div></section>`;
+    + (short > 0 ? `<span class="qk">${coinHtml(BOUNTY_PRICE)}</span>` : `<span class="mb sm main">${sure === q.slot ? 'Pay ' : ''}${coinHtml(BOUNTY_PRICE)}</span>`) + `<span class="qp"><span><i>Reward </i>${BOUNTY_XP} XP</span></span></button>`;
+  return `<section class="qset bys">${head(left(board).replace(' left', '<i> left</i>'))}<div class="tcs board">${board.quests.map(card).join('')}</div></section>`;
 }
 function pageHtml(): string {
   const { week, month, old } = current();

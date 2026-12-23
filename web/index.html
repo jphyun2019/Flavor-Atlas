@@ -22,10 +22,10 @@
   <div id="hud">
    <section id="me" aria-label="Chef">
     <button id="avatar" aria-label="Change your icon"></button>
-    <div class="who plate"><b id="chefName"></b><span id="rank"></span><div class="xp" title="XP"><i id="xpFill"></i></div><span id="xpTxt"></span></div>
+    <button id="nameTag" class="who plate"><b id="chefName"></b><span id="rank"></span><span class="xp"><i id="xpFill"></i></span><span id="xpTxt"></span></button>
    </section>
    <div id="tally">
-   <section id="stars" class="plate" title="Stars from every cuisine"><span id="starIcon"></span><b id="starN">0</b></section>
+   <button id="stars" class="plate" title="Stars from every cuisine"><span id="starIcon"></span><b id="starN">0</b></button>
    <section id="gold" class="plate" title="Coins from new dishes, stars, ingredient levels and quests"><span id="goldIcon"></span><b id="goldN">0</b></section>
    <section id="today" class="plate"><b id="dateTxt"></b></section>
    </div>
@@ -38,14 +38,16 @@
   </div>
   <aside id="card" class="paper nb" hidden></aside>
   <section id="sheet" class="paper nb" hidden aria-label="Sprite sheet"></section>
-  <section id="book" class="paper" hidden aria-label="Dish book"></section>
-  <section id="pantry" class="paper" hidden aria-label="Pantry"></section>
-  <section id="profile" class="paper" hidden aria-label="Profile"></section>
-  <section id="questRoom" class="paper" hidden aria-label="Quests"></section>
-  <section id="travel" class="paper" hidden aria-label="Travel"></section>
-  <section id="shop" class="paper" hidden aria-label="Shop"></section>
-  <section id="cook" class="paper" hidden aria-label="Cooked it"></section>
-  <section id="queue" class="paper" hidden aria-label="Dish queue"></section>
+  <section id="book" class="paper pg" hidden aria-label="Dish book"></section>
+  <section id="pantry" class="paper pg" hidden aria-label="Pantry"></section>
+  <section id="profile" class="paper pg" hidden aria-label="Profile"></section>
+  <section id="levels" class="paper pg" hidden aria-label="Levels"></section>
+  <section id="starRoom" class="paper pg" hidden aria-label="Stars"></section>
+  <section id="questRoom" class="paper pg" hidden aria-label="Quests"></section>
+  <section id="travel" class="paper pg" hidden aria-label="Travel"></section>
+  <section id="shop" class="paper pg" hidden aria-label="Shop"></section>
+  <section id="cook" class="paper pg" hidden aria-label="Cooked it"></section>
+  <section id="queue" class="paper pg" hidden aria-label="Dish queue"></section>
   <section id="party" hidden role="dialog" aria-label="What this cook earned"></section>
   <section id="note" class="paper" hidden role="dialog" aria-label="Note"></section>
   <section id="photo" class="paper" hidden role="dialog" aria-label="Photo"></section>

@@ -37,11 +37,11 @@ img.spr.up{width:96px;height:96px}
 #hud>*{pointer-events:auto}
 #me{position:absolute;left:max(16px,env(safe-area-inset-left,0px));top:calc(16px + env(safe-area-inset-top,0px));display:flex;align-items:center}
 #avatar{flex:none;position:relative;z-index:1;width:100px;height:100px}
-#me .who{display:flex;flex-direction:column;gap:4px;margin-left:-24px;padding:4px 12px 6px 24px}
+#me .who{text-align:left;display:flex;flex-direction:column;gap:4px;margin-left:-24px;padding:4px 12px 6px 24px}
 #chefName{font:var(--t-name)}
 #rank{color:var(--dsoft)}
 #xpTxt{color:var(--brassL);line-height:16px}
-.xp{width:128px;height:8px;margin-top:2px;background:#16110e;box-shadow:0 0 0 2px #0b0806}
+.xp{display:block;width:128px;height:8px;margin-top:2px;background:#16110e;box-shadow:0 0 0 2px #0b0806}
 .xp i{display:block;height:100%;background:#f2b632;box-shadow:inset 0 2px 0 #ffe48a;min-width:4px}
 #tally{position:absolute;top:calc(32px + env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));display:flex;gap:16px}
 #gold,#today,#stars{display:flex;align-items:center;gap:8px;padding:2px 8px;white-space:nowrap;font:var(--t-name)}
@@ -163,11 +163,10 @@ button.row:hover{background:rgba(242,182,50,.16)}
  #toast{width:max-content;max-width:calc(100% - 16px);white-space:normal;text-align:center;bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 }
 
-/* ---------- full-size rooms: dish book and pantry ---------- */
-#book,#pantry{position:absolute;top:calc(124px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(1080px,calc(100% - 48px));bottom:calc(112px + env(safe-area-inset-bottom,0px));z-index:4;display:flex;flex-direction:column;padding:0}
-#book[hidden],#pantry[hidden]{display:none!important}
+/* ---------- pages (.pg): every one is the same size, so one turns over to the next cleanly ---------- */
+.pg{position:absolute;top:calc(124px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(960px,calc(100% - 48px));bottom:calc(112px + env(safe-area-inset-bottom,0px));z-index:4;display:flex;flex-direction:column;padding:0}
 /* a room covers the quest chip, so hide it while one is open */
-#stage:has(#book:not([hidden])) #quests,#stage:has(#pantry:not([hidden])) #quests,#stage:has(#sheet:not([hidden])) #quests{visibility:hidden}
+#stage:has(.pg:not([hidden])) #quests,#stage:has(#sheet:not([hidden])) #quests{visibility:hidden}
 /* header band: indigo cloth with a steam-curl pattern, edged in dark and brass */
 .bh{display:flex;align-items:center;gap:12px;height:52px;padding:0 8px 0 16px;flex:none;
  background:var(--a-band) 0 0/32px 52px repeat-x;box-shadow:0 2px 0 rgba(8,5,3,.6)}
@@ -286,7 +285,6 @@ button.row:hover{background:rgba(242,182,50,.16)}
  border:6px solid transparent;border-image:var(--a-tag) 3 fill / 6px;image-rendering:pixelated}
 
 @media (max-width:760px){
- #book,#pantry{top:calc(96px + env(safe-area-inset-top,0px));width:calc(100% - 16px);bottom:calc(76px + env(safe-area-inset-bottom,0px))}
  .bb{flex-direction:column;padding:12px 8px 8px}
  .cus{width:auto;max-height:64px;display:flex;flex-wrap:wrap;gap:2px}
  .cus h4{display:none}
@@ -351,9 +349,7 @@ button.row:hover{background:rgba(242,182,50,.16)}
 .ff{display:flex;align-items:center;gap:8px;margin-top:4px}
 .ferr{flex:1;margin:0;color:#e8735c}
 /* profile */
-#profile{position:absolute;top:calc(124px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(720px,calc(100% - 48px));max-height:calc(100% - 236px - env(safe-area-inset-top,0px));z-index:4;display:flex;flex-direction:column;padding:0}
 #profile .bh{gap:8px}
-#stage:has(#profile:not([hidden])) #quests{visibility:hidden}
 /* bunting of the cuisines with two stars, hung under the header */
 .bunt{flex:none;height:44px;margin:4px 8px -8px;overflow:hidden}
 .pf{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:16px;padding:16px;scrollbar-width:thin;scrollbar-color:#4a3f37 transparent}
@@ -387,17 +383,13 @@ button.row:hover{background:rgba(242,182,50,.16)}
  .cf{padding:12px 8px}
  .czs{flex-basis:160px}
  .names{grid-template-columns:1fr}
- #profile{top:calc(112px + env(safe-area-inset-top,0px));width:calc(100% - 16px);max-height:calc(100% - 200px)}
  .pst{grid-template-columns:repeat(2,1fr)}
  .pcards{grid-template-columns:1fr}
  .plv .xp{width:140px}
 }
 /* ---------- cooked it, dish queue, notes ---------- */
-#cook,#queue,#questRoom,#travel,#shop{position:absolute;top:calc(124px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(640px,calc(100% - 48px));max-height:calc(100% - 236px - env(safe-area-inset-top,0px));z-index:4;display:flex;flex-direction:column;padding:0}
-#queue,#travel,#shop,#questRoom{width:min(860px,calc(100% - 48px))}
 #spike{position:absolute;top:calc(124px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(860px,calc(100% - 48px));max-height:calc(100% - 236px - env(safe-area-inset-top,0px));z-index:5;display:flex;flex-direction:column;padding:0}
 #spike figure{margin:0;text-align:center}
-#stage:has(#cook:not([hidden])) #quests,#stage:has(#queue:not([hidden])) #quests,#stage:has(#questRoom:not([hidden])) #quests,#stage:has(#travel:not([hidden])) #quests,#stage:has(#shop:not([hidden])) #quests{visibility:hidden}
 #cook .bh,#queue .bh,#note .bh{gap:8px}
 .cb{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:16px;scrollbar-width:thin;scrollbar-color:#4a3f37 transparent}
 .cb p{margin:0}
@@ -472,7 +464,7 @@ img.spr.up2{width:144px;height:144px}
 .qa{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .qa .qm{width:200px}
 @media (max-width:640px){
- #cook,#queue,#questRoom,#travel,#shop{top:calc(112px + env(safe-area-inset-top,0px));width:calc(100% - 16px);max-height:calc(100% - 200px)}
+ .pg{top:calc(112px + env(safe-area-inset-top,0px));width:calc(100% - 16px);bottom:calc(76px + env(safe-area-inset-bottom,0px))}
  .hit .cz{width:auto}
  .hit .cz span{display:none}
  img.spr.up2{width:96px;height:96px}
@@ -509,6 +501,8 @@ img.spr.up2{width:144px;height:144px}
 .tf b,.tcs:not(:has(.tf)) .td{font:var(--t-name)}
 .td{overflow-wrap:anywhere}
 .tc small{color:#7a6552}
+.tdp{display:flex;align-items:center;gap:8px}
+.tdp .spr{flex:none}
 .tis{display:flex;justify-content:center}
 .tis img{width:48px;height:48px}
 @media (max-width:640px){
@@ -585,7 +579,6 @@ img.spr.up2{width:144px;height:144px}
 .sc .cn{color:#8a5a10}
 .sc .mb .cn{color:#ffe28a;margin-left:8px}
 .sc .mb{height:32px;padding:0 10px;border-width:4px 6px}
-.sn{position:absolute;right:4px;top:4px;padding:0 6px;font:var(--t-body);color:var(--cream);background:#2a1a12}
 .sc.sure{border-image:var(--a-leg) 6 fill / 12px}
 .sc.short{filter:none;cursor:default}
 .sc.short .sp{opacity:.6}
@@ -715,3 +708,16 @@ p.onc:empty{display:none}
 .nx .opp .px{max-width:64px}
 .pops{scroll-margin-bottom:88px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 20px}
 @media (max-width:640px){.nx>.ms{width:48px}.nx>.ms+span .opp{width:44px}.nx>.soft{white-space:nowrap}.seg .lk>span{display:none}.seg button:has(.lk){gap:2px}#pantry .bh:has(.lk) h2{font:var(--t-name)}}
+
+/* ---------- levels and stars: opened from the name tag and the star count ---------- */
+.lvs{gap:20px}
+.lvs h3{display:flex;align-items:baseline;gap:12px;margin:0 0 4px;font:var(--t-name);color:var(--cream)}
+.lvs h3 .soft{font:var(--t-body)}
+.lvs .now h3{color:var(--brassL)}
+.lvs .nx.off .opp{opacity:.5}
+.lvs .nx.off{color:var(--dsoft)}
+.lvn{flex:none;width:104px;color:var(--brassL)}
+.lvn+span{display:flex;flex-wrap:wrap;gap:0 20px}
+.stt{display:flex;align-items:center;gap:16px}
+.stt b{font:var(--t-title);white-space:nowrap}
+@media (max-width:640px){.lvs .nx{gap:8px}.lvs .nx>.lk,.lvn{width:84px}}

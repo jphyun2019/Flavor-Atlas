@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { needsBoard, takeBounty } from './bounty.js';
 import { activeCourses, setCourse, wouldWait, type Course } from './course.js';
-import { OPENINGS, coursesAt, isOpen, nextOpenings, openedBetween, swapsAt } from './levels.js';
+import { OPENINGS, coursesAt, isOpen, openedBetween, swapsAt } from './levels.js';
 import { needsPick, swapped, swapsUsed, withPicks, type QuestSet } from './quests.js';
 import { derive } from './rules.js';
 import { buy } from './shop.js';
@@ -20,12 +20,10 @@ describe('what levels open', () => {
     expect(SHOP_LEVEL.tent < SHOP_LEVEL.cottage && SHOP_LEVEL.cottage < SHOP_LEVEL.farmhouse).toBe(true);
     expect(OPENINGS[0].level).toBe(2);
   });
-  it('lists what opened and what is next', () => {
+  it('lists what opened', () => {
     expect(openedBetween(2, 3)).toEqual([{ level: 3, features: ['photos'], items: [] }]);
     expect(openedBetween(3, 3)).toEqual([]);
     expect(openedBetween(1, 4).map(o => o.level)).toEqual([2, 3, 4]);
-    expect(nextOpenings(21, 2).map(o => o.level)).toEqual([23, 25]);
-    expect(nextOpenings(36, 3)).toEqual([]);
   });
   it('picks weekly tasks from 2, monthly quests from 6 and bounties from 16', () => {
     const kinds = (level: number) => withPicks([], me, 'a', DAY, level).map(s => s.kind).sort();

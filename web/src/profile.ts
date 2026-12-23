@@ -1,16 +1,11 @@
 // The profile page, opened from the avatar: who the chef is, how far they have come, where home is
 // and what they cook most fondly; the icon picker; edit, main menu and sign out. Numbers come from
 // the saved progress (the rules module), never from this page.
-import { nextOpenings } from './game/levels';
-import { mapList, onMap, starsEver } from './game/mapstars';
-import { MAP_STARS } from './game/tables';
-import { lockHtml, mapRewardHtml, openedHtml } from './opens';
-import { SWITCHES, isOn, turn, type Switch } from './sky';
 import { D, esc } from './core';
 import { currentState, player, setAvatar, signOut } from './player';
 import { closeX } from './art';
 import { asEl, canvas, imgHtml } from './pix';
-import { flagPole, goldStar } from './flagpole';
+import { flagPole } from './flagpole';
 import { onFlagLoad } from './flags';
 import { cuisineAt, homeView, mapReady } from './minimap';
 import { fillFlags, showChefForm, showMenu } from './menu';
@@ -55,18 +50,10 @@ function stats(): [string, number][] {
 const buntingOf = (): string[] => Object.entries(currentState().cuisines).filter(([, c]) => unlocked('bunting', c.stars))
   .sort((a, b) => b[1].stars - a[1].stars || b[1].points - a[1].points).map(([id]) => id);
 
-/** What the star total gives the map: reached or how far along, and the off switches. */
-function mapRows(): string {
-  const n = starsEver(currentState());
-  return mapList(n).map(r => `<div class="nx"><span class="ms">${imgHtml(goldStar(), 'px')}${MAP_STARS[r]}</span><span>${mapRewardHtml(r)}</span>`
-    + (!onMap(r, n) ? `<span class="soft">${n} / ${MAP_STARS[r]}</span>` : SWITCHES.includes(r) ? `<button class="mb sm" data-sw="${r}" aria-pressed="${isOn(r)}">${isOn(r) ? 'On' : 'Off'}</button>` : '<span class="soft">Reached</span>') + '</div>').join('');
-}
-
 export async function openProfile(): Promise<void> {
   const el = $('#profile'), p = player(), prof = p.profile, lv = currentState().level;
   const fav = (D.cuisines as Cuisine[]).find(c => c.id === prof?.favoriteCuisine) ?? null;
   const since = prof?.createdAt ? new Date(prof.createdAt).toLocaleString('en-US', { month: 'long', year: 'numeric' }) : '';
-  const soon = nextOpenings(lv.level, 3);
   const hasHome = prof?.homeX != null && prof.homeY != null;
   el.innerHTML = `<div class="bh"><h2>${esc(prof?.chefName ?? 'Chef')}${prof?.username ? ` <small>@${esc(prof.username)}</small>` : ''}</h2>`
     + `<button class="mb sm" data-a="edit">Edit</button>`
@@ -77,8 +64,6 @@ export async function openProfile(): Promise<void> {
     + `<div class="xp"><i style="width:${lv.next ? (lv.into / lv.next) * 100 : 100}%"></i></div>`
     + `<span class="soft">${lv.next ? `${num(lv.into)} / ${num(lv.next)} XP` : 'Max level'}</span></div></div>`
     + `<div class="pst">${stats().map(([k, v]) => `<div class="st"><b>${num(v)}</b><span>${k}</span></div>`).join('')}</div>`
-    + (soon.length ? `<section class="pc next"><h3>Next levels open</h3>${soon.map(o => `<div class="nx">${lockHtml(o.level)}<span>${openedHtml([o])}</span></div>`).join('')}</section>` : '')
-    + `<section class="pc next"><h3>Stars from every land</h3>${mapRows()}</section>`
     + `<div class="pcards">`
     + `<section class="pc"><h3>Favorite cuisine</h3>${fav
       ? `<div class="pfav"><span class="fb"></span><div><b>${esc(fav.name)}</b><span class="soft">${esc(fav.native)}</span></div></div>`
@@ -131,7 +116,6 @@ export async function openProfile(): Promise<void> {
   const close = () => { el.hidden = true; };
   el.querySelector<HTMLElement>('.x')!.onclick = close;
   el.querySelector<HTMLElement>('[data-a="edit"]')!.onclick = () => { close(); showChefForm(false); };
-  el.querySelectorAll<HTMLElement>('[data-sw]').forEach(b => { b.onclick = () => { const r = b.dataset.sw as Switch; turn(r, !isOn(r)); b.textContent = isOn(r) ? 'On' : 'Off'; b.setAttribute('aria-pressed', String(isOn(r))); }; });
   el.querySelector<HTMLElement>('[data-a="menu"]')!.onclick = () => { close(); showMenu(); };
   el.querySelector<HTMLElement>('[data-a="out"]')!.onclick = () => void signOut();
   el.hidden = false;

@@ -228,6 +228,14 @@ export async function playerDishes(): Promise<CatalogRow[]> {
   if (r.error) throw r.error;
   return (r.data as Record<string, unknown>[]).map(rowOf);
 }
+/** The sprites that some dishes have, whoever drew them; dishes without one are left out. */
+export async function dishSprites(ids: string[]): Promise<Map<string, SpriteData>> {
+  const db = client();
+  if (!db || !ids.length) return new Map();
+  const r = await db.from('dishes').select('id, sprite').in('id', ids);
+  if (r.error) throw r.error;
+  return new Map((r.data as { id: string; sprite: SpriteData | null }[]).flatMap(d => (d.sprite ? [[d.id, d.sprite] as const] : [])));
+}
 /** One dish's current row (to know whether it has a sprite yet). */
 export async function dishRow(id: string): Promise<CatalogRow | null> {
   const db = client();

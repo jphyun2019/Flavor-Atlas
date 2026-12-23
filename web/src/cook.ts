@@ -19,6 +19,7 @@ import { CANT_OPEN, choosePhoto, shrinkPhoto } from './photo';
 import { asEl, imgHtml, up } from './pix';
 import { closeX } from './art';
 import { plateCanvas, spriteCanvas, stepsCanvas } from './spriteCanvas';
+import { dishPicHtml, fillDishPics, spriteOf } from './dishpics';
 import { flagIcon, fillFlags } from './menu';
 import { onFlagLoad } from './flags';
 import type { SpriteData } from './sprite/types';
@@ -116,7 +117,7 @@ const sprImg = (cv: HTMLCanvasElement, cls = 'spr') => imgHtml(cv, cls);
 const pickSprite = (p: Pick): HTMLCanvasElement => {
   const mine = player().dishes.find(d => d.id === p.id);
   if (mine) return spriteCanvas(mine.id, mine.sprite);
-  return p.sprite !== undefined ? spriteCanvas(p.id, p.sprite) : plateCanvas();
+  return spriteCanvas(p.id, p.sprite ?? spriteOf(p.id));
 };
 const cooked = (id: string) => player().state.dishes[id]?.cooks ?? 0;
 
@@ -133,8 +134,8 @@ function head(title: string, back = false): string {
 }
 
 function hitRow(p: Pick): string {
-  const course = countsFor(p, today()), n = cooked(p.id), seen = n > 0 || p.sprite !== undefined;
-  return `<button class="hit" data-id="${esc(p.id)}">${sprImg(up(pickSprite(p)), 'spr' + (seen ? '' : ' dim'))}`
+  const course = countsFor(p, today()), n = cooked(p.id);
+  return `<button class="hit" data-id="${esc(p.id)}">${dishPicHtml(p.id, p.sprite)}`
     + `<span class="nm"><b>${esc(p.name)}</b>${p.native && p.native !== p.name ? `<small>${esc(p.native)}</small>` : ''}`
     + (p.status === 'pending' ? '<small class="pend">Waiting for approval</small>' : n ? `<small>Cooked ${n}x</small>` : '') + (course ? `<small class="onc">Course: ${nextPay(course)}</small>` : '') + '</span>'
     + `<span class="cz">${flagIcon(p.cuisine)}<span>${esc(czName(p.cuisine))}</span></span>`
@@ -256,6 +257,7 @@ function render(): void {
     : s.k === 'error' ? head('Something went wrong', false) + `<div class="cb"><p class="ink">${esc(s.text)}</p><div class="ff"><span class="grow"></span><button class="mb" data-a="retry">Back</button></div></div>`
     : head('Cooked it') + `<div class="cb"><div class="wv"></div><p class="ink wait">${esc(s.text)}</p></div>`;
   fillFlags(el);
+  void fillDishPics(el);
   if (s.k === 'wait') el.querySelector('.wv')!.append(...(s.show === 'draw' ? [0, 1, 2].map(k => { const t = document.createElement('span'); t.className = 'opt'; t.append(painting(k)); return t; }) : [s.show === 'check' ? leafing() : simmer()]));
   enter(el, s.k);
 }
@@ -432,7 +434,7 @@ function onInput(e: Event): void {
     const tmp = document.createElement('div');
     tmp.innerHTML = searchHtml();
     const fresh = tmp.querySelector('.hits');
-    if (hits && fresh) { hits.replaceWith(fresh); fillFlags($('#cook')); }
+    if (hits && fresh) { hits.replaceWith(fresh); fillFlags($('#cook')); void fillDishPics($('#cook')); }
   } else if (t.id === 'nn') newName = t.value;
   else if (t.id === 'nd') newDesc = t.value;
   else if (t.id === 'cd' && screen.k === 'details') $('#cook').querySelector('[data-course]')!.innerHTML = courseLine(screen.t, t.value);

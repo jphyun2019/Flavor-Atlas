@@ -18,5 +18,3 @@ export const OPENINGS: Opening[] = [...new Set([...Object.values(FEATURE_LEVEL),
   .map(level => ({ level, features: at(FEATURE_LEVEL, level), items: at(SHOP_LEVEL, level) }));
 /** What opened on the way from one level to another. */
 export const openedBetween = (was: number, now: number): Opening[] => OPENINGS.filter(o => o.level > was && o.level <= now);
-/** The next `n` levels that open something. */
-export const nextOpenings = (level: number, n: number): Opening[] => OPENINGS.filter(o => o.level > level).slice(0, n);

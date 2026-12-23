@@ -111,7 +111,7 @@ Animals: wandering cat 150, wandering dog 150, fox 200, red panda 250, capybara 
 family 300, dolphins 400, flock of cranes 500, elephant 600, whale 800.
 Travel: hot air balloon 400 (in a flag's colours or plain), camel caravan 600, steam train 1,000 (its track fades in
 ahead and out behind). The caravan and the train go anywhere over land.
-Up to 3 of each of these, at the same price each time.
+One of each (Jonny, 2026-12-23; it was up to 3).
 Home: tent 500, cottage 1,500, farmhouse 4,000, each needing the one before. It stands at the home pin (or in the best
 land without one). One of each to buy, one in use at a time.
 Purchases are final.
