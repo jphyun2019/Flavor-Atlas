@@ -64,7 +64,7 @@ A reward once reached stays, also when deleted cooks lower the stars: the total 
 Built first: lighthouses and day and night (`sky.ts`).
 
 - Every charted land by the sea gets a lighthouse on one of its capes, and more stand round the world.
-- The light follows the clock of the device with fixed hours: dawn from 5, day from 8:30, dusk from 16:30, night from 20:30.
+- The light follows the clock of the device with fixed hours: dawn from 5, day from 8:30, dusk from 18:30, night from 22:00 (Jonny asked for later evenings).
 - Dishes, flags and names keep their colours at night, so the map stays readable.
 - At night windows and boat lanterns are lit, lighthouse beams turn, birds and butterflies rest and fireflies come out.
 - The off switch is on the profile and is kept on the device. The cook that reaches a reward shows it in its scene.
