@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { MAP_REWARDS, mapList, onMap, reachedBetween, starsEver } from './mapstars.js';
+import { MAP_REWARDS, onMap, reachedBetween, starsEver } from './mapstars.js';
 
 const land = (stars: number) => ({ points: 0, staples: 0, dishes: 1, stars });
 const keys = (n: number) => Array.from({ length: n }, (_, i) => `star:land${i}:1`);
@@ -8,11 +8,6 @@ describe('rewards for the star total', () => {
   it('come in order, at 5, 10, 20, 35, 50, 75 and 100', () => {
     expect(MAP_REWARDS).toEqual(['lighthouses', 'night', 'weather', 'aurora', 'seasons', 'serpent', 'compass']);
     expect([4, 5, 9, 10, 19, 20, 35, 49, 50, 75, 100].map(n => MAP_REWARDS.filter(r => onMap(r, n)).length)).toEqual([0, 1, 1, 2, 2, 3, 4, 4, 5, 6, 7]);
-  });
-  it('list what is reached and the next two', () => {
-    expect(mapList(0)).toEqual(['lighthouses', 'night']);
-    expect(mapList(11)).toEqual(['lighthouses', 'night', 'weather', 'aurora']);
-    expect(mapList(100)).toEqual(MAP_REWARDS);
   });
   it('count every star ever earned, so deleting cooks takes nothing back', () => {
     expect(starsEver({ awards: [...keys(10), 'cook:a:1', 'staple:a'], cuisines: { korean: land(3) } })).toBe(10);

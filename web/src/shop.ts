@@ -11,7 +11,7 @@ import { hop, pop, stagger } from './motion';
 import { ApiError, arrangeItem, buyItem, currentState, player } from './player';
 import { coinHtml } from './quests';
 import { RM } from './rm';
-import { SHOP, countOf, hasFlag, kindOf, maxOf, needs, placesFor, itemOf, type ItemId, type ItemKind } from './game/shop';
+import { SHOP, has, hasFlag, kindOf, needs, placesFor, itemOf, type ItemId, type ItemKind } from './game/shop';
 import { SHOP_LEVEL, SHOP_PRICE } from './game/tables';
 import { lockHtml, myLevel } from './opens';
 import { BOATS } from './shopart';
@@ -41,11 +41,11 @@ function tick(): void {
   }
 }
 function itemHtml(id: ItemId, name: string): string {
-  const n = countOf(player().shop, id), price = SHOP_PRICE[id], short = price - player().gold, full = n >= maxOf(id), first = needs(player().shop, id);
+  const price = SHOP_PRICE[id], short = price > player().gold, full = has(player().shop, id), first = needs(player().shop, id);
   const lock = !full && myLevel() < SHOP_LEVEL[id];
-  const foot = full ? `<span class="qk">${maxOf(id) > 1 ? 'All yours' : 'Yours'}</span>` : first ? `<small>${esc(itemOf(first)!.name)} first</small>` : sure === id ? `<span class="mb sm main">Buy ${coinHtml(price)}</span>` : short > 0 ? `<small>${short} more to go</small>` : '';
-  return `<button class="tc sc ${kindOf(id)}${full ? ' took' : sure === id ? ' sure' : short > 0 || first ? ' short' : ''}${lock ? ' locked' : ''}" data-item="${id}"${full || short > 0 || first || lock ? ' disabled' : ''}>`
-    + `${pic(id, null)}<span class="td">${esc(name)}</span><span class="sf">${lock ? lockHtml(SHOP_LEVEL[id]) : sure === id ? foot : `${full ? '' : coinHtml(price)}${foot}`}</span>${n && maxOf(id) > 1 ? `<b class="sn" aria-label="You own ${n}">${n}/${maxOf(id)}</b>` : ''}</button>`;
+  const foot = full ? `<span class="qk">Yours</span>` : first ? `<small>${esc(itemOf(first)!.name)} first</small>` : sure === id ? `<span class="mb sm main">Buy ${coinHtml(price)}</span>` : '';
+  return `<button class="tc sc ${kindOf(id)}${full ? ' took' : sure === id ? ' sure' : short || first ? ' short' : ''}${lock ? ' locked' : ''}" data-item="${id}"${full || short || first || lock ? ' disabled' : ''}>`
+    + `${pic(id, null)}<span class="td">${esc(name)}</span><span class="sf">${lock ? lockHtml(SHOP_LEVEL[id]) : sure === id ? foot : `${full ? '' : coinHtml(price)}${foot}`}</span></button>`;
 }
 const shelf = (kind: ItemKind) => `<section class="qset"><div class="tcs">${SHOP.filter(i => i.kind === kind).map(i => itemHtml(i.id, i.name)).join('')}</div></section>`;
 function ownedHtml(): string {

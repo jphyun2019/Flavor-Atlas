@@ -91,7 +91,7 @@ export const BOUNTY_PRICE = 150;
 export const BOUNTY_DAYS = 30;
 export const BOUNTY_XP = 200;
 
-/** Shop prices in coins (Jonny, 2026-12-22) and how many of each a player can own. */
+/** Shop prices in coins (Jonny, 2026-12-22); one of each to buy. */
 export const SHOP_PRICE = {
   sampan: 150, longtail: 200, outrigger: 200, trawler: 250, gondola: 300, reedboat: 350, junk: 400, dhow: 450,
   longship: 600, dragonboat: 700, steamer: 900, turtleship: 1200,
@@ -112,8 +112,6 @@ export const SHOP_LEVEL: Record<keyof typeof SHOP_PRICE, number> = {
   gondola: 9, turtles: 9, penguins: 9, tent: 10, reedboat: 12, junk: 12, balloon: 13, dhow: 14, dolphins: 14, cranes: 15,
   longship: 17, caravan: 18, dragonboat: 19, cottage: 20, elephant: 21, whale: 21, steamer: 23, train: 26, turtleship: 28, farmhouse: 36,
 };
-/** Homes are bought once. */
-export const SHOP_MAX = 3;
 
 export interface Level {
   level: number;

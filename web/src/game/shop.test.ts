@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { SHOP, arrange, buy as buyAt, placesFor, spentOn, using, type Owned } from './shop';
-import { SHOP_MAX, SHOP_PRICE } from './tables';
+import { SHOP_PRICE } from './tables';
 
 // everything open; levels.test.ts covers what a level holds back
 const TOP = 40;
@@ -12,16 +12,11 @@ describe('shop', () => {
   it('has a price for every item and no price without one', () => {
     expect(SHOP.map(i => i.id).sort()).toEqual(Object.keys(SHOP_PRICE).sort());
   });
-  it('sells up to three of each while the coins last', () => {
-    let owned: Owned[] = [];
-    for (let k = 0; k < SHOP_MAX; k++) {
-      const r = buy(owned, 'sampan', 150, LANDS);
-      if ('no' in r) throw new Error(r.no);
-      owned = r.owned;
-    }
-    expect(spentOn(owned)).toBe(450);
-    expect(buy(owned, 'sampan', 9999, LANDS)).toEqual({ no: 'full' });
-    expect(buy(owned, 'whale', 799, LANDS)).toEqual({ no: 'coins' });
+  it('sells one of each while the coins last', () => {
+    const r = buy([], 'sampan', 150, LANDS) as { owned: Owned[] };
+    expect(spentOn(r.owned)).toBe(150);
+    expect(buy(r.owned, 'sampan', 9999, LANDS)).toEqual({ no: 'full' });
+    expect(buy(r.owned, 'whale', 799, LANDS)).toEqual({ no: 'coins' });
   });
   it('starts boats without a flag and animals in the best land', () => {
     expect(buy([], 'junk', 400, LANDS)).toEqual({ owned: [{ item: 'junk', place: null, out: true }] });

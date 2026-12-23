@@ -5,6 +5,7 @@ import { D, esc } from './core';
 import { Chart } from './chart';
 import { closeX } from './art';
 import { ingName, ingPic, ingShadow, loadDex, type Dex } from './dex';
+import { dishPicHtml, fillDishPics } from './dishpics';
 import { onFlagLoad } from './flags';
 import { flagShort, starRow } from './flagpole';
 import { landName, marksHtml, payHtml, nextPay, sailing } from './course';
@@ -50,7 +51,7 @@ function cardHtml(i: Idea, place: boolean): string {
   const [name, native] = names.get(i.dish) ?? [i.dish, ''], H = hubOf(i.cuisine);
   return `<button class="tc" ${place ? `data-go="${esc(i.cuisine)}"` : `data-cook="${esc(i.dish)}"`}>`
     + (place ? `<span class="tf">${imgHtml(flagShort(i.cuisine), 'px')}<b>${esc(H.c.name)}</b></span>` : '')
-    + `<span class="td">${esc(name)}</span>${!place && native && native !== name ? `<small>${esc(native)}</small>` : ''}<span class="tis">${ingsHtml(i)}</span></button>`;
+    + `<span class="tdp">${dishPicHtml(i.dish)}<span class="td">${esc(name)}</span></span>${!place && native && native !== name ? `<small>${esc(native)}</small>` : ''}<span class="tis">${ingsHtml(i)}</span></button>`;
 }
 
 /** The course to the chosen land: its offer, or how far it is. */
@@ -107,6 +108,7 @@ function panel(): void {
       + (list.length ? `<div class="tcs">${list.map(i => cardHtml(i, false)).join('')}</div>` : `<p class="soft">You have cooked every well-known dish here.</p>`);
     chart?.setMarks([]);
   }
+  void fillDishPics(el);
   stagger(el.querySelectorAll('.tc'), 50);
 }
 function go(cuisine: string | null): void {

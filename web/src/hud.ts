@@ -21,6 +21,7 @@ import { initQueue, openQueue } from './queue';
 import { spriteCanvas } from './spriteCanvas';
 import { initMenu, menuOpen, showMenu, startScreens } from './menu';
 import { initProfile, openProfile } from './profile';
+import { initLevelPages, openLevels, openStars } from './levelpages';
 import { clearLabels } from './landmark';
 import { goldStar } from './flagpole';
 import { installArt } from './art';
@@ -166,6 +167,7 @@ function showLevel(): void {
   $('#rank').textContent = LV.rank;
   $('#xpTxt').textContent = LV.next ? `${LV.into.toLocaleString('en-US')} / ${LV.next.toLocaleString('en-US')} XP` : 'Max level';
   $('#xpFill').style.width = (LV.next ? (LV.into / LV.next) * 100 : 100) + '%';
+  $('#nameTag').setAttribute('aria-label', player().signedIn ? `Levels: ${LV.rank}, level ${LV.level}` : 'Sign in');
   $('#me').title = LV.next ? `Level ${LV.level}: ${LV.into} of ${LV.next} XP` : `Level ${LV.level}`;
 }
 
@@ -185,14 +187,14 @@ let look: (at: { x: number; y: number }) => void = () => {};
 export function setLook(f: typeof look): void {
   look = f;
 }
-const ROOMS = ['#book', '#pantry', '#sheet', '#profile', '#cook', '#queue', '#questRoom', '#travel', '#shop'];
+const ROOMS = ['#book', '#pantry', '#sheet', '#profile', '#levels', '#starRoom', '#cook', '#queue', '#questRoom', '#travel', '#shop'];
 /** Only one full-size room at a time. */
 function closeRooms(keep: string): void {
   endTurn();
   for (const r of ROOMS) if (r !== keep) $(r).hidden = true;
 }
 /** The order rooms sit in, so turning to a later one goes forward. */
-const ORDER = ['#profile', '#cook', '#questRoom', '#book', '#pantry', '#travel', '#shop', '#sheet', '#queue'];
+const ORDER = ['#profile', '#levels', '#starRoom', '#cook', '#questRoom', '#book', '#pantry', '#travel', '#shop', '#sheet', '#queue'];
 /** Open a room (it rises in, styles in motion.css), or turn over to it from the room already open,
  *  like a page. Opening a room closes the map card; the same key again closes the room. */
 function room(sel: string, open: () => Promise<void>): void {
@@ -206,12 +208,14 @@ function room(sel: string, open: () => Promise<void>): void {
   // both pages are up during the turn: no fading on either, and the old one stops taking clicks
   from.classList.add('turning', 'leaving');
   to.classList.add('turning');
+  // the new page may take a moment to load: the old one covers it until the turn starts
+  from.style.zIndex = '5';
   void open().then(async () => {
     const forward = ORDER.indexOf(sel) > ORDER.indexOf(was);
     if (to.hidden) return;
     if (from.hidden) return;
     // the page being moved lies on top: the old one going forward, the new one going back
-    (forward ? from : to).style.zIndex = '5';
+    if (!forward) { from.style.zIndex = ''; to.style.zIndex = '5'; }
     await turn(forward ? from : to, forward ? 'forward' : 'back');
   }).finally(() => {
     from.hidden = true;
@@ -307,6 +311,7 @@ export function buildHud(): void {
   $('#goldN').textContent = player().gold.toLocaleString('en-US');
   $('#goldIcon').replaceChildren(asEl(iCoin()));
   $('#starIcon').replaceChildren(asEl(goldStar(), '', 3));
+  $('#stars').setAttribute('aria-label', 'Stars and what they unlock');
   $('#starN').textContent = String(Object.values(currentState().cuisines).reduce((a, c) => a + c.stars, 0));
   const d = new Date();
   $('#dateTxt').textContent = `${d.toLocaleString('en-US', { weekday: 'short' })} ${d.getMonth() + 1}.${String(d.getDate()).padStart(2, '0')}`;
@@ -316,6 +321,9 @@ export function buildHud(): void {
     avatar: avatarCanvas, cooked, sprites: DSPR, toast,
     pickIcon: id => { const was = icon; icon = id; drawAvatar(); cheer(); return () => { icon = was; drawAvatar(); }; },
   });
+  initLevelPages();
+  $('#nameTag').onclick = () => (player().signedIn ? room('#levels', openLevels) : showMenu());
+  $('#stars').onclick = () => room('#starRoom', openStars);
   $('#avatar').onclick = () => (player().signedIn ? room('#profile', openProfile) : showMenu());
   buildQuests();
   buildDock();

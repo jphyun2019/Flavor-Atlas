@@ -51,6 +51,7 @@ npx --prefix web vite-node tools/shots_course.ts # setting a course, sailing it 
 npx --prefix web vite-node tools/shots_bounty.ts # choosing a bounty, working on it and claiming it (same dev server)
 npx --prefix web vite-node tools/shots_levels.ts # locks for a new chef, the level-up scene and what is next (same dev server)
 npx --prefix web vite-node tools/shots_sky.ts # lighthouses, the map through a day, the star rewards on the profile (same dev server)
+npx --prefix web vite-node tools/shots_pages.ts # every page at one size, levels and stars pages, dish pictures in lists (same dev server)
 npx --prefix web vite-node tools/film.ts [scene] # animation clips: newdish again feast rooms sprites map hud title queue phone (needs ffmpeg)
 npm run sprites && npm run paint && npm run export && npm run plan   # after changing tree sprites or map painting
 npm run all                                   # full map rebuild: geo + sprites + paint + export + plan + check (about 4 minutes)
@@ -84,11 +85,13 @@ module (they start with `// @ts-nocheck`; new modules must be strict TypeScript)
 | `state.ts` | Mutable values shared across modules (`st.sel`, `st.anim`, ...) |
 | `menu.ts` | Title screen and the chef form (sign-up after first Google sign-in, and editing) |
 | `profile.ts` | Profile page from the avatar: rank, stats, favorite cuisine, home, icon picker |
+| `levelpages.ts` | Levels page from the name tag (what each level opens, by rank) and stars page from the star count (what the total gives the map, with its off switches) |
+| `dishpics.ts` | Picture of any dish in a list: the player's own, drawn in code, or asked from the catalog; dark plate when nobody drew it yet |
 | `flagpole.ts` | Map icon of a cuisine: its flag on a pole and the row of five star slots |
 | `grow.ts`, `houses.ts` | What a land shows for its stars: flowers, crops and gold coast (painted in by `land.ts`), animals, and the stall, market or restaurant on its planned plot |
 | `unlocks.ts`, `game/unlocks.ts` | What each star unlocks on its own land: 1 boat with the land's flag, 2 profile bunting, 3 market, 4 gold flag, 5 restaurant and gold coast |
-| `opens.ts`, `game/levels.ts` | What each chef level opens: features and shop items (`FEATURE_LEVEL`, `SHOP_LEVEL` in `tables.ts`). The server refuses what is still locked, pages show it with a lock and its level, and the level-up scene and profile list what opened and what is next. Nothing a player already has closes |
-| `sky.ts`, `game/mapstars.ts`, `game/daylight.ts` | What the star total gives the whole map (`MAP_STARS`): lighthouses at 5, day and night by the player's clock at 10, with lit windows, boat lanterns and fireflies. The total counts the `star:` award keys, so a deleted cook takes nothing back. The night's off switch is on the profile and kept on the device; `?debug&hour=22` holds the clock |
+| `opens.ts`, `game/levels.ts` | What each chef level opens: features and shop items (`FEATURE_LEVEL`, `SHOP_LEVEL` in `tables.ts`). The server refuses what is still locked, pages show it with a lock and its level, the level-up scene lists what opened and the levels page lists everything. Nothing a player already has closes |
+| `sky.ts`, `game/mapstars.ts`, `game/daylight.ts` | What the star total gives the whole map (`MAP_STARS`): lighthouses at 5, day and night by the player's clock at 10, with lit windows, boat lanterns and fireflies. The total counts the `star:` award keys, so a deleted cook takes nothing back. The night's off switch is on the stars page and kept on the device; `?debug&hour=22` holds the clock |
 | `weather.ts`, `game/weather.ts` | Rain, storms, snow and fog from 20 stars: fronts placed by the clock, the month and the latitude, with an off switch like the night's (`SWITCHES` in `sky.ts`). `drawWet` lays shadows, puddles and snow on the ground and on the trees (`planted` in `land.ts`), `drawWeather` the clouds and what falls, `drawLightning` goes over the dusk |
 | `seasons.ts`, `game/seasons.ts` | The four seasons at 50 stars, by the real month: snow, blossom, autumn colours (south six months apart, tropics unchanged). `land.ts` asks it for each pixel's colour and each tree's look while it puts the map together, so nothing runs per frame but falling leaves. The colours in `LAND` must match the climate palettes of `tools/paint_map.py`. `st.season` is the month painted or null; `?debug&month=10` holds it |
 | `wonders.ts` | Northern lights and shooting stars at 35 stars, the sea serpent at 75 (a new spot in the deep ocean each day) and the gold compass at 100 |
@@ -96,9 +99,9 @@ module (they start with `// @ts-nocheck`; new modules must be strict TypeScript)
 | `minimap.ts` | Small world map for picking and showing a home (map units, same as the endpoint) |
 | `motion.ts`, `motion.css` | UI motion: `play`, `pop`, `hop`, `stagger`, `fillBar`, button presses; panels enter and leave in CSS |
 | `fx.ts` | Particles over the page (sparks, dust, steam, stars, XP orbs, confetti) |
-| `pages.ts`, `icons.ts` | The page leaf between rooms; animated toolbar icons and waiting pictures |
+| `pages.ts`, `icons.ts` | The page leaf between rooms (every page has the class `pg`, which gives them all the same size; keep it so); animated toolbar icons and waiting pictures |
 | `quests.ts`, `game/quests.ts` | Weekly tasks and monthly quests: the dropdown by the name and the quests page; picking, counting and wording in `game/` (`questbook.ts` is generated by `tools/export_dex.py`). The server saves each pick in `progress.quests` and pays a finished one only once it is claimed; an unfinished card opens the page that helps (`openGoal` in `hud.ts`) |
-| `shop.ts`, `game/shop.ts` | The shop page: buying (two taps), flags and lands for what is owned, putting things away. The server saves `progress.shop`; coins left are earned minus spent |
+| `shop.ts`, `game/shop.ts` | The shop page: buying (two taps, one of each thing), flags and lands for what is owned, putting things away. The server saves `progress.shop`; coins left are earned minus spent |
 | `fleet.ts` | Everything bought on the map: where boats, animals, the balloon, caravan and train go, the track, and the home (`st.home`, which dishes and trees keep clear of) |
 | `shopart.ts`, `lifeart.ts`, `homeart.ts` | Their pixels as plain grids: boats and first animals; more animals and travel; the home |
 | `travel.ts`, `chart.ts` | Travel page: the sea chart, courses and dish ideas for new lands (`game/ideas.ts` picks them from `generated/ideas.json`, good first dishes from `data/research/first_dishes.txt` ahead of the rest; they never give points) |

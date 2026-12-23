@@ -1,7 +1,7 @@
-// The shop: what coins buy, how many of each, and where a bought thing lives. Everything here is
+// The shop: what coins buy (one of each), and where a bought thing lives. Everything here is
 // looks only. The server runs these rules and saves the result in the player's progress; coins left
 // are always the coins the awards paid minus the prices of what is owned.
-import { SHOP_LEVEL, SHOP_MAX, SHOP_PRICE } from './tables.js';
+import { SHOP_LEVEL, SHOP_PRICE } from './tables.js';
 
 export type ItemId = keyof typeof SHOP_PRICE;
 /** A boat or balloon can fly the flag of a land with a star; an animal can live in or off any charted
@@ -40,13 +40,12 @@ export const SHOP: { id: ItemId; name: string; kind: ItemKind }[] = [
 ];
 export const itemOf = (id: unknown): (typeof SHOP)[number] | undefined => SHOP.find(i => i.id === id);
 export const kindOf = (id: ItemId): ItemKind => itemOf(id)!.kind;
-/** Homes: one of each to buy, and only one in use at a time. */
+/** Homes: only one in use at a time. */
 export const single = (kind: ItemKind): boolean => kind === 'home';
-export const maxOf = (id: ItemId): number => (single(kindOf(id)) ? 1 : SHOP_MAX);
 export const hasFlag = (id: ItemId): boolean => kindOf(id) === 'boat' || id === 'balloon';
 /** Homes grow in this order; each one needs the one before it. */
 const HOMES: ItemId[] = ['tent', 'cottage', 'farmhouse'];
-export const needs = (owned: Owned[], id: ItemId): ItemId | null => { const before = HOMES[HOMES.indexOf(id) - 1]; return before && !countOf(owned, before) ? before : null; };
+export const needs = (owned: Owned[], id: ItemId): ItemId | null => { const before = HOMES[HOMES.indexOf(id) - 1]; return before && !has(owned, before) ? before : null; };
 /** The one of a kind that is in use. */
 export const using = (owned: Owned[], kind: ItemKind): ItemId | null => owned.find(o => o.out && kindOf(o.item) === kind)?.item ?? null;
 
@@ -61,7 +60,7 @@ export interface Owned {
 type Lands = Record<string, { stars: number; points: number }>;
 
 export const spentOn = (owned: Owned[]): number => owned.reduce((t, o) => t + (SHOP_PRICE[o.item] ?? 0), 0);
-export const countOf = (owned: Owned[], item: ItemId): number => owned.filter(o => o.item === item).length;
+export const has = (owned: Owned[], item: ItemId): boolean => owned.some(o => o.item === item);
 
 /** Lands an item can go to, best first. */
 export function placesFor(item: ItemId, lands: Lands): string[] {
@@ -74,9 +73,9 @@ export function placesFor(item: ItemId, lands: Lands): string[] {
 /** `list` with the nth thing in use and any other of its kind put away, for kinds used one at a time. */
 const only = (list: Owned[], n: number): Owned[] => (single(kindOf(list[n].item)) && list[n].out ? list.map((o, i) => (i !== n && kindOf(o.item) === kindOf(list[n].item) ? { ...o, out: false } : o)) : list);
 
-/** Buy one more: an animal starts in the best land, the rest without a place, and a home is used at once. */
+/** Buy a thing not owned yet: an animal starts in the best land, the rest without a place, and a home is used at once. */
 export function buy(owned: Owned[], item: ItemId, coins: number, lands: Lands, level: number): { owned: Owned[] } | { no: 'coins' | 'full' | 'needs' | 'level' } {
-  if (countOf(owned, item) >= maxOf(item)) return { no: 'full' };
+  if (has(owned, item)) return { no: 'full' };
   if (level < SHOP_LEVEL[item]) return { no: 'level' };
   if (needs(owned, item)) return { no: 'needs' };
   if (coins < SHOP_PRICE[item]) return { no: 'coins' };
