@@ -272,6 +272,8 @@ describe('cook logging with sprites', () => {
     expect(p.cuisines.korean?.points ?? 0).toBe(0);
     expect(p.awards).toContain('cook:bulgogi:1');
     expect((await s.profile(A))?.avatarDish).toBeNull();
+    expect((await patchProfile(s, A, { look: '4-3-0' }, NOW)).body).toMatchObject({ profile: { look: '4-3-0' } });
+    for (const look of ['5-0-0', '1-0', 3, null]) expect((await patchProfile(s, A, { look }, NOW)).status).toBe(400);
     // cooking it again earns nothing for the same first-cook award
     const again = await postCook(s, A, { dish: 'bulgogi', at: AT }, NOW);
     expect((again.body as { progress: { xp: number } }).progress.xp).toBe(xp);

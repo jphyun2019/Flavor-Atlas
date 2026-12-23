@@ -38,7 +38,7 @@ const cook = (r: Row): CookRow => ({
   note: (r.note as string) ?? null, clientId: (r.client_id as string) ?? null, photo: (r.photo_path as string) ?? null,
 });
 const profile = (r: Row): Profile => ({
-  id: r.id as string, chefName: (r.chef_name as string) ?? null, username: (r.username as string) ?? null, avatarDish: (r.avatar_dish as string) ?? null,
+  id: r.id as string, chefName: (r.chef_name as string) ?? null, username: (r.username as string) ?? null, avatarDish: (r.avatar_dish as string) ?? null, look: (r.look as string) ?? null,
   homeX: (r.home_x as number) ?? null, homeY: (r.home_y as number) ?? null, favoriteCuisine: (r.favorite_cuisine as string) ?? null,
   onboardedAt: (r.onboarded_at as string) ?? null, createdAt: r.created_at as string,
 });
@@ -186,6 +186,7 @@ export function supabaseStore(db: SupabaseClient = serviceClient()): Store {
       if (p.chefName !== undefined) row.chef_name = p.chefName;
       if (p.username !== undefined) row.username = p.username;
       if (p.avatarDish !== undefined) row.avatar_dish = p.avatarDish;
+      if (p.look !== undefined) row.look = p.look;
       if (p.homeX !== undefined) row.home_x = p.homeX;
       if (p.homeY !== undefined) row.home_y = p.homeY;
       if (p.favoriteCuisine !== undefined) row.favorite_cuisine = p.favoriteCuisine;

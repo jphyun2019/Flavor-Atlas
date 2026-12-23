@@ -80,8 +80,14 @@ export const WEEK_BONUS_COIN = 10;
 export const SHOP_PRICE = {
   sampan: 150, longtail: 200, outrigger: 200, trawler: 250, gondola: 300, reedboat: 350, junk: 400, dhow: 450,
   longship: 600, dragonboat: 700, steamer: 900, turtleship: 1200,
-  cat: 150, dog: 150, turtles: 300, cranes: 500, whale: 800,
+  cat: 150, dog: 150, fox: 200, redpanda: 250, capybara: 250, turtles: 300, penguins: 300, dolphins: 400, cranes: 500, elephant: 600, whale: 800,
+  balloon: 400, caravan: 600, train: 1000,
+  tent: 500, cottage: 1500, farmhouse: 4000,
+  bandana: 100, strawhat: 150, beret: 150, toque: 250, goldtoque: 400,
+  whiteapron: 100, stripeapron: 150, denimapron: 200, checkapron: 250,
+  rope: 100, bamboo: 150, porcelain: 200, laurel: 300, tomato: 400,
 } as const;
+/** Homes and things to wear are bought once. */
 export const SHOP_MAX = 3;
 
 export interface Level {

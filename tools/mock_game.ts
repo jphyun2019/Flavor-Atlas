@@ -45,7 +45,7 @@ const PLAYER_DISHES: Row[] = [
 ];
 const cooks = CD.dishes.flatMap(d => Array.from({ length: d.count }, () => ({ dish: d.id })));
 const me = (pending: number | null) => ({
-  profile: { id: UID, chefName: 'Jonny', username: 'jonny', avatarDish: null, homeX: null, homeY: null, favoriteCuisine: 'korean', onboardedAt: NOW, createdAt: '2026-12-16T00:00:00Z' },
+  profile: { id: UID, chefName: 'Jonny', username: 'jonny', avatarDish: null, look: null as string | null, homeX: null, homeY: null, favoriteCuisine: 'korean', onboardedAt: NOW, createdAt: '2026-12-16T00:00:00Z' },
   progress, notices: [], ai: pending === null ? { checks: 2, sprites: 4 } : { checks: null, sprites: null },
   ...(pending === null ? {} : { pendingCount: pending }),
 });
@@ -97,7 +97,7 @@ const xpAt = (level: number) => LEVEL_COST.slice(0, level - 1).reduce((a, b) => 
 export const errs: string[] = [];
 /** Every photo the page sent. */
 export const uploads: Buffer[] = [];
-export async function page(b: any, w: number, h: number, opts: { pending?: number | null; reward?: unknown; spike?: boolean; clock?: boolean; signedOut?: boolean; /** Star counts to show instead of the scored ones. */ stars?: Record<string, number>; /** Start this far below a level. */ below?: [level: number, xp: number]; /** Photo uploads fail. */ noPhotos?: boolean; /** The new dish, cooked twice, was just approved. */ approved?: boolean; /** Pretend it is this day, with its quests (from 2026-12-28). */ day?: string; /** Cooks already logged that day. */ cooked?: string[]; /** Coins on top of the scored ones. */ coins?: number; /** Already bought. */ shop?: Owned[] } = {}): Promise<any> {
+export async function page(b: any, w: number, h: number, opts: { pending?: number | null; reward?: unknown; spike?: boolean; clock?: boolean; signedOut?: boolean; /** Star counts to show instead of the scored ones. */ stars?: Record<string, number>; /** Start this far below a level. */ below?: [level: number, xp: number]; /** Photo uploads fail. */ noPhotos?: boolean; /** The new dish, cooked twice, was just approved. */ approved?: boolean; /** Pretend it is this day, with its quests (from 2026-12-28). */ day?: string; /** Cooks already logged that day. */ cooked?: string[]; /** Coins on top of the scored ones. */ coins?: number; /** Already bought. */ shop?: Owned[]; /** Home pin. */ home?: [number, number] } = {}): Promise<any> {
   const p = await b.newPage({ viewport: { width: w, height: h } });
   p.on('pageerror', (e: Error) => errs.push(e.message));
   if (opts.clock) await p.clock.install();
@@ -161,6 +161,7 @@ export async function page(b: any, w: number, h: number, opts: { pending?: numbe
       await r.fulfill({ status: opts.noPhotos ? 500 : 200, contentType: 'application/json', body: JSON.stringify(opts.noPhotos ? { error: 'server error' } : { photo: path2 }) });
       return;
     }
+    if (path === '/api/profile' && r.request().postDataJSON()?.look) { await r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ profile: { ...me(null).profile, look: r.request().postDataJSON().look } }) }); return; }
     if (path === '/api/profile' && r.request().postDataJSON()?.seenNotices) notices = [];
     if (path === '/api/me' && r.request().method() === 'POST') {
       const body = r.request().postDataJSON(), r0 = (status: number, b: unknown) => r.fulfill({ status, contentType: 'application/json', body: JSON.stringify(b) });
@@ -178,7 +179,7 @@ export async function page(b: any, w: number, h: number, opts: { pending?: numbe
       return;
     }
     const map: Record<string, unknown> = {
-      '/api/me': { ...me(opts.pending ?? null), notices, progress: { ...withStars(saveWith(extra, lift, on), opts.stars), gold: wallet(), shop } }, '/api/sprites/draft': OPTIONS, '/api/admin/pending': QUEUE,
+      '/api/me': { ...me(opts.pending ?? null), ...(opts.home ? { profile: { ...me(null).profile, homeX: opts.home[0], homeY: opts.home[1] } } : {}), notices, progress: { ...withStars(saveWith(extra, lift, on), opts.stars), gold: wallet(), shop } }, '/api/sprites/draft': OPTIONS, '/api/admin/pending': QUEUE,
       '/api/dishes/check': { verdict: 'new', checkId: 'k1', reason: 'A Korean home side dish of potatoes braised with soy and garlic; not on the list yet.', close: [{ id: 'gamja_jorim', name: 'Gamja jorim', native: '감자조림', cuisines: ['korean'], sprite: null }],
         draft: { cuisine: 'korean', name: 'Gamja bokkeum', native: '감자볶음', roman: 'gamja bokkeum', english: 'Stir-fried potato strips', category: 'side', ingredients: ['sesame_oil', 'garlic'] } },
     };

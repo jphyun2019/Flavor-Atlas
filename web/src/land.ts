@@ -46,6 +46,8 @@ function* composeSteps(){
  for(const[x,y,t,ow]of AR.props){const m=AR.meta[t];if(!m)continue;const[ax,ay,w,h,base]=m;
   if(DS.some(([dx,dy])=>Math.abs(dx-x)<w*.5+14&&y-dy>-12&&y-dy<h+10))continue;
   const hi=idmap[ow],pl=hubs[hi];if(pl?.disc&&Math.abs(pl.bx/FS-x)<w*.45+12&&y-pl.by/FS>-24&&y-pl.by/FS<h+4)continue;
+  // nothing grows on or in front of the chef's home
+  const hm=st.home;if(hm&&Math.abs(hm.x/FS-x)<w*.45+hm.hw&&y-hm.y/FS>-hm.up&&y-hm.y/FS<h+6)continue;
   const mu=hi<0||mute[hi],x0=Math.round(x-w/2),y0=Math.round(y-base);
   // ground colour under the tree: grass blades over the roots are drawn from it, and leaves lean toward it
   const gp=(Math.min(FH-1,Math.round(y)+1)*FW+Math.max(0,Math.min(FW-1,Math.round(x))))*4,G0=d[gp],G1=d[gp+1],G2=d[gp+2];
