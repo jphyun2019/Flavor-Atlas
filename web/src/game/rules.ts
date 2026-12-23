@@ -3,8 +3,9 @@
 import {
   BACKDATE_DAYS, COOK_XP, DAILY_CAP, ingredientLevel, ingredientLevelXp, NEW_CUISINE_XP, REGION_POINTS, REGION_STAR_XP,
   REPEAT_XP, STAPLE_BONUS_XP, STAPLE_COOKS, STAR_POINTS, STAR_STAPLES,
-  LEVEL_COST, levelFor, type Level,
+  LEVEL_COST, levelFor, type Level, ingredientLevelCoin, NEW_DISH_COIN, QUEST_PAY, REGION_STAR_COIN, TASK_COIN, WEEK_BONUS_COIN,
 } from './tables.js';
+import { questRun, type QuestSet } from './quests.js';
 import type { Cook, Dish, RulesData, Size } from './types.js';
 
 export interface DishState {
@@ -51,10 +52,13 @@ export interface GameState {
   events: GameEvent[];
   /**
    * Keys of every award this log earns, each paid once per player ever: `cook:<dish>:<n>`,
-   * `staple:<dish>`, `cuisine:<cuisine>`, `star:<cuisine>:<k>`, `inglevel:<ingredient>:<k>`.
+   * `staple:<dish>`, `cuisine:<cuisine>`, `star:<cuisine>:<k>`, `inglevel:<ingredient>:<k>`,
+   * `quest:<month>:<size>`, `task:<week>:<n>`, `week:<week>` (all three tasks).
    * The server keeps keys already paid when a later log no longer earns them (see keptXp).
    */
   awards: string[];
+  /** The quests passed in, with their progress. */
+  quests: QuestSet[];
 }
 
 /** XP an award key is worth at today's table values; 0 for an unknown key. */
@@ -67,9 +71,27 @@ export function awardXp(key: string): number {
     case 'cuisine': return a ? NEW_CUISINE_XP : 0;
     case 'star': return Number.isInteger(n) && n >= 1 && n <= 5 ? REGION_STAR_XP * n : 0;
     case 'inglevel': return Number.isInteger(n) && n >= 1 ? ingredientLevelXp(n) : 0;
+    case 'quest': return QUEST_PAY[b as keyof typeof QUEST_PAY]?.xp ?? 0;
     default: return 0;
   }
 }
+
+/** Coins an award key is worth at today's table values. */
+export function awardCoin(key: string): number {
+  const [kind, a, b] = key.split(':');
+  const n = Number(b);
+  switch (kind) {
+    case 'cook': return n === 1 ? NEW_DISH_COIN : 0;
+    case 'star': return Number.isInteger(n) && n >= 1 && n <= 5 ? REGION_STAR_COIN * n : 0;
+    case 'inglevel': return Number.isInteger(n) && n >= 1 ? ingredientLevelCoin(n) : 0;
+    case 'quest': return QUEST_PAY[b as keyof typeof QUEST_PAY]?.coin ?? 0;
+    case 'task': return a ? TASK_COIN : 0;
+    case 'week': return a ? WEEK_BONUS_COIN : 0;
+    default: return 0;
+  }
+}
+/** Every coin ever earned. */
+export const coinsOf = (awards: string[]): number => awards.reduce((t, k) => t + awardCoin(k), 0);
 
 /** Earned XP is never taken back: the union of keys already paid and keys the log earns now. */
 export function keptXp(stored: string[], derived: string[]): { awards: string[]; xp: number } {
@@ -105,12 +127,15 @@ function starsFor(size: Size, points: number, staples: number): number {
   return stars;
 }
 
-export function derive(dishes: Dish[], cooks: Cook[], data: RulesData): GameState {
+/** `quests`: the player's saved picks, whose progress is worked out along the way. */
+export function derive(dishes: Dish[], cooks: Cook[], data: RulesData, quests: QuestSet[] = []): GameState {
   const dishById = new Map(dishes.map(d => [d.id, d]));
-  const state: GameState = { xp: 0, level: levelFor(0), dishes: {}, cuisines: {}, ingredients: {}, events: [], awards: [] };
+  const state: GameState = { xp: 0, level: levelFor(0), dishes: {}, cuisines: {}, ingredients: {}, events: [], awards: [], quests: [] };
   const earn = (key: string) => { state.awards.push(key); state.xp += awardXp(key); };
   for (const d of dishes) state.dishes[d.id] = { cooks: 0, rewarded: 0, staple: false, first: null };
   for (const id of Object.keys(data.size)) state.cuisines[id] = { points: 0, staples: 0, dishes: 0, stars: 0 };
+
+  const run = questRun(quests, earn);
 
   const perDay = new Map<string, number>();
   const use = new Map<string, { cooks: number; dishes: Set<string>; cuisines: Set<string> }>();
@@ -159,12 +184,14 @@ export function derive(dishes: Dish[], cooks: Cook[], data: RulesData): GameStat
       state.events.push({ kind: 'staple', dishId: d.id, cook: n });
     }
 
+    const charted: string[] = [];
     for (const cid of d.cuisines) {
       const cs = state.cuisines[cid];
       const size = data.size[cid];
       if (!cs || !size) continue;
       if (nth === 1 && cs.dishes++ === 0) {
         earn(`cuisine:${cid}`);
+        charted.push(cid);
         state.events.push({ kind: 'new_cuisine', cuisine: cid, cook: n });
       }
       if (nth <= STAPLE_COOKS) cs.points += REGION_POINTS[nth - 1];
@@ -193,12 +220,18 @@ export function derive(dishes: Dish[], cooks: Cook[], data: RulesData): GameStat
       state.ingredients[ing] = { score, ...lv };
     }
 
+    // undated cooks (imports) belong to no week or month
+    if (c.at !== null && c.loggedAt !== null && !c.imported) {
+      run.cook({ dish: d, day: c.at.slice(0, 10), loggedAt: c.loggedAt, nth, charted, cuisines: state.cuisines, ingredients: state.ingredients });
+    }
+
     const level = levelFor(state.xp);
     for (let l = state.level.level + 1; l <= level.level; l++) {
       state.events.push({ kind: 'level_up', level: l, rank: levelFor(levelXp(l)).rank, cook: n });
     }
     state.level = level;
   });
+  state.quests = run.result(state);
 
   return state;
 }

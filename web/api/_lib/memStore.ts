@@ -31,7 +31,7 @@ export function memStore(seed: Partial<MemSeed> = {}): Store & {
 } {
   const s = { ...DEFAULT, ...seed };
   const catalog: (CatalogDish & Partial<Pick<PendingDish, 'proposal' | 'createdAt'>>)[] = s.dishes.map(d => ({
-    sprite: null, aliases: [], category: null, native: null, roman: null, english: null, ...structuredClone(d),
+    sprite: null, aliases: [], category: null, rarity: null, native: null, roman: null, english: null, ...structuredClone(d),
   }));
   const drafts: SpriteDraft[] = [];
   const ai: (AiCallStart & Partial<AiCallEnd> & { id: string })[] = [];
@@ -55,7 +55,7 @@ export function memStore(seed: Partial<MemSeed> = {}): Store & {
     async insertDish(id, d, addedBy) {
       const row: CatalogDish = {
         id, name: d.name, cuisines: d.cuisines, ingredients: d.ingredients, status: 'live', source: 'player', addedBy,
-        sprite: null, aliases: [], category: d.category, native: d.native ?? null, roman: d.roman ?? null, english: d.english ?? null,
+        sprite: null, aliases: [], category: d.category, rarity: null, native: d.native ?? null, roman: d.roman ?? null, english: d.english ?? null,
       };
       catalog.push(row);
       return clone(row);
@@ -134,7 +134,7 @@ export function memStore(seed: Partial<MemSeed> = {}): Store & {
       if (catalog.some(x => x.id === id || nameKey(x.name, x.cuisines) === nameKey(d.name, d.cuisines))) throw new TakenError('dish exists');
       const row = {
         id, name: d.name, cuisines: d.cuisines, ingredients: d.ingredients, status: 'pending' as const, source: 'player' as const, addedBy,
-        sprite: clone(d.sprite), aliases: [], category: d.category, native: d.native ?? null, roman: d.roman ?? null, english: d.english ?? null,
+        sprite: clone(d.sprite), aliases: [], category: d.category, rarity: null, native: d.native ?? null, roman: d.roman ?? null, english: d.english ?? null,
         proposal: clone(d.proposal), createdAt: d.proposal.createdAt,
       };
       catalog.push(row);

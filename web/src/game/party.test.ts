@@ -83,7 +83,7 @@ describe('partyOf', () => {
     expect(p.awards.map(a => [a.key, a.xp])).toEqual([['cook:a:1', 30], ['cuisine:thai', 50], ['star:thai:1', 25], ['inglevel:garlic:2', 20]]);
   });
   it('falls back to one amount when the keys do not explain the XP', () => {
-    expect(partyOf('a', save(100), save(140, { awards: ['cook:a:1'] })).awards).toEqual([{ key: 'other', kind: 'other', id: '', n: 1, xp: 40 }]);
+    expect(partyOf('a', save(100), save(140, { awards: ['cook:a:1'] })).awards).toEqual([{ key: 'other', kind: 'other', id: '', n: 1, xp: 40, coin: 0 }]);
     expect(partyOf('a', save(100), save(100)).awards).toEqual([]);
   });
 });

@@ -104,11 +104,10 @@ function buildQuests(): void {
   $('#questN').textContent = questCount();
   $('#questIcon').replaceChildren(asEl(iScroll()));
   const chip = $('#questChip'), list = $('#questList');
-  list.innerHTML = questListHtml();
   chip.onclick = () => {
     list.hidden = !list.hidden;
     chip.setAttribute('aria-expanded', String(!list.hidden));
-    if (!list.hidden) questsIn(list);
+    if (!list.hidden) { list.innerHTML = questListHtml(); questsIn(list); }
   };
 }
 
@@ -165,7 +164,7 @@ function syncDock(): void {
   if ($('#queue').hidden && waiting === 0) $('#queueChip').hidden = true;
 }
 
-// every button opens a page; Share and Market join when they have one (PLAN.md Phases 8 and 6)
+// every button opens a page; the shop (PLAN.md Phase 6) and Share (Phase 8) join when they have one
 const ITEMS: DockItem[] = [
   { key: 'E', label: 'Cooked it', icon: iPot, act: () => room('#cook', () => openCook()), main: true, room: '#cook' },
   { key: '1', label: 'Quests', icon: iScroll, act: () => room('#questRoom', openQuests), room: '#questRoom' },
@@ -241,6 +240,7 @@ export function buildHud(): void {
   $('#xpTxt').textContent = LV.next ? `${LV.into.toLocaleString('en-US')} / ${LV.next.toLocaleString('en-US')} XP` : 'Max level';
   $('#xpFill').style.width = (LV.next ? (LV.into / LV.next) * 100 : 100) + '%';
   $('#me').title = LV.next ? `Level ${LV.level}: ${LV.into} of ${LV.next} XP` : `Level ${LV.level}`;
+  $('#goldN').textContent = player().gold.toLocaleString('en-US');
   $('#goldIcon').replaceChildren(asEl(iCoin()));
   $('#starIcon').replaceChildren(asEl(goldStar(), '', 3));
   $('#starN').textContent = String(Object.values(currentState().cuisines).reduce((a, c) => a + c.stars, 0));

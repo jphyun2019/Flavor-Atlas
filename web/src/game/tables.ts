@@ -1,5 +1,5 @@
 // Every scoring constant, from docs/superpowers/specs/2026-12-15-rules-module-design.md.
-// These numbers are final by design; do not retune them.
+// and 2026-12-22-quests-and-coins-design.md. Only change a number when Jonny asks for it.
 import type { Size } from './types.js';
 
 /** Region points for a dish's 1st, 2nd and 3rd rewarded cook. Nothing after it is a staple. */
@@ -50,14 +50,32 @@ export const RANKS = [
 ] as const;
 export const MAX_LEVEL = 40;
 
-/** LEVEL_COST[n - 1] is the XP to go from level n to n + 1. */
 /** Bump when any scoring rule or number changes: saved progress with an older version is recomputed. */
-export const RULES_VERSION = 3;
+export const RULES_VERSION = 4;
 
-export const LEVEL_COST: readonly number[] = Array.from(
-  { length: MAX_LEVEL - 1 },
-  (_, i) => Math.round((100 * 1.08 ** i) / 10) * 10,
-);
+/** Levels up to this one cost 8% more each; every level after it costs 20% more, so Executive Chef takes
+ *  about 5 years of 3 cooks a week with quests (Jonny, 2026-12-22). */
+const STEEP_FROM = 20;
+/** LEVEL_COST[n - 1] is the XP to go from level n to n + 1. */
+export const LEVEL_COST: readonly number[] = Array.from({ length: MAX_LEVEL - 1 }, (_, i) => {
+  const early = Math.min(i, STEEP_FROM - 1);
+  return Math.round((100 * 1.08 ** early * 1.2 ** (i - early)) / 10) * 10;
+});
+
+/** Coins (Jonny, 2026-12-22), paid once per award key like XP and spent only on looks. */
+export const NEW_DISH_COIN = 10;
+export const REGION_STAR_COIN = 20;
+export const ingredientLevelCoin = (n: number): number => Math.min(25, 5 * n);
+
+/** Monthly quests, one of each size. `cooks` is the most cooks a quest of that size may need. */
+export const QUEST_PAY = {
+  small: { cooks: 1, coin: 30, xp: 60 },
+  medium: { cooks: 2, coin: 60, xp: 100 },
+  big: { cooks: 5, coin: 100, xp: 150 },
+} as const;
+/** Each weekly task, and the extra for finishing all three. Coins only. */
+export const TASK_COIN = 10;
+export const WEEK_BONUS_COIN = 10;
 
 export interface Level {
   level: number;

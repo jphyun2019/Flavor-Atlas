@@ -1,15 +1,16 @@
 // What a cook changed, as a list of things to celebrate. It only compares two saved snapshots the
 // server wrote; it never works out points itself. Pure, so the order and the numbers are tested.
 import { INGREDIENT_LEVEL_STEP, STAR_POINTS, levelFor } from './tables.js';
-import { awardXp, nextStar, type CuisineState, type GameState, type IngredientState } from './rules.js';
+import { awardCoin, awardXp, nextStar, type CuisineState, type GameState, type IngredientState } from './rules.js';
+import { questKey, type Goal, type QuestSet } from './quests.js';
 import type { Size } from './types.js';
 
 /** A saved progress snapshot, as the server returns it. */
-export type Snapshot = Pick<GameState, 'xp' | 'cuisines' | 'ingredients' | 'dishes'> & { awards?: string[] };
+export type Snapshot = Pick<GameState, 'xp' | 'cuisines' | 'ingredients' | 'dishes'> & { awards?: string[]; quests?: QuestSet[] };
 
-/** One reason this cook paid XP, from the award keys the server added to the save. `n` is the cook,
+/** One reason this cook paid XP or coins, from the award keys the server added to the save. `n` is the cook,
  *  star or level number. `other` stands for the whole amount when the keys do not explain it. */
-export interface Award { key: string; kind: 'cook' | 'staple' | 'cuisine' | 'star' | 'inglevel' | 'other'; id: string; n: number; xp: number }
+export interface Award { key: string; kind: 'cook' | 'staple' | 'cuisine' | 'star' | 'inglevel' | 'quest' | 'task' | 'week' | 'other'; id: string; n: number; xp: number; coin: number; /** What the quest or task asked for. */ goal?: Goal }
 
 /** One stretch of the XP bar, inside a single level (percent of the bar). */
 export interface BarRun { level: number; from: number; to: number; xpFrom: number; xpTo: number; next: number | null }
@@ -19,9 +20,11 @@ export interface MeterRun { from: number; to: number; at: number; goal: number |
 /** Progress a cook made on a region or an ingredient, whether or not it reached a star or level. */
 export type Gain =
   | { kind: 'cuisine'; id: string; stars: number; was: number; fresh: boolean; staplesLeft: number; add: number; runs: MeterRun[] }
-  | { kind: 'ingredient'; id: string; level: number; was: number; add: number; runs: MeterRun[] };
+  | { kind: 'ingredient'; id: string; level: number; was: number; add: number; runs: MeterRun[] }
+  | { kind: 'quest'; id: string; set: QuestSet['kind']; goal: Goal; done: boolean; add: number; runs: MeterRun[] };
 export interface Party {
   xp: number;
+  coins: number;
   runs: BarRun[];
   levelUp: { level: number; rank: string; newRank: boolean } | null;
   /** Where the XP came from, in the order to show it; the amounts add up to `xp`. */
@@ -32,7 +35,7 @@ export interface Party {
   staple: boolean;
   /** The first dish from this cuisine: its land gets its colour. */
   newCuisine: string | null;
-  /** The dish's region first, then other regions it counts for, then ingredients (level-ups first). */
+  /** The dish's region first, then other regions it counts for, then quests and weekly tasks (finished ones first), then ingredients (level-ups first). */
   gains: Gain[];
   /** False when the cook was saved past the daily cap, or waits for approval. */
   paid: boolean;
@@ -59,17 +62,27 @@ function levelRuns(was: IngredientState | undefined, now: IngredientState): Mete
   return runs;
 }
 
-const KINDS: Award['kind'][] = ['cook', 'staple', 'cuisine', 'star', 'inglevel', 'other'];
+const KINDS: Award['kind'][] = ['cook', 'staple', 'cuisine', 'star', 'inglevel', 'quest', 'task', 'week', 'other'];
 /** The award keys the server added, with what each paid; `order` lists ids as the gains show them. */
 function awardsOf(before: Snapshot | null, after: Snapshot, xp: number, order: string[]): Award[] {
-  if (xp <= 0) return [];
+  const goals = new Map((after.quests ?? []).flatMap(s => s.quests.map(q => [questKey(s, q.slot), q.goal] as const)));
   const had = new Set(before?.awards ?? []);
   const list = (after.awards ?? []).filter(k => !had.has(k)).map((key): Award => {
     const [kind, id, n] = key.split(':');
-    return { key, kind: kind as Award['kind'], id, n: Number(n ?? 1), xp: awardXp(key) };
-  }).filter(a => a.xp > 0);
-  if (list.reduce((t, a) => t + a.xp, 0) !== xp) return [{ key: 'other', kind: 'other', id: '', n: 1, xp }];
+    return { key, kind: kind as Award['kind'], id, n: Number(n ?? 1) || 1, xp: awardXp(key), coin: awardCoin(key), ...(goals.has(key) ? { goal: goals.get(key) } : {}) };
+  }).filter(a => a.xp > 0 || a.coin > 0);
+  if (list.reduce((t, a) => t + a.xp, 0) !== xp) return xp > 0 ? [{ key: 'other', kind: 'other', id: '', n: 1, xp, coin: 0 }] : [];
   return list.sort((a, b) => KINDS.indexOf(a.kind) - KINDS.indexOf(b.kind) || order.indexOf(a.id) - order.indexOf(b.id) || a.n - b.n);
+}
+
+/** Quests and tasks this cook moved. */
+function questGains(before: Snapshot | null, after: Snapshot): Gain[] {
+  const was = new Map((before?.quests ?? []).flatMap(s => s.quests.map(q => [questKey(s, q.slot), q] as const)));
+  return (after.quests ?? []).flatMap(s => s.quests.flatMap((q): Gain[] => {
+    const id = questKey(s, q.slot), old = was.get(id), n0 = old?.n ?? 0, goal = q.goal.of;
+    if (!(q.n > n0 || (q.done && !old?.done))) return [];
+    return [{ kind: 'quest', id, set: s.kind, goal: q.goal, done: q.done, add: q.n - n0, runs: [{ from: pct(n0, goal), to: pct(q.n, goal), at: q.n, goal }] }];
+  })).sort((a, b) => a.kind === 'quest' && b.kind === 'quest' ? Number(b.done) - Number(a.done) || Number(b.set === 'month') - Number(a.set === 'month') : 0);
 }
 
 /** `home` is the dish's own cuisine: a rewarded cook always shows it, even when its points stood still. */
@@ -102,9 +115,9 @@ export function partyOf(dish: string, before: Snapshot | null, after: Snapshot, 
   }
   const up = (g: { level: number; was: number }) => Number(g.level > g.was);
   ings.sort((p, q) => up(q) - up(p) || q.level - p.level);
-  const gains: Gain[] = [...regions, ...ings];
+  const gains: Gain[] = [...regions, ...questGains(before, after), ...ings], awards = awardsOf(before, after, xp, gains.map(g => g.id));
   return {
-    xp, runs, awards: awardsOf(before, after, xp, gains.map(g => g.id)), levelUp: z.level > a.level ? { level: z.level, rank: z.rank, newRank: z.rank !== a.rank } : null,
+    xp, coins: awards.reduce((t, a) => t + a.coin, 0), runs, awards, levelUp: z.level > a.level ? { level: z.level, rank: z.rank, newRank: z.rank !== a.rank } : null,
     cooks: Math.min(3, d1?.rewarded ?? 0), firstCook: (d0?.cooks ?? 0) === 0, staple: Boolean(d1?.staple && !d0?.staple),
     newCuisine, gains, paid,
   };

@@ -9,7 +9,7 @@ import type { DishDraft } from './dishDraft.js';
 import { draftOf } from './dishDraft.js';
 import { CATEGORIES, COOKS_PER_DAY, IMPORTS_PER_DAY, when, type Result } from './handlers.js';
 import { seedOf } from '../../src/sprite/engine.js';
-import { recompute } from './progress.js';
+import { readyFor, recompute } from './progress.js';
 import { SPRITE_MODEL } from './spriteGen.js';
 import { TakenError, type CatalogDish, type Store } from './store.js';
 import { checkCook, slugId } from './validate.js';
@@ -193,7 +193,7 @@ export async function submitDish(s: Store, uid: string, body: unknown, now: stri
   const chk = await s.check(body.checkId, uid, now);
   const draft = chk ? draftOf(chk.verdict) : null;
   if (!chk || !draft) return err(400, 'that check has expired; start again');
-  const probe = { id: '', name: '', cuisines: [], ingredients: [], status: 'live', source: 'player', addedBy: null, sprite: null, aliases: [], category: null, native: null, roman: null, english: null } as CatalogDish;
+  const probe = { id: '', name: '', cuisines: [], ingredients: [], status: 'live', source: 'player', addedBy: null, sprite: null, aliases: [], category: null, rarity: null, native: null, roman: null, english: null } as CatalogDish;
   const at = imported ? null : body.at as string;
   const problem = checkCook({ dish: '', at }, probe, now);
   if (problem) return err(400, problem);
@@ -232,7 +232,7 @@ export async function submitDish(s: Store, uid: string, body: unknown, now: stri
   }
   // two submits at once can both pass the count above; the later one is undone
   if (!admin && (await s.pendingCount(uid)) > PENDING_MAX) { await s.deleteDish(id); return err(429, 'pending_limit'); }
-  const before = await s.progress(uid);
+  const before = await readyFor(s, uid, at, now);
   let cook;
   try {
     cook = await s.insertCook({

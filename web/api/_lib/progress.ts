@@ -1,9 +1,11 @@
 // Progress snapshots: the server reruns the rules module over a player's cook log and saves the
 // result. Players can read their snapshot but never write it.
-import { awardXp, derive, keptXp, type GameState } from '../../src/game/rules.js';
+import { awardXp, coinsOf, derive, keptXp, type GameState } from '../../src/game/rules.js';
+import { addDays, keepDone, needsPick, swapped, withPicks, type QuestSet, type Standing } from '../../src/game/quests.js';
 import { levelFor, RULES_VERSION } from '../../src/game/tables.js';
 import type { Snapshot } from '../../src/game/party.js';
 import type { Cook, Dish } from '../../src/game/types.js';
+import { parseOffset } from './validate.js';
 import type { CookRow, ProgressRow, Store } from './store.js';
 
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -22,11 +24,11 @@ export function toRulesCook(c: CookRow): Cook {
 }
 
 /** Reads the player's whole log; the result scores it, with the cooks of `held` dishes paying nothing. */
-async function scorer(store: Store, player: string): Promise<(held?: string[]) => GameState> {
+async function scorer(store: Store, player: string): Promise<{ score: (quests: QuestSet[], held?: string[]) => GameState; standing: () => Standing }> {
   const [cooks, gone] = await Promise.all([store.cooks(player), store.deletedCooks(player)]);
   const ids = [...new Set(cooks.map(c => c.dish))];
   const [catalog, size] = await Promise.all([store.dishes(ids), store.cuisineSizes()]);
-  const dishes: Dish[] = catalog.map(d => ({ id: d.id, cuisines: d.cuisines, flavors: d.ingredients }));
+  const dishes: Dish[] = catalog.map(d => ({ id: d.id, cuisines: d.cuisines, flavors: d.ingredients, category: d.category, rarity: d.rarity }));
   // only cooks of live dishes pay; pending, rejected and hidden ones still take a daily slot
   const live = new Set(catalog.filter(d => d.status === 'live').map(d => d.id));
   // deleted cooks first: on a tie in log time they keep their slots
@@ -34,22 +36,45 @@ async function scorer(store: Store, player: string): Promise<(held?: string[]) =
     ...gone.filter(c => c.cookedAt !== null).map(c => ({ ...toRulesCook(c), pays: false, deleted: true })),
     ...cooks.map(c => ({ ...toRulesCook(c), pays: live.has(c.dish) && !held.includes(c.dish) })),
   ];
-  return (held = []) => derive(dishes, log(held), { size });
+  const score = (quests: QuestSet[], held: string[] = []) => derive(dishes, log(held), { size }, quests);
+  return { score, standing: () => ({ dishes: dishes.filter(d => live.has(d.id)), state: score([]), size }) };
 }
 
-/** Rerun the rules over the player's whole log and save the snapshot. */
-export async function recompute(store: Store, player: string, now: string): Promise<ProgressRow> {
-  const gs = (await scorer(store, player))();
-  const old = await store.progress(player);
+/** The player's calendar day: the one they say it is when it can be right somewhere on Earth, else the UTC one. */
+export function dayOf(said: string | null | undefined, now: string): string {
+  const utc = now.slice(0, 10);
+  return said && [addDays(utc, -1), utc, addDays(utc, 1)].includes(said) ? said : utc;
+}
+
+/** Rerun the rules over the player's whole log and save the snapshot. With `today`, quests are picked for a
+ *  week or month that has none yet; `swap` trades one of a month's quests. */
+export async function recompute(store: Store, player: string, now: string, today?: string, swap?: { period: string; slot: string }): Promise<ProgressRow> {
+  const [{ score, standing }, old] = await Promise.all([scorer(store, player), store.progress(player)]);
+  let sets = old?.quests ?? [];
+  if (today && needsPick(sets, today)) sets = withPicks(sets, standing(), player, today);
+  if (swap) sets = swapped(sets, standing(), player, swap.period, swap.slot, now) ?? sets;
+  const gs = score(sets);
   // XP is earned once per award key and kept, even if the cook behind it is later deleted
   const kept = keptXp(old?.awards ?? [], gs.awards);
   const row: ProgressRow = {
-    player, xp: kept.xp, level: levelFor(kept.xp).level, gold: 0,
+    player, xp: kept.xp, level: levelFor(kept.xp).level, gold: coinsOf(kept.awards),
     cuisines: gs.cuisines, ingredients: gs.ingredients, dishes: gs.dishes,
-    quests: old?.quests ?? [], awards: kept.awards, rulesVersion: RULES_VERSION, updatedAt: now,
+    quests: keepDone(gs.quests, kept.awards), awards: kept.awards, rulesVersion: RULES_VERSION, updatedAt: now,
   };
   await store.saveProgress(row);
   return row;
+}
+
+/** The player's save, brought up to date first if the rules changed or a new week or month needs its quests. */
+export async function ready(store: Store, player: string, now: string, today: string): Promise<ProgressRow> {
+  const p = await store.progress(player);
+  return !p || p.rulesVersion < RULES_VERSION || needsPick(p.quests, today) ? recompute(store, player, now, today) : p;
+}
+
+/** The save just before a cook at local time `at` (null: undated), with the quests of the day it is logged. */
+export async function readyFor(store: Store, player: string, at: string | null, now: string): Promise<ProgressRow | null> {
+  const offset = at === null ? null : parseOffset(at);
+  return offset === null ? store.progress(player) : ready(store, player, now, new Date(Date.parse(now) + offset * 60_000).toISOString().slice(0, 10));
 }
 
 /**
@@ -59,14 +84,14 @@ export async function recompute(store: Store, player: string, now: string): Prom
  */
 export async function approvalRewards(store: Store, player: string, dishes: string[], saved: ProgressRow): Promise<({ before: Snapshot; after: Snapshot } | null)[]> {
   if (!dishes.length) return [];
-  const score = await scorer(store, player);
+  const { score } = await scorer(store, player);
   const out: ({ before: Snapshot; after: Snapshot } | null)[] = [];
-  let gs = score(), after: Snapshot = { xp: saved.xp, cuisines: saved.cuisines, ingredients: saved.ingredients, dishes: saved.dishes, awards: saved.awards };
+  let gs = score(saved.quests), after: Snapshot = { xp: saved.xp, quests: saved.quests, cuisines: saved.cuisines, ingredients: saved.ingredients, dishes: saved.dishes, awards: saved.awards };
   // backwards from today's save: each step puts one more dish back in the queue
   for (let i = dishes.length - 1; i >= 0; i--) {
-    const was = score(dishes.slice(i)), unpaid = new Set(was.awards), paid = new Set(gs.awards.filter(k => !unpaid.has(k)));
+    const was = score(saved.quests, dishes.slice(i)), unpaid = new Set(was.awards), paid = new Set(gs.awards.filter(k => !unpaid.has(k)));
     const awards = after.awards!.filter(k => !paid.has(k));
-    const before: Snapshot = { xp: awards.reduce((t, k) => t + awardXp(k), 0), cuisines: was.cuisines, ingredients: was.ingredients, dishes: was.dishes, awards };
+    const before: Snapshot = { xp: awards.reduce((t, k) => t + awardXp(k), 0), quests: keepDone(was.quests, awards), cuisines: was.cuisines, ingredients: was.ingredients, dishes: was.dishes, awards };
     out.unshift((gs.dishes[dishes[i]]?.rewarded ?? 0) > (was.dishes[dishes[i]]?.rewarded ?? 0) ? { before, after } : null);
     gs = was; after = before;
   }
@@ -75,5 +100,5 @@ export async function approvalRewards(store: Store, player: string, dishes: stri
 
 /** The snapshot in the shape the site's modules read. Events are not saved. */
 export function toGameState(p: Pick<ProgressRow, 'xp' | 'cuisines' | 'ingredients' | 'dishes'>): GameState {
-  return { xp: p.xp, level: levelFor(p.xp), cuisines: p.cuisines, ingredients: p.ingredients, dishes: p.dishes, events: [], awards: [] };
+  return { xp: p.xp, level: levelFor(p.xp), cuisines: p.cuisines, ingredients: p.ingredients, dishes: p.dishes, events: [], awards: [], quests: [] };
 }

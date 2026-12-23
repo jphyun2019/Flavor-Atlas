@@ -7,6 +7,9 @@ export interface Dish {
   id: string;
   cuisines: string[];
   flavors: string[];
+  /** Read only by quests ("cook a soup", "cook a rare dish"). */
+  category?: string | null;
+  rarity?: string | null;
 }
 
 /**

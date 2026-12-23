@@ -1,8 +1,7 @@
 // Endpoint logic, independent of HTTP and of Supabase so it can be tested with memStore.
-import { RULES_VERSION } from '../../src/game/tables.js';
 import { aiLeft, allowance } from './ai.js';
 import { dropPhoto } from './photo.js';
-import { approvalRewards, recompute } from './progress.js';
+import { approvalRewards, dayOf, ready, readyFor, recompute } from './progress.js';
 import { SPRITE_MODEL } from './spriteGen.js';
 import { TakenError, type Profile, type Store } from './store.js';
 import { checkCook, normName, parseOffset, slugId } from './validate.js';
@@ -50,13 +49,12 @@ async function defaultUsername(s: Store, name: string | undefined): Promise<stri
 }
 
 /** `signInName` is the name from the Google account, used once as the chef name of a new profile. */
-export async function getMe(s: Store, uid: string, now: string, signInName?: string, admin = false): Promise<Result> {
+export async function getMe(s: Store, uid: string, now: string, signInName?: string, admin = false, today?: string | null): Promise<Result> {
   const profile = (await s.profile(uid)) ?? (await s.upsertProfile({ id: uid, chefName: defaultChefName(signInName), username: await defaultUsername(s, signInName) }).catch(e => {
       if (e instanceof TakenError) return s.upsertProfile({ id: uid, chefName: defaultChefName(signInName) });
       throw e;
     }));
-  let progress = await s.progress(uid);
-  if (!progress || progress.rulesVersion < RULES_VERSION) progress = await recompute(s, uid, now);
+  const progress = await ready(s, uid, now, dayOf(today, now));
   // shown until the site marks them seen (PATCH /api/profile { seenNotices }), so a lost response loses none
   const unseen = await s.notices(uid);
   const approved = [...new Set(unseen.filter(n => n.kind === 'approved').map(n => n.dish))].slice(0, APPROVALS_SHOWN);
@@ -69,6 +67,19 @@ export async function getMe(s: Store, uid: string, now: string, signInName?: str
   const [checks, sprites] = await Promise.all([aiLeft(s, uid, 'check', now, admin), aiLeft(s, uid, 'sprite', now, admin)]);
   const ai = { checks, sprites };
   return ok(admin ? { profile, progress, notices, ai, pendingCount: (await s.pendingDishes()).length } : { profile, progress, notices, ai });
+}
+
+/** POST /api/me { swap: { period, slot } }: trade one unfinished quest of this month for another, once a month. */
+export async function postSwap(s: Store, uid: string, body: unknown, now: string, today?: string | null): Promise<Result> {
+  const swap = isObj(body) && isObj(body.swap) ? body.swap : null;
+  if (!swap || typeof swap.period !== 'string' || typeof swap.slot !== 'string') return err(400, 'expected { swap: { period, slot } }');
+  const day = dayOf(today, now), { period, slot } = swap as { period: string; slot: string };
+  const set = (await ready(s, uid, now, day)).quests.find(x => x.kind === 'month' && x.period === period);
+  const quest = set?.quests.find(q => q.slot === slot);
+  if (!set || !quest || period !== day.slice(0, 7)) return err(404, 'no such quest this month');
+  if (set.swapped) return err(409, 'this month\'s swap is used');
+  if (quest.done) return err(409, 'that quest is already done');
+  return ok({ progress: await recompute(s, uid, now, day, { period, slot }) });
 }
 
 /** The map's size in its own units (the Patterson world in geo.json); a home must lie inside it. */
@@ -176,7 +187,8 @@ export async function postCook(s: Store, uid: string, body: unknown, now: string
     }
   }
 
-  const before = await s.progress(uid);
+  // the week or month this cook starts gets its quests before the cook counts toward them
+  const before = await readyFor(s, uid, imported ? null : body.at as string, now);
   let cook;
   try {
     cook = await s.insertCook({
