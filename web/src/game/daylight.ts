@@ -5,7 +5,7 @@ export interface Light { tint: [number, number, number]; /** 0 by day, 1 at nigh
 /** Hour, red, green, blue, lamps. The night is blue but light enough to read the map. */
 const DAY: readonly (readonly [number, number, number, number, number])[] = [
   [0, 92, 108, 178, 1], [5, 92, 108, 178, 1], [6, 186, 150, 186, 0.7], [7, 255, 222, 196, 0], [8.5, 255, 255, 255, 0],
-  [18.5, 255, 255, 255, 0], [20, 255, 210, 162, 0.2], [21, 216, 146, 160, 0.8], [22, 92, 108, 178, 1], [24, 92, 108, 178, 1],
+  [18.5, 255, 255, 255, 0], [20, 255, 210, 162, 0.2], [20.75, 216, 146, 160, 0.8], [22, 92, 108, 178, 1], [24, 92, 108, 178, 1],
 ];
 /** `hour` runs from 0 to 24, with minutes as a fraction. */
 export function lightAt(hour: number): Light {
