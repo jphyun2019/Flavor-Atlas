@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { deleteCook, postCook } from './handlers.js';
 import { memStore } from './memStore.js';
+import { veteran } from './veteran.js';
 import { PHOTO_BYTES, cleanJpeg, setPhoto } from './photo.js';
 
 const A = '00000000-0000-0000-0000-00000000000a', B = '00000000-0000-0000-0000-00000000000b';
@@ -28,7 +29,7 @@ describe('cleanJpeg', () => {
 
 describe('setPhoto', () => {
   const start = async () => {
-    const s = memStore();
+    const s = await veteran(A);
     const r = await postCook(s, A, { dish: 'bulgogi', at: AT, clientId: crypto.randomUUID() }, NOW);
     return { s, id: (r.body as { cook: { id: string } }).cook.id };
   };

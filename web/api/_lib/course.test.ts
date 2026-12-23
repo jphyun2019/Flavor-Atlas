@@ -1,15 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { deleteCook, postCook, postQuest } from './handlers.js';
-import { memStore } from './memStore.js';
-import { recompute } from './progress.js';
+import type { memStore } from './memStore.js';
 import type { ProgressRow } from './store.js';
+import { veteran } from './veteran.js';
 
 const A = '00000000-0000-0000-0000-00000000000a', SET = '2026-12-23T12:00:00.000Z', LATER = '2026-12-23T20:00:00.000Z';
 async function rich(coins = 30) {
-  const s = memStore();
-  const p = await recompute(s, A, SET);
-  await s.saveProgress({ ...p, awards: Array.from({ length: coins }, (_, i) => `cook:d${i}:1`) });
-  return s;
+  return veteran(A, SET, Array.from({ length: coins }, (_, i) => `cook:d${i}:1`));
 }
 const post = async (s: ReturnType<typeof memStore>, course: unknown) => { const r = await postQuest(s, A, { course }, SET, '2026-12-23'); return { status: r.status, p: (r.body as { progress: ProgressRow }).progress }; };
 

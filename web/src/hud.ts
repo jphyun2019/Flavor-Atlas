@@ -153,7 +153,7 @@ function payOut(from: { x: number; y: number }, coins: number, xp: number): void
     drawAvatar();
     const up = LV.level > was.level;
     fillBar($('#xpFill'), 0, up || !was.next ? 0 : (was.into / was.next) * 100);
-    if (up) { cheer(); await levelUp({ level: LV.level, rank: LV.rank, newRank: LV.rank !== was.rank }); }
+    if (up) { cheer(); await levelUp({ level: LV.level, rank: LV.rank, newRank: LV.rank !== was.rank }, was.level); }
   });
 }
 /** Coins spent: the count runs down. */

@@ -10,7 +10,8 @@ import { flagShort, starRow } from './flagpole';
 import { landName, marksHtml, payHtml, nextPay, sailing } from './course';
 import { coinHtml } from './quests';
 import { STAR, burst, mid } from './fx';
-import { courseOf, isDone, offer } from './game/course';
+import { lockOf, myLevel, open } from './opens';
+import { courseOf, isDone, offer, wouldWait } from './game/course';
 import { COURSE_COOKS, COURSE_DONE_XP, COURSE_PRICE, COURSE_XP } from './game/tables';
 import { ideasFor, voyages, type Idea, type Ideas } from './game/ideas';
 import { hop, pop, stagger } from './motion';
@@ -55,13 +56,14 @@ function cardHtml(i: Idea, place: boolean): string {
 /** The course to the chosen land: its offer, or how far it is. */
 function courseHtml(land: string): string {
   if (!player().signedIn) return '';
-  const all = currentState().courses, c = courseOf(all, land), o = offer(all, land, currentState().cuisines), other = sailing();
+  const all = currentState().courses, c = courseOf(all, land), o = offer(all, land, currentState().cuisines), parked = wouldWait(all, myLevel()).filter(x => x !== c);
   if (o === 'stars') return '';
   const box = (text: string, right: string) => `<div class="cr">${text}${sorry ? `<span class="ferr">${esc(sorry)}</span>` : right}</div>`;
-  const waits = other && other !== c ? `<small>Your ${esc(landName(other.land))} course will wait at ${other.n} of ${COURSE_COOKS}.</small>` : '';
+  const waits = parked.map(x => `<small>Your ${esc(landName(x.land))} course will wait at ${x.n} of ${COURSE_COOKS}.</small>`).join('');
   if (c && isDone(c)) return box(`${marksHtml(c.n)}<span class="ct">Course finished</span>`, '');
   if (c && o === 'now') return box(`${marksHtml(c.n)}<span class="ct">${c.n} of ${COURSE_COOKS}</span>`, `<span class="cp">Next cook ${nextPay(c)}</span>`);
   if (c) return box(`${marksHtml(c.n)}<span class="ct">${c.n} of ${COURSE_COOKS}${waits}</span>`, '<button class="mb sm main" data-set>Sail on</button>');
+  if (!open('course')) return box(`<span class="ct">Set course for extra XP here</span>`, lockOf('course'));
   const short = COURSE_PRICE - player().gold;
   return box(`<span class="ct"><span>Your next ${COURSE_COOKS} cooks here each pay ${payHtml(COURSE_XP)}</span><span>The last one pays +${COURSE_DONE_XP} XP more</span>${waits}</span>`,
     short > 0 ? `<span class="cp">${coinHtml(COURSE_PRICE)}<small>${short} more to go</small></span>` : `<button class="mb sm main" data-set>${sure ? 'Pay' : 'Set course'} ${coinHtml(COURSE_PRICE)}</button>`);
@@ -122,7 +124,7 @@ function chartWidth(box: HTMLElement): number {
 }
 
 /** `to`: a land to plot the course to right away; left out, the one being sailed; null: ideas for new lands. */
-export async function openTravel(to: string | null | undefined = sailing()?.land): Promise<void> {
+export async function openTravel(to: string | null | undefined = sailing()[0]?.land): Promise<void> {
   const el = $('#travel');
   el.innerHTML = `<div class="bh"><h2>Travel</h2><button class="x" aria-label="Close">${imgHtml(closeX(), 'px')}</button></div>`
     + `<div class="cb tb"><div class="tm"><span class="mtag" hidden></span></div><div class="tp"></div></div>`;

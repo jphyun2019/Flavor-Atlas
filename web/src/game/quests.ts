@@ -2,6 +2,7 @@
 // Pure, like rules.ts, which replays the log through `questRun` and pays the award keys. A pick is saved
 // with the player's progress when its week or month starts; its progress is always worked out again.
 // Spec: docs/superpowers/specs/2026-12-22-quests-and-coins-design.md
+import { isOpen, swapsAt } from './levels.js';
 import { FIRST_USES, KINDS, RARE, REGION } from './questbook.js';
 import { BOUNTY_DAYS, INGREDIENT_LEVEL_STEP, QUEST_PAY, STAPLE_COOKS, STAR_POINTS, STAR_STAPLES } from './tables.js';
 import type { CuisineState, DishState, IngredientState } from './rules.js';
@@ -43,8 +44,8 @@ export interface QuestSet {
   /** The week's Monday (2026-12-28) or the month (2027-01), in the player's own calendar. */
   period: string;
   quests: Quest[];
-  /** The month's one free swap is used. */
-  swapped?: true;
+  /** Free swaps used this month; `true` is one, from before there could be two. */
+  swapped?: true | number;
   /** When a bounty was paid for, and the player's calendar day then. Nothing counts toward it before. */
   taken?: { at: string; day: string };
 }
@@ -275,35 +276,37 @@ function pickWeek({ dishes, state }: Standing, player: string, period: string, l
 
 /** The weeks and months this player should have by now and does not. The week and month a cook could still
  *  be backdated into are included once the player has older ones. */
-function missing(sets: QuestSet[], today: string): Pick<QuestSet, 'kind' | 'period'>[] {
+function missing(sets: QuestSet[], today: string, level: number): Pick<QuestSet, 'kind' | 'period'>[] {
   const out: Pick<QuestSet, 'kind' | 'period'>[] = [];
   for (const [kind, of, first] of [['week', weekOf, FIRST_WEEK], ['month', monthOf, FIRST_MONTH]] as const) {
+    if (!isOpen(kind === 'week' ? 'weekly' : 'monthly', level)) continue;
     const mine = sets.filter(s => s.kind === kind).map(s => s.period);
     const want = mine.some(p => p < of(today)) ? [of(addDays(today, -7)), of(today)] : [of(today)];
     for (const period of new Set(want)) if (period >= first && !mine.includes(period)) out.push({ kind, period });
   }
   return out;
 }
-export const needsPick = (sets: QuestSet[], today: string): boolean => missing(sets, today).length > 0;
+export const needsPick = (sets: QuestSet[], today: string, level: number): boolean => missing(sets, today, level).length > 0;
 
 /** The player's sets with any new week or month picked, newest first, and old ones dropped once nothing in them waits to be claimed. */
-export function withPicks(sets: QuestSet[], p: Standing, player: string, today: string): QuestSet[] {
+export function withPicks(sets: QuestSet[], p: Standing, player: string, today: string, level: number): QuestSet[] {
   const all = sets.filter(s => s.kind === 'bounty' || startOf(s) >= addDays(today, -KEEP_DAYS) || s.quests.some(canClaim));
-  for (const m of missing(all, today)) {
+  for (const m of missing(all, today, level)) {
     const last = all.filter(s => s.kind === m.kind && s.period < m.period).sort((a, b) => b.period.localeCompare(a.period))[0];
     all.push(m.kind === 'week' ? pickWeek(p, player, m.period, last) : pickMonth(p, player, m.period, last));
   }
   return all.sort((a, b) => b.period.localeCompare(a.period) || a.kind.localeCompare(b.kind));
 }
 
-/** Trades one unfinished quest of a month for another of the same size, once a month; null when it cannot be. */
-export function swapped(sets: QuestSet[], p: Standing, player: string, period: string, slot: string, now: string): QuestSet[] | null {
+export const swapsUsed = (s: QuestSet): number => Number(s.swapped ?? 0);
+/** Trades one unfinished quest of a month for another of the same size, once a month (twice from the level that opens it); null when it cannot be. */
+export function swapped(sets: QuestSet[], p: Standing, player: string, period: string, slot: string, now: string, level: number): QuestSet[] | null {
   const s = sets.find(x => x.kind === 'month' && x.period === period), old = s?.quests.find(q => q.slot === slot);
-  if (!s || !old || s.swapped || old.done) return null;
+  if (!s || !old || swapsUsed(s) >= swapsAt(level) || old.done) return null;
   const all = monthOptions(p), others = s.quests.filter(q => q !== old).map((q): Option => all.find(o => same(o.goal, q.goal)) ?? { kind: kindOf(q.goal), about: aboutOf(q.goal), cooks: 0, goal: q.goal });
   // the same thing at another number is not a swap either
-  const o = pickQuest(all.filter(x => !(x.kind === kindOf(old.goal) && x.about === aboutOf(old.goal))), slot as QuestSize, others, [old.goal], dice(`${player}|${period}|swap`));
-  return sets.map(x => x !== s ? x : { ...s, swapped: true, quests: s.quests.map(q => q === old ? { ...quest(old.slot, o.goal), since: now } : q) });
+  const o = pickQuest(all.filter(x => !(x.kind === kindOf(old.goal) && x.about === aboutOf(old.goal))), slot as QuestSize, others, [old.goal], dice(`${player}|${period}|swap${swapsUsed(s) || ''}`));
+  return sets.map(x => x !== s ? x : { ...s, swapped: swapsUsed(s) + 1, quests: s.quests.map(q => q === old ? { ...quest(old.slot, o.goal), since: now } : q) });
 }
 const kindOf = (g: Goal): string => g.t !== 'dish' ? g.t : g.first ? 'region' : g.category ? 'kind' : g.rare ? 'rare' : 'cuisine';
 const aboutOf = (g: Goal): string => g.t === 'dish' ? g.cuisine ?? g.region ?? '' : g.t === 'staple' ? g.dish : g.t === 'star' ? g.cuisine : g.t === 'use' || g.t === 'level' ? g.ingredient : '';

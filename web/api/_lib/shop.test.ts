@@ -1,15 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { postCook, postQuest } from './handlers.js';
-import { memStore } from './memStore.js';
+import type { memStore } from './memStore.js';
 import { recompute } from './progress.js';
 import type { ProgressRow } from './store.js';
+import { veteran } from './veteran.js';
 
 const A = '00000000-0000-0000-0000-00000000000a', NOW = '2026-12-23T12:00:00.000Z';
 /** A player with some coins: a few old awards, kept like any other. */
 async function rich() {
-  const s = memStore();
-  const p = await recompute(s, A, NOW);
-  await s.saveProgress({ ...p, awards: Array.from({ length: 32 }, (_, i) => `cook:d${i}:1`) });
+  const s = await veteran(A, NOW, Array.from({ length: 32 }, (_, i) => `cook:d${i}:1`));
   await postCook(s, A, { dish: 'bulgogi', imported: true, clientId: crypto.randomUUID() }, NOW);
   return s;
 }

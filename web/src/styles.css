@@ -251,10 +251,9 @@ button.row:hover{background:rgba(242,182,50,.16)}
  transition:transform .28s cubic-bezier(.3,.7,.3,1),filter .28s}
 .it.unk{pointer-events:none}
 /* back row: raised and dimmed; .swap trades the two rows of one shelf */
-.it.bk,.stock.swap .it:not(.bk,.keep){--y:-30px;z-index:1;filter:brightness(.6) saturate(.75)}
+.it.bk,.stock.swap .it:not(.bk){--y:-30px;z-index:1;filter:brightness(.6) saturate(.75)}
 .stock.swap .it.bk{--y:0px;z-index:2;filter:none}
-.it.keep{margin-right:36px}
-.it.got:hover,.it.keep:hover{--h:-4px;z-index:5}
+.it.got:hover{--h:-4px;z-index:5}
 .room .stock .it.on{--h:-4px;z-index:4;filter:brightness(1.18) drop-shadow(0 0 3px rgba(255,226,160,.7))}
 @media (prefers-reduced-motion:reduce){.it{transition:none}}
 .room .glow{position:absolute;inset:0;z-index:2;pointer-events:none;
@@ -691,3 +690,23 @@ p.onc:empty{display:none}
  .wp.cc .qp{margin-right:0}
  .wp.cc::after,.wp .qp i,.qpage .th .sg{display:none!important}
 }
+
+/* what a level opens: the lock on closed things, and the pictures of what just opened */
+.lk{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.lk i{font-style:normal}
+.lk .px,.th .lk .px,.phf .lk .px,.hph:disabled .px{width:20px;height:24px}
+.seg button:has(.lk){display:flex;align-items:center;gap:8px;cursor:default}
+.op{display:inline-flex;align-items:center;gap:8px}
+.opp{display:grid;place-items:center;min-width:32px;height:44px}
+.opp .px{max-width:88px;max-height:44px;object-fit:contain}
+.sc.locked{filter:none;cursor:default}
+.sc.locked .sp{opacity:.45}
+.qset.shut .th{color:var(--dsoft)}
+.qset.shut .lk{margin-left:auto}
+.nx{display:flex;align-items:center;gap:16px;min-height:48px}
+.nx>.lk{flex:none;width:104px}
+.nx>span:last-child{display:flex;flex-wrap:wrap;gap:0 20px}
+.nx .opp{width:64px}
+.nx .opp .px{max-width:64px}
+.pops{scroll-margin-bottom:88px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 20px}
+@media (max-width:640px){.seg .lk>span{display:none}.seg button:has(.lk){gap:2px}#pantry .bh:has(.lk) h2{font:var(--t-name)}}

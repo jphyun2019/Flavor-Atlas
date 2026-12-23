@@ -519,8 +519,8 @@ export function entryFrame(kind: string): string {
   });
 }
 
-/** A small padlock for undiscovered entries, 10 x 12. */
-export function iLock(): HTMLCanvasElement {
+/** A small padlock, 10 x 12: dark for undiscovered entries, brass for things a level opens. */
+export function iLock(brass = false): HTMLCanvasElement {
   const { cv, c } = canvas(10, 12);
   sprite(c, [
     '..kkkkkk..',
@@ -535,6 +535,6 @@ export function iLock(): HTMLCanvasElement {
     'kMMMMMMMDk',
     'kDDDDDDDDk',
     'kkkkkkkkkk',
-  ], { k: '#0c0806', L: '#5a4a40', H: '#7a6a5c', M: '#4a3c32', D: '#2e241e' }, 0, 0);
+  ], brass ? { k: '#3a2410', L: '#b9b2a4', H: '#f2cc78', M: '#cf9a3c', D: '#94641f' } : { k: '#0c0806', L: '#5a4a40', H: '#7a6a5c', M: '#4a3c32', D: '#2e241e' }, 0, 0);
   return cv;
 }

@@ -2,9 +2,15 @@ import { describe, expect, it } from 'vitest';
 import CD from '../../../data/cuisine_data.json';
 import { inputsFromData } from './fromData.js';
 import { FIRST_USES, REGION } from './questbook.js';
-import { addDays, claim, daysLeft, keepDone, needsPick, questText, swapped, weekOf, withPicks, type Goal, type Quest, type QuestSet, type Standing } from './quests.js';
+import { addDays, claim, daysLeft, keepDone, needsPick as needsPickAt, questText, swapped as swappedAt, weekOf, withPicks as withPicksAt, type Goal, type Quest, type QuestSet, type Standing } from './quests.js';
 import { awardCoin, awardXp, coinsOf, derive } from './rules.js';
 import type { Cook, Dish } from './types.js';
+
+// everything open; levels.test.ts covers what a level holds back
+const TOP = 40;
+const needsPick = (s: QuestSet[], day: string) => needsPickAt(s, day, TOP);
+const withPicks = (s: QuestSet[], p: Standing, who: string, day: string) => withPicksAt(s, p, who, day, TOP);
+const swapped = (s: QuestSet[], p: Standing, who: string, period: string, slot: string, now: string, level = 24) => swappedAt(s, p, who, period, slot, now, level);
 
 const size = { korean: 3, thai: 3, mexican: 3, west_african: 2 } as const;
 const D: Dish[] = [

@@ -3,7 +3,9 @@
 // Spec: docs/superpowers/specs/2026-12-22-cook-photos-design.md
 import { closeX } from './art';
 import { esc } from './core';
-import { iCamera } from './kit';
+import { iCamera, iLock } from './kit';
+import { open } from './opens';
+import { FEATURE_LEVEL } from './game/tables';
 import { pop } from './motion';
 import { imgHtml } from './pix';
 import { photoUrls, setCookPhoto, type HistoryRow } from './player';
@@ -60,8 +62,9 @@ export async function shrinkPhoto(file: Blob): Promise<Blob> {
 const when = (s: string | null) => s ? new Date(s).toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : 'Imported';
 
 /** The slot at the start of a cook's row: its photo, or a camera to add one. */
-export const photoSlot = (r: HistoryRow): string =>
-  `<button class="hph" data-photo="${esc(r.id)}" aria-label="${r.photo ? 'Open the photo' : 'Add a photo'}">${imgHtml(iCamera(), 'px')}</button>`;
+export const photoSlot = (r: HistoryRow): string => !r.photo && !open('photos')
+  ? `<button class="hph" disabled data-tip="Photos open at level ${FEATURE_LEVEL.photos}" aria-label="Photos open at level ${FEATURE_LEVEL.photos}">${imgHtml(iLock(true), 'px')}</button>`
+  : `<button class="hph" data-photo="${esc(r.id)}" aria-label="${r.photo ? 'Open the photo' : 'Add a photo'}">${imgHtml(iCamera(), 'px')}</button>`;
 
 /** Fills the slots with their photos and makes them work. `name` heads the large view. */
 export async function wirePhotos(box: HTMLElement, rows: HistoryRow[], name: string, toast: (m: string) => void): Promise<void> {

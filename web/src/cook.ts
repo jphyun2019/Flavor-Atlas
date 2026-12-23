@@ -14,6 +14,7 @@ import {
 } from './player';
 import { checkFailure, submitFailure } from './cookErrors';
 import { iCamera } from './kit';
+import { lockOf, open } from './opens';
 import { CANT_OPEN, choosePhoto, shrinkPhoto } from './photo';
 import { asEl, imgHtml, up } from './pix';
 import { closeX } from './art';
@@ -217,6 +218,7 @@ function dayOptions(): string {
 }
 
 function photoField(t: Target, busy = false, err = ''): string {
+  if (!open('photos')) return `<div class="phf"><button class="mb sm" disabled>${imgHtml(iCamera(), 'px')}Add a photo</button>${lockOf('photos')}</div>`;
   if (busy) return '<div class="phf"><span class="soft">Getting the photo ready...</span></div>';
   if (!t.photo) return `<div class="phf"><button class="mb sm" data-a="photo">${imgHtml(iCamera(), 'px')}Add a photo</button>${err ? `<p class="ferr">${esc(err)}</p>` : ''}</div>`;
   return `<div class="phf"><img class="pht" src="${esc(t.photo.url)}" alt="Your photo"><button class="mb sm" data-a="photo">Change</button><button class="mb sm" data-a="nophoto">Remove</button>${err ? `<p class="ferr">${esc(err)}</p>` : ''}</div>`;

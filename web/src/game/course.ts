@@ -3,6 +3,7 @@
 // `course:<land>:<n>` for each cook and `coursedone:<land>` for the last. A course is saved with the
 // player's progress; how far it is, is always worked out again.
 // Spec: docs/superpowers/specs/2026-12-22-set-course-and-bounties-design.md
+import { coursesAt, isOpen } from './levels.js';
 import { COURSE_COOKS, COURSE_MAX_STARS, COURSE_PRICE, STAPLE_COOKS } from './tables.js';
 import type { Dish } from './types.js';
 
@@ -23,24 +24,29 @@ export interface Course {
 type Lands = Record<string, { stars: number }>;
 
 export const isDone = (c: Course): boolean => c.n >= COURSE_COOKS;
-/** The course being sailed now. */
-export const activeCourse = (all: Course[]): Course | undefined => all.find(c => !isDone(c) && c.legs.some(l => !l.to));
+const legNow = (c: Course): Leg | undefined => c.legs.find(l => !l.to);
+/** The courses being sailed now, the one set last first. */
+export const activeCourses = (all: Course[]): Course[] => all.filter(c => !isDone(c) && legNow(c)).sort((a, b) => Date.parse(legNow(b)!.from) - Date.parse(legNow(a)!.from));
+/** The courses that would have to wait if one more were set. */
+export const wouldWait = (all: Course[], level: number): Course[] => activeCourses(all).slice(coursesAt(level) - 1);
 export const courseOf = (all: Course[], land: string): Course | undefined => all.find(c => c.land === land);
 export const paidForCourses = (all: Course[]): number => all.length * COURSE_PRICE;
 
 /** Whether a course can be set for this land: a new one costs the price, going back to an unfinished one is free. */
 export function offer(all: Course[], land: string, lands: Lands): 'new' | 'back' | 'now' | 'done' | 'stars' {
   const c = courseOf(all, land);
-  if (c) return isDone(c) ? 'done' : activeCourse(all) === c ? 'now' : 'back';
+  if (c) return isDone(c) ? 'done' : activeCourses(all).includes(c) ? 'now' : 'back';
   return (lands[land]?.stars ?? 0) > COURSE_MAX_STARS ? 'stars' : 'new';
 }
 
-/** Turn to a land. The course sailed until now keeps its progress and waits. */
-export function setCourse(all: Course[], land: string, coins: number, lands: Lands, now: string, day: string): { courses: Course[] } | { no: 'coins' | 'now' | 'done' | 'stars' } {
+/** Turn to a land. A course there is no room for any more keeps its progress and waits. Going back to a paid one needs no level. */
+export function setCourse(all: Course[], land: string, coins: number, lands: Lands, now: string, day: string, level: number): { courses: Course[] } | { no: 'coins' | 'now' | 'done' | 'stars' | 'level' } {
   const o = offer(all, land, lands);
   if (o !== 'new' && o !== 'back') return { no: o };
+  if (o === 'new' && !isOpen('course', level)) return { no: 'level' };
   if (o === 'new' && coins < COURSE_PRICE) return { no: 'coins' };
-  const rest = all.map(c => ({ ...c, legs: c.legs.map(l => (l.to ? l : { ...l, to: now })) })), leg: Leg = { from: now, day };
+  const parked = new Set(wouldWait(all, level));
+  const rest = all.map(c => (parked.has(c) || isDone(c) ? { ...c, legs: c.legs.map(l => (l.to ? l : { ...l, to: now })) } : c)), leg: Leg = { from: now, day };
   return { courses: o === 'back' ? rest.map(c => (c.land === land ? { ...c, legs: [...c.legs, leg] } : c)) : [...rest, { land, legs: [leg], n: 0 }] };
 }
 

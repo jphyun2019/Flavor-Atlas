@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { activeCourse, isDone, keepSailed, offer, setCourse, type Course } from './course.js';
+import { activeCourses, isDone, keepSailed, offer, setCourse, type Course } from './course.js';
 import { awardCoin, awardXp, derive } from './rules.js';
 import { COURSE_PRICE } from './tables.js';
 import type { Cook, Dish } from './types.js';
@@ -50,7 +50,7 @@ describe('sailing a course', () => {
 
 describe('setting a course', () => {
   const lands = { peruvian: { stars: 0 }, thai: { stars: 1 }, korean: { stars: 2 } };
-  const set = (all: Course[], land: string, coins = COURSE_PRICE) => setCourse(all, land, coins, lands, '2027-01-20T00:00:00Z', '2027-01-19');
+  const set = (all: Course[], land: string, coins = COURSE_PRICE) => setCourse(all, land, coins, lands, '2027-01-20T00:00:00Z', '2027-01-19', 11);
   it('needs the coins and a land with 0 or 1 star', () => {
     expect(set([], 'thai')).toEqual({ courses: [{ land: 'thai', legs: [{ from: '2027-01-20T00:00:00Z', day: '2027-01-19' }], n: 0 }] });
     expect(set([], 'mexican')).toHaveProperty('courses');
@@ -59,10 +59,10 @@ describe('setting a course', () => {
   });
   it('turns away and back, free, whatever its stars are by then', () => {
     const away = set(course({ n: 3 }), 'thai') as { courses: Course[] };
-    expect(activeCourse(away.courses)!.land).toBe('thai');
+    expect(activeCourses(away.courses)[0].land).toBe('thai');
     expect(offer(away.courses, 'peruvian', { peruvian: { stars: 2 } })).toBe('back');
     const back = set(away.courses, 'peruvian', 0) as { courses: Course[] };
-    expect(activeCourse(back.courses)).toMatchObject({ land: 'peruvian', n: 3 });
+    expect(activeCourses(back.courses)[0]).toMatchObject({ land: 'peruvian', n: 3 });
     expect(back.courses).toHaveLength(2);
   });
   it('is once per land, and not twice at a time', () => {

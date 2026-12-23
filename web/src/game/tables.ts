@@ -99,6 +99,16 @@ export const SHOP_PRICE = {
   balloon: 400, caravan: 600, train: 1000,
   tent: 500, cottage: 1500, farmhouse: 4000,
 } as const;
+/** The level that opens each feature and shop item (Jonny, 2026-12-23). `swap` is a month's second quest swap and
+ *  `courses` a second course at the same time. */
+export const FEATURE_LEVEL = {
+  weekly: 2, photos: 3, shop: 4, monthly: 6, pantry: 8, course: 11, bounty: 16, swap: 25, courses: 31,
+} as const;
+export const SHOP_LEVEL: Record<keyof typeof SHOP_PRICE, number> = {
+  sampan: 4, cat: 4, dog: 4, longtail: 5, outrigger: 5, fox: 5, trawler: 7, redpanda: 7, capybara: 7,
+  gondola: 9, turtles: 9, penguins: 9, tent: 10, reedboat: 12, junk: 12, balloon: 13, dhow: 14, dolphins: 14, cranes: 15,
+  longship: 17, caravan: 18, dragonboat: 19, cottage: 20, elephant: 21, whale: 21, steamer: 23, train: 26, turtleship: 28, farmhouse: 36,
+};
 /** Homes are bought once. */
 export const SHOP_MAX = 3;
 

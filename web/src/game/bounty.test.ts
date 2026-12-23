@@ -1,10 +1,18 @@
 import { describe, expect, it } from 'vitest';
 import CD from '../../../data/cuisine_data.json';
-import { boardOf, needsBoard, openBounty, paidForBounties, takeBounty, withBoard } from './bounty.js';
+import { boardOf, needsBoard as needsBoardAt, openBounty, paidForBounties, takeBounty as takeBountyAt, withBoard as withBoardAt } from './bounty.js';
 import { inputsFromData } from './fromData.js';
-import { claim, keepDone, questText, withPicks, type Goal, type QuestSet } from './quests.js';
+import { claim, keepDone, questText, withPicks as withPicksAt, type Goal, type QuestSet } from './quests.js';
 import { awardXp, derive } from './rules.js';
 import type { Cook, Dish } from './types.js';
+
+// everything open; levels.test.ts covers what a level holds back
+const TOP = 40;
+type P = Parameters<typeof withBoardAt>[1];
+const needsBoard = (s: QuestSet[], day: string) => needsBoardAt(s, day, TOP);
+const takeBounty = (s: QuestSet[], slot: string, coins: number, now: string, day: string) => takeBountyAt(s, slot, coins, now, day, TOP);
+const withBoard = (s: QuestSet[], p: P, who: string, day: string) => withBoardAt(s, p, who, day, TOP);
+const withPicks = (s: QuestSet[], p: P, who: string, day: string) => withPicksAt(s, p, who, day, TOP);
 
 const DAY = '2027-01-05', AT = '2027-01-05T17:00:00.000Z';
 const { dishes, cooks, data } = inputsFromData(CD);

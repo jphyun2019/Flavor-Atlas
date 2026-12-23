@@ -15,9 +15,11 @@ import { ApiError, claimQuest, currentState, player, swapQuest, takeBounty, toda
 import { spriteCanvas } from './spriteCanvas';
 import { courseCard, courseRow, sailing } from './course';
 import { awardCoin, awardXp } from './game/rules';
+import { lockOf, myLevel, open } from './opens';
+import { swapsAt } from './game/levels';
 import { boardOf, openBounty } from './game/bounty';
 import { BOUNTY_DAYS, BOUNTY_PRICE, BOUNTY_XP } from './game/tables';
-import { FIRST_MONTH, FIRST_WEEK, addDays, canClaim, daysLeft, monthOf, questKey, questText, weekKey, weekOf, type Goal, type Quest, type QuestSet } from './game/quests';
+import { FIRST_MONTH, FIRST_WEEK, addDays, canClaim, daysLeft, monthOf, questKey, questText, swapsUsed, weekKey, weekOf, type Goal, type Quest, type QuestSet } from './game/quests';
 
 const $ = <T extends HTMLElement = HTMLElement>(s: string): T => document.querySelector(s) as T;
 interface Named { id: string; name: string }
@@ -61,25 +63,28 @@ const width = (q: Quest) => `style="width:${Math.round((q.n / q.goal.of) * 100)}
 function noneHtml(): string {
   if (!player().signedIn) return '<p class="qn">Sign in to get quests.</p>';
   const { week, month, old } = current(), day = today(), out: string[] = [];
-  if (!week && weekOf(day) < FIRST_WEEK) out.push(`Weekly tasks start on ${dayName(FIRST_WEEK)}.`);
-  if (!month && monthOf(day) < FIRST_MONTH) out.push(`Monthly quests start on ${dayName(`${FIRST_MONTH}-01`)}.`);
-  if (!week && !month && !old.length && !out.length) out.push('Reload to get your new quests.');
+  if (open('weekly') && !week && weekOf(day) < FIRST_WEEK) out.push(`Weekly tasks start on ${dayName(FIRST_WEEK)}.`);
+  if (open('monthly') && !month && monthOf(day) < FIRST_MONTH) out.push(`Monthly quests start on ${dayName(`${FIRST_MONTH}-01`)}.`);
+  if (open('weekly') && !week && !month && !old.length && !out.length) out.push('Reload to get your new quests.');
   return out.map(t => `<p class="qn">${t}</p>`).join('');
 }
+
+/** Kinds of quests the chef's level has not opened, with the level that does. */
+const lockedHtml = (): string => ([['weekly', 'week', 'Weekly tasks'], ['monthly', 'month', 'Monthly quests'], ['bounty', 'bounty', 'Bounties']] as const)
+  .filter(([f]) => !open(f)).map(([f, kind, name]) => `<section class="qset shut"><div class="th"><b>${signHtml(kind)}${name}</b>${lockOf(f)}</div></section>`).join('');
 
 /** This month's board still waits for a choice. */
 function canTake(): boolean {
   const all = currentState().quests, board = boardOf(all, today());
-  return Boolean(board && !board.taken && !openBounty(all, today()));
+  return Boolean(open('bounty') && board && !board.taken && !openBounty(all, today()));
 }
 
 /* ---------- the drop-down list ---------- */
 export function questListHtml(): string {
   const { week, month, old } = current(), before = old.reduce((n, s) => n + s.quests.filter(canClaim).length, 0);
   const row = (q: Quest) => `<div class="q${q.done ? ' done' : ''}"><span class="qt">${esc(goalText(q.goal))}</span><i><b ${width(q)}></b></i><em>${q.claimed ? 'Claimed' : q.done ? 'Claim' : countOf(q)}</em></div>`;
-  const course = sailing();
-  return (course ? courseRow(course) : '') + bounties().map(s => `<section class="qset"><h3>${signHtml('bounty')}Bounty${s.quests[0].done ? '' : ` <small>${left(s).replace(' left', '')}</small>`}</h3>${s.quests.map(row).join('')}</section>`).join('') + (before ? `<p class="qn done">${before} earlier reward${before === 1 ? '' : 's'} to claim</p>` : '')
-    + [week, month].filter((s): s is QuestSet => Boolean(s)).map(s => `<section class="qset"><h3>${signHtml(s.kind)}${esc(titleOf(s))} <small>${left(s).replace(' left', '')}</small></h3>${s.quests.map(row).join('')}</section>`).join('') + noneHtml() + (canTake() ? `<p class="qn">${monthName(monthOf(today()))} bounties: choose one of three</p>` : '');
+  return sailing().map(courseRow).join('') + bounties().map(s => `<section class="qset"><h3>${signHtml('bounty')}Bounty${s.quests[0].done ? '' : ` <small>${left(s).replace(' left', '')}</small>`}</h3>${s.quests.map(row).join('')}</section>`).join('') + (before ? `<p class="qn done">${before} earlier reward${before === 1 ? '' : 's'} to claim</p>` : '')
+    + [week, month].filter((s): s is QuestSet => Boolean(s)).map(s => `<section class="qset"><h3>${signHtml(s.kind)}${esc(titleOf(s))} <small>${left(s).replace(' left', '')}</small></h3>${s.quests.map(row).join('')}</section>`).join('') + noneHtml() + (player().signedIn && !open('weekly') ? `<p class="qn">Weekly tasks ${lockOf('weekly')}</p>` : '') + (canTake() ? `<p class="qn">${monthName(monthOf(today()))} bounties: choose one of three</p>` : '');
 }
 /** The rows drop in and their bars fill. */
 export function questsIn(el: HTMLElement): void {
@@ -113,11 +118,11 @@ function cardHtml(s: QuestSet, q: Quest): string {
     + `<span class="qp">${coinHtml(awardCoin(key))}${xp ? `<span>${xp} XP</span>` : ''}</span></button>`;
 }
 function setHtml(s: QuestSet): string {
-  const canSwap = s.kind === 'month' && !s.swapped && s.quests.some(q => !q.done);
+  const canSwap = s.kind === 'month' && swapsUsed(s) < swapsAt(myLevel()) && s.quests.some(q => !q.done);
   const right = s.kind === 'week' ? `<span class="qall">All three ${coinHtml(awardCoin(weekKey(s)))}</span>`
     : trading ? '<button class="mb sm" data-a="keep">Keep them</button>' : canSwap ? '<button class="mb sm" data-a="swap">Swap one</button>' : '';
   const picking = trading && s.kind === 'month';
-  return `<section class="qset${picking ? ' picking' : ''}"><div class="th"><b>${picking ? 'Which one should change?' : signHtml(s.kind) + esc(titleOf(s))}</b><span class="soft">${picking ? 'Once a month' : left(s).replace(' left', '<i> left</i>')}</span>${right}</div>`
+  return `<section class="qset${picking ? ' picking' : ''}"><div class="th"><b>${picking ? 'Which one should change?' : signHtml(s.kind) + esc(titleOf(s))}</b><span class="soft">${picking ? (swapsAt(myLevel()) > 1 ? 'Twice a month' : 'Once a month') : left(s).replace(' left', '<i> left</i>')}</span>${right}</div>`
     + `<div class="tcs tix">${s.quests.map(q => cardHtml(s, q)).join('')}</div></section>`;
 }
 /** A bounty that was paid for, as wide as the course. */
@@ -133,7 +138,7 @@ let sure = '';
 /** This month's three bounties, or why there are none to choose from. */
 function boardHtml(): string {
   const day = today(), all = currentState().quests, board = boardOf(all, day);
-  if (!board) return '';
+  if (!board || (!board.taken && !open('bounty'))) return '';
   const head = (soft: string) => `<div class="th"><b>${signHtml('bounty')}${esc(titleOf(board))}</b><span class="soft">${soft}</span></div>`;
   if (board.taken) {
     if (openBounty(all, day) === board || board.quests.some(canClaim)) return '';
@@ -149,9 +154,8 @@ function boardHtml(): string {
 function pageHtml(): string {
   const { week, month, old } = current();
   const late = old.flatMap(s => s.quests.filter(canClaim).map(q => cardHtml(s, q)));
-  const course = sailing();
-  return (course ? courseCard(course, imgHtml(flagShort(course.land), 'px qf')) : '') + bounties().map(bountyHtml).join('') + (late.length ? `<section class="qset"><div class="th"><b>From before</b></div><div class="tcs tix">${late.join('')}</div></section>` : '')
-    + (week ? setHtml(week) : '') + (month ? setHtml(month) : '') + noneHtml() + boardHtml();
+  return sailing().map(c => courseCard(c, imgHtml(flagShort(c.land), 'px qf'))).join('') + bounties().map(bountyHtml).join('') + (late.length ? `<section class="qset"><div class="th"><b>From before</b></div><div class="tcs tix">${late.join('')}</div></section>` : '')
+    + (week ? setHtml(week) : '') + (month ? setHtml(month) : '') + noneHtml() + boardHtml() + (player().signedIn ? lockedHtml() : '');
 }
 
 let act: { go: (g: Goal) => void; land: (cuisine: string) => void; paid: (from: { x: number; y: number }, coins: number, xp: number) => void; spent: (coins: number) => void };

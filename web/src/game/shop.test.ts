@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { SHOP, arrange, buy, placesFor, spentOn, using, type Owned } from './shop';
+import { SHOP, arrange, buy as buyAt, placesFor, spentOn, using, type Owned } from './shop';
 import { SHOP_MAX, SHOP_PRICE } from './tables';
+
+// everything open; levels.test.ts covers what a level holds back
+const TOP = 40;
+const buy = (o: Owned[], i: Parameters<typeof buyAt>[1], c: number, l: Parameters<typeof buyAt>[3]) => buyAt(o, i, c, l, TOP);
 
 const LANDS = { korean: { stars: 3, points: 30 }, thai: { stars: 1, points: 6 }, greek: { stars: 0, points: 2 }, lao: { stars: 0, points: 0 } };
 
