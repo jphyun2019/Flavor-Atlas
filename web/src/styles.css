@@ -699,14 +699,19 @@ p.onc:empty{display:none}
 .op{display:inline-flex;align-items:center;gap:8px}
 .opp{display:grid;place-items:center;min-width:32px;height:44px}
 .opp .px{max-width:88px;max-height:44px;object-fit:contain}
+.opp.tall{height:64px}
+.opp.tall .px{max-height:60px}
 .sc.locked{filter:none;cursor:default}
 .sc.locked .sp{opacity:.45}
 .qset.shut .th{color:var(--dsoft)}
 .qset.shut .lk{margin-left:auto}
 .nx{display:flex;align-items:center;gap:16px;min-height:48px}
 .nx>.lk{flex:none;width:104px}
-.nx>span:last-child{display:flex;flex-wrap:wrap;gap:0 20px}
+.nx>.ms{flex:none;width:104px;display:inline-flex;align-items:center;gap:8px}
+.nx>.ms+span{flex:1}
+.nx>.mb{width:64px}
+.nx>.lk+span{display:flex;flex-wrap:wrap;gap:0 20px}
 .nx .opp{width:64px}
 .nx .opp .px{max-width:64px}
 .pops{scroll-margin-bottom:88px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 20px}
-@media (max-width:640px){.seg .lk>span{display:none}.seg button:has(.lk){gap:2px}#pantry .bh:has(.lk) h2{font:var(--t-name)}}
+@media (max-width:640px){.nx>.ms{width:48px}.nx>.ms+span .opp{width:44px}.nx>.soft{white-space:nowrap}.seg .lk>span{display:none}.seg button:has(.lk){gap:2px}#pantry .bh:has(.lk) h2{font:var(--t-name)}}

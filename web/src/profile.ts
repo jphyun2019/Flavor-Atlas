@@ -2,12 +2,15 @@
 // and what they cook most fondly; the icon picker; edit, main menu and sign out. Numbers come from
 // the saved progress (the rules module), never from this page.
 import { nextOpenings } from './game/levels';
-import { lockHtml, openedHtml } from './opens';
+import { MAP_REWARDS, onMap, starsEver } from './game/mapstars';
+import { MAP_STARS } from './game/tables';
+import { lockHtml, mapRewardHtml, openedHtml } from './opens';
+import { nightOn, setNight } from './sky';
 import { D, esc } from './core';
 import { currentState, player, setAvatar, signOut } from './player';
 import { closeX } from './art';
 import { asEl, canvas, imgHtml } from './pix';
-import { flagPole } from './flagpole';
+import { flagPole, goldStar } from './flagpole';
 import { onFlagLoad } from './flags';
 import { cuisineAt, homeView, mapReady } from './minimap';
 import { fillFlags, showChefForm, showMenu } from './menu';
@@ -52,6 +55,13 @@ function stats(): [string, number][] {
 const buntingOf = (): string[] => Object.entries(currentState().cuisines).filter(([, c]) => unlocked('bunting', c.stars))
   .sort((a, b) => b[1].stars - a[1].stars || b[1].points - a[1].points).map(([id]) => id);
 
+/** What the star total gives the map: reached or how far along, and the switch for the night. */
+function mapRows(): string {
+  const n = starsEver(currentState());
+  return MAP_REWARDS.map(r => `<div class="nx"><span class="ms">${imgHtml(goldStar(), 'px')}${MAP_STARS[r]}</span><span>${mapRewardHtml(r)}</span>`
+    + (!onMap(r, n) ? `<span class="soft">${n} / ${MAP_STARS[r]}</span>` : r === 'night' ? `<button class="mb sm" data-a="night" aria-pressed="${nightOn()}">${nightOn() ? 'On' : 'Off'}</button>` : '<span class="soft">Reached</span>') + '</div>').join('');
+}
+
 export async function openProfile(): Promise<void> {
   const el = $('#profile'), p = player(), prof = p.profile, lv = currentState().level;
   const fav = (D.cuisines as Cuisine[]).find(c => c.id === prof?.favoriteCuisine) ?? null;
@@ -68,6 +78,7 @@ export async function openProfile(): Promise<void> {
     + `<span class="soft">${lv.next ? `${num(lv.into)} / ${num(lv.next)} XP` : 'Max level'}</span></div></div>`
     + `<div class="pst">${stats().map(([k, v]) => `<div class="st"><b>${num(v)}</b><span>${k}</span></div>`).join('')}</div>`
     + (soon.length ? `<section class="pc next"><h3>Next levels open</h3>${soon.map(o => `<div class="nx">${lockHtml(o.level)}<span>${openedHtml([o])}</span></div>`).join('')}</section>` : '')
+    + `<section class="pc next"><h3>Stars from every land</h3>${mapRows()}</section>`
     + `<div class="pcards">`
     + `<section class="pc"><h3>Favorite cuisine</h3>${fav
       ? `<div class="pfav"><span class="fb"></span><div><b>${esc(fav.name)}</b><span class="soft">${esc(fav.native)}</span></div></div>`
@@ -120,6 +131,8 @@ export async function openProfile(): Promise<void> {
   const close = () => { el.hidden = true; };
   el.querySelector<HTMLElement>('.x')!.onclick = close;
   el.querySelector<HTMLElement>('[data-a="edit"]')!.onclick = () => { close(); showChefForm(false); };
+  const sw = el.querySelector<HTMLElement>('[data-a="night"]');
+  if (sw) sw.onclick = () => { setNight(!nightOn()); sw.textContent = nightOn() ? 'On' : 'Off'; sw.setAttribute('aria-pressed', String(nightOn())); };
   el.querySelector<HTMLElement>('[data-a="menu"]')!.onclick = () => { close(); showMenu(); };
   el.querySelector<HTMLElement>('[data-a="out"]')!.onclick = () => void signOut();
   el.hidden = false;

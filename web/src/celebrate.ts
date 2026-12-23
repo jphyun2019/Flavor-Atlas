@@ -20,7 +20,7 @@ import { OUT, SPRING, hop, play, pop, tween, stagger } from './motion';
 import { RM } from './rm';
 import { UNLOCKS } from './game/unlocks';
 import { openedBetween, type Opening } from './game/levels';
-import { openedHtml } from './opens';
+import { mapRewardHtml, openedHtml } from './opens';
 
 const ISPR = ISPR_ as Record<string, HTMLCanvasElement>;
 const ING = ING_ as Record<string, { name: string }>;
@@ -140,6 +140,7 @@ export async function celebrate(r: Reward, p: Party, sprite: HTMLCanvasElement):
     + (shown.length ? `<div class="pzs">${shown.map(g => gainHtml(g, dex, g.kind === 'ingredient' ? gainSpans.shift()! : oneBar(g) ? questSpan(g) : 6)).join('')}</div>` : '')
     + (more > 0 ? `<span class="pmore">+${more}</span>` : '')
     + (opened.length ? `<div class="pops"><b>Now open</b>${openedHtml(opened)}</div>` : '')
+    + (p.map.length ? `<div class="pops"><b>New on the map</b>${p.map.map(mapRewardHtml).join('')}</div>` : '')
     + `<button class="mb main" data-a="go">To the map</button></div><div class="plu" hidden></div>`;
   const q = <T extends HTMLElement = HTMLElement>(s: string) => box.querySelector<T>(s)!;
   const serve = q('.serve'), dish = q('.sp'), cover = q('.dm'), go = q<HTMLButtonElement>('[data-a="go"]');
@@ -340,8 +341,7 @@ export async function celebrate(r: Reward, p: Party, sprite: HTMLCanvasElement):
     }
     if (p.levelUp && !skipped) await levelBand(q('.plu'), p.levelUp, opened, wait, act, () => skipped);
   }
-  const news = box.querySelector('.pops');
-  if (news) { showEl(news); if (!skipped) { news.scrollIntoView({ block: 'nearest' }); void pop(news); } }
+  for (const news of box.querySelectorAll('.pops')) { showEl(news); if (!skipped) { news.scrollIntoView({ block: 'nearest' }); void pop(news); } }
   showEl(box.querySelector('.pmore'));
   showEl(go);
   if (!skipped) void act(go, [{ transform: 'translateY(12px)', opacity: 0 }, { transform: 'none', opacity: 1 }], 180, { easing: SPRING });

@@ -48,6 +48,7 @@ function* composeSteps(){
   const hi=idmap[ow],pl=hubs[hi];if(pl?.disc&&Math.abs(pl.bx/FS-x)<w*.45+12&&y-pl.by/FS>-24&&y-pl.by/FS<h+4)continue;
   // nothing grows on or in front of the player's home
   const hm=st.home;if(hm&&Math.abs(hm.x/FS-x)<w*.45+hm.hw&&y-hm.y/FS>-hm.up&&y-hm.y/FS<h+6)continue;
+  if(st.lamps?.some(q=>Math.abs(q.x/FS-x)<w*.45+7&&y-q.y/FS>-22&&y-q.y/FS<h+4))continue; // lighthouses stand clear
   const mu=hi<0||mute[hi],x0=Math.round(x-w/2),y0=Math.round(y-base);
   // ground colour under the tree: grass blades over the roots are drawn from it, and leaves lean toward it
   const gp=(Math.min(FH-1,Math.round(y)+1)*FW+Math.max(0,Math.min(FW-1,Math.round(x))))*4,G0=d[gp],G1=d[gp+1],G2=d[gp+2];

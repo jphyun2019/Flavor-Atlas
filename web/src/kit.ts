@@ -2,7 +2,7 @@
 // scale as the dish sprites, so all frames, slots, icons and text share one pixel grid.
 // Frames are 9-slice sources used as CSS border-images; icons are 16 x 16 hand-placed sprites.
 // Light comes from the upper left; outlines are the darkest tone of each material.
-import { canvas, put, sprite, type Ctx, type Pal } from './pix';
+import { canvas, inDisc, put, sprite, type Ctx, type Pal } from './pix';
 
 /* ---------- palette ---------- */
 export const K = {
@@ -520,6 +520,19 @@ export function entryFrame(kind: string): string {
 }
 
 /** A small padlock, 10 x 12: dark for undiscovered entries, brass for things a level opens. */
+/** A moon over a small sun, for day and night. */
+export function iMoon(): HTMLCanvasElement {
+  const { cv, c } = canvas(18, 18);
+  for (let y = 0; y < 18; y++) for (let x = 0; x < 18; x++) {
+    const round = inDisc(9, x - 9, y - 9), rim = round && !inDisc(8, x - 9, y - 9);
+    if (!round) continue;
+    // day in the upper left, night in the lower right
+    const day = x + y < 17;
+    put(c, x, y, rim ? (day ? '#8a4f14' : '#1c2448') : day ? (inDisc(4, x - 6, y - 6) ? '#fff0a0' : x + y < 13 ? '#ffd24a' : '#f2a63a') : inDisc(3, x - 12, y - 11) && !inDisc(3, x - 11, y - 10) ? '#fff8e0' : '#3a4a8c');
+  }
+  put(c, 8, 14, '#fff8e0'); put(c, 14, 6, '#fff8e0');
+  return cv;
+}
 export function iLock(brass = false): HTMLCanvasElement {
   const { cv, c } = canvas(10, 12);
   sprite(c, [

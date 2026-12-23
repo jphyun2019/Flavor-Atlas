@@ -11,6 +11,7 @@ import { dishLabel, nameLabel } from './landmark';
 import { drawLife, drawLitHouse, houseOf, plotBox } from './grow';
 import { litShape } from './pix';
 import { drawBalloons, drawBought, drawCranes, drawHome, drawPets, drawSwimming, drawTravel } from './fleet';
+import { drawDusk, drawLighthouses, drawLights, sky } from './sky';
 import { BOAT_CX, BOAT_CY, BOAT_H, BOAT_W, flagBoat } from './unlocks';
 import { FLAG_AX, FLAG_AY, FLAG_H, FLAG_W, ROW_H, ROW_W, WAVES, flagPole, starRow } from './flagpole';
 import { drawGround, drawOver, drawPartingClouds, hubScale, poseOf, wisp } from './mapfx';
@@ -29,7 +30,7 @@ function rimOf(spr,gold,lit){const key=(gold?1:0)+(lit?2:0);let m=rims.get(spr);
  if(lit)ring(()=>'#fff6d0');
  return m[key]=g}
 function corners(c,x,y,s){const k=Math.max(6,s*.18);[[3,'#2a1a10'],[1.5,'#f2b632']].forEach(([lw,col])=>{c.lineWidth=lw;c.strokeStyle=col;[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([sx,sy])=>{const X=x+sx*s/2,Y=y+sy*s/2;c.beginPath();c.moveTo(X,Y-sy*k);c.lineTo(X,Y);c.lineTo(X-sx*k,Y);c.stroke()})})}
-let lastT=0,glowH=null,glowT=0;
+let skyFlies=[],lastT=0,glowH=null,glowT=0;
 function draw(){
  const c=ctx;c.setTransform(dpr*V.S,0,0,dpr*V.S,dpr*(cw/2-V.cx*V.S),dpr*(ch/2-V.cy*V.S));c.imageSmoothingEnabled=false;
  c.fillStyle='#1c5cb8';{const[x0,y0]=U(0,0),[x1,y1]=U(cw,ch);c.fillRect(x0-10,y0-10,x1-x0+20,y1-y0+20)}
@@ -65,23 +66,27 @@ function draw(){
  if(!RM)for(const g of glints){if(!inV(g.x,g.y)||depthAtW(g.x,g.y)<14)continue;const a=Math.sin(T*g.s+g.p);if(a<.55)continue;const z=FS*(a>.85?2:1),X=Math.round(g.x/FS)*FS,Y=Math.round(g.y/FS)*FS;c.fillStyle=`rgba(255,255,255,${Math.min(1,(a-.55)*2.6)})`;c.fillRect(X,Y-z,FS,z*2+FS);c.fillRect(X-z,Y,z*2+FS,FS)}
  // jumping fish with splash
  if(!RM)for(const f of fish){if(!inV(f.x,f.y)||depthAtW(f.x,f.y)<14)continue;const t=((T+f.p)%f.per);if(t<.9){const u=t/.9,x=Math.round((f.x+f.dir*u*36)/FS)*FS,y=Math.round((f.y-Math.sin(Math.PI*u)*30)/FS)*FS;c.fillStyle='#2a1a10';c.fillRect(x-5,y-3,10,6);c.fillStyle=u<.5?'#f6a04a':'#e8884a';c.fillRect(x-4,y-2,8,4);c.fillStyle='#fff';c.fillRect(x+f.dir*2-1,y-2,2,2);c.fillStyle='#f6a04a';c.fillRect(x-f.dir*6-2,y-2,3,4)}else if(t<1.6){const u=(t-.9)/.7,rr=6+u*16;c.fillStyle=`rgba(255,255,255,${.8*(1-u)})`;for(let a=0;a<8;a++)c.fillRect(Math.round((f.x+f.dir*36+Math.cos(a*.785)*rr)/FS)*FS,Math.round((f.y+Math.sin(a*.785)*rr*.45)/FS)*FS,4,2)}}
- // seagulls
- if(!RM){for(const g of gulls){const x=Math.round((((g.o+g.v*T)%WW+WW)%WW)/FS)*FS,y=Math.round((g.y+Math.sin(T*.5+g.p)*30)/FS)*FS,f=Math.sin(T*6+g.p)>0;if(!inV(x,y))continue;const u=FS;c.fillStyle='rgba(20,40,60,.18)';c.fillRect(x-3*u,y+20*u,6*u,u);c.fillStyle='#ffffff';c.fillRect(x-u,y,2*u,2*u);c.fillRect(x-4*u,y+(f?-2*u:u),3*u,u);c.fillRect(x+u,y+(f?-2*u:u),3*u,u);c.fillStyle='#2a3a48';c.fillRect(x-5*u,y+(f?-2*u:u),u,u);c.fillRect(x+4*u,y+(f?-2*u:u),u,u)}
+ // seagulls; at night the birds and butterflies rest and fireflies come out
+ const dark=sky().lamps>.5,flies=[];
+ if(!RM&&!dark){for(const g of gulls){const x=Math.round((((g.o+g.v*T)%WW+WW)%WW)/FS)*FS,y=Math.round((g.y+Math.sin(T*.5+g.p)*30)/FS)*FS,f=Math.sin(T*6+g.p)>0;if(!inV(x,y))continue;const u=FS;c.fillStyle='rgba(20,40,60,.18)';c.fillRect(x-3*u,y+20*u,6*u,u);c.fillStyle='#ffffff';c.fillRect(x-u,y,2*u,2*u);c.fillRect(x-4*u,y+(f?-2*u:u),3*u,u);c.fillRect(x+u,y+(f?-2*u:u),3*u,u);c.fillStyle='#2a3a48';c.fillRect(x-5*u,y+(f?-2*u:u),u,u);c.fillRect(x+4*u,y+(f?-2*u:u),u,u)}
   // songbird flocks crossing the land, with shadows on the ground
   for(const fl of flocks){const bx=(((fl.o+fl.v*T)%WW)+WW)%WW,by=fl.y+Math.sin(T*.3+fl.p)*40*FS;if(!inV(bx,by,200))continue;
    for(let k=0;k<fl.n;k++){const off=(k+1)>>1,sd=k%2?1:-1,x=Math.round((bx-Math.sign(fl.v)*off*6*FS)/FS)*FS,y=Math.round((by+sd*off*4*FS+Math.sin(T*2+k)*FS)/FS)*FS,f=Math.sin(T*9+k*1.7+fl.p)>0,u=FS;
     c.fillStyle='rgba(20,40,30,.16)';c.fillRect(x-2*u,y+16*u,4*u,u);
     c.fillStyle='#3a3046';c.fillRect(x,y,u,u);c.fillRect(x-2*u,y+(f?-u:0),2*u,u);c.fillRect(x+u,y+(f?-u:0),2*u,u)}}
   // butterflies over flower meadows (only when zoomed in enough to read)
-  if(V.S*FS>=1.4)for(const b of bugs){if(!inV(b.x,b.y,20))continue;b.H??=hubs[ownerAtW(b.x,b.y)]||0;if(!b.H||!b.H.disc||!b.H.cs.stars)continue; // where flowers grow
-   const a=T*b.sp+b.p,x=Math.round((b.x+Math.cos(a)*b.r+Math.sin(a*2.3)*3*FS)/FS)*FS,y=Math.round((b.y+Math.sin(a*1.4)*b.r*.6-Math.abs(Math.sin(T*3+b.p))*2*FS)/FS)*FS,f=Math.sin(T*14+b.p)>0,u=FS;
+  }
+ if(!RM||dark){if(V.S*FS>=1.4)for(const b of bugs){if(!inV(b.x,b.y,20))continue;b.H??=hubs[ownerAtW(b.x,b.y)]||0;if(!b.H||!b.H.disc||!b.H.cs.stars)continue; // where flowers grow
+   const a=(RM?0:T*(dark?.4:1))*b.sp+b.p,x=Math.round((b.x+Math.cos(a)*b.r+Math.sin(a*2.3)*3*FS)/FS)*FS,y=Math.round((b.y+Math.sin(a*1.4)*b.r*.6-Math.abs(Math.sin(T*3+b.p))*2*FS)/FS)*FS,f=Math.sin(T*14+b.p)>0,u=FS;
+   if(dark){flies.push({x,y,p:b.p});continue}
    c.fillStyle=b.c;if(f){c.fillRect(x-u,y,u,u);c.fillRect(x+u,y,u,u)}else{c.fillRect(x-u,y,u,u);c.fillRect(x+u,y,u,u);c.fillRect(x-u,y-u,u,u);c.fillRect(x+u,y-u,u,u)}c.fillStyle='#3a2a20';c.fillRect(x,y,u,u)}
  }
- }
- if(st.mapLoaded){drawLife(c,hubs,FS,T,inV,hubScale);drawHome(c,T,inV);drawTravel(c,T,inV);drawPets(c,T,inV);drawCranes(c,T,inV);drawBalloons(c,T,inV)}
+  skyFlies=flies}
+ if(st.mapLoaded){drawLighthouses(c,inV);drawLife(c,hubs,FS,T,inV,hubScale);drawHome(c,T,inV);drawTravel(c,T,inV);drawPets(c,T,inV);drawCranes(c,T,inV);drawBalloons(c,T,inV)}
  // fog of war clouds, snapped to the art-pixel grid
  if(st.mapLoaded){for(const o of CLOUDS){const w=o.s.width*FS,h=o.s.height*FS,x=Math.round((o.x+(RM?0:Math.sin(T*.04*o.v/6+o.p)*40))/FS)*FS,y=Math.round(o.y/FS)*FS;if(!inV(x,y,w))continue;c.globalAlpha=.2;c.drawImage(o.s.shadow,x-w/2+6*FS,y-h/2+14*FS,w,h);c.globalAlpha=.9;c.drawImage(o.s,x-w/2,y-h/2,w,h)}c.globalAlpha=1}
  drawPartingClouds(c,FS);
+ if(st.mapLoaded){drawDusk(c,vx0,vy0,vx1,vy1);drawLights(c,T,inV,V.S,skyFlies)}
  c.setTransform(dpr,0,0,dpr,0,0);c.textAlign='center';c.textBaseline='middle';
  const fH=st.sel?(st.sel.kind==='hub'?st.sel:st.sel.H):null,hH=hover?(hover.kind==='hub'?hover:hover.H):null;
  c.setLineDash([6,6]);c.lineDashOffset=-T*14;

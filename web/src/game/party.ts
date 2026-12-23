@@ -4,6 +4,7 @@ import { COURSE_COOKS, INGREDIENT_LEVEL_STEP, STAR_POINTS, levelFor } from './ta
 import { awardCoin, awardXp, nextStar, type CuisineState, type GameState, type IngredientState } from './rules.js';
 import { questKey, type Goal, type QuestSet } from './quests.js';
 import { isDone, type Course } from './course.js';
+import { reachedBetween, type MapReward } from './mapstars.js';
 import type { Size } from './types.js';
 
 /** A saved progress snapshot, as the server returns it. */
@@ -39,6 +40,8 @@ export interface Party {
   newCuisine: string | null;
   /** The dish's region first, then other regions it counts for, then the course, quests and weekly tasks (finished ones first), then ingredients (level-ups first). */
   gains: Gain[];
+  /** What the star total just gave the whole map. */
+  map: MapReward[];
   /** False when the cook was saved past the daily cap, or waits for approval. */
   paid: boolean;
 }
@@ -128,6 +131,6 @@ export function partyOf(dish: string, before: Snapshot | null, after: Snapshot, 
   return {
     xp, coins: awards.reduce((t, a) => t + a.coin, 0), runs, awards, levelUp: z.level > a.level ? { level: z.level, rank: z.rank, newRank: z.rank !== a.rank } : null,
     cooks: Math.min(3, d1?.rewarded ?? 0), firstCook: (d0?.cooks ?? 0) === 0, staple: Boolean(d1?.staple && !d0?.staple),
-    newCuisine, gains, paid,
+    newCuisine, gains, map: reachedBetween(before, after), paid,
   };
 }
