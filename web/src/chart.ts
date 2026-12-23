@@ -1,6 +1,7 @@
 // The sea chart on the travel page: the world on old paper, charted lands in their colours, the
 // places suggested marked with a cross, and a dashed course with a small boat to the chosen one.
 // Drawn at one art pixel per canvas pixel and shown at 2x.
+import { BOAT, BOATP, CHART } from './chartart';
 import { ownerAtW } from './land';
 import { MAP_H, MAP_W, mapReady } from './minimap';
 import { hubs as hubs_ } from './world';
@@ -11,11 +12,9 @@ interface Hub { c: { id: string; name: string }; h: number; disc: boolean; ax: n
 const hubs = hubs_ as unknown as Hub[];
 const owner = ownerAtW as (x: number, y: number) => number;
 
-const SEA = '#e4d0a2', SEA2 = '#d9c391', RHUMB = '#d6bf8c', COAST = '#6b4526', LAND = '#c3a673', LANDL = '#d0b581', SEAM = '#a98a58', INK = '#5a3418', RED = '#b8322a';
+const { sea: SEA, sea2: SEA2, seam: SEAM, ink: INK, red: RED } = CHART, RHUMB = '#d6bf8c', COAST = '#6b4526', LAND = '#c3a673', LANDL = '#d0b581';
 const ROSE = ['.......k.......', '......krk......', '......krk......', '......krk......', '...k.krrdk.k...', '....kkrrdkk....', '.kkkkkrrdkkkkk.', 'krrrrrrkddddddk',
   '.kkkkkdrrkkkkk.', '....kkdrrkk....', '...k.kdrrk.k...', '......kdk......', '......kdk......', '......kdk......', '.......k.......'];
-const BOAT = ['.....k.....', '....kwk....', '...kwwkk...', '..kwwwkwk..', '.kwwwwkwwk.', '.kkkkkkkkk.', 'kbbbbbbbbbk', '.kbdddddbk.', '..kkkkkkk..'];
-const BOATP = { k: '#2a160c', w: '#fff8e4', b: '#a8602c', d: '#6e3a18' };
 
 const hsl = (h: number, s: number, l: number) => `hsl(${h} ${s}% ${l}%)`;
 const hubOf = (id: string) => hubs.find(h => h.c.id === id);

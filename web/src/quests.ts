@@ -7,6 +7,7 @@ import { ingName, ingPic, ingShadow, loadDex } from './dex';
 import { flagShort } from './flagpole';
 import { onFlagLoad } from './flags';
 import { iBook, iCoin, iMap, iPot } from './kit';
+import { sPoster, sTicket } from './paperart';
 import { imgHtml, up } from './pix';
 import { STAR, burst, mid } from './fx';
 import { fillBar, hop, pop, stagger } from './motion';
@@ -48,6 +49,8 @@ const dayName = (day: string) => new Date(`${day}T12:00:00`).toLocaleString('en-
 const monthName = (period: string) => new Date(`${period}-15T12:00:00`).toLocaleString('en-US', { month: 'long' });
 const left = (s: QuestSet) => { const n = daysLeft(s, today()); return n === 1 ? 'last day' : `${n} days left`; };
 const titleOf = (s: QuestSet) => (s.kind === 'week' ? 'This week' : `${monthName(s.period)} ${s.kind === 'bounty' ? 'bounties' : 'quests'}`);
+/** The sign of a set: an order ticket, or a poster for a bounty. */
+export const signHtml = (kind: QuestSet['kind']): string => imgHtml(kind === 'bounty' ? sPoster() : sTicket(), 'px sg');
 export const coinHtml = (n: number): string => `<span class="cn">${n.toLocaleString('en-US')}${imgHtml(iCoin(), 'coin')}</span>`;
 /** What a full bar still waits for. */
 const waits = (g: Goal) => (g.t === 'star' ? 'needs a staple' : g.t === 'level' ? 'cook with it' : '');
@@ -75,8 +78,8 @@ export function questListHtml(): string {
   const { week, month, old } = current(), before = old.reduce((n, s) => n + s.quests.filter(canClaim).length, 0);
   const row = (q: Quest) => `<div class="q${q.done ? ' done' : ''}"><span class="qt">${esc(goalText(q.goal))}</span><i><b ${width(q)}></b></i><em>${q.claimed ? 'Claimed' : q.done ? 'Claim' : countOf(q)}</em></div>`;
   const course = sailing();
-  return (course ? courseRow(course) : '') + bounties().map(s => `<section class="qset"><h3>Bounty${s.quests[0].done ? '' : ` <small>${left(s)}</small>`}</h3>${s.quests.map(row).join('')}</section>`).join('') + (before ? `<p class="qn done">${before} earlier reward${before === 1 ? '' : 's'} to claim</p>` : '')
-    + [week, month].filter((s): s is QuestSet => Boolean(s)).map(s => `<section class="qset"><h3>${esc(titleOf(s))} <small>${left(s)}</small></h3>${s.quests.map(row).join('')}</section>`).join('') + noneHtml() + (canTake() ? `<p class="qn">${monthName(monthOf(today()))} bounties: choose one of three</p>` : '');
+  return (course ? courseRow(course) : '') + bounties().map(s => `<section class="qset"><h3>${signHtml('bounty')}Bounty${s.quests[0].done ? '' : ` <small>${left(s).replace(' left', '')}</small>`}</h3>${s.quests.map(row).join('')}</section>`).join('') + (before ? `<p class="qn done">${before} earlier reward${before === 1 ? '' : 's'} to claim</p>` : '')
+    + [week, month].filter((s): s is QuestSet => Boolean(s)).map(s => `<section class="qset"><h3>${signHtml(s.kind)}${esc(titleOf(s))} <small>${left(s).replace(' left', '')}</small></h3>${s.quests.map(row).join('')}</section>`).join('') + noneHtml() + (canTake() ? `<p class="qn">${monthName(monthOf(today()))} bounties: choose one of three</p>` : '');
 }
 /** The rows drop in and their bars fill. */
 export function questsIn(el: HTMLElement): void {
@@ -114,13 +117,13 @@ function setHtml(s: QuestSet): string {
   const right = s.kind === 'week' ? `<span class="qall">All three ${coinHtml(awardCoin(weekKey(s)))}</span>`
     : trading ? '<button class="mb sm" data-a="keep">Keep them</button>' : canSwap ? '<button class="mb sm" data-a="swap">Swap one</button>' : '';
   const picking = trading && s.kind === 'month';
-  return `<section class="qset${picking ? ' picking' : ''}"><div class="th"><b>${picking ? 'Which one should change?' : esc(titleOf(s))}</b><span class="soft">${picking ? 'Once a month' : left(s).replace(' left', '<i> left</i>')}</span>${right}</div>`
-    + `<div class="tcs">${s.quests.map(q => cardHtml(s, q)).join('')}</div></section>`;
+  return `<section class="qset${picking ? ' picking' : ''}"><div class="th"><b>${picking ? 'Which one should change?' : signHtml(s.kind) + esc(titleOf(s))}</b><span class="soft">${picking ? 'Once a month' : left(s).replace(' left', '<i> left</i>')}</span>${right}</div>`
+    + `<div class="tcs tix">${s.quests.map(q => cardHtml(s, q)).join('')}</div></section>`;
 }
 /** A bounty that was paid for, as wide as the course. */
 function bountyHtml(s: QuestSet): string {
   const q = s.quests[0], ready = canClaim(q);
-  return `<section class="qset"><button class="tc qc cc${ready ? ' ready' : ''}" data-kind="bounty" data-period="${s.period}" data-slot="${q.slot}"><span class="qi">${picHtml(q.goal)}</span>`
+  return `<section class="qset board"><button class="tc qc cc wp${ready ? ' ready' : ''}" data-kind="bounty" data-period="${s.period}" data-slot="${q.slot}"><span class="qi">${picHtml(q.goal)}</span>`
     + `<span class="td"><span>${esc(goalText(q.goal))}<small>${ready ? 'Bounty done' : `Bounty, ${left(s)}`}</small></span></span>`
     + (ready ? '<span class="mb sm main">Claim</span>' : `<span class="qm"><span class="bar"><i ${width(q)}></i></span><small>${countOf(q)}</small></span>`)
     + `<span class="qp"><span>${BOUNTY_XP} XP</span></span></button></section>`;
@@ -131,7 +134,7 @@ let sure = '';
 function boardHtml(): string {
   const day = today(), all = currentState().quests, board = boardOf(all, day);
   if (!board) return '';
-  const head = (soft: string) => `<div class="th"><b>${esc(titleOf(board))}</b><span class="soft">${soft}</span></div>`;
+  const head = (soft: string) => `<div class="th"><b>${signHtml('bounty')}${esc(titleOf(board))}</b><span class="soft">${soft}</span></div>`;
   if (board.taken) {
     if (openBounty(all, day) === board || board.quests.some(canClaim)) return '';
     const next = dayName(addDays(`${board.period}-28`, 4).slice(0, 8) + '01');
@@ -139,15 +142,15 @@ function boardHtml(): string {
   }
   if (openBounty(all, day)) return `<section class="qset">${head(left(board))}<p class="qn">You can choose one once the bounty you have is finished.</p></section>`;
   const short = BOUNTY_PRICE - player().gold;
-  const card = (q: Quest) => `<button class="tc qc by" data-kind="bounty" data-period="${board.period}" data-slot="${q.slot}"${short > 0 ? ' disabled' : ' data-take'}><span class="qi">${picHtml(q.goal)}</span><span class="td">${esc(goalText(q.goal))}</span>`
-    + (short > 0 ? `<span class="qk">${short} more to go</span>` : `<span class="mb sm main">${sure === q.slot ? 'Pay ' : ''}${coinHtml(BOUNTY_PRICE)}</span>`) + `<span class="qp"><span>${BOUNTY_XP} XP</span></span></button>`;
-  return `<section class="qset bys">${head(left(board).replace(' left', '<i> left</i>'))}<p class="qn">Choose one for ${coinHtml(BOUNTY_PRICE)} and the other two are gone. You have ${BOUNTY_DAYS} days to finish it.</p><div class="tcs">${board.quests.map(card).join('')}</div></section>`;
+  const card = (q: Quest) => `<button class="tc qc by wp" data-kind="bounty" data-period="${board.period}" data-slot="${q.slot}"${short > 0 ? ' disabled' : ' data-take'}><span class="wt">Wanted</span><span class="qi">${picHtml(q.goal)}</span><span class="td">${esc(goalText(q.goal))}</span>`
+    + (short > 0 ? `<span class="qk">${short} more to go</span>` : `<span class="mb sm main">${sure === q.slot ? 'Pay ' : ''}${coinHtml(BOUNTY_PRICE)}</span>`) + `<span class="qp"><span><i>Reward </i>${BOUNTY_XP} XP</span></span></button>`;
+  return `<section class="qset bys">${head(left(board).replace(' left', '<i> left</i>'))}<p class="qn">Choose one for ${coinHtml(BOUNTY_PRICE)} and the other two are gone. You have ${BOUNTY_DAYS} days to finish it.</p><div class="tcs board">${board.quests.map(card).join('')}</div></section>`;
 }
 function pageHtml(): string {
   const { week, month, old } = current();
   const late = old.flatMap(s => s.quests.filter(canClaim).map(q => cardHtml(s, q)));
   const course = sailing();
-  return (course ? courseCard(course, imgHtml(flagShort(course.land), 'px qf')) : '') + bounties().map(bountyHtml).join('') + (late.length ? `<section class="qset"><div class="th"><b>From before</b></div><div class="tcs">${late.join('')}</div></section>` : '')
+  return (course ? courseCard(course, imgHtml(flagShort(course.land), 'px qf')) : '') + bounties().map(bountyHtml).join('') + (late.length ? `<section class="qset"><div class="th"><b>From before</b></div><div class="tcs tix">${late.join('')}</div></section>` : '')
     + (week ? setHtml(week) : '') + (month ? setHtml(month) : '') + noneHtml() + boardHtml();
 }
 
