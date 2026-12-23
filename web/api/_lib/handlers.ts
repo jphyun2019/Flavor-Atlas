@@ -204,7 +204,16 @@ export async function patchProfile(s: Store, uid: string, body: unknown, now: st
       || !(body.favoriteCuisine in (await s.cuisineSizes())))) return err(400, 'favoriteCuisine must be a known cuisine');
     patch.favoriteCuisine = body.favoriteCuisine as string | null;
   }
+  if (body.visibility !== undefined) {
+    if (body.visibility !== 'public' && body.visibility !== 'private') return err(400, 'visibility must be public or private');
+    patch.visibility = body.visibility;
+  }
+  if (body.showHome !== undefined) {
+    if (typeof body.showHome !== 'boolean') return err(400, 'showHome must be true or false');
+    patch.showHome = body.showHome;
+  }
   const old = (await s.profile(uid)) ?? (await s.upsertProfile({ id: uid }));
+  if (patch.visibility === 'public' && (!(patch.chefName ?? old.chefName) || !(patch.username ?? old.username))) return err(400, 'choose a name and a username first');
   if (body.onboarded !== undefined) {
     if (body.onboarded !== true) return err(400, 'onboarded can only be true');
     if (!(patch.chefName ?? old.chefName) || !(patch.username ?? old.username)) return err(400, 'choose a name and a username first');

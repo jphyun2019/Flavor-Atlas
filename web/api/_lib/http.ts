@@ -50,6 +50,20 @@ export function lastSegment(req: Request): string {
 
 type Handler = (req: Request, uid: string, who: Caller) => Promise<Result>;
 
+/** A GET that needs no sign-in. A good answer may be kept at the edge for `seconds`; it must be the same for everyone. */
+export async function openRoute(req: Request, seconds: number, answer: () => Promise<Result | Response>): Promise<Response> {
+  if (req.method !== 'GET' && req.method !== 'HEAD') return json({ status: 405, body: { error: 'method not allowed' } });
+  try {
+    const a = await answer(), r = a instanceof Response ? a : json(a);
+    // browsers ask again each time, so a chef who goes private is gone within `seconds`
+    if (r.status === 200) r.headers.set('Cache-Control', `public, max-age=0, s-maxage=${seconds}`);
+    return r;
+  } catch (e) {
+    console.error(e);
+    return json({ status: 500, body: { error: 'server error' } });
+  }
+}
+
 /** One route file: methods it allows, each run only for a signed-in user. Errors never leak details. */
 export function route(methods: Partial<Record<'GET' | 'POST' | 'PATCH' | 'DELETE', Handler>>) {
   return {

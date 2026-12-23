@@ -22,6 +22,15 @@
           "value": "public, max-age=3600, stale-while-revalidate=86400"
         }
       ]
+    },
+    {
+      "source": "/@(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
     }
   ],
   "functions": {
@@ -33,12 +42,38 @@
     },
     "api/admin.ts": {
       "maxDuration": 300
+    },
+    "api/social.ts": {
+      "includeFiles": "{public/share,api/_lib/assets}/**"
     }
   },
   "rewrites": [
     {
       "source": "/api/admin/:path*",
       "destination": "/api/admin?route=:path*"
+    },
+    {
+      "source": "/api/social/:path*",
+      "destination": "/api/social?route=:path*"
+    },
+    {
+      "source": "/@:name",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(facebookexternalhit|Facebot|Twitterbot|Discordbot|Slackbot|WhatsApp|TelegramBot|LinkedInBot|Pinterestbot|redditbot|Applebot|Googlebot|bingbot|Iframely|SkypeUriPreview|vkShare|Mastodon|Bluesky).*"
+        }
+      ],
+      "destination": "/api/social?route=page/:name"
+    },
+    {
+      "source": "/@:name",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/@:name/",
+      "destination": "/index.html"
     }
   ]
 }

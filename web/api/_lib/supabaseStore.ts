@@ -40,6 +40,7 @@ const cook = (r: Row): CookRow => ({
 const profile = (r: Row): Profile => ({
   id: r.id as string, chefName: (r.chef_name as string) ?? null, username: (r.username as string) ?? null, avatarDish: (r.avatar_dish as string) ?? null,
   homeX: (r.home_x as number) ?? null, homeY: (r.home_y as number) ?? null, favoriteCuisine: (r.favorite_cuisine as string) ?? null,
+  visibility: (r.visibility as Profile['visibility']) ?? null, showHome: r.show_home === true,
   onboardedAt: (r.onboarded_at as string) ?? null, createdAt: r.created_at as string,
 });
 const progress = (r: Row): ProgressRow => ({
@@ -189,6 +190,8 @@ export function supabaseStore(db: SupabaseClient = serviceClient()): Store {
       if (p.homeX !== undefined) row.home_x = p.homeX;
       if (p.homeY !== undefined) row.home_y = p.homeY;
       if (p.favoriteCuisine !== undefined) row.favorite_cuisine = p.favoriteCuisine;
+      if (p.visibility !== undefined) row.visibility = p.visibility;
+      if (p.showHome !== undefined) row.show_home = p.showHome;
       if (p.onboardedAt !== undefined) row.onboarded_at = p.onboardedAt;
       const r = await db.from('profiles').upsert(row).select('*').single();
       // 23505: unique violation, when another player took the username a moment ago

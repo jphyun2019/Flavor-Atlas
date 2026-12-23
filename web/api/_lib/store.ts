@@ -167,6 +167,10 @@ export interface Profile {
   homeX: number | null;
   homeY: number | null;
   favoriteCuisine: string | null;
+  /** Who may open their map; null: not asked yet, which counts as private. */
+  visibility: 'public' | 'private' | null;
+  /** Visitors see the home, in the middle of its land. */
+  showHome: boolean;
   /** When the player finished sign-up; null until then. */
   onboardedAt: string | null;
   createdAt: string;
