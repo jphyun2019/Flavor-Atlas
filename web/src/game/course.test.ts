@@ -15,13 +15,13 @@ const run = (cooks: Cook[], c = course()) => derive(dishes, cooks, { size }, [],
 const keys = (cooks: Cook[], c = course()) => run(cooks, c).awards.filter(k => k.startsWith('course'));
 
 describe('sailing a course', () => {
-  it('pays 8 cooks and the end, then stops', () => {
+  it('pays XP and no coins for 8 cooks and the end, then stops', () => {
     const s = run(Array.from({ length: 9 }, (_, i) => cook(`p${i}`, day(i))));
     const got = s.awards.filter(k => k.startsWith('course'));
     expect(got).toEqual([...Array.from({ length: 8 }, (_, i) => `course:peruvian:${i + 1}`), 'coursedone:peruvian'].sort((a, b) => got.indexOf(a) - got.indexOf(b)));
     expect(got).toHaveLength(9);
-    expect(got.reduce((t, k) => t + awardXp(k), 0)).toBe(260);
-    expect(got.reduce((t, k) => t + awardCoin(k), 0)).toBe(80);
+    expect(got.reduce((t, k) => t + awardXp(k), 0)).toBe(390);
+    expect(got.reduce((t, k) => t + awardCoin(k), 0)).toBe(0);
     expect(isDone(s.courses[0])).toBe(true);
   });
   it('counts the first three cooks of a dish, and dishes shared with another land', () => {

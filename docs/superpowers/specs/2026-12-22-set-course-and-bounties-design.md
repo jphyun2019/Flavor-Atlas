@@ -3,12 +3,16 @@
 Approved by Jonny 2026-12-22. Two ways to spend coins on progress. Set course came first,
 then bounties. Proposal with the simulations: https://claude.ai/artifact/BN4PcadgqmvgnJP7epTK8s
 
+Changed by Jonny 2026-12-23: a course pays only XP and a bounty pays only coins. The amounts below are the new
+ones. Before, a course paid 260 XP and 80 coins, and a bounty 200 XP. Nobody had been paid for either yet, so
+no save lost anything (rules version 7).
+
 ## Why
 
 Coins only bought looks, and the travel page's "Set sail" only moved the map. A course gives a reason to stay
-with one cuisine for a while. He asked for it to be a bit expensive and to give back XP more than coins.
+with one cuisine for a while. He asked for it to be a bit expensive and to give back XP rather than coins.
 
-New rule: coins can raise what cooking pays, but never buy XP, stars or levels directly. Without cooking, a
+New rule: coins can raise what cooking pays (a course in XP, a bounty in coins), but never buy XP, stars or levels directly. Without cooking, a
 course or bounty gives nothing. The rank curve stays as it is.
 
 ## Set course
@@ -16,8 +20,9 @@ course or bounty gives nothing. The rank curve stays as it is.
 | | Coins | XP |
 |---|---|---|
 | Set course | -250 | |
-| Each of 8 cooks | +10 | +20 |
-| The 8th | | +100 |
+| Each of 8 cooks | | +30 |
+| The 8th | | +150 |
+| In all | -250 | +390 |
 
 - For lands with 0 or 1 star. One course per land ever, one sailed at a time, no deadline.
 - A cook counts when it is one of the first 3 of a dish of that land, dated on or after the day the course was
@@ -34,8 +39,8 @@ the travel, quests and cook pages), `chart.ts` (the boat moves with the cooks).
 ## Bounties
 
 A board of three at the bottom of the quests page, new each month, the first in December 2026. The player pays
-150 coins for one and the other two are gone. It has to be finished within 30 days and then pays 200 XP and no coins;
-if it is not, the price is lost. One a month, one open at a time.
+150 coins for one and the other two are gone. It has to be finished within 30 days and then pays 300 coins and no XP,
+150 more than it cost; if it is not, the price is lost. One a month, one open at a time.
 
 - 4 to 6 cooks each, three of these kinds: 4 new dishes of a cuisine they know, 5 new dishes from a part of the
   world they know, chart 5 new cuisines, make 2 new dishes and turn both into staples, 4 rare dishes, 6 parts of the

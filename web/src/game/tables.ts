@@ -51,7 +51,7 @@ export const RANKS = [
 export const MAX_LEVEL = 40;
 
 /** Bump when any scoring rule or number changes: saved progress with an older version is recomputed. */
-export const RULES_VERSION = 6;
+export const RULES_VERSION = 7;
 
 /** Levels up to this one cost 8% more each; every level after it costs 20% more, so Executive Chef takes
  *  about 5 years of 3 cooks a week with quests (Jonny, 2026-12-22). */
@@ -77,19 +77,19 @@ export const QUEST_PAY = {
 export const TASK_COIN = 10;
 export const WEEK_BONUS_COIN = 10;
 
-/** Set course (Jonny, 2026-12-22): the price, how many cooks it lasts, what each pays on top, and the last one's bonus. */
+/** Set course (Jonny, 2026-12-22): the price, how many cooks it lasts, what each pays on top, and the last one's
+ *  bonus. XP only (Jonny, 2026-12-23): coins go in, XP comes out. */
 export const COURSE_PRICE = 250;
 export const COURSE_COOKS = 8;
-export const COURSE_XP = 20;
-export const COURSE_COIN = 10;
-export const COURSE_DONE_XP = 100;
+export const COURSE_XP = 30;
+export const COURSE_DONE_XP = 150;
 /** A course can be set for a land with at most this many stars. */
 export const COURSE_MAX_STARS = 1;
 
-/** Bounties (Jonny, 2026-12-22): the price, the days to finish one, and its reward. */
+/** Bounties (Jonny, 2026-12-22): the price, the days to finish one, and its reward: coins only (Jonny, 2026-12-23). */
 export const BOUNTY_PRICE = 150;
 export const BOUNTY_DAYS = 30;
-export const BOUNTY_XP = 200;
+export const BOUNTY_COIN = 300;
 
 /** Shop prices in coins (Jonny, 2026-12-22); one of each to buy. */
 export const SHOP_PRICE = {

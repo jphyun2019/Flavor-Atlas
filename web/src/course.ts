@@ -1,11 +1,10 @@
 // How a course looks on every page: its route with eight stops, what the next cook pays, and which dishes count.
 // Its progress and pay come from the server's save (game/course.ts).
 import { D, esc } from './core';
-import { coinHtml } from './quests';
 import { route, sBoat } from './paperart';
 import { imgHtml } from './pix';
 import { currentState } from './player';
-import { STAPLE_COOKS, COURSE_COIN, COURSE_COOKS, COURSE_DONE_XP, COURSE_XP } from './game/tables';
+import { STAPLE_COOKS, COURSE_COOKS, COURSE_DONE_XP, COURSE_XP } from './game/tables';
 import { activeCourses, isDone, type Course } from './game/course';
 
 export const landName = (id: string): string => (D.cuisines as { id: string; name: string }[]).find(c => c.id === id)?.name ?? id;
@@ -14,7 +13,7 @@ export const sailing = (): Course[] => activeCourses(currentState().courses);
 
 /** The strip of route with the boat where it is now. */
 export const marksHtml = (n: number): string => imgHtml(route(n), 'px cmk').replace('alt=""', `alt="${n} of ${COURSE_COOKS} cooks"`);
-export const payHtml = (xp: number): string => `<span class="np">+${xp} XP${coinHtml(COURSE_COIN).replace('>', '>+')}</span>`;
+export const payHtml = (xp: number): string => `<span class="np">+${xp} XP</span>`;
 /** What the next cook on this course adds; the last one brings the bonus. */
 export const nextPay = (c: Course): string => payHtml(COURSE_XP + (c.n === COURSE_COOKS - 1 ? COURSE_DONE_XP : 0));
 
