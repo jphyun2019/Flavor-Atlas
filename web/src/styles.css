@@ -575,9 +575,9 @@ img.spr.up2{width:144px;height:144px}
 /* ---------- shop page: the quests page's cards, four to a row, with moving pictures on sea or grass ---------- */
 .spage .tcs{grid-template-columns:repeat(4,1fr)}
 .sc{position:relative;justify-content:flex-start;gap:6px;min-height:0;padding:0;color:#3a2e26}
-.sp{display:grid;place-items:center;width:100%;height:92px;overflow:hidden;background:#3f8fd0;box-shadow:inset 0 0 0 2px #2c6aa8}
-.sp:is([data-pic=cat],[data-pic=dog],[data-pic=fox],[data-pic=redpanda],[data-pic=capybara],[data-pic=penguins],[data-pic=elephant],[data-pic=caravan],[data-pic=train],[data-pic=tent],[data-pic=cottage],[data-pic=farmhouse]){background:#7cb452;box-shadow:inset 0 0 0 2px #5a9038}
-.sp canvas{image-rendering:pixelated}
+:where(#shop) .sp{display:grid;place-items:center;width:100%;height:92px;overflow:hidden;background:#3f8fd0;box-shadow:inset 0 0 0 2px #2c6aa8}
+:where(#shop) .sp:is([data-pic=cat],[data-pic=dog],[data-pic=fox],[data-pic=redpanda],[data-pic=capybara],[data-pic=penguins],[data-pic=elephant],[data-pic=caravan],[data-pic=train],[data-pic=tent],[data-pic=cottage],[data-pic=farmhouse]){background:#7cb452;box-shadow:inset 0 0 0 2px #5a9038}
+:where(#shop) .sp canvas{image-rendering:pixelated}
 .sc:is(.travel,.home) .sp{height:112px}
 .stabs{flex:none;flex-wrap:wrap;justify-content:center;padding:12px 12px 4px}
 .sc.animal .sp{height:84px}
