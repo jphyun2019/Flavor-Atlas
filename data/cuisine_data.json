@@ -4878,6 +4878,7 @@
    "roman": "karē udon",
    "english": "Curry udon",
    "cuisine": "japanese",
+   "category": "noodle",
    "count": 3,
    "lineage": [
     "british_irish"
@@ -4927,6 +4928,7 @@
    "roman": "sake no misoyaki",
    "english": "Miso-glazed salmon",
    "cuisine": "japanese",
+   "category": "grill",
    "count": 1,
    "lineage": [
     "american"
@@ -5161,6 +5163,7 @@
    "native": "Spaghetti alla marinara",
    "english": "Spaghetti with tomato-garlic sauce",
    "cuisine": "italian",
+   "category": "noodle",
    "count": 3,
    "lineage": [],
    "flavors": [
@@ -5199,6 +5202,7 @@
    "native": "Shrimp scampi",
    "english": "Garlic butter shrimp pasta",
    "cuisine": "american",
+   "category": "noodle",
    "count": 1,
    "lineage": [
     "italian"

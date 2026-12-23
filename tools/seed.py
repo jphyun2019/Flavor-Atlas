@@ -80,6 +80,8 @@ def build(player: str | None) -> dict[str, list[str]]:
         row.update({'english': d.get('english'), 'note': d.get('note'), 'ingredients': d.get('flavors', []),
                     'lineage': d.get('lineage', []), 'lineage_type': d.get('lineageType'),
                     'lineage_note': d.get('lineageNote'), 'also': d.get('also', [])})
+        if d.get('category'):  # dishes outside the researched lists carry their own
+            row['category'] = d['category']
 
     for kind, rows, key in (('ingredient', ings.values(), lambda r: norm(r['name'])),
                             ('dish', dishes.values(), lambda r: (norm(r['name']), r['cuisines'][0]))):

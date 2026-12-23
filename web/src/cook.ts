@@ -490,6 +490,8 @@ export function rewardLines(r: Reward, ingName: (id: string) => string): string[
     const was = b?.ingredients[iid]?.level ?? 0;
     if (g.level > was) out.push(`${ingName(iid)} level ${g.level}`);
   }
+  const coins = (a.gold ?? 0) - (b?.gold ?? 0);
+  if (coins > 0) out.push(`+${coins.toLocaleString('en-US')} coins`);
   return out;
 }
 

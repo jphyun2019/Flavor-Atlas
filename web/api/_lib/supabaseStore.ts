@@ -25,7 +25,7 @@ export function checkWrite(r: { data?: unknown; error: { message: string } | nul
 export const dish = (r: Row): CatalogDish => ({
   id: r.id as string, name: r.name as string, cuisines: r.cuisines as string[], ingredients: r.ingredients as string[],
   status: r.status as CatalogDish['status'], source: r.source as CatalogDish['source'], addedBy: (r.added_by as string) ?? null,
-  sprite: storedSprite(r.id as string, r.sprite), aliases: (r.aliases as string[]) ?? [], category: (r.category as string) ?? null,
+  sprite: storedSprite(r.id as string, r.sprite), aliases: (r.aliases as string[]) ?? [], category: (r.category as string) ?? null, rarity: (r.rarity as string) ?? null,
   native: (r.native as string) ?? null, roman: (r.roman as string) ?? null, english: (r.english as string) ?? null,
 });
 const draft = (r: Row): SpriteDraft => ({
@@ -45,11 +45,11 @@ const profile = (r: Row): Profile => ({
 const progress = (r: Row): ProgressRow => ({
   player: r.player as string, xp: r.xp as number, level: r.level as number, gold: r.gold as number,
   cuisines: r.cuisines as ProgressRow['cuisines'], ingredients: r.ingredients as ProgressRow['ingredients'],
-  dishes: r.dishes as ProgressRow['dishes'], quests: r.quests as unknown[], awards: (r.awards as string[]) ?? [], rulesVersion: r.rules_version as number,
+  dishes: r.dishes as ProgressRow['dishes'], quests: (r.quests as ProgressRow['quests']) ?? [], awards: (r.awards as string[]) ?? [], rulesVersion: r.rules_version as number,
   updatedAt: r.updated_at as string,
 });
 const PHOTOS = 'cook-photos';
-const DISH_COLS = 'id, name, cuisines, ingredients, status, source, added_by, sprite, aliases, category, native, roman, english';
+const DISH_COLS = 'id, name, cuisines, ingredients, status, source, added_by, sprite, aliases, category, rarity, native, roman, english';
 /** Postgres unique violation. */
 const UNIQUE = '23505';
 /** Escape for a PostgREST ilike pattern: names are compared case-insensitively, then normalized here. */

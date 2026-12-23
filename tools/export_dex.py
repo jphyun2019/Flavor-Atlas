@@ -68,6 +68,32 @@ for cid, c in sig.items():
     rest = [d['id'] for d in c['dishes'] if d.get('tier') == 'core' and d.get('rarity') != 'legendary' and d['id'] not in picks]
     ideas[cid] = [[d, dish_ings.get(d, []), 1] for d in picks] + [[d, dish_ings.get(d, [])] for d in rest]
 (ROOT / 'web/src/generated/ideas.json').write_text(json.dumps(ideas, ensure_ascii=False, separators=(',', ':')))
+
+# what the quest picker needs (web/src/game/quests.ts), as a module so the server can import it too
+cuisine_rows = json.loads((ROOT / 'data/cuisine_data.json').read_text())['cuisines']
+region = {c['id']: c['region'] for c in cuisine_rows}
+QUEST_KINDS = ['soup', 'stew', 'noodle', 'rice', 'dumpling', 'grill', 'fried', 'braise']
+kinds, rare, uses = {}, {}, {}
+for cid, c in sig.items():
+    rare[cid] = sum(d.get('rarity') in ('rare', 'legendary') for d in c['dishes'])
+    for d in c['dishes']:
+        if d.get('category') in QUEST_KINDS:
+            kinds.setdefault(region[cid], {}).setdefault(d['category'], set()).add(d['id'])
+    for d in first[cid]:
+        for i in dish_ings.get(d, []):
+            uses[i] = uses.get(i, 0) + 1
+# ingredients worth a "use it for the first time" quest: in 3 or more first dishes and possible to buy
+HARD_TO_FIND = {'lamb_tail_fat', 'niter_kibbeh', 'gravy'}
+quest_ings = sorted(i for i, n in uses.items() if n >= 3 and i not in HARD_TO_FIND)
+ts = ['// Made by tools/export_dex.py (npm run dex); do not edit. What the quest picker needs to know.',
+      f'export const REGION: Record<string, string> = {json.dumps(region)};',
+      '/** Dish kinds with at least 8 listed dishes in a part of the world. */',
+      f"export const KINDS: Record<string, string[]> = {json.dumps({r: [k for k in QUEST_KINDS if len(v.get(k, ())) >= 8] for r, v in kinds.items()})};",
+      '/** How many rare and legendary dishes each cuisine lists. */',
+      f'export const RARE: Record<string, number> = {json.dumps(rare)};',
+      '/** Ingredients that several good first dishes use. */',
+      f'export const FIRST_USES: string[] = {json.dumps(quest_ings)};']
+(ROOT / 'web/src/game/questbook.ts').write_text('\n'.join(ts) + '\n')
 print(f"web/src/generated/ideas.json: {sum(map(len, ideas.values()))} dishes")
 print(f'{dest.relative_to(ROOT)}: {len(out["cuisines"])} cuisines, '
       f'{sum(len(c["dishes"]) for c in out["cuisines"].values())} dishes, {len(ings)} ingredients, '

@@ -1,6 +1,7 @@
 // What the endpoints need from the database. supabaseStore.ts implements it against Supabase;
 // memStore.ts implements it in memory for tests.
 import type { CuisineState, DishState, IngredientState } from '../../src/game/rules.js';
+import type { QuestSet } from '../../src/game/quests.js';
 import type { Size } from '../../src/game/types.js';
 import type { SpriteData, Step } from '../../src/sprite/types.js';
 
@@ -19,6 +20,7 @@ export interface CatalogDish {
   /** Other names players search by (lower case). */
   aliases: string[];
   category: string | null;
+  rarity: string | null;
   native: string | null;
   roman: string | null;
   english: string | null;
@@ -135,11 +137,13 @@ export interface ProgressRow {
   player: string;
   xp: number;
   level: number;
+  /** Coins to spend: every coin the awards ever paid. */
   gold: number;
   cuisines: Record<string, CuisineState>;
   ingredients: Record<string, IngredientState>;
   dishes: Record<string, DishState>;
-  quests: unknown[];
+  /** This player's picked weeks and months, with their progress. */
+  quests: QuestSet[];
   /** Award keys already paid (cook:<dish>:<n>, star:<cuisine>:<k>, ...); never shrinks. */
   awards: string[];
   rulesVersion: number;

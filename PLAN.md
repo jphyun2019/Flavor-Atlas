@@ -17,7 +17,9 @@ Last updated 2026-12-15. Work top to bottom; stop after each step for Jonny's re
 | Yes | Rules module (`web/src/game/`) and the game UI redesign |
 | Yes | Accounts and saves: Supabase schema, Google sign-in, shared catalog, endpoints (`docs/superpowers/specs/2026-12-16-accounts-and-saves-design.md`) |
 | Yes | Game feel pass: motion for the whole UI and map, reward scene, landing on the map (see Motion in CLAUDE.md) |
-| Next | Cook logging UI with the AI checks (rest of Phase 2) |
+| Yes | Cook logging with the AI checks, dish queue and AI sprites; photos on cooks; star unlocks; travel page |
+| Review | Phase 6 step 1: monthly quests, weekly tasks and coins (`docs/superpowers/specs/2026-12-22-quests-and-coins-design.md`) |
+| Next | Phase 6 step 2: the shop with boats and critters |
 
 ## Decisions already made
 
@@ -114,7 +116,7 @@ Jonny approves or edits each before it is locked.
 Built 2026-12-16 as accounts for every player (see the accounts and saves spec): tables `cuisines`,
 `dishes` (shared catalog), `ingredients`, `profiles`, `cooks`, `progress` (server-written snapshot).
 Photos on cooks were built 2026-12-22 (one private photo per cook, see the cook photos spec).
-The original plan below is kept for the parts still to build (cosmetics, quests):
+The original plan below is kept for the parts still to build (cosmetics):
 
 | Table | Holds |
 |---|---|
@@ -122,7 +124,6 @@ The original plan below is kept for the parts still to build (cosmetics, quests)
 | `cooks` | One row per cook: dish id, date, note, photo path, created_at |
 | `profile` | Chef name, avatar, title, card theme, home spot |
 | `wallet_unlocks` | Owned cosmetics (Coin balance is derived, never stored) |
-| `quests` | Generated monthly quests and their target definitions (progress is derived) |
 
 - Move today's 35 dishes and their counts in (counts become dated cook rows; use a placeholder
   date range and mark them `imported`).
@@ -163,12 +164,14 @@ dishes you cook get cards too. No stamps or completion percentage: stars already
 
 ## Phase 6: Monthly quests, Coin, cosmetics, avatar
 
+Step 1 (quests, weekly tasks and coins) follows `docs/superpowers/specs/2026-12-22-quests-and-coins-design.md`.
+
 **Monthly quests:** three per month, chosen by the rules module from the month and current progress,
 written specifically: "Cook a noodle dish from Southeast Asia", "Cook 2 Peruvian dishes", "Use sumac
 for the first time", "Make bulgogi a staple". Unfinished quests expire with no penalty.
 
 **Coin** (derived from the log, cosmetics only): new dish 10, region star 20 x star, ingredient level
-5 x level, quests 30 to 100, events. Amounts get set together with cosmetic prices.
+5 x level, weekly tasks 10 each, quests 30 to 100, events. Prices of the first eight cosmetics are in the spec.
 
 **Cosmetics to build first:**
 - Map: restaurant styles for landmarks (noodle bar, trattoria, taco truck, hanok tea house), boats

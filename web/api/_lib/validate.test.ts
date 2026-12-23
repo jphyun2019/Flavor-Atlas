@@ -4,7 +4,7 @@ import type { CatalogDish } from './store.js';
 
 const NOW = '2026-12-16T20:00:00.000Z';
 const dish: CatalogDish = { id: 'bulgogi', name: 'Bulgogi', cuisines: ['korean'], ingredients: [], status: 'live', source: 'research', addedBy: null,
-  sprite: null, aliases: [], category: null, native: null, roman: null, english: null };
+  sprite: null, aliases: [], category: null, rarity: null, native: null, roman: null, english: null };
 
 describe('checkCook', () => {
   it('accepts a cook 6 days back', () => {

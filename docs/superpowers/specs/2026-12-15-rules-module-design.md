@@ -74,24 +74,27 @@ about 23, 35 and 45 for sizes 1, 2 and 3. Stars never go down unless a cook is d
 | New cuisine charted (first cook in it) | 50 |
 | Region star | 25 x star number |
 | Ingredient level | 10 x level number, at most 50 |
-| Monthly quest | 60 to 150 (Phase 6) |
+| Monthly quest | 60, 100 or 150 (`2026-12-22-quests-and-coins-design.md`) |
 | Seasonal event | 100 to 250 (Phase 7) |
 
 A truly shared dish earns cook XP once, though it counts toward each cuisine's region points.
 
-**Rank curve.** 40 levels. Going from level n to n + 1 costs `round(100 x 1.08^(n-1) / 10) x 10`
-XP: 100, 110, 120, 130, 140, 150, 160, 170, 190, 200, 220 ... 1,860. Total to level 40: 23,900.
+**Rank curve.** 40 levels. Up to level 20, going from level n to n + 1 costs
+`round(100 x 1.08^(n-1) / 10) x 10` XP: 100, 110, 120 ... 430. After that each level costs 20% more than
+the one before: 520, 620, 750 ... 13,790. Total to level 40: 84,740. Made steeper on 2026-12-22 at
+Jonny's ask, because play simulated at 3 cooks a week with quests reached Executive Chef in about 2 years.
+The times below are estimates from that simulation, counted from Jonny's save of 2026-12-22 (level 20).
 
-| Rank | Levels | XP to enter | At 3 cooks a week |
+| Rank | Levels | XP to enter | From Jonny's save, 3 cooks a week |
 |---|---|---|---|
-| Dishwasher | 1 to 5 | 0 | start |
-| Prep Cook | 6 to 10 | 600 | about 2 months |
-| Commis | 11 to 15 | 1,470 | about 5 months |
-| Line Cook | 16 to 20 | 2,730 | about 10 months |
-| Chef de Partie | 21 to 25 | 4,590 | about 1.4 years |
-| Sous Chef | 26 to 30 | 7,320 | about 2.2 years |
-| Chef de Cuisine | 31 to 35 | 11,330 | about 3.4 years |
-| Executive Chef | 36 to 40 | 17,240 | about 5 years (level 40 at about 7) |
+| Dishwasher | 1 to 5 | 0 | passed |
+| Prep Cook | 6 to 10 | 600 | passed |
+| Commis | 11 to 15 | 1,470 | passed |
+| Line Cook | 16 to 20 | 2,730 | now |
+| Chef de Partie | 21 to 25 | 4,590 | weeks |
+| Sous Chef | 26 to 30 | 8,440 | about half a year |
+| Chef de Cuisine | 31 to 35 | 18,040 | about 1.5 years |
+| Executive Chef | 36 to 40 | 41,910 | about 4.5 to 5 years (level 40 at about 10) |
 
 ## Ingredient levels
 

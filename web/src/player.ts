@@ -5,6 +5,7 @@ import { createClient, type Session, type SupabaseClient } from '@supabase/supab
 import CD from '../../data/cuisine_data.json';
 import { inputsFromData } from './game/fromData';
 import { derive, type GameState } from './game/rules';
+import type { QuestSet } from './game/quests';
 import { levelFor } from './game/tables';
 import { storedSprite } from './sprite/stored';
 import type { SpriteData, Step } from './sprite/types';
@@ -30,12 +31,12 @@ export interface ProfilePatch {
   chefName?: string; username?: string; avatarDish?: string | null; home?: { x: number; y: number } | null;
   favoriteCuisine?: string | null; onboarded?: true;
 }
-export interface SavedProgress { xp: number; cuisines: GameState['cuisines']; ingredients: GameState['ingredients']; dishes: GameState['dishes']; awards?: string[] }
+export interface SavedProgress { xp: number; cuisines: GameState['cuisines']; ingredients: GameState['ingredients']; dishes: GameState['dishes']; awards?: string[]; /** Coins to spend. */ gold?: number; quests?: QuestSet[] }
 /** Word from Jonny's queue about a dish this player proposed or cooked. */
 export interface Notice { id: string; kind: 'approved' | 'merged' | 'rejected'; dish: string; into: string | null; createdAt: string; /** The save before and after an approval that paid. */ reward?: { before: SavedProgress; after: SavedProgress } }
 
 interface Player {
-  signedIn: boolean; profile: PlayerProfile | null; dishes: MapDish[]; state: GameState; loadFailed: boolean;
+  signedIn: boolean; profile: PlayerProfile | null; dishes: MapDish[]; state: GameState; /** Coins to spend. */ gold: number; loadFailed: boolean;
   notices: Notice[];
   /** Dishes waiting in the queue; only admins get a number. */
   pendingCount: number | null;
@@ -57,7 +58,7 @@ export function lineageOf(r: Record<string, unknown>): Pick<MapDish, 'lineage' |
 
 const EMPTY = (): GameState => derive([], [], inputsFromData(CD).data);
 const NOBODY = { notices: [], pendingCount: null, ai: { checks: 0, sprites: 0 } };
-let P: Player = { signedIn: false, profile: null, dishes: [], state: EMPTY(), loadFailed: false, ...NOBODY };
+let P: Player = { signedIn: false, profile: null, dishes: [], state: EMPTY(), gold: 0, loadFailed: false, ...NOBODY };
 let sb: SupabaseClient | null = null;
 let session: Session | null = null;
 
@@ -68,6 +69,8 @@ function client(): SupabaseClient | null {
   return sb;
 }
 
+/** The player's own calendar day, which decides their quest week and month. */
+export const today = (): string => { const d = new Date(), p = (n: number) => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; };
 export const player = (): Player => P;
 /** The game state every module draws from. */
 export const currentState = (): GameState => P.state;
@@ -88,7 +91,7 @@ export async function loadPlayer(): Promise<void> {
   try {
     session = (await db.auth.getSession()).data.session;
     if (!session) return;
-    const me = (await api('/api/me')) as { profile: PlayerProfile; progress: SavedProgress; notices?: Notice[]; pendingCount?: number; ai?: AiLeft };
+    const me = (await api(`/api/me?today=${today()}`)) as { profile: PlayerProfile; progress: SavedProgress; notices?: Notice[]; pendingCount?: number; ai?: AiLeft };
     const cooks = await db.from('cooks').select('dish, logged_at').eq('player', session.user.id).is('deleted_at', null).limit(10000);
     if (cooks.error) throw cooks.error;
     const count = new Map<string, number>(), last = new Map<string, string>();
@@ -114,7 +117,8 @@ export async function loadPlayer(): Promise<void> {
     P = {
       signedIn: true, profile: me.profile, dishes, loadFailed: false, notices: me.notices ?? [], pendingCount: me.pendingCount ?? null,
       ai: me.ai ?? { checks: null, sprites: null },
-      state: { xp: pr.xp, level: levelFor(pr.xp), cuisines: pr.cuisines, ingredients: pr.ingredients, dishes: pr.dishes, events: [], awards: pr.awards ?? [] },
+      state: { xp: pr.xp, level: levelFor(pr.xp), cuisines: pr.cuisines, ingredients: pr.ingredients, dishes: pr.dishes, events: [], awards: pr.awards ?? [], quests: pr.quests ?? [] },
+      gold: pr.gold ?? 0,
     };
   } catch (e) {
     console.warn('could not load your save', e);
@@ -122,11 +126,17 @@ export async function loadPlayer(): Promise<void> {
       // the session was revoked or expired: forget it here so the Sign in button comes back
       await db.auth.signOut({ scope: 'local' }).catch(() => {});
       session = null;
-      P = { signedIn: false, profile: null, dishes: [], state: EMPTY(), loadFailed: false, ...NOBODY };
+      P = { signedIn: false, profile: null, dishes: [], state: EMPTY(), gold: 0, loadFailed: false, ...NOBODY };
     } else {
-      P = { signedIn: Boolean(session), profile: null, dishes: [], state: EMPTY(), loadFailed: true, ...NOBODY };
+      P = { signedIn: Boolean(session), profile: null, dishes: [], state: EMPTY(), gold: 0, loadFailed: true, ...NOBODY };
     }
   }
+}
+
+/** Trade one unfinished quest of a month for another; the server allows it once a month. */
+export async function swapQuest(period: string, slot: string): Promise<void> {
+  const r = (await api(`/api/me?today=${today()}`, { method: 'POST', body: JSON.stringify({ swap: { period, slot } }) })) as { progress: SavedProgress };
+  P.state.quests = r.progress.quests ?? [];
 }
 
 const back = () => location.origin + location.pathname;
