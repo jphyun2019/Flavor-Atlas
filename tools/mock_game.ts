@@ -9,7 +9,7 @@ import { addDays, claim, swapped, withPicks, type Goal, type QuestSet } from '..
 import { paidForBounties, takeBounty, withBoard } from '../web/src/game/bounty';
 import { paidForCourses, setCourse, type Course } from '../web/src/game/course';
 import { arrange, buy, spentOn, type Owned } from '../web/src/game/shop';
-import { LEVEL_COST } from '../web/src/game/tables';
+import { LEVEL_COST, levelFor } from '../web/src/game/tables';
 import { PICKED } from '../web/src/sprite/drafts';
 import { EXAMPLES } from '../web/src/sprite/examples';
 
@@ -87,7 +87,8 @@ function saveWith(extra: string[], lift: number, on?: Day): typeof progress & { 
   if (on) {
     for (const d of dishes) d.category ??= KIND_OF[d.id] ?? null;
     const p = { dishes, state: derive(dishes, log, data), size: data.size };
-    on.sets ??= withBoard(withPicks([], p, 'mock3', on.day), p, 'mock3', on.day);
+    const level = levelFor(p.state.xp + lift).level;
+    on.sets ??= withBoard(withPicks([], p, 'mock3', on.day, level), p, 'mock3', on.day, level);
     // a bounty taken twelve days before, when the page asks for one
     if (on.bounty) on.sets = [...on.sets.filter(s => s.kind !== 'bounty'), { kind: 'bounty', period: on.day.slice(0, 7), taken: { at: `${addDays(on.day, -12)}T00:00:00Z`, day: addDays(on.day, -12) }, quests: [{ slot: 'a', goal: on.bounty, n: 0, done: false }] }];
     on.bounty = undefined;
@@ -114,6 +115,7 @@ export async function page(b: any, w: number, h: number, opts: { pending?: numbe
   if (opts.day) await p.clock.setFixedTime(new Date(`${opts.day}T19:30:00`));
   const extra: string[] = opts.approved ? [NEW_DISH.id as string, NEW_DISH.id as string] : [...(opts.cooked ?? [])], lift = opts.below ? xpAt(opts.below[0]) - opts.below[1] - progress.xp : 0;
   let shop = opts.shop ?? [];
+  const level = () => levelFor(saveWith(extra, lift, on).xp).level;
   const wallet = () => { const s = saveWith(extra, lift, on); return coinsOf(s.awards) + (opts.coins ?? 0) - spentOn(shop) - paidForCourses(s.courses) - paidForBounties(s.quests); };
   let notices: unknown[] = [];
   if (opts.approved) {
@@ -173,21 +175,21 @@ export async function page(b: any, w: number, h: number, opts: { pending?: numbe
     if (path === '/api/me' && r.request().method() === 'POST') {
       const body = r.request().postDataJSON(), r0 = (status: number, b: unknown) => r.fulfill({ status, contentType: 'application/json', body: JSON.stringify(b) });
       if (body.buy || body.arrange) {
-        const lands = withStars(progress, opts.stars).cuisines, r = body.buy ? buy(shop, body.buy, wallet(), lands) : { owned: arrange(shop, body.arrange.n, body.arrange, lands) };
+        const lands = withStars(progress, opts.stars).cuisines, r = body.buy ? buy(shop, body.buy, wallet(), lands, level()) : { owned: arrange(shop, body.arrange.n, body.arrange, lands) };
         if ('no' in r || !r.owned) { await r0(409, { error: 'no' }); return; }
         shop = r.owned;
         await r0(200, { progress: { ...withStars(saveWith(extra, lift, on), opts.stars), gold: wallet(), shop } });
         return;
       }
       if (body.course) {
-        const was = saveWith(extra, lift, on), r = setCourse(was.courses, body.course, wallet(), was.cuisines, `${on!.day}T00:30:00Z`, on!.day);
+        const was = saveWith(extra, lift, on), r = setCourse(was.courses, body.course, wallet(), was.cuisines, `${on!.day}T00:30:00Z`, on!.day, level());
         if ('no' in r) { await r0(409, { error: r.no }); return; }
         on!.courses = r.courses;
         await r0(200, { progress: { ...saveWith(extra, lift, on), gold: wallet() } });
         return;
       }
       if (body.bounty) {
-        const r = takeBounty(saveWith(extra, lift, on).quests, body.bounty, wallet(), `${on!.day}T00:30:00Z`, on!.day);
+        const r = takeBounty(saveWith(extra, lift, on).quests, body.bounty, wallet(), `${on!.day}T00:30:00Z`, on!.day, level());
         if ('no' in r) { await r0(409, { error: r.no }); return; }
         on!.sets = r.sets;
         await r0(200, { progress: { ...saveWith(extra, lift, on), gold: wallet() } });
@@ -195,7 +197,7 @@ export async function page(b: any, w: number, h: number, opts: { pending?: numbe
       }
       if (body.claim) on!.sets = claim(saveWith(extra, lift, on).quests, body.claim)!;
       const { period, slot } = body.swap ?? {}, { dishes, cooks: log, data } = inputsFromData(CD);
-      if (body.swap) on!.sets = swapped(on!.sets!, { dishes, state: derive(dishes, log, data), size: data.size }, 'mock', period, slot, NOW)!;
+      if (body.swap) on!.sets = swapped(on!.sets!, { dishes, state: derive(dishes, log, data), size: data.size }, 'mock', period, slot, NOW, level())!;
       await r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ progress: { ...saveWith(extra, lift, on), gold: wallet() } }) });
       return;
     }

@@ -1,5 +1,5 @@
-// The pictures of what a cuisine's stars unlock: a boat with its flag, profile bunting, a pantry
-// jar, a gold flag and a gold dish. Which are open comes from game/unlocks.ts.
+// The pictures of what a cuisine's stars unlock: a boat with its flag and profile
+// bunting. The gold flag is in flagpole.ts and the buildings in houses.ts. Which are open comes from game/unlocks.ts.
 import { flagColors, onFlagLoad } from './flags';
 import { flagCloth } from './flagpole';
 import { canvas, put, sprite, type Ctx } from './pix';
@@ -87,67 +87,4 @@ export function bunting(ids: string[], w: number): HTMLCanvasElement {
   return cv;
 }
 
-/* ---------- 3 stars: a jar in the cuisine's colours ---------- */
-const JAR = [
-  '........................',
-  '........kkkkkkkk........',
-  '.......kclccccdck.......',
-  '......kclcccccccdk......',
-  '......kclcccccccdk......',
-  '......kssssssssssk......',
-  '.....kclcckccckccdk.....',
-  '.....kkckkgkckgkkkk.....',
-  '......kgwggggggggk......',
-  '.....kgwggggggggggk.....',
-  '....kgwAAAAAAAAAAAGk....',
-  '....kgwAAAAAAAAAAaGk....',
-  '....kawAAAAAAAAAAaGk....',
-  '....kawBBBBBBBBBBbGk....',
-  '....kbwBBBBBBBBBBbGk....',
-  '....kbwBBBBBBBBBBbGk....',
-  '....kbBBBBBBBBBBBbGk....',
-  '....keCCCCCCCCCCCeGk....',
-  '....keCCCCCCCCCCCeGk....',
-  '....keCCCCCCCCCCCeGk....',
-  '....kkeCCCCCCCCCeekk....',
-  '.....kkeeeeeeeeeekk.....',
-  '......kkkkkkkkkkkk......',
-  '........................',
-];
-const jars = new Map<string, HTMLCanvasElement>();
-/** Layers of the flag's colours under a cloth lid, tied with string. */
-export function jarOf(id: string): HTMLCanvasElement {
-  let cv = jars.get(id);
-  if (!cv) {
-    const f = flagColors(id), [a, b, e] = [f[0], f[1] ?? mix(f[0], SUN, 0.5), f[2] ?? f[0]], made = canvas(24, 24);
-    sprite(made.c, JAR, {
-      k: '#2a1a14', c: f[0], l: mix(f[0], SUN, 0.5), d: mix(f[0], INK, 0.3), s: '#d9b98a', g: '#c4dcd8', w: '#f4fffc', G: '#8fb0b0',
-      A: b, a: mix(b, INK, 0.22), B: e === a ? mix(a, SUN, 0.22) : e, b: mix(e, INK, 0.25), C: mix(a, INK, 0.08), e: mix(a, INK, 0.34),
-    }, 0, 0);
-    jars.set(id, (cv = made.cv));
-  }
-  return cv;
-}
-onFlagLoad(() => { boats.clear(); jars.clear(); });
-
-/* ---------- 5 stars: the dish in gold ---------- */
-const RAMP = ['#643a08', '#a0640e', '#cc861a', '#ecae30', '#fbce48', '#ffe67a', '#fff8d0'];
-/** The sprite recast in gold: its own light and dark, spread over one ramp so every dish comes out bright. */
-export function goldOf(src: HTMLCanvasElement): HTMLCanvasElement {
-  const w = src.width, h = src.height, { cv, c } = canvas(w, h);
-  const im = src.getContext('2d')!.getImageData(0, 0, w, h), d = im.data, lum: number[] = [];
-  const at = (i: number) => d[i] * 0.3 + d[i + 1] * 0.55 + d[i + 2] * 0.15;
-  for (let i = 0; i < d.length; i += 4) if (d[i + 3]) lum.push(at(i));
-  lum.sort((x, y) => x - y);
-  // rank among the sprite's own tones, blended with plain brightness
-  const lo = lum[0] ?? 0, hi = lum.at(-1) ?? 255;
-  const rank = new Map<number, number>();
-  [...new Set(lum)].forEach((v, i, all) => rank.set(v, all.length > 1 ? i / (all.length - 1) : 1));
-  for (let i = 0; i < d.length; i += 4) {
-    if (!d[i + 3]) continue;
-    const v = at(i), t = 0.5 * rank.get(v)! + 0.5 * ((v - lo) / Math.max(1, hi - lo)), [r, g, b] = rgb(RAMP[Math.min(RAMP.length - 1, Math.floor(t ** 1.35 * RAMP.length))]);
-    d[i] = r; d[i + 1] = g; d[i + 2] = b;
-  }
-  c.putImageData(im, 0, 0);
-  return cv;
-}
+onFlagLoad(() => { boats.clear(); });

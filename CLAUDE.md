@@ -49,6 +49,7 @@ npx --prefix web vite-node tools/shots_quests.ts # quests page, swap, dropdown a
 npx --prefix web vite-node tools/shots_shop.ts # shop: buying, flags, bought things on the map (same dev server)
 npx --prefix web vite-node tools/shots_course.ts # setting a course, sailing it and finishing it (same dev server)
 npx --prefix web vite-node tools/shots_bounty.ts # choosing a bounty, working on it and claiming it (same dev server)
+npx --prefix web vite-node tools/shots_levels.ts # locks for a new chef, the level-up scene and what is next (same dev server)
 npx --prefix web vite-node tools/film.ts [scene] # animation clips: newdish again feast rooms sprites map hud title queue phone (needs ffmpeg)
 npm run sprites && npm run paint && npm run export && npm run plan   # after changing tree sprites or map painting
 npm run all                                   # full map rebuild: geo + sprites + paint + export + plan + check (about 4 minutes)
@@ -84,7 +85,8 @@ module (they start with `// @ts-nocheck`; new modules must be strict TypeScript)
 | `profile.ts` | Profile page from the avatar: rank, stats, favorite cuisine, home, icon picker |
 | `flagpole.ts` | Map icon of a cuisine: its flag on a pole and the row of five star slots |
 | `grow.ts`, `houses.ts` | What a land shows for its stars: flowers, crops and gold coast (painted in by `land.ts`), animals, and the stall, market or restaurant on its planned plot |
-| `unlocks.ts`, `game/unlocks.ts` | What each star unlocks: 1 boat with the land's flag, 2 profile bunting, 3 pantry jar, 4 gold flag, 5 its most cooked dish in gold (`topDish`; on a tie the first to that count keeps it) |
+| `unlocks.ts`, `game/unlocks.ts` | What each star unlocks on its own land: 1 boat with the land's flag, 2 profile bunting, 3 market, 4 gold flag, 5 restaurant and gold coast |
+| `opens.ts`, `game/levels.ts` | What each chef level opens: features and shop items (`FEATURE_LEVEL`, `SHOP_LEVEL` in `tables.ts`). The server refuses what is still locked, pages show it with a lock and its level, and the level-up scene and profile list what opened and what is next. Nothing a player already has closes |
 | `photo.ts` | Photos on cooks: choosing, shrinking before the upload, thumbnails on the dish card and the large view |
 | `minimap.ts` | Small world map for picking and showing a home (map units, same as the endpoint) |
 | `motion.ts`, `motion.css` | UI motion: `play`, `pop`, `hop`, `stagger`, `fillBar`, button presses; panels enter and leave in CSS |
@@ -95,7 +97,7 @@ module (they start with `// @ts-nocheck`; new modules must be strict TypeScript)
 | `fleet.ts` | Everything bought on the map: where boats, animals, the balloon, caravan and train go, the track, and the home (`st.home`, which dishes and trees keep clear of) |
 | `shopart.ts`, `lifeart.ts`, `homeart.ts` | Their pixels as plain grids: boats and first animals; more animals and travel; the home |
 | `travel.ts`, `chart.ts` | Travel page: the sea chart, courses and dish ideas for new lands (`game/ideas.ts` picks them from `generated/ideas.json`, good first dishes from `data/research/first_dishes.txt` ahead of the rest; they never give points) |
-| `course.ts`, `game/course.ts` | Set course: coins commit the player to a land with 0 or 1 star, and their next 8 cooks there pay extra. The server saves it in `progress.courses`; `offer` says what a land allows |
+| `course.ts`, `game/course.ts` | Set course: coins commit the player to a land with 0 or 1 star, and their next 8 cooks there pay extra. One at a time, two from level 31. The server saves it in `progress.courses`; `offer` says what a land allows |
 | `game/bounty.ts` | Bounties: three a month on the quests page, one of them bought with coins and finished within 30 days. A third kind of set in `progress.quests`, followed by the quest replay; taken ones are never dropped (they are the record of the price) |
 | `paperart.ts`, `chartart.ts` | What each kind is written on: quests on order tickets under a steel rail, bounties on wanted posters on a notice board, courses on strips of sea chart; the same papers in the short list and the reward scene |
 | `dex.ts` | Loads the signature lists; names and pictures of any ingredient (a plain container until it has a sprite) |

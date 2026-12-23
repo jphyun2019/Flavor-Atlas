@@ -2,6 +2,7 @@
 // finished within 30 days. Pure, like rules.ts. A bounty is a quest set of its own kind, saved with the
 // quests and followed by the same replay (`questRun`), which pays `bounty:<month>` once it is claimed.
 // Spec: docs/superpowers/specs/2026-12-22-set-course-and-bounties-design.md
+import { isOpen } from './levels.js';
 import { LISTED, REGION } from './questbook.js';
 import { daysLeft, dice, monthOf, oneOf, quest, same, type Goal, type QuestSet, type Standing } from './quests.js';
 import { BOUNTY_PRICE, STAPLE_COOKS } from './tables.js';
@@ -17,7 +18,8 @@ export const openBounty = (sets: QuestSet[], today: string): QuestSet | undefine
 export const paidForBounties = (sets: QuestSet[]): number => sets.filter(s => s.kind === 'bounty' && s.taken).length * BOUNTY_PRICE;
 
 /** Pay for one of this month's three. */
-export function takeBounty(sets: QuestSet[], slot: string, coins: number, now: string, today: string): { sets: QuestSet[] } | { no: 'none' | 'taken' | 'open' | 'coins' } {
+export function takeBounty(sets: QuestSet[], slot: string, coins: number, now: string, today: string, level: number): { sets: QuestSet[] } | { no: 'none' | 'taken' | 'open' | 'coins' | 'level' } {
+  if (!isOpen('bounty', level)) return { no: 'level' };
   const board = boardOf(sets, today), mine = board?.quests.find(q => q.slot === slot);
   if (board?.taken) return { no: 'taken' };
   if (!board || !mine) return { no: 'none' };
@@ -44,10 +46,10 @@ function options({ state }: Standing): Goal[][] {
   return kinds.filter(k => k.length);
 }
 
-export const needsBoard = (sets: QuestSet[], today: string): boolean => monthOf(today) >= FIRST_BOARD && !boardOf(sets, today);
+export const needsBoard = (sets: QuestSet[], today: string, level: number): boolean => isOpen('bounty', level) && monthOf(today) >= FIRST_BOARD && !boardOf(sets, today);
 /** The player's sets with this month's board, and without older boards nobody paid for. */
-export function withBoard(sets: QuestSet[], p: Standing, player: string, today: string): QuestSet[] {
-  if (!needsBoard(sets, today)) return sets;
+export function withBoard(sets: QuestSet[], p: Standing, player: string, today: string, level: number): QuestSet[] {
+  if (!needsBoard(sets, today, level)) return sets;
   const period = monthOf(today), roll = dice(`${player}|${period}|bounty`);
   const was = sets.filter(s => s.kind === 'bounty').sort((a, b) => b.period.localeCompare(a.period))[0]?.quests.map(q => q.goal) ?? [];
   // three different kinds; last month's come back only when a new player has too few others

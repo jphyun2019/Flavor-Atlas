@@ -1,5 +1,7 @@
 // A photo on a cook: checks the file, stores it, and keeps cooks.photo_path pointing at it.
 // Spec: docs/superpowers/specs/2026-12-22-cook-photos-design.md
+import { isOpen } from '../../src/game/levels.js';
+import { levelFor } from '../../src/game/tables.js';
 import type { Result } from './handlers.js';
 import type { Store } from './store.js';
 
@@ -59,6 +61,7 @@ export async function setPhoto(s: Store, uid: string, id: string, file: Uint8Arr
   if (!cook) return err(404, 'no such cook');
   let path: string | null = null;
   if (file) {
+    if (!isOpen('photos', levelFor((await s.progress(uid))?.xp ?? 0).level)) return err(409, 'your level does not open photos yet');
     if (file.length > PHOTO_BYTES) return err(413, 'that photo is too big');
     const clean = cleanJpeg(file);
     if (!clean) return err(400, `expected a JPEG of at most ${PHOTO_SIDE} pixels a side`);

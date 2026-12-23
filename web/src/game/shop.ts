@@ -1,7 +1,7 @@
 // The shop: what coins buy, how many of each, and where a bought thing lives. Everything here is
 // looks only. The server runs these rules and saves the result in the player's progress; coins left
 // are always the coins the awards paid minus the prices of what is owned.
-import { SHOP_MAX, SHOP_PRICE } from './tables.js';
+import { SHOP_LEVEL, SHOP_MAX, SHOP_PRICE } from './tables.js';
 
 export type ItemId = keyof typeof SHOP_PRICE;
 /** A boat or balloon can fly the flag of a land with a star; an animal can live in or off any charted
@@ -75,8 +75,9 @@ export function placesFor(item: ItemId, lands: Lands): string[] {
 const only = (list: Owned[], n: number): Owned[] => (single(kindOf(list[n].item)) && list[n].out ? list.map((o, i) => (i !== n && kindOf(o.item) === kindOf(list[n].item) ? { ...o, out: false } : o)) : list);
 
 /** Buy one more: an animal starts in the best land, the rest without a place, and a home is used at once. */
-export function buy(owned: Owned[], item: ItemId, coins: number, lands: Lands): { owned: Owned[] } | { no: 'coins' | 'full' | 'needs' } {
+export function buy(owned: Owned[], item: ItemId, coins: number, lands: Lands, level: number): { owned: Owned[] } | { no: 'coins' | 'full' | 'needs' | 'level' } {
   if (countOf(owned, item) >= maxOf(item)) return { no: 'full' };
+  if (level < SHOP_LEVEL[item]) return { no: 'level' };
   if (needs(owned, item)) return { no: 'needs' };
   if (coins < SHOP_PRICE[item]) return { no: 'coins' };
   return { owned: only([...owned, { item, place: kindOf(item) === 'animal' ? placesFor(item, lands)[0] ?? null : null, out: true }], owned.length) };

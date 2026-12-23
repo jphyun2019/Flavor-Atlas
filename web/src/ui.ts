@@ -11,7 +11,8 @@ import { flagPole, starSlot } from './flagpole';
 import { onFlagLoad } from './flags';
 import { imgHtml } from './pix';
 import { UNLOCKS } from './game/unlocks';
-import { bunting, flagBoat, goldOf, jarOf } from './unlocks';
+import { bunting, flagBoat } from './unlocks';
+import { house } from './houses';
 import { WSPR } from './land';
 import { iTally } from './kit';
 import { buildHud, cookAgain, setLook, setSheetOpener, setVisit, toast } from './hud';
@@ -49,8 +50,7 @@ const flagOf=H=>imgHtml(flagPole(H.id,H.disc),'flag');
 onFlagLoad(()=>{const el=card.querySelector('.ph .flag');if(el&&st.sel?.kind==='hub')el.src=flagPole(st.sel.id,st.sel.disc).toDataURL();
  const ul=card.querySelector('.unl');if(ul&&st.sel?.kind==='hub')ul.outerHTML=unlocksOf(st.sel)});
 /* the five stars, each under a picture of what it unlocks; the ones to come are dark shapes */
-const unlockPic=(H,id)=>id==='boat'?flagBoat(H.id,WSPR.boat,false,0):id==='bunting'?bunting([H.id],40):id==='jar'?jarOf(H.id):id==='flag'?flagPole(H.id,true,0,true)
- :H.gold?H.gold.spr:goldOf((H.dishes.find(o=>o.d.status==='live')||H.dishes[0]).spr);
+const unlockPic=(H,id)=>id==='boat'?flagBoat(H.id,WSPR.boat,false,0):id==='bunting'?bunting([H.id],40):id==='flag'?flagPole(H.id,true,0,true):house(H.c.region,id==='market'?2:3).cv;
 const unlocksOf=H=>`<div class="unl" role="group" aria-label="${H.cs.stars} of 5 stars">${UNLOCKS.map(u=>{const on=H.cs.stars>=u.star;
  return `<span class="ul${on?'':' off'}" data-tip="${esc(u.all)}" role="img" aria-label="${u.star} star${u.star>1?'s':''}: ${esc(u.all)}${on?'':', not yet'}"><span class="up">${imgHtml(unlockPic(H,u.id))}</span>${imgHtml(starSlot(on),'us')}</span>`}).join('')}</div>`;
 function hubCard(H){const c=H.c,cs=H.cs;

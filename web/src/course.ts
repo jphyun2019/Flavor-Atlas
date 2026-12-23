@@ -6,10 +6,11 @@ import { route, sBoat } from './paperart';
 import { imgHtml } from './pix';
 import { currentState } from './player';
 import { STAPLE_COOKS, COURSE_COIN, COURSE_COOKS, COURSE_DONE_XP, COURSE_XP } from './game/tables';
-import { activeCourse, isDone, type Course } from './game/course';
+import { activeCourses, isDone, type Course } from './game/course';
 
 export const landName = (id: string): string => (D.cuisines as { id: string; name: string }[]).find(c => c.id === id)?.name ?? id;
-export const sailing = (): Course | undefined => activeCourse(currentState().courses);
+/** The courses being sailed: one, or two from the level that opens a second. The one set last comes first. */
+export const sailing = (): Course[] => activeCourses(currentState().courses);
 
 /** The strip of route with the boat where it is now. */
 export const marksHtml = (n: number): string => imgHtml(route(n), 'px cmk').replace('alt=""', `alt="${n} of ${COURSE_COOKS} cooks"`);
@@ -19,8 +20,8 @@ export const nextPay = (c: Course): string => payHtml(COURSE_XP + (c.n === COURS
 
 /** The course a cook of this dish would count toward, when it is dated `day` (the player's calendar). */
 export function countsFor(dish: { id: string; cuisine: string; status: string }, day: string): Course | null {
-  const c = sailing();
-  if (!c || isDone(c) || dish.cuisine !== c.land || dish.status !== 'live' || (currentState().dishes[dish.id]?.rewarded ?? 0) >= STAPLE_COOKS) return null;
+  const c = sailing().find(x => x.land === dish.cuisine);
+  if (!c || isDone(c) || dish.status !== 'live' || (currentState().dishes[dish.id]?.rewarded ?? 0) >= STAPLE_COOKS) return null;
   return c.legs.some(l => !l.to && day >= l.day) ? c : null;
 }
 

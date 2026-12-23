@@ -6,6 +6,9 @@ import { SPRITE_MODEL } from './spriteGen.js';
 import { TakenError, type Profile, type Store } from './store.js';
 import { takeBounty } from '../../src/game/bounty.js';
 import { setCourse } from '../../src/game/course.js';
+import { swapsAt } from '../../src/game/levels.js';
+import { swapsUsed } from '../../src/game/quests.js';
+import { levelFor } from '../../src/game/tables.js';
 import { arrange, buy, itemOf } from '../../src/game/shop.js';
 import { checkCook, normName, parseOffset, slugId } from './validate.js';
 
@@ -17,6 +20,8 @@ export const COOKS_PER_DAY = 20;
 export const IMPORTS_PER_DAY = 100;
 /** Approved dishes that get their own reward scene on one load; more than this are only listed. */
 export const APPROVALS_SHOWN = 5;
+/** The answer to asking for something the player's level has not opened. */
+const LOCKED = 'your level does not open that yet';
 const NOTE_MAX = 500;
 const BAD_NAME = /[\u0000-\u001f<>*%,()"\\]/;
 const ID = /^[a-z0-9_]{1,64}$/;
@@ -80,7 +85,9 @@ async function postClaim(s: Store, uid: string, at: Record<string, unknown>, now
   if (!quest) return err(404, 'no such quest');
   if (quest.claimed) return err(409, 'that reward is already claimed');
   if (!quest.done) return err(409, 'that quest is not finished');
-  return ok({ progress: await recompute(s, uid, now, day, { take: { kind, period, slot } }) });
+  await recompute(s, uid, now, day, { take: { kind, period, slot } });
+  // a level gained by the claim can open quests, which are picked now
+  return ok({ progress: await ready(s, uid, now, day) });
 }
 
 /** POST /api/me { buy: item } or { arrange: { n, place?, out? } }: the shop, and what was bought there. */
@@ -89,10 +96,10 @@ async function postShop(s: Store, uid: string, body: Record<string, unknown>, no
   if (body.buy !== undefined) {
     const item = itemOf(body.buy);
     if (!item) return err(400, 'no such item');
-    shop = (owned, coins, lands) => {
-      const r = buy(owned, item.id, coins, lands);
+    shop = (owned, coins, lands, level) => {
+      const r = buy(owned, item.id, coins, lands, level);
       if ('owned' in r) return r.owned;
-      no = r.no === 'full' ? 'you have as many as you can own' : r.no === 'needs' ? 'you need the smaller home first' : 'not enough coins';
+      no = r.no === 'full' ? 'you have as many as you can own' : r.no === 'needs' ? 'you need the smaller home first' : r.no === 'level' ? LOCKED : 'not enough coins';
       return null;
     };
   } else {
@@ -113,10 +120,10 @@ async function postShop(s: Store, uid: string, body: Record<string, unknown>, no
 async function postCourse(s: Store, uid: string, land: unknown, now: string, day: string): Promise<Result> {
   if (typeof land !== 'string' || !Object.hasOwn(await s.cuisineSizes(), land)) return err(400, 'no such cuisine');
   let no: string | null = null;
-  const progress = await recompute(s, uid, now, day, { course: (courses, coins, lands) => {
-    const r = setCourse(courses, land, coins, lands, now, day);
+  const progress = await recompute(s, uid, now, day, { course: (courses, coins, lands, level) => {
+    const r = setCourse(courses, land, coins, lands, now, day, level);
     if ('courses' in r) return r.courses;
-    no = { coins: 'not enough coins', now: 'that is your course already', done: 'that course is finished', stars: 'that land has too many stars' }[r.no];
+    no = { coins: 'not enough coins', now: 'that is your course already', done: 'that course is finished', stars: 'that land has too many stars', level: LOCKED }[r.no];
     return null;
   } });
   return no ? err(409, no) : ok({ progress });
@@ -126,16 +133,16 @@ async function postCourse(s: Store, uid: string, land: unknown, now: string, day
 async function postBounty(s: Store, uid: string, slot: unknown, now: string, day: string): Promise<Result> {
   if (typeof slot !== 'string') return err(400, 'expected { bounty: slot }');
   let no: string | null = null;
-  const progress = await recompute(s, uid, now, day, { bounty: (sets, coins) => {
-    const r = takeBounty(sets, slot, coins, now, day);
+  const progress = await recompute(s, uid, now, day, { bounty: (sets, coins, level) => {
+    const r = takeBounty(sets, slot, coins, now, day, level);
     if ('sets' in r) return r.sets;
-    no = { none: 'no such bounty this month', taken: 'you have had this month\'s bounty', open: 'finish the bounty you have first', coins: 'not enough coins' }[r.no];
+    no = { none: 'no such bounty this month', taken: 'you have had this month\'s bounty', open: 'finish the bounty you have first', coins: 'not enough coins', level: LOCKED }[r.no];
     return null;
   } });
   return no ? err(409, no) : ok({ progress });
 }
 
-/** POST /api/me { claim }, a shop request, a course or a bounty (above) or { swap: { period, slot } }: trade one unfinished quest of this month for another, once a month. */
+/** POST /api/me { claim }, a shop request, a course or a bounty (above) or { swap: { period, slot } }: trade one unfinished quest of this month for another, once a month at first. */
 export async function postQuest(s: Store, uid: string, body: unknown, now: string, today?: string | null): Promise<Result> {
   if (isObj(body) && isObj(body.claim)) return postClaim(s, uid, body.claim, now, dayOf(today, now));
   if (isObj(body) && (body.buy !== undefined || body.arrange !== undefined)) return postShop(s, uid, body, now, dayOf(today, now));
@@ -144,10 +151,10 @@ export async function postQuest(s: Store, uid: string, body: unknown, now: strin
   const swap = isObj(body) && isObj(body.swap) ? body.swap : null;
   if (!swap || typeof swap.period !== 'string' || typeof swap.slot !== 'string') return err(400, 'expected a claim or a swap');
   const day = dayOf(today, now), { period, slot } = swap as { period: string; slot: string };
-  const set = (await ready(s, uid, now, day)).quests.find(x => x.kind === 'month' && x.period === period);
+  const save = await ready(s, uid, now, day), set = save.quests.find(x => x.kind === 'month' && x.period === period);
   const quest = set?.quests.find(q => q.slot === slot);
   if (!set || !quest || period !== day.slice(0, 7)) return err(404, 'no such quest this month');
-  if (set.swapped) return err(409, 'this month\'s swap is used');
+  if (swapsUsed(set) >= swapsAt(levelFor(save.xp).level)) return err(409, 'no swaps left this month');
   if (quest.done) return err(409, 'that quest is already done');
   return ok({ progress: await recompute(s, uid, now, day, { swap: { period, slot } }) });
 }

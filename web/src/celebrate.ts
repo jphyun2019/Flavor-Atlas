@@ -16,9 +16,11 @@ import { flagShort } from './flagpole';
 import { coinHtml, goalText, signHtml } from './quests';
 import { landName } from './course';
 import { PUFF, STAR, STEAM_T, burst, confetti, dust, mid, orbs, steam } from './fx';
-import { OUT, SPRING, hop, play, pop, tween } from './motion';
+import { OUT, SPRING, hop, play, pop, tween, stagger } from './motion';
 import { RM } from './rm';
 import { UNLOCKS } from './game/unlocks';
+import { openedBetween, type Opening } from './game/levels';
+import { openedHtml } from './opens';
 
 const ISPR = ISPR_ as Record<string, HTMLCanvasElement>;
 const ING = ING_ as Record<string, { name: string }>;
@@ -127,6 +129,7 @@ export async function celebrate(r: Reward, p: Party, sprite: HTMLCanvasElement):
   // the course and quests go two to a row, the odd one across
   const quests = shown.filter(oneBar), questSpan = (g: Gain) => (quests.length % 2 && g === quests[0] ? 6 : 3);
   const first: BarRun | undefined = p.runs[0], last = p.runs.at(-1);
+  const opened = p.levelUp ? openedBetween(first!.level, p.levelUp.level) : [];
   box.innerHTML = `<div class="pin"><div class="serve"><span class="sp">${imgHtml(up(sprite), 'spr')}</span><span class="dm"></span></div>`
     + `<p class="ptg${big ? ' gold' : ''}">${tag}</p><h2>${esc(r.name)}</h2>`
     + (!r.pending && p.cooks ? `<p class="ptl" aria-label="Cooked ${p.cooks} of 3 toward a staple">${[1, 2, 3].map(n => `<i class="${n <= p.cooks ? 'on' : ''}"></i>`).join('')}</p>` : '')
@@ -136,6 +139,7 @@ export async function celebrate(r: Reward, p: Party, sprite: HTMLCanvasElement):
     + (p.awards.length ? `<div class="aws">${p.awards.map((a, i) => awardHtml(a, dex, awardSpans[i])).join('')}</div>` : '')
     + (shown.length ? `<div class="pzs">${shown.map(g => gainHtml(g, dex, g.kind === 'ingredient' ? gainSpans.shift()! : oneBar(g) ? questSpan(g) : 6)).join('')}</div>` : '')
     + (more > 0 ? `<span class="pmore">+${more}</span>` : '')
+    + (opened.length ? `<div class="pops"><b>Now open</b>${openedHtml(opened)}</div>` : '')
     + `<button class="mb main" data-a="go">To the map</button></div><div class="plu" hidden></div>`;
   const q = <T extends HTMLElement = HTMLElement>(s: string) => box.querySelector<T>(s)!;
   const serve = q('.serve'), dish = q('.sp'), cover = q('.dm'), go = q<HTMLButtonElement>('[data-a="go"]');
@@ -157,7 +161,7 @@ export async function celebrate(r: Reward, p: Party, sprite: HTMLCanvasElement):
   const act = (el: Element, k: Keyframe[], ms: number, o?: KeyframeAnimationOptions) => skipped ? Promise.resolve() : play(el, k, ms, o);
   const at = (el: Element) => mid(el);
   // pieces that arrive later are held invisible until their turn
-  const later = [...box.querySelectorAll<HTMLElement>('.ptg, h2, .ptl, .pxp, .pcn, .pno, .aw, .pz, .pmore, [data-a="go"]')];
+  const later = [...box.querySelectorAll<HTMLElement>('.ptg, h2, .ptl, .pxp, .pcn, .pno, .aw, .pz, .pmore, .pops, [data-a="go"]')];
   if (!skipped) { later.forEach(e => e.classList.add('wait')); dish.classList.add('wait'); light.el.classList.add('wait'); cover.classList.add('wait'); } else cover.hidden = true;
   const showEl = (e: Element | null) => e?.classList.remove('wait');
 
@@ -334,8 +338,10 @@ export async function celebrate(r: Reward, p: Party, sprite: HTMLCanvasElement):
       if (p.xp >= 50) { confetti(c.x - 200, c.y, 20 + Math.min(40, p.xp / 5)); confetti(c.x + 200, c.y, 20 + Math.min(40, p.xp / 5)); }
       await wait(420);
     }
-    if (p.levelUp && !skipped) await levelBand(q('.plu'), p.levelUp, wait, act, () => skipped);
+    if (p.levelUp && !skipped) await levelBand(q('.plu'), p.levelUp, opened, wait, act, () => skipped);
   }
+  const news = box.querySelector('.pops');
+  if (news) { showEl(news); if (!skipped) { news.scrollIntoView({ block: 'nearest' }); void pop(news); } }
   showEl(box.querySelector('.pmore'));
   showEl(go);
   if (!skipped) void act(go, [{ transform: 'translateY(12px)', opacity: 0 }, { transform: 'none', opacity: 1 }], 180, { easing: SPRING });
@@ -377,17 +383,17 @@ async function fillGain(el: HTMLElement, g: Gain, act: Act, skipped: () => boole
 
 type Wait = (ms: number) => Promise<void>;
 type Act = (el: Element, k: Keyframe[], ms: number, o?: KeyframeAnimationOptions) => Promise<void>;
-/** The level-up band on its own, over whatever page is open. */
-export async function levelUp(l: { level: number; rank: string; newRank: boolean }): Promise<void> {
+/** The level-up band on its own, over whatever page is open; `was` is the level before. */
+export async function levelUp(l: { level: number; rank: string; newRank: boolean }, was: number): Promise<void> {
   const el = document.createElement('div');
   el.className = 'plu over';
   $('#stage').append(el);
-  await levelBand(el, l, ms => tween(ms, () => {}), play, () => false);
+  await levelBand(el, l, openedBetween(was, l.level), ms => tween(ms, () => {}), play, () => false);
   el.remove();
 }
-/** Level up: a patterned band opens across the screen with the new level, then closes. */
-async function levelBand(el: HTMLElement, l: { level: number; rank: string; newRank: boolean }, wait: Wait, act: Act, skipped: () => boolean): Promise<void> {
-  el.innerHTML = `<div class="lub"><span class="lul">Level up</span><span class="lun">${l.level}</span><b>${esc(l.rank)}</b></div>`;
+/** Level up: a patterned band opens across the screen with the new level and what it opened, then closes. */
+async function levelBand(el: HTMLElement, l: { level: number; rank: string; newRank: boolean }, opened: Opening[], wait: Wait, act: Act, skipped: () => boolean): Promise<void> {
+  el.innerHTML = `<div class="lub"><span class="lul">Level up</span><span class="lun">${l.level}</span><b>${esc(l.rank)}</b></div>${opened.length ? `<div class="luo"><b>Now open</b><div>${openedHtml(opened)}</div></div>` : ''}`;
   el.classList.toggle('rank', l.newRank);
   el.hidden = false;
   const band = el.firstElementChild!, n = el.querySelector('.lun')!, b = el.querySelector('b')!;
@@ -406,7 +412,15 @@ async function levelBand(el: HTMLElement, l: { level: number; rank: string; newR
     await wait(420);
     if (!skipped()) { const s = mid(b); burst(s.x, s.y, { n: 14, speed: 300, life: 0.6, from: 40 }); confetti(s.x, s.y, 40, 640); void hop(b, 8); }
   }
+  const news = el.querySelector<HTMLElement>('.luo');
+  if (news && !skipped()) {
+    news.classList.add('in');
+    void act(news, [{ transform: 'translateY(-20px)', opacity: 0 }, { transform: 'translateY(3px)', opacity: 1, offset: 0.7 }, { transform: 'none' }], 220);
+    stagger(news.querySelectorAll('.op'), 70);
+    await wait(900 + 350 * news.querySelectorAll('.op').length);
+  }
   await wait(l.newRank ? 1300 : 900);
+  if (news) void act(news, [{ opacity: 1 }, { transform: 'translateY(-12px)', opacity: 0 }], 150, { easing: OUT });
   await act(band, [{ clipPath: 'inset(0 0 0 0)' }, { clipPath: 'inset(50% 0 50% 0)' }], 150, { easing: OUT });
   el.hidden = true;
 }
