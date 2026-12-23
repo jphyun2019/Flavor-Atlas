@@ -2,6 +2,7 @@
 // result. Players can read their snapshot but never write it.
 import { awardXp, coinsOf, derive, keptXp, type GameState } from '../../src/game/rules.js';
 import { addDays, claim, keepDone, needsPick, swapped, withPicks, type QuestRef, type QuestSet, type Standing } from '../../src/game/quests.js';
+import { needsBoard, paidForBounties, withBoard } from '../../src/game/bounty.js';
 import { keepSailed, paidForCourses, type Course } from '../../src/game/course.js';
 import { spentOn, type Owned } from '../../src/game/shop.js';
 import { levelFor, RULES_VERSION } from '../../src/game/tables.js';
@@ -48,26 +49,30 @@ export function dayOf(said: string | null | undefined, now: string): string {
   return said && [addDays(utc, -1), utc, addDays(utc, 1)].includes(said) ? said : utc;
 }
 
+/** A week, a month or its bounty board has begun without its quests. */
+const picksDue = (sets: QuestSet[], today: string): boolean => needsPick(sets, today) || needsBoard(sets, today);
+
 /** Rerun the rules over the player's whole log and save the snapshot. With `today`, quests are picked for a
  *  week or month that has none yet; `swap` trades one of a month's quests and `take` claims the reward of a finished one; `shop`
  *  works out what the player owns from what they owned, their coins and their lands (null: nothing changes), and
- *  `course` the same for their courses. */
-export async function recompute(store: Store, player: string, now: string, today?: string, change: { swap?: { period: string; slot: string }; take?: QuestRef; shop?: (owned: Owned[], coins: number, lands: GameState['cuisines']) => Owned[] | null; course?: (courses: Course[], coins: number, lands: GameState['cuisines']) => Course[] | null } = {}): Promise<ProgressRow> {
+ *  `course` and `bounty` the same for their courses and bounties. */
+export async function recompute(store: Store, player: string, now: string, today?: string, change: { swap?: { period: string; slot: string }; take?: QuestRef; shop?: (owned: Owned[], coins: number, lands: GameState['cuisines']) => Owned[] | null; course?: (courses: Course[], coins: number, lands: GameState['cuisines']) => Course[] | null; bounty?: (sets: QuestSet[], coins: number) => QuestSet[] | null } = {}): Promise<ProgressRow> {
   const [{ score, standing }, old] = await Promise.all([scorer(store, player), store.progress(player)]);
   let sets = old?.quests ?? [];
-  if (today && needsPick(sets, today)) sets = withPicks(sets, standing(), player, today);
+  if (today && picksDue(sets, today)) { const p = standing(); sets = withBoard(needsPick(sets, today) ? withPicks(sets, p, player, today) : sets, p, player, today); }
   const { swap, take } = change;
   if (swap) sets = swapped(sets, standing(), player, swap.period, swap.slot, now) ?? sets;
   if (take) sets = claim(sets, take) ?? sets;
   const gs = score(sets, old?.courses ?? []);
   // XP is earned once per award key and kept, even if the cook behind it is later deleted
   const kept = keptXp(old?.awards ?? [], gs.awards);
-  const had = old?.shop ?? [], sailed = keepSailed(gs.courses, kept.awards), coins = coinsOf(kept.awards), left = coins - spentOn(had) - paidForCourses(sailed);
-  const shop = change.shop?.(had, left, gs.cuisines) ?? had, courses = change.course?.(sailed, left, gs.cuisines) ?? sailed;
+  const had = old?.shop ?? [], sailed = keepSailed(gs.courses, kept.awards), coins = coinsOf(kept.awards), done = keepDone(gs.quests, kept.awards);
+  const left = coins - spentOn(had) - paidForCourses(sailed) - paidForBounties(done);
+  const shop = change.shop?.(had, left, gs.cuisines) ?? had, courses = change.course?.(sailed, left, gs.cuisines) ?? sailed, quests = change.bounty?.(done, left) ?? done;
   const row: ProgressRow = {
-    player, xp: kept.xp, level: levelFor(kept.xp).level, gold: coins - spentOn(shop) - paidForCourses(courses),
+    player, xp: kept.xp, level: levelFor(kept.xp).level, gold: coins - spentOn(shop) - paidForCourses(courses) - paidForBounties(quests),
     cuisines: gs.cuisines, ingredients: gs.ingredients, dishes: gs.dishes,
-    quests: keepDone(gs.quests, kept.awards), shop, courses, awards: kept.awards, rulesVersion: RULES_VERSION, updatedAt: now,
+    quests, shop, courses, awards: kept.awards, rulesVersion: RULES_VERSION, updatedAt: now,
   };
   await store.saveProgress(row);
   return row;
@@ -76,7 +81,7 @@ export async function recompute(store: Store, player: string, now: string, today
 /** The player's save, brought up to date first if the rules changed or a new week or month needs its quests. */
 export async function ready(store: Store, player: string, now: string, today: string): Promise<ProgressRow> {
   const p = await store.progress(player);
-  return !p || p.rulesVersion < RULES_VERSION || needsPick(p.quests, today) ? recompute(store, player, now, today) : p;
+  return !p || p.rulesVersion < RULES_VERSION || picksDue(p.quests, today) ? recompute(store, player, now, today) : p;
 }
 
 /** The save just before a cook at local time `at` (null: undated), with the quests of the day it is logged. */

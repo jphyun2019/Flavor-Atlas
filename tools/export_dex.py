@@ -74,6 +74,7 @@ cuisine_rows = json.loads((ROOT / 'data/cuisine_data.json').read_text())['cuisin
 region = {c['id']: c['region'] for c in cuisine_rows}
 QUEST_KINDS = ['soup', 'stew', 'noodle', 'rice', 'dumpling', 'grill', 'fried', 'braise']
 kinds, rare, uses = {}, {}, {}
+listed = {cid: len(c['dishes']) for cid, c in sig.items()}
 for cid, c in sig.items():
     rare[cid] = sum(d.get('rarity') in ('rare', 'legendary') for d in c['dishes'])
     for d in c['dishes']:
@@ -91,6 +92,8 @@ ts = ['// Made by tools/export_dex.py (npm run dex); do not edit. What the quest
       f"export const KINDS: Record<string, string[]> = {json.dumps({r: [k for k in QUEST_KINDS if len(v.get(k, ())) >= 8] for r, v in kinds.items()})};",
       '/** How many rare and legendary dishes each cuisine lists. */',
       f'export const RARE: Record<string, number> = {json.dumps(rare)};',
+      '/** How many dishes each cuisine lists. */',
+      f'export const LISTED: Record<string, number> = {json.dumps(listed)};',
       '/** Ingredients that several good first dishes use. */',
       f'export const FIRST_USES: string[] = {json.dumps(quest_ings)};']
 (ROOT / 'web/src/game/questbook.ts').write_text('\n'.join(ts) + '\n')

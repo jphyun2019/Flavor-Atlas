@@ -3,7 +3,7 @@
 // with the player's progress when its week or month starts; its progress is always worked out again.
 // Spec: docs/superpowers/specs/2026-12-22-quests-and-coins-design.md
 import { FIRST_USES, KINDS, RARE, REGION } from './questbook.js';
-import { INGREDIENT_LEVEL_STEP, QUEST_PAY, STAPLE_COOKS, STAR_POINTS, STAR_STAPLES } from './tables.js';
+import { BOUNTY_DAYS, INGREDIENT_LEVEL_STEP, QUEST_PAY, STAPLE_COOKS, STAR_POINTS, STAR_STAPLES } from './tables.js';
 import type { CuisineState, DishState, IngredientState } from './rules.js';
 import type { Dish, Size } from './types.js';
 
@@ -12,8 +12,10 @@ export type Goal =
   | { t: 'cooks' | 'cuisines' | 'regions' | 'new' | 'chart'; of: number }
   /** A dish made exactly once before. */
   | { t: 'once'; of: 1 }
-  /** Different dishes that match every field given. */
-  | { t: 'dish'; of: number; cuisine?: string; region?: string; category?: string; rare?: true; first?: true }
+  /** Different dishes that match every field given; `fresh`: never made before. */
+  | { t: 'dish'; of: number; cuisine?: string; region?: string; category?: string; rare?: true; first?: true; fresh?: true }
+  /** New dishes cooked until they are staples; counts the cooks of the ones furthest along. */
+  | { t: 'master'; of: number }
   | { t: 'use'; of: 1; ingredient: string; first?: true }
   /** `had`: its cooks when the quest was picked. */
   | { t: 'staple'; of: number; dish: string; had: number }
@@ -24,8 +26,8 @@ export type Goal =
 
 export type QuestSize = keyof typeof QUEST_PAY;
 export interface Quest {
-  /** A month's quests are small, medium and big; a week's tasks are '1', '2' and '3'. */
-  slot: QuestSize | '1' | '2' | '3';
+  /** A month's quests are small, medium and big; a week's tasks are '1', '2' and '3'; bounties 'a', 'b' and 'c'. */
+  slot: QuestSize | '1' | '2' | '3' | 'a' | 'b' | 'c';
   goal: Goal;
   /** Progress toward goal.of. */
   n: number;
@@ -36,12 +38,15 @@ export interface Quest {
   since?: string;
 }
 export interface QuestSet {
-  kind: 'week' | 'month';
+  /** `bounty`: a month's board (bounty.ts), or the one the player took from it. */
+  kind: 'week' | 'month' | 'bounty';
   /** The week's Monday (2026-12-28) or the month (2027-01), in the player's own calendar. */
   period: string;
   quests: Quest[];
   /** The month's one free swap is used. */
   swapped?: true;
+  /** When a bounty was paid for, and the player's calendar day then. Nothing counts toward it before. */
+  taken?: { at: string; day: string };
 }
 
 /** The first week and month that have quests. */
@@ -57,15 +62,20 @@ export const addDays = (day: string, n: number): string => new Date(Date.parse(d
 export const weekOf = (day: string): string => addDays(day, -((new Date(day + 'T00:00:00Z').getUTCDay() + 6) % 7));
 export const monthOf = (day: string): string => day.slice(0, 7);
 const startOf = (s: Pick<QuestSet, 'kind' | 'period'>): string => (s.kind === 'week' ? s.period : `${s.period}-01`);
-const holds = (s: QuestSet, day: string): boolean => (s.kind === 'week' ? weekOf(day) : monthOf(day)) === s.period;
+/** The day a taken bounty's time is over. */
+const overOn = (taken: { day: string }): string => addDays(taken.day, BOUNTY_DAYS);
+/** Whether a cook of this day, logged at this time, belongs to the set. */
+const holds = (s: QuestSet, day: string, loggedAt: string): boolean => s.kind === 'bounty'
+  ? Boolean(s.taken && day >= s.taken.day && day < overOn(s.taken) && Date.parse(loggedAt) >= Date.parse(s.taken.at))
+  : (s.kind === 'week' ? weekOf(day) : monthOf(day)) === s.period;
 /** Whole days left in a set, today included. */
-export function daysLeft(s: Pick<QuestSet, 'kind' | 'period'>, today: string): number {
-  const end = s.kind === 'week' ? addDays(s.period, 7) : monthOf(addDays(`${s.period}-28`, 4)) + '-01';
+export function daysLeft(s: Pick<QuestSet, 'kind' | 'period' | 'taken'>, today: string): number {
+  const end = s.taken ? overOn(s.taken) : s.kind === 'week' ? addDays(s.period, 7) : monthOf(addDays(`${s.period}-28`, 4)) + '-01';
   return Math.round((Date.parse(end) - Date.parse(today)) / DAY);
 }
 
 /* ---------- award keys ---------- */
-export const questKey = (s: Pick<QuestSet, 'kind' | 'period'>, slot: Quest['slot']): string => `${s.kind === 'month' ? 'quest' : 'task'}:${s.period}:${slot}`;
+export const questKey = (s: Pick<QuestSet, 'kind' | 'period'>, slot: Quest['slot']): string => s.kind === 'bounty' ? `bounty:${s.period}` : `${s.kind === 'month' ? 'quest' : 'task'}:${s.period}:${slot}`;
 export const weekKey = (s: Pick<QuestSet, 'period'>): string => `week:${s.period}`;
 
 /* ---------- progress ---------- */
@@ -87,7 +97,7 @@ function matches(g: Extract<Goal, { t: 'dish' }>, d: Dish): boolean {
     && (!g.category || d.category === g.category) && (!g.rare || RARITIES.includes(d.rarity ?? ''));
 }
 /** What this cook adds to a goal that counts different things: the ids of those things. */
-function counts(g: Goal, c: QuestCook, i: number): string[] {
+function counts(g: Goal, c: QuestCook, i: number, seen: Set<string>): string[] {
   switch (g.t) {
     case 'cooks': return [String(i)];
     case 'cuisines': return [c.dish.cuisines[0]];
@@ -95,11 +105,19 @@ function counts(g: Goal, c: QuestCook, i: number): string[] {
     case 'new': return c.nth === 1 ? [c.dish.id] : [];
     case 'chart': return c.charted;
     case 'once': return c.nth === 2 ? [c.dish.id] : [];
-    case 'dish': return matches(g, c.dish) ? [c.dish.id] : [];
+    case 'dish': return matches(g, c.dish) && (!g.fresh || c.nth === 1) ? [c.dish.id] : [];
     case 'use': return c.dish.flavors.includes(g.ingredient) ? [g.ingredient] : [];
     case 'staple': return c.dish.id === g.dish ? [String(i)] : [];
+    case 'master': return c.nth === 1 || (c.nth <= STAPLE_COOKS && seen.has(`${c.dish.id}:1`)) ? [`${c.dish.id}:${c.nth}`] : [];
     default: return [];
   }
+}
+
+/** The cooks of the dishes furthest along, as many dishes as the goal asks for. */
+function mastered(of: number, seen: Set<string>): number {
+  const n: Record<string, number> = {};
+  for (const k of seen) { const id = k.split(':')[0]; n[id] = (n[id] ?? 0) + 1; }
+  return Object.values(n).sort((a, b) => b - a).slice(0, of / STAPLE_COOKS).reduce((a, b) => a + b, 0);
 }
 
 /** Follows every quest through the replay. `earn` is called once for a quest that is finished and claimed,
@@ -107,16 +125,16 @@ function counts(g: Goal, c: QuestCook, i: number): string[] {
 export function questRun(sets: QuestSet[], earn: (key: string) => void): { cook: (c: QuestCook) => void; result: (end: Pick<QuestCook, 'cuisines' | 'ingredients'>) => QuestSet[] } {
   const runs = sets.map(s => ({ s, qs: s.quests.map(q => ({ q, seen: new Set<string>(), done: false })) }));
   let i = 0;
-  const count = (q: Quest, seen: Set<string>) => (q.goal.t === 'staple' ? q.goal.had : 0) + seen.size;
+  const count = (q: Quest, seen: Set<string>) => q.goal.t === 'master' ? mastered(q.goal.of, seen) : (q.goal.t === 'staple' ? q.goal.had : 0) + seen.size;
   return {
     cook(c) {
       i++;
       for (const { s, qs } of runs) {
-        if (!holds(s, c.day)) continue;
+        if (!holds(s, c.day, c.loggedAt)) continue;
         for (const r of qs) {
           const g = r.q.goal;
           if (r.done || (r.q.since && c.loggedAt < r.q.since)) continue;
-          for (const id of counts(g, c, i)) r.seen.add(id);
+          for (const id of counts(g, c, i, r.seen)) r.seen.add(id);
           // stars and levels: reached, by a cook of this week or month that belongs to them
           r.done = g.t === 'star' ? c.dish.cuisines.includes(g.cuisine) && c.cuisines[g.cuisine]?.stars >= g.star
             : g.t === 'level' ? c.dish.flavors.includes(g.ingredient) && c.ingredients[g.ingredient]?.level >= g.level
@@ -165,7 +183,7 @@ export interface Standing {
 interface Option { kind: string; about: string; cooks: number; goal: Goal }
 
 /** Same text, same numbers: a pick never depends on when or how often it is worked out. */
-function dice(seed: string): () => number {
+export function dice(seed: string): () => number {
   let h = 2166136261;
   for (let i = 0; i < seed.length; i++) h = Math.imul(h ^ seed.charCodeAt(i), 16777619);
   return () => {
@@ -175,7 +193,7 @@ function dice(seed: string): () => number {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
-const oneOf = <T>(list: T[], roll: () => number): T => list[Math.floor(roll() * list.length)];
+export const oneOf = <T>(list: T[], roll: () => number): T => list[Math.floor(roll() * list.length)];
 
 /** The fewest cooks that reach the next star, finishing the dishes closest to a staple first. */
 function cooksToStar(size: Size, c: CuisineState, started: number[]): number {
@@ -221,7 +239,7 @@ function monthOptions({ dishes, state, size }: Standing): Option[] {
   return out;
 }
 const sizeOf = (cooks: number): QuestSize => (cooks <= QUEST_PAY.small.cooks ? 'small' : cooks <= QUEST_PAY.medium.cooks ? 'medium' : 'big');
-const same = (a: Goal, b: Goal): boolean => a.t === b.t && questText(a, String) === questText(b, String);
+export const same = (a: Goal, b: Goal): boolean => a.t === b.t && questText(a, String) === questText(b, String);
 
 /** One quest of this size that differs from the ones beside it and from `not` (last month's, or the one swapped out). */
 function pickQuest(all: Option[], slot: QuestSize, beside: Option[], not: Goal[], roll: () => number): Option {
@@ -232,7 +250,7 @@ function pickQuest(all: Option[], slot: QuestSize, beside: Option[], not: Goal[]
   const kind = oneOf([...new Set(from.map(o => o.kind))], roll);
   return oneOf(from.filter(o => o.kind === kind), roll);
 }
-const quest = (slot: Quest['slot'], goal: Goal): Quest => ({ slot, goal, n: goal.t === 'staple' ? goal.had : 0, done: false });
+export const quest = (slot: Quest['slot'], goal: Goal): Quest => ({ slot, goal, n: goal.t === 'staple' ? goal.had : 0, done: false });
 
 function pickMonth(p: Standing, player: string, period: string, last: QuestSet | undefined): QuestSet {
   const all = monthOptions(p), roll = dice(`${player}|${period}`), got: Option[] = [];
@@ -270,7 +288,7 @@ export const needsPick = (sets: QuestSet[], today: string): boolean => missing(s
 
 /** The player's sets with any new week or month picked, newest first, and old ones dropped once nothing in them waits to be claimed. */
 export function withPicks(sets: QuestSet[], p: Standing, player: string, today: string): QuestSet[] {
-  const all = sets.filter(s => startOf(s) >= addDays(today, -KEEP_DAYS) || s.quests.some(canClaim));
+  const all = sets.filter(s => s.kind === 'bounty' || startOf(s) >= addDays(today, -KEEP_DAYS) || s.quests.some(canClaim));
   for (const m of missing(all, today)) {
     const last = all.filter(s => s.kind === m.kind && s.period < m.period).sort((a, b) => b.period.localeCompare(a.period))[0];
     all.push(m.kind === 'week' ? pickWeek(p, player, m.period, last) : pickMonth(p, player, m.period, last));
@@ -311,10 +329,13 @@ export function questText(g: Goal, name: (id: string, what: 'dish' | 'cuisine' |
     case 'once': return 'Cook a dish you have made only once';
     case 'use': return g.first ? `Use ${inText(name(g.ingredient, 'ingredient'))} for the first time` : `Cook with ${inText(name(g.ingredient, 'ingredient'))}`;
     case 'staple': return `Make ${name(g.dish, 'dish')} a staple`;
+    case 'master': return `Make ${g.of / STAPLE_COOKS} new dishes and turn both into staples`;
     case 'level': return `Raise ${inText(name(g.ingredient, 'ingredient'))} to level ${g.level}`;
     case 'star': return `Earn your ${NTH[g.star]} ${name(g.cuisine, 'cuisine')} star`;
     case 'dish':
-      if (g.cuisine) return g.rare ? `Cook a rare ${name(g.cuisine, 'cuisine')} dish` : `Cook ${g.of} ${name(g.cuisine, 'cuisine')} dishes`;
+      if (g.cuisine) return g.rare ? `Cook a rare ${name(g.cuisine, 'cuisine')} dish` : `Cook ${g.of} ${g.fresh ? 'new ' : ''}${name(g.cuisine, 'cuisine')} dishes`;
+      if (g.rare) return `Cook ${g.of} rare dishes`;
+      if (g.fresh) return `Cook ${g.of} new dishes from ${place(name(g.region!, 'region'))}`;
       if (g.first) return `Cook your first dish from ${place(name(g.region!, 'region'))}`;
       return `Cook ${A_KIND[g.category!] ?? 'a dish'}${g.region ? ` from ${place(name(g.region, 'region'))}` : ''}`;
   }

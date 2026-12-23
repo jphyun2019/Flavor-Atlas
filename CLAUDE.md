@@ -48,6 +48,7 @@ npx --prefix web vite-node tools/shots_photo.ts # cook photos: add, view, replac
 npx --prefix web vite-node tools/shots_quests.ts # quests page, swap, dropdown and the reward scene with coins (same dev server)
 npx --prefix web vite-node tools/shots_shop.ts # shop: buying, flags, bought things on the map (same dev server)
 npx --prefix web vite-node tools/shots_course.ts # setting a course, sailing it and finishing it (same dev server)
+npx --prefix web vite-node tools/shots_bounty.ts # choosing a bounty, working on it and claiming it (same dev server)
 npx --prefix web vite-node tools/film.ts [scene] # animation clips: newdish again feast rooms sprites map hud title queue phone (needs ffmpeg)
 npm run sprites && npm run paint && npm run export && npm run plan   # after changing tree sprites or map painting
 npm run all                                   # full map rebuild: geo + sprites + paint + export + plan + check (about 4 minutes)
@@ -95,6 +96,7 @@ module (they start with `// @ts-nocheck`; new modules must be strict TypeScript)
 | `shopart.ts`, `lifeart.ts`, `homeart.ts` | Their pixels as plain grids: boats and first animals; more animals and travel; the home |
 | `travel.ts`, `chart.ts` | Travel page: the sea chart, courses and dish ideas for new lands (`game/ideas.ts` picks them from `generated/ideas.json`, good first dishes from `data/research/first_dishes.txt` ahead of the rest; they never give points) |
 | `course.ts`, `game/course.ts` | Set course: coins commit the player to a land with 0 or 1 star, and their next 8 cooks there pay extra. The server saves it in `progress.courses`; `offer` says what a land allows |
+| `game/bounty.ts` | Bounties: three a month on the quests page, one of them bought with coins and finished within 30 days. A third kind of set in `progress.quests`, followed by the quest replay; taken ones are never dropped (they are the record of the price) |
 | `dex.ts` | Loads the signature lists; names and pictures of any ingredient (a plain container until it has a sprite) |
 | `cover.ts` | Loading cover: the pot and the pixel iris, also closed over the reload after a save |
 | `celebrate.ts`, `game/party.ts` | Reward scene after a cook, and on the next load after a queued dish is approved (`approvalRewards` in `api/_lib/progress.ts` reruns the rules with the dish still waiting to get the save before it); `partyOf` lists what changed between two server snapshots (XP and the awards that paid it, region and ingredient bars) |

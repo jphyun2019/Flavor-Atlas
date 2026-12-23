@@ -4,6 +4,7 @@ import { dropPhoto } from './photo.js';
 import { approvalRewards, dayOf, ready, readyFor, recompute } from './progress.js';
 import { SPRITE_MODEL } from './spriteGen.js';
 import { TakenError, type Profile, type Store } from './store.js';
+import { takeBounty } from '../../src/game/bounty.js';
 import { setCourse } from '../../src/game/course.js';
 import { arrange, buy, itemOf } from '../../src/game/shop.js';
 import { checkCook, normName, parseOffset, slugId } from './validate.js';
@@ -74,7 +75,7 @@ export async function getMe(s: Store, uid: string, now: string, signInName?: str
 /** POST /api/me { claim: { kind, period, slot } }: take the reward of a finished quest, also after its week or month. */
 async function postClaim(s: Store, uid: string, at: Record<string, unknown>, now: string, day: string): Promise<Result> {
   const { kind, period, slot } = at;
-  if ((kind !== 'week' && kind !== 'month') || typeof period !== 'string' || typeof slot !== 'string') return err(400, 'expected { claim: { kind, period, slot } }');
+  if ((kind !== 'week' && kind !== 'month' && kind !== 'bounty') || typeof period !== 'string' || typeof slot !== 'string') return err(400, 'expected { claim: { kind, period, slot } }');
   const quest = (await ready(s, uid, now, day)).quests.find(x => x.kind === kind && x.period === period)?.quests.find(q => q.slot === slot);
   if (!quest) return err(404, 'no such quest');
   if (quest.claimed) return err(409, 'that reward is already claimed');
@@ -121,11 +122,25 @@ async function postCourse(s: Store, uid: string, land: unknown, now: string, day
   return no ? err(409, no) : ok({ progress });
 }
 
-/** POST /api/me { claim }, a shop request or a course (above) or { swap: { period, slot } }: trade one unfinished quest of this month for another, once a month. */
+/** POST /api/me { bounty: slot }: pay for one of this month's three bounties. */
+async function postBounty(s: Store, uid: string, slot: unknown, now: string, day: string): Promise<Result> {
+  if (typeof slot !== 'string') return err(400, 'expected { bounty: slot }');
+  let no: string | null = null;
+  const progress = await recompute(s, uid, now, day, { bounty: (sets, coins) => {
+    const r = takeBounty(sets, slot, coins, now, day);
+    if ('sets' in r) return r.sets;
+    no = { none: 'no such bounty this month', taken: 'you have had this month\'s bounty', open: 'finish the bounty you have first', coins: 'not enough coins' }[r.no];
+    return null;
+  } });
+  return no ? err(409, no) : ok({ progress });
+}
+
+/** POST /api/me { claim }, a shop request, a course or a bounty (above) or { swap: { period, slot } }: trade one unfinished quest of this month for another, once a month. */
 export async function postQuest(s: Store, uid: string, body: unknown, now: string, today?: string | null): Promise<Result> {
   if (isObj(body) && isObj(body.claim)) return postClaim(s, uid, body.claim, now, dayOf(today, now));
   if (isObj(body) && (body.buy !== undefined || body.arrange !== undefined)) return postShop(s, uid, body, now, dayOf(today, now));
   if (isObj(body) && body.course !== undefined) return postCourse(s, uid, body.course, now, dayOf(today, now));
+  if (isObj(body) && body.bounty !== undefined) return postBounty(s, uid, body.bounty, now, dayOf(today, now));
   const swap = isObj(body) && isObj(body.swap) ? body.swap : null;
   if (!swap || typeof swap.period !== 'string' || typeof swap.slot !== 'string') return err(400, 'expected a claim or a swap');
   const day = dayOf(today, now), { period, slot } = swap as { period: string; slot: string };

@@ -1,7 +1,7 @@
 # Set course and bounties
 
-Approved by Jonny 2026-12-22. Two ways to spend coins on progress. Set course is step 1 and is built;
-bounties are step 2. Proposal with the simulations: https://claude.ai/artifact/BN4PcadgqmvgnJP7epTK8s
+Approved by Jonny 2026-12-22. Two ways to spend coins on progress. Set course came first,
+then bounties. Proposal with the simulations: https://claude.ai/artifact/BN4PcadgqmvgnJP7epTK8s
 
 ## Why
 
@@ -31,11 +31,24 @@ Parts: `web/src/game/course.ts` (setting and counting), `rules.ts` (`derive` rep
 `progress.courses` (land, when it was sailed, progress), `POST /api/me { course }`, `web/src/course.ts` (its look on
 the travel, quests and cook pages), `chart.ts` (the boat moves with the cooks).
 
-## Bounties (step 2)
+## Bounties
 
-A board on the quests page with 3 bounties a month, picked like quests. Choose one for 150 coins; finish it within
-30 days for 200 XP and no coins, or lose the price. One a month, one open at a time, 4 to 6 cooks each. Only
-cooks made and logged after taking it count.
+A board of three at the bottom of the quests page, new each month, the first in December 2026. The player pays
+150 coins for one and the other two are gone. It has to be finished within 30 days and then pays 200 XP and no coins;
+if it is not, the price is lost. One a month, one open at a time.
+
+- 4 to 6 cooks each, three of these kinds: 4 new dishes of a cuisine they know, 5 new dishes from a part of the
+  world they know, chart 5 new cuisines, make 2 new dishes and turn both into staples, 4 rare dishes, 6 parts of the
+  world, 6 new dishes. None of last month's, unless a new player has too few others.
+- Only cooks dated and logged after paying count, for 30 days with that day included. They count for quests and a
+  course as well. A dish approved late still counts for the day it was cooked.
+- A finished bounty waits to be claimed like a quest. Award key `bounty:<month>`.
+- Left out: goals that depend on where the player stood when the board was made (such as "reach 3 stars"),
+  because the board can be bought weeks later.
+
+Parts: `web/src/game/bounty.ts` (the board and paying), a third kind of set in `quests.ts` so the same replay
+follows it, `POST /api/me { bounty }`. Saved in `progress.quests`, so there is no new column; a taken bounty is
+never dropped from it, because the coins left are worked out from what was taken.
 
 ## Approaches considered
 

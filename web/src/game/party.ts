@@ -91,7 +91,7 @@ function questGains(before: Snapshot | null, after: Snapshot): Gain[] {
     const id = questKey(s, q.slot), old = was.get(id), n0 = old?.n ?? 0, goal = q.goal.of;
     if (!(q.n > n0 || (q.done && !old?.done))) return [];
     return [{ kind: 'quest', id, set: s.kind, goal: q.goal, done: q.done, add: q.n - n0, runs: [{ from: pct(n0, goal), to: pct(q.n, goal), at: q.n, goal }] }];
-  })).sort((a, b) => a.kind === 'quest' && b.kind === 'quest' ? Number(b.done) - Number(a.done) || Number(b.set === 'month') - Number(a.set === 'month') : 0);
+  })).sort((a, b) => a.kind === 'quest' && b.kind === 'quest' ? Number(b.done) - Number(a.done) || Number(b.set !== 'week') - Number(a.set !== 'week') : 0);
 }
 
 /** `home` is the dish's own cuisine: a rewarded cook always shows it, even when its points stood still. */

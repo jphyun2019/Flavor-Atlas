@@ -128,7 +128,8 @@ function openGoal(g: Goal): void {
   if (g.t === 'staple') cookAgain(g.dish);
   else if (g.t === 'dish' && g.cuisine && g.rare) room('#book', () => openBook(g.cuisine));
   else if (g.t === 'star' || (g.t === 'dish' && g.cuisine)) room('#travel', () => openTravel(g.cuisine));
-  else if (g.t === 'chart' || (g.t === 'dish' && g.first)) room('#travel', () => openTravel(null));
+  else if (g.t === 'dish' && g.rare) room('#book', () => openBook());
+  else if (g.t === 'chart' || (g.t === 'dish' && (g.first || g.fresh))) room('#travel', () => openTravel(null));
   else if ((g.t === 'use' || g.t === 'level') && currentState().ingredients[g.ingredient]) room('#pantry', () => openPantryAt(g.ingredient));
   else room('#cook', () => openCook());
 }
@@ -290,7 +291,7 @@ export function buildHud(): void {
   installArt();
   initBook();
   initPantry();
-  initQuests({ go: openGoal, land: id => room('#travel', () => openTravel(id)), paid: payOut });
+  initQuests({ go: openGoal, land: id => room('#travel', () => openTravel(id)), paid: payOut, spent: coinsOut });
   initShop({ spent: coinsOut, see: at => look(at) });
   initTravel({ visit: id => visit(id), cook: cookAgain, spent: coinsOut });
   void loadDex(); // names of ingredients outside the first pantry

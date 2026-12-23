@@ -627,6 +627,14 @@ img.spr.up2{width:144px;height:144px}
 .np{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;vertical-align:bottom}
 .np .cn{font:inherit}
 p.onc:empty{display:none}
+.qc.cc .qm{width:200px;flex:none}
+.qc.cc.ready{padding:0 6px}
+.qc .td small{display:block}
+.qpage .qn .coin{width:20px;height:20px;vertical-align:middle}
+.qpage .bys .qn{margin:0 4px 8px}
+.qc.by .mb .cn{color:#ffe28a}
+.qc.by .mb{height:32px;gap:8px}
+.qc.by .qk{color:#8a5a10}
 @media (max-width:640px){
  .cr{flex-wrap:wrap}
  .ct:has(>span){flex-basis:100%}
@@ -636,4 +644,7 @@ p.onc:empty{display:none}
  .qc.cc .cmk i{width:10px;height:10px}
  .qc.cc .qp{grid-column:2/4;grid-row:3;justify-self:start}
  .qc.cc .qi{grid-row:1/4}
+ .qc.cc[data-kind="bounty"] .qm{grid-column:2;width:100%}
+ .qc.cc[data-kind="bounty"] .qp{grid-column:3;grid-row:2;justify-self:end}
+ .qc.cc[data-kind="bounty"] .qi{grid-row:1/3}
 }
