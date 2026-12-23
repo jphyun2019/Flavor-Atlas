@@ -24,7 +24,7 @@ Last updated 2026-12-15. Work top to bottom; stop after each step for Jonny's re
 ## Decisions already made
 
 - Region progress uses stars from distinct dishes cooked, scaled by cuisine size 1 to 3 (rules design).
-- Chef ranks: the 8-rank brigade below. Currency buys looks, and courses and bounties that raise what cooking pays (never XP or stars directly).
+- Chef ranks: the 8-rank brigade below. Currency buys looks, courses that raise the XP of cooking and bounties that pay more coins back (never XP or stars directly).
 - In: collection book (with rarity), monthly quests (specific), seasonal events, sharing.
   Out for now: technique skills, fusion crafting, streaks.
 - Profile audience: anyone on the internet. Home spot on the map: Atlanta (Duluth, GA).
@@ -174,7 +174,7 @@ written specifically: "Cook a noodle dish from Southeast Asia", "Cook 2 Peruvian
 for the first time", "Make bulgogi a staple". Unfinished quests expire with no penalty.
 
 **Coin** (derived from the log, spent on looks, courses and bounties): new dish 10, region star 20 x star, ingredient level
-5 x level, weekly tasks 10 each, quests 30 to 100, events. Shop prices are in the spec.
+5 x level, weekly tasks 10 each, quests 30 to 100, bounties 300, events. Shop prices are in the spec.
 
 **Cosmetics to build first:**
 - Map: restaurant styles for landmarks (noodle bar, trattoria, taco truck, hanok tea house), boats

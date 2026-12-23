@@ -21,7 +21,7 @@ describe('courses on the server', () => {
     expect(before.courses[0].n).toBe(0);
     expect(progress.courses[0].n).toBe(1);
     expect(progress.awards).toContain('course:korean:1');
-    expect(progress.gold).toBe(50 + 10 + 10);
+    expect(progress.gold).toBe(50 + 10);
     const gone = (await deleteCook(s, A, cook.id, LATER)).body as { progress: ProgressRow };
     expect(gone.progress).toMatchObject({ xp: progress.xp, gold: progress.gold, courses: [{ n: 1 }] });
   });

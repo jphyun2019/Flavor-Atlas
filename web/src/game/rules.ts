@@ -4,7 +4,7 @@ import {
   BACKDATE_DAYS, COOK_XP, DAILY_CAP, ingredientLevel, ingredientLevelXp, NEW_CUISINE_XP, REGION_POINTS, REGION_STAR_XP,
   REPEAT_XP, STAPLE_BONUS_XP, STAPLE_COOKS, STAR_POINTS, STAR_STAPLES,
   LEVEL_COST, levelFor, type Level, ingredientLevelCoin, NEW_DISH_COIN, QUEST_PAY, REGION_STAR_COIN, TASK_COIN, WEEK_BONUS_COIN,
-  BOUNTY_XP, COURSE_COIN, COURSE_COOKS, COURSE_DONE_XP, COURSE_XP,
+  BOUNTY_COIN, COURSE_COOKS, COURSE_DONE_XP, COURSE_XP,
 } from './tables.js';
 import { courseRun, type Course } from './course.js';
 import { questRun, type QuestSet } from './quests.js';
@@ -79,7 +79,6 @@ export function awardXp(key: string): number {
     case 'quest': return QUEST_PAY[b as keyof typeof QUEST_PAY]?.xp ?? 0;
     case 'course': return Number.isInteger(n) && n >= 1 && n <= COURSE_COOKS ? COURSE_XP : 0;
     case 'coursedone': return a ? COURSE_DONE_XP : 0;
-    case 'bounty': return a ? BOUNTY_XP : 0;
     default: return 0;
   }
 }
@@ -95,7 +94,7 @@ export function awardCoin(key: string): number {
     case 'quest': return QUEST_PAY[b as keyof typeof QUEST_PAY]?.coin ?? 0;
     case 'task': return a ? TASK_COIN : 0;
     case 'week': return a ? WEEK_BONUS_COIN : 0;
-    case 'course': return Number.isInteger(n) && n >= 1 && n <= COURSE_COOKS ? COURSE_COIN : 0;
+    case 'bounty': return a ? BOUNTY_COIN : 0;
     default: return 0;
   }
 }

@@ -27,6 +27,6 @@ it('picks quests on the first load after their level', async () => {
   const s = memStore();
   const p = await ready(s, A, NOW, DAY);
   expect(p.quests).toEqual([]);
-  await s.saveProgress({ ...p, xp: 200, awards: ['bounty:1999-01'] });
+  await s.saveProgress({ ...p, xp: 300, awards: ['coursedone:old0', 'coursedone:old1'] });
   expect((await ready(s, A, NOW, DAY)).quests.map(q => q.kind)).toEqual(['week']);
 });

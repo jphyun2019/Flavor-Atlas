@@ -676,12 +676,13 @@ p.onc:empty{display:none}
  .tix .qp,.tix .ready .qp{background:none;padding:0;margin:0;align-self:center}
  .tix .qk{height:24px;line-height:20px}
  .by.wp{grid-template-columns:58px minmax(0,1fr) auto}
- .by .wt{grid-column:2/4;font:var(--t-name)}
+ .by .wt{grid-column:2;font:var(--t-name)}
  .by.wp .qi{grid-row:1/4;align-self:center;padding:2px}
- .by.wp .mb,.by.wp .qk,.by.wp .qp{grid-row:3}
+ .by.wp .mb,.by.wp .qk{grid-row:3}
+ .by.wp .qp{grid-row:1}
  .wp.cc .qi{margin-left:4px;padding:2px}
  .wp.cc .qp{margin-right:0}
- .wp.cc::after,.wp .qp i,.qpage .th .sg{display:none!important}
+ .wp.cc::after,.qpage .th .sg{display:none!important}
 }
 
 /* what a level opens: the lock on closed things, and the pictures of what just opened */

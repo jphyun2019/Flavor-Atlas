@@ -18,7 +18,7 @@ import { awardCoin, awardXp } from './game/rules';
 import { lockOf, myLevel, open } from './opens';
 import { swapsAt } from './game/levels';
 import { boardOf, openBounty } from './game/bounty';
-import { BOUNTY_PRICE, BOUNTY_XP } from './game/tables';
+import { BOUNTY_COIN, BOUNTY_PRICE } from './game/tables';
 import { FIRST_MONTH, FIRST_WEEK, addDays, canClaim, daysLeft, monthOf, questKey, questText, swapsUsed, weekKey, weekOf, type Goal, type Quest, type QuestSet } from './game/quests';
 
 const $ = <T extends HTMLElement = HTMLElement>(s: string): T => document.querySelector(s) as T;
@@ -131,7 +131,7 @@ function bountyHtml(s: QuestSet): string {
   return `<section class="qset board"><button class="tc qc cc wp${ready ? ' ready' : ''}" data-kind="bounty" data-period="${s.period}" data-slot="${q.slot}"><span class="qi">${picHtml(q.goal)}</span>`
     + `<span class="td"><span>${esc(goalText(q.goal))}<small>${ready ? 'Bounty done' : `Bounty, ${left(s)}`}</small></span></span>`
     + (ready ? '<span class="mb sm main">Claim</span>' : `<span class="qm"><span class="bar"><i ${width(q)}></i></span><small>${countOf(q)}</small></span>`)
-    + `<span class="qp"><span>${BOUNTY_XP} XP</span></span></button></section>`;
+    + `<span class="qp">${coinHtml(BOUNTY_COIN)}</span></button></section>`;
 }
 /** The bounty whose price was pressed once and asks to be sure. */
 let sure = '';
@@ -148,7 +148,7 @@ function boardHtml(): string {
   if (openBounty(all, day)) return `<section class="qset">${head(left(board))}<p class="qn">You can choose one once the bounty you have is finished.</p></section>`;
   const short = BOUNTY_PRICE - player().gold;
   const card = (q: Quest) => `<button class="tc qc by wp" data-kind="bounty" data-period="${board.period}" data-slot="${q.slot}"${short > 0 ? ' disabled' : ' data-take'}><span class="wt">Wanted</span><span class="qi">${picHtml(q.goal)}</span><span class="td">${esc(goalText(q.goal))}</span>`
-    + (short > 0 ? `<span class="qk">${coinHtml(BOUNTY_PRICE)}</span>` : `<span class="mb sm main">${sure === q.slot ? 'Pay ' : ''}${coinHtml(BOUNTY_PRICE)}</span>`) + `<span class="qp"><span><i>Reward </i>${BOUNTY_XP} XP</span></span></button>`;
+    + (short > 0 ? `<span class="qk">${coinHtml(BOUNTY_PRICE)}</span>` : `<span class="mb sm main">${sure === q.slot ? 'Pay ' : ''}${coinHtml(BOUNTY_PRICE)}</span>`) + `<span class="qp"><span><i>Earn </i>${coinHtml(BOUNTY_COIN)}</span></span></button>`;
   return `<section class="qset bys">${head(left(board).replace(' left', '<i> left</i>'))}<div class="tcs board">${board.quests.map(card).join('')}</div></section>`;
 }
 function pageHtml(): string {

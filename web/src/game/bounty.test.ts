@@ -3,7 +3,7 @@ import CD from '../../../data/cuisine_data.json';
 import { boardOf, needsBoard as needsBoardAt, openBounty, paidForBounties, takeBounty as takeBountyAt, withBoard as withBoardAt } from './bounty.js';
 import { inputsFromData } from './fromData.js';
 import { claim, keepDone, questText, withPicks as withPicksAt, type Goal, type QuestSet } from './quests.js';
-import { awardXp, derive } from './rules.js';
+import { coinsOf, derive } from './rules.js';
 import type { Cook, Dish } from './types.js';
 
 // everything open; levels.test.ts covers what a level holds back
@@ -86,13 +86,13 @@ describe('working on one', () => {
     expect(n(log, goal)).toBe(3);
     expect(n([...log, on('k2', '2027-01-09'), on('k2', '2027-01-10'), on('k3', '2027-01-11')], goal)).toBe(5);
   });
-  it('pays 200 XP once claimed, and stays done if a cook is deleted', () => {
+  it('pays 300 coins and no XP once claimed, and stays done if a cook is deleted', () => {
     const goal: Goal = { t: 'dish', of: 2, rare: true }, log = [on('k1', DAY), on('k2', '2027-01-06')];
     const open = run(log, set(goal));
     expect(open.awards).not.toContain('bounty:2027-01');
     const took = run(log, claim(open.quests, { kind: 'bounty', period: '2027-01', slot: 'a' })![0]);
-    expect(took.xp - open.xp).toBe(200);
-    expect(awardXp('bounty:2027-01')).toBe(200);
+    expect(took.xp).toBe(open.xp);
+    expect(coinsOf(took.awards) - coinsOf(open.awards)).toBe(300);
     expect(keepDone(run([log[0]], set(goal, true)).quests, took.awards)[0].quests[0]).toMatchObject({ done: true, claimed: true });
   });
 });
