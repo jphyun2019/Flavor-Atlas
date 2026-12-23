@@ -23,6 +23,7 @@ new sprites, but it never controls points. See PLAN.md for the roadmap and curre
 | `tools/paint_map.py` | Paints the whole map at art-pixel resolution -> `dist/terrain.png`, `dist/info.png`, `build/art.json` |
 | `tools/plan_land.py` | Plans what each territory grows with its stars: building plot, animal and crop spots -> `web/src/generated/plots.json`; flowers -> `web/public/bloom.png` |
 | `tools/export_web.py` | Copies map outputs into the web app (`web/public/*.png`, `web/src/generated/*.json`) |
+| `tools/export_share.py` | Pictures of each land (`web/public/share`), the coarse land grid and the pixel font the server draws link previews with (`web/api/_lib/assets`) |
 | `tools/check_places.py` | Checks about 190 reference places land in the right cuisine and that no territory has enclosed patches |
 | `tools/screenshot.js` | Playwright screenshots of the site at fixed views; reports page errors |
 | `tools/mock_game.ts` | The site with a pretend backend (cooks scored by the real rules), shared by `shots_cook.ts`, `shots_photo.ts`, `shots_quests.ts`, `shots_shop.ts` and `film.ts` |
@@ -51,10 +52,11 @@ npx --prefix web vite-node tools/shots_course.ts # setting a course, sailing it 
 npx --prefix web vite-node tools/shots_bounty.ts # choosing a bounty, working on it and claiming it (same dev server)
 npx --prefix web vite-node tools/shots_levels.ts # locks for a new chef, the level-up scene and what is next (same dev server)
 npx --prefix web vite-node tools/shots_sky.ts # lighthouses, the map through a day, the star rewards on the profile (same dev server)
+npx --prefix web vite-node tools/shots_visit.ts # another chef's map at /@name, and who may visit yours (same dev server)
 npx --prefix web vite-node tools/shots_pages.ts # every page at one size, levels and stars pages, dish pictures in lists (same dev server)
 npx --prefix web vite-node tools/film.ts [scene] # animation clips: newdish again feast rooms sprites map hud title queue phone (needs ffmpeg)
-npm run sprites && npm run paint && npm run export && npm run plan   # after changing tree sprites or map painting
-npm run all                                   # full map rebuild: geo + sprites + paint + export + plan + check (about 4 minutes)
+npm run sprites && npm run paint && npm run export && npm run plan && npm run share   # after changing tree sprites or map painting
+npm run all                                   # full map rebuild: geo + sprites + paint + export + plan + share + check (about 4 minutes)
 npm run check                                 # place and enclosed-patch checks
 ```
 
@@ -95,6 +97,7 @@ module (they start with `// @ts-nocheck`; new modules must be strict TypeScript)
 | `weather.ts`, `game/weather.ts` | Rain, storms, snow and fog from 20 stars: fronts placed by the clock, the month and the latitude, with an off switch like the night's (`SWITCHES` in `sky.ts`). `drawWet` lays shadows, puddles and snow on the ground and on the trees (`planted` in `land.ts`), `drawWeather` the clouds and what falls, `drawLightning` goes over the dusk |
 | `seasons.ts`, `game/seasons.ts` | The four seasons at 50 stars, by the real month: snow, blossom, autumn colours (south six months apart, tropics unchanged). `land.ts` asks it for each pixel's colour and each tree's look while it puts the map together, so nothing runs per frame but falling leaves. The colours in `LAND` must match the climate palettes of `tools/paint_map.py`. `st.season` is the month painted or null; `?debug&month=10` holds it |
 | `wonders.ts` | Northern lights and shooting stars at 35 stars, the sea serpent at 75 (a new spot in the deep ocean each day) and the gold compass at 100 |
+| `visit.ts`, `game/publicSave.ts` | Another chef's map at `/@username` (`visitName` in `visitname.ts`): the page loads with that chef as the player, `signedIn` false and `player().visiting` set. `publicSave` is the only place that decides what strangers see; add nothing to it without its test. `visit.ts` also asks chefs from before this who may visit |
 | `photo.ts` | Photos on cooks: choosing, shrinking before the upload, thumbnails on the dish card and the large view |
 | `minimap.ts` | Small world map for picking and showing a home (map units, same as the endpoint) |
 | `motion.ts`, `motion.css` | UI motion: `play`, `pop`, `hop`, `stagger`, `fillBar`, button presses; panels enter and leave in CSS |
@@ -161,6 +164,8 @@ Spec: `docs/superpowers/specs/2026-12-16-accounts-and-saves-design.md`. Supabase
   write with `SUPABASE_SERVICE_ROLE_KEY`, which must never get a `VITE_` prefix.
 - Abuse limits live in `web/api/_lib/handlers.ts` (`COOKS_PER_DAY`, body and note size). Adding
   dishes and ingredients is admin-only (`ADMIN_USER_IDS`) until the AI check exists.
+- `profiles.visibility` decides who may open `/@username`: only `public` is public, null means not asked yet. `api/social.ts` serves it without a
+  sign-in, kept 60 seconds at the edge. Link crawlers are sent to its preview page by user agent (`web/vercel.json`); people get the game.
 - Cook photos live in the private bucket `cook-photos` (path in `cooks.photo_path`), written only by
   `PATCH /api/cooks/:id` (`_lib/photo.ts`), read through links that expire. They never affect points.
 - The site loads the session and save in `web/src/player.ts` before the map modules import.
@@ -177,6 +182,7 @@ Spec: `docs/superpowers/specs/2026-12-16-accounts-and-saves-design.md`. Supabase
 - Detroit sits on the US and Canada border; `check_places.py` may report it at some pixel sizes.
 - Flowers are not in `terrain.png`; a land has none until its first star. Flowers, animals and buildings are planned once for all
   67 territories by `npm run plan` (after `npm run export`) and shown by star count.
+- The site only works from the root of a domain (`/@name` loads the same files), so asset paths start with `/`.
 - Map changes need `npm run export` before the site sees them.
 - Vercel runs `web/api` as plain Node ESM without bundling, so relative imports in `web/api` and
   `web/src/game` must end in `.js` (TypeScript and Vite map them to the `.ts` files).

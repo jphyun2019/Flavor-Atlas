@@ -31,6 +31,7 @@ import { initPantry, openPantry, openPantryAt } from './pantry';
 import { initQuests, openQuests, questCount, questListHtml, questsIn, toClaim } from './quests';
 import { initShop, openShop } from './shop';
 import { initTravel, openTravel } from './travel';
+import { askVisits, flyToBest, initVisit } from './visit';
 import { ingName, loadDex } from './dex';
 import { asEl, canvas, disc, discShadow, levelDisc, put, ringOf } from './pix';
 import { K, installKit, iBook, iCoin, iJar, iClip, iMap, iPot, iScroll, iShop, slotCanvas } from './kit';
@@ -165,6 +166,8 @@ function coinsOut(coins: number): void {
 }
 function showLevel(): void {
   $('#rank').textContent = LV.rank;
+  const chef = player().visiting?.chef;
+  if (chef) { $('#xpTxt').textContent = `@${chef.username}`; $('#nameTag').setAttribute('aria-label', `Profile of ${chef.chefName}`); return; }
   $('#xpTxt').textContent = LV.next ? `${LV.into.toLocaleString('en-US')} / ${LV.next.toLocaleString('en-US')} XP` : 'Max level';
   $('#xpFill').style.width = (LV.next ? (LV.into / LV.next) * 100 : 100) + '%';
   $('#nameTag').setAttribute('aria-label', player().signedIn ? `Levels: ${LV.rank}, level ${LV.level}` : 'Sign in');
@@ -232,7 +235,7 @@ function syncDock(): void {
 }
 
 // every button opens a page; Share (PLAN.md Phase 8) joins when it has one
-const ITEMS: DockItem[] = [
+const ALL: DockItem[] = [
   { key: 'E', label: 'Cooked it', icon: iPot, act: () => room('#cook', () => openCook()), main: true, room: '#cook' },
   { key: '1', label: 'Quests', icon: iScroll, act: () => room('#questRoom', openQuests), room: '#questRoom' },
   { key: '2', label: 'Dish book', icon: iBook, act: () => room('#book', () => openBook()), room: '#book' },
@@ -240,6 +243,8 @@ const ITEMS: DockItem[] = [
   { key: '4', label: 'Travel', icon: iMap, act: () => room('#travel', () => openTravel()), room: '#travel' },
   { key: '5', label: 'Shop', icon: iShop, act: () => room('#shop', openShop), room: '#shop' },
 ];
+/** On another chef's map only their dishes are open. */
+const ITEMS = player().visiting ? ALL.filter(i => i.key === '2') : ALL;
 /** Jonny's queue: a chip under the quests, shown to admins only while dishes are waiting (not on the dock). */
 const openQ = () => room('#queue', () => openQueue());
 
@@ -304,14 +309,16 @@ export function buildHud(): void {
   initCook(toast);
   initQueue(setBadge);
   if (isAdmin() && new URLSearchParams(location.search).has('spike')) void import('./spike').then(m => m.openSpike());
-  const showName = () => { $('#chefName').textContent = player().signedIn ? (player().profile?.chefName ?? 'Chef') : 'Sign in'; };
+  const visiting = player().visiting;
+  if (visiting) initVisit();
+  const showName = () => { $('#chefName').textContent = player().signedIn || visiting ? (player().profile?.chefName ?? 'Chef') : 'Sign in'; };
   showName();
-  $('#avatar').setAttribute('aria-label', player().signedIn ? 'Your profile' : 'Main menu');
+  $('#avatar').setAttribute('aria-label', player().signedIn ? 'Your profile' : visiting ? 'Profile' : 'Main menu');
   showLevel();
   $('#goldN').textContent = player().gold.toLocaleString('en-US');
   $('#goldIcon').replaceChildren(asEl(iCoin()));
   $('#starIcon').replaceChildren(asEl(goldStar(), '', 3));
-  $('#stars').setAttribute('aria-label', 'Stars and what they unlock');
+  $('#stars').setAttribute('aria-label', visiting ? 'Stars' : 'Stars and what they unlock');
   $('#starN').textContent = String(Object.values(currentState().cuisines).reduce((a, c) => a + c.stars, 0));
   const d = new Date();
   $('#dateTxt').textContent = `${d.toLocaleString('en-US', { weekday: 'short' })} ${d.getMonth() + 1}.${String(d.getDate()).padStart(2, '0')}`;
@@ -322,9 +329,9 @@ export function buildHud(): void {
     pickIcon: id => { const was = icon; icon = id; drawAvatar(); cheer(); return () => { icon = was; drawAvatar(); }; },
   });
   initLevelPages();
-  $('#nameTag').onclick = () => (player().signedIn ? room('#levels', openLevels) : showMenu());
-  $('#stars').onclick = () => room('#starRoom', openStars);
-  $('#avatar').onclick = () => (player().signedIn ? room('#profile', openProfile) : showMenu());
+  $('#nameTag').onclick = () => (visiting ? room('#profile', openProfile) : player().signedIn ? room('#levels', openLevels) : showMenu());
+  $('#stars').onclick = () => (visiting ? room('#profile', openProfile) : room('#starRoom', openStars));
+  $('#avatar').onclick = () => (player().signedIn || visiting ? room('#profile', openProfile) : showMenu());
   buildQuests();
   buildDock();
   // Canvas text needs the pixel font loaded; redraw anything drawn before it arrived.
@@ -341,7 +348,8 @@ export function buildHud(): void {
       void play($('#dock'), [{ translate: '0 100px' }, { translate: '0 -6px', offset: 0.7 }, { translate: '0 0' }], 320, { delay: 80 });
       fillBar($('#xpFill'), 300);
       if (player().loadFailed) toast('Could not load your save. Reload to try again.');
-      void afterSave();
+      if (visiting) flyToBest();
+      else void afterSave().then(askVisits);
     });
 }
 

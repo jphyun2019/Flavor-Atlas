@@ -1,0 +1,24 @@
+/* ---------- another chef's map, and who may see your own ---------- */
+#visit{position:absolute;left:50%;top:calc(24px + env(safe-area-inset-top,0px));transform:translateX(-50%);display:flex;align-items:center;gap:16px;padding:2px 2px 2px 8px;white-space:nowrap}
+#visit b{font:var(--t-name)}
+a.mb{text-decoration:none}
+#app.visit #gold,#app.visit #today,#app.visit #quests,#app.visit #me .xp{display:none}
+/* who can visit: a pair of buttons, and a box to tick for the home */
+.visf{flex-wrap:wrap;gap:8px 12px}
+.chk{display:flex;align-items:center;gap:8px;height:36px;color:var(--cream)}
+.chk i{width:20px;height:20px;background:#16110e;box-shadow:inset 0 0 0 2px #0b0806,0 0 0 2px var(--brass)}
+.chk[aria-checked=true] i{background:#f2b632;box-shadow:inset 0 0 0 4px #16110e,0 0 0 2px var(--brass)}
+.uwarn{margin:0;color:var(--brassL)}
+.who2{flex:none}.who2 button{white-space:nowrap}
+.cf.ask{overflow:auto}
+.cf.ask .fl1{width:112px}
+.plink>div{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.plink a{color:var(--brassL);overflow-wrap:anywhere}
+@media (max-width:640px){
+ /* the name tag already says whose map it is, so only the way home stays, under it */
+ #visit{left:16px;top:calc(116px + env(safe-area-inset-top,0px));transform:none;padding:0;border:0}
+ #visit b{display:none}
+ #app.visit #dock{left:50%;right:auto;transform:translateX(-50%)}
+ .cf.ask .fr{gap:8px}.cf.ask .fl1{width:96px;font:var(--t-body)}
+ #app.visit #tally{top:calc(24px + env(safe-area-inset-top,0px))}
+}

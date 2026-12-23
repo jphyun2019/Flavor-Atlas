@@ -10,6 +10,7 @@ import { paidForBounties, takeBounty, withBoard } from '../web/src/game/bounty';
 import { paidForCourses, setCourse, type Course } from '../web/src/game/course';
 import { arrange, buy, spentOn, type Owned } from '../web/src/game/shop';
 import { LEVEL_COST, levelFor } from '../web/src/game/tables';
+import { publicSave } from '../web/src/game/publicSave';
 import { PICKED } from '../web/src/sprite/drafts';
 import { EXAMPLES } from '../web/src/sprite/examples';
 
@@ -47,7 +48,7 @@ const PLAYER_DISHES: Row[] = [
 ];
 const cooks = CD.dishes.flatMap(d => Array.from({ length: d.count }, () => ({ dish: d.id })));
 const me = (pending: number | null) => ({
-  profile: { id: UID, chefName: 'Jonny', username: 'jonny', avatarDish: null, homeX: null, homeY: null, favoriteCuisine: 'korean', onboardedAt: NOW, createdAt: '2026-12-16T00:00:00Z' },
+  profile: { id: UID, chefName: 'Jonny', username: 'jonny', avatarDish: null, homeX: null, homeY: null, favoriteCuisine: 'korean', onboardedAt: NOW, createdAt: '2026-12-16T00:00:00Z', visibility: 'public', showHome: false },
   progress, notices: [], ai: pending === null ? { checks: 2, sprites: 4 } : { checks: null, sprites: null },
   ...(pending === null ? {} : { pendingCount: pending }),
 });
@@ -108,7 +109,7 @@ const xpAt = (level: number) => LEVEL_COST.slice(0, level - 1).reduce((a, b) => 
 export const errs: string[] = [];
 /** Every photo the page sent. */
 export const uploads: Buffer[] = [];
-export async function page(b: any, w: number, h: number, opts: { pending?: number | null; reward?: unknown; spike?: boolean; clock?: boolean; signedOut?: boolean; /** Star counts to show instead of the scored ones. */ stars?: Record<string, number>; /** Start this far below a level. */ below?: [level: number, xp: number]; /** Photo uploads fail. */ noPhotos?: boolean; /** The new dish, cooked twice, was just approved. */ approved?: boolean; /** Pretend it is this day, with its quests (from 2026-12-28). */ day?: string; /** Cooks already logged that day. */ cooked?: string[]; /** On course to this land since three days before. */ course?: string; /** This bounty was taken twelve days before. */ bounty?: Goal; /** Coins on top of the scored ones. */ coins?: number; /** Already bought. */ shop?: Owned[]; /** Home pin. */ home?: [number, number]; /** The next cook brings the tenth star. */ reach?: boolean; /** Hour of the day on the map, 13 if left out. */ hour?: number; /** Month on the map from 1, now if left out. */ month?: number } = {}): Promise<any> {
+export async function page(b: any, w: number, h: number, opts: { pending?: number | null; reward?: unknown; spike?: boolean; clock?: boolean; signedOut?: boolean; /** Star counts to show instead of the scored ones. */ stars?: Record<string, number>; /** Start this far below a level. */ below?: [level: number, xp: number]; /** Photo uploads fail. */ noPhotos?: boolean; /** The new dish, cooked twice, was just approved. */ approved?: boolean; /** Pretend it is this day, with its quests (from 2026-12-28). */ day?: string; /** Cooks already logged that day. */ cooked?: string[]; /** On course to this land since three days before. */ course?: string; /** This bounty was taken twelve days before. */ bounty?: Goal; /** Coins on top of the scored ones. */ coins?: number; /** Already bought. */ shop?: Owned[]; /** Home pin. */ home?: [number, number]; /** The next cook brings the tenth star. */ reach?: boolean; /** Hour of the day on the map, 13 if left out. */ hour?: number; /** Month on the map from 1, now if left out. */ month?: number; /** Open /@<this>: 'mina' has the pretend save, 'broken' fails, the rest do not exist. */ visit?: string; /** Changes to the signed-in chef's profile. */ profile?: Row; /** What the visited chef shows. */ showHome?: boolean } = {}): Promise<any> {
   const p = await b.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: Number(process.env.SCALE ?? 1) });
   p.on('pageerror', (e: Error) => errs.push(e.message));
   if (opts.clock) await p.clock.install();
@@ -159,6 +160,19 @@ export async function page(b: any, w: number, h: number, opts: { pending?: numbe
   });
   await p.route('**/api/**', async (r: any) => {
     const path = new URL(r.request().url()).pathname;
+    if (path.startsWith('/api/social/chef/')) {
+      const s = { ...withStars(saveWith(extra, lift, on), opts.stars), shop }, show = opts.showHome ?? false, name = path.split('/').pop();
+      const chef = publicSave({ chefName: 'Mina', username: 'mina', avatarDish: 'sundubu_jjigae', favoriteCuisine: 'korean', showHome: show }, s as any, Object.keys(s.dishes), show ? 'korean' : null);
+      await r.fulfill({ status: name === 'mina' ? 200 : name === 'broken' ? 500 : 404, contentType: 'application/json', body: JSON.stringify(name === 'mina' ? { chef } : { error: 'no chef here' }) });
+      return;
+    }
+    if (path === '/api/profile' && r.request().method() === 'PATCH' && !r.request().postDataJSON().seenNotices) {
+      const { home: _h, onboarded: _o, ...rest } = r.request().postDataJSON();
+      if (rest.username === 'taken') { await r.fulfill({ status: 409, contentType: 'application/json', body: '{"error":"that username is taken"}' }); return; }
+      opts.profile = { ...opts.profile, ...rest };
+      await r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ profile: { ...me(null).profile, ...opts.profile } }) });
+      return;
+    }
     if (path === '/api/cooks' && r.request().method() === 'POST') {
       const dish = r.request().postDataJSON().dish as string, before = opts.reach ? starBack(saveWith(extra, lift, on)) : saveWith(extra, lift, on);
       extra.push(dish);
@@ -204,13 +218,13 @@ export async function page(b: any, w: number, h: number, opts: { pending?: numbe
       return;
     }
     const map: Record<string, unknown> = {
-      '/api/me': { ...me(opts.pending ?? null), ...(opts.home ? { profile: { ...me(null).profile, homeX: opts.home[0], homeY: opts.home[1] } } : {}), notices, progress: { ...withStars(saveWith(extra, lift, on), opts.stars), gold: wallet(), shop } }, '/api/sprites/draft': OPTIONS, '/api/admin/pending': QUEUE,
+      '/api/me': { ...me(opts.pending ?? null), profile: { ...me(null).profile, ...(opts.home ? { homeX: opts.home[0], homeY: opts.home[1] } : {}), ...opts.profile }, notices, progress: { ...withStars(saveWith(extra, lift, on), opts.stars), gold: wallet(), shop } }, '/api/sprites/draft': OPTIONS, '/api/admin/pending': QUEUE,
       '/api/dishes/check': { verdict: 'new', checkId: 'k1', reason: 'A Korean home side dish of potatoes braised with soy and garlic; not on the list yet.', close: [{ id: 'gamja_jorim', name: 'Gamja jorim', native: '감자조림', cuisines: ['korean'], sprite: null }],
         draft: { cuisine: 'korean', name: 'Gamja bokkeum', native: '감자볶음', roman: 'gamja bokkeum', english: 'Stir-fried potato strips', category: 'side', ingredients: ['sesame_oil', 'garlic'] } },
     };
     await r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(map[path] ?? (path.startsWith('/api/admin/sprites/') ? OPTIONS : {})) });
   });
-  await p.goto(`${URL0}&hour=${opts.hour ?? 13}${opts.month ? `&month=${opts.month}` : ''}${opts.spike ? '&spike' : ''}`);
+  await p.goto(`${opts.visit === undefined ? URL0 : URL0.replace('/?', `/@${opts.visit}?`)}&hour=${opts.hour ?? 13}${opts.month ? `&month=${opts.month}` : ''}${opts.spike ? '&spike' : ''}`);
   await p.waitForFunction(() => (window as any).__fa && (window as any).__fa.ready(), null, { timeout: 90000 });
   await p.waitForTimeout(800);
   return p;

@@ -12,6 +12,8 @@ import { levelFor } from './game/tables';
 import { storedSprite } from './sprite/stored';
 import type { SpriteData, Step } from './sprite/types';
 import { closeCover } from './cover';
+import { stateOf, type PublicChef } from './game/publicSave';
+import { visitName } from './visitname';
 
 /** A cooked dish in the shape the map modules read (that of cuisine_data.json's dishes). */
 export interface MapDish {
@@ -27,11 +29,13 @@ export interface PlayerProfile {
   /** Home spot in map units, or null. */
   homeX: number | null; homeY: number | null;
   favoriteCuisine: string | null; onboardedAt: string | null; createdAt: string;
+  /** Who may open their map at /@username; null until they are asked. */
+  visibility?: 'public' | 'private' | null; showHome?: boolean;
 }
 /** What the profile endpoint accepts; the server checks every field. */
 export interface ProfilePatch {
   chefName?: string; username?: string; avatarDish?: string | null; home?: { x: number; y: number } | null;
-  favoriteCuisine?: string | null; onboarded?: true;
+  favoriteCuisine?: string | null; onboarded?: true; visibility?: 'public' | 'private'; showHome?: boolean;
 }
 export interface SavedProgress { xp: number; cuisines: GameState['cuisines']; ingredients: GameState['ingredients']; dishes: GameState['dishes']; awards?: string[]; /** Coins to spend. */ gold?: number; quests?: QuestSet[]; /** What they bought. */ shop?: Owned[]; /** Courses they paid for. */ courses?: Course[] }
 /** Word from Jonny's queue about a dish this player proposed or cooked. */
@@ -44,7 +48,10 @@ interface Player {
   pendingCount: number | null;
   /** AI uses left today: dish checks and sprite sets (null: unlimited). */
   ai: AiLeft;
+  /** Set on another chef's map: the page's player is then that chef, and signedIn is false. */
+  visiting: Visit | null;
 }
+export interface Visit { username: string; /** null: no such chef, or their map is private. */ chef: PublicChef | null; /** The map could not be fetched. */ failed: boolean; /** The visitor has a map of their own. */ viewer: boolean }
 export interface AiLeft { checks: number | null; sprites: number | null }
 
 interface Link { type?: string; cuisine?: string; note?: string }
@@ -59,7 +66,7 @@ export function lineageOf(r: Record<string, unknown>): Pick<MapDish, 'lineage' |
 }
 
 const EMPTY = (): GameState => derive([], [], inputsFromData(CD).data);
-const NOBODY = { shop: [], notices: [], pendingCount: null, ai: { checks: 0, sprites: 0 } };
+const NOBODY = { shop: [], notices: [], pendingCount: null, ai: { checks: 0, sprites: 0 }, visiting: null };
 let P: Player = { signedIn: false, profile: null, dishes: [], state: EMPTY(), gold: 0, loadFailed: false, ...NOBODY };
 let sb: SupabaseClient | null = null;
 let session: Session | null = null;
@@ -87,8 +94,49 @@ async function api(path: string, init: RequestInit = {}): Promise<unknown> {
 }
 export class ApiError extends Error { constructor(readonly status: number, msg: string, readonly body: unknown = {}) { super(msg); } }
 
+/** The catalog rows of these dishes in the shape the map reads, with how often each was cooked. */
+async function mapDishes(db: SupabaseClient, count: Map<string, number>): Promise<MapDish[]> {
+  const ids = [...count.keys()], found: Record<string, unknown>[] = [];
+  // batches keep the request URL short however many dishes the player has cooked
+  for (let i = 0; i < ids.length; i += 150) {
+    const rows = await db.from('dishes').select('id, name, native, english, roman, cuisines, ingredients, lineage, lineage_type, lineage_note, links, also, note, sprite, status')
+      .in('id', ids.slice(i, i + 150));
+    if (rows.error) throw rows.error;
+    found.push(...(rows.data as Record<string, unknown>[]));
+  }
+  return found.map((r): MapDish => ({
+    id: r.id as string, name: r.name as string, native: (r.native as string) ?? null, english: (r.english as string) ?? null,
+    roman: (r.roman as string) ?? null, cuisine: (r.cuisines as string[])[0], count: count.get(r.id as string) ?? 0,
+    flavors: r.ingredients as string[], ...lineageOf(r), also: (r.also as string[]) ?? [], note: (r.note as string) ?? null,
+    sprite: storedSprite(r.id as string, r.sprite), status: (r.status as MapDish['status']) ?? 'live',
+  }));
+}
+
+/** Another chef's map: their public save, fetched without the visitor's sign-in. */
+async function loadVisit(db: SupabaseClient | null, username: string): Promise<void> {
+  const nobody: Player = { signedIn: false, profile: null, dishes: [], state: EMPTY(), gold: 0, loadFailed: false, ...NOBODY };
+  const viewer = Boolean((await db?.auth.getSession().catch(() => null))?.data.session);
+  P = { ...nobody, visiting: { username, chef: null, failed: false, viewer } };
+  if (!username) return;
+  try {
+    const r = await fetch(`/api/social/chef/${username}`);
+    if (r.status === 404) return;
+    if (!r.ok || !db) throw new Error(`HTTP ${r.status}`);
+    const { chef } = (await r.json()) as { chef: PublicChef };
+    const dishes = await mapDishes(db, new Map(Object.entries(chef.dishes).map(([id, d]) => [id, d.cooks])));
+    P = {
+      ...nobody, dishes, state: stateOf(chef), shop: chef.shop, visiting: { username, chef, failed: false, viewer },
+      profile: { id: '', chefName: chef.chefName, username: chef.username, avatarDish: chef.avatarDish, homeX: null, homeY: null, favoriteCuisine: chef.favoriteCuisine, onboardedAt: null, createdAt: '' },
+    };
+  } catch (e) {
+    console.warn('could not load this map', e);
+    P = { ...nobody, visiting: { username, chef: null, failed: true, viewer } };
+  }
+}
+
 export async function loadPlayer(): Promise<void> {
-  const db = client();
+  const db = client(), visit = visitName(location.pathname);
+  if (visit !== null) { await loadVisit(db, visit); return; }
   if (!db) return;
   try {
     session = (await db.auth.getSession()).data.session;
@@ -100,23 +148,10 @@ export async function loadPlayer(): Promise<void> {
     for (const c of cooks.data as { dish: string }[]) {
       count.set(c.dish, (count.get(c.dish) ?? 0) + 1);
     }
-    const ids = [...count.keys()], found: Record<string, unknown>[] = [];
-    // batches keep the request URL short however many dishes the player has cooked
-    for (let i = 0; i < ids.length; i += 150) {
-      const rows = await db.from('dishes').select('id, name, native, english, roman, cuisines, ingredients, lineage, lineage_type, lineage_note, links, also, note, sprite, status')
-        .in('id', ids.slice(i, i + 150));
-      if (rows.error) throw rows.error;
-      found.push(...(rows.data as Record<string, unknown>[]));
-    }
-    const dishes = found.map((r): MapDish => ({
-      id: r.id as string, name: r.name as string, native: (r.native as string) ?? null, english: (r.english as string) ?? null,
-      roman: (r.roman as string) ?? null, cuisine: (r.cuisines as string[])[0], count: count.get(r.id as string) ?? 0,
-      flavors: r.ingredients as string[], ...lineageOf(r), also: (r.also as string[]) ?? [], note: (r.note as string) ?? null,
-      sprite: storedSprite(r.id as string, r.sprite), status: (r.status as MapDish['status']) ?? 'live',
-    }));
+    const dishes = await mapDishes(db, count);
     const pr = me.progress;
     P = {
-      signedIn: true, profile: me.profile, dishes, loadFailed: false, notices: me.notices ?? [], pendingCount: me.pendingCount ?? null,
+      signedIn: true, profile: me.profile, dishes, loadFailed: false, visiting: null, notices: me.notices ?? [], pendingCount: me.pendingCount ?? null,
       ai: me.ai ?? { checks: null, sprites: null },
       state: { xp: pr.xp, level: levelFor(pr.xp), cuisines: pr.cuisines, ingredients: pr.ingredients, dishes: pr.dishes, events: [], awards: pr.awards ?? [], quests: pr.quests ?? [], courses: pr.courses ?? [] },
       gold: pr.gold ?? 0, shop: pr.shop ?? [],
