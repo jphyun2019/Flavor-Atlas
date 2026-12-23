@@ -3,13 +3,15 @@
 import { esc } from './core';
 import { gridPic, itemPic } from './fleet';
 import { BOATS } from './shopart';
-import { iCamera, iJar, iLock, iMap, iScroll, iShop } from './kit';
+import { iCamera, iJar, iLock, iMap, iMoon, iScroll, iShop } from './kit';
 import { sBoat, sPoster, sTicket } from './paperart';
 import { imgHtml } from './pix';
 import { currentState } from './player';
 import { isOpen, type Feature, type Opening } from './game/levels';
 import { itemOf } from './game/shop';
+import type { MapReward } from './game/mapstars';
 import { FEATURE_LEVEL } from './game/tables';
+import { lighthousePic } from './sky';
 
 export const myLevel = (): number => currentState().level.level;
 export const open = (f: Feature): boolean => isOpen(f, myLevel());
@@ -22,6 +24,9 @@ const FEATURES: Record<Feature, [name: string, pic: () => HTMLCanvasElement]> = 
   weekly: ['Weekly tasks', sTicket], photos: ['Photos on your cooks', iCamera], shop: ['The shop', iShop], monthly: ['Monthly quests', iScroll],
   pantry: ['Pantry by cuisine', iJar], course: ['Set course', iMap], bounty: ['Bounties', sPoster], swap: ['A second quest swap each month', sTicket], courses: ['Two courses at once', sBoat],
 };
+/** A map reward of the star total: its picture and name. */
+export const MAP_NAMES: Record<MapReward, string> = { lighthouses: 'Lighthouses', night: 'Day and night' };
+export const mapRewardHtml = (r: MapReward): string => `<span class="op"><span class="opp tall">${imgHtml(r === 'night' ? iMoon() : lighthousePic(), 'px')}</span>${MAP_NAMES[r]}</span>`;
 /** What some levels opened, features first: a picture and a name each, at most `max` of them. */
 export function openedHtml(all: Opening[], max = 6): string {
   const one = (pic: HTMLCanvasElement, name: string) => `<span class="op"><span class="opp">${imgHtml(pic, 'px')}</span>${esc(name)}</span>`;

@@ -50,6 +50,7 @@ npx --prefix web vite-node tools/shots_shop.ts # shop: buying, flags, bought thi
 npx --prefix web vite-node tools/shots_course.ts # setting a course, sailing it and finishing it (same dev server)
 npx --prefix web vite-node tools/shots_bounty.ts # choosing a bounty, working on it and claiming it (same dev server)
 npx --prefix web vite-node tools/shots_levels.ts # locks for a new chef, the level-up scene and what is next (same dev server)
+npx --prefix web vite-node tools/shots_sky.ts # lighthouses, the map through a day, the star rewards on the profile (same dev server)
 npx --prefix web vite-node tools/film.ts [scene] # animation clips: newdish again feast rooms sprites map hud title queue phone (needs ffmpeg)
 npm run sprites && npm run paint && npm run export && npm run plan   # after changing tree sprites or map painting
 npm run all                                   # full map rebuild: geo + sprites + paint + export + plan + check (about 4 minutes)
@@ -87,6 +88,7 @@ module (they start with `// @ts-nocheck`; new modules must be strict TypeScript)
 | `grow.ts`, `houses.ts` | What a land shows for its stars: flowers, crops and gold coast (painted in by `land.ts`), animals, and the stall, market or restaurant on its planned plot |
 | `unlocks.ts`, `game/unlocks.ts` | What each star unlocks on its own land: 1 boat with the land's flag, 2 profile bunting, 3 market, 4 gold flag, 5 restaurant and gold coast |
 | `opens.ts`, `game/levels.ts` | What each chef level opens: features and shop items (`FEATURE_LEVEL`, `SHOP_LEVEL` in `tables.ts`). The server refuses what is still locked, pages show it with a lock and its level, and the level-up scene and profile list what opened and what is next. Nothing a player already has closes |
+| `sky.ts`, `game/mapstars.ts`, `game/daylight.ts` | What the star total gives the whole map (`MAP_STARS`): lighthouses at 5, day and night by the player's clock at 10, with lit windows, boat lanterns and fireflies. The total counts the `star:` award keys, so a deleted cook takes nothing back. The night's off switch is on the profile and kept on the device; `?debug&hour=22` holds the clock |
 | `photo.ts` | Photos on cooks: choosing, shrinking before the upload, thumbnails on the dish card and the large view |
 | `minimap.ts` | Small world map for picking and showing a home (map units, same as the endpoint) |
 | `motion.ts`, `motion.css` | UI motion: `play`, `pop`, `hop`, `stagger`, `fillBar`, button presses; panels enter and leave in CSS |

@@ -100,13 +100,15 @@ function saveWith(extra: string[], lift: number, on?: Day): typeof progress & { 
 }
 /** The save with some cuisines moved to a star count, to look at what stars unlock. */
 const withStars = (s: typeof progress, stars: Record<string, number> = {}): typeof progress => ({ ...s, cuisines: { ...s.cuisines, ...Object.fromEntries(Object.entries(stars).map(([id, n]) => [id, { ...(s.cuisines[id] ?? { points: 0, staples: 0, dishes: 1 }), stars: n }])) } });
+/** The save one Korean star earlier. */
+const starBack = <T extends typeof progress>(s: T): T => ({ ...s, xp: s.xp - 25, awards: s.awards.filter(k => k !== 'star:korean:3'), cuisines: { ...s.cuisines, korean: { ...s.cuisines.korean, stars: s.cuisines.korean.stars - 1 } } });
 /** XP at which a level starts. */
 const xpAt = (level: number) => LEVEL_COST.slice(0, level - 1).reduce((a, b) => a + b, 0);
 
 export const errs: string[] = [];
 /** Every photo the page sent. */
 export const uploads: Buffer[] = [];
-export async function page(b: any, w: number, h: number, opts: { pending?: number | null; reward?: unknown; spike?: boolean; clock?: boolean; signedOut?: boolean; /** Star counts to show instead of the scored ones. */ stars?: Record<string, number>; /** Start this far below a level. */ below?: [level: number, xp: number]; /** Photo uploads fail. */ noPhotos?: boolean; /** The new dish, cooked twice, was just approved. */ approved?: boolean; /** Pretend it is this day, with its quests (from 2026-12-28). */ day?: string; /** Cooks already logged that day. */ cooked?: string[]; /** On course to this land since three days before. */ course?: string; /** This bounty was taken twelve days before. */ bounty?: Goal; /** Coins on top of the scored ones. */ coins?: number; /** Already bought. */ shop?: Owned[]; /** Home pin. */ home?: [number, number] } = {}): Promise<any> {
+export async function page(b: any, w: number, h: number, opts: { pending?: number | null; reward?: unknown; spike?: boolean; clock?: boolean; signedOut?: boolean; /** Star counts to show instead of the scored ones. */ stars?: Record<string, number>; /** Start this far below a level. */ below?: [level: number, xp: number]; /** Photo uploads fail. */ noPhotos?: boolean; /** The new dish, cooked twice, was just approved. */ approved?: boolean; /** Pretend it is this day, with its quests (from 2026-12-28). */ day?: string; /** Cooks already logged that day. */ cooked?: string[]; /** On course to this land since three days before. */ course?: string; /** This bounty was taken twelve days before. */ bounty?: Goal; /** Coins on top of the scored ones. */ coins?: number; /** Already bought. */ shop?: Owned[]; /** Home pin. */ home?: [number, number]; /** The next cook brings the tenth star. */ reach?: boolean; /** Hour of the day on the map, 13 if left out. */ hour?: number } = {}): Promise<any> {
   const p = await b.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: Number(process.env.SCALE ?? 1) });
   p.on('pageerror', (e: Error) => errs.push(e.message));
   if (opts.clock) await p.clock.install();
@@ -158,7 +160,7 @@ export async function page(b: any, w: number, h: number, opts: { pending?: numbe
   await p.route('**/api/**', async (r: any) => {
     const path = new URL(r.request().url()).pathname;
     if (path === '/api/cooks' && r.request().method() === 'POST') {
-      const dish = r.request().postDataJSON().dish as string, before = saveWith(extra, lift, on);
+      const dish = r.request().postDataJSON().dish as string, before = opts.reach ? starBack(saveWith(extra, lift, on)) : saveWith(extra, lift, on);
       extra.push(dish);
       await r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ cook: { id: 'n', dish }, before, progress: saveWith(extra, lift, on) }) });
       return;
@@ -208,7 +210,7 @@ export async function page(b: any, w: number, h: number, opts: { pending?: numbe
     };
     await r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(map[path] ?? (path.startsWith('/api/admin/sprites/') ? OPTIONS : {})) });
   });
-  await p.goto(URL0 + (opts.spike ? '&spike' : ''));
+  await p.goto(`${URL0}&hour=${opts.hour ?? 13}${opts.spike ? '&spike' : ''}`);
   await p.waitForFunction(() => (window as any).__fa && (window as any).__fa.ready(), null, { timeout: 90000 });
   await p.waitForTimeout(800);
   return p;
