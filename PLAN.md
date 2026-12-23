@@ -166,7 +166,7 @@ dishes you cook get cards too. No stamps or completion percentage: stars already
 
 Step 1 (quests, weekly tasks and coins) follows `docs/superpowers/specs/2026-12-22-quests-and-coins-design.md`.
 Set course and bounties (both built) follow `docs/superpowers/specs/2026-12-22-set-course-and-bounties-design.md`.
-What levels open and what the star total gives the map (built: lighthouses, day and night, weather, northern lights, sea serpent, gold compass; left: seasons at 50 stars) follow
+What levels open and what the star total gives the map (built: lighthouses, day and night, weather, northern lights, sea serpent, seasons, gold compass) follow
 `docs/superpowers/specs/2026-12-23-level-unlocks-design.md`.
 
 **Monthly quests:** three per month, chosen by the rules module from the month and current progress,

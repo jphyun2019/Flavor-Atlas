@@ -1,5 +1,6 @@
 // @ts-nocheck
 // Ported from the single-file page; types are added module by module (see PLAN.md).
+import { seasonPainter, snowAt, treeArt, treeNow, winterBloom } from './seasons';
 import { st } from './state';
 import { AR, FH, FS, FW, WH, WW, dishes, hubs } from './world';
 import { G, outline, rc, toCanvas } from './sprites';
@@ -19,17 +20,18 @@ let FOAMB=new Map();const FB=128;
 function loadImg(src){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>rej(new Error('could not load '+src.slice(0,40)));im.src=src})}
 function readPixels(im){const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);return x.getImageData(0,0,im.width,im.height)}
 /* every tree and rock that stands on the painted map, in art pixels (weather lays snow on them) */
-export interface Planted{x:number;y:number;w:number;h:number;t:string}
+export interface Planted{x:number;y:number;w:number;h:number;t:string;charted:boolean}
 let planted:Planted[]=[];
 function* composeSteps(){
- const out=LF.x.createImageData(FW,FH),d=out.data,s=st.BASE.data,mute=hubs.map(H=>!H.disc),lvl=hubs.map(H=>H.disc?H.cs.stars:0);
+ const out=LF.x.createImageData(FW,FH),d=out.data,paint=seasonPainter(FW),px=[0,0,0],s=st.BASE.data,mute=hubs.map(H=>!H.disc),lvl=hubs.map(H=>H.disc?H.cs.stars:0);
  // 1 on the last pixel of a territory, 2 on the one inside it, else 0
  const edgeOf=(i,j,k,o)=>{if(i<2||j<2||i>=FW-2||j>=FH-2)return 0;if(OWNI[k+1]!==o||OWNI[k-1]!==o||OWNI[k+FW]!==o||OWNI[k-FW]!==o)return 1;return OWNI[k+2]!==o||OWNI[k-2]!==o||OWNI[k+2*FW]!==o||OWNI[k-2*FW]!==o?2:0};
  for(let j=0;j<FH;j++){
-  for(let i=0;i<FW;i++){const k=j*FW+i,p=k*4,o=OWNI[k];let r=s[p],g=s[p+1],b=s[p+2];
+  for(let i=0;i<FW;i++){const k=j*FW+i,p=k*4,o=OWNI[k];let r=s[p],g=s[p+1],b=s[p+2],snow=false;
+   if(paint&&(o||DEP[k]<13||DEP[k]===255)){px[0]=r;px[1]=g;px[2]=b;snow=paint(px,i,j,o>0,DEP[k]);r=px[0];g=px[1];b=px[2]}
    if(o){const hi=idmap[o-1],H=hubs[hi];
-    if(mute[hi]){const l=r*.3+g*.59+b*.11,f=l*.5+26;r=r*.1+f*.86;g=g*.1+f*.88;b=b*.1+f*.96+6}
-    else{const t=H.tint;r+=(t[0]-r)*.1;g+=(t[1]-g)*.1;b+=(t[2]-b)*.1}
+    if(mute[hi]){const l=r*.3+g*.59+b*.11,f=l*.5+(snow?40:26);r=r*.1+f*.86;g=g*.1+f*.88;b=b*.1+f*.96+6}
+    else{const t=H.tint,q=snow?.03:.1;r+=(t[0]-r)*q;g+=(t[1]-g)*q;b+=(t[2]-b)*q}
     // border: any 4-neighbour owned by another cuisine, so the line is 2px (one on each side)
     let ob=0;{const nb=[i+1<FW?OWNI[k+1]:o,j+1<FH?OWNI[k+FW]:o,i>0?OWNI[k-1]:o,j>0?OWNI[k-FW]:o];for(const v of nb)if(v&&v!==o){ob=v;break}}
     if(ob){const hi2=idmap[ob-1],H2=hubs[hi2];
@@ -40,27 +42,27 @@ function* composeSteps(){
     else if(!mute[hi]){const o2=i+2<FW?OWNI[k+2]:o,o3=j+2<FH?OWNI[k+2*FW]:o,o4=i>1?OWNI[k-2]:o,o5=j>1?OWNI[k-2*FW]:o;
      if((o2&&o2!==o)||(o3&&o3!==o)||(o4&&o4!==o)||(o5&&o5!==o)){const t=H.tint;r+=(t[0]-r)*.45;g+=(t[1]-g)*.45;b+=(t[2]-b)*.45}}}
    d[p]=r;d[p+1]=g;d[p+2]=b;d[p+3]=255;
-   if(o){const n=lvl[idmap[o-1]];if(n)growPixel(d,p,BLM[k]>>4,BLM[k]&15,n,n>=5?edgeOf(i,j,k,o):0)}}
+   if(o){const n=lvl[idmap[o-1]];if(n)growPixel(d,p,BLM[k]>>4,snow&&(BLM[k]&15)<8?winterBloom(BLM[k]&15):BLM[k]&15,n,n>=5?edgeOf(i,j,k,o):0)}}
   if(j%90===89)yield}
- plantCrops(d,FW,hubs,FS);
+ plantCrops(d,FW,hubs,FS,snowAt);
  // trees and rocks, back to front, kept clear of dishes and buildings
  const DS=dishes.map(o=>[(o.H.x+(o.off?o.off[0]:0))/FS,(o.H.y+(o.off?o.off[1]:0))/FS]);
- const A=st.ATL.data,AW=st.ATL.width,up:Planted[]=[];let n=0;
- for(const[x,y,t,ow]of AR.props){const m=AR.meta[t];if(!m)continue;const[ax,ay,w,h,base]=m;
+ const up:Planted[]=[];let n=0;
+ for(const[x,y,t,ow]of AR.props){const m=AR.meta[t];if(!m)continue;const[,,w,h,base]=m;
   if(DS.some(([dx,dy])=>Math.abs(dx-x)<w*.5+14&&y-dy>-12&&y-dy<h+10))continue;
   const hi=idmap[ow],pl=hubs[hi];if(pl?.disc&&Math.abs(pl.bx/FS-x)<w*.45+12&&y-pl.by/FS>-24&&y-pl.by/FS<h+4)continue;
   // nothing grows on or in front of the player's home
   const hm=st.home;if(hm&&Math.abs(hm.x/FS-x)<w*.45+hm.hw&&y-hm.y/FS>-hm.up&&y-hm.y/FS<h+6)continue;
   if(st.lamps?.some(q=>Math.abs(q.x/FS-x)<w*.45+7&&y-q.y/FS>-22&&y-q.y/FS<h+4))continue; // lighthouses stand clear
-  const mu=hi<0||mute[hi],x0=Math.round(x-w/2),y0=Math.round(y-base);up.push({x:x0,y:y0,w,h,t});
+  const mu=hi<0||mute[hi],x0=Math.round(x-w/2),y0=Math.round(y-base);const look=treeNow(t,x,y),A=treeArt(look).d;up.push({x:x0,y:y0,w,h,t:look,charted:!mu});
   // ground colour under the tree: grass blades over the roots are drawn from it, and leaves lean toward it
   const gp=(Math.min(FH-1,Math.round(y)+1)*FW+Math.max(0,Math.min(FW-1,Math.round(x))))*4,G0=d[gp],G1=d[gp+1],G2=d[gp+2];
-  for(let v=0;v<h;v++){const Y=y0+v;if(Y<0||Y>=FH)continue;for(let u=0;u<w;u++){const X=x0+u;if(X<0||X>=FW)continue;const q=((ay+v)*AW+ax+u)*4,al=A[q+3];if(!al)continue;const p=(Y*FW+X)*4;
+  for(let v=0;v<h;v++){const Y=y0+v;if(Y<0||Y>=FH)continue;for(let u=0;u<w;u++){const X=x0+u;if(X<0||X>=FW)continue;const q=(v*w+u)*4,al=A[q+3];if(!al)continue;const p=(Y*FW+X)*4;
    if(al===128){d[p]*=.72;d[p+1]*=.72;d[p+2]*=.76;continue}
    if(al===100){d[p]*=.86;d[p+1]*=.86;d[p+2]*=.88;continue}
    if(al===40){d[p]=G0*.72;d[p+1]=G1*.74;d[p+2]=G2*.72;continue}
    if(al===50){d[p]=Math.min(255,G0*1.12+10);d[p+1]=Math.min(255,G1*1.12+10);d[p+2]=Math.min(255,G2*1.06+6);continue}
-   let r=A[q],g=A[q+1],b=A[q+2];if(mu){const l=r*.3+g*.59+b*.11,f=l*.5+26;r=r*.1+f*.86;g=g*.1+f*.88;b=b*.1+f*.96+6}
+   let r=A[q],g=A[q+1],b=A[q+2];if(mu){const l=r*.3+g*.59+b*.11,f=l*.5+(l>205?40:26);r=r*.1+f*.86;g=g*.1+f*.88;b=b*.1+f*.96+6}
    r+=(G0-r)*.08;g+=(G1-g)*.08;b+=(G2-b)*.08;
    d[p]=r;d[p+1]=g;d[p+2]=b}}
   if(++n%400===0)yield}

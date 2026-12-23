@@ -69,8 +69,7 @@ Built first: lighthouses and day and night (`sky.ts`).
 - At night windows and boat lanterns are lit, lighthouse beams turn, birds and butterflies rest and fireflies come out.
 - The off switch is on the profile and is kept on the device. The cook that reaches a reward shows it in its scene.
 
-Built next: weather, northern lights, the sea serpent and the gold compass (`weather.ts`, `wonders.ts`). Seasons are left,
-after a speed check on a real phone.
+Built next: weather, northern lights, the sea serpent and the gold compass (`weather.ts`, `wonders.ts`).
 
 - Weather: 15 fronts of rain, snow or fog drift over the world. Where they are follows the clock, and the kind follows
   the latitude and the month (`game/weather.ts`). Nothing about it is saved. Off switch next to the night's.
@@ -80,3 +79,7 @@ after a speed check on a real phone.
 - Northern lights stand over the far north and the far south at night, and a shooting star falls now and then.
 - The sea serpent has a new spot in the deep ocean every day; it comes up, swims a stretch and goes under again.
 - The gold compass lies in the South Atlantic.
+- Seasons (`seasons.ts`) follow the real month. In winter snow lies down to about Korea and the Mediterranean, thinning out in
+  patches; leafy trees are bare, evergreens carry snow and the coldest coasts freeze. Spring brings blossom, autumn gold grass and
+  red, orange and gold leaves. The south is six months apart and the tropics do not change. Uncharted lands stay grey, with
+  paler ground under snow. On snow a land keeps its red and blue flowers; the others are back in spring. Off switch on the profile.

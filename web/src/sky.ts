@@ -4,7 +4,7 @@ import { RM, hash } from './core';
 import { gridPic } from './fleet';
 import { houseOf, type Land } from './grow';
 import { HOMES } from './homeart';
-import { DEP, OWNI, boats, ownerAtW } from './land';
+import { DEP, OWNI, boats, ownerAtW, recompose } from './land';
 import { canvas, inDisc, type Ctx } from './pix';
 import { currentState } from './player';
 import { Art, CLOTH, RED, ink, over, type Grid } from './shopart';
@@ -15,8 +15,8 @@ import { onMap, starsEver, type MapReward } from './game/mapstars';
 
 /* ---------- what is on ---------- */
 /** The rewards with an off switch on the profile, kept on this device. */
-export type Switch = Extract<MapReward, 'night' | 'weather'>;
-export const SWITCHES: readonly MapReward[] = ['night', 'weather'] satisfies Switch[];
+export type Switch = Extract<MapReward, 'night' | 'weather' | 'seasons'>;
+export const SWITCHES: readonly MapReward[] = ['night', 'weather', 'seasons'] satisfies Switch[];
 const off = new Set<MapReward>();
 try { for (const r of SWITCHES) if (localStorage.getItem(`fa.${r}`) === 'off') off.add(r); } catch { /* no storage: all on */ }
 export const isOn = (r: MapReward): boolean => !off.has(r);
@@ -24,6 +24,7 @@ export function turn(r: MapReward, on: boolean): void {
   if (on) off.delete(r); else off.add(r);
   try { if (on) localStorage.removeItem(`fa.${r}`); else localStorage.setItem(`fa.${r}`, 'off'); } catch { /* only for this visit */ }
   read = -1;
+  if (r === 'seasons') { settleSeason(); recompose(); }
 }
 let counted: unknown = null, total = 0;
 /** Reached and switched on. */
@@ -32,6 +33,13 @@ export function shows(r: MapReward): boolean {
   if (counted !== s.cuisines) { counted = s.cuisines; total = starsEver(s); }
   return onMap(r, total) && !off.has(r);
 }
+
+/** `?debug&month=10` holds the month, from 1 to 12. */
+const query = new URLSearchParams(location.search), kept = query.has('debug') && query.has('month') ? Number(query.get('month')) - 1 : null;
+/** The month on the map, from 0. */
+export const monthNow = (): number => kept ?? new Date().getMonth();
+/** Tells the map which month to paint, before it is put together. */
+export function settleSeason(): void { st.season = shows('seasons') ? monthNow() : null; }
 
 /* ---------- the clock ---------- */
 /** `?debug&hour=22` holds the clock, for screenshots. */
