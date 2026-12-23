@@ -15,6 +15,8 @@ export const starsEver = (s: Save): number => Math.max(
 /** Every map reward, fewest stars first. */
 export const MAP_REWARDS = (Object.keys(MAP_STARS) as MapReward[]).sort((a, b) => MAP_STARS[a] - MAP_STARS[b]);
 export const onMap = (r: MapReward, stars: number): boolean => stars >= MAP_STARS[r];
+/** What the profile lists: everything reached and the next two. */
+export const mapList = (stars: number): MapReward[] => MAP_REWARDS.slice(0, MAP_REWARDS.filter(r => onMap(r, stars)).length + 2);
 /** The rewards reached on the way from one save to the next. */
 export const reachedBetween = (before: Save | null, after: Save): MapReward[] => {
   const was = before ? starsEver(before) : 0, now = starsEver(after);

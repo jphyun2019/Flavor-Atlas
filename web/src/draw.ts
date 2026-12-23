@@ -12,6 +12,8 @@ import { drawLife, drawLitHouse, houseOf, plotBox } from './grow';
 import { litShape } from './pix';
 import { drawBalloons, drawBought, drawCranes, drawHome, drawPets, drawSwimming, drawTravel } from './fleet';
 import { drawDusk, drawLighthouses, drawLights, sky } from './sky';
+import { drawWeather } from './weather';
+import { drawAurora, drawCompass, drawFallingStars, drawSerpent } from './wonders';
 import { BOAT_CX, BOAT_CY, BOAT_H, BOAT_W, flagBoat } from './unlocks';
 import { FLAG_AX, FLAG_AY, FLAG_H, FLAG_W, ROW_H, ROW_W, WAVES, flagPole, starRow } from './flagpole';
 import { drawGround, drawOver, drawPartingClouds, hubScale, poseOf, wisp } from './mapfx';
@@ -48,7 +50,7 @@ function draw(){
   c.fillStyle='rgba(255,255,255,.45)';const rr=Math.round((w*.5+(RM?0:(T*.9+ph)%2)*FS*2)/FS)*FS;c.fillRect(x-rr,y+h*.5,rr*2,FS);
   {const sx=Math.round(x/FS)*FS,sy=Math.round((y+h*.5+4*FS)/FS)*FS,rw=Math.max(2,Math.round(w*.5/FS))*FS;c.fillStyle='rgba(6,34,78,.2)';c.fillRect(sx-rw,sy-FS,rw*2,FS*2);c.fillRect(sx-rw+FS,sy-2*FS,rw*2-2*FS,FS*4);c.fillRect(sx-rw+3*FS,sy-3*FS,rw*2-6*FS,FS*6)}
   c.drawImage(st.ATLI,m[0],m[1],m[2],m[3],x-w/2,y-h/2+bob,w,h)}
- drawSwimming(c,T,inV);
+ drawCompass(c,T,inV);drawSwimming(c,T,inV);drawSerpent(c,T,inV);
  if(!RM){sailBoats(T-lastT)}lastT=T;
  for(const o of boats){if(!inV(o.x,o.y,60))continue;const s_=24*FS,bob=RM?0:Math.round(Math.sin(T*1.4+o.p)*1.5)*FS,cx=Math.cos(o.h),sy=Math.sin(o.h)*.6,X=Math.round(o.x/FS)*FS,Y=Math.round(o.y/FS)*FS;
   // wake: a fading trail of pixels behind the stern
@@ -86,7 +88,7 @@ function draw(){
  // fog of war clouds, snapped to the art-pixel grid
  if(st.mapLoaded){for(const o of CLOUDS){const w=o.s.width*FS,h=o.s.height*FS,x=Math.round((o.x+(RM?0:Math.sin(T*.04*o.v/6+o.p)*40))/FS)*FS,y=Math.round(o.y/FS)*FS;if(!inV(x,y,w))continue;c.globalAlpha=.2;c.drawImage(o.s.shadow,x-w/2+6*FS,y-h/2+14*FS,w,h);c.globalAlpha=.9;c.drawImage(o.s,x-w/2,y-h/2,w,h)}c.globalAlpha=1}
  drawPartingClouds(c,FS);
- if(st.mapLoaded){drawDusk(c,vx0,vy0,vx1,vy1);drawLights(c,T,inV,V.S,skyFlies)}
+ if(st.mapLoaded){drawWeather(c,T,inV,V.S);drawDusk(c,vx0,vy0,vx1,vy1);drawAurora(c,T,vx0,vx1,vy0,vy1);drawLights(c,T,inV,V.S,skyFlies);drawFallingStars(c,T,vx0,vx1,vy0,vy1)}
  c.setTransform(dpr,0,0,dpr,0,0);c.textAlign='center';c.textBaseline='middle';
  const fH=st.sel?(st.sel.kind==='hub'?st.sel:st.sel.H):null,hH=hover?(hover.kind==='hub'?hover:hover.H):null;
  c.setLineDash([6,6]);c.lineDashOffset=-T*14;

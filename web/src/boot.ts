@@ -2,7 +2,7 @@
 // Ported from the single-file page; types are added module by module (see PLAN.md).
 import {openTravel} from "./travel";
 import { st } from './state';
-import { computeTD, drift, step, target } from './physics';
+import { T, computeTD, drift, step, target } from './physics';
 import { U, V, boxOf, ch, clampS, cw, fly, viewFor } from './view';
 import { clampView } from './input';
 import { draw } from './draw';
@@ -15,6 +15,7 @@ import { arrive, growBack } from './arrive';
 import { settlePlots } from './grow';
 import { openCover } from './cover';
 import { settleLighthouses } from './sky';
+import { whereCompass, whereSerpent } from './wonders';
 let last=performance.now(),acc=0,tick=0,shown=false;
 function frame(now){
  acc+=Math.min(.1,(now-last)/1000);last=now;
@@ -39,5 +40,5 @@ Promise.all([loadImg(AR.terrain||'terrain.png'),loadImg(AR.info||'info.png'),loa
  for(let j=0;j<FH;j+=1)for(let i=(j*3)%5;i<FW;i+=5){const k=j*FW+i;if(!OWNI[k]&&DEP[k]===1){const key=Math.floor(i/FB)+','+Math.floor(j/FB);let A=FOAMB.get(key);if(!A)FOAMB.set(key,A=[]);A.push(i,j)}}
  computeTD();settlePlots(hubs,FS);growBack();settleHome();earthDishSlots();for(let i=0;i<900;i++)drift();dishes.forEach(o=>{[o.x,o.y]=target(o)});placeBoats();settleShop();settleLighthouses();recompose();
 }).catch(e=>{console.error(e);void openCover();const h=$('#hint');if(h){h.textContent='Map image failed to load.';h.hidden=false}});
-if(import.meta.env.DEV||location.search.includes("debug"))window.__fa={select,regionGlow,DB,HB,openSheet,fly,viewFor,boxOf,ready:()=>landReady,view:()=>({...V}),focusOn,travel:openTravel};
+if(import.meta.env.DEV||location.search.includes("debug"))window.__fa={select,regionGlow,DB,HB,openSheet,fly,viewFor,boxOf,ready:()=>landReady,view:()=>({...V}),focusOn,travel:openTravel,clock:()=>T,wonders:()=>({serpent:whereSerpent(),compass:whereCompass()})};
 export { last, acc, tick, frame };

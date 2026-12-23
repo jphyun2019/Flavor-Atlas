@@ -11,19 +11,29 @@ import { Art, CLOTH, RED, ink, over, type Grid } from './shopart';
 import { st } from './state';
 import { FH, FS, FW, dishes, hubs } from './world';
 import { lightAt, type Light } from './game/daylight';
-import { onMap, starsEver } from './game/mapstars';
+import { onMap, starsEver, type MapReward } from './game/mapstars';
 
-/* ---------- the clock ---------- */
-const OFF = 'fa.night';
-let off = false;
-try { off = localStorage.getItem(OFF) === 'off'; } catch { /* no storage: on */ }
-export const nightOn = (): boolean => !off;
-/** The off switch on the profile, kept on this device. */
-export function setNight(on: boolean): void {
-  off = !on;
-  try { if (on) localStorage.removeItem(OFF); else localStorage.setItem(OFF, 'off'); } catch { /* only for this visit */ }
+/* ---------- what is on ---------- */
+/** The rewards with an off switch on the profile, kept on this device. */
+export type Switch = Extract<MapReward, 'night' | 'weather'>;
+export const SWITCHES: readonly MapReward[] = ['night', 'weather'] satisfies Switch[];
+const off = new Set<MapReward>();
+try { for (const r of SWITCHES) if (localStorage.getItem(`fa.${r}`) === 'off') off.add(r); } catch { /* no storage: all on */ }
+export const isOn = (r: MapReward): boolean => !off.has(r);
+export function turn(r: MapReward, on: boolean): void {
+  if (on) off.delete(r); else off.add(r);
+  try { if (on) localStorage.removeItem(`fa.${r}`); else localStorage.setItem(`fa.${r}`, 'off'); } catch { /* only for this visit */ }
   read = -1;
 }
+let counted: unknown = null, total = 0;
+/** Reached and switched on. */
+export function shows(r: MapReward): boolean {
+  const s = currentState();
+  if (counted !== s.cuisines) { counted = s.cuisines; total = starsEver(s); }
+  return onMap(r, total) && !off.has(r);
+}
+
+/* ---------- the clock ---------- */
 /** `?debug&hour=22` holds the clock, for screenshots. */
 const params = new URLSearchParams(location.search), held = params.has('debug') && params.has('hour') ? Number(params.get('hour')) : null;
 let light: Light = { tint: [255, 255, 255], lamps: 0 }, read = -1;
@@ -33,7 +43,7 @@ export function sky(): Light {
   if (now !== read) {
     read = now;
     const d = new Date();
-    light = lightAt(!off && onMap('night', starsEver(currentState())) ? held ?? d.getHours() + d.getMinutes() / 60 : 12);
+    light = lightAt(shows('night') ? held ?? d.getHours() + d.getMinutes() / 60 : 12);
   }
   return light;
 }
@@ -62,7 +72,7 @@ let lamps: Lamp[] = [];
 export function settleLighthouses(): void {
   lamps = [];
   st.lamps = lamps;
-  if (!onMap('lighthouses', starsEver(currentState()))) return;
+  if (!shows('lighthouses')) return;
   const sea = (i: number, j: number, deep: number) => i >= 0 && j >= 0 && i < FW && j < FH && !OWNI[j * FW + i] && DEP[j * FW + i] >= deep;
   const dry = (i: number, j: number) => i >= 0 && j >= 0 && i < FW && j < FH && OWNI[j * FW + i] > 0;
   const spots: { i: number; j: number; own: number; score: number }[] = [];
