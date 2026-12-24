@@ -4,12 +4,12 @@
 a.mb{text-decoration:none}
 #app.visit #gold,#app.visit #today,#app.visit #quests,#app.visit #me .xp{display:none}
 /* who can visit: a pair of buttons, and a box to tick for the home */
-.visf{flex-wrap:wrap;gap:8px 12px}
+.visf{flex-wrap:wrap;gap:8px 12px;flex:none;height:auto}
 .chk{display:flex;align-items:center;gap:8px;height:36px;color:var(--cream)}
 .chk i{width:20px;height:20px;background:#16110e;box-shadow:inset 0 0 0 2px #0b0806,0 0 0 2px var(--brass)}
 .chk[aria-checked=true] i{background:#f2b632;box-shadow:inset 0 0 0 4px #16110e,0 0 0 2px var(--brass)}
 .uwarn{margin:0;color:var(--brassL)}
-.whot{flex-basis:100%;margin:0}
+.whot{flex-basis:100%;margin:0;order:1}
 .cf.ask .visf{align-items:center}
 .who2{flex:none}.who2 button{white-space:nowrap}
 .cf.ask{overflow:auto}

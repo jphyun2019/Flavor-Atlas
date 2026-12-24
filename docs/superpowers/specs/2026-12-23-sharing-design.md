@@ -1,5 +1,9 @@
 # Sharing: postcards, public maps, following and recaps
 
+> 2026-12-23, after step 3: Jonny asked for two kinds of profile. Public: anyone sees the map and follows, no blocking.
+> Private: only followers the chef accepted see the map and postcards, and the chef can block. Where this spec says
+> "only me" or lets every chef block, this note goes first.
+
 Status: approved by Jonny on 2026-12-23, except the look of the monthly recap (redrawn, waiting for him). Phase 8 of PLAN.md, widened by him on 2026-12-23.
 Mockups: project files `sharing/` (their throwaway source is in `sharing/src/`).
 

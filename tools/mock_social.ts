@@ -47,8 +47,8 @@ export function socialMock(kind: SocialKind) {
   return {
     asked, close() { look = { ...look, closed: true }; }, coins: () => coins,
     answer(path: string, method: string, q: URLSearchParams, body: any): [number, any] {
-      const what = path.replace('/api/social/', ''), follows = (u: string) => following.some(f => f.username === u && f.follows), asked = (u: string) => following.some(f => f.username === u && f.asked);
-      const stand = <T extends { username: string }>(c: T) => ({ ...c, follows: follows(c.username), asked: asked(c.username) });
+      const what = path.replace('/api/social/', ''), follows = (u: string) => following.some(f => f.username === u && f.follows), waiting = (u: string) => following.some(f => f.username === u && f.asked);
+      const stand = <T extends { username: string }>(c: T) => ({ ...c, follows: follows(c.username), asked: waiting(c.username) });
       asked.push(`${method} ${what}${body ? ` ${JSON.stringify(body)}` : ''}`);
       if (kind === 'broken' && what !== 'mail') return [500, { error: 'server error' }];
       if (what === 'mail') return [200, { posts: full ? 4 : 0, followers: full ? 2 : 0, requests: requests.length, saved, counts: { followers: fans.length, following: following.length } }];

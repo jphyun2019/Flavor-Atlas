@@ -165,7 +165,7 @@ export async function page(b: any, w: number, h: number, opts: { pending?: numbe
   await p.route('**/api/**', async (r: any) => {
     const path = new URL(r.request().url()).pathname;
     if (path.startsWith('/api/social/chef/')) {
-      const s = { ...withStars(saveWith(extra, lift, on), opts.stars), shop }, show = opts.showHome ?? false, name = path.split('/').pop();
+      const s = { ...withStars(saveWith(extra, lift, on), opts.stars), shop }, show = opts.showHome ?? false, name = opts.closed ? 'nobody' : path.split('/').pop();
       const chef = publicSave({ chefName: 'Mina', username: 'mina', avatarDish: 'sundubu_jjigae', favoriteCuisine: 'korean', showHome: show }, s as any, Object.keys(s.dishes), show ? 'korean' : null);
       await r.fulfill({ status: name === 'mina' ? 200 : name === 'broken' ? 500 : 404, contentType: 'application/json', body: JSON.stringify(name === 'mina' ? { chef, followers: 12, following: 8 } : { error: 'no chef here' }) });
       return;

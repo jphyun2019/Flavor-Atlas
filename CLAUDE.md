@@ -169,12 +169,15 @@ Spec: `docs/superpowers/specs/2026-12-16-accounts-and-saves-design.md`. Supabase
   write with `SUPABASE_SERVICE_ROLE_KEY`, which must never get a `VITE_` prefix.
 - Abuse limits live in `web/api/_lib/handlers.ts` (`COOKS_PER_DAY`, body and note size). Adding
   dishes and ingredients is admin-only (`ADMIN_USER_IDS`) until the AI check exists.
-- `profiles.visibility` decides who may open `/@username`: only `public` is public, null means not asked yet. `api/social.ts` serves it without a
+- `profiles.visibility`: `public` opens `/@username` to anyone; `private` only to followers the chef accepted (`follows.pending` until then), and
+  their map comes with the signed-in `look` answer, never the public one; null means not asked yet. Only private profiles can block; blocks rest
+  while a profile is public. `known` and `openTo` in `api/_lib/feed.ts` are where this is decided. `api/social.ts` serves it without a
   sign-in, kept 60 seconds at the edge. Link crawlers are sent to its preview page by user agent (`web/vercel.json`); people get the game.
 - Posts: `api/_lib/feed.ts` holds every route under `/api/social` for a signed-in chef, `posts.ts` when a cook becomes a
-  postcard (map public, cooked the day it was logged, not private, not imported, dish approved). `posts`, `follows`, `likes`, `saves`,
+  postcard (profile public or private, cooked the day it was logged, not private, not imported, dish approved). `posts`, `follows`, `likes`, `saves`,
   `blocks`, `reports` have no client access at all. A photo is looked at by the AI (`photoCheck.ts`) before others see it;
   until then the card shows the drawn dish. Reports land in the dish queue (`reports.ts`); three hide a postcard until decided.
+- Files a function reads at run time are found from `import.meta.url`: on Vercel the working directory is not `web`.
 - `web/api` has 11 function files and the free plan allows 12: add routes to an existing one.
 - Cook photos live in the private bucket `cook-photos` (path in `cooks.photo_path`), written only by
   `PATCH /api/cooks/:id` (`_lib/photo.ts`), read through links that expire. They never affect points.
