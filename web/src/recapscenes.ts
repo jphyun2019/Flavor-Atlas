@@ -18,13 +18,14 @@ import { canvas, put, star, up, type Ctx, type Pal } from './pix';
 import { bigger } from './postcard';
 import { Page, RH, RW, flip, grid, landName, light, mix, rnd, short, tint, vivid, type Scene } from './recappage';
 import { B, S, fit, letters, lines, widthOf, type Ink } from './recaptype';
-import { AH, AW, beam, board, hills, islands, meadow, planking, stand, tree, treesOf } from './recapworld';
+import { DRIFT, PINE, TEAK, UMBER, boards, canopy, chalkboard, cobbles, dusk, earth, fill, gingham, heap, hills, order, parchment, sea as openSea, turf, wicker } from './recaptexture';
+import { AH, AW, beam, board, islands, rope, stand, tree, treesOf } from './recapworld';
 import { BOATS, CAT, CRANE, DOG, TURTLE, WHALE, type Grid } from './shopart';
 import { lighthousePic } from './sky';
 
 /** Paint on wood. */
 const PAINT: Ink = { face: '#fff3d0', line: 2, edge: '#3a2012' }, BIG: Ink = { face: '#fff6da', line: 5, edge: '#3a1a10', depth: 7, side: '#c8482e' };
-const PAPER = '#fbf1d8', PEN = '#4a2c1c', CHALK = '#f4f0e0';
+const PEN = '#4a2c1c', CHALK = '#f4f0e0';
 const regionOf = (land: string): string => (D.cuisines as { id: string; region: string }[]).find(c => c.id === land)?.region ?? 'europe';
 /** A stage of map pixels, laid under the photos and the lettering. */
 const stage = (): { cv: HTMLCanvasElement; c: Ctx } => canvas(AW, AH);
@@ -32,18 +33,21 @@ const show = (p: Page, cv: HTMLCanvasElement): void => { p.c.drawImage(cv, 0, 0,
 /** Who it is by, on a small board at the foot of a scene; in grid units, centred on `x`. */
 function signed(p: Page, x: number, y: number): void {
   const t = `${p.s.by} on Flavor Atlas`, w = Math.ceil((widthOf(t, B) + 28) / 2), q = canvas(w + 3, 18);
-  board(q.c, 0, 0, w, 14, 1);
+  board(q.c, 0, 0, w, 14, 1, { calm: true, ramp: TEAK, nails: false });
   p.c.drawImage(q.cv, Math.round((x - w) / 2) * 2, y, q.cv.width * 2, 36);
   p.text(t, B, '#fff3d0', x, y + 8, 1, 'c');
 }
 /** An animal of the map, twice as large on the same pixels. */
 const pet = (c: Ctx, all: Grid[], x: number, y: number, left = false): void => stand(c, up(gridPic(all[2] ?? all[0], left)), x, y);
 /** A paper tag; in map pixels. */
-const slip = (c: Ctx, x: number, y: number, w: number, h: number): void => { put(c, x + 1, y + 2, 'rgba(30,16,10,.35)', w, h); put(c, x, y, '#8a6a42', w, h); put(c, x + 1, y + 1, PAPER, w - 2, h - 2); put(c, x + 1, y + h - 2, '#e0cfa6', w - 2); };
-const slate = (c: Ctx, x: number, y: number, w: number, h: number): void => {
-  put(c, x + 2, y + 3, 'rgba(24,16,20,.32)', w, h); beam(c, x, y, w, h);
-  put(c, x + 4, y + 4, '#2a3a36', w - 8, h - 8); put(c, x + 4, y + 4, '#1c2826', w - 8); put(c, x + 4, y + 4, '#1c2826', 1, h - 8);
-};
+const slip = parchment;
+/** A slate in a wooden frame, with a ledge and two ends of chalk. */
+function slate(c: Ctx, x: number, y: number, w: number, h: number): void {
+  put(c, x + 3, y + 4, 'rgba(24,10,24,.36)', w, h);
+  beam(c, x, y, w, 6, { ramp: TEAK }); beam(c, x, y + h - 6, w, 6, { ramp: TEAK }); beam(c, x, y, 6, h, { ramp: TEAK }); beam(c, x + w - 6, y, 6, h, { ramp: TEAK });
+  chalkboard(c, x + 5, y + 5, w - 10, h - 10, x);
+  put(c, x + w - 25, y + h - 7, '#c8ccc8', 9, 2); put(c, x + w - 25, y + h - 8, '#ffffff', 9); put(c, x + w - 14, y + h - 7, '#e08a9a', 5, 2); put(c, x + w - 14, y + h - 8, '#ffc4cc', 5);
+}
 /** Dishes to show, drawn ones only once. */
 const shown = (s: Scene, n: number): RecapCook[] => s.facts.picks.filter((q, i, all) => s.shots.has(q.id) || all.findIndex(z => z.dish === q.dish) === i).slice(0, n);
 
@@ -53,30 +57,24 @@ function clothOf(land: string): [string, string] {
   const cols = flagColors(land, 4), strong = cols.filter(q => vivid(q) > 60).sort((a, b) => light(a) - light(b)), other = strong.find(q => q !== strong[0] && light(q) > 0.45);
   return [strong[0] ?? '#c8482e', other && !cols.some(q => light(q) > 0.88) ? other : '#fbf3e0'];
 }
-function awning(c: Ctx, x: number, y: number, w: number, h: number, [a, b]: [string, string]): void {
-  const n = Math.round(w / 18), lean = 9;
-  for (let j = 0; j < h; j++) {
-    const t = j / (h - 1), l = Math.round(x + lean * (1 - t)), r = Math.round(x + w - lean * (1 - t));
-    for (let i = l; i < r; i++) {
-      const u = ((i - l) / (r - l)) * n, k = Math.floor(u), f = u - k, col = k % 2 ? b : a, low = j > h - 11, cx = Math.abs(f - 0.5) * 2, deep = h - 4 + (cx < 0.45 ? 4 : cx < 0.75 ? 3 : cx < 0.92 ? 1 : -1);
-      if (j >= deep) continue;
-      put(c, i, y + j, j === deep - 1 || i === l || i === r - 1 || !j ? mix(a, '#1a0a10', 0.7) : j < 3 ? mix(col, '#ffffff', 0.4) : j === h - 11 ? mix(col, '#2a1020', 0.42) : low ? mix(col, '#2a1020', 0.12) : t > 0.55 ? mix(col, '#2a1020', 0.1) : f < 0.12 ? mix(col, '#ffffff', 0.22) : col);
-    }
-  }
-}
+const straw = (c: Ctx, x: number, y: number, w: number): void => { for (let i = 0; i < w - 3; i += 2) { const n = rnd(x + i, y), h = 1 + Math.floor(n * 3); put(c, x + i, y - h + 3, n > 0.6 ? '#fbe6a0' : n > 0.3 ? '#e0b45c' : '#a87434', n > 0.5 ? 3 : 1, h); } };
 /** A crate of one ingredient. */
 function crate(c: Ctx, id: string, x: number, y: number, w: number): void {
   const pic = ingPic(id), n = Math.max(2, Math.floor((w - 6) / 11));
   put(c, x, y + 8, '#2e180e', w, 10);
   for (const [row, dy] of [[0, 0], [1, 5]]) for (let i = 0; i < n - row; i++) c.drawImage(pic, Math.round(x + (w * (i + 0.5 + row / 2)) / n - pic.width / 2), y + 14 + dy - pic.height);
-  beam(c, x, y + 16, w, 8); beam(c, x, y + 23, w, 8); beam(c, x + 2, y + 14, 4, 18); beam(c, x + w - 6, y + 14, 4, 18);
+  straw(c, x + 2, y + 13, w - 4);
+  put(c, x + 3, y + 34, 'rgba(24,10,24,.36)', w, 3);
+  for (const dy of [16, 25]) beam(c, x, y + dy, w, 10, { ramp: PINE, seed: dy + x, nails: true });
+  for (const a of [x, x + w - 6]) beam(c, a, y + 14, 6, 22, { ramp: PINE, seed: a });
 }
 export function stall(s: Scene): HTMLCanvasElement {
   const { facts, data } = s, d = data.dishes[facts.topDish], cooks = facts.cooks.filter(q => q.dish === d.id), p = new Page(s), { cv, c } = stage(), region = regionOf(d.land), kinds = treesOf(d.land), cloth = clothOf(d.land);
-  meadow(c, 0, 0, AW, AH, d.land.length + 3);
+  turf(c, 0, 0, AW, AH, d.land.length + 3);
   // the street
-  for (let y = 404; y < AH; y++) for (let x = 0; x < AW; x++) { const top = 412 + Math.round((hills(x, 3, 30, 2) - 0.5) * 10); if (y >= top) put(c, x, y, y === top ? '#53983a' : '#d8bd88'); }
-  for (let j = 0, y = 418; y < AH; y += 9, j++) for (let x = (j % 2) * -8; x < AW; x += 16) { const r = rnd(x, y); put(c, x + 1, y, r < 0.3 ? '#c9ab76' : '#e6cf9e', 14, 7); put(c, x + 1, y, '#f3e2b8', 13); put(c, x + 1, y + 7, '#a88a5a', 14); put(c, x + 15, y, '#a88a5a', 1, 7); }
+  const kerb = (x: number) => 410 + Math.round((hills(x, 3, 22, 2) - 0.5) * 9);
+  earth(c, 0, 400, AW, 20, 4, (x, y) => y >= kerb(x) - 2 && y < 420);
+  cobbles(c, 0, 400, AW, AH - 400, 5, (x, y) => y >= kerb(x) + 2);
   // the village behind it
   for (const [i, x, y] of [[2, 14, 70], [1, 258, 84]] as const) stand(c, up(house(region, i + 1).cv), x, y);
   for (const [i, x, y] of [[0, 46, 28], [1, 88, 20], [0, 184, 22], [1, 226, 34], [0, 4, 200], [1, 268, 216], [1, 2, 300], [0, 266, 320], [0, 0, 396], [1, 270, 398]] as const) tree(c, `${kinds[i % kinds.length]}${(x + y) % 3}`, x, y);
@@ -84,18 +82,19 @@ export function stall(s: Scene): HTMLCanvasElement {
   // the stall: a dark inside, shelves, posts, the counter and the cloth over it
   const L = 26, R = AW - 26, W = R - L;
   put(c, L - 6, 424, 'rgba(24,30,24,.34)', W + 20, 8);
-  planking(c, L, 158, W, 190, 16, { k: '#22120c', d: '#2e1a10', m: '#4a2c1c', l: '#5a3824' });
+  boards(c, L, 158, W, 190, 15, { ramp: UMBER });
   for (let j = 0; j < 14; j++) put(c, L, 158 + j, `rgba(14,6,10,${0.6 - j * 0.04})`, W);
-  for (const y of [214, 268, 322]) { beam(c, L, y, 34, 5); beam(c, R - 34, y, 34, 5); }
+  for (const y of [214, 268, 322]) { beam(c, L, y, 34, 6, { ramp: TEAK }); beam(c, R - 34, y, 34, 6, { ramp: TEAK }); put(c, L, y + 6, 'rgba(10,4,12,.45)', 33, 3); put(c, R - 33, y + 6, 'rgba(10,4,12,.45)', 33, 3); }
   const jars = facts.pantry.filter(q => !d.flavors.includes(q.id)).slice(0, 12);
   jars.forEach((q, i) => { const pic = ingPic(q.id), side = i % 2, row = 2 - (Math.floor(i / 4) % 3), x = side ? R - 26 + (i % 4 > 1 ? 16 : 0) : L + 10 + (i % 4 > 1 ? 15 : 0); c.drawImage(pic, Math.round(x - pic.width / 2), 214 + row * 54 - pic.height); });
   for (const x of [L + 13, R - 27]) c.drawImage(lantern(), x, 164);
-  for (const x of [L - 7, R - 1]) beam(c, x, 128, 8, 298);
+  for (const x of [L - 8, R - 2]) { beam(c, x, 128, 11, 298, { ramp: TEAK, seed: x }); rope(c, x, 184, 11, 4); }
   // counter
-  board(c, L - 2, 346, W + 4, 80, 5);
-  beam(c, L - 10, 338, W + 20, 11);
-  awning(c, 8, 116, AW - 16, 52, cloth);
-  for (const x of [60, 202]) beam(c, x, 98, 7, 22);
+  board(c, L - 2, 346, W + 4, 80, 5, { calm: true });
+  for (let j = 0; j < 6; j++) put(c, L - 2, 349 + j, `rgba(24,8,20,${0.42 - j * 0.07})`, W + 4);
+  beam(c, L - 11, 336, W + 22, 13, { ramp: PINE, ends: true });
+  canopy(c, 8, 116, AW - 16, 52, cloth);
+  for (const x of [60, 202]) beam(c, x, 96, 9, 26, { ramp: TEAK });
   board(c, 28, 16, AW - 56, 90, 5);
   for (let i = 0; i < 5; i++) star(c, AW / 2 - 29 + i * 12, 93, i < (data.stars[d.land] ?? 0));
   c.drawImage(flagPole(d.land, true, 0, false), 226, 86);
@@ -104,7 +103,7 @@ export function stall(s: Scene): HTMLCanvasElement {
   flavors.forEach((q, i) => crate(c, q, 20 + i * (cw + 5), 386, cw));
   const bx = flavors.length ? 184 : 98;
   slate(c, bx, 376, 72, 74);
-  for (const x of [bx + 5, bx + 63]) beam(c, x, 449, 4, 9);
+  for (const x of [bx + 5, bx + 63]) beam(c, x, 448, 5, 11, { ramp: TEAK });
   pet(c, DOG, 34, 472);
   show(p, cv);
 
@@ -114,7 +113,7 @@ export function stall(s: Scene): HTMLCanvasElement {
   const under = own === d.name ? landName(d.land) : d.name, name = letters(under, fit(under, 440, 34, 38), PAINT);
   p.word(name, RW / 2 - name.width / 2, 724 - name.height / 2);
   flavors.forEach((q, i) => {
-    const x = 40 + i * (cw + 5) * 2 + cw, t = wrap(ingName(q), 2, v => widthOf(v, S) <= cw * 2 - 8), h = 8 + t.length * 13;
+    const x = 40 + i * (cw + 5) * 2 + cw, t = wrap(ingName(q), 2, v => widthOf(v, S) <= cw * 2 - 14), h = 8 + t.length * 13;
     p.c.save(); p.c.scale(2, 2); slip(p.c, x / 2 - cw / 2 + 1, 412, cw - 2, Math.ceil(h / 2)); p.c.restore();
     t.forEach((v, k) => p.text(v, S, PEN, x, 828 + k * 13, 1, 'c'));
   });
@@ -129,7 +128,7 @@ export function stall(s: Scene): HTMLCanvasElement {
 /* ---------- the pantry ---------- */
 export function pantry(s: Scene): HTMLCanvasElement {
   const p = new Page(s), { cv, c } = stage(), { facts, data } = s, items = facts.pantry.slice(0, 16), cols = Math.min(4, Math.max(2, items.length)), rows = Math.ceil(items.length / cols), rowH = 66, topY = 66;
-  planking(c, 0, 0, AW, AH, 20, { k: '#6a4024', d: '#7e4e2c', m: '#9a643a', l: '#ae7646' });
+  boards(c, 0, 0, AW, AH, 21, { ramp: TEAK, up: true });
   // a window on the land cooked most fills what the shelves leave free
   const end = topY + Math.max(1, rows) * rowH, free = 344 - end;
   if (free > 60) {
@@ -142,7 +141,7 @@ export function pantry(s: Scene): HTMLCanvasElement {
   // the cupboard: a dark back, sides, and a board under each row
   const X = 10, W = AW - 20, deep = rows * rowH;
   put(c, X + 3, topY + 6, 'rgba(24,10,8,.35)', W + 2, deep + 4);
-  planking(c, X, topY - 4, W, deep + 4, 22, { k: '#3a2014', d: '#442818', m: '#5a3622', l: '#66402a' });
+  boards(c, X, topY - 4, W, deep + 4, 24, { ramp: UMBER, up: true, calm: true });
   for (let r = 0; r < rows; r++) for (let j = 0; j < 9; j++) put(c, X, topY + r * rowH + (r ? 0 : -2) + j, `rgba(20,8,8,${0.5 - j * 0.055})`, W);
   const cw = (W - 12) / cols, most = items[0]?.cooks ?? 1;
   items.forEach((q, i) => {
@@ -152,13 +151,15 @@ export function pantry(s: Scene): HTMLCanvasElement {
     put(c, Math.round(x - pic.width / 2) + 3, y - 1, 'rgba(16,6,6,.5)', pic.width - 2, 2);
     c.drawImage(pic, Math.round(x - pic.width / 2), y - pic.height + 1);
   });
-  for (let r = 0; r < rows; r++) { const y = topY + r * rowH + rowH - 25; beam(c, X - 2, y, W + 4, 6); put(c, X, y + 6, 'rgba(16,6,6,.45)', W, 3); }
-  beam(c, X - 4, topY - 8, 7, deep + 6); beam(c, X + W - 3, topY - 8, 7, deep + 6); beam(c, X - 7, topY - 12, W + 14, 8);
+  for (let r = 0; r < rows; r++) { const y = topY + r * rowH + rowH - 25; beam(c, X - 2, y, W + 4, 7, { seed: r }); for (let j = 0; j < 5; j++) put(c, X, y + 7 + j, `rgba(12,4,12,${0.5 - j * 0.1})`, W); }
+  beam(c, X - 6, topY - 8, 9, deep + 6); beam(c, X + W - 3, topY - 8, 9, deep + 6, { seed: 3 }); beam(c, X - 9, topY - 13, W + 18, 10, { ends: true });
+  for (let j = 0; j < 4; j++) put(c, X - 6, topY + deep - 2 + j, `rgba(12,4,12,${0.4 - j * 0.09})`, W + 14);
   // the counter with a slate and the best plates
   const cy = 352;
   put(c, 0, cy - 6, 'rgba(24,10,8,.3)', AW, 6);
-  planking(c, 0, cy, AW, AH - cy, 16, { k: '#8a5a30', d: '#a87040', m: '#cf9a5e', l: '#e2b47a' });
-  beam(c, -3, cy - 3, AW + 6, 6);
+  boards(c, 0, cy, AW, AH - cy, 21, { ramp: PINE });
+  beam(c, -3, cy - 6, AW + 6, 9, { ramp: PINE });
+  for (let j = 0; j < 4; j++) put(c, 0, cy + 3 + j, `rgba(60,20,20,${0.3 - j * 0.07})`, AW);
   slate(c, 10, cy + 14, 96, 92);
   // garlic and chillies hang from the beam
   board(c, 66, 8, 138, 40, 3);
@@ -209,24 +210,9 @@ const CHECKS: [string, string, string][] = [
 const SEATS = [[1], [1, 1], [1, 2], [2, 2], [2, 1, 2], [2, 2, 2], [2, 3, 2], [3, 2, 3], [3, 3, 3]];
 export function picnic(s: Scene): HTMLCanvasElement {
   const p = new Page(s), { cv, c } = stage(), { data, facts } = s, year = isYear(data.period), m = year ? 12 : Number(data.period.slice(5)), [base, mid, dark] = CHECKS[m - 1], kinds = treesOf(facts.topLand);
-  meadow(c, 0, 0, AW, AH, m * 7 + 2, undefined, 0.26);
-  const T = 122, H = 330, L = 17, W = AW - 34, n = 14, wave = (t: number, k: number) => Math.round(Math.sin(t / 19 + k) * 1.6 + Math.sin(t / 7 + k * 3) * 0.7);
-  for (let j = -2; j < H + 2; j++) for (let i = -2; i < W + 2; i++) {
-    const l = wave(j, 1), r = W + wave(j, 2), t = wave(i, 3), b = H + wave(i, 4);
-    if (i < l || i >= r || j < t || j >= b) continue;
-    put(c, L + i + 3, T + j + 5, 'rgba(24,56,24,.34)');
-  }
-  for (let j = -2; j < H + 2; j++) for (let i = -2; i < W + 2; i++) {
-    const l = wave(j, 1), r = W + wave(j, 2), t = wave(i, 3), b = H + wave(i, 4);
-    if (i < l || i >= r || j < t || j >= b) continue;
-    const a = Math.floor((i + 7) / n) & 1, q = Math.floor((j + 7) / n) & 1, in_ = Math.min(i - l, r - 1 - i, j - t, b - 1 - j);
-    let col = a && q ? dark : a ? (j % 2 ? mid : mix(mid, base, 0.3)) : q ? (i % 2 ? mid : mix(mid, base, 0.3)) : base;
-    if (!in_) col = mix(dark, '#2a1020', 0.5); else if (in_ < 4) col = in_ === 3 ? mix(dark, '#2a1020', 0.15) : base;
-    // two folds in the cloth
-    const f = Math.abs(i - W * 0.36 - Math.sin(j / 40) * 4), g = Math.abs(j - H * 0.52 - Math.sin(i / 40) * 3);
-    if (in_ && (f < 1 || g < 1)) col = mix(col, '#ffffff', 0.4); else if (in_ && ((f < 3 && i > W * 0.36) || (g < 3 && j > H * 0.52))) col = mix(col, '#3a1a30', 0.13);
-    put(c, L + i, T + j, col);
-  }
+  turf(c, 0, 0, AW, AH, m * 7 + 2, undefined, 0.75);
+  const T = 122, H = 330, L = 17, W = AW - 34;
+  gingham(c, L, T, W, H, 14, [base, mid, dark], m);
   for (const [i, x, y] of [[0, 12, 40], [1, 50, 26], [0, 96, 20], [1, 168, 20], [0, 218, 28], [1, 258, 42], [1, 2, 92], [0, 268, 100], [0, -2, 210], [1, 272, 236], [1, -2, 340], [0, 272, 368], [0, 4, 470], [1, 264, 478]] as const) tree(c, `${kinds[i % kinds.length]}${Math.abs(x + y) % 3}`, x, y);
   basket(c, 214, 88);
   const fruit = year || m % 2 ? grid(LEMON, { k: '#7a4a12', y: '#ffd23c', Y: '#fff0a0', o: '#eaa21c', g: '#3f8a4a' }) : grid(CHERRY, { ...LEAFY, k: '#4a1018', r: '#d4283a', d: '#9e1a2c', W: '#ffc0b8' });
@@ -247,11 +233,16 @@ export function picnic(s: Scene): HTMLCanvasElement {
   return p.cv;
 }
 function basket(c: Ctx, x: number, y: number): void {
-  put(c, x + 3, y + 30, 'rgba(24,56,24,.34)', 40, 4);
-  for (let i = 0; i < 40; i++) { const h = Math.round(13 * Math.sqrt(1 - ((i - 19.5) / 20) ** 2)); put(c, x + i, y + 12 - h, '#5a3418', 1, 4); put(c, x + i, y + 13 - h, '#c4934a', 1, 2); }
-  put(c, x + 3, y + 7, '#8a2a2a', 34, 6); for (let i = 0; i < 34; i++) put(c, x + 3 + i, y + 8, (i >> 2) % 2 ? '#fbf1e6' : '#d8433c', 1, 4);
-  put(c, x - 1, y + 11, '#5a3418', 42, 20);
-  for (let j = 0; j < 18; j++) for (let i = 0; i < 40; i++) { const k = (Math.floor(i / 4) + Math.floor(j / 3)) % 2; put(c, x + i, y + 12 + j, j < 2 ? '#ffe9a8' : j % 3 === 2 ? '#8a5c2a' : k ? '#ecc572' : '#c4934a'); }
+  for (let j = 0; j < 6; j++) put(c, x + 1 + j, y + 27 + j, 'rgba(18,34,40,.36)', 44 - j);
+  // the handle, bound with willow
+  for (let i = 0; i < 42; i++) { const h = Math.round(15 * Math.sqrt(1 - ((i - 20.5) / 21) ** 2)), t = i % 5 < 2; put(c, x + i, y + 11 - h, '#4a2a1c', 1, 6); put(c, x + i, y + 12 - h, t ? '#8a5a30' : '#f8dc9c'); put(c, x + i, y + 13 - h, t ? '#6e4426' : '#dcae66'); put(c, x + i, y + 14 - h, t ? '#6e4426' : '#bc8644'); }
+  // bread and a cloth look out
+  put(c, x + 6, y + 1, '#5a2e1a', 13, 9); put(c, x + 7, y + 2, '#c87f3c', 11, 8); put(c, x + 7, y + 2, '#f0b868', 9, 2);
+  for (const i of [9, 13]) { put(c, x + i, y + 3, '#fbe0a8', 2, 4); put(c, x + i + 2, y + 4, '#8a4a24', 1, 4); }
+  fill(c, x + 19, y + 4, 18, 9, (i, j) => (j < Math.abs(i - 8) / 5 ? null : ((i >> 2) + (j >> 2)) % 2 ? (((i + j) & 3) < 2 ? '#d8433c' : '#ee8a80') : i > 13 ? '#e0cfc0' : '#fbf4e8'));
+  wicker(c, x - 1, y + 11, 44, 21);
+  // a braided rim
+  for (let i = 0; i < 46; i++) { put(c, x - 2 + i, y + 9, '#4a2a1c', 1, 5); if (i && i < 45) { const k = (i + 2) % 6; put(c, x - 2 + i, y + 10, k < 3 ? '#f8dc9c' : '#dcae66'); put(c, x - 2 + i, y + 11, k < 2 ? '#dcae66' : k < 4 ? '#bc8644' : '#8a5a30'); put(c, x - 2 + i, y + 12, k < 4 ? '#8a5a30' : '#6e4426'); } }
 }
 
 /* ---------- the trail ---------- */
@@ -264,8 +255,9 @@ export function trail(s: Scene): HTMLCanvasElement {
   // the path, from the tent on the beach to the house at the top
   const way = [[135, 446], ...stops.map(q => [q.x, q.y]), [n % 2 ? 176 : 96, 136]], dots: [number, number][] = [];
   for (let i = 1; i < way.length; i++) { const [a, b] = way[i - 1], [e, f] = way[i], k = Math.ceil(Math.hypot(e - a, f - b)); for (let q = 0; q <= k; q++) { const t = q / k, u = t * t * (3 - 2 * t); dots.push([Math.round(a + (e - a) * t), Math.round(b + (f - b) * u)]); } }
-  for (const [r, col] of [[6, '#53983a'], [5, '#b08a50'], [4, '#e6cf9e']] as const) for (const [x, y] of dots) for (let j = -r; j <= r; j++) { const w = Math.round(Math.sqrt(r * r - j * j)); put(c, x - w, y + j, col, w * 2 + 1); }
-  dots.forEach(([x, y], i) => { if (i % 7 === 0) put(c, x + Math.round(rnd(i, 1) * 5) - 3, y + Math.round(rnd(i, 2) * 4) - 2, i % 2 ? '#c9ab76' : '#f8ebc8', 3, 2); });
+  const trod = new Uint8Array(AW * AH);
+  dots.forEach(([x, y], i) => { const r = 4.4 + hills(i, 1, 9, 6) * 2; for (let v = -6; v <= 6; v++) for (let u = -6; u <= 6; u++) if (u * u + v * v <= r * r && land(x + u, y + v)) trod[(y + v) * AW + x + u] = 1; });
+  earth(c, 0, 120, AW, 340, 8, (x, y) => x >= 0 && x < AW && y < AH && trod[y * AW + x] === 1);
   const spots: [number, number][] = [[30, 142], [240, 150], [22, 452], [250, 440]];
   for (let y = 150; y < 450; y += 15) for (const x of [16, 40, 92, 118, 146, 172, 232, 256]) if (rnd(x, y) < 0.42) spots.push([x, y]);
   const clear = (x: number, y: number) => stops.every((q, i) => Math.hypot(q.x - x, q.y - (y - 16)) > 46 && !(Math.abs((i % 2 ? 78 : 192) - x) < 74 && y > q.y - 26 && y < q.y + 62)) && dots.every(([a, b]) => Math.abs(a - x) > 13 || b > y + 3 || b < y - 40) && land(x - 9, y - 3) && land(x + 9, y - 3) && land(x, y + 6);
@@ -273,14 +265,15 @@ export function trail(s: Scene): HTMLCanvasElement {
   for (const [x, y] of spots.sort((a, b) => a[1] - b[1])) if (clear(x, y) && laid.every(([a, b]) => Math.hypot(a - x, b - y) > 26)) { laid.push([x, y]); tree(c, `${kinds[laid.length % kinds.length]}${laid.length % 3}`, x, y); }
   stand(c, HOMES.farmhouse[0], n % 2 ? 190 : 82, 142); stand(c, HOMES.tent[0], 152, 452);
   // each moment on a board beside its plate
-  list.forEach((_, i) => { const { y } = stops[i], x = i % 2 ? 20 : 112; for (const a of [x + 16, x + 112]) beam(c, a, y + 14, 5, 18); board(c, x, y - 25, 136, 46, 3); });
+  list.forEach((_, i) => { const { y } = stops[i], x = i % 2 ? 20 : 112; for (const a of [x + 16, x + 112]) { beam(c, a, y + 12, 7, 21, { ramp: TEAK, seed: a }); put(c, a - 2, y + 32, '#428a35', 11); put(c, a - 1, y + 31, '#6cb243', 3); put(c, a + 5, y + 31, '#8ccb55', 3); }
+    board(c, x, y - 25, 136, 46, 3, { calm: true }); });
   c.drawImage(gridPic(TURTLE[0]), 30, 458); c.drawImage(gridPic(WHALE[3]), 6, 76); c.drawImage(boatPic(FLEET[1], facts.topLand, true, 0), 214, 58);
   c.drawImage(gridPic(CRANE[1]), 222, 24);
   show(p, cv);
   const title = letters(data.period, fit(data.period, 330, 120, 160), BIG);
   p.word(title, RW / 2 - title.width / 2, 22);
   list.forEach((m, i) => {
-    const q = stops[i], mid = (i % 2 ? 20 : 112) * 2 + 136, name = data.dishes[m.cook.dish].name, set = lines(name, 244, 36, 30), rows = set.rows.map(r => letters(r, set.px, PAINT)), step = Math.max(...rows.map(r => r.height)) - 1, y = q.y * 2 - 48;
+    const q = stops[i], mid = (i % 2 ? 20 : 112) * 2 + 136, name = data.dishes[m.cook.dish].name, set = lines(name, 234, 36, 28), rows = set.rows.map(r => letters(r, set.px, PAINT)), step = Math.max(...rows.map(r => r.height)) - 1, y = q.y * 2 - 48;
     p.food(m.cook, q.x * 2, q.y * 2, 126);
     p.text(shortDate(m.cook.day), S, '#ffe2a4', mid, y + 5, 1, 'c');
     rows.forEach((r, k) => p.word(r, mid - r.width / 2, y + 42 - (rows.length * step) / 2 + k * step));
@@ -292,46 +285,46 @@ export function trail(s: Scene): HTMLCanvasElement {
 
 /* ---------- the harbor ---------- */
 const FLEET = Object.keys(BOATS) as ItemId[];
-const SKY = ['#5a5aa8', '#7a68b4', '#a478b4', '#d288a8', '#f09c94', '#f8b888', '#fcd49a'], SEA = ['#f0a890', '#c088a8', '#8a80b8', '#6078b8', '#4870b0', '#3a64a4'];
-/** Bands of colour that run into each other through a checked row or two. */
-function bands(c: Ctx, y: number, h: number, cols: string[]): void {
-  const step = h / cols.length;
-  cols.forEach((q, i) => { const a = Math.round(y + i * step), b = Math.round(y + (i + 1) * step); put(c, 0, a, q, AW, b - a); if (i) for (let j = 0; j < 4; j++) for (let x = (j % 2) * (j > 1 ? 2 : 1); x < AW; x += j > 1 ? 4 : 2) put(c, x, a + j, cols[i - 1]); });
-}
-function cloud(c: Ctx, x: number, y: number, w: number): void {
-  for (const [dx, dy, k] of [[0, 6, 1], [0.12, 3, 0.7], [0.3, 0, 0.36]]) { put(c, Math.round(x + dx * w), y + dy, '#ffe6c8', Math.round(w * k), 4); put(c, Math.round(x + dx * w) + 3, y + dy + 3, '#f4b0a0', Math.round(w * k) - 3, 2); }
-}
+const SKY = ['#4a4a94', '#5f58a6', '#7c69b2', '#9d79b6', '#c088b0', '#dc969e', '#f0a690', '#f8bb8a', '#fdd298', '#ffe8b4'];
+/** The sea from the horizon to the pier: deep shade, shade, body, light, crest. */
+const SEA: [string, string, string, string, string][] = [['#c07f98', '#d8929a', '#eca898', '#f8bfa0', '#ffdcb4'], ['#8a68a0', '#a47aa8', '#bc8cac', '#d4a0ac', '#f4c4b4'], ['#5a5a9c', '#6c6cac', '#8280b6', '#9c94c0', '#d0bcd0'], ['#3e5698', '#4a68a8', '#5a7cb8', '#7494c8', '#b0c8e4'], ['#2c4a8c', '#365a9e', '#426cb0', '#5a88c6', '#9cc4ea'], ['#24407e', '#2c5092', '#3862a6', '#4e7ebe', '#8cbae6']];
+const CLOUD: [string, string, string, string] = ['#8a6aa8', '#b482ae', '#e8a4a4', '#ffe0b8'], HIGH: [string, string, string, string] = ['#5a4a96', '#7c5ea6', '#b87cb0', '#f4b4ac'];
+/** How many rows of a picture there are down to its last painted one. */
+const floor = (cv: HTMLCanvasElement): number => { const d = cv.getContext('2d')!.getImageData(0, 0, cv.width, cv.height).data; for (let i = d.length - 1; i > 0; i -= 4) if (d[i]) return Math.floor(i / 4 / cv.width) + 1; return cv.height; };
 export function harbor(s: Scene): HTMLCanvasElement {
   const p = new Page(s), { cv, c } = stage(), { data, facts } = s, pals = data.pals.slice(0, 9), sea = 138, pier = 384;
-  bands(c, 0, sea, SKY);
-  bands(c, sea, pier - sea + 8, SEA);
-  for (let j = -26; j < 0; j++) { const w = Math.round(Math.sqrt(26 * 26 - j * j)); put(c, 135 - w, sea + j, '#ffe9a8', w * 2); if (w > 5) put(c, 135 - w + 4, sea + j, '#fff6d0', w); }
-  for (let j = 0; j < 90; j += 3) { const w = Math.round(30 - j * 0.24 + rnd(j, 3) * 12); put(c, 135 - w + Math.round(rnd(j, 5) * 8), sea + j, j < 40 ? '#ffe2a8' : '#f4b8a0', w * 2 - 8); }
-  cloud(c, 176, 104, 52); cloud(c, 196, 80, 58); cloud(c, 96, 6, 44); cloud(c, 226, 30, 40);
+  dusk(c, AW, sea + 1, SKY, [135, sea]);
+  fill(c, 135 - 27, sea - 27, 54, 27, (i, j) => { const r = Math.hypot(i - 26.5, j - 27); return r > 26.5 ? null : r > 25 ? '#ffd98c' : j % 5 === 4 && j > 12 && hills(i, j, 9, 2) > 0.4 ? '#ffdf98' : r < 17 || (r < 21 && order(i, j) > 0.5) ? '#fffbe0' : '#fff0b8'; });
+  heap(c, 172, 100, 70, 3, CLOUD); heap(c, 2, 104, 52, 8, CLOUD); heap(c, 196, 62, 80, 5, CLOUD); heap(c, 84, 2, 62, 4, HIGH); heap(c, 214, 14, 60, 9, HIGH); heap(c, -14, 20, 52, 6, HIGH);
+  openSea(c, sea, AW, pier - sea + 14, SEA, 135);
   for (const [x, y] of [[40, 70], [52, 66], [230, 62]]) for (const [a, b] of [[0, 0], [1, 1], [2, 2], [3, 1], [4, 0]]) put(c, x + a, y + b, '#4a3a6a');
-  // capes on both sides, a lighthouse on one
-  for (let x = 0; x < AW; x++) { const h = Math.round(Math.max(0, 15 - x * 0.24, 20 - (AW - x) * 0.26) + (hills(x, 1, 9, 3) - 0.5) * 5); if (h > 2) { put(c, x, sea - h, '#4a5a6a', 1, h); put(c, x, sea - h, '#7a8a78', 1, 2); put(c, x, sea, '#fbd8b0'); } }
+  // a far range and the two capes, wooded on top
+  for (const [far, body, lit, dim] of [[7, '#8a6a9c', '#a07aa4', '#7a5c94'], [0, '#40566a', '#6c8a6c', '#33445e']] as const) for (let x = 0; x < AW; x++) {
+    const side = Math.min(x, AW - 1 - x), h = Math.round((far ? 12 - side * 0.13 : Math.max(16 - x * 0.27, 21 - (AW - x) * 0.27)) + (hills(x, 1 + far, 11, 3) - 0.5) * 7 + (hills(x, 2, 4, 3) - 0.5) * 3);
+    for (let j = 0; j < h; j++) { const t = hills(x + j, j * 1.6, 5, 7 + far); put(c, x, sea - h + j, j === 0 ? (far ? '#e8a4a4' : '#c8b07c') : j < 3 || t > 0.62 ? lit : t < 0.36 ? dim : body); }
+    if (!far && h > 2) { put(c, x, sea, '#ffe8c4'); put(c, x, sea + 1, x % 5 < 3 ? '#a87898' : '#ffd8b0'); }
+  }
   c.drawImage(lighthousePic(), 246, sea - 44);
   stand(c, HOMES.cottage[0], 22, sea - 10);
-  for (let y = sea + 10; y < pier; y += 11) for (let x = 4; x < AW - 14; x += 23) if (rnd(x, y) < 0.4) { const w = 5 + Math.round((y - sea) / 30); put(c, x + Math.round(rnd(y, x) * 12), y, y < sea + 60 ? '#ffd8b0' : '#8aa8d8', w); put(c, x + 2 + Math.round(rnd(y, x) * 12), y + 1, y < sea + 60 ? '#a878a8' : '#345a98', w); }
   const kite = gridPic(balloon(flagColors(facts.topLand, 3), 0));
   c.drawImage(kite, 9, 58);
 
   // the closest chefs sail in front, the others in one or two rows behind
-  const near = Math.min(2, pals.length), rest = pals.length - near, far = rest > 3 ? Math.floor(rest / 2) : 0, rows = [{ from: near + rest - far, n: far, y: sea + 44, k: 1 }, { from: near, n: rest - far, y: far ? sea + 111 : sea + 84, k: 1 }, { from: 0, n: near, y: pier - 25, k: 2 }].filter(r => r.n);
+  const near = Math.min(2, pals.length), rest = pals.length - near, far = rest > 3 ? Math.floor(rest / 2) : 0, rows = [{ from: near + rest - far, n: far, y: sea + 41, k: 1 }, { from: near, n: rest - far, y: far ? sea + 105 : sea + 84, k: 1 }, { from: 0, n: near, y: pier - 25, k: 2 }].filter(r => r.n);
   const names: { i: number; x: number; y: number; w: number; big: boolean }[] = [];
   for (const r of rows) for (let q = 0; q < r.n; q++) {
-    const i = r.from + q, a = pals[i].avatar, w = AW / r.n, x = Math.round((q + 0.5) * w), y = r.y + (q % 2 ? -4 : 3), boat = boatPic(FLEET[(i * 5 + 3) % FLEET.length], a?.land ?? null, q >= r.n / 2, i), X = Math.round(x - (boat.width * r.k) / 2), Y = y - boat.height * r.k;
+    const i = r.from + q, a = pals[i].avatar, w = AW / r.n, x = Math.round((q + 0.5) * w), y = r.y + (q % 2 ? -4 : 3), boat = boatPic(FLEET[(i * 5 + 3) % FLEET.length], a?.land ?? null, q >= r.n / 2, i), X = Math.round(x - (boat.width * r.k) / 2), Y = y + 1 - floor(boat) * r.k;
     c.drawImage(boat, X, Y, boat.width * r.k, boat.height * r.k);
-    for (let j = 0; j < 2 * r.k; j++) for (let u = 0; u < boat.width * r.k - 6; u += 1) if (((u >> 2) + j) % 3) put(c, X + 3 + u, y - 1 + j, j ? '#5a80bc' : '#e8f0ff');
+    for (let j = 0; j < 2 * r.k; j++) for (let u = 0; u < boat.width * r.k - 6; u += 1) { const n = hills(u, j * 3 + i, 3.4, 5); if (n > 0.42) put(c, X + 3 + u, y - 1 + j, n > 0.6 ? '#f4f8ff' : '#a8c8ec'); else if (j) put(c, X + 3 + u, y - 1 + j, '#2a4684'); }
     names.push({ i, x, y: y + 3, w: Math.min(w - 4, r.k > 1 ? 122 : 84), big: r.k > 1 });
   }
   // the pier, and the feast on it
-  planking(c, 0, pier + 14, AW, AH - pier - 14, 14, { k: '#6a4024', d: '#8a5a34', m: '#b07a48', l: '#cf9a62' });
-  beam(c, -3, pier + 10, AW + 6, 7);
-  for (const x of [6, 88, 172, 252]) { beam(c, x, pier + 2, 11, 24); put(c, x + 1, pier + 9, '#e2c48a', 9, 3); put(c, x + 1, pier + 11, '#a88a5a', 9); }
+  boards(c, 0, pier + 14, AW, AH - pier - 14, 17, { ramp: DRIFT, up: true });
+  beam(c, -3, pier + 9, AW + 6, 9, { ramp: DRIFT });
+  for (let j = 0; j < 4; j++) put(c, 0, pier + 18 + j, `rgba(30,14,40,${0.36 - j * 0.08})`, AW);
+  for (const x of [4, 86, 171, 252]) { beam(c, x, pier, 14, 28, { ramp: DRIFT, seed: x }); put(c, x + 1, pier - 2, '#2c2430', 12, 3); put(c, x + 2, pier - 1, '#e2d0b0', 10, 2); rope(c, x, pier + 8, 14, 3); }
   pet(c, REDPANDA, 32, 476); pet(c, CAT, 240, 476, true);
-  for (const q of names) { const w = Math.round(q.w), x = Math.round(q.x - w / 2); board(c, x, q.y, w, q.big ? 24 : 21, 2); }
+  for (const q of names) { const w = Math.round(q.w), x = Math.round(q.x - w / 2); board(c, x, q.y, w, q.big ? 24 : 21, 2, { calm: true, nails: false }); }
   show(p, cv);
 
   const year = letters(data.period, fit(data.period, 340, 120, 160), { ...BIG, edge: '#3a1f4a', side: '#d2506a' });

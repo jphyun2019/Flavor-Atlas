@@ -10,7 +10,8 @@ import { canvas, disc, put, type Ctx } from './pix';
 import { frame, ready } from './postcard';
 import { INK, Page, RED, RH, RK, RW, SIGN, SOFT, landName, paper, short, type Scene } from './recappage';
 import { harbor, pantry, picnic, stall, trail } from './recapscenes';
-import { AH, AW, planking } from './recapworld';
+import { TEAK, boards } from './recaptexture';
+import { AH, AW } from './recapworld';
 import { B, M, S, fit, letters, loadType, widthOf } from './recaptype';
 import { FH as FH_, FS as FS_, FW as FW_ } from './world';
 
@@ -21,7 +22,7 @@ const FS = FS_ as number, FW = FW_ as number, FH = FH_ as number, LF = LF_ as { 
 /** The wooden wall it hangs on. */
 function wall(c: Ctx): void {
   const q = canvas(AW, AH);
-  planking(q.c, 0, 0, AW, AH, 20, { k: '#6a4024', d: '#7e4e2c', m: '#9a643a', l: '#ae7646' });
+  boards(q.c, 0, 0, AW, AH, 21, { ramp: TEAK, up: true });
   c.drawImage(q.cv, 0, 0, RW, RH);
 }
 function calendar(s: Scene): HTMLCanvasElement {
