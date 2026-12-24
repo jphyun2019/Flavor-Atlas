@@ -35,7 +35,7 @@ const sizes = ([['', 1280, 800], ['phone_', 390, 844]] as const).filter(([t]) =>
       await p.click('#recap [data-a="share"]'); await p.waitForSelector('#share canvas'); await shot(p, 'share', 900);
       check(`${n}: the picture that was looked at is shared`, (await p.locator('#share [data-n]').count()) === 0 && await p.evaluate(() => { const [a, b] = ['#share canvas', '#recap .rcp>canvas'].map(q => (document.querySelector(q) as HTMLCanvasElement).toDataURL('image/jpeg', 0.5)); return a === b; }));
       const [file] = await Promise.all([p.waitForEvent('download'), p.click('#share [data-a="save"]')]);
-      check(`${n}: saved as ${file.suggestedFilename()}`, /november.*table/i.test(file.suggestedFilename()));
+      check(`${n}: saved as ${file.suggestedFilename()}`, /november.*picnic/i.test(file.suggestedFilename()));
       await p.keyboard.press('Escape'); await p.waitForTimeout(350);
       check(`${n}: Escape closes the sheet, not the recap`, (await p.isVisible('#recap')) && !(await p.isVisible('#share')));
       if (tag) { await p.mouse.move(100, 400); await p.mouse.down(); await p.mouse.move(300, 400, { steps: 4 }); await p.mouse.up(); await p.waitForTimeout(300); check(`${n}: a swipe goes back one`, (await p.getAttribute('#recap [data-n="3"]', 'aria-selected')) === 'true'); }
