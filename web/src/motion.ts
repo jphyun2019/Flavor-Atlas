@@ -61,6 +61,11 @@ export function press(b: HTMLElement): void {
 
 /** Every button in the game sinks when pressed; the main ones throw a few sparks from their edge. */
 export function initPress(): void {
+  // which hand is on the game: the focus ring shows only once keys are used (styles.css)
+  const hand = (h: 'pointer' | 'keys') => { document.documentElement.dataset.hand = h; };
+  hand('pointer');
+  addEventListener('pointerdown', () => hand('pointer'), true);
+  addEventListener('keydown', e => { if (e.key === 'Tab' || e.key.startsWith('Arrow')) hand('keys'); }, true);
   document.addEventListener('pointerdown', e => {
     const b = (e.target as Element).closest?.<HTMLElement>('button');
     if (!b || (b as HTMLButtonElement).disabled) return;

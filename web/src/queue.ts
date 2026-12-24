@@ -48,9 +48,9 @@ function dishHtml(d: QueueDish, others: QueueDish[]): string {
   const p = d.proposal, open = redraw?.id === d.id;
   return `<article class="qd" data-id="${esc(d.id)}">`
     + `<div class="dc">${imgHtml(up(spriteCanvas(d.id, d.sprite)), 'spr up')}<div>`
-    + `<input class="tx qn" value="${esc(d.name)}" maxlength="80" aria-label="Name">`
+    + `<input class="tx qname" value="${esc(d.name)}" maxlength="80" aria-label="Name">`
     + `<input class="tx qnat" value="${esc(d.native ?? '')}" maxlength="80" placeholder="Native name" aria-label="Native name">`
-    + `<span class="cz">${flagIcon(d.cuisine)}<select class="tx qc" aria-label="Cuisine">${CUISINES.map(c => `<option value="${c.id}"${c.id === d.cuisine ? ' selected' : ''}>${esc(c.name)}</option>`).join('')}</select></span>`
+    + `<span class="cz">${flagIcon(d.cuisine)}<select class="tx qland" aria-label="Cuisine">${CUISINES.map(c => `<option value="${c.id}"${c.id === d.cuisine ? ' selected' : ''}>${esc(c.name)}</option>`).join('')}</select></span>`
     + `</div></div>`
     + `<p class="ink">Typed: "${esc(p.input.name)}"${p.input.description ? `, ${esc(p.input.description)}` : ''}</p>`
     + (p.reason ? `<p class="soft">Check: ${esc(p.reason)}</p>` : '')
@@ -58,7 +58,7 @@ function dishHtml(d: QueueDish, others: QueueDish[]): string {
     + `<p class="soft">${d.category ? `${esc(d.category)}, ` : ''}${d.ingredients.map(i => esc(i.replace(/_/g, ' '))).join(', ') || 'no tracked ingredients'}. ${d.players} chef${d.players === 1 ? '' : 's'} cooked it.</p>`
     + (open && redraw ? `<div class="opts">${redraw.set.options.map((s, i) => `<button class="opt" data-o="${i}">${imgHtml(up(stepsCanvas(s, d.id)), 'spr up2')}</button>`).join('')}</div>` : '')
     + `<div class="qa"><button class="mb sm main" data-a="approve">Approve</button>`
-    + `<select class="tx qm" aria-label="Merge into">${others.map(o => `<option value="${esc(o.id)}">${esc(o.name)}</option>`).join('')}<option value="">Other dish id...</option></select>`
+    + `<select class="tx qinto" aria-label="Merge into">${others.map(o => `<option value="${esc(o.id)}">${esc(o.name)}</option>`).join('')}<option value="">Other dish id...</option></select>`
     + `<button class="mb sm" data-a="merge">Merge</button><button class="mb sm" data-a="reject">Reject</button><button class="mb sm" data-a="redraw">Redraw</button></div>`
     + `</article>`;
 }
@@ -78,7 +78,7 @@ function render(err = ''): void {
   el.innerHTML = head() + `<div class="cb qb">${err ? `<p class="ferr">${esc(err)}</p>` : ''}${busy ? `<p class="soft">${esc(busy)}</p>` : ''}`
     + (reports.length ? `<section class="qg"><h4>Reported</h4>${reports.map(reportHtml).join('')}</section>` : '')
     + (n ? groups.map(g => `<section class="qg">${g.length > 1 ? '<h4>Likely copies</h4>' : ''}${g.map(d => dishHtml(d, g.filter(o => o.id !== d.id))).join('')}</section>`).join('')
-      : '<p class="ink">Nothing waiting.</p>')
+      : '<div class="pne"><p class="ink">Nothing waiting.</p></div>')
     + '</div>';
   fillFlags(el);
   changed(n);
@@ -134,15 +134,15 @@ async function onClick(e: Event): Promise<void> {
     } else {
       let act: QueueAction;
       if (a === 'approve') {
-        const name = card.querySelector<HTMLInputElement>('.qn')!.value.trim(), nat = card.querySelector<HTMLInputElement>('.qnat')!.value.trim();
-        const cz = card.querySelector<HTMLSelectElement>('.qc')!.value;
+        const name = card.querySelector<HTMLInputElement>('.qname')!.value.trim(), nat = card.querySelector<HTMLInputElement>('.qnat')!.value.trim();
+        const cz = card.querySelector<HTMLSelectElement>('.qland')!.value;
         const edits: NonNullable<Extract<QueueAction, { action: 'approve' }>['edits']> = {};
         if (name !== d.name) edits.name = name;
         if (nat !== (d.native ?? '')) edits.native = nat || null;
         if (cz !== d.cuisine) edits.cuisines = [cz];
         act = { action: 'approve', edits };
       } else if (a === 'merge') {
-        let into = card.querySelector<HTMLSelectElement>('.qm')!.value;
+        let into = card.querySelector<HTMLSelectElement>('.qinto')!.value;
         if (!into) into = (prompt('Merge into which dish id?') ?? '').trim();
         if (!into) return;
         act = { action: 'merge', into };

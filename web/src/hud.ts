@@ -268,6 +268,8 @@ function setBadge(n: number): void {
   if (!grew) void hop($('#queueN'), 6);
 }
 
+/** Phones and tablets have no keys to press, so their tiles go without the letters. */
+const KEYS = !matchMedia('(pointer:coarse)').matches;
 function buildDock(): void {
   const dock = $('#dock');
   for (const it of ITEMS) {
@@ -277,7 +279,7 @@ function buildDock(): void {
     b.innerHTML = `<span class="lb">${esc(it.label)}</span>${it.key === '1' || it.key === '6' ? '<b class="bdg" hidden></b>' : ''}`;
     const live = liveIcon(it.key, it.icon());
     live.el.className = 'px ic';
-    b.prepend(asEl(slotCanvas(it.key, it.main), 'tile'), live.el);
+    b.prepend(asEl(slotCanvas(KEYS ? it.key : '', it.main), 'tile'), live.el);
     live.bind(b);
     b.onclick = () => { live.once(); it.act(); };
     b.dataset.key = it.key;

@@ -6,7 +6,7 @@
 .pmn,.prl{display:flex;flex-direction:column;gap:16px;min-width:0}
 .pmn[hidden],.pfd[hidden],.prl:empty{display:none}
 .pfd .tx{width:100%}
-.pcs{display:grid;grid-template-columns:repeat(auto-fill,332px);gap:24px 16px;align-items:start;justify-content:center}
+#post .pcs{display:grid;grid-template-columns:repeat(auto-fill,332px);gap:24px 16px;align-items:start;justify-content:center}
 .pmo{align-self:center}
 .pcd{width:332px;display:flex;flex-direction:column;gap:8px;min-width:0}
 .pcv{position:relative;aspect-ratio:332/402;background:#fbf4e2;box-shadow:3px 4px 0 rgba(8,5,3,.55)}
@@ -28,17 +28,28 @@ span.pcl{height:40px;color:var(--cream)}
 .pcn:empty{display:none}
 .pob a:not(.mb){color:var(--brassL)}
 .lnk{color:var(--brassL);text-decoration:underline;text-underline-offset:3px;text-align:left;min-height:28px}
-.pne{grid-column:1/-1;display:flex;flex-direction:column;align-items:flex-start;gap:12px;max-width:420px}
-.pcs:has(.pne,.wv){display:block}
-.pls ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:4px 24px}
-.pls.requests ul{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.pne{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;gap:16px;max-width:420px;margin:0 auto;padding:40px 0;text-align:center}
+#post .pcs:has(.pne,.wv){display:block}
+.pls ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px 24px}
+.pls h4{margin:0 0 8px}
 .pcr{display:flex;align-items:center;gap:8px;min-height:52px;color:var(--cream)}
 .pcr .spr{flex:none;width:48px;height:48px}
 .pcr>a,.pcr>span:not(.spr){flex:1;min-width:0;display:flex;flex-direction:column;text-decoration:none;overflow-wrap:anywhere}
 .pob .pcr>a{color:var(--cream)}
+.pcr b{font:var(--t-name)}
 .pcr small{color:var(--dsoft)}
 .pcr small.new{color:#ffd864}
 .pcr .mb{flex:none;padding:0 6px}
+/* a username is never broken: the button goes under it instead, and two buttons always do on a phone */
+.pcr{flex-wrap:wrap}
+.pcr>a,.pcr>span:not(.spr){min-width:min-content}
+.pcr small{white-space:nowrap}
+.pcr>:is(a,span:not(.spr))+.mb{margin-left:auto}
+@media (max-width:640px){
+ .pcr:has(.mb+.mb:not(.dots)){padding-bottom:4px}
+ .pcr:has(.mb+.mb:not(.dots))>:is(a,span:not(.spr)){flex:1 0 calc(100% - 60px)}
+ .pcr:has(.mb+.mb:not(.dots))>:is(a,span:not(.spr))+.mb{margin-left:56px}
+}
 .pcr .mb.dots{width:36px;padding:0}
 #post .seg button{display:flex;align-items:center;gap:8px}
 #post .seg .bdg{min-width:20px;height:20px;display:grid;place-items:center;font:var(--t-body);line-height:16px;color:var(--cream);background:#b8323c}
@@ -53,11 +64,12 @@ span.pcl{height:40px;color:var(--cream)}
 @media (max-width:640px){
  .pob{padding:12px 4px}
  .prs{padding:0 4px}
- .pcs{grid-template-columns:minmax(0,332px)}
+ #post .pcs{grid-template-columns:minmax(0,332px)}
  .pcd{width:auto}
  #post .bh{padding-left:8px;gap:4px}
  #post .bh h2{display:none}
- #post .seg{margin-right:auto}
+ #post .seg{margin-right:auto;gap:2px}
+ #post .seg button{padding:0 3px;gap:6px}
  #visit{gap:8px}
 }
 #note .ferr:empty{display:none}

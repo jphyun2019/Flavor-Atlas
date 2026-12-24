@@ -1,10 +1,13 @@
 // Moving versions of the toolbar icons (16 x 16 frames cut from the same hand-placed pixels), the
 // simmering pot shown while something loads, and the serving dome of the reward scene.
 import { K, iBasket, iBook, iJar, iLetter, iMap, iPot, iScroll, iShop } from './kit';
-import { canvas, inDisc, put, sprite } from './pix';
+import { canvas, imgHtml, inDisc, put, sprite, up } from './pix';
 import { RM } from './rm';
 
 type Frames = HTMLCanvasElement[];
+
+/** The envelope over a Post page with nothing on it. */
+export const letter = (): string => imgHtml(up(iLetter()), 'px');
 
 /** A copy with some rows (or columns) of the icon moved by whole pixels. */
 function shift(src: HTMLCanvasElement, bands: [from: number, to: number, dx: number, dy: number][]): HTMLCanvasElement {

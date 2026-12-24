@@ -5,7 +5,7 @@ a.mb{text-decoration:none}
 #app.visit #gold,#app.visit #today,#app.visit #quests,#app.visit #me .xp{display:none}
 /* who can visit: a pair of buttons, and a box to tick for the home */
 .visf{flex-wrap:wrap;gap:8px 12px;flex:none;height:auto}
-.chk{display:flex;align-items:center;gap:8px;height:36px;color:var(--cream)}
+.chk{display:flex;align-items:center;gap:10px;height:36px;padding-left:2px;color:var(--cream)}
 .chk i{width:20px;height:20px;background:#16110e;box-shadow:inset 0 0 0 2px #0b0806,0 0 0 2px var(--brass)}
 .chk[aria-checked=true] i{background:#f2b632;box-shadow:inset 0 0 0 4px #16110e,0 0 0 2px var(--brass)}
 .uwarn{margin:0;color:var(--brassL)}
@@ -15,7 +15,7 @@ a.mb{text-decoration:none}
 .cf.ask{overflow:auto}
 .cf.ask .fl1{width:112px}
 .plink>div{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.plink a{color:var(--brassL);overflow-wrap:anywhere}
+.plink a{padding:8px 0;color:var(--brassL);overflow-wrap:anywhere}
 @media (max-width:640px){
  /* the name tag already says whose map it is, so only the way home stays, under it */
  #visit{left:16px;top:calc(116px + env(safe-area-inset-top,0px));transform:none;padding:0;border:0}
@@ -24,3 +24,4 @@ a.mb{text-decoration:none}
  .cf.ask .fr{gap:8px}.cf.ask .fl1{width:96px;font:var(--t-body)}
  #app.visit #tally{top:calc(24px + env(safe-area-inset-top,0px))}
 }
+.soft.one{white-space:nowrap}

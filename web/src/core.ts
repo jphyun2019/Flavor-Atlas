@@ -15,4 +15,7 @@ const ING=Object.fromEntries(D.ingredients.map(i=>[i.id,i]));
 const CNT={1:'Cooked once',2:'Cooked twice',3:'Staple (3+)'};
 const pips=n=>`<span class="pips">${[1,2,3].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</span>`;
 
-export { D, $, esc, hsl, hslRgb, hash, RM, REG, ING, CNT, pips };
+/** A cuisine's name for narrow lists: without the note in brackets. */
+const shortLand=name=>name.replace(/ \(.*\)$/,'');
+
+export { shortLand, D, $, esc, hsl, hslRgb, hash, RM, REG, ING, CNT, pips };

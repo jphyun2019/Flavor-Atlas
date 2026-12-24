@@ -73,9 +73,8 @@ export async function openProfile(): Promise<void> {
     + (buntingOf().length ? '<div class="bunt" aria-hidden="true"></div>' : '')
     + `<div class="pf">`
     + `<div class="pid"><span class="pav"></span><div class="plv"><b>${esc(lv.rank)}</b><span>Level ${lv.level}</span>`
-    + countsHtml(visit ? visit.counts : mail().counts)
-    + (visit ? '</div></div>' : `<div class="xp"><i style="width:${lv.next ? (lv.into / lv.next) * 100 : 100}%"></i></div>`
-      + `<span class="soft">${lv.next ? `${num(lv.into)} / ${num(lv.next)} XP` : 'Max level'}</span></div></div>`)
+    + (visit ? `${countsHtml(visit.counts)}</div></div>` : `<div class="xp"><i style="width:${lv.next ? (lv.into / lv.next) * 100 : 100}%"></i></div>`
+      + `<span class="soft">${lv.next ? `${num(lv.into)} / ${num(lv.next)} XP` : 'Max level'}</span>${countsHtml(mail().counts)}</div></div>`)
     + `<div class="pst">${stats().map(([k, v]) => `<div class="st"><b>${num(v)}</b><span>${k}</span></div>`).join('')}</div>`
     + `<div class="pcards">`
     + `<section class="pc"><h3>Favorite cuisine</h3>${fav
