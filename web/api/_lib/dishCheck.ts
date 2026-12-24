@@ -7,7 +7,7 @@ import { aiLeft, allowance, runAi, type Model } from './ai.js';
 import { CHECK_SYSTEM } from './checkPrompt.js';
 import type { DishDraft } from './dishDraft.js';
 import { draftOf } from './dishDraft.js';
-import { CATEGORIES, COOKS_PER_DAY, IMPORTS_PER_DAY, when, type Result } from './handlers.js';
+import { CATEGORIES, COOKS_PER_DAY, IMPORTS_PER_DAY, repeated, when, type Result } from './handlers.js';
 import { seedOf } from '../../src/sprite/engine.js';
 import { postFor } from './posts.js';
 import { readyFor, recompute } from './progress.js';
@@ -189,7 +189,7 @@ export async function submitDish(s: Store, uid: string, body: unknown, now: stri
   if (body.private !== undefined && typeof body.private !== 'boolean') return err(400, 'private must be true or false');
   const clientId = body.clientId.toLowerCase();
   const earlier = await s.cookByClientId(uid, clientId);
-  if (earlier) return { status: 200, body: { cook: earlier, progress: await s.progress(uid) } };
+  if (earlier) return repeated(s, uid, earlier, now);
   const since = new Date(Date.parse(now) - 24 * 3600_000).toISOString();
   if ((await s.cooksLoggedSince(uid, since, imported)) >= (imported ? IMPORTS_PER_DAY : COOKS_PER_DAY)) return err(429, 'too many cooks logged today');
   const chk = await s.check(body.checkId, uid, now);

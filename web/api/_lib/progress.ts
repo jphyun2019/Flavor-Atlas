@@ -13,6 +13,9 @@ import type { Cook, Dish } from '../../src/game/types.js';
 import { parseOffset } from './validate.js';
 import type { CookRow, ProgressRow, Store } from './store.js';
 
+/** Tries at a save: of several at once one always lands, so this many can overlap. */
+const SAVE_TRIES = 8;
+
 const pad = (n: number) => String(n).padStart(2, '0');
 
 /** A saved cook as the rules module reads it: `at` in the cook's own local time with its offset. */
@@ -65,12 +68,27 @@ export function dayOf(said: string | null | undefined, now: string): string {
 /** A week, a month or its bounty board has begun without its quests. */
 const picksDue = (sets: QuestSet[], today: string, level: number): boolean => needsPick(sets, today, level) || needsBoard(sets, today, level);
 
+/** What a request changes in the save besides the score. */
+type Change = { swap?: { period: string; slot: string }; take?: QuestRef; shop?: (owned: Owned[], coins: number, lands: GameState['cuisines'], level: number) => Owned[] | null; course?: (courses: Course[], coins: number, lands: GameState['cuisines'], level: number) => Course[] | null; bounty?: (sets: QuestSet[], coins: number, level: number) => QuestSet[] | null; like?: true };
+/** When a save is written: always after the one before it, since that time is how `saveProgress` knows them apart. */
+const later = (was: string | undefined, now: string): string => (was && Date.parse(was) >= Date.parse(now) ? new Date(Date.parse(was) + 1).toISOString() : now);
+
 /** Rerun the rules over the player's whole log and save the snapshot. With `today`, quests are picked for a
  *  week or month that has none yet; `swap` trades one of a month's quests and `take` claims the reward of a finished one; `shop`
  *  works out what the player owns from what they owned, their coins and their lands (null: nothing changes), and
- *  `course` and `bounty` the same for their courses and bounties. `like` pays for a first like of a postcard. */
-export async function recompute(store: Store, player: string, now: string, today?: string, change: { swap?: { period: string; slot: string }; take?: QuestRef; shop?: (owned: Owned[], coins: number, lands: GameState['cuisines'], level: number) => Owned[] | null; course?: (courses: Course[], coins: number, lands: GameState['cuisines'], level: number) => Course[] | null; bounty?: (sets: QuestSet[], coins: number, level: number) => QuestSet[] | null; like?: true } = {}): Promise<ProgressRow> {
-  const [{ score, standing }, old] = await Promise.all([scorer(store, player), store.progress(player)]);
+ *  `course` and `bounty` the same for their courses and bounties. `like` pays for a first like of a postcard.
+ *  When another request saved in between, everything is worked out again from that save, so these may run more than once. */
+export async function recompute(store: Store, player: string, now: string, today?: string, change: Change = {}): Promise<ProgressRow> {
+  for (let n = 0; n < SAVE_TRIES; n++) {
+    const row = await rescore(store, player, now, today, change);
+    if (row) return row;
+  }
+  throw new Error(`save of ${player} kept changing`);
+}
+/** One try of `recompute`; null when another request saved first. */
+async function rescore(store: Store, player: string, now: string, today: string | undefined, change: Change): Promise<ProgressRow | null> {
+  // the save first: a cook that lands after this read is either in the log below or makes this try start over
+  const old = await store.progress(player), { score, standing } = await scorer(store, player);
   // quests are picked and swapped at the level the player had; one gained here counts from the next load
   const was = levelFor(old?.xp ?? 0).level;
   let sets = old?.quests ?? [];
@@ -88,10 +106,9 @@ export async function recompute(store: Store, player: string, now: string, today
   const row: ProgressRow = {
     player, xp: kept.xp, level, gold: coins - spentOn(shop) - paidForCourses(courses) - paidForBounties(quests),
     cuisines: gs.cuisines, ingredients: gs.ingredients, dishes: gs.dishes,
-    quests, shop, courses, awards: kept.awards, rulesVersion: RULES_VERSION, updatedAt: now,
+    quests, shop, courses, awards: kept.awards, rulesVersion: RULES_VERSION, updatedAt: later(old?.updatedAt, now),
   };
-  await store.saveProgress(row);
-  return row;
+  return (await store.saveProgress(row, old?.updatedAt ?? null)) ? row : null;
 }
 
 /** The player's save, brought up to date first if the rules changed or a new week or month needs its quests. */

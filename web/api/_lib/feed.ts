@@ -220,6 +220,7 @@ export async function postFollow(s: Store, uid: string, body: unknown, now: stri
   const p = await chefNamed(s, uid, body.name);
   if (!p) return NO_CHEF;
   if (await spent(s, uid, 'follows', now)) return TOO_MANY;
+  await s.addAct(uid, 'follows', now);
   await s.follow(uid, p.id, now, p.visibility === 'private');
   return ok((await standingOf(s, uid))(p.id));
 }
@@ -256,6 +257,7 @@ export async function postSave(s: Store, uid: string, body: unknown, now: string
     const p = await postSeen(s, uid, body.post);
     if (!p) return NO_POST;
     if (await spent(s, uid, 'saves', now)) return TOO_MANY;
+    await s.addAct(uid, 'saves', now);
     await s.saveDish(uid, p.dish, p.id, now);
   }
   return ok({ saved: await savedOf(s, uid, await s.saves(uid)) });
@@ -278,7 +280,11 @@ export async function postReport(s: Store, uid: string, body: unknown, now: stri
   if (!post && !chef) return body.post !== undefined ? NO_POST : NO_CHEF;
   if (await spent(s, uid, 'reports', now)) return TOO_MANY;
   await s.report({ reporter: uid, post: post?.id ?? null, chef: chef?.id ?? null, reason: body.reason, createdAt: now });
-  if (post && new Set((await s.openReports({ post: post.id })).map(r => r.reporter)).size >= REPORTS_HIDE) await s.patchPost(post.id, { hiddenAt: now });
+  if (post) {
+    // a chef whose report was settled before reaches the admin again, but no longer helps to hide the card
+    const [open, settled] = await Promise.all([s.openReports({ post: post.id }), s.settledReporters(post.id)]);
+    if (new Set(open.map(r => r.reporter).filter(r => !settled.includes(r))).size >= REPORTS_HIDE) await s.patchPost(post.id, { hiddenAt: now });
+  }
   return ok({ ok: true });
 }
 

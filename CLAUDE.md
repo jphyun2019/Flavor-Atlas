@@ -181,6 +181,8 @@ Spec: `docs/superpowers/specs/2026-12-16-accounts-and-saves-design.md`. Supabase
   postcard (profile public or private, cooked the day it was logged, not private, not imported, dish approved). `posts`, `follows`, `likes`, `saves`,
   `blocks`, `reports` have no client access at all. A photo is looked at by the AI (`photoCheck.ts`) before others see it;
   until then the card shows the drawn dish. The same check finds the plate (`posts.plate`, an ellipse) for the recap pictures. Reports land in the dish queue (`reports.ts`); three hide a postcard until decided.
+- `recompute` saves only over the save it read and starts over when another request was first, so what it is handed (`shop`, `course`, `bounty`)
+  may run more than once. Read `progress` before the cook log there. Follows and saves are also noted in `acts`, which the daily limits count.
 - Files a function reads at run time are found from `import.meta.url`: on Vercel the working directory is not `web`.
 - `web/api` has 11 function files and the free plan allows 12: add routes to an existing one.
 - Cook photos live in the private bucket `cook-photos` (path in `cooks.photo_path`), written only by

@@ -5,7 +5,7 @@ import { postFor } from './posts.js';
 import { approvalRewards, dayOf, ready, readyFor, recompute } from './progress.js';
 import { waitingFor } from './reports.js';
 import { SPRITE_MODEL } from './spriteGen.js';
-import { TakenError, type Profile, type Store } from './store.js';
+import { TakenError, type CookRow, type Profile, type Store } from './store.js';
 import { takeBounty } from '../../src/game/bounty.js';
 import { setCourse } from '../../src/game/course.js';
 import { swapsAt } from '../../src/game/levels.js';
@@ -99,6 +99,7 @@ async function postShop(s: Store, uid: string, body: Record<string, unknown>, no
     const item = itemOf(body.buy);
     if (!item) return err(400, 'no such item');
     shop = (owned, coins, lands, level) => {
+      no = null;
       const r = buy(owned, item.id, coins, lands, level);
       if ('owned' in r) return r.owned;
       no = r.no === 'full' ? 'you have as many as you can own' : r.no === 'needs' ? 'you need the smaller home first' : r.no === 'level' ? LOCKED : 'not enough coins';
@@ -109,6 +110,7 @@ async function postShop(s: Store, uid: string, body: Record<string, unknown>, no
     if (!isObj(a) || !Number.isInteger(a.n) || (a.place !== undefined && a.place !== null && typeof a.place !== 'string') || (a.out !== undefined && typeof a.out !== 'boolean')) return err(400, 'expected { arrange: { n, place, out } }');
     const n = a.n as number, to = { place: a.place as string | null | undefined, out: a.out as boolean | undefined };
     shop = (owned, _coins, lands) => {
+      no = null;
       const r = arrange(owned, n, to, lands);
       if (!r) no = 'it cannot go there';
       return r;
@@ -123,6 +125,7 @@ async function postCourse(s: Store, uid: string, land: unknown, now: string, day
   if (typeof land !== 'string' || !Object.hasOwn(await s.cuisineSizes(), land)) return err(400, 'no such cuisine');
   let no: string | null = null;
   const progress = await recompute(s, uid, now, day, { course: (courses, coins, lands, level) => {
+    no = null;
     const r = setCourse(courses, land, coins, lands, now, day, level);
     if ('courses' in r) return r.courses;
     no = { coins: 'not enough coins', now: 'that is your course already', done: 'that course is finished', stars: 'that land has too many stars', level: LOCKED }[r.no];
@@ -136,6 +139,7 @@ async function postBounty(s: Store, uid: string, slot: unknown, now: string, day
   if (typeof slot !== 'string') return err(400, 'expected { bounty: slot }');
   let no: string | null = null;
   const progress = await recompute(s, uid, now, day, { bounty: (sets, coins, level) => {
+    no = null;
     const r = takeBounty(sets, slot, coins, now, day, level);
     if ('sets' in r) return r.sets;
     no = { none: 'no such bounty this month', taken: 'you have had this month\'s bounty', open: 'finish the bounty you have first', coins: 'not enough coins', level: LOCKED }[r.no];
@@ -247,7 +251,7 @@ export async function postCook(s: Store, uid: string, body: unknown, now: string
   if (!optStr(body.note, NOTE_MAX)) return err(400, `note must be at most ${NOTE_MAX} characters`);
   const clientId = body.clientId.toLowerCase();
   const earlier = await s.cookByClientId(uid, clientId);
-  if (earlier) return ok({ cook: earlier, progress: await s.progress(uid) });
+  if (earlier) return repeated(s, uid, earlier, now);
   const since = new Date(Date.parse(now) - 24 * 3600_000).toISOString();
   if ((await s.cooksLoggedSince(uid, since, imported)) >= (imported ? IMPORTS_PER_DAY : COOKS_PER_DAY)) return err(429, 'too many cooks logged today');
   let dish = (await s.dishes([body.dish])).find(d => d.id === body.dish);
@@ -293,6 +297,14 @@ export async function postCook(s: Store, uid: string, body: unknown, now: string
   }
   const progress = await recompute(s, uid, now);
   return ok({ cook, before, progress, posted: await postFor(s, cook, dish.status, before, progress, now) }, 201);
+}
+
+/** The answer to a cook sent again. If the first request saved it but broke off before scoring it, that is done now. */
+export async function repeated(s: Store, uid: string, cook: CookRow, now: string): Promise<Result> {
+  const [before, mine] = await Promise.all([s.progress(uid), s.cooks(uid)]), same = mine.filter(c => c.dish === cook.dish);
+  if (!same.some(c => c.id === cook.id) || (before?.dishes[cook.dish]?.cooks ?? 0) >= same.length) return ok({ cook, progress: before });
+  const progress = await recompute(s, uid, now), status = (await s.dishes([cook.dish]))[0]?.status ?? 'hidden';
+  return ok({ cook, before, progress, posted: await postFor(s, cook, status, before, progress, now) });
 }
 
 /** The time fields of a new cook, logged now: dated, or undated for an import (at null). */

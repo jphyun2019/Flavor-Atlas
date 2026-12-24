@@ -46,7 +46,7 @@ export function memStore(seed: Partial<MemSeed> = {}): Store & {
   const postRows: PostRow[] = [];
   const followRows: { follower: string; followed: string; at: string; pending: boolean }[] = [], blockRows: { player: string; blocked: string }[] = [];
   const likeRows: { player: string; post: string; at: string; undone: boolean }[] = [], saveRows: (SavedDish & { player: string })[] = [];
-  const reportRows: (ReportRow & { resolvedAt: string | null })[] = [], seen = new Map<string, string>();
+  const reportRows: (ReportRow & { resolvedAt: string | null })[] = [], seen = new Map<string, string>(), actRows: { player: string; act: string; at: string }[] = [];
   const drop = <T>(rows: T[], gone: (r: T) => boolean) => { for (let i = rows.length - 1; i >= 0; i--) if (gone(rows[i])) rows.splice(i, 1); };
   const shown = (p: PostRow) => p.postedAt !== null && p.hiddenAt === null;
   const newest = (a: PostRow, b: PostRow) => b.postedAt!.localeCompare(a.postedAt!);
@@ -107,7 +107,11 @@ export function memStore(seed: Partial<MemSeed> = {}): Store & {
       return true;
     },
     async progress(player) { return clone(progress.get(player) ?? null); },
-    async saveProgress(p) { progress.set(p.player, clone(p)); },
+    async saveProgress(p, was) {
+      if (was !== undefined && (progress.get(p.player)?.updatedAt ?? null) !== was) return false;
+      progress.set(p.player, clone(p));
+      return true;
+    },
     async players() { return [...new Set([...cookRows.map(c => c.player), ...profiles.keys()])]; },
     async profile(player) { return clone(profiles.get(player) ?? null); },
     async profileByUsername(name) {
@@ -261,13 +265,15 @@ export function memStore(seed: Partial<MemSeed> = {}): Store & {
     async saveDish(player, dish, post, now) { drop(saveRows, x => x.player === player && x.dish === dish); saveRows.push({ player, dish, post, at: now }); },
     async unsaveDish(player, dish) { drop(saveRows, x => x.player === player && x.dish === dish); },
     async saves(player) { return saveRows.filter(x => x.player === player).map(({ dish, post, at }) => ({ dish, post, at })).reverse(); },
+    async addAct(player, act, now) { actRows.push({ player, act, at: now }); },
     async actsSince(player, act: SocialAct, since) {
-      const at = { follows: () => followRows.filter(f => f.follower === player).map(f => f.at), likes: () => likeRows.filter(l => l.player === player).map(l => l.at),
-        saves: () => saveRows.filter(x => x.player === player).map(x => x.at), reports: () => reportRows.filter(r => r.reporter === player).map(r => r.createdAt) }[act]();
+      const at = { follows: () => actRows.filter(a => a.player === player && a.act === 'follows').map(a => a.at), likes: () => likeRows.filter(l => l.player === player).map(l => l.at),
+        saves: () => actRows.filter(a => a.player === player && a.act === 'saves').map(a => a.at), reports: () => reportRows.filter(r => r.reporter === player).map(r => r.createdAt) }[act]();
       return at.filter(t => t >= since).length;
     },
-    async report(r) { if (!reportRows.some(x => x.reporter === r.reporter && x.post === r.post && x.chef === r.chef)) reportRows.push({ ...clone(r), id: crypto.randomUUID(), resolvedAt: null }); },
+    async report(r) { if (!reportRows.some(x => !x.resolvedAt && x.reporter === r.reporter && x.post === r.post && x.chef === r.chef)) reportRows.push({ ...clone(r), id: crypto.randomUUID(), resolvedAt: null }); },
     async openReports(of) { return reportRows.filter(r => !r.resolvedAt && about(r, of)).map(({ resolvedAt: _r, ...r }) => clone(r)); },
+    async settledReporters(post) { return reportRows.filter(r => r.post === post && r.resolvedAt).map(r => r.reporter); },
     async resolveReports(of, now) { for (const r of reportRows) if (!r.resolvedAt && about(r, of)) r.resolvedAt = now; },
     async hideChef(player, at) { const p = profiles.get(player); if (p) p.hiddenAt = at; },
     async seenAt(player) { return seen.get(player) ?? null; },

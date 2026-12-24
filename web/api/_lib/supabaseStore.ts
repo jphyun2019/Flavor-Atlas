@@ -170,11 +170,17 @@ export function supabaseStore(db: SupabaseClient = serviceClient()): Store {
       const rows = check(await db.from('progress').select('*').eq('player', player));
       return rows.length ? progress(rows[0]) : null;
     },
-    async saveProgress(p) {
-      checkWrite(await db.from('progress').upsert({
+    async saveProgress(p, was) {
+      const row = {
         player: p.player, xp: p.xp, level: p.level, gold: p.gold, cuisines: p.cuisines, ingredients: p.ingredients,
         dishes: p.dishes, quests: p.quests, shop: p.shop, courses: p.courses, awards: p.awards, rules_version: p.rulesVersion, updated_at: p.updatedAt,
-      }));
+      };
+      if (was === undefined) { checkWrite(await db.from('progress').upsert(row)); return true; }
+      if (was !== null) return check(await db.from('progress').update(row).eq('player', p.player).eq('updated_at', was).select('player')).length > 0;
+      const r = await db.from('progress').insert(row);
+      if (r.error?.code === UNIQUE) return false;
+      checkWrite(r);
+      return true;
     },
     async players() {
       const out = new Set<string>();
@@ -441,8 +447,18 @@ export function supabaseStore(db: SupabaseClient = serviceClient()): Store {
       return check(await db.from('saves').select('dish, post, created_at').eq('player', player).order('created_at', { ascending: false }).limit(500))
         .map(r => ({ dish: r.dish as string, post: (r.post as string) ?? null, at: r.created_at as string }));
     },
+    async addAct(player, act, now) {
+      checkWrite(await db.from('acts').insert({ player, act, created_at: now }));
+      // only the last day counts
+      checkWrite(await db.from('acts').delete().eq('player', player).lt('created_at', new Date(Date.parse(now) - 48 * 3600_000).toISOString()));
+    },
     async actsSince(player, act, since) {
-      const who = { follows: 'follower', likes: 'player', saves: 'player', reports: 'reporter' }[act];
+      if (act === 'follows' || act === 'saves') {
+        const r = await db.from('acts').select('id', { count: 'exact', head: true }).eq('player', player).eq('act', act).gte('created_at', since);
+        if (r.error) throw new Error(r.error.message);
+        return r.count ?? 0;
+      }
+      const who = { likes: 'player', reports: 'reporter' }[act];
       const r = await db.from(act).select('*', { count: 'exact', head: true }).eq(who, player).gte('created_at', since);
       if (r.error) throw new Error(r.error.message);
       return r.count ?? 0;
@@ -454,6 +470,9 @@ export function supabaseStore(db: SupabaseClient = serviceClient()): Store {
     async openReports(of) {
       const q = db.from('reports').select('*').is('resolved_at', null);
       return check(await (!of ? q : 'post' in of ? q.eq('post', of.post) : q.eq('chef', of.chef)).order('created_at').limit(500)).map(reportOf);
+    },
+    async settledReporters(post) {
+      return check(await db.from('reports').select('reporter').eq('post', post).not('resolved_at', 'is', null)).map(r => r.reporter as string);
     },
     async resolveReports(of, now) {
       const q = db.from('reports').update({ resolved_at: now }).is('resolved_at', null);
