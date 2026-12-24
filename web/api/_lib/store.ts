@@ -68,7 +68,7 @@ export interface SpriteDraft {
 }
 
 /** fix: the follow-up calls of a sprite set (fix pass, retry); they count toward the $ caps only. */
-export type AiKind = 'check' | 'sprite' | 'fix' | 'alias' | 'redraw';
+export type AiKind = 'check' | 'sprite' | 'fix' | 'alias' | 'redraw' | 'photo';
 
 export interface AiCallStart {
   player: string | null;
@@ -133,7 +133,35 @@ export interface CookRow {
   clientId: string | null;
   /** Path of its photo in the private cook-photos bucket. */
   photo: string | null;
+  /** Counts on the map like any other cook, but never makes a postcard. */
+  private: boolean;
 }
+
+/** A postcard of one cook, as followers see it. */
+export interface PostRow {
+  id: string;
+  cook: string;
+  player: string;
+  dish: string;
+  createdAt: string;
+  /** When followers see it; null while its dish waits for approval. */
+  postedAt: string | null;
+  /** Award keys this cook earned, and rank:<name>. */
+  earned: string[];
+  nth: number;
+  /** The postcard this dish was saved from. */
+  after: string | null;
+  /** The photo path the check passed, and the one it refused; any other photo is waiting. */
+  photoOk: string | null;
+  photoNo: string | null;
+  photoTries: number;
+  hiddenAt: string | null;
+}
+export interface Dated { player: string; at: string }
+export interface SavedDish { dish: string; post: string | null; at: string }
+export interface ReportRow { id: string; reporter: string; post: string | null; chef: string | null; reason: string; createdAt: string }
+/** Things a player does to other chefs' pages, each with a limit a day. */
+export type SocialAct = 'follows' | 'likes' | 'saves' | 'reports';
 
 export interface ProgressRow {
   player: string;
@@ -171,6 +199,8 @@ export interface Profile {
   visibility: 'public' | 'private' | null;
   /** Visitors see the home, in the middle of its land. */
   showHome: boolean;
+  /** Set by an admin: their map and posts are closed to everyone else. */
+  hiddenAt: string | null;
   /** When the player finished sign-up; null until then. */
   onboardedAt: string | null;
   createdAt: string;
@@ -195,7 +225,7 @@ export interface Store {
   /** Cooks this player logged at or after `since`, deleted ones included (for rate limits). */
   /** Cooks logged since then, counting imports or dated cooks (each has its own daily write limit). */
   cooksLoggedSince(player: string, since: string, imported?: boolean): Promise<number>;
-  insertCook(c: Omit<CookRow, 'id' | 'photo'>): Promise<CookRow>;
+  insertCook(c: Omit<CookRow, 'id' | 'photo' | 'private'> & { private?: boolean }): Promise<CookRow>;
   /** This player's cook with this client id, deleted or not. */
   cookByClientId(player: string, clientId: string): Promise<CookRow | null>;
   /** Soft delete (kept for rate limits). False when the cook does not exist, is gone or belongs to someone else. */
@@ -258,6 +288,65 @@ export interface Store {
   putCheck(c: Omit<DishCheck, 'id'>): Promise<string>;
   /** This player's check, if it is under an hour old. */
   check(id: string, player: string, now: string): Promise<DishCheck | null>;
+
+  /** Undeleted cooks by id, whoever's. */
+  cooksById(ids: string[]): Promise<CookRow[]>;
+  /** False when the cook does not exist, is gone or belongs to someone else. */
+  setCookPrivate(player: string, id: string, isPrivate: boolean): Promise<boolean>;
+  photoBytes(path: string): Promise<Uint8Array>;
+  /** Links to photos by path, good for an hour. */
+  photoLinks(paths: string[]): Promise<Map<string, string>>;
+  profilesById(ids: string[]): Promise<Profile[]>;
+  /** Public, not hidden chefs whose username starts with this. */
+  chefsStarting(prefix: string, limit: number): Promise<Profile[]>;
+  /** What a card says about its chef. */
+  standings(ids: string[]): Promise<Pick<ProgressRow, 'player' | 'xp' | 'cuisines'>[]>;
+
+  /** One postcard for each cook: a second one is ignored. */
+  insertPost(p: Pick<PostRow, 'cook' | 'player' | 'dish' | 'createdAt' | 'postedAt' | 'earned' | 'nth' | 'after'>): Promise<void>;
+  postsById(ids: string[]): Promise<PostRow[]>;
+  postOfCook(cook: string): Promise<PostRow | null>;
+  /** Shown postcards of these chefs, newest first, from before a time. */
+  postsBy(players: string[], before: string | null, limit: number): Promise<PostRow[]>;
+  /** How many shown postcards of these chefs are newer than `since`. */
+  countPosts(players: string[], since: string): Promise<number>;
+  /** A player's postcards of a dish that wait for its approval, oldest first. */
+  heldPosts(player: string, dish: string): Promise<PostRow[]>;
+  /** Shown postcards that came after one of this chef's, newest first. */
+  postsAfter(player: string, limit: number): Promise<PostRow[]>;
+  patchPost(id: string, patch: Partial<Pick<PostRow, 'postedAt' | 'earned' | 'nth' | 'photoOk' | 'photoNo' | 'photoTries' | 'hiddenAt'>>): Promise<void>;
+  deletePost(cook: string): Promise<void>;
+
+  follow(player: string, chef: string, now: string): Promise<void>;
+  unfollow(player: string, chef: string): Promise<void>;
+  /** Newest first. */
+  following(player: string): Promise<Dated[]>;
+  followers(player: string): Promise<Dated[]>;
+  /** Blocks, and ends the follows both ways. */
+  block(player: string, chef: string, now: string): Promise<void>;
+  unblock(player: string, chef: string): Promise<void>;
+  /** Chefs this player blocked, and chefs who blocked them. */
+  blocks(player: string): Promise<{ mine: string[]; theirs: string[] }>;
+  /** True only the first time this player ever likes this post. */
+  like(player: string, post: string, now: string): Promise<boolean>;
+  unlike(player: string, post: string): Promise<void>;
+  /** Standing likes of these posts. */
+  likesOf(posts: string[]): Promise<{ post: string; player: string }[]>;
+  saveDish(player: string, dish: string, post: string | null, now: string): Promise<void>;
+  unsaveDish(player: string, dish: string): Promise<void>;
+  /** Newest first. */
+  saves(player: string): Promise<SavedDish[]>;
+  /** How often this player did this since then. */
+  actsSince(player: string, act: SocialAct, since: string): Promise<number>;
+  /** A second report of the same thing by the same player is ignored. */
+  report(r: Pick<ReportRow, 'reporter' | 'post' | 'chef' | 'reason' | 'createdAt'>): Promise<void>;
+  /** Reports nobody has looked at, oldest first; of one post or chef, or all. */
+  openReports(of?: { post: string } | { chef: string }): Promise<ReportRow[]>;
+  resolveReports(of: { post: string } | { chef: string }, now: string): Promise<void>;
+  hideChef(player: string, at: string | null): Promise<void>;
+  /** When this player last looked at the Post page. */
+  seenAt(player: string): Promise<string | null>;
+  setSeen(player: string, now: string): Promise<void>;
 }
 
 /** A unique value (such as a username) another player already has. */

@@ -51,7 +51,10 @@ export const RANKS = [
 export const MAX_LEVEL = 40;
 
 /** Bump when any scoring rule or number changes: saved progress with an older version is recomputed. */
-export const RULES_VERSION = 7;
+export const RULES_VERSION = 8;
+
+/** Coins for liking a postcard, the first time only, and how many likes pay in one day (UTC). */
+export const LIKE_COIN = 1, LIKES_PAID = 20;
 
 /** Levels up to this one cost 8% more each; every level after it costs 20% more, so Executive Chef takes
  *  about 5 years of 3 cooks a week with quests (Jonny, 2026-12-22). */

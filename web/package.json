@@ -19,6 +19,7 @@
   "dependencies": {
     "@anthropic-ai/sdk": "^1.22.0",
     "@supabase/supabase-js": "^2.120.1",
+    "@vercel/functions": "^4.0.8",
     "galmuri": "^2.40.3"
   }
 }

@@ -3,7 +3,9 @@
 import { norm } from '../../src/game/search.js';
 import { runAi, type Model } from './ai.js';
 import { CATEGORIES, type Result } from './handlers.js';
+import { releasePosts } from './posts.js';
 import { recompute } from './progress.js';
+import { reportsOf } from './reports.js';
 import { SPRITE_MODEL, spriteDraft } from './spriteGen.js';
 import type { CatalogDish, DishPatch, NoticeKind, PendingDish, Store } from './store.js';
 
@@ -39,7 +41,7 @@ export async function getPending(s: Store, admin: boolean): Promise<Result> {
   const list = [...groups.values()]
     .map(ds => ({ dishes: ds.sort((a, b) => a.createdAt.localeCompare(b.createdAt)) }))
     .sort((a, b) => a.dishes[0].createdAt.localeCompare(b.dishes[0].createdAt));
-  return { status: 200, body: { groups: list } };
+  return { status: 200, body: { groups: list, reports: await reportsOf(s) } };
 }
 
 /** Recomputes and notifies each player; one player's failure does not stop the others (their
@@ -47,7 +49,8 @@ export async function getPending(s: Store, admin: boolean): Promise<Result> {
 async function settle(s: Store, players: string[], kind: NoticeKind, dish: string, into: string | null, now: string): Promise<void> {
   for (const p of players) {
     try {
-      await recompute(s, p, now);
+      const before = await s.progress(p), after = await recompute(s, p, now);
+      await releasePosts(s, p, into ?? dish, before, after, now);
       await s.addNotice(p, kind, dish, into, now);
     } catch (e) {
       console.warn('queue: could not settle player', p, e instanceof Error ? e.message : e);

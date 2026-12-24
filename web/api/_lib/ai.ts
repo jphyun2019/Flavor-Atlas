@@ -9,7 +9,8 @@ export type { AiKind };
 
 export type AiContent =
   | { type: 'text'; text: string }
-  | { type: 'image'; png: Uint8Array };
+  | { type: 'image'; png: Uint8Array }
+  | { type: 'photo'; jpeg: Uint8Array };
 
 export interface AiRequest {
   model: string;
@@ -26,7 +27,7 @@ export interface AiResponse { json: unknown; inputTokens: number; outputTokens: 
 export interface Model { call(req: AiRequest): Promise<AiResponse> }
 
 /** Per player, per rolling 24 hours (Jonny, 2026-12-17). Kinds not listed have no per-player limit. */
-export const PLAYER_LIMIT: Partial<Record<AiKind, number>> = { check: 3, sprite: 5 };
+export const PLAYER_LIMIT: Partial<Record<AiKind, number>> = { check: 3, sprite: 5, photo: 40 };
 /** Sprite sets stop at this share of either cap so the cheap dish checks keep working. */
 const SPRITE_SHARE = 0.8;
 
@@ -57,11 +58,14 @@ export type Refusal = 'player_limit' | 'budget' | 'off';
 
 /** A call that has not finished after this long was killed (functions stop at 300 s); it is refunded. */
 const STALE_MS = 6 * 60_000;
+/** What a cook photo costs at most: 1600 pixels a side at one token per 750 pixels, with room to spare. */
+const PHOTO_TOKENS = 5000;
 /** Input tokens of a request, estimated on the high side: text at 3 characters a token, images by size. */
 export function estimateInput(req: AiRequest): number {
   let n = Math.ceil(req.system.length / 3);
   for (const c of req.content) {
     if (c.type === 'text') n += Math.ceil(c.text.length / 3);
+    else if (c.type === 'photo') n += PHOTO_TOKENS;
     else {
       // PNG width and height sit at bytes 16 to 23; the API counts about one token per 750 pixels
       const dv = new DataView(c.png.buffer, c.png.byteOffset, c.png.byteLength);
@@ -178,12 +182,12 @@ export function anthropicModel(apiKey = process.env.ANTHROPIC_API_KEY): Model {
     async call(req) {
       const content = req.content.map(c => c.type === 'text'
         ? { type: 'text' as const, text: c.text }
-        : { type: 'image' as const, source: { type: 'base64' as const, media_type: 'image/png' as const, data: Buffer.from(c.png).toString('base64') } });
+        : { type: 'image' as const, source: { type: 'base64' as const, media_type: c.type === 'photo' ? 'image/jpeg' as const : 'image/png' as const, data: Buffer.from(c.type === 'photo' ? c.jpeg : c.png).toString('base64') } });
       const msg = await client.beta.messages.stream({
         model: req.model,
         max_tokens: req.maxTokens,
-        betas: ['server-side-fallback-2026-07-01'],
-        fallbacks: 'default',
+        // Haiku has no server-side fallback: a refusal there ends the call, which counts as failed
+        ...(req.model.startsWith('claude-haiku') ? {} : { betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' as const }),
         thinking: { type: 'adaptive' },
         output_config: { effort: req.effort ?? 'medium', ...(req.schema ? { format: { type: 'json_schema' as const, schema: req.schema } } : {}) },
         system: [{ type: 'text', text: req.system, cache_control: { type: 'ephemeral' } }],
