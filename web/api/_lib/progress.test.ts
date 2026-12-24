@@ -7,7 +7,7 @@ import type { CookRow } from './store.js';
 
 const P = '00000000-0000-0000-0000-00000000000a';
 const cook = (over: Partial<CookRow>): CookRow => ({
-  id: 'c', player: P, dish: 'bulgogi', cookedAt: null, utcOffset: null, loggedAt: null, imported: true, note: null, clientId: null, photo: null, ...over,
+  id: 'c', player: P, dish: 'bulgogi', cookedAt: null, utcOffset: null, loggedAt: null, imported: true, note: null, clientId: null, photo: null, private: false, ...over,
 });
 
 describe('toRulesCook', () => {

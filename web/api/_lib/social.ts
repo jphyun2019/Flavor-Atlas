@@ -7,15 +7,15 @@ import type { CatalogDish, Store } from './store.js';
 const USERNAME = /^[a-z0-9_]{3,20}$/;
 
 /** The chef behind a public map with their approved dishes, or null: unknown, private and not asked yet look the same. */
-export async function findChef(s: Store, name: string): Promise<{ chef: PublicChef; dishes: CatalogDish[] } | null> {
+export async function findChef(s: Store, name: string): Promise<{ id: string; chef: PublicChef; dishes: CatalogDish[] } | null> {
   const username = name.toLowerCase();
   if (!USERNAME.test(username)) return null;
   const p = await s.profileByUsername(username);
-  if (!p || p.visibility !== 'public' || !p.chefName || !p.username) return null;
+  if (!p || p.visibility !== 'public' || p.hiddenAt || !p.chefName || !p.username) return null;
   const save = await s.progress(p.id);
   const dishes = (await s.dishes(Object.keys(save?.dishes ?? {}))).filter(d => d.status === 'live');
   const home = p.showHome && p.homeX !== null && p.homeY !== null ? landAt(p.homeX, p.homeY) : null;
-  return { chef: publicSave({ ...p, chefName: p.chefName, username: p.username }, save, dishes.map(d => d.id), home), dishes };
+  return { id: p.id, chef: publicSave({ ...p, chefName: p.chefName, username: p.username }, save, dishes.map(d => d.id), home), dishes };
 }
 
 /** The chef's preview picture. */

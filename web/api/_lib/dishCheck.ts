@@ -9,6 +9,7 @@ import type { DishDraft } from './dishDraft.js';
 import { draftOf } from './dishDraft.js';
 import { CATEGORIES, COOKS_PER_DAY, IMPORTS_PER_DAY, when, type Result } from './handlers.js';
 import { seedOf } from '../../src/sprite/engine.js';
+import { postFor } from './posts.js';
 import { readyFor, recompute } from './progress.js';
 import { SPRITE_MODEL } from './spriteGen.js';
 import { TakenError, type CatalogDish, type Store } from './store.js';
@@ -185,6 +186,7 @@ export async function submitDish(s: Store, uid: string, body: unknown, now: stri
   if (!isObj(body) || typeof body.checkId !== 'string' || !UUID.test(body.checkId) || !isObj(body.pick) || (!imported && typeof body.at !== 'string')
     || typeof body.clientId !== 'string' || !UUID.test(body.clientId)) return err(400, 'expected { checkId, pick, at, clientId }');
   if (body.note !== undefined && body.note !== null && (typeof body.note !== 'string' || body.note.length > NOTE_MAX)) return err(400, `note must be at most ${NOTE_MAX} characters`);
+  if (body.private !== undefined && typeof body.private !== 'boolean') return err(400, 'private must be true or false');
   const clientId = body.clientId.toLowerCase();
   const earlier = await s.cookByClientId(uid, clientId);
   if (earlier) return { status: 200, body: { cook: earlier, progress: await s.progress(uid) } };
@@ -236,7 +238,7 @@ export async function submitDish(s: Store, uid: string, body: unknown, now: stri
   let cook;
   try {
     cook = await s.insertCook({
-      player: uid, dish: id, ...when(at, now), note: typeof body.note === 'string' && body.note.trim() ? body.note.trim() : null, clientId,
+      player: uid, dish: id, ...when(at, now), note: typeof body.note === 'string' && body.note.trim() ? body.note.trim() : null, clientId, private: body.private === true,
     });
   } catch (e) {
     await s.deleteDish(id); // all or nothing
@@ -245,5 +247,6 @@ export async function submitDish(s: Store, uid: string, body: unknown, now: stri
     throw e;
   }
   await s.markDraft(held.id, 'picked');
-  return { status: 201, body: { dish: brief(dish), cook, before, progress: await recompute(s, uid, now) } };
+  const progress = await recompute(s, uid, now);
+  return { status: 201, body: { dish: brief(dish), cook, before, progress, posted: await postFor(s, cook, dish.status, before, progress, now) } };
 }

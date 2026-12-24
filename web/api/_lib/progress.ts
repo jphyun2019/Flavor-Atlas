@@ -2,6 +2,7 @@
 // result. Players can read their snapshot but never write it.
 import { awardXp, coinsOf, derive, keptXp, type GameState } from '../../src/game/rules.js';
 import { addDays, claim, keepDone, needsPick, swapped, withPicks, type QuestRef, type QuestSet, type Standing } from '../../src/game/quests.js';
+import { likeKey } from '../../src/game/likes.js';
 import { needsBoard, paidForBounties, withBoard } from '../../src/game/bounty.js';
 import { keepSailed, paidForCourses, type Course } from '../../src/game/course.js';
 import { spentOn, type Owned } from '../../src/game/shop.js';
@@ -55,8 +56,8 @@ const picksDue = (sets: QuestSet[], today: string, level: number): boolean => ne
 /** Rerun the rules over the player's whole log and save the snapshot. With `today`, quests are picked for a
  *  week or month that has none yet; `swap` trades one of a month's quests and `take` claims the reward of a finished one; `shop`
  *  works out what the player owns from what they owned, their coins and their lands (null: nothing changes), and
- *  `course` and `bounty` the same for their courses and bounties. */
-export async function recompute(store: Store, player: string, now: string, today?: string, change: { swap?: { period: string; slot: string }; take?: QuestRef; shop?: (owned: Owned[], coins: number, lands: GameState['cuisines'], level: number) => Owned[] | null; course?: (courses: Course[], coins: number, lands: GameState['cuisines'], level: number) => Course[] | null; bounty?: (sets: QuestSet[], coins: number, level: number) => QuestSet[] | null } = {}): Promise<ProgressRow> {
+ *  `course` and `bounty` the same for their courses and bounties. `like` pays for a first like of a postcard. */
+export async function recompute(store: Store, player: string, now: string, today?: string, change: { swap?: { period: string; slot: string }; take?: QuestRef; shop?: (owned: Owned[], coins: number, lands: GameState['cuisines'], level: number) => Owned[] | null; course?: (courses: Course[], coins: number, lands: GameState['cuisines'], level: number) => Course[] | null; bounty?: (sets: QuestSet[], coins: number, level: number) => QuestSet[] | null; like?: true } = {}): Promise<ProgressRow> {
   const [{ score, standing }, old] = await Promise.all([scorer(store, player), store.progress(player)]);
   // quests are picked and swapped at the level the player had; one gained here counts from the next load
   const was = levelFor(old?.xp ?? 0).level;
@@ -67,7 +68,8 @@ export async function recompute(store: Store, player: string, now: string, today
   if (take) sets = claim(sets, take) ?? sets;
   const gs = score(sets, old?.courses ?? []);
   // XP is earned once per award key and kept, even if the cook behind it is later deleted
-  const kept = keptXp(old?.awards ?? [], gs.awards);
+  const paid = old?.awards ?? [], liked = change.like ? likeKey(paid, now) : null;
+  const kept = keptXp(liked ? [...paid, liked] : paid, gs.awards);
   const had = old?.shop ?? [], sailed = keepSailed(gs.courses, kept.awards), coins = coinsOf(kept.awards), done = keepDone(gs.quests, kept.awards);
   const level = levelFor(kept.xp).level, left = coins - spentOn(had) - paidForCourses(sailed) - paidForBounties(done);
   const shop = change.shop?.(had, left, gs.cuisines, level) ?? had, courses = change.course?.(sailed, left, gs.cuisines, level) ?? sailed, quests = change.bounty?.(done, left, level) ?? done;

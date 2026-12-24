@@ -1,7 +1,9 @@
 // Endpoint logic, independent of HTTP and of Supabase so it can be tested with memStore.
 import { aiLeft, allowance } from './ai.js';
 import { dropPhoto } from './photo.js';
+import { postFor } from './posts.js';
 import { approvalRewards, dayOf, ready, readyFor, recompute } from './progress.js';
+import { waitingFor } from './reports.js';
 import { SPRITE_MODEL } from './spriteGen.js';
 import { TakenError, type Profile, type Store } from './store.js';
 import { takeBounty } from '../../src/game/bounty.js';
@@ -74,7 +76,7 @@ export async function getMe(s: Store, uid: string, now: string, signInName?: str
   // AI uses left today (null: unlimited), for the counters in the cook panel
   const [checks, sprites] = await Promise.all([aiLeft(s, uid, 'check', now, admin), aiLeft(s, uid, 'sprite', now, admin)]);
   const ai = { checks, sprites };
-  return ok(admin ? { profile, progress, notices, ai, pendingCount: (await s.pendingDishes()).length } : { profile, progress, notices, ai });
+  return ok(admin ? { profile, progress, notices, ai, pendingCount: await waitingFor(s) } : { profile, progress, notices, ai });
 }
 
 /** POST /api/me { claim: { kind, period, slot } }: take the reward of a finished quest, also after its week or month. */
@@ -238,6 +240,7 @@ export async function postCook(s: Store, uid: string, body: unknown, now: string
   const imported = isObj(body) && body.imported === true;
   if (!isObj(body) || typeof body.dish !== 'string' || !ID.test(body.dish) || (!imported && typeof body.at !== 'string')
     || typeof body.clientId !== 'string' || !UUID.test(body.clientId)) return err(400, 'expected { dish, at, clientId }');
+  if (body.private !== undefined && typeof body.private !== 'boolean') return err(400, 'private must be true or false');
   if (!optStr(body.note, NOTE_MAX)) return err(400, `note must be at most ${NOTE_MAX} characters`);
   const clientId = body.clientId.toLowerCase();
   const earlier = await s.cookByClientId(uid, clientId);
@@ -278,14 +281,15 @@ export async function postCook(s: Store, uid: string, body: unknown, now: string
   let cook;
   try {
     cook = await s.insertCook({
-      player: uid, dish: body.dish, ...when(imported ? null : body.at as string, now), note: typeof body.note === 'string' && body.note.trim() ? body.note.trim() : null, clientId,
+      player: uid, dish: body.dish, ...when(imported ? null : body.at as string, now), note: typeof body.note === 'string' && body.note.trim() ? body.note.trim() : null, clientId, private: body.private === true,
     });
   } catch (e) {
     // the same request twice at once: answer with the one that landed
     if (!(e instanceof TakenError)) throw e;
     return ok({ cook: await s.cookByClientId(uid, clientId), progress: await s.progress(uid) });
   }
-  return ok({ cook, before, progress: await recompute(s, uid, now) }, 201);
+  const progress = await recompute(s, uid, now);
+  return ok({ cook, before, progress, posted: await postFor(s, cook, dish.status, before, progress, now) }, 201);
 }
 
 /** The time fields of a new cook, logged now: dated, or undated for an import (at null). */
@@ -294,11 +298,20 @@ export function when(at: string | null, now: string): { cookedAt: string | null;
   return { cookedAt: new Date(Date.parse(at)).toISOString(), utcOffset: parseOffset(at), loggedAt: now, imported: false };
 }
 
+/** PATCH /api/cooks/:id { private }: a private cook leaves the feed; opened again it does not come back there. */
+export async function setPrivate(s: Store, uid: string, id: string, isPrivate: unknown): Promise<Result> {
+  if (typeof isPrivate !== 'boolean') return err(400, 'private must be true or false');
+  if (!UUID.test(id) || !(await s.setCookPrivate(uid, id, isPrivate))) return err(404, 'no such cook');
+  if (isPrivate) await s.deletePost(id);
+  return ok({ private: isPrivate });
+}
+
 export async function deleteCook(s: Store, uid: string, id: string, now: string): Promise<Result> {
   if (!UUID.test(id)) return err(404, 'no such cook');
   const mine = await s.cooks(uid);
   const gone = mine.find(c => c.id === id);
   if (!gone || !(await s.deleteCook(uid, id))) return err(404, 'no such cook');
+  await s.deletePost(id);
   if (gone.photo) await dropPhoto(s, gone.photo);
   // the avatar must stay a dish they have cooked
   if (!mine.some(c => c.id !== id && c.dish === gone.dish) && (await s.profile(uid))?.avatarDish === gone.dish) {
