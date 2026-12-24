@@ -17,7 +17,7 @@ import { CARD, drawCard, type Card, type CardSize, type Chef, type CookCard, typ
 import { levelFor } from './game/tables';
 
 /** One card in the sheet. Several get a tab each. */
-interface Item { tab: string; /** Null for a picture that is ready made, story size only. */ card: Card | null; picture?: () => HTMLCanvasElement; chef: Chef; caption: string; file: string; /** Fetches the cook's photo. */ photo?: () => Promise<Blob>; /** The card's own page. */ link?: string }
+interface Item { tab: string; /** Null for a picture that is ready made, story size only. */ card: Card | null; picture?: HTMLCanvasElement; chef: Chef; caption: string; file: string; /** Fetches the cook's photo. */ photo?: () => Promise<Blob>; /** The card's own page. */ link?: string }
 
 const $ = <T extends HTMLElement = HTMLElement>(s: string): T => document.querySelector(s) as T;
 const nameOf = (land: string) => (D.cuisines as { id: string; name: string; native: string }[]).find(c => c.id === land);
@@ -85,10 +85,10 @@ export function shareLand(land: string): void {
 }
 export function shareRank(): void { openSheet([rankItem(currentState(), null)]); }
 
-/** The pictures of a recap, opened at the one that was looked at. */
-export function shareRecap(period: string, pictures: { tab: string; file: string; draw: () => HTMLCanvasElement }[], at: number): void {
+/** The recap picture that is being looked at. */
+export function shareRecap(period: string, file: string, cv: HTMLCanvasElement): void {
   const link = shown(myLink()), caption = `${fullNameOf(period)} on Flavor Atlas${link ? `\n${link}` : ''}`;
-  openSheet(pictures.map(p => ({ tab: p.tab, card: null, picture: p.draw, chef: chefNow(), caption, file: p.file })), at);
+  openSheet([{ tab: '', card: null, picture: cv, chef: chefNow(), caption, file }]);
 }
 
 /* ---------- the sheet ---------- */
@@ -110,17 +110,17 @@ const canShare = (): boolean => { try { return navigator.canShare?.({ files: [ne
 const copy = (text: string): Promise<boolean> => navigator.clipboard ? navigator.clipboard.writeText(text).then(() => true, () => false) : Promise.resolve(false);
 const check = (k: string, name: string, on: boolean) => `<button class="chk" role="checkbox" data-t="${k}" aria-checked="${on}"><i></i>${name}</button>`;
 
-function openSheet(items: Item[], first = 0): void {
+function openSheet(items: Item[]): void {
   const el = $('#share'), from = document.activeElement as HTMLElement | null, link = myLink(), files = canShare(), touch = matchMedia('(pointer:coarse)').matches;
-  let at = first, size: CardSize = items[first].picture ? 'story' : 'post', photoOn = true, noteOn = true, drawn: Drawn | null = null, blob: Blob | null = null, turn = 0, pan = 0.5;
+  let at = 0, size: CardSize = items[0].picture ? 'story' : 'post', photoOn = true, noteOn = true, drawn: Drawn | null = null, blob: Blob | null = null, turn = 0, pan = 0.5;
   const photos = new Map<number, Promise<Photo | null>>();
   const send = files ? `<button class="mb ${touch ? 'main' : 'sm'}" data-a="send">Share</button>` : '';
   const save = `<button class="mb ${files && touch ? 'sm' : 'main'}" data-a="save">Save picture</button>`;
   el.innerHTML = `<div class="bh"><h2>Share</h2><button class="x" aria-label="Close">${imgHtml(closeX(), 'px')}</button></div>`
-    + `<div class="cb shb"><div class="shp${items[first].picture ? ' tall' : ''}" aria-busy="true"></div><div class="shc">`
+    + `<div class="cb shb"><div class="shp${items[0].picture ? ' tall' : ''}" aria-busy="true"></div><div class="shc">`
     + (items.length > 1 ? `<span class="seg tabs">${items.map((i, n) => `<button data-n="${n}">${esc(i.tab)}</button>`).join('')}</span>` : '')
-    + (items[first].picture ? '' : '<span class="seg"><button data-s="post">Post</button><button data-s="story">Story</button></span>') + `<div class="sht"></div>`
-    + `<div class="shg">${touch ? send + save : save + send}<button class="mb sm" data-a="caption">Copy caption</button>${link ? '<button class="mb sm" data-a="link">Copy link</button>' : ''}</div>`
+    + (items[0].picture ? '' : '<span class="seg"><button data-s="post">Post</button><button data-s="story">Story</button></span>') + `<div class="sht"></div>`
+    + `<div class="shg">${touch ? send + save : save + send}${items[0].picture ? '' : '<button class="mb sm" data-a="caption">Copy caption</button>'}${link ? '<button class="mb sm" data-a="link">Copy link</button>' : ''}</div>`
     + `<p class="shs" role="status"></p></div></div>`;
   const stage = el.querySelector<HTMLElement>('.shp')!, status = el.querySelector<HTMLElement>('.shs')!, act = (a: string) => el.querySelector<HTMLButtonElement>(`[data-a="${a}"]`);
   const say = (t: string) => { status.textContent = t; };
@@ -150,7 +150,7 @@ function openSheet(items: Item[], first = 0): void {
         if (mine !== turn) return;
         if (!photo) { photos.delete(at); photoOn = false; say('The photo did not load.'); void draw(); return; }
       }
-      const d = card ? await drawCard(card, it.chef, size, photo) : ready(it.picture!());
+      const d = card ? await drawCard(card, it.chef, size, photo) : ready(it.picture!);
       if (mine !== turn) return;
       drawn = d;
       if (d.slack) d.place(pan);

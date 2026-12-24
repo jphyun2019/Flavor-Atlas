@@ -5,7 +5,8 @@ import type { PostDish } from './publicPost.js';
 
 /** The plate in a photo: centre and half size of an ellipse, as parts of the picture. */
 export type Plate = [cx: number, cy: number, rx: number, ry: number];
-export interface RecapCook { id: string; dish: string; /** The day it was cooked where they were, YYYY-MM-DD. */ day: string; private: boolean; /** A link that ends within the hour. */ photo: string | null; plate: Plate | null; likes: number }
+/** A cook of the period; private ones are never sent. */
+export interface RecapCook { id: string; dish: string; /** The day it was cooked where they were, YYYY-MM-DD. */ day: string; /** A link that ends within the hour. */ photo: string | null; plate: Plate | null; likes: number }
 /** What a cook brought: a land's first dish, or a star. */
 export interface Mark { cook: string; land: string; /** Null for the first dish. */ stars: number | null }
 /** Another public chef, by likes and dishes cooked after each other. */
@@ -56,9 +57,9 @@ export interface Facts {
 }
 const tally = <T>(list: T[]): Map<T, number> => list.reduce((m, x) => m.set(x, (m.get(x) ?? 0) + 1), new Map<T, number>());
 
-/** The facts of a period, with or without private cooks; null when nothing is left to show. */
-export function factsOf(d: RecapData, withPrivate: boolean): Facts | null {
-  const cooks = d.cooks.filter(c => d.dishes[c.dish] && (withPrivate || !c.private));
+/** The facts of a period; null when nothing is left to show. */
+export function factsOf(d: RecapData): Facts | null {
+  const cooks = d.cooks.filter(c => d.dishes[c.dish]);
   if (!cooks.length) return null;
   const lands = new Map<string, Map<string, number>>();
   for (const c of cooks) {

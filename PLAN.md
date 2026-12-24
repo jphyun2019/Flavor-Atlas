@@ -203,7 +203,7 @@ Design: `docs/superpowers/specs/2026-12-23-sharing-design.md` (approved 2026-12-
    (PR 27, migration `posts` applied). Public and private profiles (follow requests,
    blocking only for private ones): done, live 2026-12-23 (PR 28, migration `follow_requests` applied). Second part, a link to one
    postcard (`/@name/<post id>`) and the boats of chefs you follow on your map: done, live 2026-12-23 (PR 29).
-4. Monthly recap (five pictures with the cook photos) and year in review (seven, first for 2027): built (migration `post_plate`).
+4. Monthly recap (five pictures with the cook photos) and year in review (seven, first for 2027): done, live since 2026-12-24 (PR 30, migration `post_plate`). Second pass on Jonny's review: new lettering, matchbox labels and a poster in place of the fridge and the round table, no choices left to the player.
    Still to see on real photos: how well the photo check finds plates.
 
 ## Phase 9: "Tell the chef" in the site
