@@ -120,10 +120,11 @@ function hideMenu(): void {
 
 /* ---------- chef form: name, home, favorite cuisine ---------- */
 /** Everyone or Only me, the one pressed in red. */
-export const whoHtml = (open: boolean): string => `<span class="seg who2">${[['public', 'Everyone'], ['private', 'Only me']].map(([k, name]) => `<button type="button" data-who="${k}" class="${(k === 'public') === open ? 'on' : ''}" aria-pressed="${(k === 'public') === open}">${name}</button>`).join('')}</span>`;
+const WHO_TEXT = { public: 'Anyone can see your map and follow you. You can report chefs, but not block them.', private: 'Only followers you accept see your map and postcards. You can block chefs.' };
+export const whoHtml = (open: boolean): string => `<span class="seg who2">${[['public', 'Public'], ['private', 'Private']].map(([k, name]) => `<button type="button" data-who="${k}" class="${(k === 'public') === open ? 'on' : ''}" aria-pressed="${(k === 'public') === open}">${name}</button>`).join('')}</span><p class="soft whot">${WHO_TEXT[open ? 'public' : 'private']}</p>`;
 export function onWho(root: HTMLElement, pick: (open: boolean) => void): void {
   root.querySelectorAll<HTMLElement>('[data-who]').forEach((b, _i, all) => {
-    b.onclick = () => { all.forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', String(x === b)); }); pick(b.dataset.who === 'public'); };
+    b.onclick = () => { all.forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', String(x === b)); }); root.querySelector('.whot')!.textContent = WHO_TEXT[b.dataset.who as 'public' | 'private']; pick(b.dataset.who === 'public'); };
   });
 }
 /** What is wrong with a name or a username, or null. */
@@ -156,7 +157,7 @@ export function showChefForm(fresh: boolean): void {
   const f = $('#signup'), prof = player().profile;
   let home = prof?.homeX != null && prof.homeY != null ? { x: prof.homeX, y: prof.homeY } : null;
   let fav = prof?.favoriteCuisine ?? null, homeShown = prof?.showHome === true;
-  // a new chef starts on Everyone; one who was never asked stays on Only me until they choose
+  // a new chef starts on Public; one who was never asked stays on Private until they choose
   let open = prof?.visibility ? prof.visibility === 'public' : fresh;
   const groups = REGIONS.map(r => {
     const list = CUISINES.filter(c => c.region === r.id);
@@ -169,8 +170,8 @@ export function showChefForm(fresh: boolean): void {
     + `<div class="names"><label class="fr"><span class="fl1">Name</span><input name="n" maxlength="24" autocomplete="name" spellcheck="false" value="${esc(prof?.chefName ?? '')}"></label>`
     + `<label class="fr"><span class="fl1">Username</span><span class="at"><i>@</i><input name="u" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" value="${esc(prof?.username ?? suggestUsername(prof?.chefName ?? ''))}"></span></label></div>`
     + `<p class="uwarn" hidden>Links to @${esc(prof?.username ?? '')} will stop working.</p>`
-    + `<div class="fr visf"><span class="fl1">Who can visit your map</span>${whoHtml(open)}`
-    + `<button type="button" class="chk" role="checkbox" data-home aria-checked="${homeShown}"${open ? '' : ' hidden'}><i></i>Show my home</button></div>`
+    + `<div class="fr visf"><span class="fl1">Profile</span>${whoHtml(open)}`
+    + `<button type="button" class="chk" role="checkbox" data-home aria-checked="${homeShown}"><i></i>Show my home</button></div>`
     + `<div class="fr"><span class="fl1">Home</span><b class="pickd" id="homeName"></b></div>`
     + `<div class="mapw"><p class="mload">Loading map</p><span class="mtag" hidden></span></div>`
     + `<div class="fr"><span class="fl1">Favorite cuisine</span><b class="pickd" id="favName"></b></div>`
@@ -208,7 +209,7 @@ export function showChefForm(fresh: boolean): void {
     showFav();
   });
   const homeBox = f.querySelector<HTMLElement>('[data-home]')!;
-  onWho(f, on => { open = on; homeBox.hidden = !on; });
+  onWho(f, on => { open = on; });
   homeBox.onclick = () => { homeShown = !homeShown; homeBox.setAttribute('aria-checked', String(homeShown)); };
   uInput.addEventListener('input', () => { f.querySelector<HTMLElement>('.uwarn')!.hidden = prof?.visibility !== 'public' || uInput.value.trim().toLowerCase() === prof.username; });
   const close = () => { f.hidden = true; cover(!$('#menu').hidden); };

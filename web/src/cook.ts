@@ -236,8 +236,8 @@ function courseLine(t: Target, when = '0'): string {
   const c = t.draft || when === 'import' ? null : countsFor(t.dish, atFor(Number(when)).slice(0, 10));
   return c ? `On your ${esc(landName(c.land))} course: ${nextPay(c)}` : '';
 }
-const mapOpen = () => player().profile?.visibility === 'public';
-/** Whether this cook makes a postcard for followers: only one of today, on a map open to others. */
+const mapOpen = () => Boolean(player().profile?.visibility);
+/** Whether this cook makes a postcard for followers: only one of today, once they chose who sees them. */
 const seen = (t: Target, when = '0') => mapOpen() && when === '0' && !t.hush;
 const whoSees = (t: Target, when = '0') => `(optional, ${seen(t, when) ? 'followers see it' : 'only you see it'})`;
 const hushBox = (t: Target) => `<button type="button" class="chk" role="checkbox" data-a="hush" aria-checked="${!!t.hush}"><i></i>Keep private</button>`;

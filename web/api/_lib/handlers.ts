@@ -215,14 +215,17 @@ export async function patchProfile(s: Store, uid: string, body: unknown, now: st
     patch.showHome = body.showHome;
   }
   const old = (await s.profile(uid)) ?? (await s.upsertProfile({ id: uid }));
-  if (patch.visibility === 'public' && (!(patch.chefName ?? old.chefName) || !(patch.username ?? old.username))) return err(400, 'choose a name and a username first');
+  if (patch.visibility && (!(patch.chefName ?? old.chefName) || !(patch.username ?? old.username))) return err(400, 'choose a name and a username first');
   if (body.onboarded !== undefined) {
     if (body.onboarded !== true) return err(400, 'onboarded can only be true');
     if (!(patch.chefName ?? old.chefName) || !(patch.username ?? old.username)) return err(400, 'choose a name and a username first');
     if (!old.onboardedAt) patch.onboardedAt = now;
   }
   try {
-    return ok({ profile: await s.upsertProfile(patch) });
+    const profile = await s.upsertProfile(patch);
+    // anyone may follow a public chef, so nobody is left waiting
+    if (patch.visibility === 'public' && old.visibility === 'private') await s.acceptFollows(uid, now);
+    return ok({ profile });
   } catch (e) {
     if (e instanceof TakenError) return err(409, 'that username is taken');
     throw e;

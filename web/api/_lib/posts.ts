@@ -4,9 +4,9 @@ import { localDay } from '../../src/game/publicPost.js';
 import { levelFor } from '../../src/game/tables.js';
 import type { CookRow, Profile, ProgressRow, Store } from './store.js';
 
-/** Their map and postcards are open to others. */
-export const isOpenChef = (p: Profile | null | undefined): p is Profile & { chefName: string; username: string } =>
-  !!p && p.visibility === 'public' && !p.hiddenAt && !!p.chefName && !!p.username;
+/** Takes part: public, or private with followers they accept. Who sees them is `openTo` in feed.ts. */
+export const isChef = (p: Profile | null | undefined): p is Profile & { chefName: string; username: string } =>
+  !!p && p.visibility !== null && !p.hiddenAt && !!p.chefName && !!p.username;
 
 const SHOWN = new Set(['cook', 'staple', 'cuisine', 'star']);
 /** What a cook earned, as keys the card words itself: never a point value. */
@@ -26,7 +26,7 @@ export async function postFor(s: Store, cook: CookRow, status: string, before: P
     if (saved) await s.unsaveDish(cook.player, cook.dish);
     // private, or dated before the day it is logged
     if (cook.private || localDay(cook.cookedAt, cook.utcOffset) !== localDay(now, cook.utcOffset)) return false;
-    if (!isOpenChef(await s.profile(cook.player))) return false;
+    if (!isChef(await s.profile(cook.player))) return false;
     const live = status === 'live';
     await s.insertPost({
       cook: cook.id, player: cook.player, dish: cook.dish, createdAt: now, postedAt: live ? now : null,

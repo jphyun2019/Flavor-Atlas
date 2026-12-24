@@ -55,9 +55,9 @@ const buntingOf = (): string[] => Object.entries(currentState().cuisines).filter
 
 /** Their own address to hand out, or that nobody can visit. */
 function linkHtml(p: PlayerProfile | null): string {
-  const on = p?.visibility === 'public' && p.username;
+  const on = p?.visibility && p.username;
   return `<section class="pc plink"><h3>Your map's link</h3>${on
-    ? `<div><a href="/@${esc(p.username)}">${esc(location.host)}/@${esc(p.username)}</a><button class="mb sm" data-a="copy">Copy link</button></div>`
+    ? `<div><a href="/@${esc(p.username)}">${esc(location.host)}/@${esc(p.username)}</a><button class="mb sm" data-a="copy">Copy link</button></div>${p.visibility === 'private' ? '<p class="soft">Your profile is private. Only followers you accept see your map.</p>' : ''}`
     : `<div><span>Only you can see your map.</span><button class="mb sm" data-a="edit">Change</button></div>`}</section>`;
 }
 

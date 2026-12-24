@@ -1,7 +1,6 @@
 // The picture that shows under a pasted link: a chef's best land with their dishes on it, and who they are.
 // Drawn at 400 x 210 and sent at three times that (1200 x 630). Never a photo: other companies keep these pictures.
 import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { inflateSync } from 'node:zlib';
 import type { PublicChef } from '../../src/game/publicSave.js';
 import { SZ, hx, type Grid } from '../../src/sprite/engine.js';
@@ -10,8 +9,9 @@ import { decodePng, encodeRgba } from './png.js';
 export const CARD_W = 400, CARD_H = 210;
 const PLATE_Y = 148;
 // vercel.json lists both folders in includeFiles, so they travel with the function
-const asset = (name: string) => readFileSync(join(process.cwd(), 'api', '_lib', 'assets', name));
-const picture = (land: string) => readFileSync(join(process.cwd(), 'public', 'share', `${land}.png`));
+// from this file, not the working directory: on Vercel the function starts one folder above web/
+const asset = (name: string) => readFileSync(new URL(`./assets/${name}`, import.meta.url));
+const picture = (land: string) => readFileSync(new URL(`../../public/share/${land}.png`, import.meta.url));
 
 /* ---------- where lands are ---------- */
 interface Lands { unit: number; step: number; ids: string[]; corner: Record<string, [number, number]>; own: Uint8Array; w: number; h: number }

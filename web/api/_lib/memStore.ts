@@ -44,7 +44,7 @@ export function memStore(seed: Partial<MemSeed> = {}): Store & {
   const progress = new Map<string, ProgressRow>();
   const profiles = new Map<string, Profile>();
   const postRows: PostRow[] = [];
-  const followRows: { follower: string; followed: string; at: string }[] = [], blockRows: { player: string; blocked: string }[] = [];
+  const followRows: { follower: string; followed: string; at: string; pending: boolean }[] = [], blockRows: { player: string; blocked: string }[] = [];
   const likeRows: { player: string; post: string; at: string; undone: boolean }[] = [], saveRows: (SavedDish & { player: string })[] = [];
   const reportRows: (ReportRow & { resolvedAt: string | null })[] = [], seen = new Map<string, string>();
   const drop = <T>(rows: T[], gone: (r: T) => boolean) => { for (let i = rows.length - 1; i >= 0; i--) if (gone(rows[i])) rows.splice(i, 1); };
@@ -211,7 +211,7 @@ export function memStore(seed: Partial<MemSeed> = {}): Store & {
     async photoLinks(paths) { return new Map(paths.map(p => [p, `https://photos.test/${p}`])); },
     async profilesById(ids) { return ids.flatMap(id => profiles.get(id) ?? []).map(clone); },
     async chefsStarting(prefix, limit) {
-      return [...profiles.values()].filter(p => p.visibility === 'public' && !p.hiddenAt && p.username?.startsWith(prefix)).sort((a, b) => a.username!.localeCompare(b.username!)).slice(0, limit).map(clone);
+      return [...profiles.values()].filter(p => p.visibility && !p.hiddenAt && p.username?.startsWith(prefix)).sort((a, b) => a.username!.localeCompare(b.username!)).slice(0, limit).map(clone);
     },
     async standings(ids) { return ids.flatMap(id => progress.get(id) ?? []).map(({ player, xp, cuisines }) => clone({ player, xp, cuisines })); },
     async insertPost(p) {
@@ -236,10 +236,15 @@ export function memStore(seed: Partial<MemSeed> = {}): Store & {
       for (const x of postRows) if (x.after === p.id) x.after = null;
       for (const x of saveRows) if (x.post === p.id) x.post = null;
     },
-    async follow(player, chef, now) { if (!followRows.some(f => f.follower === player && f.followed === chef)) followRows.push({ follower: player, followed: chef, at: now }); },
+    async follow(player, chef, now, pending) { if (!followRows.some(f => f.follower === player && f.followed === chef)) followRows.push({ follower: player, followed: chef, at: now, pending }); },
+    async acceptFollows(player, now, follower) { for (const f of followRows) if (f.pending && f.followed === player && (!follower || f.follower === follower)) Object.assign(f, { pending: false, at: now }); },
+    async followRequests(player) {
+      const wait = followRows.filter(f => f.pending).reverse();
+      return { sent: wait.filter(f => f.follower === player).map(f => ({ player: f.followed, at: f.at })), got: wait.filter(f => f.followed === player).map(f => ({ player: f.follower, at: f.at })) };
+    },
     async unfollow(player, chef) { drop(followRows, f => f.follower === player && f.followed === chef); },
-    async following(player) { return followRows.filter(f => f.follower === player).map((f): Dated => ({ player: f.followed, at: f.at })).reverse(); },
-    async followers(player) { return followRows.filter(f => f.followed === player).map((f): Dated => ({ player: f.follower, at: f.at })).reverse(); },
+    async following(player) { return followRows.filter(f => !f.pending && f.follower === player).map((f): Dated => ({ player: f.followed, at: f.at })).sort((a, b) => b.at.localeCompare(a.at)); },
+    async followers(player) { return followRows.filter(f => !f.pending && f.followed === player).map((f): Dated => ({ player: f.follower, at: f.at })).sort((a, b) => b.at.localeCompare(a.at)); },
     async block(player, chef) {
       if (!blockRows.some(b => b.player === player && b.blocked === chef)) blockRows.push({ player, blocked: chef });
       drop(followRows, f => (f.follower === player && f.followed === chef) || (f.follower === chef && f.followed === player));

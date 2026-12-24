@@ -38,6 +38,7 @@ span.pcl{height:40px;color:var(--cream)}
 .pcr small{color:var(--dsoft)}
 .pcr small.new{color:#ffd864}
 .pcr .mb{flex:none;padding:0 6px}
+.pcr .mb.dots{width:36px;padding:0}
 #post .seg button{display:flex;align-items:center;gap:8px}
 #post .seg .bdg{min-width:20px;height:20px;display:grid;place-items:center;font:var(--t-body);line-height:16px;color:var(--cream);background:#b8323c}
 .rpt .mb{justify-content:flex-start}
