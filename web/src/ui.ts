@@ -58,7 +58,7 @@ function hubCard(H){const c=H.c,cs=H.cs;
   (H.links.length?`<h3>Dishes linked here</h3><div class="rows">${H.links.map(row).join('')}</div>`:'');
  // progress toward the next star: region points on a bar, plus any staples still needed
  const nx=nextStar(c.size,cs),goal=nx?cs.points+nx.points:0;
- return head(c.name,c.native,REG[c.region].name,H.h,flagOf(H))+unlocksOf(H)+
+ return head(c.name,c.native,REG[c.region].name,H.h,flagOf(H))+unlocksOf(H)+(player().signedIn?`<button class="mb sm lshr" data-land="${esc(H.id)}">Share</button>`:'')+
  (player().visiting?'':nx?`<div class="rprog"><span class="bar"><i style="width:${Math.round(goal?cs.points/goal*100:100)}%"></i></span><p>${cs.points} / ${goal} points to ${nx.star} ★${nx.staples?` <span class="soft">and ${nx.staples} more staple${nx.staples==1?'':'s'}</span>`:''}</p></div>`:`<p class="rprog">All 5 ★</p>`)+
  `<div class="rows">${H.dishes.map(row).join('')}</div>`+
  (c.pantryOwned.length&&!player().visiting?`<h3>Pantry</h3><div class="ings">${c.pantryOwned.map(ingDot).join('')}</div>`:'')+
@@ -74,7 +74,9 @@ function dishCard(o){const d=o.d,H=o.H;
 const day=s=>s?new Date(s).toLocaleString('en-US',{month:'short',day:'numeric',year:'numeric'}):'Imported';
 function fillHistory(id){const el=card.querySelector(`[data-hist="${CSS.escape(id)}"]`);if(!el)return;
  cookHistory(id).then(rows=>{if(!el.isConnected)return;
-  el.innerHTML=rows.length?rows.map(c=>`<div class="hrow">${photoSlot(c)}<span class="hd">${esc(day(c.cookedAt))}${c.note?`<span class="hnote">${esc(c.note)}</span>`:''}</span>${c.imported?'':`<button class="mb sm hdel" data-del="${esc(c.id)}">Delete</button>`}</div>`).join(''):'<p class="soft">No cooks yet.</p>';void wirePhotos(el,rows,DB[id]?.d.name||'',toast)},
+  el.innerHTML=rows.length?rows.map(c=>`<div class="hrow">${photoSlot(c)}<span class="hd">${esc(day(c.cookedAt))}${c.note?`<span class="hnote">${esc(c.note)}</span>`:''}</span>${st.sel?.d?.status==='rejected'?'':`<button class="mb sm hshr" data-share="${esc(c.id)}">Share</button>`}${c.imported?'':`<button class="mb sm hdel" data-del="${esc(c.id)}">Delete</button>`}</div>`).join(''):'<p class="soft">No cooks yet.</p>';void wirePhotos(el,rows,DB[id]?.d.name||'',toast);
+  // rows come newest first with undated ones last, so a cook's number counts from the end
+  el.querySelectorAll('[data-share]').forEach(b=>b.addEventListener('click',()=>{const i=rows.findIndex(r=>r.id===b.dataset.share),o=DB[id];void import('./sharesheet').then(m=>m.shareCook(o.d,o.spr,rows[i],rows.length-i))}))},
   ()=>{el.innerHTML='<p class="soft">Could not load your cooks.</p>'})}
 /* the card's parts arrive in order: picture first, then its rows, then bars fill */
 function cardIn(o){const pic=card.querySelector('.big img, .ph .flag');if(pic)pop(pic,80);
@@ -91,6 +93,7 @@ card.addEventListener('pointerleave',()=>{tip.hidden=true});
 card.addEventListener('scroll',()=>{tip.hidden=true});
 card.addEventListener('click',e=>{
  if(e.target.closest('.x')){select(null);return}
+ const ls=e.target.closest('[data-land]');if(ls){void import('./sharesheet').then(m=>m.shareLand(ls.dataset.land));return}
  const ag=e.target.closest('[data-again]');if(ag){cookAgain(ag.dataset.again);return}
  const del=e.target.closest('[data-del]');if(del){
   // first click asks, second deletes; points follow the log, earned XP stays

@@ -118,8 +118,8 @@ const drawFlag = (pi: HTMLElement) => pi.replaceChildren(asEl(flagShort(pi.datas
 // flag pictures can arrive after the scene has opened
 onFlagLoad(() => document.querySelectorAll<HTMLElement>('#party [data-flag]').forEach(drawFlag));
 
-/** Runs the scene; resolves when the player closes it. */
-export async function celebrate(r: Reward, p: Party, sprite: HTMLCanvasElement): Promise<void> {
+/** Runs the scene; resolves when the player closes it. `share` opens the share sheet over it. */
+export async function celebrate(r: Reward, p: Party, sprite: HTMLCanvasElement, share?: () => Promise<void>): Promise<void> {
   const box = $('#party'), dex = await loadDex().catch(() => ({ ingredients: {} }) as Dex);
   const big = !r.pending && (p.firstCook || p.staple || r.approved === true || p.awards.some(a => a.kind === 'coursedone'));
   const tag = r.pending ? 'Waits for approval' : r.approved ? 'Approved' : p.staple ? 'Staple' : p.firstCook ? 'New dish' : 'Cooked again';
@@ -141,7 +141,7 @@ export async function celebrate(r: Reward, p: Party, sprite: HTMLCanvasElement):
     + (more > 0 ? `<span class="pmore">+${more}</span>` : '')
     + (opened.length ? `<div class="pops"><b>Now open</b>${openedHtml(opened)}</div>` : '')
     + (p.map.length ? `<div class="pops"><b>New on the map</b>${p.map.map(mapRewardHtml).join('')}</div>` : '')
-    + `<button class="mb main" data-a="go">To the map</button></div><div class="plu" hidden></div>`;
+    + `<div class="pgo">${share ? '<button class="mb" data-a="share">Share</button>' : ''}<button class="mb main" data-a="go">To the map</button></div></div><div class="plu" hidden></div>`;
   const q = <T extends HTMLElement = HTMLElement>(s: string) => box.querySelector<T>(s)!;
   const serve = q('.serve'), dish = q('.sp'), cover = q('.dm'), go = q<HTMLButtonElement>('[data-a="go"]');
   serve.prepend(light.el);
@@ -162,7 +162,7 @@ export async function celebrate(r: Reward, p: Party, sprite: HTMLCanvasElement):
   const act = (el: Element, k: Keyframe[], ms: number, o?: KeyframeAnimationOptions) => skipped ? Promise.resolve() : play(el, k, ms, o);
   const at = (el: Element) => mid(el);
   // pieces that arrive later are held invisible until their turn
-  const later = [...box.querySelectorAll<HTMLElement>('.ptg, h2, .ptl, .pxp, .pcn, .pno, .aw, .pz, .pmore, .pops, [data-a="go"]')];
+  const later = [...box.querySelectorAll<HTMLElement>('.ptg, h2, .ptl, .pxp, .pcn, .pno, .aw, .pz, .pmore, .pops, .pgo')];
   if (!skipped) { later.forEach(e => e.classList.add('wait')); dish.classList.add('wait'); light.el.classList.add('wait'); cover.classList.add('wait'); } else cover.hidden = true;
   const showEl = (e: Element | null) => e?.classList.remove('wait');
 
@@ -185,11 +185,14 @@ export async function celebrate(r: Reward, p: Party, sprite: HTMLCanvasElement):
     const click = (e: Event) => {
       if (!skipped) { skip(); return; }
       if ((e.target as HTMLElement).closest('[data-a="go"]')) end();
+      if ((e.target as HTMLElement).closest('[data-a="share"]')) share?.().catch(x => console.error(x));
     };
     // keys must not reach the toolbar underneath
     const key = (e: KeyboardEvent) => {
-      if (e.key === 'Tab') return;
+      // the share sheet over the scene has its own keys, and its button is pressed like any other
+      if (e.key === 'Tab' || !$('#share').hidden) return;
       e.stopPropagation();
+      if (skipped && e.key !== 'Escape' && document.activeElement?.closest('[data-a="share"]')) return;
       if (!['Enter', ' ', 'Escape'].includes(e.key) || e.repeat) return;
       e.preventDefault();
       if (!skipped) skip(); else end();
@@ -343,8 +346,9 @@ export async function celebrate(r: Reward, p: Party, sprite: HTMLCanvasElement):
   }
   for (const news of box.querySelectorAll('.pops')) { showEl(news); if (!skipped) { news.scrollIntoView({ block: 'nearest' }); void pop(news); } }
   showEl(box.querySelector('.pmore'));
-  showEl(go);
-  if (!skipped) void act(go, [{ transform: 'translateY(12px)', opacity: 0 }, { transform: 'none', opacity: 1 }], 180, { easing: SPRING });
+  const foot = q('.pgo');
+  showEl(foot);
+  if (!skipped) void act(foot, [{ transform: 'translateY(12px)', opacity: 0 }, { transform: 'none', opacity: 1 }], 180, { easing: SPRING });
   skipped = true;
   later.forEach(e => e.classList.remove('wait'));
   go.focus({ preventScroll: true });
