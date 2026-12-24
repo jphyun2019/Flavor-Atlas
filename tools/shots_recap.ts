@@ -1,10 +1,10 @@
-// The recap of a month and of a year: how it opens, every picture, changing photos and sharing, against the pretend
+// The recap of a month and of a year: how it opens, every picture and sharing, against the pretend
 // backend (see shots_cook.ts for the dev server line and mock_recap.ts for using your own photos).
 //   npx --prefix web vite-node tools/shots_recap.ts [desktop|phone] [busy plain few year]
 // Writes build/recap_*.png, checks what the presses do and reports page errors.
 import { writeFileSync } from 'node:fs';
 import { chromium, errs, page } from './mock_game';
-import { PERIOD, recapData, type RecapKind } from './mock_recap';
+import { PERIOD, type RecapKind } from './mock_recap';
 
 const bad: string[] = [];
 const check = (what: string, ok: boolean) => { console.log(ok ? 'ok  ' : 'BAD ', what); if (!ok) bad.push(what); };
@@ -31,19 +31,11 @@ const sizes = ([['', 1280, 800], ['phone_', 390, 844]] as const).filter(([t]) =>
       if (!i || i === count - 1) await shot(p, `view${i + 1}`, 0);
     }
     if (kind === 'busy') {
-      const pic = () => p.evaluate(() => (document.querySelector('#recap canvas') as HTMLCanvasElement).toDataURL('image/jpeg', 0.5).length) as Promise<number>, was = await pic();
-      await p.click('#recap [data-a="edit"]'); await shot(p, 'edit');
-      await p.locator('#recap .rce').last().click(); await p.waitForSelector('#recap [data-cook]'); await shot(p, 'choose');
-      check(`${n}: private cooks are not offered`, (await p.locator('#recap [data-cook]').count()) === recapData(kind).cooks.filter(c => !c.private).length);
-      await p.locator('#recap [data-cook][aria-pressed="false"]').nth(3).click();
-      check(`${n}: another photo changes the picture`, (await pic()) !== was);
-      await p.click('#recap [data-a="done"]');
-      await p.click('#recap [data-a="private"]'); await p.waitForTimeout(200);
-      check(`${n}: private cooks can be let in`, (await p.getAttribute('#recap [data-a="private"]', 'aria-checked')) === 'true');
+      check(`${n}: sharing is the only choice`, (await p.locator('#recap .rcf button').count()) === 1);
       await p.click('#recap [data-a="share"]'); await p.waitForSelector('#share canvas'); await shot(p, 'share', 900);
-      check(`${n}: the picture that was looked at is shared`, (await p.textContent('#share [aria-pressed="true"]')) === 'Table');
+      check(`${n}: the picture that was looked at is shared`, (await p.locator('#share [data-n]').count()) === 0 && await p.evaluate(() => { const [a, b] = ['#share canvas', '#recap .rcp>canvas'].map(q => (document.querySelector(q) as HTMLCanvasElement).toDataURL('image/jpeg', 0.5)); return a === b; }));
       const [file] = await Promise.all([p.waitForEvent('download'), p.click('#share [data-a="save"]')]);
-      check(`${n}: saved as ${file.suggestedFilename()}`, /november/i.test(file.suggestedFilename()));
+      check(`${n}: saved as ${file.suggestedFilename()}`, /november.*table/i.test(file.suggestedFilename()));
       await p.keyboard.press('Escape'); await p.waitForTimeout(350);
       check(`${n}: Escape closes the sheet, not the recap`, (await p.isVisible('#recap')) && !(await p.isVisible('#share')));
       if (tag) { await p.mouse.move(100, 400); await p.mouse.down(); await p.mouse.move(300, 400, { steps: 4 }); await p.mouse.up(); await p.waitForTimeout(300); check(`${n}: a swipe goes back one`, (await p.getAttribute('#recap [data-n="3"]', 'aria-selected')) === 'true'); }

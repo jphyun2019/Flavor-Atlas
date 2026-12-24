@@ -46,13 +46,16 @@ describe('a recap', () => {
     for (const p of ['2027-13', '2027-1', 'x', '2027-02', '__proto__']) expect((await getRecap(s, MINA, p)).status).toBe(404);
     expect((await getRecap(s, THEO, '2027-01')).status).toBe(404);
   });
-  it('counts likes, says which cooks are private and leaves out dishes that are not on the atlas', async () => {
+  it('counts likes and leaves out private cooks and dishes that are not on the atlas', async () => {
     const s = await world(), ids: string[] = [];
-    for (const d of [1, 2, 3]) ids.push(await cook(s, MINA, 'pho', `2027-01-0${d}T18:00:00-05:00`));
+    for (const d of [1, 2, 3, 5]) ids.push(await cook(s, MINA, 'pho', `2027-01-0${d}T18:00:00-05:00`));
     await cook(s, MINA, 'gone', '2027-01-04T18:00:00-05:00').catch(() => null);
     await postLike(s, THEO, { post: s.postRows.find(p => p.cook === ids[1])!.id, on: true }, '2027-01-03T23:30:00.000Z');
     await setPrivate(s, MINA, ids[2], true);
-    expect((await recap(s)).cooks.map(c => [c.likes, c.private])).toEqual([[0, false], [1, false], [0, true]]);
+    expect((await recap(s)).cooks.map(c => [c.id, c.likes])).toEqual([[ids[0], 0], [ids[1], 1], [ids[3], 0]]);
+    await setPrivate(s, MINA, ids[3], true);
+    expect((await getRecap(s, MINA, '2027-01')).status).toBe(404);
+    expect((await getMail(s, MINA)).body).toMatchObject({ recaps: [] });
   });
   it('has the plate of a photo that was checked, until the photo changes', async () => {
     const s = await world(), ids: string[] = [];
@@ -64,7 +67,7 @@ describe('a recap', () => {
     await s.setCookPhoto(MINA, ids[0], 'a', 'b');
     expect((await recap(s)).cooks[0]).toMatchObject({ photo: 'https://photos.test/b', plate: null });
   });
-  it('seats public chefs at the table of a year, and nobody private', async () => {
+  it('puts public chefs on the poster of a year, and nobody private', async () => {
     const s = await world();
     for (const d of [1, 2, 3]) await cook(s, MINA, 'pho', `2027-01-0${d}T18:00:00-05:00`);
     for (const uid of [THEO, ANA]) { await postFollow(s, uid, { name: 'mina', on: true }, '2027-01-04T00:00:00.000Z'); await postLike(s, uid, { post: s.postRows[0].id, on: true }, '2027-01-04T00:00:00.000Z'); }

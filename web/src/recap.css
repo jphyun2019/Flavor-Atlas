@@ -19,16 +19,8 @@
 .rcn::after{content:"";position:absolute;top:calc(50% - 16px);width:20px;height:32px;background:var(--cream);clip-path:polygon(0 0,20% 0,20% 12.5%,40% 12.5%,40% 25%,60% 25%,60% 37.5%,80% 37.5%,80% 50%,80% 62.5%,60% 62.5%,60% 75%,40% 75%,40% 87.5%,20% 87.5%,20% 100%,0 100%)}
 .rcn.next::after{right:24px}.rcn.prev::after{left:24px;scale:-1 1}
 .rcn:hover:not(:disabled)::after{background:var(--brassL)}
-.rcn:disabled::after,.edit .rcn{display:none}
+.rcn:disabled::after{display:none}
 .rcf{min-height:48px;width:100%;max-width:720px;display:flex;align-items:center;justify-content:center;gap:12px}
-.rcf .mb,.rcf .seg{flex:none}.rcf .seg button{white-space:nowrap}
-.rce{position:absolute;box-shadow:0 0 0 2px #17110d,0 0 0 4px #fff}
-.rce:hover{box-shadow:0 0 0 2px #17110d,0 0 0 4px var(--brassL)}
-.rce.on{box-shadow:0 0 0 2px #17110d,0 0 0 6px #ffd23c}
-.rcl{flex:0 1 auto;min-width:0;display:flex;gap:8px;overflow-x:auto;padding:4px}
-.rcl button{flex:none;width:56px;height:56px;box-shadow:0 0 0 2px #4a3a2e}
-.rcl button[aria-pressed=true]{box-shadow:0 0 0 4px #ffd23c}
-.rcl canvas{display:block;width:100%;height:100%}
 /* a leaf of a calendar for each recap on the Post page */
 .pls.recaps ul{display:flex;flex-wrap:wrap;gap:12px}
 .rcb{position:relative;width:72px;height:80px;display:flex;flex-direction:column;align-items:center;background:#fbf5e6;color:#3a2e26;box-shadow:0 0 0 2px #2a1a12,4px 5px 0 2px rgba(8,5,3,.55)}
@@ -42,6 +34,4 @@
 }
 @media (max-width:640px){
  .rcn::after{display:none}
- .rcf{flex-wrap:wrap;gap:6px}.rcf .mb.sm{padding:0 4px}
- .rcl{flex-basis:100%}
 }

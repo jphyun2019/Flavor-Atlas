@@ -186,19 +186,20 @@ shop, and its words are the words that object would carry. No headlines about th
 2. **Road atlas page.** The real map with grid letters, folds, the route in the order lands were first cooked, plates tied to their lands by string, and far lands in an inset box. Below, the index: every dish under its land, with its count and map square. More than about 16 dishes: the most cooked of each land, then "and 4 more".
 3. **Packet.** The most cooked dish as a packet on a shop shelf: native name in large letters, the photo, land and stars, ingredients, days cooked, count. Ties: most liked, then with a photo, then newest. Two packet layouts and colours taken from the land's flag, so months differ. A dish without a native name uses its name.
 4. **Receipt.** The pantry on a till receipt: up to 16 signature ingredients with their pictures and the number of cooks each was in, then the totals (cooks, dishes, lands, new stars). Photo booth strips behind it.
-5. **Table.** The month's plates from above on a printed oilcloth, crowding the month's name. Opens first in the share sheet. Up to nine plates; the cloth changes with the month.
+5. **Table.** The month's plates from above on a printed oilcloth, crowding the month's name. Up to nine plates; the cloth changes with the month.
 
 **Cutting out plates.** The AI photo check (step 3) also returns where the plate or pot sits, as an ellipse, stored with the photo's state. The browser cuts along it.
 In the mockups the ellipses were set by hand, so **try this on 20 real photos before building the recap**. When there is no clear plate, the photo is used as a
 square print with a white edge in the same place. Private photos are not sent to the check, so in the chef's own recap they are square prints.
 
-**Choosing photos:** liked most first, then one per dish, then one per land. Pressing a photo in the recap swaps it. **Few photos:** sprites fill in, and
+**Choosing photos:** liked most first, then one per dish, then one per land. The player is not asked to pick. **Few photos:** sprites fill in, and
 with none the table and packet use large sprites. The recap offers to add photos to cooks.
 
-**Private cooks** count in your own recap but are left out of every picture until "Include private cooks" is turned on.
+**Private cooks** are never in a recap, and there is no choice about it: the server leaves them out (Jonny, 2026-12-23).
 
 **Year in review** (opens December 27, first for 2027): the same five for the year, with twelve small month pages in place of the calendar, plus two:
-**Five moments** (first land, biggest day, a fifth star) and **Pen pals**, up to nine chefs around a table by likes and dishes cooked after each other.
+**Moments**, a printer's sheet of matchbox labels (first cook, first new land, highest star, busiest day, most liked cook), and **Chefs**, a
+wrestling poster with up to nine public chefs on the bill by likes and dishes cooked after each other. They replaced a fridge door and a round table (Jonny, 2026-12-23).
 
 ## How it is built
 

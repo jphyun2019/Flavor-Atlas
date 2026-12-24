@@ -9,22 +9,22 @@ import type { CatalogDish, CookRow, Store } from './store.js';
 
 /** More cooks than this in one recap: the newest are kept. */
 const MOST = 1000;
-/** Chefs at the table of a year. */
+/** Chefs on the poster of a year. */
 const PALS = 9;
 const dayOf = (c: CookRow): string | null => (c.imported || c.cookedAt === null || c.utcOffset === null ? null : localDay(c.cookedAt, c.utcOffset));
 const dishOf = (d: CatalogDish): PostDish => ({ id: d.id, name: d.name, native: d.native, land: d.cuisines[0], flavors: d.ingredients, sprite: d.sprite });
 
-/** The months and years this player has a recap of; the page leaves out those that are not over. */
+/** The months and years this player has a recap of, private cooks aside; the page leaves out those that are not over. */
 export async function recapsOf(s: Store, uid: string): Promise<{ period: string; cooks: number }[]> {
-  return periodsOf((await s.cooks(uid)).flatMap(c => dayOf(c) ?? []));
+  return periodsOf((await s.cooks(uid)).flatMap(c => (c.private ? [] : dayOf(c) ?? [])));
 }
 
-/** GET recap/<YYYY-MM or YYYY> */
+/** GET recap/<YYYY-MM or YYYY>. Private cooks are left out: the pictures are made to be sent on. */
 export async function getRecap(s: Store, uid: string, period: string): Promise<Result> {
   const none: Result = { status: 404, body: { error: 'no recap for that time' } };
   if (!isPeriod(period)) return none;
   const all = (await s.cooks(uid)).flatMap(c => { const day = dayOf(c); return day ? [{ c, day }] : []; }).sort((a, b) => a.c.cookedAt!.localeCompare(b.c.cookedAt!));
-  const inside = all.filter(x => x.day.startsWith(period)).slice(-MOST);
+  const inside = all.filter(x => x.day.startsWith(period) && !x.c.private).slice(-MOST);
   const live = new Map((await s.dishes([...new Set(inside.map(x => x.c.dish))])).filter(d => d.status === 'live').map(d => [d.id, d])), cooks = inside.filter(x => live.has(x.c.dish));
   if (cooks.length < RECAP_MIN) return none;
   const [posts, marks, links] = await Promise.all([s.postsBy([uid], null, MOST), milestones(s, uid), s.photoLinks(cooks.flatMap(x => x.c.photo ?? []))]);
@@ -36,7 +36,7 @@ export async function getRecap(s: Store, uid: string, period: string): Promise<R
     period, stars, marks: marks.filter(m => ids.has(m.cook)), dishes: Object.fromEntries([...live.values()].map(d => [d.id, dishOf(d)])),
     cooks: cooks.map(({ c, day }) => {
       const p = postOf.get(c.id);
-      return { id: c.id, dish: c.dish, day, private: c.private, photo: c.photo ? links.get(c.photo) ?? null : null, plate: c.photo && p?.photoOk === c.photo ? p.plate : null, likes: p ? likes.filter(l => l.post === p.id).length : 0 };
+      return { id: c.id, dish: c.dish, day, photo: c.photo ? links.get(c.photo) ?? null : null, plate: c.photo && p?.photoOk === c.photo ? p.plate : null, likes: p ? likes.filter(l => l.post === p.id).length : 0 };
     }),
     pals: isYear(period) ? await palsOf(s, uid, period) : [],
   };
