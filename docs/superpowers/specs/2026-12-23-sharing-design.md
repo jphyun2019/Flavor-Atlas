@@ -178,28 +178,28 @@ same, and adds the map.
 A recap opens on the 1st for the month before, if it has at least three dated cooks. It plays as five full-screen pictures, tapped through,
 each with Share. It stays under Yours, and is worked out from the log each time, so nothing is stored.
 
-Trends used: real printed things in place of slides (Spotify 2026 shows its lists as a receipt, trading cards and a vinyl box), photo subjects cut
-out with a white edge and overlapping, oversized lettering, and food packaging. Each picture is one object that exists in a kitchen or
-shop, and its words are the words that object would carry. No headlines about the data, no one-line comments.
+Printed things in the style of receipts, packets and posters were built first and read as "random canva designs" (Jonny, 2026-12-23), so each picture is
+now a place in the game, made of the map's own houses, boats, animals, trees and wood, with the lettering on the same pixels. The words are the words
+a sign there would carry. No headlines about the data, no one-line comments.
 
-1. **Wall calendar.** Tin strip and nail, the most cooked land's map as its picture, and each cook's plate cut out and placed on its day. Several cooks in a day overlap. Cooks without a photo use the sprite as a sticker.
+1. **Wall calendar.** On the wooden wall of the kitchen. Tin strip and nail, the most cooked land's map as its picture, and each cook's plate cut out and placed on its day. Several cooks in a day overlap. Cooks without a photo use the drawn dish.
 2. **Road atlas page.** The real map with grid letters, folds, the route in the order lands were first cooked, plates tied to their lands by string, and far lands in an inset box. Below, the index: every dish under its land, with its count and map square. More than about 16 dishes: the most cooked of each land, then "and 4 more".
-3. **Packet.** The most cooked dish as a packet on a shop shelf: native name in large letters, the photo, land and stars, ingredients, days cooked, count. Ties: most liked, then with a photo, then newest. Two packet layouts and colours taken from the land's flag, so months differ. A dish without a native name uses its name.
-4. **Receipt.** The pantry on a till receipt: up to 16 signature ingredients with their pictures and the number of cooks each was in, then the totals (cooks, dishes, lands, new stars). Photo booth strips behind it.
-5. **Table.** The month's plates from above on a printed oilcloth, crowding the month's name. Up to nine plates; the cloth changes with the month.
+3. **Market stall.** The most cooked dish on a stall in its land: native name on the sign with the land's stars and flag, awning in the flag's colours, the plate on the counter, its ingredients in crates, the count and dates on a slate, houses and trees of that land behind. Ties: most liked, then with a photo, then newest. A dish without a native name uses its name.
+4. **Pantry.** Shelves with up to 16 signature ingredients, more jars of what was used more, a paper tag with each name and count. Below on the counter a slate with the totals (cooks, dishes, lands, new stars) and three plates. With few ingredients a window looks out on the land cooked most.
+5. **Picnic.** Up to nine plates on a checked cloth in a meadow, with the trees of the land cooked most; the cloth changes with the month.
 
 **Cutting out plates.** The AI photo check (step 3) also returns where the plate or pot sits, as an ellipse, stored with the photo's state. The browser cuts along it.
 In the mockups the ellipses were set by hand, so **try this on 20 real photos before building the recap**. When there is no clear plate, the photo is used as a
 square print with a white edge in the same place. Private photos are not sent to the check, so in the chef's own recap they are square prints.
 
 **Choosing photos:** liked most first, then one per dish, then one per land. The player is not asked to pick. **Few photos:** sprites fill in, and
-with none the table and packet use large sprites. The recap offers to add photos to cooks.
+with none the picnic and stall use large sprites. The recap offers to add photos to cooks.
 
 **Private cooks** are never in a recap, and there is no choice about it: the server leaves them out (Jonny, 2026-12-23).
 
 **Year in review** (opens December 27, first for 2027): the same five for the year, with twelve small month pages in place of the calendar, plus two:
-**Moments**, a printer's sheet of matchbox labels (first cook, first new land, highest star, busiest day, most liked cook), and **Chefs**, a
-wrestling poster with up to nine public chefs on the bill by likes and dishes cooked after each other. They replaced a fridge door and a round table (Jonny, 2026-12-23).
+**Moments**, a trail over an island from a tent to a farmhouse with a stop for each (first cook, first new land, highest star, busiest day, most liked cook),
+and **Chefs**, up to nine public chefs sailing into the player's harbor at sunset, the closest by likes and dishes cooked after each other in front.
 
 ## How it is built
 

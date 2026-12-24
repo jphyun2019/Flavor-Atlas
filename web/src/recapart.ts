@@ -1,35 +1,33 @@
-// The recap pictures: a wall calendar, a page of a road atlas, a packet on a shelf, a till receipt and a laid table, and
-// for a year also a printed sheet of matchbox labels and a wrestling poster. Each is one printed thing with only the
-// words that thing would carry. Drawn on a grid 540 x 960 shown at twice that; photos and lettering are laid in at full
-// sharpness, the plates cut out along the ellipse the photo check found.
+// The recap pictures: a wall calendar and a page of a road atlas (here), and the scenes of recapscenes.ts. Drawn on a grid
+// 540 x 960 shown at twice that; photos are laid in sharp and cut along the pixels, the plates by the ellipse the photo
+// check found. Small print is set smooth so that it reads on a phone.
 // Spec: docs/superpowers/specs/2026-12-23-sharing-design.md, section 4.
-import { ingName, ingPic } from './dex';
-import { flagColors } from './flags';
 import { flagPole } from './flagpole';
-import { wrap } from './game/postcard';
-import { bestOf, fullNameOf, gridOf, isYear, monthName, nameOf, shortDate, type Facts, type LandCount, type RecapCook, type RecapData } from './game/recap';
+import { bestOf, gridOf, isYear, monthName, nameOf, type Facts, type LandCount, type RecapCook, type RecapData } from './game/recap';
 import { LF as LF_ } from './land';
 import { hubOf, landPic } from './landpic';
-import { canvas, disc, put, star, type Ctx, type Pal } from './pix';
-import { bigger, frame, ready } from './postcard';
-import { INK, Page, RED, RH, RK, RW, SIGN, SOFT, barcode, flip, grid, landName, light, mix, paper, rgb, rnd, short, vivid, type Scene } from './recappage';
-import { labels, poster } from './recapprint';
-import { B, M, S, T, fit, letters, lines, loadType, widthOf } from './recaptype';
+import { canvas, disc, put, type Ctx } from './pix';
+import { frame, ready } from './postcard';
+import { INK, Page, RED, RH, RK, RW, SIGN, SOFT, landName, paper, short, type Scene } from './recappage';
+import { harbor, pantry, picnic, stall, trail } from './recapscenes';
+import { AH, AW, planking } from './recapworld';
+import { B, M, S, fit, letters, loadType, widthOf } from './recaptype';
 import { FH as FH_, FS as FS_, FW as FW_ } from './world';
 
 export interface Picture { key: string; name: string; draw: (s: Scene) => HTMLCanvasElement; /** Left out without this. */ when?: (d: RecapData) => boolean }
 const FS = FS_ as number, FW = FW_ as number, FH = FH_ as number, LF = LF_ as { cv: HTMLCanvasElement };
 
 /* ---------- 1. the wall calendar ---------- */
-/** Plaster with the shadow of what hangs on it. */
-export function wall(c: Ctx, base: string, dark: string, lit: string): void {
-  put(c, 0, 0, base, RW, RH);
-  for (let y = 0; y < RH; y += 6) for (let x = (y % 4) * 3; x < RW; x += 13) { const r = rnd(x, y); if (r < 0.3) put(c, x, y, dark, 4); else if (r < 0.45) put(c, x, y, lit, 3); }
+/** The wooden wall it hangs on. */
+function wall(c: Ctx): void {
+  const q = canvas(AW, AH);
+  planking(q.c, 0, 0, AW, AH, 20, { k: '#6a4024', d: '#7e4e2c', m: '#9a643a', l: '#ae7646' });
+  c.drawImage(q.cv, 0, 0, RW, RH);
 }
 function calendar(s: Scene): HTMLCanvasElement {
-  const p = new Page(s), { c } = p, { data, facts } = s, g = gridOf(data.period), hx = 18, hw = 504, hy = 26, hh = 274, back = '#c9d3b4';
-  wall(c, back, '#bfcaa8', '#d5ddc3');
-  put(c, 24, 40, 'rgba(52,66,40,.28)', 504, 900); put(c, 28, 44, 'rgba(52,66,40,.22)', 504, 900);
+  const p = new Page(s), { c } = p, { data, facts } = s, g = gridOf(data.period), hx = 18, hw = 504, hy = 26, hh = 274;
+  wall(c);
+  put(c, 24, 40, 'rgba(40,18,10,.34)', 504, 900); put(c, 28, 44, 'rgba(40,18,10,.26)', 504, 900);
   for (let i = 3; i > 0; i--) { put(c, hx + i, hy + 10, '#e7dcc2', hw, 892 + i * 2); put(c, hx + i, hy + 901 + i * 2, '#b9a988', hw); }
   paper(c, hx, hy, hw, 902);
   c.drawImage(landPic({ land: facts.topLand, w: hw, h: hh - 20, k: 2, stars: data.stars[facts.topLand] ?? 0 }), hx, hy + 20);
@@ -57,7 +55,7 @@ function calendar(s: Scene): HTMLCanvasElement {
   for (const [n, all] of days) {
     const k = n - 1 + g.first, cx = x0 + (k % 7) * cw + cw / 2 + 3, cy = y0 + Math.floor(k / 7) * ch + ch * 0.62, best = facts.picks.filter(q => all.includes(q)).slice(0, 3).reverse();
     const at = best.length === 1 ? [[-1, 2, 66]] : best.length === 2 ? [[-13, 10, 48], [10, -13, 46]] : [[-15, 10, 44], [10, -21, 44], [12, 16, 44]];
-    best.forEach((q, i) => p.food(q, cx + at[i][0], cy + at[i][1] * z, at[i][2] * z, (rnd(k, i) - 0.5) * 30, { edge: 2, shadow: [2, 3, 4, 0.36] }));
+    best.forEach((q, i) => p.food(q, cx + at[i][0], cy + at[i][1] * z, at[i][2] * z));
     if (all.length > 3) p.text(`+${all.length - 3}`, B, SOFT, x0 + (k % 7) * cw + cw - 4, y0 + Math.floor(k / 7) * ch + 8, 1, 'r');
   }
   const foot = y0 + deep + 10;
@@ -165,7 +163,7 @@ function atlas(s: Scene): HTMLCanvasElement {
     const n = Math.ceil(Math.hypot(q.x - q.hx, q.y - q.hy));
     for (const [dy, col] of [[2, 'rgba(20,20,40,.3)'], [0, '#fff8e6']] as const) for (let t = 0; t <= n; t++) { const u = t / Math.max(1, n); put(c, Math.round(q.hx + (q.x - q.hx) * u), Math.round(q.hy + (q.y - q.hy) * u + Math.sin(u * Math.PI) * 7) + dy, col, 2, 2); }
   }
-  plates.forEach((q, i) => { p.food(q.cook, q.x, q.y, q.size, (rnd(i, 7) - 0.5) * 22, { shadow: [3, 6, 7, 0.45] }); });
+  plates.forEach((q, i) => { p.food(q.cook, q.x, q.y, q.size); });
   const pin = (x: number, y: number) => { const none = 'rgba(0,0,0,0)', shade = 'rgba(20,20,40,.35)'; disc(c, Math.round(x) + 1, Math.round(y) + 3, 6, { k: shade, d: none, m: none, l: none, h: none }); disc(c, Math.round(x), Math.round(y), 6, { k: '#4a1410', d: '#a8281e', m: '#d9402f', l: '#f0705a', h: '#ffc9b8' }); };
   for (const [x, y] of pins) pin(x, y);
   c.restore();
@@ -180,7 +178,7 @@ function atlas(s: Scene): HTMLCanvasElement {
     c.drawImage(LF.cv, sx, sy, sw, sh, b.x + 4, b.y + 4, b.w - 8, b.h - 8);
     frame(c, b.x, b.y, b.w, b.h, [INK, '#fbf5e6', '#fbf5e6', INK]);
     const hx = b.x + 4 + ((u - sx) * z) / RK, hy = b.y + 4 + ((w - sy) * z) / RK, size = Math.min(100, b.w * 0.6);
-    p.food(own, b.x + b.w - size / 2 - 9, b.y + b.h - size / 2 - 10, size, 8, { shadow: [3, 6, 7, 0.45] });
+    p.food(own, b.x + b.w - size / 2 - 9, b.y + b.h - size / 2 - 10, size);
     pin(hx, hy);
     ref.set(id, cell(b.x + b.w / 2, b.y + b.h / 2));
   });
@@ -215,265 +213,11 @@ function atlas(s: Scene): HTMLCanvasElement {
   return p.cv;
 }
 
-/* ---------- 3. the packet ---------- */
-interface Wrap { top: string; ground: string; band: string }
-/** Printing colours from a land's flag: a deep one behind the lettering, a light ground, and a band for the name. */
-function wrapOf(land: string): Wrap {
-  const cols = flagColors(land, 4).filter(q => vivid(q) > 60), dark = [...cols].sort((a, b) => light(a) - light(b)), deep = (q: string, to: number) => { let t = 0; while (light(mix(q, '#140c10', t)) > to && t < 0.9) t += 0.05; return mix(q, '#140c10', t); };
-  const top = deep(dark[0] ?? '#8e2a20', 0.27), pale = cols.find(q => light(q) > 0.6), other = dark.find(q => q !== dark[0] && q !== pale);
-  return { top, ground: pale ? mix(pale, '#e8a820', 0.25) : '#eed6a0', band: other ? deep(other, 0.4) : vivid(dark[0] ?? '#8e2a20') && rgb(dark[0] ?? '#8e2a20')[0] > 120 ? '#24405e' : '#b8322a' };
-}
-const PW = 452, PH = 806, PX = 44, PY = 60;
-function packet(s: Scene): HTMLCanvasElement {
-  const { facts, data } = s, d = data.dishes[facts.topDish], cooks = facts.cooks.filter(q => q.dish === d.id), w = wrapOf(d.land), x = PX, y = PY;
-  // two layouts in turn: the lettering over the food, or under it
-  const low = isYear(data.period) || Number(data.period.slice(5)) % 2 === 1, p = new Page(s), { c } = p, brown = '#4a2c0c';
-  put(c, x, y, w.ground, PW, PH);
-  const weave = mix(w.ground, '#8a4a10', 0.14);
-  for (let j = 0; j < PH; j += 8) for (let i = (j % 16) / 2; i < PW; i += 16) { put(c, x + i, y + j, weave, 5); put(c, x + i + 2, y + j - 2, weave, 1, 5); }
-  const a = low ? 330 : 60, b = low ? 640 : 400, thread = mix(w.top, '#ffffff', 0.09);
-  put(c, x, y + a, w.top, PW, b - a);
-  for (let j = a; j < b; j += 10) for (let i = ((j / 10) % 2) * 8; i < PW; i += 16) { put(c, x + i, y + j + 4, thread, Math.min(8, PW - i)); put(c, x + i + 2, y + j + 2, thread, 4); put(c, x + i + 2, y + j + 6, thread, 4); }
-  if (!low) { put(c, x, y + 56, '#fff3cf', PW, 4); put(c, x, y + 52, w.top, PW, 2); }
-  for (let i = 0; i < PW; i++) {
-    const h = Math.round(18 * Math.sin((i / PW) * Math.PI));
-    if (low) { put(c, x + i, y + 326 + h, w.top, 1, 2); put(c, x + i, y + 328 - 2, w.ground, 1, h); put(c, x + i, y + 330 + h, '#fff3cf', 1, 6); }
-    else { put(c, x + i, y + 398 - h, '#fff3cf', 1, 6); put(c, x + i, y + 404 - h, w.ground, 1, h + 4); put(c, x + i, y + 408 - h, w.top, 1, 2); }
-  }
-  // the native name, in the largest letters its box holds
-  const own = d.native && d.native !== d.name ? d.native : d.name, area = low ? { x: x + 104, y: y + 378, w: 322, h: 236 } : { x: x + 104, y: y + 78, w: 322, h: 214 }, set = lines(own, area.w - 16, area.h - 16, 130), rows = set.rows.map(r => letters(r, set.px, { face: '#fff6da', line: 4, edge: mix(w.top, '#000000', 0.5), depth: 7, side: w.band }));
-  const step = Math.max(...rows.map(r => r.height)) + 2;
-  rows.forEach((r, i) => p.word(r, Math.round(area.x + (area.w - r.width) / 2), Math.round(area.y + (area.h - rows.length * step) / 2 + i * step)));
-  c.drawImage(bigger(flagPole(d.land, true, 0, false), 2), x + 26, area.y + 6);
-  const one = (on: boolean) => { const q = canvas(9, 9); star(q.c, 0, 0, on); return bigger(q.cv, 2); };
-  for (let i = 0; i < 5; i++) c.drawImage(one(i < (data.stars[d.land] ?? 0)), x + 36, area.y + 76 + i * 27);
-
-  const cy = low ? y + 196 : y + 502;
-  c.save();
-  c.beginPath();
-  c.rect(x, y, PW, PH);
-  c.clip();
-  p.food(bestOf(cooks), x + PW / 2, cy, low ? 300 : 392, 0, { edge: 0, shadow: [0, 12, 14, 0.5] });
-  c.restore();
-  // the band with its name
-  const by = y + 636, rim = mix(w.band, '#000000', 0.4), lit = mix(w.band, '#ffffff', 0.25);
-  for (let i = 0; i < PW; i++) { const h = Math.round(8 * Math.sin((i / PW) * Math.PI)); put(c, x + i, by - h, rim, 1, 64); put(c, x + i, by - h, w.band, 1, 58); put(c, x + i, by - h, lit, 1, 2); put(c, x + i, by - h + 4, '#fff3cf'); put(c, x + i, by - h + 52, '#fff3cf'); }
-  const under = own === d.name ? landName(d.land) : d.name, name = letters(under, fit(under, PW - 60, 30, 32), { face: '#fff6da' });
-  p.word(name, Math.round(x + PW / 2 - name.width / 2), by + Math.round(20 - name.height / 2));
-
-  // the printed panel: what is in it and when it was cooked
-  const at = y + 706, days = [...new Set(cooks.map(q => q.day))], code = days[days.length - 1].replace(/-/g, ''), bar = barcode(code, 30), bx = x + PW - 24 - bar.width;
-  if (d.flavors.length) { p.text('Ingredients', B, brown, x + 20, at); wrap(d.flavors.map((q, i) => (i ? ingName(q).toLowerCase() : ingName(q))).join(', '), 3, t => widthOf(t, M) <= 172).forEach((q, i) => p.text(q, M, brown, x + 20, at + 17 + i * 15)); }
-  p.text('Cooked', B, brown, x + 206, at);
-  const said = days.length <= 3 ? days.map(shortDate) : days.length <= 6 ? [0, 2, 4].flatMap(i => (days[i] ? days.slice(i, i + 2).map(shortDate).join(', ') : [])) : [`${shortDate(days[0])} to`, shortDate(days[days.length - 1])];
-  said.forEach((q, i) => p.text(q, M, brown, x + 206, at + 17 + i * 15));
-  put(c, bx - 8, at - 3, '#fffdf6', bar.width + 16, 52);
-  c.drawImage(bar, bx, at + 2);
-  p.text(code, T, '#2a2420', bx + bar.width / 2, at + 36, 1, 'c');
-  // a round seal with the count; a dish cooked once carries the date instead
-  const sx = x + 376, sy = low ? y + 296 : y + 420, once = cooks.length < 2;
-  for (let j = -55; j < 55; j++) for (let i = -55; i < 55; i++) {
-    const r = Math.hypot(i + 0.5, j + 0.5), edge = 50 + (Math.floor(((Math.atan2(j + 0.5, i + 0.5) + Math.PI) / (2 * Math.PI)) * 36) % 2 ? 0 : 4);
-    if (r <= edge) put(c, sx + i, sy + j, r > edge - 3 ? rim : r > 44 ? '#fff3cf' : r > 42 ? rim : w.band);
-  }
-  const big = once ? nameOf(data.period).slice(0, 3).toUpperCase() : `x${cooks.length}`, num = letters(big, fit(big, 64, 30, 44), { face: '#fff6da', line: 2, edge: mix(w.band, '#000000', 0.5) });
-  p.word(num, Math.round(sx - num.width / 2), sy - 36);
-  (once ? [data.period.slice(0, 4)] : ['Most', 'cooked']).forEach((q, i) => p.text(q, B, '#fff3cf', sx + 1, sy + (once ? 14 : 10) + i * 14, 1, 'c'));
-  // sealed ends with a cut edge, and light on the wrap
-  const end = mix(w.ground, '#a05a00', 0.3);
-  for (const top of [true, false]) {
-    const yy = top ? y : y + PH - 34;
-    put(c, x, yy, end, PW, 34);
-    for (let i = 0; i < PW; i += 6) { put(c, x + i, yy, mix(w.ground, '#ffffff', 0.3), 2, 34); put(c, x + i + 4, yy, mix(w.ground, '#6a3400', 0.5), 1, 34); }
-    put(c, x, top ? yy + 33 : yy, mix(w.ground, '#4a2400', 0.65), PW);
-  }
-  for (const [t, yy] of [['Flavor Atlas', y + 7], [s.by, y + PH - 28]] as const) { const q = widthOf(t, B) + 20; put(c, Math.round(x + PW / 2 - q / 2), yy, w.ground, q, 20); p.text(t, B, brown, x + PW / 2, yy + 4, 1, 'c'); }
-  for (let j = 34; j < PH - 34; j++) { const q = Math.round(Math.sin(j / 37) * 3 + Math.sin(j / 13) * 1.5); put(c, x + 9 + q, y + j, 'rgba(255,255,255,.3)', 5); put(c, x + 16 + q, y + j, 'rgba(255,255,255,.16)', 2); put(c, x + PW - 14 + q, y + j, 'rgba(60,20,0,.16)', 14 - q); put(c, x + PW - 20 + q, y + j, 'rgba(255,255,255,.18)', 2); }
-  for (const [u, l, top] of [[60, 40, 1], [150, 24, 1], [300, 46, 1], [390, 28, 1], [90, 30, 0], [240, 22, 0], [360, 36, 0]]) for (let j = 0; j < l; j++) { const Y = top ? y + 34 + j : y + PH - 34 - j, X = x + u + Math.round(j * 0.3); put(c, X, Y, 'rgba(255,255,255,.35)', j < l / 2 ? 2 : 1); put(c, X + 2, Y, 'rgba(60,20,0,.2)', 2); }
-  for (let i = 0; i < PW; i += 8) for (let j = 0; j < 4; j++) { c.clearRect(x + i + j, y + j, 8 - 2 * j, 1); c.clearRect(x + i + j, y + PH - 1 - j, 8 - 2 * j, 1); }
-
-  // the same packet, faced along the shelves behind
-  const face = canvas(PW * RK, PH * RK), o = new Page(s), q = o.c;
-  face.c.drawImage(p.cv, -x * RK, -y * RK);
-  put(q, 0, 0, '#2c2a3a', RW, RH);
-  q.imageSmoothingEnabled = true;
-  q.imageSmoothingQuality = 'high';
-  const sw = 214, sh = (sw * PH) / PW;
-  for (let r = 0; r < 3; r++) for (let i = -1; i < 4; i++) q.drawImage(face.cv, i * 220 - 60, r * 432 - 96, sw, sh);
-  q.imageSmoothingEnabled = false;
-  put(q, 0, 0, 'rgba(26,18,40,.6)', RW, RH);
-  for (const yy of [288, 720]) {
-    put(q, 0, yy, '#54424c', RW, 6); put(q, 0, yy + 6, '#3a2c38', RW, 26); put(q, 0, yy + 32, 'rgba(10,6,20,.6)', RW, 12);
-    for (let i = 20; i < RW; i += 110) { put(q, i, yy + 9, '#8f8494', 74, 19); o.text(nameOf(data.period), S, '#2c2430', i + 37, yy + 14, 1, 'c'); }
-  }
-  q.save();
-  q.shadowColor = 'rgba(10,4,20,.75)'; q.shadowBlur = 60; q.shadowOffsetY = 34;
-  q.drawImage(face.cv, x, y + 12, PW, PH);
-  q.restore();
-  return o.cv;
-}
-
-/* ---------- 4. the receipt ---------- */
-function tiles(c: Ctx): void {
-  const L = 40, G = '#d8d3bd', D0 = '#1f5f57';
-  put(c, 0, 0, G, RW, RH);
-  for (let r = 0; r * L < RH; r++) for (let i = 0; i * L < RW; i++) {
-    const x = i * L, y = r * L, t = Math.floor(rnd(i, r) * 5), F = ['#2f7f74', '#358a7c', '#2a7469', '#3b9284', '#2f7f74'][t], H = ['#58aa9c', '#66b8a8', '#4c9c8f', '#74c4b2', '#58aa9c'][t], q = 6 + Math.floor(rnd(r, i) * 12);
-    put(c, x + 1, y + 1, D0, L - 2, L - 2); put(c, x + 1, y + 1, F, L - 4, L - 4); put(c, x + 2, y + 2, H, L - 8); put(c, x + 2, y + 2, H, 1, L - 8);
-    put(c, x + q, y + 7, H, 9, 2); put(c, x + q + 11, y + 7, H, 2, 2); put(c, x + 6, y + L - 9, D0, 12 + (q % 7));
-    for (const [a, b] of [[1, 1], [L - 2, 1], [1, L - 2], [L - 2, L - 2]]) put(c, x + a, y + b, G);
-  }
-}
-function receipt(s: Scene): HTMLCanvasElement {
-  const p = new Page(s), { c } = p, { facts, data } = s, items = facts.pantry.slice(0, 16);
-  tiles(c);
-  // strips from a photo booth under the paper
-  const some = facts.picks.filter((q, i, all) => s.shots.has(q.id) || all.findIndex(z => z.dish === q.dish) === i), strip = (x: number, y: number, w: number, rot: number, cooks: RecapCook[]) => {
-    if (!cooks.length) return;
-    const h = (w - 12) * 0.8, turn = (rot * Math.PI) / 180;
-    c.save();
-    c.translate(x, y);
-    c.rotate(turn);
-    c.save();
-    c.shadowColor = 'rgba(10,30,30,.5)'; c.shadowBlur = 32; c.shadowOffsetX = 12; c.shadowOffsetY = 20; c.fillStyle = '#fbf8ef';
-    c.fillRect(0, 0, w, cooks.length * (h + 7) + 34);
-    c.restore();
-    cooks.forEach((q, i) => {
-      const shot = s.shots.get(q.id), bw = w - 14, ty = 7 + i * (h + 7);
-      if (shot) { const r = Math.max(bw / shot.w, h / shot.h) * 1.08; c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; c.drawImage(shot.img, (shot.w - bw / r) / 2, (shot.h - h / r) / 2, bw / r, h / r, 7, ty, bw, h); c.imageSmoothingEnabled = false; }
-      else { const col = mix(flagColors(data.dishes[q.dish].land)[0], '#f3e2c0', 0.35); put(c, 7, ty, col, bw, h); c.drawImage(bigger(s.sprite(q.dish), 4), Math.round(7 + bw / 2 - 48), Math.round(ty + h / 2 - 48)); }
-    });
-    c.restore();
-  };
-  strip(388, 36, 150, 4, some.slice(0, 4));
-  strip(-14, 470, 140, -5, some.slice(4, 7));
-  const w = 330, h = 410 + items.length * 30, x = 88, y = Math.max(26, Math.round((RH - h) / 2)), I = '#34303a', X = x + 22, R = x + w - 22, mid = x + w / 2, white = '#fdfbf4';
-  const edge = (yy: number, top: boolean, col: string, dx: number) => { for (let i = 0; i < w; i++) { const t = Math.abs((i % 10) - 5); put(c, x + i + dx, top ? yy + 5 - t : yy, col, 1, top ? t + 1 : 6 - t); } };
-  put(c, x + 5, y + 12, 'rgba(8,36,34,.4)', w, h - 12); edge(y + h, false, 'rgba(8,36,34,.4)', 5);
-  paper(c, x, y + 6, w, h - 6, white, '#f4f0e4', '#ece6d6'); edge(y, true, white, 0); edge(y + h, false, white, 0);
-  for (const f of [0.31, 0.66]) { const j = Math.round(h * f); put(c, x, y + j, '#e2dccb', w); put(c, x, y + j + 1, '#fffffb', w, 2); for (let k = 0; k < 10; k++) put(c, x, y + j - 1 - k, `rgba(90,80,60,${0.055 - k * 0.005})`, w); }
-  put(c, x + w - 6, y + 6, 'rgba(90,80,60,.07)', 6, h - 6); put(c, x, y + 6, 'rgba(255,255,255,.7)', 3, h - 6);
-  let v = y + 24;
-  c.drawImage(bigger(s.sprite(facts.topDish), 2), Math.round(mid - 24), v - 6);
-  v += 48;
-  const shop = letters('Flavor Atlas', 32, { face: I });
-  p.word(shop, mid - shop.width / 2, v - 2);
-  v += 32;
-  p.text(fullNameOf(data.period), M, I, mid, v, 1, 'c');
-  p.text(`${s.chef}, ${s.rank}`, M, I, mid, v + 17, 1, 'c');
-  v += 42;
-  const dash = () => { for (let i = X; i < R; i += 6) put(c, i, v, I, 4); v += 11; };
-  dash();
-  p.text('Pantry', B, I, X + 32, v); p.text('Cooks', B, I, R, v, 1, 'r');
-  v += 20;
-  dash();
-  for (const q of items) {
-    const name = short(ingName(q.id), M, R - X - 80), pic = ingPic(q.id);
-    c.drawImage(pic, X + 9 - Math.round(pic.width / 2), v + 5 - Math.round(pic.height / 2));
-    p.text(name, M, I, X + 32, v);
-    for (let k = X + 32 + widthOf(name, M) + 6; k < R - 24; k += 5) put(c, k, v + 8, '#b8b2a8');
-    p.text(String(q.cooks), B, I, R, v, 1, 'r');
-    v += 30;
-  }
-  v += 1;
-  dash();
-  for (const [a, b] of [['Cooks', facts.cooks.length], ['Dishes', facts.dishes], ['Lands', facts.lands.length], ['New stars', facts.newStars]] as const) { p.text(a, B, I, X, v); p.text(String(b), B, I, R, v, 1, 'r'); v += 18; }
-  v += 3;
-  dash();
-  v += 6;
-  const bar = bigger(barcode(`${data.period.replace('-', '')}${String(facts.cooks.length).padStart(4, '0')}`, 30, I), 2);
-  c.drawImage(bar, Math.round(mid - bar.width / 2), v);
-  p.text(s.by, B, I, mid, v + 74, 1, 'c');
-  return p.cv;
-}
-
-/* ---------- 5. the table ---------- */
-const LEMON = ['.......kk.......', '......kggk......', '....kkkggkkk....', '...kYYyyyyyyk...', '..kYYYyyyyyyyk..', '.kYYyyyyyyyyyok.', '.kYYyyyyyyyyyok.', 'kYYyyyyyyyyyyook', 'kYyyyyyyyyyyyook', 'kYyyyyyyyyyyyook', '.kyyyyyyyyyyook.', '.kyyyyyyyyyoook.', '..kyyyyyyyoook..', '...kkyyyoookk...', '.....kkook......', '.......kk.......'];
-const LEAF = ['..........kkkk', '.......kkkgGGk', '.....kkgggGggk', '....kggggGgddk', '...kgggGGgddk.', '..kgggGgddddk.', '..kggGgddddk..', '.kggGgdddkk...', '.kgGgddkk.....', 'kkGkkkk.......', 'kk............'];
-const CHERRY = ['..........kkk.', '.......kkkggGk', '......kgkGGgk.', '.....kg.kgkkk.', '....kg...kg...', '...kg.....kg..', '.kkgkk...kkgkk', 'krrrrrk.krrrrr', 'krWrrdk.krWrrd', 'krrrrdk.krrrrd', 'krrrddk.krrrdd', '.kdddk...kddd.', '..kkk.....kkk.'];
-const CHILLI = ['.gg...........', 'kggkk.........', '.kggrrkk......', '..krWrrrkk....', '..krWrrrrrk...', '...krWrrrrrk..', '....krrrrrrdk.', '.....kkrrrrdk.', '.......kkrrddk', '.........kkddk', '...........kdk', '............kk'];
-const G0: Pal = { k: '#17503a', g: '#3f9a54', G: '#9ad67a', d: '#2a7446' };
-type Cloth = (c: Ctx, pal: [string, string, string]) => void;
-/** A cloth's print, laid in rows that are half a step apart. */
-const scatter = (dx: number, dy: number, f: (x: number, y: number, odd: boolean) => void) => { for (let r = -1; r * dy < RH + dy; r++) for (let i = -1; i * dx < RW + dx; i++) f(i * dx + (r & 1 ? dx / 2 : 0), r * dy, ((i + r) & 1) === 1); };
-const lemons: Cloth = (c, [base, dot, flower]) => {
-  const fruit = grid(LEMON, { k: '#7a4a12', y: '#ffd23c', Y: '#fff0a0', o: '#eaa21c', g: '#3f8a4a' }), leaf = grid(LEAF, G0);
-  put(c, 0, 0, base, RW, RH);
-  for (let y = 0; y < RH; y += 12) for (let x = ((y / 12) % 2) * 6; x < RW; x += 12) put(c, x, y, dot, 2, 2);
-  scatter(84, 78, (x, y, f) => {
-    c.drawImage(bigger(flip(leaf, !f, false), 2), x + (f ? 26 : -20), y - 10); c.drawImage(bigger(flip(leaf, f, true), 2), x + (f ? -16 : 24), y + 20); c.drawImage(bigger(f ? fruit : flip(fruit, true, false), 2), x, y);
-    for (const [a, b] of [[0, -4], [4, 0], [0, 4], [-4, 0]]) put(c, x + 48 + a, y + 42 + b, flower, 5, 5);
-    put(c, x + 49, y + 43, '#ffd23c', 3, 3);
-  });
-};
-/** Gingham: two sets of stripes that darken where they cross. */
-const gingham: Cloth = (c, [base, mid, dark]) => {
-  const n = 30, pic = grid(CHERRY, { ...G0, k: '#4a1018', r: '#d4283a', d: '#9e1a2c', W: '#ffc0b8' });
-  put(c, 0, 0, base, RW, RH);
-  for (let y = 0; y < RH; y += n) for (let x = 0; x < RW; x += n) { const a = (x / n) & 1, b = (y / n) & 1; if (a && b) put(c, x, y, dark, n, n); else if (a || b) { put(c, x, y, mid, n, n); for (let q = 0; q < n; q += 4) if (a) put(c, x, y + q, mix(mid, base, 0.35), n); else put(c, x + q, y, mix(mid, base, 0.35), 1, n); } }
-  scatter(120, 120, (x, y, f) => c.drawImage(bigger(flip(pic, f, false), 2), x + 1, y + 2));
-};
-/** Painted tiles: a star of petals in a ring, with quarter rings where four meet. */
-const painted: Cloth = (c, [base, line, spot]) => {
-  const n = 72, t = canvas(n, n), q = t.c, h = n / 2;
-  put(q, 0, 0, base, n, n);
-  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
-    const a = x + 0.5 - h, b = y + 0.5 - h, r = Math.hypot(a, b), e = Math.hypot(h - Math.abs(a), h - Math.abs(b)), petal = Math.min(Math.abs(a), Math.abs(b)) < 5.5 * Math.sin(Math.min(Math.PI, (r / 25) * Math.PI)) + 0.5 && r < 25;
-    if (petal) put(q, x, y, Math.min(Math.abs(a), Math.abs(b)) < 1 && r > 8 ? base : line); else if (r > 27 && r < 30) put(q, x, y, spot);
-    if (e < 6) put(q, x, y, spot); else if (e > 9 && e < 13) put(q, x, y, line);
-  }
-  put(q, h - 3, h - 3, spot, 6, 6);
-  put(q, 0, 0, mix(base, '#000000', 0.16), n); put(q, 0, 0, mix(base, '#000000', 0.16), 1, n); put(q, 1, 1, mix(base, '#ffffff', 0.6), n - 1); put(q, 1, 1, mix(base, '#ffffff', 0.6), 1, n - 1);
-  for (let y = 0; y < RH; y += n) for (let x = -18; x < RW; x += n) c.drawImage(t.cv, x, y);
-};
-/** Woven stripes with chillies. */
-const stripes: Cloth = (c, [base, band, thin]) => {
-  const pic = grid(CHILLI, { k: '#5a1010', r: '#e03a28', d: '#a82018', W: '#ffb0a0', g: '#3f8a4a' });
-  put(c, 0, 0, base, RW, RH);
-  for (let x = -20; x < RW; x += 108) { put(c, x, 0, band, 40, RH); put(c, x + 46, 0, thin, 3, RH); put(c, x - 9, 0, thin, 3, RH); for (let y = 0; y < RH; y += 4) put(c, x, y, mix(band, base, 0.14), 40); }
-  scatter(108, 84, (x, y, f) => c.drawImage(bigger(flip(pic, f, false), 2), x + 60 - (f ? 0 : 2), y + 12));
-};
-/** A cloth for each month: four prints, in three sets of colours. */
-const CLOTHS: [Cloth, [string, string, string]][] = [
-  [painted, ['#f4efe0', '#2f5fa8', '#e2a03a']], [gingham, ['#fbf3e6', '#e88a86', '#c93a40']], [stripes, ['#f6ecd2', '#5f9a68', '#e2a03a']], [lemons, ['#6fa889', '#7fb698', '#ffffff']],
-  [painted, ['#f6f0dc', '#2f8a72', '#e0603c']], [gingham, ['#fbf6e6', '#8cc4a0', '#4a9a70']], [stripes, ['#fbf3dc', '#3f8fc0', '#e2603c']], [lemons, ['#e8785a', '#f08c6e', '#fff6e0']],
-  [painted, ['#f6ead0', '#a8402c', '#3a7a86']], [gingham, ['#fbf1dc', '#f0b46a', '#d9822c']], [stripes, ['#f2e4c8', '#8a4a5a', '#d99a3a']], [lemons, ['#2d62b8', '#3b72c9', '#ffffff']],
-];
-type Place = [x: number, y: number, size: number, rot: number, /** Lies over the lettering. */ over: 0 | 1];
-const PLACES_AT: Place[][] = [
-  [[270, 640, 430, 0, 1]],
-  [[270, 175, 330, -8, 0], [270, 730, 390, 6, 1]],
-  [[270, 180, 340, -8, 0], [140, 720, 300, 8, 1], [405, 780, 300, -6, 1]],
-  [[140, 170, 290, -8, 0], [405, 190, 280, 10, 0], [140, 740, 300, 6, 1], [405, 790, 290, -8, 1]],
-  [[140, 170, 290, -8, 0], [405, 180, 280, 10, 0], [270, 640, 280, 0, 1], [120, 850, 250, 8, 1], [420, 855, 260, -8, 1]],
-  [[130, 150, 280, -8, 0], [400, 130, 270, 10, 0], [480, 350, 200, 20, 0], [140, 650, 270, 0, 1], [410, 670, 270, -8, 1], [270, 865, 250, 8, 1]],
-  [[130, 150, 280, -8, 0], [400, 130, 270, 10, 0], [480, 350, 200, 20, 0], [50, 360, 190, 0, 0], [140, 650, 270, 0, 1], [410, 670, 270, -8, 1], [270, 865, 250, 8, 1]],
-  [[110, 130, 250, -8, 0], [380, 110, 270, 10, 0], [470, 330, 210, 20, 0], [40, 350, 200, 0, 0], [140, 630, 260, 0, 1], [410, 640, 270, -8, 1], [130, 865, 240, 8, 1], [410, 870, 260, 0, 1]],
-  [[110, 130, 250, -8, 0], [380, 110, 270, 10, 0], [470, 330, 210, 20, 0], [40, 350, 200, 0, 0], [70, 640, 230, -10, 1], [490, 600, 230, 12, 1], [300, 640, 290, 0, 1], [140, 860, 250, 0, 1], [420, 860, 270, 0, 1]],
-];
-function table(s: Scene): HTMLCanvasElement {
-  const p = new Page(s), { c } = p, { facts, data } = s, year = isYear(data.period), [cloth, pal] = CLOTHS[(year ? 12 : Number(data.period.slice(5))) - 1];
-  cloth(c, pal);
-  for (let j = 0; j < RH; j++) { const q = Math.round(Math.sin(j / 60) * 8); for (const x of [176 + q, 368 - q]) { put(c, x, j, 'rgba(255,255,255,.1)', 5); put(c, x + 5, j, 'rgba(10,20,70,.14)', 7); } }
-  // drawn dishes only fill in for photos, each once
-  const cooks = facts.picks.filter((q, i, all) => s.shots.has(q.id) || all.findIndex(z => z.dish === q.dish) === i).slice(0, 9), places = PLACES_AT[cooks.length - 1];
-  // the best cooks get the largest places
-  const order = places.map((_, i) => i).sort((a, b) => places[b][2] - places[a][2]), lay = (over: 0 | 1) => places.forEach(([x, y, size, rot, o], i) => { if (o === over) p.food(cooks[order.indexOf(i)], x, y, size, rot, { edge: 4 }); });
-  const word = year ? data.period : nameOf(data.period).slice(0, 3).toUpperCase(), q = letters(word, fit(word, 470, 210, 300), { face: '#fff8e4', line: 6, edge: '#4a0f16', depth: 13, side: '#d2283a' }), wx = Math.round(RW / 2 - q.width / 2), wy = Math.round((cooks.length === 1 ? 220 : cooks.length < 4 ? 436 : 382) - q.height / 2);
-  lay(0);
-  p.word(q, wx, wy);
-  lay(1);
-  const t = `${s.by} on Flavor Atlas`, w = widthOf(t, B) + 18, tx = Math.round(RW / 2 - w / 2);
-  put(c, tx + 2, 919, 'rgba(10,10,40,.4)', w, 23); put(c, tx, 916, '#fffdf6', w, 23); frame(c, tx, 916, w, 23, [RED, '#fffdf6', '#e8a8a0']);
-  p.text(t, B, INK, tx + 9, 922);
-  return p.cv;
-}
-
-/* ---------- the year: twelve small months, a sheet of matchbox labels and a poster of chefs ---------- */
+/* ---------- the calendar of a year: twelve small months ---------- */
 function yearCalendar(s: Scene): HTMLCanvasElement {
   const p = new Page(s), { c } = p, { data, facts } = s, hx = 18, hw = 504, hy = 26, hh = 214;
-  wall(c, '#d8c3a6', '#cdb694', '#e4d3bb');
-  put(c, 24, 40, 'rgba(70,44,20,.28)', 504, 900);
+  wall(c);
+  put(c, 24, 40, 'rgba(40,18,10,.4)', 504, 900);
   paper(c, hx, hy, hw, 902);
   c.drawImage(landPic({ land: facts.topLand, w: hw, h: hh - 20, k: 2, stars: data.stars[facts.topLand] ?? 0 }), hx, hy + 20);
   put(c, hx, hy + hh, '#fbf5e6', hw, 4); put(c, hx, hy + hh + 4, '#a8322a', hw, 3);
@@ -492,19 +236,19 @@ function yearCalendar(s: Scene): HTMLCanvasElement {
       if (many) { const col = many > 2 ? '#a8281e' : many > 1 ? '#d9502f' : '#eda04a'; put(c, X + 1, Y, col, 18, 17); put(c, X, Y + 1, col, 20, 15); }
       p.text(String(d), S, many ? '#fffdf6' : k % 7 ? '#a3937a' : '#d08a80', X + 10, Y + 4, 1, 'c');
     }
-    if (own.length) p.food(bestOf(own), x + mw - 34, y + mh - 38, 62, (rnd(m, 3) - 0.5) * 24, { edge: 2, shadow: [2, 3, 4, 0.36] });
+    if (own.length) p.food(bestOf(own), x + mw - 34, y + mh - 38, 62);
   }
   p.text(s.by, B, INK, hx + 14, hy + 870, 2);
   p.text('Flavor Atlas', M, SOFT, hx + hw - 14, hy + 878, 1, 'r');
   return p.cv;
 }
 export const MONTH_PICTURES: Picture[] = [
-  { key: 'calendar', name: 'Calendar', draw: calendar }, { key: 'atlas', name: 'Atlas', draw: atlas }, { key: 'packet', name: 'Packet', draw: packet },
-  { key: 'receipt', name: 'Receipt', draw: receipt }, { key: 'table', name: 'Table', draw: table },
+  { key: 'calendar', name: 'Calendar', draw: calendar }, { key: 'atlas', name: 'Atlas', draw: atlas }, { key: 'stall', name: 'Stall', draw: stall },
+  { key: 'pantry', name: 'Pantry', draw: pantry }, { key: 'picnic', name: 'Picnic', draw: picnic },
 ];
 export const YEAR_PICTURES: Picture[] = [
-  { key: 'calendar', name: 'Calendar', draw: yearCalendar }, ...MONTH_PICTURES.slice(1, 4), { key: 'moments', name: 'Moments', draw: labels },
-  { key: 'pals', name: 'Chefs', draw: poster, when: d => d.pals.length > 0 }, MONTH_PICTURES[4],
+  { key: 'calendar', name: 'Calendar', draw: yearCalendar }, ...MONTH_PICTURES.slice(1, 4), { key: 'moments', name: 'Moments', draw: trail },
+  { key: 'pals', name: 'Chefs', draw: harbor, when: d => d.pals.length > 0 }, MONTH_PICTURES[4],
 ];
 /** Fonts and flags of what is on these pictures. */
 export async function readyFor(d: RecapData, f: Facts, chef: string): Promise<void> {
