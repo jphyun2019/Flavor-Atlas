@@ -15,7 +15,7 @@ import { FS as FS_, HB as HB_, WH as WH_, WW as WW_ } from './world';
 
 const HULL = WSPR as Record<string, HTMLCanvasElement>, FS = FS_ as number, WW = WW_ as number, WH = WH_ as number, HB = HB_ as Record<string, { x: number; y: number }>;
 interface Sail { of: MailBoat; /** From the anchor outward. */ way: [number, number][]; /** When it set off, in map time; null once at anchor. */ from: number | null; out: boolean; x: number; y: number; left: boolean; /** Where its letter is on the screen, for presses. */ box: [number, number, number, number] | null }
-let sails: Sail[] = [], waiting: MailBoat[] = [], clock = 0;
+let sails: Sail[] = [], waiting: MailBoat[] = [], clock = 0, due = false;
 
 /* ---------- on this device: the switch, and cards already read ---------- */
 const kept = (k: string): string | null => { try { return localStorage.getItem(k); } catch { return null; } };
@@ -56,7 +56,9 @@ function homeSpot(): { x: number; y: number } {
 /** The boats that should be there now; the others leave. */
 export function setMail(all: MailBoat[]): void {
   waiting = all;
-  if (!st.mapLoaded) return;
+  // an answer can come before the map
+  due = !st.mapLoaded;
+  if (due) return;
   const now = on ? all.filter(b => !read.has(b.post)) : [];
   for (const s of sails) if (!s.out && !now.some(b => b.post === s.of.post)) leave(s);
   const home = homeSpot();
@@ -102,6 +104,7 @@ function sailOn(t: number): void {
 const snap = (v: number) => Math.round(v / FS) * FS;
 /** On the water, in map units. */
 export function drawMail(c: Ctx, t: number, seen: (x: number, y: number, m?: number) => boolean): void {
+  if (due && st.mapLoaded) setMail(waiting);
   sailOn(t);
   for (const s of sails) {
     if (!seen(s.x, s.y, 90)) continue;
