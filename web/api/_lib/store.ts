@@ -165,6 +165,8 @@ export interface SavedDish { dish: string; post: string | null; at: string }
 export interface ReportRow { id: string; reporter: string; post: string | null; chef: string | null; reason: string; createdAt: string }
 /** Things a player does to other chefs' pages, each with a limit a day. */
 export type SocialAct = 'follows' | 'likes' | 'saves' | 'reports';
+/** The ones that can be taken back without a trace, so each is noted apart. */
+export type LoggedAct = 'follows' | 'saves';
 
 export interface ProgressRow {
   player: string;
@@ -239,7 +241,8 @@ export interface Store {
   /** Points an undeleted cook at another photo, only if it still has the photo `was`. False when nothing changed. */
   setCookPhoto(player: string, id: string, was: string | null, path: string | null): Promise<boolean>;
   progress(player: string): Promise<ProgressRow | null>;
-  saveProgress(p: ProgressRow): Promise<void>;
+  /** Saves only over the save last written at `was` (null: no save yet; left out: over anything). False when another request saved in between. */
+  saveProgress(p: ProgressRow, was?: string | null): Promise<boolean>;
   players(): Promise<string[]>;
   profile(player: string): Promise<Profile | null>;
   profileByUsername(username: string): Promise<Profile | null>;
@@ -346,12 +349,16 @@ export interface Store {
   unsaveDish(player: string, dish: string): Promise<void>;
   /** Newest first. */
   saves(player: string): Promise<SavedDish[]>;
+  /** Notes a follow or a save for the daily limit: taking it back removes the row itself, never this. */
+  addAct(player: string, act: LoggedAct, now: string): Promise<void>;
   /** How often this player did this since then. */
   actsSince(player: string, act: SocialAct, since: string): Promise<number>;
-  /** A second report of the same thing by the same player is ignored. */
+  /** A second report of the same thing by the same player is ignored while the first is open. */
   report(r: Pick<ReportRow, 'reporter' | 'post' | 'chef' | 'reason' | 'createdAt'>): Promise<void>;
   /** Reports nobody has looked at, oldest first; of one post or chef, or all. */
   openReports(of?: { post: string } | { chef: string }): Promise<ReportRow[]>;
+  /** Players whose report of this post an admin has already settled. */
+  settledReporters(post: string): Promise<string[]>;
   resolveReports(of: { post: string } | { chef: string }, now: string): Promise<void>;
   hideChef(player: string, at: string | null): Promise<void>;
   /** When this player last looked at the Post page. */
