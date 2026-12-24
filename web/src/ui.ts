@@ -11,6 +11,7 @@ import { nextStar } from './game/rules';
 import { flagPole, starSlot } from './flagpole';
 import { onFlagLoad } from './flags';
 import { imgHtml } from './pix';
+import { closeX } from './art';
 import { UNLOCKS } from './game/unlocks';
 import { bunting, flagBoat } from './unlocks';
 import { house } from './houses';
@@ -38,7 +39,7 @@ function focusRegion(H){const b=H.tb||[H.x-H.IR,H.y-H.IR,H.x+H.IR,H.y+H.IR],w=b[
 function focusOn(o){if(o&&o.kind==='hub'){focusRegion(o);return}const S=clampS(Math.max(V.S,2.4));let cx=o.x,cy=o.y;if(wideLayout())cx+=200/S;else cy+=ch*.25/S;fly({cx,cy,S})}
 /* Cards use the dark linen panel of the rooms, with light ink. */
 const CLIP='';
-function head(title,nat,sub,hue,right=''){return `${CLIP}<div class="ph"><div class="tt"><h2>${esc(title)}</h2>${nat?`<span class="nat">${esc(nat)}</span>`:''}${sub?`<p class="sub">${esc(sub)}</p>`:''}</div>${right}<button class="x" aria-label="Close">×</button></div>`}
+function head(title,nat,sub,hue,right=''){return `${CLIP}<div class="ph"><div class="tt"><h2>${esc(title)}</h2>${nat?`<span class="nat">${esc(nat)}</span>`:''}${sub?`<p class="sub">${esc(sub)}</p>`:''}</div>${right}<button class="x" aria-label="Close">${imgHtml(closeX(),'px')}</button></div>`}
 /* tally marks for how often a dish was cooked (1 to 3; three is a staple, in red) */
 const TALLY=[1,2,3].map(n=>imgHtml(iTally(n),'tally'));
 function tally(n){return `<span class="tl3" title="${esc(CNT[Math.min(3,n)]||'')}">${TALLY[Math.min(3,Math.max(1,n))-1]}</span>`}
@@ -64,8 +65,11 @@ function hubCard(H){const c=H.c,cs=H.cs;
  `<div class="rows">${H.dishes.map(row).join('')}</div>`+
  (c.pantryOwned.length&&!player().visiting?`<h3>Pantry</h3><div class="ings">${c.pantryOwned.map(ingDot).join('')}</div>`:'')+
  (H.links.length?`<h3>Linked from other cuisines</h3><div class="rows">${H.links.map(row).join('')}</div>`:'')}
+/* under the title: how the name is read, unless the name already says it, and what it means */
+const plain=s=>s.normalize('NFD').replace(/[^\p{L}\p{N}]/gu,'').toLowerCase();
+const under=d=>[d.roman&&plain(d.roman)!==plain(d.name)?d.roman:'',d.english&&plain(d.english)!==plain(d.name)?d.english:''].filter(Boolean).join(', ');
 function dishCard(o){const d=o.d,H=o.H;
- return head(d.name,d.native&&d.native!==d.name?d.native:'',d.roman?`${d.roman}, ${d.english}`:d.english,H.h)+
+ return head(d.name,d.native&&d.native!==d.name?d.native:'',under(d),H.h)+
  `<div class="dh"><span class="big">${dImg(d.id)}</span><div><button class="tag" data-hub="${esc(H.id)}">${esc(H.c.name)} <span class="nat">${esc(H.c.native)}</span></button><p class="cnt">${tally(o.n)} ${esc(CNT[Math.min(3,o.n)]||'')}</p>${player().signedIn&&d.status!=='rejected'?`<button class="mb sm main" data-again="${esc(d.id)}">Cooked it again</button>`:''}</div></div>`+
  `<h3>Flavor ingredients</h3><div class="rows">${d.flavors.map(ingRow).join('')}</div>`+
  ((d.also||[]).length?`<h3>Also in it</h3><p class="ink">${esc(d.also.join(', '))}</p>`:'')+

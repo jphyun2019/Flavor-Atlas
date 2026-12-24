@@ -24,10 +24,10 @@ const check = (what: string, ok: boolean) => { console.log(ok ? 'ok  ' : 'BAD ',
       (async () => {
         const p = await page(b, w, h, { social: 'full', profile: { visibility: 'private' } });
         await p.waitForSelector('.dk[data-key="6"] .bdg:not([hidden])'); await shot(p, 'map');
-        check(`${tag}badge counts postcards and followers`, (await p.textContent('.dk[data-key="6"] .bdg')) === '6');
+        check(`${tag}badge counts postcards, followers and a new recap`, (await p.textContent('.dk[data-key="6"] .bdg')) === '7');
         await p.keyboard.press('6'); await drawn(p, 1); await shot(p, 'feed', 1800);
         check(`${tag}nothing is wider than the page`, await wide(p));
-        check(`${tag}badge gone`, !(await p.isVisible('.dk[data-key="6"] .bdg')));
+        check(`${tag}badge keeps only the recap`, (await p.textContent('.dk[data-key="6"] .bdg')) === '1');
         const gold = Number((await p.textContent('#goldN')).replace(',', ''));
         await p.click('.pcd [data-a="like"]'); await shot(p, 'liked', 700);
         await p.waitForTimeout(1200);
@@ -55,7 +55,7 @@ const check = (what: string, ok: boolean) => { console.log(ok ? 'ok  ' : 'BAD ',
         check(`${tag}follow from the search`, (await p.textContent('[data-follow="ravi_cooks"]')) === 'Following');
         await p.fill('#pq', 'zzz'); await shot(p, 'search_none');
         await p.click('[data-tab="yours"]'); await drawn(p, 1); await shot(p, 'yours', 1200);
-        check(`${tag}badge gone though the page opened at once`, !(await p.isVisible('.dk[data-key="6"] .bdg')));
+        check(`${tag}badge keeps only the recap though the page opened at once`, (await p.textContent('.dk[data-key="6"] .bdg')) === '1');
         check(`${tag}nothing is wider than your page`, await wide(p));
         await p.keyboard.press('Escape');
         await p.keyboard.press('4'); await p.click('#travel [data-back]').catch(() => {}); await p.click('#travel [data-kept]'); await shot(p, 'travel');

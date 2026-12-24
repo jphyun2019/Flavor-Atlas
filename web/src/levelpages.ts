@@ -42,7 +42,7 @@ export async function openStars(): Promise<void> {
     return `<div class="nx${on ? '' : ' off'}"><span class="ms">${imgHtml(goldStar(), 'px')}${MAP_STARS[r]}</span><span>${mapRewardHtml(r)}</span>`
       + (!on ? `<span class="soft">${n} / ${MAP_STARS[r]}</span>` : SWITCHES.includes(r) ? `<button class="mb sm" data-sw="${r}" aria-pressed="${isOn(r)}">${isOn(r) ? 'On' : 'Off'}</button>` : '<span class="soft">Reached</span>') + '</div>';
   }).join('');
-  el.innerHTML = head('Stars') + `<div class="cb lvs"><div class="stt"><b>${num(n)} ${n === 1 ? 'star' : 'stars'}</b><span class="soft">from every land</span></div><section>${rows}</section><section><h3>Post</h3><div class="nx"><span class="grow">Boats that bring postcards</span><button class="mb sm" data-sw="mail" aria-pressed="${mailOn()}">${mailOn() ? 'On' : 'Off'}</button></div></section></div>`;
+  el.innerHTML = head('Stars') + `<div class="cb lvs"><div class="stt"><b>${num(n)} ${n === 1 ? 'star' : 'stars'}</b><span class="soft one">from every land</span></div><section>${rows}</section><section><h3>Post</h3><div class="nx"><span class="grow">Boats that bring postcards</span><button class="mb sm" data-sw="mail" aria-pressed="${mailOn()}">${mailOn() ? 'On' : 'Off'}</button></div></section></div>`;
   el.querySelector('.stt')!.prepend(asEl(goldStar(), '', 4));
   el.hidden = false;
   if (!el.classList.contains('turning')) stagger(el.querySelectorAll('.stt, .nx'), 30);

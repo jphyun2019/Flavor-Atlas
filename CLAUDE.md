@@ -59,6 +59,7 @@ npx --prefix web vite-node tools/shots_mail.ts # boats with postcards, one card 
 npx --prefix web vite-node tools/shots_recap.ts [desktop|phone] [busy plain few year] # every recap picture and its viewer; your own photos go in build/recap_photos (same dev server)
 npx --prefix web vite-node tools/shots_pages.ts # every page at one size, levels and stars pages, dish pictures in lists (same dev server)
 npx --prefix web vite-node tools/film.ts [scene] # animation clips: newdish again feast rooms sprites map hud title queue phone (needs ffmpeg)
+AUDIT=1 npx --prefix web vite-node tools/shots_<any>.ts # the same pictures, and tools/ui_audit.ts lists squashed fields, cut-off words, uneven sprites and the like in build/audit.txt
 npm run sprites && npm run paint && npm run export && npm run plan && npm run share   # after changing tree sprites or map painting
 npm run all                                   # full map rebuild: geo + sprites + paint + export + plan + share + check (about 4 minutes)
 npm run check                                 # place and enclosed-patch checks

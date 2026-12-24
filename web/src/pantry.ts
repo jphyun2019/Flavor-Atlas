@@ -88,7 +88,7 @@ function cubbies(): string {
 
 function info(): string {
   if (!dex || !picked) return '';
-  const x = `<button class="x" aria-label="Close">×</button>`;
+  const x = `<button class="x" aria-label="Close">${imgHtml(closeX(), 'px')}</button>`;
   const [name, native] = dex.ingredients[picked] ?? [picked, ''];
   const mine = cookedList.filter(o => o.d.flavors.includes(picked));
   if (!mine.length) return '';

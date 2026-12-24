@@ -381,7 +381,7 @@ export function slotCanvas(key: string, gold = false): HTMLCanvasElement {
     return '#9c928b';
   }, 26, 26);
   const g = GLYPH[key];
-  if (g) sprite(c, g, { k: gold ? '#3a2a10' : '#3a332f' }, gold ? 4 : 2, gold ? 4 : 2);
+  if (g) sprite(c, g, { k: gold ? '#3a2a10' : '#3a332f' }, gold ? 5 : 2, gold ? 5 : 2);
   return cv;
 }
 

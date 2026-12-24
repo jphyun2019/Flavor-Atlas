@@ -167,7 +167,7 @@ export const pageEdge = () => memo('page', () => grid(8, 8, (x, y) => {
 }));
 
 /** Button: face, lit top, dark lip at the bottom. 10 x 10, slice 4, fill. */
-export const button = (face: string, hi: string, lo: string, out: string) => memo(`btn${face}`, () => grid(10, 10, (x, y) => {
+export const button = (face: string, hi: string, lo: string, out: string) => memo(`btn${face}${out}`, () => grid(10, 10, (x, y) => {
   const d = depth(x, y, 10, 10, 2);
   if (d < 0) return null;
   if (d === 0) return out;
@@ -232,6 +232,8 @@ export function installArt(): void {
   set('--a-btn', button('#c9563c', '#e8836a', '#8a3020', '#3a1408'));
   set('--a-cubby', cubby()); set('--a-ribbon', ribbon()); set('--a-tag', tag()); set('--a-tab', tab()); set('--a-board', board());
   set('--a-btn-dark', button('#4a3f37', '#62554b', '#2a231f', C.dLine));
+  set('--a-btn-lit', button('#4a3f37', '#62554b', '#2a231f', '#c99a4a'));   // a field being typed in
+  set('--a-x', closeX().toDataURL()); set('--a-down', downMark().toDataURL());
 }
 
 /* ---------- pantry silhouettes for ingredients not used yet (24 x 24) ---------- */
@@ -329,6 +331,20 @@ export function lantern(): HTMLCanvasElement {
 }
 
 export type { Ctx };
+
+/** Arrow on a field that opens a list, 9 x 6. */
+function downMark(): HTMLCanvasElement {
+  const { cv, c } = canvas(9, 6);
+  sprite(c, [
+    'kkkkkkkkk',
+    'kXXXXXXXk',
+    '.kXXXXXk.',
+    '..kXXXk..',
+    '...kXk...',
+    '....k....',
+  ], { k: C.iK, X: C.cream }, 0, 0);
+  return cv;
+}
 
 /** Close mark for panel headers, 10 x 10: a cream X with a dark outline. */
 export function closeX(): HTMLCanvasElement {

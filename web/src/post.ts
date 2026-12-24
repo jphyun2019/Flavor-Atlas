@@ -8,7 +8,7 @@ import { plateCanvas, spriteCanvas } from './spriteCanvas';
 import { STAR, burst, mid } from './fx';
 import { earnedFrom, earnedLine } from './game/postcard';
 import { toast } from './hud';
-import { simmer } from './icons';
+import { letter, simmer } from './icons';
 import { iHeart, inkHeart } from './heart';
 import { hop, play, stagger } from './motion';
 import { imgHtml, up } from './pix';
@@ -161,7 +161,7 @@ async function loadChefs(): Promise<void> {
   const r = await people().catch(e => { console.warn('chefs not loaded', e); return null; });
   if (t !== turn) return;
   lists = r;
-  if (r) rail(); else $('#post .prl').innerHTML = '<p class="ink">The chefs did not load.</p><button class="mb sm" data-a="again">Try again</button>';
+  if (r) rail(); else $('#post .prl').innerHTML = `<div class="pne">${letter()}<p class="ink">The chefs did not load.</p><button class="mb sm" data-a="again">Try again</button></div>`;
 }
 async function load(first: boolean): Promise<void> {
   const t = first ? ++turn : turn, el = $('#post'), box = el.querySelector<HTMLElement>('.pcs')!, older = el.querySelector<HTMLButtonElement>('.pmo')!;
@@ -182,7 +182,7 @@ async function load(first: boolean): Promise<void> {
     if (first) box.replaceChildren();
     const at = box.children.length;
     box.insertAdjacentHTML('beforeend', cardsHtml(r.posts));
-    if (first && !r.posts.length) box.innerHTML = `<div class="pne">${emptyHtml('following' in r ? r.following : 0, 'open' in r && r.open === true)}</div>`;
+    if (first && !r.posts.length) box.innerHTML = `<div class="pne">${letter()}${emptyHtml('following' in r ? r.following : 0, 'open' in r && r.open === true)}</div>`;
     if (first) rail();
     stagger([...box.children].slice(at), 40);
     lookAt(box);
@@ -190,7 +190,7 @@ async function load(first: boolean): Promise<void> {
   } catch (e) {
     console.warn('postcards not loaded', e);
     if (t !== turn) return;
-    if (first) box.innerHTML = '<div class="pne"><p class="ink">The postcards did not load.</p><button class="mb sm" data-a="again">Try again</button></div>';
+    if (first) box.innerHTML = `<div class="pne">${letter()}<p class="ink">The postcards did not load.</p><button class="mb sm" data-a="again">Try again</button></div>`;
     else toast('Older postcards did not load. Try again.');
   } finally { older.disabled = false; }
 }

@@ -97,9 +97,9 @@ function awardText(a: Award, dex: Dex): string {
     default: return 'Cooked it';
   }
 }
-/** Column spans (of 6) that spread n tiles over even rows of at most three, so every row fills the width. */
-function spans(n: number): number[] {
-  const rows = Math.ceil(n / 3), out: number[] = [];
+/** Column spans (of 6) that spread n tiles over even rows of at most `most`, so every row fills the width. */
+function spans(n: number, most = 3): number[] {
+  const rows = Math.ceil(n / most), out: number[] = [];
   for (let i = 0; i < rows; i++) {
     const k = Math.ceil((n - out.length) / (rows - i));
     for (let j = 0; j < k; j++) out.push(6 / k);
@@ -125,7 +125,8 @@ export async function celebrate(r: Reward, p: Party, sprite: HTMLCanvasElement, 
   const tag = r.pending ? 'Waits for approval' : r.approved ? 'Approved' : p.staple ? 'Staple' : p.firstCook ? 'New dish' : 'Cooked again';
   const light = rays(big);
   const shown = p.gains.slice(0, MAX_GAINS), more = p.gains.length - shown.length;
-  const awardSpans = spans(p.awards.length), gainSpans = spans(shown.filter(g => g.kind === 'ingredient').length);
+  // long names need the width of half a row
+  const awardSpans = spans(p.awards.length, innerWidth < 640 && p.awards.some(a => awardText(a, dex).length > 16) ? 2 : 3), gainSpans = spans(shown.filter(g => g.kind === 'ingredient').length);
   // the course and quests go two to a row, the odd one across
   const quests = shown.filter(oneBar), questSpan = (g: Gain) => (quests.length % 2 && g === quests[0] ? 6 : 3);
   const first: BarRun | undefined = p.runs[0], last = p.runs.at(-1);
@@ -225,7 +226,7 @@ export async function celebrate(r: Reward, p: Party, sprite: HTMLCanvasElement, 
     ], 420, { easing: 'ease-out' });
   }
   cover.hidden = true;
-  const puffing = skipped && RM ? 0 : window.setInterval(() => { const s = at(dish); steam(s.x, s.y - s.h * 0.3, 60, 2); }, 700);
+  const puffing = skipped && RM ? 0 : window.setInterval(() => { if (!$('#share').hidden) return; const s = at(dish); steam(s.x, s.y - s.h * 0.3, 60, 2); }, 700);
 
   const tagEl = q('.ptg'), nameEl = q('h2');
   showEl(tagEl); if (!skipped) void pop(tagEl);

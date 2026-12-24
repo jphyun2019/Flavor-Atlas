@@ -54,7 +54,7 @@ function cardHtml(i: Idea, place: boolean): string {
   const [name, native] = names.get(i.dish) ?? [i.dish, ''], H = hubOf(i.cuisine);
   return `<button class="tc" ${place ? `data-go="${esc(i.cuisine)}"` : `data-cook="${esc(i.dish)}"`}>`
     + (place ? `<span class="tf">${imgHtml(flagShort(i.cuisine), 'px')}<b>${esc(H.c.name)}</b></span>` : '')
-    + `<span class="tdp">${dishPicHtml(i.dish)}<span class="td">${esc(name)}</span></span>${!place && native && native !== name ? `<small>${esc(native)}</small>` : ''}<span class="tis">${ingsHtml(i)}</span></button>`;
+    + `<span class="tdp">${dishPicHtml(i.dish)}<span class="td">${esc(name)}</span></span>${!place && native && !native.toLowerCase().includes(name.toLowerCase()) ? `<small>${esc(native)}</small>` : ''}<span class="tis">${ingsHtml(i)}</span></button>`;
 }
 
 /** The course to the chosen land: its offer, or how far it is. */

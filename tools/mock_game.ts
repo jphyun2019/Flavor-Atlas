@@ -1,7 +1,7 @@
 // A signed-in game with a mocked backend (no Supabase, no AI, no key), for the scripts that take
 // screenshots (shots_cook.ts) and film animations (film.ts).
 import { createRequire } from 'node:module';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import CD from '../data/cuisine_data.json';
 import { dataFileState, inputsFromData } from '../web/src/game/fromData';
 import { coinsOf, derive } from '../web/src/game/rules';
@@ -12,6 +12,7 @@ import { arrange, buy, spentOn, type Owned } from '../web/src/game/shop';
 import { LEVEL_COST, levelFor } from '../web/src/game/tables';
 import { publicSave } from '../web/src/game/publicSave';
 import { recapPhoto } from './mock_recap';
+import { audit } from './ui_audit';
 import { socialMock, type SocialKind } from './mock_social';
 import { PICKED } from '../web/src/sprite/drafts';
 import { EXAMPLES } from '../web/src/sprite/examples';
@@ -114,6 +115,14 @@ export const uploads: Buffer[] = [];
 export async function page(b: any, w: number, h: number, opts: { pending?: number | null; reward?: unknown; spike?: boolean; clock?: boolean; signedOut?: boolean; /** Star counts to show instead of the scored ones. */ stars?: Record<string, number>; /** Start this far below a level. */ below?: [level: number, xp: number]; /** Photo uploads fail. */ noPhotos?: boolean; /** The new dish, cooked twice, was just approved. */ approved?: boolean; /** Pretend it is this day, with its quests (from 2026-12-28). */ day?: string; /** Cooks already logged that day. */ cooked?: string[]; /** On course to this land since three days before. */ course?: string; /** This bounty was taken twelve days before. */ bounty?: Goal; /** Coins on top of the scored ones. */ coins?: number; /** Already bought. */ shop?: Owned[]; /** Home pin. */ home?: [number, number]; /** The next cook brings the tenth star. */ reach?: boolean; /** Hour of the day on the map, 13 if left out. */ hour?: number; /** Month on the map from 1, now if left out. */ month?: number; /** Open /@<this>: 'mina' has the pretend save, 'broken' fails, the rest do not exist. */ visit?: string; /** Changes to the signed-in chef's profile. */ profile?: Row; /** What the visited chef shows. */ showHome?: boolean; /** The visited chef's profile is private and has not let the visitor in. */ closed?: boolean; /** What is on the Post page. */ social?: SocialKind; /** Postcards or chefs waiting on the admin page. */ reports?: unknown[] } = {}): Promise<any> {
   const p = await b.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: Number(process.env.SCALE ?? 1) });
   p.on('pageerror', (e: Error) => errs.push(e.message));
+  if (process.env.AUDIT) {
+    const shoot = p.screenshot.bind(p);
+    p.screenshot = async (o: { path?: string }) => {
+      const found = await p.evaluate(audit) as string[];
+      if (found.length) appendFileSync('build/audit.txt', `${o?.path ?? 'picture'} ${w}x${h}\n${found.map(f => `  ${f}`).join('\n')}\n`);
+      return shoot(o);
+    };
+  }
   if (opts.clock) await p.clock.install();
   // the save this page plays with; POST /api/cooks adds to it, and it survives the reload
   const on: Day | undefined = opts.day ? { day: opts.day, bounty: opts.bounty, courses: opts.course ? [{ land: opts.course, legs: [{ from: `${addDays(opts.day, -3)}T00:00:00Z`, day: addDays(opts.day, -3) }], n: 0 }] : [] } : undefined;

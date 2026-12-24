@@ -2,7 +2,7 @@
 // Cooked dishes show their sprite; dishes not cooked yet stay dark and locked (their sprite is drawn
 // only when first cooked). Rarity shows as the rim of the entry: plain, silver-blue, or gold, with gems.
 // No completion percentage: stars already measure progress. All counts come from the rules module.
-import { D, esc } from './core';
+import { D, esc, shortLand } from './core';
 import { ingName, ingPic, loadDex, type Dex } from './dex';
 import { DSPR as DSPR_ } from './sprites';
 import { dishes as dishes_ } from './world';
@@ -99,7 +99,7 @@ function render(): void {
     if (!mine.length) return '';
     return `<h4>${esc(r.name)}</h4>` + mine.map(x => {
       const got = entries!.get(x.id)!.filter(e => e.cooked).length;
-      return `<button class="cu${got ? '' : ' dim'}" data-cu="${esc(x.id)}"><span>${esc(x.name)}</span>${got ? `<b>${got}</b>` : ''}</button>`;
+      return `<button class="cu${got ? '' : ' dim'}" data-cu="${esc(x.id)}"><span>${esc(shortLand(x.name))}</span>${got ? `<b>${got}</b>` : ''}</button>`;
     }).join('');
   }).join('');
   const sections = ordered.map(c => {

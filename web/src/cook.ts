@@ -157,7 +157,7 @@ function searchHtml(): string {
       .map(d => byId.get(d.id) ?? { id: d.id, name: d.name, native: d.native, cuisine: d.cuisine, status: 'live', sprite: d.sprite });
   }
   return head('What did you cook?')
-    + `<div class="cb"><input id="cq" class="tx" type="search" autocomplete="off" spellcheck="false" maxlength="${NAME_MAX}" placeholder="Dish name, in any language" value="${esc(query)}">`
+    + `<div class="cb"><input id="cq" class="tx" type="search" autocomplete="off" spellcheck="false" maxlength="${NAME_MAX}" placeholder="Any dish, any language" value="${esc(query)}">`
     + `<div class="hits">${kept.length ? `<h4>Saved</h4>${kept.map(x => hitRow(x.p, x.from)).join('')}` : ''}${!query.trim() && list.length ? '<h4>Cooked often</h4>' : ''}${list.map(p => hitRow(p)).join('')}`
     + (query.trim() ? `<button class="hit new" data-a="new"><span class="plus">+</span><span class="nm"><b>It's not on the list</b><small>Propose it for the atlas</small></span></button>` : '')
     + '</div></div>';
@@ -255,9 +255,9 @@ function detailsHtml(t: Target, err = ''): string {
     + `${t.dish.native && t.dish.native !== t.dish.name ? `<small>${esc(t.dish.native)}</small>` : ''}`
     + `<span class="cz">${flagIcon(t.dish.cuisine)}<span>${esc(czName(t.dish.cuisine))}</span></span>${status ? `<span class="pend">${esc(status)}</span>` : ''}</div></div>`
     + `<label class="fl1" for="cd">When</label><select id="cd" class="tx">${dayOptions()}</select><p class="onc" data-course>${courseLine(t)}</p>`
-    + `<label class="fl1" for="cn">Note <span class="soft" data-who>${whoSees(t)}</span></label><textarea id="cn" class="tx" rows="3" maxlength="${NOTE_MAX}" placeholder="Less sugar next time"></textarea>`
-    + `<span class="fl1">Photo <span class="soft" data-who>${whoSees(t)}</span></span>${photoField(t)}${mapOpen() ? hushBox(t) : ''}`
-    + `<div class="ff">${err ? `<p class="ferr">${esc(err)}</p>` : '<span class="grow"></span>'}<button class="mb main" data-a="save">Save</button></div></div>`;
+    + `<label class="fl1" for="cn">Note <span class="soft" data-who>${whoSees(t)}</span></label><textarea id="cn" class="tx" rows="2" maxlength="${NOTE_MAX}" placeholder="Less sugar next time"></textarea>`
+    + `<span class="fl1">Photo <span class="soft" data-who>${whoSees(t)}</span></span>${photoField(t)}</div>`
+    + `<div class="ff foot">${mapOpen() ? hushBox(t) : ''}${err ? `<p class="ferr">${esc(err)}</p>` : '<span class="grow"></span>'}<button class="mb main" data-a="save">Save</button></div>`;
 }
 
 function takenHtml(t: Target, winner: SpriteData): string {

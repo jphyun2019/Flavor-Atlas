@@ -1,6 +1,6 @@
 // The title screen (main menu) and the chef form: sign-up after the first Google sign-in, and the
 // same form later for editing. Both sit over the live map; the HUD hides while either is open.
-import { D, esc } from './core';
+import { D, esc, shortLand } from './core';
 import { ApiError, needsSignup, player, saveProfile, signInGoogle, signOut, type PlayerProfile } from './player';
 import { closeX } from './art';
 import { flagImg, FLAGS, onFlagLoad } from './flags';
@@ -152,6 +152,7 @@ export function fillFlags(root: ParentNode): void {
 }
 onFlagLoad(() => { fillFlags($('#signup')); fillFlags($('#profile')); });
 
+const PICK_HOME = matchMedia('(pointer:coarse)').matches ? 'Tap the map' : 'Click the map';
 /** Open the chef form. `fresh` is sign-up (no way out but finishing or signing out). */
 export function showChefForm(fresh: boolean): void {
   const f = $('#signup'), prof = player().profile;
@@ -162,7 +163,7 @@ export function showChefForm(fresh: boolean): void {
   const groups = REGIONS.map(r => {
     const list = CUISINES.filter(c => c.region === r.id);
     return `<h4>${esc(r.name)}</h4>` + list.map(c =>
-      `<button type="button" class="cz${c.id === fav ? ' on' : ''}" data-c="${esc(c.id)}" aria-pressed="${c.id === fav}">${flagIcon(c.id)}<span>${esc(c.name)}</span></button>`).join('');
+      `<button type="button" class="cz${c.id === fav ? ' on' : ''}" data-c="${esc(c.id)}" aria-pressed="${c.id === fav}">${flagIcon(c.id)}<span>${esc(shortLand(c.name))}</span></button>`).join('');
   }).join('');
   f.innerHTML = `<div class="bh"><h2>${fresh ? 'New chef' : 'Edit chef'}</h2>`
     + (fresh ? '' : `<button class="x" type="button" aria-label="Close">${imgHtml(closeX(), 'px')}</button>`) + `</div>`
@@ -182,10 +183,10 @@ export function showChefForm(fresh: boolean): void {
     + `</form>`;
   const form = f.querySelector('form')!, input = form.querySelector<HTMLInputElement>('input[name=n]')!, uInput = form.querySelector<HTMLInputElement>('input[name=u]')!, errEl = form.querySelector('.ferr')!;
   const homeName = f.querySelector('#homeName')!, favName = f.querySelector('#favName')!, tag = f.querySelector<HTMLElement>('.mtag')!;
-  const showHome = () => { homeName.textContent = home ? (cuisineAt(home.x, home.y)?.name ?? 'At sea') : 'Click the map'; };
+  const showHome = () => { homeName.textContent = home ? (cuisineAt(home.x, home.y)?.name ?? 'At sea') : PICK_HOME; };
   const showFav = () => { favName.textContent = fav ? CUISINES.find(c => c.id === fav)?.name ?? '' : 'Pick one'; };
   showFav();
-  homeName.textContent = home ? '' : 'Click the map';
+  homeName.textContent = home ? '' : PICK_HOME;
 
   const mini = new MiniMap(640, (x, y) => { home = { x, y }; showHome(); }, name => {
     tag.hidden = !name;
