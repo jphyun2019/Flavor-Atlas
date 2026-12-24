@@ -1,7 +1,9 @@
 // The Post page: what a signed-in chef sees of others and does there. Every answer goes through `known` (chefs
 // this player may find and ask) or `openTo` (chefs whose map and postcards they may see). Hidden and blocked chefs
 // look the same as chefs who do not exist.
-import { personOf, publicPost, type Person, type PostView } from '../../src/game/publicPost.js';
+import { personOf, publicPost, type MailBoat, type Person, type PostView } from '../../src/game/publicPost.js';
+import { SHOP_PRICE } from '../../src/game/tables.js';
+import { kindOf } from '../../src/game/shop.js';
 import type { Result } from './handlers.js';
 import { photoState } from './photoCheck.js';
 import { isChef } from './posts.js';
@@ -32,16 +34,16 @@ async function blocksOf(s: Store, uid: string): Promise<{ mine: string[]; theirs
   return { mine: closed.has(uid) ? all.mine : [], theirs: all.theirs.filter(id => closed.has(id)) };
 }
 /** Which of these chefs `uid` may find by name, ask to follow and see in a list: no block either way. */
-async function known(s: Store, uid: string, ids: string[]): Promise<Map<string, OpenChef>> {
+async function known(s: Store, uid: string | null, ids: string[]): Promise<Map<string, OpenChef>> {
   if (!ids.length) return new Map();
-  const [people, blocks] = await Promise.all([s.profilesById([...new Set(ids)]), blocksOf(s, uid)]), no = new Set([...blocks.mine, ...blocks.theirs]);
+  const [people, blocks] = await Promise.all([s.profilesById([...new Set(ids)]), uid ? blocksOf(s, uid) : { mine: [], theirs: [] }]), no = new Set([...blocks.mine, ...blocks.theirs]);
   return new Map(people.flatMap(p => (isChef(p) && !no.has(p.id) ? [[p.id, p] as const] : [])));
 }
-/** Which of these chefs let `uid` see their map and postcards: public ones, and private ones who accepted them. */
-async function openTo(s: Store, uid: string, ids: string[]): Promise<Map<string, OpenChef>> {
+/** Which of these chefs let `uid` see their map and postcards: public ones, and private ones who accepted them. Null is anyone with a link. */
+async function openTo(s: Store, uid: string | null, ids: string[]): Promise<Map<string, OpenChef>> {
   const all = await known(s, uid, ids);
   if (![...all.values()].some(p => p.visibility !== 'public')) return all;
-  const follows = new Set((await s.following(uid)).map(f => f.player));
+  const follows = new Set(uid ? (await s.following(uid)).map(f => f.player) : []);
   return new Map([...all].filter(([id, p]) => p.visibility === 'public' || follows.has(id)));
 }
 async function chefNamed(s: Store, uid: string, name: unknown): Promise<OpenChef | null> {
@@ -65,18 +67,18 @@ async function peopleOf(s: Store, chefs: OpenChef[]): Promise<Map<string, Person
   return new Map(chefs.map(c => [c.id, personOf(c, xp.get(c.id) ?? 0)]));
 }
 
-/** Postcards as `uid` sees them; the ones they may not see are left out. */
-async function viewsOf(s: Store, uid: string, posts: PostRow[]): Promise<PostView[]> {
+/** Postcards as `uid` sees them (null: someone signed out); the ones they may not see are left out. */
+async function viewsOf(s: Store, uid: string | null, posts: PostRow[]): Promise<PostView[]> {
   if (!posts.length) return [];
   const [cooks, dishes, likes, saves, following, sources] = await Promise.all([
-    s.cooksById(posts.map(p => p.cook)), s.dishes([...new Set(posts.map(p => p.dish))]), s.likesOf(posts.map(p => p.id)), s.saves(uid), s.following(uid),
+    s.cooksById(posts.map(p => p.cook)), s.dishes([...new Set(posts.map(p => p.dish))]), s.likesOf(posts.map(p => p.id)), uid ? s.saves(uid) : [], uid ? s.following(uid) : [],
     s.postsById(posts.flatMap(p => p.after ?? [])),
   ]);
   const follows = new Set(following.map(f => f.player)), mine = new Set(posts.filter(p => p.player === uid).map(p => p.id));
   // your own card names everyone who liked it, any other only chefs you follow
   const named = likes.filter(l => l.player !== uid && (mine.has(l.post) || follows.has(l.player)));
   const [open, people] = await Promise.all([openTo(s, uid, [...posts, ...sources].map(p => p.player)), known(s, uid, named.map(l => l.player))]);
-  const me = await s.profile(uid);
+  const me = uid ? await s.profile(uid) : null;
   const authors = [...new Set(posts.map(p => p.player))].flatMap(id => (id === uid ? (me ? [me as OpenChef] : []) : open.get(id) ?? []));
   const standing = new Map((await s.standings(authors.map(a => a.id))).map(x => [x.player, x]));
   const cookOf = new Map(cooks.map(c => [c.id, c])), dishOf = new Map(dishes.filter(d => d.status === 'live').map(d => [d.id, d]));
@@ -106,6 +108,33 @@ export async function getFeed(s: Store, uid: string, before: string | null): Pro
   return ok({ posts: await viewsOf(s, uid, posts), next: next(posts), following: open.size });
 }
 
+/** One postcard by its link, or null: gone, hidden, or of a chef `uid` may not see (null: someone signed out). */
+export async function onePost(s: Store, uid: string | null, id: string): Promise<PostView | null> {
+  if (!UUID.test(id)) return null;
+  const [p] = await s.postsById([id]);
+  return p && p.postedAt && !p.hiddenAt ? (await viewsOf(s, uid, [p]))[0] ?? null : null;
+}
+/** GET view/<id> */
+export async function getView(s: Store, uid: string, id: string): Promise<Result> {
+  const post = await onePost(s, uid, id);
+  return post ? ok({ post }) : NO_POST;
+}
+
+/** Chefs whose newest postcard you have not seen, for the boats that bring them: at most three. */
+const BOATS = 3;
+async function boatsOf(s: Store, open: Map<string, OpenChef>, since: string): Promise<MailBoat[]> {
+  const fresh = (await s.postsBy([...open.keys()], null, PAGE)).filter(p => p.postedAt! > since);
+  const first = fresh.filter((p, i) => fresh.findIndex(q => q.player === p.player) === i).slice(0, BOATS);
+  if (!first.length) return [];
+  const dishes = await s.dishes(first.map(p => p.dish));
+  return (await Promise.all(first.map(async (p): Promise<MailBoat[]> => {
+    const d = dishes.find(x => x.id === p.dish && x.status === 'live'), c = open.get(p.player)!;
+    if (!d) return [];
+    const own = ((await s.progress(p.player))?.shop ?? []).filter(o => o.out && kindOf(o.item) === 'boat').sort((a, b) => SHOP_PRICE[b.item] - SHOP_PRICE[a.item])[0];
+    return [{ post: p.id, name: c.chefName, land: d.cuisines[0], boat: own?.item ?? null }];
+  }))).flat();
+}
+
 /** GET mine?before= : your own postcards, and those of chefs who cooked something they saved from you. */
 export async function getMine(s: Store, uid: string, before: string | null): Promise<Result> {
   const from = beforeOf(before), posts = await s.postsBy([uid], from, PAGE), views = await viewsOf(s, uid, posts);
@@ -121,7 +150,7 @@ export async function getMail(s: Store, uid: string): Promise<Result> {
   const [open, people] = await Promise.all([openTo(s, uid, following.map(f => f.player)), known(s, uid, [...fresh, ...asked].map(f => f.player))]);
   const chefs = [...open.keys()], count = (of: { player: string }[]) => of.filter(f => people.has(f.player)).length;
   const posts = chefs.length ? await s.countPosts(chefs, since) : 0;
-  return ok({ posts, followers: count(fresh), requests: count(asked), saved: await savedOf(s, uid, saves), counts: { followers: followers.length, following: following.length } });
+  return ok({ posts, boats: posts ? await boatsOf(s, open, since) : [], followers: count(fresh), requests: count(asked), saved: await savedOf(s, uid, saves), counts: { followers: followers.length, following: following.length } });
 }
 async function savedOf(s: Store, uid: string, saves: Awaited<ReturnType<Store['saves']>>) {
   if (!saves.length) return [];

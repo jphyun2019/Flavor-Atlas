@@ -10,6 +10,7 @@ import { stagger } from './motion';
 import { lockHtml, mapRewardHtml, openedHtml } from './opens';
 import { asEl, imgHtml } from './pix';
 import { currentState, player } from './player';
+import { mailOn, turnMail } from './mailboats';
 import { SWITCHES, isOn, turn, type Switch } from './sky';
 
 const $ = <T extends HTMLElement = HTMLElement>(s: string): T => document.querySelector(s) as T;
@@ -41,7 +42,7 @@ export async function openStars(): Promise<void> {
     return `<div class="nx${on ? '' : ' off'}"><span class="ms">${imgHtml(goldStar(), 'px')}${MAP_STARS[r]}</span><span>${mapRewardHtml(r)}</span>`
       + (!on ? `<span class="soft">${n} / ${MAP_STARS[r]}</span>` : SWITCHES.includes(r) ? `<button class="mb sm" data-sw="${r}" aria-pressed="${isOn(r)}">${isOn(r) ? 'On' : 'Off'}</button>` : '<span class="soft">Reached</span>') + '</div>';
   }).join('');
-  el.innerHTML = head('Stars') + `<div class="cb lvs"><div class="stt"><b>${num(n)} ${n === 1 ? 'star' : 'stars'}</b><span class="soft">from every land</span></div><section>${rows}</section></div>`;
+  el.innerHTML = head('Stars') + `<div class="cb lvs"><div class="stt"><b>${num(n)} ${n === 1 ? 'star' : 'stars'}</b><span class="soft">from every land</span></div><section>${rows}</section><section><h3>Post</h3><div class="nx"><span class="grow">Boats that bring postcards</span><button class="mb sm" data-sw="mail" aria-pressed="${mailOn()}">${mailOn() ? 'On' : 'Off'}</button></div></section></div>`;
   el.querySelector('.stt')!.prepend(asEl(goldStar(), '', 4));
   el.hidden = false;
   if (!el.classList.contains('turning')) stagger(el.querySelectorAll('.stt, .nx'), 30);
@@ -53,9 +54,10 @@ export function initLevelPages(): void {
     if (t.closest('.x')) { $(id).hidden = true; return; }
     if (t.closest('[data-a="share"]')) void import('./sharesheet').then(m => m.shareRank());
     if (!b) return;
-    const r = b.dataset.sw as Switch;
-    turn(r, !isOn(r));
-    b.textContent = isOn(r) ? 'On' : 'Off';
-    b.setAttribute('aria-pressed', String(isOn(r)));
+    const mail = b.dataset.sw === 'mail', r = b.dataset.sw as Switch;
+    if (mail) turnMail(!mailOn()); else turn(r, !isOn(r));
+    const on = mail ? mailOn() : isOn(r);
+    b.textContent = on ? 'On' : 'Off';
+    b.setAttribute('aria-pressed', String(on));
   });
 }

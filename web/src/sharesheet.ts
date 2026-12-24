@@ -3,8 +3,12 @@
 import { closeX } from './art';
 import { D, esc } from './core';
 import { ingPic, loadDex } from './dex';
-import { cookCaption, earnedLine, fileName, landCaption, rankCaption, type Earned } from './game/postcard';
+import { cookCaption, earnedFrom, earnedLine, fileName, landCaption, rankCaption, type Earned } from './game/postcard';
 import type { Party } from './game/party';
+import type { PostView } from './game/publicPost';
+import { spriteCanvas } from './spriteCanvas';
+import { storedSprite } from './sprite/stored';
+import type { SpriteData } from './sprite/types';
 import { hubOf } from './landpic';
 import { imgHtml } from './pix';
 import { currentState, photoUrls, player, type SavedProgress } from './player';
@@ -12,7 +16,7 @@ import { CARD, drawCard, type Card, type CardSize, type Chef, type CookCard, typ
 import { levelFor } from './game/tables';
 
 /** One card in the sheet. Several get a tab each. */
-interface Item { tab: string; card: Card; chef: Chef; caption: string; file: string; /** Fetches the cook's photo. */ photo?: () => Promise<Blob> }
+interface Item { tab: string; card: Card; chef: Chef; caption: string; file: string; /** Fetches the cook's photo. */ photo?: () => Promise<Blob>; /** The card's own page. */ link?: string }
 
 const $ = <T extends HTMLElement = HTMLElement>(s: string): T => document.querySelector(s) as T;
 const nameOf = (land: string) => (D.cuisines as { id: string; name: string; native: string }[]).find(c => c.id === land);
@@ -66,6 +70,13 @@ export async function shareCook(dish: { id: string; name: string; native: string
   const path = row.photo, stars = currentState().cuisines[dish.cuisine]?.stars ?? 0;
   const photo = path ? async () => { const url = (await photoUrls([path])).get(path); if (!url) throw new Error('no link'); const r = await fetch(url); if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.blob(); } : undefined;
   openSheet([await cookItem({ ...dish, land: dish.cuisine, sprite, note: row.note, date: row.cookedAt ? new Date(row.cookedAt) : null, photo }, { nth, staple: nth === 3 && currentState().dishes[dish.id]?.staple === true }, stars, chefNow())]);
+}
+/** One of your postcards, with the link that opens it on your map. */
+export async function sharePost(p: PostView): Promise<void> {
+  const [y, m, d] = p.date.split('-').map(Number), url = p.photo, base = myLink();
+  const photo = url ? async () => { const r = await fetch(url); if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.blob(); } : undefined;
+  const item = await cookItem({ ...p.dish, sprite: spriteCanvas(p.dish.id, storedSprite(p.dish.id, p.dish.sprite as SpriteData | null)), note: p.note, date: new Date(y, m - 1, d), photo }, earnedFrom(p.earned, p.dish.land, p.nth) ?? { nth: p.nth }, p.stars, chefNow());
+  openSheet([{ ...item, link: base ? `${base}/${p.id}` : undefined }]);
 }
 export function shareLand(land: string): void {
   const stars = currentState().cuisines[land]?.stars ?? 0, n = hubOf(land).dishes.length;
@@ -175,7 +186,7 @@ function openSheet(items: Item[]): void {
     if (b.dataset.t) { if (b.dataset.t === 'photo') photoOn = !photoOn; else noteOn = !noteOn; const t = b.dataset.t; void draw(); el.querySelector<HTMLElement>(`[data-t="${t}"]`)?.focus(); return; }
     const it = items[at];
     if (b.dataset.a === 'caption') say(await copy(it.caption) ? 'Caption copied.' : 'Could not copy the caption.');
-    if (b.dataset.a === 'link') say(await copy(link!) ? 'Link copied.' : 'Could not copy the link.');
+    if (b.dataset.a === 'link') say(await copy(items[at].link ?? link!) ? 'Link copied.' : 'Could not copy the link.');
     if (!blob) return;
     if (b.dataset.a === 'save') {
       const a = document.createElement('a'), url = URL.createObjectURL(blob);

@@ -1,6 +1,7 @@
 // Public pages: what a visitor may see of a chef, the preview tags for link crawlers, and the picture they show.
 import { publicSave, type PublicChef } from '../../src/game/publicSave.js';
-import { chefCard, countsOf, landAt, possessive, type CardDish } from './card.js';
+import type { PostView } from '../../src/game/publicPost.js';
+import { chefCard, countsOf, landAt, possessive, postCard, type CardDish } from './card.js';
 import { gridOf } from './spriteGen.js';
 import type { CatalogDish, Profile, Store } from './store.js';
 
@@ -29,13 +30,18 @@ export function cardOf({ chef, dishes }: { chef: PublicChef; dishes: CatalogDish
   return chefCard(chef, drawn.sort((a, b) => chef.dishes[b.id].cooks - chef.dishes[a.id].cooks || a.id.localeCompare(b.id)));
 }
 
+/** The preview picture of one postcard: the drawn dish on its land, never the photo or the note. */
+export function cardOfPost(p: PostView): Uint8Array {
+  return postCard({ land: p.dish.land, dish: p.dish.name, chef: p.chef.name, username: p.chef.username, stars: p.stars, grid: gridOf({ id: p.dish.id, sprite: p.dish.sprite } as CatalogDish) });
+}
+
 const esc = (t: string) => t.replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 /** The page a link crawler reads. People never get it: they are sent the game itself (vercel.json). */
-export function linkPage(c: PublicChef, origin: string): string {
-  const n = countsOf(c), title = esc(possessive(c.chefName)), url = `${origin}/@${c.username}`, about = esc(`${c.rank}, level ${c.level}. ${n.dishes} from ${n.lands}, ${n.stars}.`);
+export function linkPage(c: PublicChef, origin: string, post?: PostView): string {
+  const n = countsOf(c), title = esc(post ? `${post.dish.name}, cooked by ${c.chefName}` : possessive(c.chefName)), at = `${c.username}${post ? `/${post.id}` : ''}`, url = `${origin}/@${at}`, about = esc(`${c.rank}, level ${c.level}. ${n.dishes} from ${n.lands}, ${n.stars}.`);
   const tag = (k: string, v: string) => `<meta property="${k}" content="${v}">`;
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>${title}</title><meta name="description" content="${about}">`
     + tag('og:type', 'website') + tag('og:site_name', 'Flavor Atlas') + tag('og:title', title) + tag('og:description', about) + tag('og:url', url)
-    + tag('og:image', `${origin}/api/social/card/${c.username}.png`) + tag('og:image:width', '1200') + tag('og:image:height', '630') + tag('og:image:alt', title)
+    + tag('og:image', `${origin}/api/social/card/${at}.png`) + tag('og:image:width', '1200') + tag('og:image:height', '630') + tag('og:image:alt', title)
     + `<meta name="twitter:card" content="summary_large_image"></head><body><a href="${url}">${title}</a></body></html>`;
 }

@@ -12,6 +12,7 @@ import { dishLabel, nameLabel } from './landmark';
 import { drawLife, drawLitHouse, houseOf, plotBox } from './grow';
 import { litShape } from './pix';
 import { drawBalloons, drawBought, drawCranes, drawHome, drawPets, drawSwimming, drawTravel } from './fleet';
+import { drawLetters, drawMail } from './mailboats';
 import { drawDusk, drawLighthouses, drawLights, sky } from './sky';
 import { drawLeaves, drawLightning, drawWeather, drawWet } from './weather';
 import { drawAurora, drawCompass, drawFallingStars, drawSerpent } from './wonders';
@@ -58,6 +59,7 @@ function draw(){
   // wake: a fading trail of pixels behind the stern
   for(let k=1;k<=6;k++){const d=(6+k*5)*FS,a=.62-k*.08,wx=Math.round((o.x-cx*d)/FS)*FS,wy=Math.round((o.y+s_*.22-sy*d)/FS)*FS,sp=Math.round(k*.6+1)*FS;c.fillStyle=`rgba(255,255,255,${a})`;c.fillRect(wx-sp,wy-sp*.5,FS*2,FS);c.fillRect(wx+sp,wy+sp*.5,FS*2,FS)}
   {const hull=cx<0?WSPR.boatL:WSPR.boat;if(o.bought)drawBought(c,o,X,Y+bob,cx<0,T);else if(o.of)c.drawImage(flagBoat(o.of.id,hull,cx<0,RM?0:Math.floor(T*4+o.p)),X-BOAT_CX*FS,Y-BOAT_CY*FS+bob,BOAT_W*FS,BOAT_H*FS);else c.drawImage(hull,X-s_/2,Y-s_/2+bob,s_,s_)}const ph=RM?0:(T*1.2+o.p)%2,rr=Math.round((s_*.3+ph*FS*3)/FS)*FS;c.fillStyle=`rgba(255,255,255,${.6-ph*.28})`;c.fillRect(X-rr,Y+s_*.22+bob,rr*2,FS)}
+ drawMail(c,T,inV);
  // surface strokes: designed 4-frame shimmer, one per jittered cell, tinted by depth
  {const Gs=46,st=V.S<.22?3:V.S<.4?2:1,gx0=Math.floor(vx0/Gs)-1,gx1=Math.ceil(vx1/Gs)+1,gy0=Math.floor(vy0/Gs)-1,gy1=Math.ceil(vy1/Gs)+1;
   for(let gy=gy0;gy<=gy1;gy+=st)for(let gx=gx0;gx<=gx1;gx+=st){const h=hash(gx+500,gy+500);if(h<.3)continue;const x=gx*Gs+hash(gy+9,gx+3)*Gs,y=gy*Gs+hash(gx+7,gy+11)*Gs;const dp=depthAtW(x,y);if(dp<6)continue;
@@ -158,6 +160,7 @@ function draw(){
  for(const L of dl){let box=[L.x+2,L.y+2,L.x+L.lb.cssW-2,L.y+L.lb.cssH-2];if(!L.pri&&placed.some(q=>hitR(box,q)))continue;
   if(L.pri){for(let n=0;n<4;n++){const q=placed.find(q=>hitR(box,q));if(!q)break;const dy=q[3]-box[1]+2;L.y+=dy;box=[box[0],box[1]+dy,box[2],box[3]+dy]}}placed.push(box);
   c.globalAlpha=L.a;c.drawImage(L.lb,L.x,L.y,L.lb.cssW,L.lb.cssH);c.globalAlpha=1}
+ drawLetters(c,T,P2,V.S,cw,ch);
  drawOver(c,P2,V.S*FS);
 }
 export { label, banner, corners, draw, clearDishLabels };

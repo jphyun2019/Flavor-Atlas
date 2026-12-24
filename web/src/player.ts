@@ -13,7 +13,7 @@ import { storedSprite } from './sprite/stored';
 import type { SpriteData, Step } from './sprite/types';
 import { closeCover } from './cover';
 import { stateOf, type PublicChef } from './game/publicSave';
-import { visitName } from './visitname';
+import { visitCard, visitName } from './visitname';
 
 /** A cooked dish in the shape the map modules read (that of cuisine_data.json's dishes). */
 export interface MapDish {
@@ -51,7 +51,7 @@ interface Player {
   /** Set on another chef's map: the page's player is then that chef, and signedIn is false. */
   visiting: Visit | null;
 }
-export interface Visit { username: string; /** null: no such chef, or their map is not open to the visitor (`look.closed`). */ chef: PublicChef | null; /** The map could not be fetched. */ failed: boolean; /** The visitor has a map of their own. */ viewer: boolean; /** How the visitor and this chef stand; null when signed out. */ look: Look | null; counts: Counts | null }
+export interface Visit { username: string; /** null: no such chef, or their map is not open to the visitor (`look.closed`). */ chef: PublicChef | null; /** The map could not be fetched. */ failed: boolean; /** The visitor has a map of their own. */ viewer: boolean; /** How the visitor and this chef stand; null when signed out. */ look: Look | null; counts: Counts | null; /** The postcard the link points at. */ card: string | null }
 export interface Look { me: boolean; follows: boolean; /** Waits for them to accept. */ asked: boolean; blocked: boolean; /** The visitor's own profile is private. */ canBlock: boolean; /** Theirs is. */ closed: boolean; name: string }
 export interface Counts { followers: number; following: number }
 export interface AiLeft { checks: number | null; sprites: number | null }
@@ -121,7 +121,7 @@ async function loadVisit(db: SupabaseClient | null, username: string): Promise<v
   const nobody: Player = { signedIn: false, profile: null, dishes: [], state: EMPTY(), gold: 0, loadFailed: false, ...NOBODY };
   // kept only for what a visitor can do here (follow, block, report); signedIn stays false
   session = (await db?.auth.getSession().catch(() => null))?.data.session ?? null;
-  const viewer = Boolean(session), none: Visit = { username, chef: null, failed: false, viewer, look: null, counts: null };
+  const viewer = Boolean(session), none: Visit = { username, chef: null, failed: false, viewer, look: null, counts: null, card: visitCard(location.pathname) };
   P = { ...nobody, visiting: none };
   if (!username) return;
   try {

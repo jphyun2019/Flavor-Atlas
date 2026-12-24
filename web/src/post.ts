@@ -15,7 +15,8 @@ import { imgHtml, up } from './pix';
 import { ApiError, player } from './player';
 import { drawPaper, type Photo } from './postcard';
 import { askReport } from './report';
-import { answer, feed, findChefs, follow, like, mail, mailed, markSeen, mine, people, save, setBlock, unsave, type Follow, type PostView } from './social';
+import { readMail } from './mailboats';
+import { answer, feed, findChefs, follow, like, mail, mailed, markSeen, mine, onePost, people, save, setBlock, unsave, type Follow, type PostView } from './social';
 import { storedSprite } from './sprite/stored';
 import type { SpriteData } from './sprite/types';
 
@@ -23,7 +24,7 @@ const $ = <T extends HTMLElement = HTMLElement>(s: string): T => document.queryS
 type Tab = 'following' | 'yours' | 'chefs';
 let act: { /** Coins fly from a pressed button to the count. */ paid: (from: { x: number; y: number }, coins: number) => void; edit: () => void };
 /** Whether this player can block: their own profile is private. */
-const closed = () => player().profile?.visibility === 'private';
+const closed = () => player().visiting?.look?.canBlock ?? player().profile?.visibility === 'private';
 let tab: Tab = 'following', next: string | null = null, turn = 0, fresh = 0, busy = false;
 const posts = new Map<string, PostView>();
 let lists: Awaited<ReturnType<typeof people>> | null = null, after: PostView[] = [], found: Follow[] | null = null;
@@ -78,16 +79,17 @@ const lookAt = (box: ParentNode) => box.querySelectorAll('[data-card]:not(:has(c
 
 /* ---------- html ---------- */
 function likeHtml(p: PostView): string {
+  const guest = !player().signedIn && !player().visiting?.viewer;
   const heart = `${imgHtml(iHeart(p.liked || (p.mine && p.likes > 0)), 'px')}<span>${p.likes}</span>`;
-  return p.mine ? `<span class="pcl" aria-label="${p.likes} ${p.likes === 1 ? 'like' : 'likes'}">${heart}</span>`
+  return p.mine || guest ? `<span class="pcl" aria-label="${p.likes} ${p.likes === 1 ? 'like' : 'likes'}">${heart}</span>`
     : `<button class="mb sm pcl" data-a="like" aria-pressed="${p.liked}" aria-label="Like, ${p.likes} so far">${heart}</button>`;
 }
 /** A card with its buttons; `more` are the others of that chef from the same day, stacked under it. */
 function cardHtml(p: PostView, more: PostView[] = []): string {
   const who = names(p.likers, p.likes);
   return `<article class="pcd${more.length ? ' pile' : ''}" data-id="${p.id}"><div class="pcv" data-card="${p.id}">${p.liked ? stampHtml() : ''}</div>`
-    + `<div class="pca">${likeHtml(p)}${p.mine ? '' : `<button class="mb sm" data-a="save" aria-pressed="${p.saved}">${p.saved ? 'Saved' : 'Save dish'}</button>`
-      + `<a class="mb sm" href="/@${esc(p.chef.username)}">Visit map</a><button class="mb sm dots" data-a="more" aria-label="${closed() ? 'Report or block' : 'Report'} ${esc(p.chef.name)}"><i></i></button>`}</div>`
+    + `<div class="pca">${likeHtml(p)}${p.mine ? '<button class="mb sm" data-a="share">Share</button>' : !player().signedIn && !player().visiting?.viewer ? '' : `<button class="mb sm" data-a="save" aria-pressed="${p.saved}">${p.saved ? 'Saved' : 'Save dish'}</button>`
+      + `${player().visiting ? '' : `<a class="mb sm" href="/@${esc(p.chef.username)}">Visit map</a>`}<button class="mb sm dots" data-a="more" aria-label="${closed() ? 'Report or block' : 'Report'} ${esc(p.chef.name)}"><i></i></button>`}</div>`
     + `<div class="pcn"></div>${p.after ? `<p class="soft">After ${chefLink(p.after)}</p>` : ''}${who ? `<p class="soft pcw">${esc(who)}</p>` : ''}`
     + (more.length ? `<button class="mb sm" data-a="spread">${more.length} more from ${p.mine ? 'you' : esc(p.chef.name)} on ${shortDay(p.date)}</button>` : '') + '</article>';
 }
@@ -229,7 +231,7 @@ async function press(b: HTMLElement, card: HTMLElement, p: PostView): Promise<vo
       void play(paper.querySelector('.pch')!, [{ transform: 'scale(2.4)', opacity: 0 }, { transform: 'scale(1)', opacity: 1 }], 140, { easing: 'ease-in' })
         .then(() => play(paper, [{ translate: '0 4px' }, { translate: '0 -2px' }, { translate: '0 0' }], 140, { easing: 'steps(3)' }));
     }
-    try { const coins = await like(p.id, on); if (coins) act.paid(mid(card.querySelector<HTMLElement>('.pcl')!), coins); } catch (e) { flip(!on); failed(e); }
+    try { const coins = await like(p.id, on); if (coins && !player().visiting) act.paid(mid(card.querySelector<HTMLElement>('.pcl')!), coins); } catch (e) { flip(!on); failed(e); }
     return;
   }
   if (a === 'save') {
@@ -238,8 +240,7 @@ async function press(b: HTMLElement, card: HTMLElement, p: PostView): Promise<vo
     // the same dish can be on several cards
     for (const q of posts.values()) if (q.dish.id === p.dish.id) {
       q.saved = on;
-      const s = $('#post').querySelector(`[data-id="${q.id}"] [data-a="save"]`);
-      if (s) { s.textContent = on ? 'Saved' : 'Save dish'; s.setAttribute('aria-pressed', String(on)); }
+      for (const s of document.querySelectorAll(`[data-id="${q.id}"] [data-a="save"]`)) { s.textContent = on ? 'Saved' : 'Save dish'; s.setAttribute('aria-pressed', String(on)); }
     }
     if (on) { void hop(b, 6); const m = mid(b); burst(m.x, m.y, { n: 6, frames: STAR, speed: 200, life: 0.5, from: 20 }); toast(`${p.dish.name} is on your saved dishes, in Travel and when you log a cook.`); }
     return;
@@ -256,7 +257,8 @@ async function press(b: HTMLElement, card: HTMLElement, p: PostView): Promise<vo
     added[0]?.querySelector<HTMLElement>('button,a')?.focus({ preventScroll: true });
     return;
   }
-  if (a === 'more') askReport({ name: p.chef.name, username: p.chef.username, post: p.id, canBlock: closed(), blocked: () => { toast(`${p.chef.name} is blocked.`); void load(true); } });
+  if (a === 'more') askReport({ name: p.chef.name, username: p.chef.username, post: p.id, canBlock: closed(), blocked: () => { toast(`${p.chef.name} is blocked.`); closeCard(); if (!$('#post').hidden) void load(true); } });
+  if (a === 'share') void import('./sharesheet').then(m => m.sharePost(p));
 }
 async function onFollow(b: HTMLButtonElement, name: string): Promise<void> {
   b.disabled = true;
@@ -292,8 +294,34 @@ function onSearch(q: string): void {
   }, 220);
 }
 
+/* ---------- one card over the map: from a boat or a link ---------- */
+let closeCard = (): void => {};
+export function openCard(p: PostView): void {
+  const el = $('#pcard'), back = document.activeElement as HTMLElement | null;
+  posts.set(p.id, p);
+  el.innerHTML = `<div class="bh"><h2>${esc(p.mine ? 'Your postcard' : `From ${p.chef.name}`)}</h2><button class="x" aria-label="Close">${imgHtml(closeX(), 'px')}</button></div><div class="cb pob">${cardHtml(p)}</div>`;
+  const key = (e: KeyboardEvent) => { if (e.key === 'Escape' && $('#note').hidden && $('#share').hidden) { e.stopPropagation(); closeCard(); } };
+  closeCard = () => { el.hidden = true; removeEventListener('keydown', key, true); back?.focus(); closeCard = () => {}; };
+  addEventListener('keydown', key, true);
+  el.hidden = false;
+  el.querySelector<HTMLElement>('.x')!.focus();
+  void paint(el.querySelector<HTMLElement>('[data-card]')!).catch(x => console.error('card not drawn', x));
+}
+/** The card a boat brought; the boat leaves with it. */
+export async function openMail(id: string): Promise<void> {
+  try { openCard(await onePost(id)); } catch (e) { failed(e); if (!(e instanceof ApiError && e.status === 404)) return; }
+  readMail(id);
+}
+
 export function initPost(a: typeof act): void {
   act = a;
+  $('#pcard').addEventListener('click', async e => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button'), card = b?.closest<HTMLElement>('.pcd'), p = card && posts.get(card.dataset.id!);
+    if (b?.classList.contains('x')) { closeCard(); return; }
+    if (!b || !card || !p || busy) return;
+    busy = true;
+    try { await press(b, card, p); } finally { busy = false; }
+  });
   const el = $('#post');
   el.addEventListener('input', e => { if ((e.target as HTMLElement).id === 'pq') onSearch((e.target as HTMLInputElement).value); });
   el.addEventListener('click', async e => {

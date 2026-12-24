@@ -122,18 +122,35 @@ export const countsOf = (c: PublicChef): { dishes: string; lands: string; stars:
   stars: many(Object.values(c.cuisines).reduce((n, x) => n + x.stars, 0), 'star'),
 });
 
-/** `dishes`: the chef's drawn dishes, most cooked first; the icon is found among them. */
-export function chefCard(c: PublicChef, dishes: CardDish[]): Uint8Array {
-  const land = bestLand(c), bd = new Board(decodePng(picture(land)).px);
-  const here = dishes.filter(d => d.land === land).slice(0, 5);
-  spots(land, here.length).forEach(([x, y], i) => { bd.shadow(x, y + 10, 9); bd.sprite(here[i].grid, x - 12, y - 12); });
-
-  // a wooden sign across the foot, lit from above
+/** A wooden sign across the foot, lit from above. */
+function sign(bd: Board): void {
   bd.rect(0, PLATE_Y, CARD_W, CARD_H - PLATE_Y, '#2a1a10');
   bd.rect(0, PLATE_Y + 1, CARD_W, CARD_H - PLATE_Y, '#8a5630');
   bd.rect(0, PLATE_Y + 1, CARD_W, 2, '#c08850');
   bd.rect(0, PLATE_Y + 5, CARD_W, CARD_H, '#4a2c18');
   bd.rect(0, PLATE_Y + 6, CARD_W, CARD_H, '#5c3a20');
+}
+/** One postcard: its dish large on its land, and who cooked it. */
+export function postCard(p: { land: string; dish: string; chef: string; username: string; stars: number; grid: Grid | null }): Uint8Array {
+  const bd = new Board(decodePng(picture(Object.hasOwn(loadLands().corner, p.land) ? p.land : 'italian')).px), k = 5, x0 = Math.round((CARD_W - SZ * k) / 2), y0 = PLATE_Y - SZ * k - 6;
+  if (p.grid) { bd.shadow(CARD_W / 2, y0 + SZ * k - 6, 44); bd.sprite(p.grid, x0, y0, k); }
+  sign(bd);
+  const fit = (t: string, most: number, face: Face, scale: number) => { let s = [...t]; if (widthOf(t, face, scale) <= most) return t; while (s.length && widthOf(`${s.join('')}...`, face, scale) > most) s = s.slice(0, -1); return `${s.join('').trimEnd()}...`; };
+  const B = 'Galmuri11-Bold', big = widthOf(p.dish, B, 2) <= CARD_W - 32 ? 2 : 1, name = fit(p.dish, CARD_W - 32, B, big), base = PLATE_Y + (big === 2 ? 34 : 30), y = PLATE_Y + 54;
+  bd.text(name, 16 + big, base + big, '#24130b', B, big);
+  bd.text(name, 16, base, '#fff3d6', B, big);
+  const site = 'Flavor Atlas', end = CARD_W - 12 - widthOf(site, 'Galmuri11', 1);
+  bd.text(fit(`Cooked by ${canWrite(p.chef, 'Galmuri11') ? p.chef : `@${p.username}`}`, end - 32, 'Galmuri11', 1), 16, y, '#ecd2a6', 'Galmuri11');
+  bd.text(site, end, y, '#c99a64', 'Galmuri11');
+  return encodeRgba(bd.px, CARD_W, CARD_H, 3);
+}
+
+/** `dishes`: the chef's drawn dishes, most cooked first; the icon is found among them. */
+export function chefCard(c: PublicChef, dishes: CardDish[]): Uint8Array {
+  const land = bestLand(c), bd = new Board(decodePng(picture(land)).px);
+  const here = dishes.filter(d => d.land === land).slice(0, 5);
+  spots(land, here.length).forEach(([x, y], i) => { bd.shadow(x, y + 10, 9); bd.sprite(here[i].grid, x - 12, y - 12); });
+  sign(bd);
 
   // the icon in its frame, over the edge of the sign
   const top = [...dishes].find(d => d.id === c.avatarDish) ?? dishes[0], fx = 14, fy = PLATE_Y - 14;

@@ -100,7 +100,7 @@ const fleet = boats as Boat[];
 const land = (id: string) => (HB as Record<string, Hub>)[id];
 
 /** The open water nearest a point whose depth lies between two bounds, clear of the spots taken. */
-function seaBy(x: number, y: number, d0: number, d1: number, taken: { x: number; y: number }[], apart: number): { x: number; y: number } | null {
+export function seaBy(x: number, y: number, d0: number, d1: number, taken: { x: number; y: number }[], apart: number): { x: number; y: number } | null {
   let best: { x: number; y: number } | null = null, bd = Infinity;
   for (let Y = 60; Y < WH - 60; Y += 26) for (let X = 60; X < WW - 60; X += 26) {
     const d = Math.hypot(X - x, Y - y);

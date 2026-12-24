@@ -200,9 +200,9 @@ Design: `docs/superpowers/specs/2026-12-23-sharing-design.md` (approved 2026-12-
 1. Public map at `/@username`: done, live 2026-12-23 (PR 25, migration `public_profiles` applied).
 2. Share cards: the postcard and its relatives, share sheet. Done, live 2026-12-23 (PR 26).
 3. Post page: feed, follow, like, save, the "keep private" switch, photo check, block and report. Done, live 2026-12-23
-   (PR 27, migration `posts` applied). Public and private profiles (follow requests, blocking only for private ones): built,
-   waiting for Jonny's OK; migration `follow_requests` goes on the live database before the merge. Left for a second part: the boats of chefs
-   you follow on your map, and a link to one postcard (`/@name/<post id>`).
+   (PR 27, migration `posts` applied). Public and private profiles (follow requests,
+   blocking only for private ones): done, live 2026-12-23 (PR 28, migration `follow_requests` applied). Second part, a link to one
+   postcard (`/@name/<post id>`) and the boats of chefs you follow on your map: built, no database change.
 4. Monthly recap.
 
 ## Phase 9: "Tell the chef" in the site

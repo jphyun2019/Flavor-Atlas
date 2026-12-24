@@ -8,6 +8,8 @@ import { hopDish, hopHub, mapDust, squashDish, tapLand, tapWater } from './mapfx
 import { $, esc } from './core';
 import { focusOn, select } from './ui';
 import { dropDish } from './physics';
+import { mailAt } from './mailboats';
+import { openMail } from './post';
 /* interaction */
 st.sel=null;let hover=null;const ptrs=new Map();let pan=null,pinch=null,down=null,drag=null;
 const sDish=o=>Math.max(o.w*V.S,24)*o.sc;
@@ -23,7 +25,7 @@ cv.addEventListener('pointerdown',e=>{
  cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.offsetX,y:e.offsetY});st.anim=null;st.zt=null;st.inert=null;tip.hidden=true;
  if(ptrs.size===2){pan=null;down=null;const[a,b]=[...ptrs.values()],m=[(a.x+b.x)/2,(a.y+b.y)/2];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),S:V.S,w:U(...m)};return}
  const forcePan=e.shiftKey||e.button===1||e.button===2;let __p=null;
- const h=forcePan?null:(hit(e.offsetX,e.offsetY)||landAt(e.offsetX,e.offsetY));down={x:e.offsetX,y:e.offsetY,h,m:0};
+ const h=forcePan||mailAt(e.offsetX,e.offsetY)?null:(hit(e.offsetX,e.offsetY)||landAt(e.offsetX,e.offsetY));down={x:e.offsetX,y:e.offsetY,h,m:0};
  if(h&&h.kind==='dish'){const w=U(e.offsetX,e.offsetY);drag={o:h,dx:h.x-w[0],dy:h.y-w[1]};pan=null}
  else pan={x:e.offsetX,y:e.offsetY,cx:V.cx,cy:V.cy};
  cv.classList.add('grab');
@@ -34,6 +36,7 @@ cv.addEventListener('pointermove',e=>{
  if(down)down.m=Math.max(down.m,Math.hypot(e.offsetX-down.x,e.offsetY-down.y));
  if(drag){if(down&&down.m>=5){const w=U(e.offsetX,e.offsetY);drag.o.held=true;drag.o.x=w[0]+drag.dx;drag.o.y=w[1]+drag.dy;drag.o.vx=drag.o.vy=0;tip.hidden=true}return}
  if(pan){const now=performance.now(),dt=Math.max(1,now-(pan.t||now-16));pan.vx=(e.offsetX-(pan.lx??pan.x))/dt*16;pan.vy=(e.offsetY-(pan.ly??pan.y))/dt*16;pan.lx=e.offsetX;pan.ly=e.offsetY;pan.t=now;V.cx=pan.cx-(e.offsetX-pan.x)/V.S;V.cy=pan.cy-(e.offsetY-pan.y)/V.S;return}
+ const mail=mailAt(e.offsetX,e.offsetY);if(mail){hover=null;cv.classList.add('pt');showTip(null);return}
  hover=hit(e.offsetX,e.offsetY);const l=hover?null:landAt(e.offsetX,e.offsetY);
  cv.classList.toggle('pt',!!hover);showTip(hover||(l&&!l.disc?l:null),e.offsetX,e.offsetY);
 });
@@ -46,7 +49,8 @@ function tapFx(d){const[wx,wy]=U(d.x,d.y),h=d.h;if(h&&h.kind==='dish'){hopDish(h
 function endPtr(e){
  ptrs.delete(e.pointerId);cv.classList.remove('grab');
  if(pinch){if(ptrs.size<2)pinch=null;return}
- if(down&&down.m<5){tapFx(down);select(down.h);if(down.h)focusOn(down.h)}
+ const mail=down&&down.m<5&&mailAt(down.x,down.y);if(mail){tapWater(...U(down.x,down.y),FS);void openMail(mail.post)}
+ else if(down&&down.m<5){tapFx(down);select(down.h);if(down.h)focusOn(down.h)}
  if(drag){const o=drag.o;if(o.held){o.held=false;dropDish(o);squashDish(o);mapDust(o.x,o.y+o.w*.4,FS,6)}drag=null}
  if(pan&&pan.t&&performance.now()-pan.t<80&&Math.hypot(pan.vx,pan.vy)>1)st.inert={vx:pan.vx,vy:pan.vy};
  pan=null;down=null;
