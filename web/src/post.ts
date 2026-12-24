@@ -116,7 +116,7 @@ const opened = new Set<string>();
 function listHtml(key: string, title: string, rows: string[], none = ''): string {
   if (!rows.length) return none && `<section class="pls"><h4>${title}</h4><p class="soft">${none}</p></section>`;
   const all = opened.has(key) || rows.length <= SHORT + 2;
-  return `<section class="pls"><h4>${title}</h4><ul>${(all ? rows : rows.slice(0, SHORT)).join('')}</ul>${all ? '' : `<button class="lnk" data-open="${key}">Show all ${rows.length}</button>`}</section>`;
+  return `<section class="pls ${key}"><h4>${title}</h4><ul>${(all ? rows : rows.slice(0, SHORT)).join('')}</ul>${all ? '' : `<button class="lnk" data-open="${key}">Show all ${rows.length}</button>`}</section>`;
 }
 function chefsHtml(): string {
   if (found) return found.length ? `<section class="pls"><ul>${found.map(c => chefRow(c)).join('')}</ul></section>` : '<p class="soft">No chef with an open map has a username like that.</p>';

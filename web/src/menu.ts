@@ -120,7 +120,7 @@ function hideMenu(): void {
 
 /* ---------- chef form: name, home, favorite cuisine ---------- */
 /** Everyone or Only me, the one pressed in red. */
-const WHO_TEXT = { public: 'Anyone can see your map and follow you. You can report chefs, but not block them.', private: 'Only followers you accept see your map and postcards. You can block chefs.' };
+const WHO_TEXT = { public: 'Anyone can see your map and follow you. You cannot block chefs.', private: 'Only followers you accept see your map. You can block chefs.' };
 export const whoHtml = (open: boolean): string => `<span class="seg who2">${[['public', 'Public'], ['private', 'Private']].map(([k, name]) => `<button type="button" data-who="${k}" class="${(k === 'public') === open ? 'on' : ''}" aria-pressed="${(k === 'public') === open}">${name}</button>`).join('')}</span><p class="soft whot">${WHO_TEXT[open ? 'public' : 'private']}</p>`;
 export function onWho(root: HTMLElement, pick: (open: boolean) => void): void {
   root.querySelectorAll<HTMLElement>('[data-who]').forEach((b, _i, all) => {
