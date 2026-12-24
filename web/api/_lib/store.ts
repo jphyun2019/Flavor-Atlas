@@ -196,6 +196,7 @@ export interface Profile {
   homeY: number | null;
   favoriteCuisine: string | null;
   /** Who may open their map; null: not asked yet, which counts as private. */
+  /** private: only followers they accepted see their map and postcards. null: not asked yet, open to nobody. */
   visibility: 'public' | 'private' | null;
   /** Visitors see the home, in the middle of its land. */
   showHome: boolean;
@@ -317,9 +318,15 @@ export interface Store {
   patchPost(id: string, patch: Partial<Pick<PostRow, 'postedAt' | 'earned' | 'nth' | 'photoOk' | 'photoNo' | 'photoTries' | 'hiddenAt'>>): Promise<void>;
   deletePost(cook: string): Promise<void>;
 
-  follow(player: string, chef: string, now: string): Promise<void>;
+  /** `pending`: a request that chef still has to accept. A follow already there stays as it is. */
+  follow(player: string, chef: string, now: string, pending: boolean): Promise<void>;
+  /** Accepts one chef's request, or all of them; the time becomes `now`. */
+  acceptFollows(player: string, now: string, follower?: string): Promise<void>;
+  /** Requests that wait: the ones this player sent, and the ones they got. */
+  followRequests(player: string): Promise<{ sent: Dated[]; got: Dated[] }>;
   unfollow(player: string, chef: string): Promise<void>;
   /** Newest first. */
+  /** Accepted follows only, here and in followers. */
   following(player: string): Promise<Dated[]>;
   followers(player: string): Promise<Dated[]>;
   /** Blocks, and ends the follows both ways. */

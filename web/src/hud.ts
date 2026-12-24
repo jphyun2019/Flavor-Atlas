@@ -286,7 +286,7 @@ function buildDock(): void {
   $('#queueChip').onclick = openQ;
   setBadge(player().pendingCount ?? 0);
   onMail(m => {
-    const b = document.querySelector<HTMLElement>('.dk[data-key="6"] .bdg'), n = m.posts + m.followers;
+    const b = document.querySelector<HTMLElement>('.dk[data-key="6"] .bdg'), n = m.posts + m.followers + m.requests;
     if (!b) return;
     b.hidden = n === 0;
     b.textContent = n > 99 ? '99+' : String(n);

@@ -51,8 +51,8 @@ interface Player {
   /** Set on another chef's map: the page's player is then that chef, and signedIn is false. */
   visiting: Visit | null;
 }
-export interface Visit { username: string; /** null: no such chef, or their map is private. */ chef: PublicChef | null; /** The map could not be fetched. */ failed: boolean; /** The visitor has a map of their own. */ viewer: boolean; /** How the visitor and this chef stand; null when signed out. */ look: Look | null; counts: Counts | null }
-export interface Look { me: boolean; follows: boolean; blocked: boolean }
+export interface Visit { username: string; /** null: no such chef, or their map is not open to the visitor (`look.closed`). */ chef: PublicChef | null; /** The map could not be fetched. */ failed: boolean; /** The visitor has a map of their own. */ viewer: boolean; /** How the visitor and this chef stand; null when signed out. */ look: Look | null; counts: Counts | null }
+export interface Look { me: boolean; follows: boolean; /** Waits for them to accept. */ asked: boolean; blocked: boolean; /** The visitor's own profile is private. */ canBlock: boolean; /** Theirs is. */ closed: boolean; name: string }
 export interface Counts { followers: number; following: number }
 export interface AiLeft { checks: number | null; sprites: number | null }
 
@@ -127,12 +127,14 @@ async function loadVisit(db: SupabaseClient | null, username: string): Promise<v
   try {
     const [r, look] = await Promise.all([
       fetch(`/api/social/chef/${username}`),
-      viewer ? (api(`/api/social/look/${username}`) as Promise<Look>).catch(e => (e instanceof ApiError && e.status === 404 ? 'blocked' as const : null)) : null,
+      viewer ? (api(`/api/social/look/${username}`) as Promise<Look & { page?: { chef: PublicChef } & Counts }>).catch(e => (e instanceof ApiError && e.status === 404 ? 'blocked' as const : null)) : null,
     ]);
     // a chef who blocked the visitor looks the same as one who is not there
-    if (r.status === 404 || look === 'blocked') return;
-    if (!r.ok || !db) throw new Error(`HTTP ${r.status}`);
-    const { chef, ...counts } = (await r.json()) as { chef: PublicChef } & Counts;
+    if (look === 'blocked') return;
+    // a private map comes with the visitor's own request, once they were accepted
+    if (r.status === 404 && !look?.page) { P = { ...nobody, visiting: { ...none, look } }; return; }
+    if ((!r.ok && !look?.page) || !db) throw new Error(`HTTP ${r.status}`);
+    const { chef, ...counts } = look?.page ?? (await r.json()) as { chef: PublicChef } & Counts;
     const dishes = await mapDishes(db, new Map(Object.entries(chef.dishes).map(([id, d]) => [id, d.cooks])));
     P = {
       ...nobody, dishes, state: stateOf(chef), shop: chef.shop, visiting: { ...none, chef, look, counts },

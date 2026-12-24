@@ -22,7 +22,7 @@ const check = (what: string, ok: boolean) => { console.log(ok ? 'ok  ' : 'BAD ',
     const wide = (p: any) => p.evaluate(() => { const e = document.querySelector('#post .cb')!; return e.scrollWidth <= e.clientWidth && document.documentElement.scrollWidth <= innerWidth; }) as Promise<boolean>;
     await run([
       (async () => {
-        const p = await page(b, w, h, { social: 'full' });
+        const p = await page(b, w, h, { social: 'full', profile: { visibility: 'private' } });
         await p.waitForSelector('.dk[data-key="6"] .bdg:not([hidden])'); await shot(p, 'map');
         check(`${tag}badge counts postcards and followers`, (await p.textContent('.dk[data-key="6"] .bdg')) === '6');
         await p.keyboard.press('6'); await drawn(p, 1); await shot(p, 'feed', 1800);
@@ -84,12 +84,25 @@ const check = (what: string, ok: boolean) => { console.log(ok ? 'ok  ' : 'BAD ',
         await p.close();
       }),
       (async () => {
-        const p = await page(b, w, h, { social: 'closed', profile: { visibility: 'private' } });
-        await p.keyboard.press('6'); await p.waitForSelector('.pne'); await p.click('[data-tab="yours"]'); await p.waitForSelector('[data-a="edit"]'); await shot(p, 'closed');
+        const p = await page(b, w, h, { social: 'private', profile: { visibility: 'private' } });
+        await p.keyboard.press('6'); await p.click('#post [data-tab="chefs"]'); await p.waitForSelector('[data-accept]'); await shot(p, 'requests');
+        check(`${tag}requests fit the page`, await wide(p));
+        await p.click('[data-accept="kofi_cooks"]'); await p.waitForTimeout(300); await p.click('[data-decline="ines_cooks"]'); await p.waitForTimeout(300);
+        check(`${tag}answered requests go`, (await p.locator('[data-accept]').count()) === 0 && (await p.locator('[data-fan="kofi_cooks"]').count()) === 1);
+        await p.click('[data-fan="kofi_cooks"]'); await shot(p, 'follower_more'); await p.click('[data-remove]'); await p.waitForTimeout(300);
+        check(`${tag}a follower can be taken away`, (await p.locator('[data-fan="kofi_cooks"]').count()) === 0);
+        await p.keyboard.press('Escape'); await p.click('#avatar'); await p.click('#profile [data-a="edit"]'); await p.locator('[data-who="private"]').scrollIntoViewIfNeeded(); await shot(p, 'edit_private');
+        await p.click('[data-who="public"]'); await shot(p, 'edit_public');
         await p.close();
       }),
       (async () => {
-        const p = await page(b, w, h, { visit: 'mina', social: 'full', stars: { korean: 4 } });
+        const p = await page(b, w, h, { visit: 'mina', closed: true, social: 'full' });
+        await shot(p, 'closed_map'); await p.click('[data-a="ask"]'); await p.waitForTimeout(300); await shot(p, 'closed_asked');
+        check(`${tag}asking says so`, (await p.textContent('#note')).includes('You asked to follow Mina'));
+        await p.close();
+      }),
+      (async () => {
+        const p = await page(b, w, h, { visit: 'mina', social: 'private', stars: { korean: 4 } });
         await shot(p, 'visit'); await p.click('#visit [data-a="follow"]'); await shot(p, 'visit_followed');
         await p.click('#visit [data-a="more"]'); await shot(p, 'visit_more'); await p.click('[data-block]'); await shot(p, 'visit_blocked');
         check(`${tag}unblock is offered`, (await p.textContent('#visit [data-a]')) === 'Unblock');

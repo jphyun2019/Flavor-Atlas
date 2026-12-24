@@ -9,6 +9,8 @@ a.mb{text-decoration:none}
 .chk i{width:20px;height:20px;background:#16110e;box-shadow:inset 0 0 0 2px #0b0806,0 0 0 2px var(--brass)}
 .chk[aria-checked=true] i{background:#f2b632;box-shadow:inset 0 0 0 4px #16110e,0 0 0 2px var(--brass)}
 .uwarn{margin:0;color:var(--brassL)}
+.whot{flex-basis:100%;margin:0}
+.cf.ask .visf{align-items:center}
 .who2{flex:none}.who2 button{white-space:nowrap}
 .cf.ask{overflow:auto}
 .cf.ask .fl1{width:112px}

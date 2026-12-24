@@ -4,8 +4,8 @@ import type { PostView } from '../web/src/game/publicPost';
 import { levelFor } from '../web/src/game/tables';
 import { EXAMPLES } from '../web/src/sprite/examples';
 
-/** full: a busy page; empty: nobody followed; quiet: chefs who have not cooked; closed: the player's own map is private; broken: nothing loads. */
-export type SocialKind = 'full' | 'empty' | 'quiet' | 'closed' | 'broken';
+/** full: a busy page; empty: nobody followed; quiet: chefs who have not cooked; closed: the player never chose who sees their map; private: a private profile with two chefs asking to follow; broken: nothing loads. */
+export type SocialKind = 'full' | 'empty' | 'quiet' | 'closed' | 'private' | 'broken';
 export const PHOTO_URL = 'https://mock.supabase.test/storage/v1/object/sign/cook-photos/x.jpg?token=t';
 
 const person = (name: string, avatarDish: string | null, level: number) => ({ name, username: name.toLowerCase().replace(/[^a-z0-9]/g, ''), avatarDish, level, rank: levelFor(0).rank });
@@ -34,39 +34,50 @@ const feedCards = () => [
 ];
 
 export function socialMock(kind: SocialKind) {
-  let cards = kind === 'full' ? feedCards() : [], coins = 0;
-  const minePosts = kind === 'full' ? [card(ME, own('bulgogi'), '2026-12-23', { mine: true, likes: 5, likers: ['Mina', 'Theo', 'Ravi', 'Bo', 'Emi'], stars: 3, note: 'Less sugar than last time.', nth: 6, earned: ['cook:bulgogi:6'] }), card(ME, own('miyeokguk'), '2026-12-20', { mine: true, stars: 3, nth: 2 })] : [];
+  const full = kind === 'full' || kind === 'private';
+  let cards = full ? feedCards() : [], coins = 0;
+  const minePosts = full ? [card(ME, own('bulgogi'), '2026-12-23', { mine: true, likes: 5, likers: ['Mina', 'Theo', 'Ravi', 'Bo', 'Emi'], stars: 3, note: 'Less sugar than last time.', nth: 6, earned: ['cook:bulgogi:6'] }), card(ME, own('miyeokguk'), '2026-12-20', { mine: true, stars: 3, nth: 2 })] : [];
   const none = kind === 'empty' || kind === 'closed';
-  let following = none ? [] : [MINA, THEO, ANA].map(c => ({ ...c, follows: true })), blocked: { name: string; username: string }[] = [], look = { me: false, follows: false, blocked: false };
+  let following = none ? [] : [MINA, THEO, ANA].map((c, i) => ({ ...c, follows: kind !== 'private' || i < 2, asked: kind === 'private' && i === 2 })), requests = kind === 'private' ? FANS.slice(5) : [], blocked: { name: string; username: string }[] = [], look = { me: false, follows: false, asked: false, blocked: false, canBlock: kind === 'private', closed: false, name: 'Mina' };
+  let fans = full ? FANS.slice(0, kind === 'private' ? 5 : 7) : [];
   let saved: { id: string; name: string; native: string | null; land: string; from: string | null }[] = kind === 'full' ? [{ id: 'yakisoba', name: 'Yakisoba', native: '焼きそば', land: 'japanese', from: 'Ana Lucía Fernández' }, { id: 'carbonara', name: 'Carbonara', native: null, land: 'italian', from: null }] : [];
   const all = [...FANS, MINA, THEO, ANA];
   /** Every request, for the script to check. */
   const asked: string[] = [];
   return {
-    asked, coins: () => coins,
+    asked, close() { look = { ...look, closed: true }; }, coins: () => coins,
     answer(path: string, method: string, q: URLSearchParams, body: any): [number, any] {
-      const what = path.replace('/api/social/', ''), follows = (u: string) => following.some(f => f.username === u);
+      const what = path.replace('/api/social/', ''), follows = (u: string) => following.some(f => f.username === u && f.follows), asked = (u: string) => following.some(f => f.username === u && f.asked);
+      const stand = <T extends { username: string }>(c: T) => ({ ...c, follows: follows(c.username), asked: asked(c.username) });
       asked.push(`${method} ${what}${body ? ` ${JSON.stringify(body)}` : ''}`);
       if (kind === 'broken' && what !== 'mail') return [500, { error: 'server error' }];
-      if (what === 'mail') return [200, { posts: kind === 'full' ? 4 : 0, followers: kind === 'full' ? 2 : 0, saved, counts: { followers: kind === 'full' ? FANS.length : 0, following: following.length } }];
+      if (what === 'mail') return [200, { posts: full ? 4 : 0, followers: full ? 2 : 0, requests: requests.length, saved, counts: { followers: fans.length, following: following.length } }];
       if (what === 'feed') return [200, { posts: q.get('before') ? [] : cards, next: null, following: following.length }];
       if (what === 'mine') return [200, { posts: minePosts, next: null, open: kind !== 'closed', after: kind === 'full' ? [card(THEO, own('bulgogi'), '2026-12-22', { after: { name: 'Jonny', username: 'jonny' } })] : [] }];
-      if (what === 'people') return [200, { following, followers: kind === 'full' ? FANS.map(f => ({ ...f, follows: follows(f.username) })) : [], blocked }];
-      if (what === 'chefs') return [200, { chefs: all.filter(c => c.username.startsWith(q.get('q')!.toLowerCase())).map(c => ({ ...c, follows: follows(c.username) })) }];
+      if (what === 'people') return [200, { following, followers: fans.map(stand), requests: requests.map(stand), closed: kind === 'private', blocked }];
+      if (what === 'chefs') return [200, { chefs: all.filter(c => c.username.startsWith(q.get('q')!.toLowerCase())).map(stand) }];
       if (what.startsWith('look/')) return [200, look];
       if (what.startsWith('posted/')) return [200, { cooks: kind === 'full' ? ['c3'] : [] }];
       const p = cards.find(x => x.id === body?.post);
       if (what === 'follow') {
         const c = all.find(x => x.username === body.name);
-        look = { ...look, follows: body.on };
-        following = body.on && c ? [{ ...c, follows: true }, ...following.filter(f => f.username !== body.name)] : following.filter(f => f.username !== body.name);
-        return [200, { follows: body.on }];
+        // Mina's profile is private in the pretend visit that is not let in
+        const waits = look.closed || c?.username === 'ravi_cooks' && kind === 'private';
+        look = { ...look, follows: body.on && !waits, asked: body.on && waits };
+        following = body.on && c ? [{ ...c, follows: !waits, asked: waits }, ...following.filter(f => f.username !== body.name)] : following.filter(f => f.username !== body.name);
+        return [200, { follows: body.on && !waits, asked: body.on && waits }];
+      }
+      if (what === 'answer') {
+        const c = FANS.find(x => x.username === body.name)!;
+        requests = requests.filter(x => x !== c);
+        fans = body.accept ? [c, ...fans] : fans.filter(x => x !== c);
+        return [200, { ok: true }];
       }
       if (what === 'like') { if (!p) return [404, { error: 'gone' }]; const pays = body.on && !p.liked; p.liked = body.on; if (pays) coins++; return [200, { liked: body.on, coins: pays ? 1 : 0 }]; }
       if (what === 'save') { if (body.on === false) saved = saved.filter(s => s.id !== body.dish); else saved = [{ id: p!.dish.id, name: p!.dish.name, native: p!.dish.native, land: p!.dish.land, from: p!.chef.name }, ...saved]; return [200, { saved }]; }
       if (what === 'block') {
         const c = all.find(x => x.username === body.name);
-        look = { me: false, follows: false, blocked: body.on };
+        look = { ...look, follows: false, asked: false, blocked: body.on };
         blocked = body.on && c ? [{ name: c.name, username: c.username }] : [];
         if (body.on) { cards = cards.filter(x => x.chef.username !== body.name); following = following.filter(f => f.username !== body.name); }
         return [200, { blocked: body.on }];

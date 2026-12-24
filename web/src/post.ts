@@ -15,13 +15,15 @@ import { imgHtml, up } from './pix';
 import { ApiError, player } from './player';
 import { drawPaper, type Photo } from './postcard';
 import { askReport } from './report';
-import { feed, findChefs, follow, like, mail, mailed, markSeen, mine, people, save, setBlock, unsave, type Follow, type PostView } from './social';
+import { answer, feed, findChefs, follow, like, mail, mailed, markSeen, mine, people, save, setBlock, unsave, type Follow, type PostView } from './social';
 import { storedSprite } from './sprite/stored';
 import type { SpriteData } from './sprite/types';
 
 const $ = <T extends HTMLElement = HTMLElement>(s: string): T => document.querySelector(s) as T;
 type Tab = 'following' | 'yours' | 'chefs';
 let act: { /** Coins fly from a pressed button to the count. */ paid: (from: { x: number; y: number }, coins: number) => void; edit: () => void };
+/** Whether this player can block: their own profile is private. */
+const closed = () => player().profile?.visibility === 'private';
 let tab: Tab = 'following', next: string | null = null, turn = 0, fresh = 0, busy = false;
 const posts = new Map<string, PostView>();
 let lists: Awaited<ReturnType<typeof people>> | null = null, after: PostView[] = [], found: Follow[] | null = null;
@@ -85,7 +87,7 @@ function cardHtml(p: PostView, more: PostView[] = []): string {
   const who = names(p.likers, p.likes);
   return `<article class="pcd${more.length ? ' pile' : ''}" data-id="${p.id}"><div class="pcv" data-card="${p.id}">${p.liked ? stampHtml() : ''}</div>`
     + `<div class="pca">${likeHtml(p)}${p.mine ? '' : `<button class="mb sm" data-a="save" aria-pressed="${p.saved}">${p.saved ? 'Saved' : 'Save dish'}</button>`
-      + `<a class="mb sm" href="/@${esc(p.chef.username)}">Visit map</a><button class="mb sm dots" data-a="more" aria-label="Report or block ${esc(p.chef.name)}"><i></i></button>`}</div>`
+      + `<a class="mb sm" href="/@${esc(p.chef.username)}">Visit map</a><button class="mb sm dots" data-a="more" aria-label="${closed() ? 'Report or block' : 'Report'} ${esc(p.chef.name)}"><i></i></button>`}</div>`
     + `<div class="pcn"></div>${p.after ? `<p class="soft">After ${chefLink(p.after)}</p>` : ''}${who ? `<p class="soft pcw">${esc(who)}</p>` : ''}`
     + (more.length ? `<button class="mb sm" data-a="spread">${more.length} more from ${p.mine ? 'you' : esc(p.chef.name)} on ${shortDay(p.date)}</button>` : '') + '</article>';
 }
@@ -102,9 +104,12 @@ function cardsHtml(list: PostView[]): string {
   return out.map(([p, ...more]) => { if (more.length) piles.set(p.id, more); return cardHtml(p, more); }).join('');
 }
 
-function chefRow(c: Follow): string {
+function chefRow(c: Follow, kind: 'chef' | 'asks' | 'follower' = 'chef'): string {
   return `<li class="pcr">${c.avatarDish ? dishPicHtml(c.avatarDish) : imgHtml(up(plateCanvas()), 'spr dim')}<a href="/@${esc(c.username)}"><b>${esc(c.name)}</b><small>@${esc(c.username)}</small></a>`
-    + `<button class="mb sm${c.follows ? '' : ' main'}" data-follow="${esc(c.username)}" aria-pressed="${c.follows}">${c.follows ? 'Following' : 'Follow'}</button></li>`;
+    + (kind === 'asks' ? `<button class="mb sm main" data-accept="${esc(c.username)}">Accept</button><button class="mb sm" data-decline="${esc(c.username)}">Decline</button>`
+      : `<button class="mb sm${c.follows || c.asked ? '' : ' main'}" data-follow="${esc(c.username)}" aria-pressed="${c.follows || c.asked}">${c.follows ? 'Following' : c.asked ? 'Asked' : 'Follow'}</button>`)
+    // a private chef chooses their followers; anyone can follow a public one again
+    + (kind === 'follower' && lists?.closed ? `<button class="mb sm dots" data-fan="${esc(c.username)}" aria-label="Remove, report or block ${esc(c.name)}"><i></i></button>` : '') + '</li>';
 }
 const SHORT = 6;
 const opened = new Set<string>();
@@ -116,8 +121,9 @@ function listHtml(key: string, title: string, rows: string[], none = ''): string
 function chefsHtml(): string {
   if (found) return found.length ? `<section class="pls"><ul>${found.map(c => chefRow(c)).join('')}</ul></section>` : '<p class="soft">No chef with an open map has a username like that.</p>';
   if (!lists) return '';
-  const row = (c: Follow, i: number) => (i < fresh ? chefRow(c).replace('<small>', '<small class="new">New follower</small><small>') : chefRow(c));
-  return listHtml('following', 'Following', lists.following.map(c => chefRow(c)), 'Nobody yet.')
+  const row = (c: Follow, i: number) => (i < fresh ? chefRow(c, 'follower').replace('<small>', '<small class="new">New follower</small><small>') : chefRow(c, 'follower'));
+  return listHtml('requests', 'Asking to follow you', lists.requests.map(c => chefRow(c, 'asks')))
+    + listHtml('following', 'Following', lists.following.map(c => chefRow(c)), 'Nobody yet.')
     + listHtml('followers', 'Followers', lists.followers.map(row), 'Nobody yet.')
     + listHtml('blocked', 'Blocked', lists.blocked.map(c => `<li class="pcr"><span><b>${esc(c.name)}</b><small>@${esc(c.username)}</small></span><button class="mb sm" data-unblock="${esc(c.username)}">Unblock</button></li>`));
 }
@@ -134,7 +140,7 @@ function drawTabs(): void {
 const emptyHtml = (following: number, open: boolean): string => tab === 'following'
   ? following ? '<p class="ink">No postcards yet. The next cook of a chef you follow comes here.</p>' : '<p class="ink">Find a chef by their username and follow them. Each dish they cook comes here as a postcard.</p><button class="mb sm main" data-tab="chefs">Find chefs</button>'
   : open ? '<p class="ink">Your next cook makes your first postcard. Older cooks stay on your map.</p>'
-    : '<p class="ink">Your map is only open to you, so your cooks do not make postcards.</p><button class="mb sm" data-a="edit">Who can visit</button>';
+    : '<p class="ink">Your map is only open to you, so your cooks do not make postcards.</p><button class="mb sm" data-a="edit">Choose who sees it</button>';
 
 /* ---------- loading ---------- */
 async function loadChefs(): Promise<void> {
@@ -201,7 +207,8 @@ export async function openPost(): Promise<void> {
   // the page can open before the mail is in: what is new is read first, then marked as seen
   await mailed;
   fresh = mail().followers;
-  if (fresh && tab !== 'chefs') $('#post [data-tab="chefs"]').insertAdjacentHTML('beforeend', ` <b class="bdg" aria-label="${fresh} new ${fresh === 1 ? 'follower' : 'followers'}">${fresh}</b>`);
+  const n = fresh + mail().requests;
+  if (n && tab !== 'chefs') $('#post [data-tab="chefs"]').insertAdjacentHTML('beforeend', ` <b class="bdg" aria-label="${n} new">${n}</b>`);
   markSeen();
 }
 
@@ -249,16 +256,27 @@ async function press(b: HTMLElement, card: HTMLElement, p: PostView): Promise<vo
     added[0]?.querySelector<HTMLElement>('button,a')?.focus({ preventScroll: true });
     return;
   }
-  if (a === 'more') askReport({ name: p.chef.name, username: p.chef.username, post: p.id, blocked: () => { toast(`${p.chef.name} is blocked.`); void load(true); } });
+  if (a === 'more') askReport({ name: p.chef.name, username: p.chef.username, post: p.id, canBlock: closed(), blocked: () => { toast(`${p.chef.name} is blocked.`); void load(true); } });
 }
 async function onFollow(b: HTMLButtonElement, name: string): Promise<void> {
   b.disabled = true;
-  const c = [...(found ?? []), ...(lists?.following ?? []), ...(lists?.followers ?? [])].filter(x => x.username === name), on = !c[0]?.follows;
-  try { await follow(name, on); } catch (e) { b.disabled = false; toast(e instanceof ApiError && e.status === 404 ? 'That chef is not there any more.' : 'That did not save. Try again.'); return; }
-  for (const x of c) x.follows = on;
+  const c = [...(found ?? []), ...(lists?.following ?? []), ...(lists?.followers ?? []), ...(lists?.requests ?? [])].filter(x => x.username === name), on = !(c[0]?.follows || c[0]?.asked);
+  let now;
+  try { now = await follow(name, on, Boolean(c[0]?.follows)); } catch (e) { b.disabled = false; toast(e instanceof ApiError && e.status === 404 ? 'That chef is not there any more.' : 'That did not save. Try again.'); return; }
+  for (const x of c) Object.assign(x, now);
   if (lists && on && !lists.following.some(x => x.username === name)) lists.following.unshift(c[0]);
   rail();
   $('#post').querySelector<HTMLElement>(`[data-follow="${CSS.escape(name)}"]`)?.focus({ preventScroll: true });
+}
+async function onAnswer(b: HTMLButtonElement, name: string, accept: boolean): Promise<void> {
+  const row = b.closest('li')!;
+  row.querySelectorAll('button').forEach(x => { x.disabled = true; });
+  try { await answer(name, accept); } catch (e) { row.querySelectorAll('button').forEach(x => { x.disabled = false; }); failed(e); return; }
+  if (!lists) return;
+  const c = lists.requests.find(x => x.username === name);
+  lists.requests = lists.requests.filter(x => x !== c);
+  if (accept && c) { lists.followers.unshift(c); fresh++; }
+  rail();
 }
 let typed = 0;
 function onSearch(q: string): void {
@@ -284,6 +302,14 @@ export function initPost(a: typeof act): void {
     if (b.classList.contains('x')) { el.hidden = true; return; }
     if (b.dataset.tab) { if (b.dataset.tab !== tab) show(b.dataset.tab as Tab); return; }
     if (b.dataset.follow) { void onFollow(b, b.dataset.follow); return; }
+    if (b.dataset.accept) { void onAnswer(b, b.dataset.accept, true); return; }
+    if (b.dataset.decline) { void onAnswer(b, b.dataset.decline, false); return; }
+    if (b.dataset.fan) {
+      const c = lists?.followers.find(x => x.username === b.dataset.fan);
+      const gone = () => { if (lists) { const i = lists.followers.indexOf(c!); if (i >= 0 && i < fresh) fresh--; lists.followers = lists.followers.filter(x => x !== c); rail(); } };
+      if (c) askReport({ name: c.name, username: c.username, canBlock: true, blocked: () => { toast(`${c.name} is blocked.`); void loadChefs(); }, remove: async () => { await answer(c.username, false); gone(); } });
+      return;
+    }
     if (b.dataset.open) { opened.add(b.dataset.open); rail(); return; }
     if (b.dataset.unblock) {
       b.disabled = true;

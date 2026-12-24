@@ -3,7 +3,7 @@ import type { AiRequest, Model } from './ai.js';
 import { awardCoin } from '../../src/game/rules.js';
 import { LIKES_PAID } from '../../src/game/tables.js';
 import type { PostView } from '../../src/game/publicPost.js';
-import { countsFor, getChefs, getFeed, getLook, getMail, getMine, getPeople, getPosted, postBlock, postFollow, postLike, postReport, postSave, postSeenNow } from './feed.js';
+import { countsFor, getChefs, getFeed, getLook, getMail, getMine, getPeople, getPosted, postAnswer, postBlock, postFollow, postLike, postReport, postSave, postSeenNow } from './feed.js';
 import { deleteCook, patchProfile, postCook, setPrivate } from './handlers.js';
 import { memStore } from './memStore.js';
 import { PHOTO_TRIES, checkPhoto, retryPhotos } from './photoCheck.js';
@@ -71,14 +71,14 @@ describe('which cooks post', () => {
     expect((await cook(s, MINA, 'bulgogi', { at: '2026-12-23T18:00:00-05:00' }, '2026-12-24T03:00:00.000Z')).posted).toBe(true);
     expect((await feed(s))[0].date).toBe('2026-12-23');
   });
-  it('never posts what was cooked while the map was closed, and shows older cards again once it opens', async () => {
+  it('posts for the followers of a private profile, and for nobody before the chef chose', async () => {
     const s = await world();
     await cook(s, MINA, 'bulgogi');
     await patchProfile(s, MINA, { visibility: 'private' }, NOW);
-    expect(await feed(s)).toEqual([]);
-    expect((await cook(s, MINA, 'japchae')).posted).toBe(false);
-    await patchProfile(s, MINA, { visibility: 'public' }, NOW);
-    expect((await feed(s)).map(p => p.dish.id)).toEqual(['bulgogi']);
+    expect((await cook(s, MINA, 'japchae', {}, later(1))).posted).toBe(true);
+    expect((await feed(s)).map(p => p.dish.id)).toEqual(['japchae', 'bulgogi']);
+    await s.upsertProfile({ id: ANA, visibility: null });
+    expect((await cook(s, ANA, 'pho')).posted).toBe(false);
   });
   it('posts a sixth cook of the day without what it earned', async () => {
     const s = await world();
@@ -209,7 +209,7 @@ describe('saved dishes', () => {
     expect((await getMail(s, THEO)).body).toMatchObject({ saved: [] });
     await cook(s, THEO, 'bulgogi', {}, later(6));
     expect((await feed(s, MINA))[0].after).toBeNull();
-    // the name goes when that chef closes their map
+    // the name goes when that chef's profile is private, for those they have not accepted
     await patchProfile(s, MINA, { visibility: 'private' }, NOW);
     await postFollow(s, ANA, { name: 'theo', on: true }, NOW);
     expect((await feed(s, ANA)).map(p => p.after)).toEqual([null, null]);
@@ -239,9 +239,9 @@ const NOTHING = { feed: 0, search: 0, like: 404, save: 404, report: 404, follow:
 describe('closed and blocked chefs', () => {
   it('are the same as chefs who do not exist, on every route', async () => {
     for (const close of [
-      (s: S) => patchProfile(s, MINA, { visibility: 'private' }, NOW),
+      (s: S) => s.upsertProfile({ id: MINA, visibility: null }),
       (s: S) => adminReport(s, MINA, { kind: 'chef', action: 'hide' }, NOW, true),
-      (s: S) => postBlock(s, MINA, { name: 'theo', on: true }, NOW),
+      async (s: S) => { await patchProfile(s, MINA, { visibility: 'private' }, NOW); await postBlock(s, MINA, { name: 'theo', on: true }, NOW); },
     ]) {
       const s = await world();
       await cook(s, MINA, 'bulgogi');
@@ -253,13 +253,14 @@ describe('closed and blocked chefs', () => {
   it('a block works both ways, ends the follows and can be undone', async () => {
     const s = await world();
     await cook(s, MINA, 'bulgogi');
+    await patchProfile(s, THEO, { visibility: 'private' }, NOW);
     await postBlock(s, THEO, { name: 'mina', on: true }, NOW);
     expect(await reach(s, s.postRows[0].id)).toEqual(NOTHING);
-    expect((await getLook(s, THEO, 'mina')).body).toEqual({ me: false, follows: false, blocked: true });
+    expect((await getLook(s, THEO, 'mina')).body).toMatchObject({ follows: false, asked: false, blocked: true });
     expect((await getPeople(s, THEO)).body).toMatchObject({ blocked: [{ name: 'Mina', username: 'mina' }] });
     expect((await getPeople(s, MINA)).body).toMatchObject({ followers: [], blocked: [] });
     await postBlock(s, THEO, { name: 'mina', on: false }, NOW);
-    expect((await getLook(s, THEO, 'mina')).body).toEqual({ me: false, follows: false, blocked: false });
+    expect((await getLook(s, THEO, 'mina')).body).toMatchObject({ follows: false, blocked: false });
     expect(await countsFor(s, MINA)).toEqual({ followers: 0, following: 0 });
   });
   it('cannot follow, block or find yourself', async () => {
@@ -267,6 +268,72 @@ describe('closed and blocked chefs', () => {
     expect((await postFollow(s, MINA, { name: 'mina', on: true }, NOW)).status).toBe(404);
     expect((await postBlock(s, MINA, { name: 'mina', on: true }, NOW)).status).toBe(404);
     expect((await getChefs(s, MINA, '@Mi')).body).toEqual({ chefs: [] });
+  });
+});
+
+describe('private profiles', () => {
+  const shut = async () => {
+    const s = await world();
+    await patchProfile(s, MINA, { visibility: 'private' }, NOW);
+    await cook(s, MINA, 'bulgogi');
+    return s;
+  };
+  const people = async (s: S, uid: string) => (await getPeople(s, uid)).body as Record<'following' | 'followers' | 'requests', { username: string; follows: boolean; asked: boolean }[]>;
+  const look = async (s: S, uid: string) => (await getLook(s, uid, 'mina')).body as Record<string, unknown>;
+  it('lets a stranger find and ask, and see nothing until they are accepted', async () => {
+    const s = await shut(), post = s.postRows[0].id;
+    expect(await findChef(s, 'mina')).toBeNull();
+    expect((await getChefs(s, ANA, 'min')).body).toMatchObject({ chefs: [{ username: 'mina', follows: false, asked: false }] });
+    expect((await postFollow(s, ANA, { name: 'mina', on: true }, later(1))).body).toEqual({ follows: false, asked: true });
+    expect((await postFollow(s, ANA, { name: 'mina', on: true }, later(2))).body).toEqual({ follows: false, asked: true });
+    expect(await feed(s, ANA)).toEqual([]);
+    for (const r of [await postLike(s, ANA, { post, on: true }, NOW), await postSave(s, ANA, { post }, NOW), await postReport(s, ANA, { post, reason: 'other' }, NOW)]) expect(r.status).toBe(404);
+    expect(await look(s, ANA)).toEqual({ me: false, follows: false, asked: true, blocked: false, canBlock: false, closed: true, name: 'Mina' });
+    expect(await countsFor(s, MINA)).toEqual({ followers: 1, following: 0 });
+    expect((await getMail(s, MINA)).body).toMatchObject({ requests: 1 });
+    expect((await people(s, MINA)).requests.map(p => p.username)).toEqual(['ana']);
+    await postAnswer(s, MINA, { name: 'ana', accept: true }, later(3));
+    expect((await feed(s, ANA)).map(p => p.dish.id)).toEqual(['bulgogi']);
+    expect(await look(s, ANA)).toMatchObject({ follows: true, asked: false, page: { chef: { username: 'mina', dishes: { bulgogi: { cooks: 1 } } }, followers: 2 } });
+    expect((await people(s, MINA)).requests).toEqual([]);
+  });
+  it('can turn a request down and take a follower away', async () => {
+    const s = await shut();
+    await postFollow(s, ANA, { name: 'mina', on: true }, NOW);
+    await postAnswer(s, MINA, { name: 'ana', accept: false }, NOW);
+    expect(await look(s, ANA)).toMatchObject({ follows: false, asked: false });
+    expect(await feed(s, THEO)).toHaveLength(1);
+    await postAnswer(s, MINA, { name: 'theo', accept: false }, NOW);
+    expect(await feed(s, THEO)).toEqual([]);
+    expect(await look(s, THEO)).not.toHaveProperty('page');
+  });
+  it('cannot be let in by the one who asks', async () => {
+    const s = await shut();
+    await postFollow(s, ANA, { name: 'mina', on: true }, NOW);
+    await postAnswer(s, ANA, { name: 'mina', accept: true }, NOW);
+    await postAnswer(s, ANA, { name: 'ana', accept: true }, NOW);
+    expect(await feed(s, ANA)).toEqual([]);
+  });
+  it('lets everyone who asked in when the profile turns public', async () => {
+    const s = await shut();
+    await postFollow(s, ANA, { name: 'mina', on: true }, NOW);
+    await patchProfile(s, MINA, { visibility: 'public' }, later(1));
+    expect(await feed(s, ANA)).toHaveLength(1);
+    expect(await countsFor(s, MINA)).toEqual({ followers: 2, following: 0 });
+  });
+  it('are the only ones who can block, and their blocks rest while they are public', async () => {
+    const s = await world();
+    await cook(s, MINA, 'bulgogi');
+    expect((await postBlock(s, MINA, { name: 'theo', on: true }, NOW)).status).toBe(403);
+    expect(await feed(s)).toHaveLength(1);
+    await patchProfile(s, MINA, { visibility: 'private' }, NOW);
+    expect((await postBlock(s, MINA, { name: 'theo', on: true }, NOW)).status).toBe(200);
+    expect((await getLook(s, THEO, 'mina')).status).toBe(404);
+    await patchProfile(s, MINA, { visibility: 'public' }, NOW);
+    expect((await getLook(s, THEO, 'mina')).status).toBe(200);
+    expect((await getPeople(s, MINA)).body).toMatchObject({ blocked: [] });
+    await patchProfile(s, MINA, { visibility: 'private' }, NOW);
+    expect((await getLook(s, THEO, 'mina')).status).toBe(404);
   });
 });
 
@@ -281,7 +348,7 @@ describe('limits', () => {
   });
   it('refuses what is not a request', async () => {
     const s = await world();
-    for (const f of [postFollow, postLike, postSave, postBlock, postReport]) for (const b of [undefined, null, [], 'x', {}, { on: 'yes' }, { post: '../x', on: true, reason: 'other' }]) {
+    for (const f of [postFollow, postAnswer, postLike, postSave, postBlock, postReport]) for (const b of [undefined, null, [], 'x', {}, { on: 'yes' }, { post: '../x', on: true, reason: 'other' }]) {
       expect((await f(s, THEO, b, NOW)).status).toBeGreaterThanOrEqual(400);
     }
   });

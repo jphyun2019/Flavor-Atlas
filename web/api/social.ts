@@ -3,7 +3,7 @@
 // all the others need a sign-in and are never kept.
 import { waitUntil } from '@vercel/functions';
 import { anthropicModel } from './_lib/ai.js';
-import { countsFor, getChefs, getFeed, getLook, getMail, getMine, getPeople, getPosted, postBlock, postFollow, postLike, postReport, postSave, postSeenNow } from './_lib/feed.js';
+import { countsFor, getChefs, getFeed, getLook, getMail, getMine, getPeople, getPosted, postAnswer, postBlock, postFollow, postLike, postReport, postSave, postSeenNow } from './_lib/feed.js';
 import { body, json, openRoute, route } from './_lib/http.js';
 import { retryPhotos } from './_lib/photoCheck.js';
 import { cardOf, findChef, linkPage } from './_lib/social.js';
@@ -26,6 +26,7 @@ const signedIn: Record<string, ReturnType<typeof route>> = {
     return r;
   } }),
   follow: route({ POST: async (req, uid) => postFollow(supabaseStore(), uid, await body(req), now()) }),
+  answer: route({ POST: async (req, uid) => postAnswer(supabaseStore(), uid, await body(req), now()) }),
   like: route({ POST: async (req, uid) => postLike(supabaseStore(), uid, await body(req), now()) }),
   save: route({ POST: async (req, uid) => postSave(supabaseStore(), uid, await body(req), now()) }),
   block: route({ POST: async (req, uid) => postBlock(supabaseStore(), uid, await body(req), now()) }),

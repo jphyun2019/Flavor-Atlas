@@ -348,7 +348,7 @@ export function supabaseStore(db: SupabaseClient = serviceClient()): Store {
     },
     async profilesById(ids) { return (await inBatches(ids, some => db.from('profiles').select('*').in('id', some))).map(profile); },
     async chefsStarting(prefix, limit) {
-      return check(await db.from('profiles').select('*').eq('visibility', 'public').is('hidden_at', null).like('username', `${like(prefix)}%`).order('username').limit(limit)).map(profile);
+      return check(await db.from('profiles').select('*').not('visibility', 'is', null).is('hidden_at', null).like('username', `${like(prefix)}%`).order('username').limit(limit)).map(profile);
     },
     async standings(ids) {
       return (await inBatches(ids, some => db.from('progress').select('player, xp, cuisines').in('player', some)))
@@ -396,15 +396,24 @@ export function supabaseStore(db: SupabaseClient = serviceClient()): Store {
       if (Object.keys(row).length) checkWrite(await db.from('posts').update(row).eq('id', id));
     },
     async deletePost(id) { checkWrite(await db.from('posts').delete().eq('cook', id)); },
-    async follow(player, chef, now) {
-      checkWrite(await db.from('follows').upsert({ follower: player, followed: chef, created_at: now }, { onConflict: 'follower,followed', ignoreDuplicates: true }));
+    async follow(player, chef, now, pending) {
+      checkWrite(await db.from('follows').upsert({ follower: player, followed: chef, created_at: now, pending }, { onConflict: 'follower,followed', ignoreDuplicates: true }));
+    },
+    async acceptFollows(player, now, follower) {
+      const q = db.from('follows').update({ pending: false, created_at: now }).eq('followed', player).eq('pending', true);
+      checkWrite(await (follower ? q.eq('follower', follower) : q));
+    },
+    async followRequests(player) {
+      const wait = (mine: 'follower' | 'followed') => db.from('follows').select('follower, followed, created_at').eq(mine, player).eq('pending', true).order('created_at', { ascending: false }).limit(1000);
+      const [sent, got] = await Promise.all([wait('follower'), wait('followed')]);
+      return { sent: check(sent).map(r => ({ player: r.followed as string, at: iso(r.created_at) })), got: check(got).map(r => ({ player: r.follower as string, at: iso(r.created_at) })) };
     },
     async unfollow(player, chef) { checkWrite(await db.from('follows').delete().eq('follower', player).eq('followed', chef)); },
     async following(player) {
-      return check(await db.from('follows').select('followed, created_at').eq('follower', player).order('created_at', { ascending: false }).limit(1000)).map(r => ({ player: r.followed as string, at: iso(r.created_at) }));
+      return check(await db.from('follows').select('followed, created_at').eq('follower', player).eq('pending', false).order('created_at', { ascending: false }).limit(1000)).map(r => ({ player: r.followed as string, at: iso(r.created_at) }));
     },
     async followers(player) {
-      return check(await db.from('follows').select('follower, created_at').eq('followed', player).order('created_at', { ascending: false }).limit(1000)).map(r => ({ player: r.follower as string, at: iso(r.created_at) }));
+      return check(await db.from('follows').select('follower, created_at').eq('followed', player).eq('pending', false).order('created_at', { ascending: false }).limit(1000)).map(r => ({ player: r.follower as string, at: iso(r.created_at) }));
     },
     async block(player, chef, now) {
       checkWrite(await db.from('blocks').upsert({ player, blocked: chef, created_at: now }, { onConflict: 'player,blocked', ignoreDuplicates: true }));

@@ -2,20 +2,25 @@
 import { publicSave, type PublicChef } from '../../src/game/publicSave.js';
 import { chefCard, countsOf, landAt, possessive, type CardDish } from './card.js';
 import { gridOf } from './spriteGen.js';
-import type { CatalogDish, Store } from './store.js';
+import type { CatalogDish, Profile, Store } from './store.js';
 
 const USERNAME = /^[a-z0-9_]{3,20}$/;
 
+export interface Found { id: string; chef: PublicChef; dishes: CatalogDish[] }
 /** The chef behind a public map with their approved dishes, or null: unknown, private and not asked yet look the same. */
-export async function findChef(s: Store, name: string): Promise<{ id: string; chef: PublicChef; dishes: CatalogDish[] } | null> {
+export async function findChef(s: Store, name: string): Promise<Found | null> {
   const username = name.toLowerCase();
   if (!USERNAME.test(username)) return null;
   const p = await s.profileByUsername(username);
   if (!p || p.visibility !== 'public' || p.hiddenAt || !p.chefName || !p.username) return null;
+  return pageOf(s, { ...p, chefName: p.chefName, username: p.username });
+}
+/** What a visitor gets of a chef. It does not ask who is looking: the caller has (here, or getLook in feed.ts). */
+export async function pageOf(s: Store, p: Profile & { chefName: string; username: string }): Promise<Found> {
   const save = await s.progress(p.id);
   const dishes = (await s.dishes(Object.keys(save?.dishes ?? {}))).filter(d => d.status === 'live');
   const home = p.showHome && p.homeX !== null && p.homeY !== null ? landAt(p.homeX, p.homeY) : null;
-  return { id: p.id, chef: publicSave({ ...p, chefName: p.chefName, username: p.username }, save, dishes.map(d => d.id), home), dishes };
+  return { id: p.id, chef: publicSave(p, save, dishes.map(d => d.id), home), dishes };
 }
 
 /** The chef's preview picture. */
