@@ -1,9 +1,20 @@
 import { describe, expect, it } from 'vitest';
 import CD from '../../../data/cuisine_data.json';
-import { PLACES, cookCaption, earnedLine, fileName, landCaption, ordinal, placeBig, rankCaption, wrap } from './postcard';
+import { PLACES, cookCaption, earnedFrom, earnedLine, fileName, landCaption, ordinal, placeBig, rankCaption, wrap } from './postcard';
 
 const jjigae = { name: 'Doenjang jjigae', native: '된장찌개', land: 'korean' };
 describe('share card words', () => {
+  it('says what a cook earned from its award keys, for its own land only', () => {
+    const line = (keys: string[], nth = 1) => { const e = earnedFrom(keys, 'korean', nth); return e && earnedLine('korean', e); };
+    expect(line([])).toBeNull();
+    expect(line(['cook:a:1', 'cuisine:korean', 'star:korean:1'])).toBe('Korea charted');
+    expect(line(['cook:a:4', 'star:korean:3', 'star:korean:4', 'star:thai:5'], 4)).toBe('4th star in Korea');
+    expect(line(['cook:a:3', 'star:thai:2', 'staple:a'], 3)).toBe('New staple');
+    expect(line(['cook:a:1', 'cuisine:thai'])).toBe('New dish');
+    expect(line(['cook:a:2'], 2)).toBe('Cooked again');
+    expect(line(['cook:a:2', 'star:korean:2', 'rank:Sous Chef'], 2)).toBe('Promoted to Sous Chef');
+  });
+
   it('has a place name for every cuisine and no others', () => {
     expect(Object.keys(PLACES).sort()).toEqual(CD.cuisines.map(c => c.id).sort());
     expect(placeBig('southern_soul')).toBe('AMERICAN SOUTH');

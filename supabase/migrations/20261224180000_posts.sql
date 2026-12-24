@@ -97,6 +97,7 @@ alter table public.saves enable row level security;
 alter table public.reports enable row level security;
 alter table public.post_seen enable row level security;
 revoke all on public.posts, public.follows, public.blocks, public.likes, public.saves, public.reports, public.post_seen from anon, authenticated;
+grant all on public.posts, public.follows, public.blocks, public.likes, public.saves, public.reports, public.post_seen to service_role;
 
 alter table public.ai_calls drop constraint ai_calls_kind_check;
 alter table public.ai_calls add constraint ai_calls_kind_check check (kind in ('check', 'sprite', 'fix', 'alias', 'redraw', 'photo'));

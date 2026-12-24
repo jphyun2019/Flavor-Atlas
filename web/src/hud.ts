@@ -30,11 +30,13 @@ import { initBook, openBook } from './book';
 import { initPantry, openPantry, openPantryAt } from './pantry';
 import { initQuests, openQuests, questCount, questListHtml, questsIn, toClaim } from './quests';
 import { initShop, openShop } from './shop';
+import { initPost, openPost } from './post';
+import { loadMail, onMail } from './social';
 import { initTravel, openTravel } from './travel';
 import { askVisits, flyToBest, initVisit } from './visit';
 import { ingName, loadDex } from './dex';
 import { asEl, canvas, disc, discShadow, levelDisc, put, ringOf } from './pix';
-import { K, installKit, iBook, iCoin, iJar, iClip, iMap, iPot, iScroll, iShop, slotCanvas } from './kit';
+import { K, installKit, iBook, iCoin, iJar, iClip, iLetter, iMap, iPot, iScroll, iShop, slotCanvas } from './kit';
 
 // sprites.ts and world.ts are still untyped; give their exports the shapes used here.
 const DSPR = DSPR_ as Record<string, HTMLCanvasElement>;
@@ -190,14 +192,14 @@ let look: (at: { x: number; y: number }) => void = () => {};
 export function setLook(f: typeof look): void {
   look = f;
 }
-const ROOMS = ['#book', '#pantry', '#sheet', '#profile', '#levels', '#starRoom', '#cook', '#queue', '#questRoom', '#travel', '#shop'];
+const ROOMS = ['#book', '#pantry', '#sheet', '#profile', '#levels', '#starRoom', '#cook', '#queue', '#questRoom', '#travel', '#shop', '#post'];
 /** Only one full-size room at a time. */
 function closeRooms(keep: string): void {
   endTurn();
   for (const r of ROOMS) if (r !== keep) $(r).hidden = true;
 }
 /** The order rooms sit in, so turning to a later one goes forward. */
-const ORDER = ['#profile', '#levels', '#starRoom', '#cook', '#questRoom', '#book', '#pantry', '#travel', '#shop', '#sheet', '#queue'];
+const ORDER = ['#profile', '#levels', '#starRoom', '#cook', '#questRoom', '#book', '#pantry', '#travel', '#shop', '#post', '#sheet', '#queue'];
 /** Open a room (it rises in, styles in motion.css), or turn over to it from the room already open,
  *  like a page. Opening a room closes the map card; the same key again closes the room. */
 function room(sel: string, open: () => Promise<void>): void {
@@ -234,7 +236,7 @@ function syncDock(): void {
   if ($('#queue').hidden && waiting === 0) $('#queueChip').hidden = true;
 }
 
-// every button opens a page; Share (PLAN.md Phase 8) joins when it has one
+// every button opens a page
 const ALL: DockItem[] = [
   { key: 'E', label: 'Cooked it', icon: iPot, act: () => room('#cook', () => openCook()), main: true, room: '#cook' },
   { key: '1', label: 'Quests', icon: iScroll, act: () => room('#questRoom', openQuests), room: '#questRoom' },
@@ -242,6 +244,7 @@ const ALL: DockItem[] = [
   { key: '3', label: 'Pantry', icon: iJar, act: () => room('#pantry', () => openPantry()), room: '#pantry' },
   { key: '4', label: 'Travel', icon: iMap, act: () => room('#travel', () => openTravel()), room: '#travel' },
   { key: '5', label: 'Shop', icon: iShop, act: () => room('#shop', openShop), room: '#shop' },
+  { key: '6', label: 'Post', icon: iLetter, act: () => room('#post', openPost), room: '#post' },
 ];
 /** On another chef's map only their dishes are open. */
 const ITEMS = player().visiting ? ALL.filter(i => i.key === '2') : ALL;
@@ -269,7 +272,7 @@ function buildDock(): void {
     const b = document.createElement('button');
     b.className = 'dk' + (it.main ? ' main' : '');
     b.setAttribute('aria-label', `${it.label} (${it.key})`);
-    b.innerHTML = `<span class="lb">${esc(it.label)}</span>${it.key === '1' ? '<b class="bdg" hidden></b>' : ''}`;
+    b.innerHTML = `<span class="lb">${esc(it.label)}</span>${it.key === '1' || it.key === '6' ? '<b class="bdg" hidden></b>' : ''}`;
     const live = liveIcon(it.key, it.icon());
     live.el.className = 'px ic';
     b.prepend(asEl(slotCanvas(it.key, it.main), 'tile'), live.el);
@@ -282,6 +285,13 @@ function buildDock(): void {
   $('#queueIcon').replaceChildren(asEl(iClip()));
   $('#queueChip').onclick = openQ;
   setBadge(player().pendingCount ?? 0);
+  onMail(m => {
+    const b = document.querySelector<HTMLElement>('.dk[data-key="6"] .bdg'), n = m.posts + m.followers;
+    if (!b) return;
+    b.hidden = n === 0;
+    b.textContent = n > 99 ? '99+' : String(n);
+    b.setAttribute('aria-label', `${n} new`);
+  });
   showClaims();
   // rooms can also close from their own X or Escape, so watch them
   const mo = new MutationObserver(syncDock);
@@ -304,6 +314,7 @@ export function buildHud(): void {
   initPantry();
   initQuests({ go: openGoal, land: id => room('#travel', () => openTravel(id)), paid: payOut, spent: coinsOut });
   initShop({ spent: coinsOut, see: at => look(at) });
+  initPost({ paid: (from, coins) => payOut(from, coins, 0), edit: () => room('#profile', openProfile) });
   initTravel({ visit: id => visit(id), cook: cookAgain, spent: coinsOut });
   void loadDex(); // names of ingredients outside the first pantry
   initCook(toast);
@@ -348,6 +359,7 @@ export function buildHud(): void {
       void play($('#dock'), [{ translate: '0 100px' }, { translate: '0 -6px', offset: 0.7 }, { translate: '0 0' }], 320, { delay: 80 });
       fillBar($('#xpFill'), 300);
       if (player().loadFailed) toast('Could not load your save. Reload to try again.');
+      if (player().signedIn && !player().loadFailed) void loadMail();
       if (visiting) flyToBest();
       else void afterSave().then(askVisits);
     });

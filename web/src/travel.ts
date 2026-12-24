@@ -19,6 +19,7 @@ import { hop, pop, stagger } from './motion';
 import { imgHtml } from './pix';
 import { ApiError, currentState, player, setCourse } from './player';
 import { MAP_H, MAP_W } from './minimap';
+import { mailed, saved, unsave } from './social';
 import { dishes as dishes_, hubs as hubs_ } from './world';
 
 interface Hub { c: { id: string; name: string; native: string; region: string }; disc: boolean; ax: number; ay: number }
@@ -30,6 +31,8 @@ const regionName = (id: string) => (D.regions as { id: string; name: string }[])
 
 let act: { visit: (cuisine: string) => void; cook: (dish: string) => void; spent: (coins: number) => void };
 /** The price was pressed once and asks to be sure; a course is being saved; what went wrong. */
+/** Showing the dishes saved from postcards instead of ideas. */
+let kept = false;
 let sure = false, busy = false, sorry = '';
 let all: Ideas = {}, dex: Dex | null = null, plan: Idea[] = [], page = 0, dest: string | null = null, chart: Chart | null = null;
 const used = new Set(mine.flatMap(o => o.d.flavors));
@@ -93,11 +96,17 @@ function sailedTo(land: string | null): number | null {
   return c && !isDone(c) ? c.n / COURSE_COOKS : null;
 }
 
+const savedHtml = (): string => saved().map(x => `<div class="tsv"><button class="tc" data-cook="${esc(x.id)}"><span class="tf">${imgHtml(flagShort(x.land), 'px')}<b>${esc(hubOf(x.land).c.name)}</b></span>`
+  + `<span class="tdp">${dishPicHtml(x.id)}<span class="td">${esc(x.name)}</span></span>${x.from ? `<small>From ${esc(x.from)}</small>` : ''}</button><button class="mb sm" data-unsave="${esc(x.id)}">Remove</button></div>`).join('');
 function panel(): void {
   const el = $('#travel .tp');
-  if (!dest) {
+  kept &&= saved().length > 0;
+  if (!dest && kept) {
+    el.innerHTML = `<div class="th"><b>Saved dishes</b><button class="mb sm" data-kept>Back</button></div><div class="tcs">${savedHtml()}</div>`;
+    chart?.setMarks([...new Set(saved().map(x => x.land))]);
+  } else if (!dest) {
     const n = Math.max(1, Math.ceil(plan.length / 3)), three = plan.slice((page % n) * 3, (page % n) * 3 + 3);
-    el.innerHTML = `<div class="th"><b>${three.length ? 'Chart a new course' : 'Every land is charted'}</b>${plan.length > 3 ? '<button class="mb sm" data-more>Other ideas</button>' : ''}</div>`
+    el.innerHTML = `<div class="th"><b>${three.length ? 'Chart a new course' : 'Every land is charted'}</b>${saved().length ? `<button class="mb sm" data-kept>Saved dishes (${saved().length})</button>` : ''}${plan.length > 3 ? '<button class="mb sm" data-more>Other ideas</button>' : ''}</div>`
       + `<div class="tcs">${three.map(i => cardHtml(i, true)).join('')}</div>`;
     chart?.setMarks(three.map(i => i.cuisine));
   } else {
@@ -138,6 +147,8 @@ export async function openTravel(to: string | null | undefined = sailing()[0]?.l
     plan = voyages(all, hubs.filter(h => !h.disc).map(h => ({ id: h.c.id, region: h.c.region })), used, cooked);
   }
   dest = null;
+  kept = false;
+  await mailed;
   const box = el.querySelector<HTMLElement>('.tm')!, tag = box.querySelector<HTMLElement>('.mtag')!;
   chart = new Chart(chartWidth(el.querySelector('.tb')!), go, h => {
     tag.hidden = !h;
@@ -166,6 +177,9 @@ export function initTravel(a: typeof act): void {
     const t = e.target as HTMLElement, q = (s: string) => t.closest<HTMLElement>(s);
     if (busy) return;
     if (q('.x')) { el.hidden = true; return; }
+    if (q('[data-kept]')) { kept = !kept; panel(); return; }
+    const un = q('[data-unsave]');
+    if (un) { un.setAttribute('disabled', ''); void unsave(un.dataset.unsave!).then(panel, () => { un.removeAttribute('disabled'); un.textContent = 'Try again'; }); return; }
     if (q('[data-more]')) { page++; panel(); return; }
     if (q('[data-back]')) { go(null); return; }
     if (q('[data-sail]') && dest) { const to = dest; el.hidden = true; act.visit(to); return; }

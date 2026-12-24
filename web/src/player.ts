@@ -51,7 +51,9 @@ interface Player {
   /** Set on another chef's map: the page's player is then that chef, and signedIn is false. */
   visiting: Visit | null;
 }
-export interface Visit { username: string; /** null: no such chef, or their map is private. */ chef: PublicChef | null; /** The map could not be fetched. */ failed: boolean; /** The visitor has a map of their own. */ viewer: boolean }
+export interface Visit { username: string; /** null: no such chef, or their map is private. */ chef: PublicChef | null; /** The map could not be fetched. */ failed: boolean; /** The visitor has a map of their own. */ viewer: boolean; /** How the visitor and this chef stand; null when signed out. */ look: Look | null; counts: Counts | null }
+export interface Look { me: boolean; follows: boolean; blocked: boolean }
+export interface Counts { followers: number; following: number }
 export interface AiLeft { checks: number | null; sprites: number | null }
 
 interface Link { type?: string; cuisine?: string; note?: string }
@@ -84,7 +86,9 @@ export const player = (): Player => P;
 /** The game state every module draws from. */
 export const currentState = (): GameState => P.state;
 
-async function api(path: string, init: RequestInit = {}): Promise<unknown> {
+export async function api(path: string, init: RequestInit = {}): Promise<unknown> {
+  // a page can stay open past the hour a sign-in token lasts: the client keeps a fresh one
+  if (sb && session) session = (await sb.auth.getSession().catch(() => null))?.data.session ?? session;
   const r = await fetch(path, {
     ...init, headers: { 'Content-Type': 'application/json', ...(init.headers ?? {}), Authorization: `Bearer ${session?.access_token ?? ''}` },
   });
@@ -115,22 +119,28 @@ async function mapDishes(db: SupabaseClient, count: Map<string, number>): Promis
 /** Another chef's map: their public save, fetched without the visitor's sign-in. */
 async function loadVisit(db: SupabaseClient | null, username: string): Promise<void> {
   const nobody: Player = { signedIn: false, profile: null, dishes: [], state: EMPTY(), gold: 0, loadFailed: false, ...NOBODY };
-  const viewer = Boolean((await db?.auth.getSession().catch(() => null))?.data.session);
-  P = { ...nobody, visiting: { username, chef: null, failed: false, viewer } };
+  // kept only for what a visitor can do here (follow, block, report); signedIn stays false
+  session = (await db?.auth.getSession().catch(() => null))?.data.session ?? null;
+  const viewer = Boolean(session), none: Visit = { username, chef: null, failed: false, viewer, look: null, counts: null };
+  P = { ...nobody, visiting: none };
   if (!username) return;
   try {
-    const r = await fetch(`/api/social/chef/${username}`);
-    if (r.status === 404) return;
+    const [r, look] = await Promise.all([
+      fetch(`/api/social/chef/${username}`),
+      viewer ? (api(`/api/social/look/${username}`) as Promise<Look>).catch(e => (e instanceof ApiError && e.status === 404 ? 'blocked' as const : null)) : null,
+    ]);
+    // a chef who blocked the visitor looks the same as one who is not there
+    if (r.status === 404 || look === 'blocked') return;
     if (!r.ok || !db) throw new Error(`HTTP ${r.status}`);
-    const { chef } = (await r.json()) as { chef: PublicChef };
+    const { chef, ...counts } = (await r.json()) as { chef: PublicChef } & Counts;
     const dishes = await mapDishes(db, new Map(Object.entries(chef.dishes).map(([id, d]) => [id, d.cooks])));
     P = {
-      ...nobody, dishes, state: stateOf(chef), shop: chef.shop, visiting: { username, chef, failed: false, viewer },
+      ...nobody, dishes, state: stateOf(chef), shop: chef.shop, visiting: { ...none, chef, look, counts },
       profile: { id: '', chefName: chef.chefName, username: chef.username, avatarDish: chef.avatarDish, homeX: null, homeY: null, favoriteCuisine: chef.favoriteCuisine, onboardedAt: null, createdAt: '' },
     };
   } catch (e) {
     console.warn('could not load this map', e);
-    P = { ...nobody, visiting: { username, chef: null, failed: true, viewer } };
+    P = { ...nobody, visiting: { ...none, failed: true } };
   }
 }
 
@@ -240,7 +250,7 @@ export async function setAvatar(dishId: string): Promise<void> {
 export const needsSignup = (): boolean => P.signedIn && !P.loadFailed && !!P.profile && !P.profile.onboardedAt;
 
 export const isAdmin = (): boolean => P.pendingCount !== null;
-const post = (path: string, body: unknown) => api(path, { method: 'POST', body: JSON.stringify(body) });
+export const post = (path: string, body: unknown) => api(path, { method: 'POST', body: JSON.stringify(body) });
 
 /** A catalog dish as the search and the cook panel see it. */
 export interface CatalogRow {
@@ -279,15 +289,15 @@ export async function dishRow(id: string): Promise<CatalogRow | null> {
   if (r.error) throw r.error;
   return r.data ? rowOf(r.data as Record<string, unknown>) : null;
 }
-export interface HistoryRow { id: string; cookedAt: string | null; note: string | null; imported: boolean; /** Path of its photo; photoUrls turns it into a link. */ photo: string | null }
+export interface HistoryRow { id: string; cookedAt: string | null; note: string | null; imported: boolean; private: boolean; /** Path of its photo; photoUrls turns it into a link. */ photo: string | null }
 /** This player's cooks of one dish, newest first. */
 export async function cookHistory(dish: string): Promise<HistoryRow[]> {
   const db = client();
   if (!db || !session) return [];
-  const r = await db.from('cooks').select('id, cooked_at, note, imported, photo_path').eq('player', session.user.id).eq('dish', dish)
+  const r = await db.from('cooks').select('id, cooked_at, note, imported, photo_path, private').eq('player', session.user.id).eq('dish', dish)
     .is('deleted_at', null).order('cooked_at', { ascending: false, nullsFirst: false }).limit(200);
   if (r.error) throw r.error;
-  return (r.data as Record<string, unknown>[]).map(c => ({ id: c.id as string, cookedAt: (c.cooked_at as string) ?? null, note: (c.note as string) ?? null, imported: Boolean(c.imported), photo: (c.photo_path as string) ?? null }));
+  return (r.data as Record<string, unknown>[]).map(c => ({ id: c.id as string, cookedAt: (c.cooked_at as string) ?? null, note: (c.note as string) ?? null, imported: Boolean(c.imported), private: c.private === true, photo: (c.photo_path as string) ?? null }));
 }
 /** Links to this player's own photos by path, good for an hour. */
 export async function photoUrls(paths: string[]): Promise<Map<string, string>> {
@@ -299,7 +309,7 @@ export async function photoUrls(paths: string[]): Promise<Map<string, string>> {
 }
 
 /** `imported`: an undated cook from before the log; it has no `at`. */
-export interface CookBody { dish: string; at?: string; imported?: true; note?: string; clientId: string; pick?: { draftId: string; option: number }; plate?: true; checkId?: string }
+export interface CookBody { dish: string; at?: string; imported?: true; note?: string; private?: true; clientId: string; pick?: { draftId: string; option: number }; plate?: true; checkId?: string }
 /** `before` is missing when a repeated request found the cook already saved. */
 export interface Saved { cook: { id: string; dish: string }; before?: SavedProgress | null; progress: SavedProgress }
 export const logCook = (b: CookBody) => post('/api/cooks', b) as Promise<Saved>;
@@ -320,16 +330,19 @@ export type Verdict =
   | { verdict: 'new'; checkId: string; draft: DishDraft; reason: string; close: BriefDish[] };
 export const checkDish = (name: string, description?: string) =>
   post('/api/dishes/check', { name, description }) as Promise<Verdict & { checksLeft?: number | null; setsLeft?: number | null }>;
-export const submitDish = (b: { checkId: string; pick: { draftId: string; option: number }; at?: string; imported?: true; note?: string; clientId: string }) =>
+export const submitDish = (b: { checkId: string; pick: { draftId: string; option: number }; at?: string; imported?: true; note?: string; private?: true; clientId: string }) =>
   post('/api/dishes/submit', b) as Promise<Saved & { dish: BriefDish }>;
 
 export interface QueueDish extends CatalogRow { players: number; proposal: { input: { name: string; description?: string }; reason?: string; close?: string[]; createdAt: string }; ingredients: string[]; addedBy: string | null }
-export async function pendingQueue(): Promise<QueueDish[][]> {
-  const r = (await api('/api/admin/pending')) as { groups: { dishes: (Record<string, unknown> & { players: number; proposal: QueueDish['proposal'] })[] }[] };
-  return r.groups.map(g => g.dishes.map(d => ({
+/** A postcard or a chef that others reported. */
+export interface Reported { kind: 'post' | 'chef'; id: string; chef: string; username: string; dish: string | null; note: string | null; photo: string | null; hidden: boolean; reasons: string[] }
+export const settleReport = (r: Reported, action: 'hide' | 'keep') => post(`/api/admin/reports/${encodeURIComponent(r.id)}`, { kind: r.kind, action });
+export async function pendingQueue(): Promise<{ groups: QueueDish[][]; reports: Reported[] }> {
+  const r = (await api('/api/admin/pending')) as { groups: { dishes: (Record<string, unknown> & { players: number; proposal: QueueDish['proposal'] })[] }[]; reports?: Reported[] };
+  return { reports: r.reports ?? [], groups: r.groups.map(g => g.dishes.map(d => ({
     ...rowOf({ ...d, cuisines: d.cuisines, added_by: d.addedBy }), players: d.players, proposal: d.proposal,
     ingredients: (d.ingredients as string[]) ?? [], addedBy: (d.addedBy as string) ?? null,
-  })));
+  }))) };
 }
 export type QueueAction = { action: 'approve'; edits?: Partial<DishDraft> & { cuisines?: string[] } } | { action: 'merge'; into: string } | { action: 'reject' };
 export const queueAct = (id: string, a: QueueAction) => post(`/api/admin/dishes/${encodeURIComponent(id)}`, a);

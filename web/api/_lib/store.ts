@@ -310,8 +310,8 @@ export interface Store {
   postsBy(players: string[], before: string | null, limit: number): Promise<PostRow[]>;
   /** How many shown postcards of these chefs are newer than `since`. */
   countPosts(players: string[], since: string): Promise<number>;
-  /** A player's postcards of a dish that wait for its approval, oldest first. */
-  heldPosts(player: string, dish: string): Promise<PostRow[]>;
+  /** A player's postcards of a dish, waiting ones too, oldest first. */
+  postsOfDish(player: string, dish: string): Promise<PostRow[]>;
   /** Shown postcards that came after one of this chef's, newest first. */
   postsAfter(player: string, limit: number): Promise<PostRow[]>;
   patchPost(id: string, patch: Partial<Pick<PostRow, 'postedAt' | 'earned' | 'nth' | 'photoOk' | 'photoNo' | 'photoTries' | 'hiddenAt'>>): Promise<void>;

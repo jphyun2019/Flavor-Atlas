@@ -1,6 +1,8 @@
 // Visiting another chef's map (/@name): the bar at the top, what stands there when the map is not open, and the
 // question that opens a chef's own map to others. What a visitor may see is decided in game/publicSave.ts.
 import { esc } from './core';
+import { askReport } from './report';
+import { follow, setBlock } from './social';
 import { cover, nameProblem, onWho, suggestUsername, whoHtml } from './menu';
 import { ApiError, player, saveProfile } from './player';
 import { toast } from './hud';
@@ -16,7 +18,23 @@ export function initVisit(): void {
     const title = `${v.chef.chefName}'s map`, bar = $('#visit');
     document.title = `${title}, Flavor Atlas`;
     bar.setAttribute('aria-label', title);
-    bar.innerHTML = `<b>${esc(title)}</b><a class="mb sm" href="/">${mine}</a>`;
+    const l = v.look, name = v.chef.chefName, at = v.chef.username;
+    const draw = () => {
+      bar.innerHTML = `<b>${esc(title)}</b>${l && !l.me ? (l.blocked ? '<button class="mb sm" data-a="unblock">Unblock</button>'
+        : `<button class="mb sm${l.follows ? '' : ' main'}" data-a="follow">${l.follows ? 'Following' : 'Follow'}</button><button class="mb sm dots" data-a="more" aria-label="Report or block ${esc(name)}"><i></i></button>`) : ''}<a class="mb sm" href="/">${mine}</a>`;
+    };
+    bar.onclick = async e => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-a]');
+      if (!b || !l) return;
+      if (b.dataset.a === 'more') { askReport({ name, username: at, blocked: () => { l.blocked = true; l.follows = false; draw(); } }); return; }
+      b.disabled = true;
+      try {
+        if (b.dataset.a === 'unblock') { await setBlock(at, false); l.blocked = false; }
+        else { l.follows = await follow(at, !l.follows); if (l.follows) toast(`You follow ${name}. New cooks come to your Post page.`); }
+      } catch (x) { toast(x instanceof ApiError && x.status === 429 ? 'That is enough following for today.' : 'That did not save. Try again.'); }
+      draw();
+    };
+    draw();
     bar.hidden = false;
     return;
   }
@@ -46,7 +64,7 @@ export function askVisits(): void {
   let open = true;
   n.onclick = null;
   n.innerHTML = `<div class="bh"><h2>Let others visit?</h2></div><form class="cb cf ask" novalidate>`
-    + `<p class="ink">Anyone with your link sees your map, dishes and stars under this name. Notes, photos and your home stay hidden.</p>`
+    + `<p class="ink">Anyone with your link sees your map, dishes and stars under this name. Chefs who follow you get a postcard of each new cook, with its note and photo, unless you keep it private. Your home stays hidden.</p>`
     + `<label class="fr"><span class="fl1">Name</span><input name="n" maxlength="24" autocomplete="off" spellcheck="false" value="${esc(prof.chefName ?? '')}"></label>`
     + `<label class="fr"><span class="fl1">Username</span><span class="at"><i>@</i><input name="u" maxlength="20" autocomplete="off" autocapitalize="none" spellcheck="false" value="${esc(prof.username ?? suggestUsername(prof.chefName ?? ''))}"></span></label>`
     + `<div class="fr"><span class="fl1">Who can visit</span>${whoHtml(open)}</div>`

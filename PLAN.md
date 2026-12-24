@@ -198,8 +198,10 @@ Día de Muertos, Thanksgiving, winter baking.
 Design: `docs/superpowers/specs/2026-12-23-sharing-design.md` (approved 2026-12-23). Phase 7 is skipped for now. One pull request per step:
 
 1. Public map at `/@username`: done, live 2026-12-23 (PR 25, migration `public_profiles` applied).
-2. Share cards: the postcard and its relatives, share sheet. Built, waiting for Jonny's OK.
-3. Post page: feed, follow, like, save, the "keep private" switch, photo check, block and report.
+2. Share cards: the postcard and its relatives, share sheet. Done, live 2026-12-23 (PR 26).
+3. Post page: feed, follow, like, save, the "keep private" switch, photo check, block and report. Built, waiting for
+   Jonny's OK; migration `posts` goes on the live database before the merge. Left for a second part: the boats of chefs
+   you follow on your map, and a link to one postcard (`/@name/<post id>`).
 4. Monthly recap.
 
 ## Phase 9: "Tell the chef" in the site

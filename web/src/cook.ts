@@ -26,6 +26,7 @@ import type { SpriteData } from './sprite/types';
 import { arrivalOf, sendArrival } from './arrive';
 import { SIZES, celebrate, type Reward } from './celebrate';
 import { closeCover } from './cover';
+import { mailed, saved } from './social';
 import { burst, dust, mid } from './fx';
 import { partyOf } from './game/party';
 import { leafing, painting, simmer } from './icons';
@@ -50,6 +51,8 @@ interface Target {
   plate?: true;
   /** Shrunk and ready to send; saved right after the cook. */
   photo?: { jpeg: Blob; url: string };
+  /** Keep it off the Post page. */
+  hush?: boolean;
 }
 type Screen =
   | { k: 'search' }
@@ -100,7 +103,7 @@ export async function openCook(dishId?: string): Promise<void> {
   screen = { k: 'wait', text: 'Opening your kitchen...' };
   render();
   $('#cook').hidden = false;
-  await loadIndex();
+  await Promise.all([loadIndex(), dishId ? null : mailed]);
   if (dishId) {
     const mine = player().dishes.find(d => d.id === dishId);
     const dish = byId.get(dishId) ?? (mine && { id: mine.id, name: mine.name, native: mine.native, cuisine: mine.cuisine, status: 'live', sprite: mine.sprite });
@@ -133,16 +136,19 @@ function head(title: string, back = false): string {
     + `<button class="x" aria-label="Close">${imgHtml(closeX(), 'px')}</button></div>`;
 }
 
-function hitRow(p: Pick): string {
+function hitRow(p: Pick, from: string | null = null): string {
   const course = countsFor(p, today()), n = cooked(p.id);
   return `<button class="hit" data-id="${esc(p.id)}">${dishPicHtml(p.id, p.sprite)}`
     + `<span class="nm"><b>${esc(p.name)}</b>${p.native && p.native !== p.name ? `<small>${esc(p.native)}</small>` : ''}`
-    + (p.status === 'pending' ? '<small class="pend">Waiting for approval</small>' : n ? `<small>Cooked ${n}x</small>` : '') + (course ? `<small class="onc">Course: ${nextPay(course)}</small>` : '') + '</span>'
+    + (p.status === 'pending' ? '<small class="pend">Waiting for approval</small>' : n ? `<small>Cooked ${n}x</small>` : '') + (from ? `<small>From ${esc(from)}</small>` : '') + (course ? `<small class="onc">Course: ${nextPay(course)}</small>` : '') + '</span>'
     + `<span class="cz">${flagIcon(p.cuisine)}<span>${esc(czName(p.cuisine))}</span></span>`
     + '</button>';
 }
 
+/** Dishes saved from other chefs' postcards, newest first. */
+const savedPicks = (): { p: Pick; from: string | null }[] => saved().slice(0, 5).map(x => ({ from: x.from, p: byId.get(x.id) ?? { id: x.id, name: x.name, native: x.native, cuisine: x.land, status: 'live' } }));
 function searchHtml(): string {
+  const kept = query.trim() ? [] : savedPicks();
   let list: Pick[];
   if (query.trim() && index) list = search(index, query, 6).map(h => byId.get(h.id)).filter((x): x is Pick => !!x);
   else {
@@ -152,7 +158,7 @@ function searchHtml(): string {
   }
   return head('What did you cook?')
     + `<div class="cb"><input id="cq" class="tx" type="search" autocomplete="off" spellcheck="false" maxlength="${NAME_MAX}" placeholder="Dish name, in any language" value="${esc(query)}">`
-    + `<div class="hits">${!query.trim() && list.length ? '<h4>Cooked often</h4>' : ''}${list.map(hitRow).join('')}`
+    + `<div class="hits">${kept.length ? `<h4>Saved</h4>${kept.map(x => hitRow(x.p, x.from)).join('')}` : ''}${!query.trim() && list.length ? '<h4>Cooked often</h4>' : ''}${list.map(p => hitRow(p)).join('')}`
     + (query.trim() ? `<button class="hit new" data-a="new"><span class="plus">+</span><span class="nm"><b>It's not on the list</b><small>Propose it for the atlas</small></span></button>` : '')
     + '</div></div>';
 }
@@ -230,6 +236,17 @@ function courseLine(t: Target, when = '0'): string {
   const c = t.draft || when === 'import' ? null : countsFor(t.dish, atFor(Number(when)).slice(0, 10));
   return c ? `On your ${esc(landName(c.land))} course: ${nextPay(c)}` : '';
 }
+const mapOpen = () => player().profile?.visibility === 'public';
+/** Whether this cook makes a postcard for followers: only one of today, on a map open to others. */
+const seen = (t: Target, when = '0') => mapOpen() && when === '0' && !t.hush;
+const whoSees = (t: Target, when = '0') => `(optional, ${seen(t, when) ? 'followers see it' : 'only you see it'})`;
+const hushBox = (t: Target) => `<button type="button" class="chk" role="checkbox" data-a="hush" aria-checked="${!!t.hush}"><i></i>Keep private</button>`;
+/** The words that say who sees the cook, after the day or the box changed. */
+function drawWho(t: Target): void {
+  const el = $('#cook'), when = el.querySelector<HTMLSelectElement>('#cd')!.value, box = el.querySelector<HTMLElement>('[data-a="hush"]');
+  el.querySelectorAll('[data-who]').forEach(x => { x.textContent = whoSees(t, when); });
+  if (box) { box.hidden = when !== '0'; box.setAttribute('aria-checked', String(!!t.hush)); }
+}
 function detailsHtml(t: Target, err = ''): string {
   const cv = spriteFor(t);
   const status = t.draft ? 'New dish, waits for approval' : t.dish.status === 'pending' ? 'Waiting for approval' : t.plate ? 'Sprite coming soon' : '';
@@ -238,8 +255,8 @@ function detailsHtml(t: Target, err = ''): string {
     + `${t.dish.native && t.dish.native !== t.dish.name ? `<small>${esc(t.dish.native)}</small>` : ''}`
     + `<span class="cz">${flagIcon(t.dish.cuisine)}<span>${esc(czName(t.dish.cuisine))}</span></span>${status ? `<span class="pend">${esc(status)}</span>` : ''}</div></div>`
     + `<label class="fl1" for="cd">When</label><select id="cd" class="tx">${dayOptions()}</select><p class="onc" data-course>${courseLine(t)}</p>`
-    + `<label class="fl1" for="cn">Note <span class="soft">(optional, only you see it)</span></label><textarea id="cn" class="tx" rows="3" maxlength="${NOTE_MAX}" placeholder="Less sugar next time"></textarea>`
-    + `<span class="fl1">Photo <span class="soft">(optional, only you see it)</span></span>${photoField(t)}`
+    + `<label class="fl1" for="cn">Note <span class="soft" data-who>${whoSees(t)}</span></label><textarea id="cn" class="tx" rows="3" maxlength="${NOTE_MAX}" placeholder="Less sugar next time"></textarea>`
+    + `<span class="fl1">Photo <span class="soft" data-who>${whoSees(t)}</span></span>${photoField(t)}${mapOpen() ? hushBox(t) : ''}`
     + `<div class="ff">${err ? `<p class="ferr">${esc(err)}</p>` : '<span class="grow"></span>'}<button class="mb main" data-a="save">Save</button></div></div>`;
 }
 
@@ -365,15 +382,16 @@ async function save(t: Target): Promise<void> {
   const when = el.querySelector<HTMLSelectElement>('#cd')?.value ?? '0';
   const time = when === 'import' ? { imported: true as const, at: undefined } : { at: atFor(Number(when)) };
   const note = el.querySelector<HTMLTextAreaElement>('#cn')?.value.trim() || undefined;
+  const hush = t.hush ? { private: true as const } : {};
   go({ k: 'wait', text: 'Saving...' });
   try {
     if (t.draft && t.checkId && t.pick) {
-      const r = await submitDish({ checkId: t.checkId, pick: { draftId: t.pick.draftId, option: t.pick.option }, ...time, note, clientId: t.clientId });
+      const r = await submitDish({ checkId: t.checkId, pick: { draftId: t.pick.draftId, option: t.pick.option }, ...time, note, ...hush, clientId: t.clientId });
       await sendPhoto(t, r.cook.id);
       void done(t, r.dish.id, r.dish.name, true, was(r.before), r.progress, note, time.at);
       return;
     }
-    const body: CookBody = { dish: t.dish.id, ...time, note, clientId: t.clientId };
+    const body: CookBody = { dish: t.dish.id, ...time, note, ...hush, clientId: t.clientId };
     if (t.pick) body.pick = { draftId: t.pick.draftId, option: t.pick.option };
     if (t.plate) body.plate = true;
     if (t.checkId) body.checkId = t.checkId;
@@ -442,7 +460,7 @@ function onInput(e: Event): void {
     if (hits && fresh) { hits.replaceWith(fresh); fillFlags($('#cook')); void fillDishPics($('#cook')); }
   } else if (t.id === 'nn') newName = t.value;
   else if (t.id === 'nd') newDesc = t.value;
-  else if (t.id === 'cd' && screen.k === 'details') $('#cook').querySelector('[data-course]')!.innerHTML = courseLine(screen.t, t.value);
+  else if (t.id === 'cd' && screen.k === 'details') { $('#cook').querySelector('[data-course]')!.innerHTML = courseLine(screen.t, t.value); drawWho(screen.t); }
 }
 
 /** The picked sprite jumps up while the other two sink away. */
@@ -483,6 +501,7 @@ function onClick(e: Event): void {
   }
   if (a === 'photo' && s.k === 'details') { void addPhoto(s.t); return; }
   if (a === 'nophoto' && s.k === 'details') { dropPhoto(s.t); drawPhoto(s.t); return; }
+  if (a === 'hush' && s.k === 'details') { s.t.hush = !s.t.hush; drawWho(s.t); return; }
   if (a === 'save' && s.k === 'details') { void save(s.t); return; }
   if (a === 'draw' && s.k === 'draw') { void draw(s.t, { dish: s.t.dish.id }); return; }
   if (a === 'mine' && s.k === 'taken') { go({ k: 'details', t: { ...s.t, dish: { ...s.t.dish, sprite: s.winner } } }); }

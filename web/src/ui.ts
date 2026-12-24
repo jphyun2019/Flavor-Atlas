@@ -1,5 +1,6 @@
 // @ts-nocheck
 // Ported from the single-file page; types are added module by module (see PLAN.md).
+import { makePrivate, postedCooks } from './social';
 import { st } from './state';
 import { DB, FH, FS, FW, HB, MODE, dishes, hubs } from './world';
 import { INL, OWNI, idmap } from './land';
@@ -74,7 +75,9 @@ function dishCard(o){const d=o.d,H=o.H;
 const day=s=>s?new Date(s).toLocaleString('en-US',{month:'short',day:'numeric',year:'numeric'}):'Imported';
 function fillHistory(id){const el=card.querySelector(`[data-hist="${CSS.escape(id)}"]`);if(!el)return;
  cookHistory(id).then(rows=>{if(!el.isConnected)return;
-  el.innerHTML=rows.length?rows.map(c=>`<div class="hrow">${photoSlot(c)}<span class="hd">${esc(day(c.cookedAt))}${c.note?`<span class="hnote">${esc(c.note)}</span>`:''}</span>${st.sel?.d?.status==='rejected'?'':`<button class="mb sm hshr" data-share="${esc(c.id)}">Share</button>`}${c.imported?'':`<button class="mb sm hdel" data-del="${esc(c.id)}">Delete</button>`}</div>`).join(''):'<p class="soft">No cooks yet.</p>';void wirePhotos(el,rows,DB[id]?.d.name||'',toast);
+  el.innerHTML=rows.length?rows.map(c=>`<div class="hrow" data-row="${esc(c.id)}">${photoSlot(c)}<span class="hd">${esc(day(c.cookedAt))}${c.note?`<span class="hnote">${esc(c.note)}</span>`:''}${c.private?'<span class="soft">Private</span>':''}</span>${st.sel?.d?.status==='rejected'?'':`<button class="mb sm hshr" data-share="${esc(c.id)}">Share</button>`}${c.imported?'':`<button class="mb sm hdel" data-del="${esc(c.id)}">Delete</button>`}</div>`).join(''):'<p class="soft">No cooks yet.</p>';void wirePhotos(el,rows,DB[id]?.d.name||'',toast);
+  // a cook that followers can see says so, and can be taken back
+  if(player().profile?.visibility==='public'&&rows.some(r=>!r.imported&&!r.private))postedCooks(id).then(ids=>{for(const cook of ids){const hd=el.querySelector(`[data-row="${CSS.escape(cook)}"] .hd`);if(hd)hd.insertAdjacentHTML('beforeend',`<span class="hpub"><span class="soft">Followers see it</span><button class="lnk" data-hush="${esc(cook)}">Make private</button></span>`)}},()=>{});
   // rows come newest first with undated ones last, so a cook's number counts from the end
   el.querySelectorAll('[data-share]').forEach(b=>b.addEventListener('click',()=>{const i=rows.findIndex(r=>r.id===b.dataset.share),o=DB[id];void import('./sharesheet').then(m=>m.shareCook(o.d,o.spr,rows[i],rows.length-i))}))},
   ()=>{el.innerHTML='<p class="soft">Could not load your cooks.</p>'})}
@@ -95,6 +98,7 @@ card.addEventListener('click',e=>{
  if(e.target.closest('.x')){select(null);return}
  const ls=e.target.closest('[data-land]');if(ls){void import('./sharesheet').then(m=>m.shareLand(ls.dataset.land));return}
  const ag=e.target.closest('[data-again]');if(ag){cookAgain(ag.dataset.again);return}
+ const hu=e.target.closest('[data-hush]');if(hu){hu.disabled=true;makePrivate(hu.dataset.hush).then(()=>{hu.closest('.hpub').outerHTML='<span class="soft">Private</span>'},()=>{hu.disabled=false;hu.textContent='Try again'});return}
  const del=e.target.closest('[data-del]');if(del){
   // first click asks, second deletes; points follow the log, earned XP stays
   if(!del.classList.contains('sure')){del.classList.add('sure');del.textContent='Delete?';return}

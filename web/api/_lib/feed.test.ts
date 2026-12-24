@@ -3,7 +3,7 @@ import type { AiRequest, Model } from './ai.js';
 import { awardCoin } from '../../src/game/rules.js';
 import { LIKES_PAID } from '../../src/game/tables.js';
 import type { PostView } from '../../src/game/publicPost.js';
-import { countsFor, getChefs, getFeed, getLook, getMail, getMine, getPeople, postBlock, postFollow, postLike, postReport, postSave, postSeenNow } from './feed.js';
+import { countsFor, getChefs, getFeed, getLook, getMail, getMine, getPeople, getPosted, postBlock, postFollow, postLike, postReport, postSave, postSeenNow } from './feed.js';
 import { deleteCook, patchProfile, postCook, setPrivate } from './handlers.js';
 import { memStore } from './memStore.js';
 import { PHOTO_TRIES, checkPhoto, retryPhotos } from './photoCheck.js';
@@ -39,7 +39,7 @@ const cook = async (s: S, uid: string, dish: string, over: Record<string, unknow
   return r.body as { cook: { id: string }; posted: boolean };
 };
 const feed = async (s: S, uid = THEO, before: string | null = null) => ((await getFeed(s, uid, before)).body as { posts: PostView[] }).posts;
-const mine = async (s: S, uid = MINA) => (await getMine(s, uid, null)).body as { posts: PostView[]; after: PostView[]; followers: { username: string }[] };
+const mine = async (s: S, uid = MINA) => (await getMine(s, uid, null)).body as { posts: PostView[]; after: PostView[] };
 
 describe('which cooks post', () => {
   it('posts a cook of today with what it earned, and nothing that is not meant to be seen', async () => {
@@ -93,6 +93,7 @@ describe('which cooks post', () => {
     const s = await world(), a = await cook(s, MINA, 'bulgogi'), b = await cook(s, MINA, 'japchae', {}, later(1));
     await deleteCook(s, MINA, a.cook.id, NOW);
     expect((await feed(s)).map(p => p.dish.id)).toEqual(['japchae']);
+    expect((await getPosted(s, MINA, 'japchae')).body).toEqual({ cooks: [b.cook.id] });
     expect((await setPrivate(s, THEO, b.cook.id, true)).status).toBe(404);
     await setPrivate(s, MINA, b.cook.id, true);
     expect(await feed(s)).toEqual([]);
@@ -149,10 +150,10 @@ describe('the feed', () => {
     const s = await world();
     await cook(s, MINA, 'bulgogi'); await cook(s, ANA, 'pho');
     expect((await feed(s)).map(p => p.chef.username)).toEqual(['mina']);
-    expect((await getMail(s, THEO)).body).toMatchObject({ unseen: 1 });
-    expect((await getMail(s, MINA)).body).toMatchObject({ unseen: 1 }); // Theo followed
+    expect((await getMail(s, THEO)).body).toMatchObject({ posts: 1, followers: 0, counts: { followers: 0, following: 1 } });
+    expect((await getMail(s, MINA)).body).toMatchObject({ posts: 0, followers: 1 });
     await postSeenNow(s, THEO, later(1));
-    expect((await getMail(s, THEO)).body).toMatchObject({ unseen: 0 });
+    expect((await getMail(s, THEO)).body).toMatchObject({ posts: 0, followers: 0 });
   });
 });
 

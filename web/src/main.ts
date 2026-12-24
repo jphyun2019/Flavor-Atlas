@@ -3,6 +3,7 @@ import './styles.css';
 import './motion.css';
 import './visit.css';
 import './share.css';
+import './post.css';
 import { startCover } from './cover';
 import { initPress } from './motion';
 import { loadPlayer } from './player';

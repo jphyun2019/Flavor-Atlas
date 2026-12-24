@@ -41,7 +41,7 @@ export async function postFor(s: Store, cook: CookRow, status: string, before: P
 
 /** Sends the postcards that waited for a dish, once it is on the atlas; removes them when it was turned down. */
 export async function releasePosts(s: Store, player: string, dish: string, before: ProgressRow | null, after: ProgressRow, now: string): Promise<void> {
-  const held = await s.heldPosts(player, dish);
+  const held = (await s.postsOfDish(player, dish)).filter(p => p.postedAt === null);
   if (!held.length) return;
   const status = (await s.dishes([dish]))[0]?.status;
   if (status === 'pending') return;

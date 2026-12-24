@@ -377,8 +377,8 @@ export function supabaseStore(db: SupabaseClient = serviceClient()): Store {
       }
       return n;
     },
-    async heldPosts(player, id) {
-      return check(await db.from('posts').select('*').eq('player', player).eq('dish', id).is('posted_at', null).order('created_at')).map(postOf);
+    async postsOfDish(player, id) {
+      return check(await db.from('posts').select('*').eq('player', player).eq('dish', id).order('created_at')).map(postOf);
     },
     async postsAfter(player, limit) {
       return check(await db.from('posts').select('*, source:after_post!inner(player)').eq('source.player', player).is('hidden_at', null).not('posted_at', 'is', null)

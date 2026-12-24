@@ -24,6 +24,12 @@ const startCase = (s: string) => s[0].toUpperCase() + s.slice(1);
 
 /** What a cook earned that a card can tell; the first that applies is shown. */
 export interface Earned { /** The new rank. */ rank?: string | null; /** Its land got its first dish. */ charted?: boolean; /** The star its land reached. */ star?: number; staple?: boolean; /** Which cook of the dish this was, from 1. */ nth: number }
+/** The same from the award keys on another chef's postcard; null when the cook earned nothing. */
+export function earnedFrom(keys: string[], land: string, nth: number): Earned | null {
+  if (!keys.length) return null;
+  const star = Math.max(0, ...keys.map(k => k.split(':')).filter(k => k[0] === 'star' && k[1] === land).map(k => Number(k[2])));
+  return { rank: keys.find(k => k.startsWith('rank:'))?.slice(5) ?? null, charted: keys.includes(`cuisine:${land}`), star, staple: keys.some(k => k.startsWith('staple:')), nth };
+}
 export const ordinal = (n: number): string => n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] ?? 'th');
 
 export function earnedLine(land: string, e: Earned): string {

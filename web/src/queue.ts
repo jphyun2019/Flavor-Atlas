@@ -2,7 +2,7 @@
 // optional edits), merge into another dish, reject, or redraw the sprite as often as wanted.
 // The server checks every action and recomputes the players it touches.
 import { D, esc } from './core';
-import { ApiError, pendingQueue, queueAct, queueSprite, type QueueAction, type QueueDish, type SpriteSet } from './player';
+import { ApiError, pendingQueue, queueAct, queueSprite, settleReport, type QueueAction, type QueueDish, type Reported, type SpriteSet } from './player';
 import { imgHtml, up } from './pix';
 import { closeX } from './art';
 import { spriteCanvas, stepsCanvas } from './spriteCanvas';
@@ -17,7 +17,7 @@ interface Cuisine { id: string; name: string }
 const CUISINES = [...(D.cuisines as Cuisine[])].sort((a, b) => a.name.localeCompare(b.name));
 const czName = (id: string) => CUISINES.find(c => c.id === id)?.name ?? id;
 
-let groups: QueueDish[][] = [];
+let groups: QueueDish[][] = [], reports: Reported[] = [];
 let redraw: { id: string; set: SpriteSet } | null = null;
 let busy = '';
 let changed: (n: number) => void = () => {};
@@ -34,7 +34,7 @@ export async function openQueue(): Promise<void> {
   el.innerHTML = head() + '<div class="cb"><p class="ink wait">Loading the queue...</p></div>';
   el.hidden = false;
   el.querySelector('.cb')!.prepend(simmerWrap());
-  try { groups = await pendingQueue(); } catch { groups = []; el.innerHTML = head() + '<div class="cb"><p class="ferr">Could not load the queue.</p></div>'; return; }
+  try { ({ groups, reports } = await pendingQueue()); } catch { groups = []; el.innerHTML = head() + '<div class="cb"><p class="ferr">Could not load the queue.</p></div>'; return; }
   render();
   stagger(el.querySelectorAll('.qd'), 60);
 }
@@ -63,10 +63,20 @@ function dishHtml(d: QueueDish, others: QueueDish[]): string {
     + `</article>`;
 }
 
+const REASON: Record<string, string> = { photo: 'the photo', words: 'the words', person: 'the chef', other: 'something else' };
+function reportHtml(r: Reported): string {
+  const why = [...new Set(r.reasons)].map(x => `${REASON[x] ?? x} (${r.reasons.filter(y => y === x).length})`).join(', ');
+  return `<article class="qd qrep" data-report="${esc(r.id)}"><p class="ink"><a href="/@${esc(r.username)}">${esc(r.chef)}</a>${r.dish ? `, postcard of ${esc(r.dish)}` : ', whole profile'}</p>`
+    + (r.photo ? `<img class="qph" src="${esc(r.photo)}" alt="Reported photo">` : '') + (r.note ? `<p class="ink">"${esc(r.note)}"</p>` : '')
+    + `<p class="soft">Reported for ${esc(why)}.${r.hidden ? ' Hidden until you decide.' : ''}</p>`
+    + `<div class="qa"><button class="mb sm main" data-r="hide">Hide it</button><button class="mb sm" data-r="keep">Keep it</button></div></article>`;
+}
+
 function render(err = ''): void {
   const el = $('#queue');
-  const n = groups.reduce((a, g) => a + g.length, 0);
+  const n = groups.reduce((a, g) => a + g.length, 0) + reports.length;
   el.innerHTML = head() + `<div class="cb qb">${err ? `<p class="ferr">${esc(err)}</p>` : ''}${busy ? `<p class="soft">${esc(busy)}</p>` : ''}`
+    + (reports.length ? `<section class="qg"><h4>Reported</h4>${reports.map(reportHtml).join('')}</section>` : '')
     + (n ? groups.map(g => `<section class="qg">${g.length > 1 ? '<h4>Likely copies</h4>' : ''}${g.map(d => dishHtml(d, g.filter(o => o.id !== d.id))).join('')}</section>`).join('')
       : '<p class="ink">Nothing waiting.</p>')
     + '</div>';
@@ -92,7 +102,18 @@ async function stamp(card: HTMLElement, text: string): Promise<void> {
 async function onClick(e: Event): Promise<void> {
   const t = e.target as HTMLElement;
   if (t.closest('.x')) { $('#queue').hidden = true; return; }
-  const card = t.closest<HTMLElement>('.qd');
+  const card = t.closest<HTMLElement>('.qd'), decide = t.closest<HTMLButtonElement>('[data-r]');
+  if (card?.dataset.report && !decide) return;
+  if (card && decide) {
+    const r = reports.find(x => x.id === card.dataset.report)!, action = decide.dataset.r as 'hide' | 'keep';
+    if (busy) return;
+    decide.disabled = true;
+    try { await settleReport(r, action); } catch { render('That did not save. Try again.'); return; }
+    await stamp(card, action === 'hide' ? 'Hidden' : 'Kept');
+    reports = reports.filter(x => x !== r);
+    render();
+    return;
+  }
   if (!card || busy) return;
   const id = card.dataset.id!, d = groups.flat().find(x => x.id === id)!;
   const opt = t.closest<HTMLElement>('.opt[data-o]');
@@ -134,7 +155,7 @@ async function onClick(e: Event): Promise<void> {
       await stamp(card, act.action === 'approve' ? 'Approved' : act.action === 'merge' ? 'Merged' : 'Rejected');
     }
     busy = '';
-    groups = await pendingQueue();
+    ({ groups, reports } = await pendingQueue());
     render();
   } catch (x) {
     busy = '';
