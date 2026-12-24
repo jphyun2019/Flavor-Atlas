@@ -33,6 +33,9 @@ const feedCards = () => [
   card(MINA, own('pajeon'), '2026-12-21', { note: 'Crispy edges need more oil than you think.', stars: 4, nth: 3, earned: ['cook:pajeon:3', 'staple:pajeon'], saved: false }),
 ];
 
+/** The card behind the link in shots_visit.ts. */
+export const VISIT = card(MINA, own('pajeon'), '2026-12-21', { note: 'Crispy edges need more oil than you think.', stars: 4, nth: 3, earned: ['cook:pajeon:3'], likes: 2 });
+
 export function socialMock(kind: SocialKind) {
   const full = kind === 'full' || kind === 'private';
   let cards = full ? feedCards() : [], coins = 0;
@@ -47,11 +50,12 @@ export function socialMock(kind: SocialKind) {
   return {
     asked, close() { look = { ...look, closed: true }; }, coins: () => coins,
     answer(path: string, method: string, q: URLSearchParams, body: any): [number, any] {
-      const what = path.replace('/api/social/', ''), follows = (u: string) => following.some(f => f.username === u && f.follows), waiting = (u: string) => following.some(f => f.username === u && f.asked);
+      const what = path.replace('/api/social/', ''), one = /^(view|open)\/(.*)/.exec(what), follows = (u: string) => following.some(f => f.username === u && f.follows), waiting = (u: string) => following.some(f => f.username === u && f.asked);
       const stand = <T extends { username: string }>(c: T) => ({ ...c, follows: follows(c.username), asked: waiting(c.username) });
       asked.push(`${method} ${what}${body ? ` ${JSON.stringify(body)}` : ''}`);
       if (kind === 'broken' && what !== 'mail') return [500, { error: 'server error' }];
-      if (what === 'mail') return [200, { posts: full ? 4 : 0, followers: full ? 2 : 0, requests: requests.length, saved, counts: { followers: fans.length, following: following.length } }];
+      if (one) { const p = [...cards, ...minePosts, VISIT].find(x => x.id === one[2]); return p ? [200, { post: p }] : [404, { error: 'gone' }]; }
+      if (what === 'mail') return [200, { boats: full ? [{ post: cards[0].id, name: 'Mina', land: 'korean', boat: 'dhow' }, { post: cards[1].id, name: 'Theo', land: 'italian', boat: null }, { post: cards[2].id, name: 'Ana Lucía Fernández', land: 'thai', boat: 'gondola' }] : [], posts: full ? 4 : 0, followers: full ? 2 : 0, requests: requests.length, saved, counts: { followers: fans.length, following: following.length } }];
       if (what === 'feed') return [200, { posts: q.get('before') ? [] : cards, next: null, following: following.length }];
       if (what === 'mine') return [200, { posts: minePosts, next: null, open: kind !== 'closed', after: kind === 'full' ? [card(THEO, own('bulgogi'), '2026-12-22', { after: { name: 'Jonny', username: 'jonny' } })] : [] }];
       if (what === 'people') return [200, { following, followers: fans.map(stand), requests: requests.map(stand), closed: kind === 'private', blocked }];

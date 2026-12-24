@@ -30,10 +30,11 @@ import { initBook, openBook } from './book';
 import { initPantry, openPantry, openPantryAt } from './pantry';
 import { initQuests, openQuests, questCount, questListHtml, questsIn, toClaim } from './quests';
 import { initShop, openShop } from './shop';
+import { setMail } from './mailboats';
 import { initPost, openPost } from './post';
 import { loadMail, onMail } from './social';
 import { initTravel, openTravel } from './travel';
-import { askVisits, flyToBest, initVisit } from './visit';
+import { askVisits, flyToBest, initVisit, showLinked } from './visit';
 import { ingName, loadDex } from './dex';
 import { asEl, canvas, disc, discShadow, levelDisc, put, ringOf } from './pix';
 import { K, installKit, iBook, iCoin, iJar, iClip, iLetter, iMap, iPot, iScroll, iShop, slotCanvas } from './kit';
@@ -286,6 +287,7 @@ function buildDock(): void {
   $('#queueChip').onclick = openQ;
   setBadge(player().pendingCount ?? 0);
   onMail(m => {
+    setMail(m.boats);
     const b = document.querySelector<HTMLElement>('.dk[data-key="6"] .bdg'), n = m.posts + m.followers + m.requests;
     if (!b) return;
     b.hidden = n === 0;
@@ -360,7 +362,7 @@ export function buildHud(): void {
       fillBar($('#xpFill'), 300);
       if (player().loadFailed) toast('Could not load your save. Reload to try again.');
       if (player().signedIn && !player().loadFailed) void loadMail();
-      if (visiting) flyToBest();
+      if (visiting) { flyToBest(); void showLinked(); }
       else void afterSave().then(askVisits);
     });
 }

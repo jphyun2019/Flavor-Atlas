@@ -2,7 +2,8 @@
 // question that opens a chef's own map to others. What a visitor may see is decided in game/publicSave.ts.
 import { esc } from './core';
 import { askReport } from './report';
-import { follow, setBlock } from './social';
+import { openCard } from './post';
+import { follow, onePost, setBlock } from './social';
 import { cover, nameProblem, onWho, suggestUsername, whoHtml } from './menu';
 import { ApiError, player, saveProfile, type Look } from './player';
 import { toast } from './hud';
@@ -74,6 +75,13 @@ function closedNote(n: HTMLElement, at: string, l: Look, mine: string): void {
 
 interface Hub { x: number; y: number; dishes: unknown[]; cs: { stars: number; points: number } }
 /** From the whole world to the land the chef knows best, so a small screen does not open on an empty continent. */
+/** The postcard a link points at, over its chef's map. */
+export async function showLinked(): Promise<void> {
+  const v = player().visiting;
+  if (!v?.card || !v.chef) return;
+  const p = await onePost(v.card).catch(() => null);
+  if (p?.chef.username === v.chef.username) openCard(p); else toast('That postcard is gone.');
+}
 export function flyToBest(): void {
   const best = (hubs_ as unknown as Hub[]).filter(h => h.dishes.length).sort((a, b) => b.cs.stars - a.cs.stars || b.cs.points - a.cs.points || b.dishes.length - a.dishes.length)[0];
   if (best) (fly_ as (v: { cx: number; cy: number; S: number }) => void)({ cx: best.x, cy: best.y, S: innerWidth < 700 ? 0.6 : 0.8 });

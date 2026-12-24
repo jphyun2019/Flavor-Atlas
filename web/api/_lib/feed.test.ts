@@ -3,14 +3,14 @@ import type { AiRequest, Model } from './ai.js';
 import { awardCoin } from '../../src/game/rules.js';
 import { LIKES_PAID } from '../../src/game/tables.js';
 import type { PostView } from '../../src/game/publicPost.js';
-import { countsFor, getChefs, getFeed, getLook, getMail, getMine, getPeople, getPosted, postAnswer, postBlock, postFollow, postLike, postReport, postSave, postSeenNow } from './feed.js';
+import { countsFor, getChefs, getFeed, getLook, getMail, getMine, getPeople, getPosted, onePost, postAnswer, postBlock, postFollow, postLike, postReport, postSave, postSeenNow } from './feed.js';
 import { deleteCook, patchProfile, postCook, setPrivate } from './handlers.js';
 import { memStore } from './memStore.js';
 import { PHOTO_TRIES, checkPhoto, retryPhotos } from './photoCheck.js';
 import { recompute } from './progress.js';
 import { adminDish } from './queue.js';
 import { adminReport, reportsOf, waitingFor } from './reports.js';
-import { findChef } from './social.js';
+import { cardOfPost, findChef, linkPage } from './social.js';
 import type { CatalogDish } from './store.js';
 
 const id = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
@@ -413,5 +413,48 @@ describe('photos', () => {
     const { s, cook: c } = await withPhoto();
     await checkPhoto(s, () => { throw new Error('off'); }, c, NOW);
     expect(s.postRows[0]).toMatchObject({ photoOk: null, photoNo: null, photoTries: 0 });
+  });
+});
+
+describe('the link to one postcard', () => {
+  it('opens for anyone while the chef is public, and only for accepted followers once they are private', async () => {
+    const s = await world();
+    await cook(s, MINA, 'bulgogi', { note: 'secret sauce' });
+    const post = s.postRows[0].id, out = await onePost(s, null, post);
+    expect(out).toMatchObject({ dish: { id: 'bulgogi' }, liked: false, saved: false, mine: false, likers: [] });
+    const page = linkPage((await findChef(s, 'mina'))!.chef, 'https://x.test', out!);
+    expect(page).toContain(`https://x.test/api/social/card/mina/${post}.png`);
+    expect(page).not.toContain('secret');
+    expect([...cardOfPost(out!).slice(1, 4)]).toEqual([80, 78, 71]);
+    await patchProfile(s, MINA, { visibility: 'private' }, later(1));
+    expect(await onePost(s, null, post)).toBeNull();
+    expect(await onePost(s, ANA, post)).toBeNull();
+    expect(await onePost(s, THEO, post)).toMatchObject({ id: post });
+  });
+  it('is gone with a hidden, private or unknown card', async () => {
+    const s = await world(), { cook: c } = await cook(s, MINA, 'bulgogi'), post = s.postRows[0].id;
+    for (const x of ['nope', id(7)]) expect(await onePost(s, null, x)).toBeNull();
+    await s.patchPost(post, { hiddenAt: NOW });
+    expect(await onePost(s, null, post)).toBeNull();
+    await s.patchPost(post, { hiddenAt: null });
+    await setPrivate(s, MINA, c.id, true);
+    expect(await onePost(s, THEO, post)).toBeNull();
+  });
+});
+
+describe('boats', () => {
+  const boats = async (s: S, uid = THEO) => ((await getMail(s, uid)).body as { boats: { name: string; post: string; boat: string | null }[] }).boats;
+  it('bring the newest unseen card of each followed chef, and none once it was seen', async () => {
+    const s = await world();
+    await postFollow(s, THEO, { name: 'ana', on: true }, NOW);
+    expect(await boats(s)).toEqual([]);
+    await cook(s, MINA, 'bulgogi', {}, later(1));
+    await cook(s, MINA, 'pho', {}, later(2));
+    await cook(s, ANA, 'laksa', {}, later(3));
+    expect(await boats(s)).toMatchObject([{ name: 'Ana', land: 'korean', boat: null }, { name: 'Mina', land: 'korean' }]);
+    expect((await boats(s))[1].post).toBe(s.postRows.find(p => p.dish === 'pho')!.id);
+    await postSeenNow(s, THEO, later(4));
+    expect(await boats(s)).toEqual([]);
+    expect(await boats(s, ANA)).toEqual([]);
   });
 });

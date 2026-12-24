@@ -1,6 +1,7 @@
 // What another chef may see of a cook: the one place that decides it. Everything not copied here by name stays on
 // the server: the time of day, where they are, coins, XP, when it was logged and the place where the photo is kept.
 // Spec: docs/superpowers/specs/2026-12-23-sharing-design.md, section 3.
+import type { ItemId } from './shop.js';
 import { levelFor } from './tables.js';
 
 export interface Person { name: string; username: string; avatarDish: string | null; level: number; rank: string }
@@ -31,6 +32,9 @@ export interface PostView {
   after: { name: string; username: string } | null;
   mine: boolean;
 }
+
+/** A followed chef's boat with a postcard not seen yet: the best boat they have out, or null for a small sailboat. */
+export interface MailBoat { post: string; name: string; land: string; boat: ItemId | null }
 
 export const personOf = (p: { chefName: string | null; username: string | null; avatarDish: string | null }, xp: number): Person => {
   const lv = levelFor(xp);

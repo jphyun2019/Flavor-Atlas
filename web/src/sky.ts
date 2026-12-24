@@ -6,6 +6,7 @@ import { houseOf, type Land } from './grow';
 import { HOMES } from './homeart';
 import { DEP, OWNI, boats, ownerAtW, recompose } from './land';
 import { canvas, inDisc, type Ctx } from './pix';
+import { mailBoats } from './mailboats';
 import { currentState } from './player';
 import { Art, CLOTH, RED, ink, over, type Grid } from './shopart';
 import { st } from './state';
@@ -185,7 +186,7 @@ export function drawLights(c: Ctx, t: number, seen: Seen, scale: number, flies: 
   c.globalCompositeOperation = 'lighter';
   for (const { h, x, y } of houses) shine(h.h > 20 ? 24 : 18, x * FS, (y - h.h * 0.35) * FS);
   if (home) shine(26, hm!.x, hm!.y - 7 * FS);
-  if (scale * FS > 0.5) for (const b of boats as { x: number; y: number; p: number }[]) if (seen(b.x, b.y, 60)) shine(9, b.x, b.y + FS);
+  if (scale * FS > 0.5) for (const b of [...(boats as { x: number; y: number }[]), ...mailBoats()]) if (seen(b.x, b.y, 60)) shine(9, b.x, b.y + FS);
   for (const q of lamps) {
     if (!seen(q.x, q.y, REACH * FS + 60)) continue;
     const y = q.y - LAMP * FS;
@@ -197,7 +198,7 @@ export function drawLights(c: Ctx, t: number, seen: Seen, scale: number, flies: 
   if (home) stamp(c, panesOf(home), hm!.x - (home.width / 2) * FS, hm!.y - home.height * FS);
   c.fillStyle = '#fff3b8';
   for (const q of lamps) if (seen(q.x, q.y, 90)) c.drawImage(panesOf(lighthousePic()), snap(q.x - 7 * FS), snap(q.y - 29 * FS), TOWER.w * FS, TOWER.h * FS);
-  if (scale * FS > 0.5) for (const b of boats as { x: number; y: number }[]) if (seen(b.x, b.y, 60)) c.fillRect(snap(b.x) - FS, snap(b.y), 2 * FS, 2 * FS);
+  if (scale * FS > 0.5) for (const b of [...(boats as { x: number; y: number }[]), ...mailBoats()]) if (seen(b.x, b.y, 60)) c.fillRect(snap(b.x) - FS, snap(b.y), 2 * FS, 2 * FS);
   for (const f of flies) {
     const on = Math.sin(t * 1.7 + f.p * 3);
     if (on < 0 && !RM) continue;

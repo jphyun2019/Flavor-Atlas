@@ -68,11 +68,26 @@
       "destination": "/api/social?route=page/:name"
     },
     {
+      "source": "/@:name/:post",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(facebookexternalhit|Facebot|Twitterbot|Discordbot|Slackbot|WhatsApp|TelegramBot|LinkedInBot|Pinterestbot|redditbot|Applebot|Googlebot|bingbot|Iframely|SkypeUriPreview|vkShare|Mastodon|Bluesky).*"
+        }
+      ],
+      "destination": "/api/social?route=page/:name/:post"
+    },
+    {
       "source": "/@:name",
       "destination": "/index.html"
     },
     {
       "source": "/@:name/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/@:name/:post",
       "destination": "/index.html"
     }
   ]

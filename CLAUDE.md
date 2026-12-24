@@ -55,6 +55,7 @@ npx --prefix web vite-node tools/shots_sky.ts # lighthouses, the map through a d
 npx --prefix web vite-node tools/shots_visit.ts # another chef's map at /@name, and who may visit yours (same dev server)
 npx --prefix web vite-node tools/shots_share.ts # share sheet and every card, with awkward names and notes (same dev server)
 npx --prefix web vite-node tools/shots_post.ts [desktop|phone] # Post page, keep private, following, blocks and reports; checks what each press sends (same dev server)
+npx --prefix web vite-node tools/shots_mail.ts # boats with postcards, one card from a boat and from its link (same dev server)
 npx --prefix web vite-node tools/shots_pages.ts # every page at one size, levels and stars pages, dish pictures in lists (same dev server)
 npx --prefix web vite-node tools/film.ts [scene] # animation clips: newdish again feast rooms sprites map hud title queue phone (needs ffmpeg)
 npm run sprites && npm run paint && npm run export && npm run plan && npm run share   # after changing tree sprites or map painting
@@ -103,6 +104,7 @@ module (they start with `// @ts-nocheck`; new modules must be strict TypeScript)
 | `sharesheet.ts`, `postcard.ts`, `landpic.ts`, `game/postcard.ts` | Share cards for social media: a postcard for a cook or a land, a luggage label for a rank, as a post (1080 x 1350) or a story (1080 x 1920). `postcard.ts` draws on a grid 360 wide shown at 3x, `landpic.ts` a stretch of the painted map in full colour, `game/postcard.ts` holds the words and `PLACES` (what each land is called on a card). Made in the browser and never uploaded; the link and @name appear only when the map is public |
 | `post.ts`, `social.ts`, `report.ts`, `heart.ts` | The Post page: postcards of followed chefs, your own, and the Chefs tab (search, following, followers, blocked). `social.ts` holds every call and what is new (badge, saved dishes); cards are drawn by `drawPaper` in `postcard.ts` as they scroll into view |
 | `game/publicPost.ts`, `game/likes.ts` | What another chef sees of one cook (`publicPost`, the only place that decides it, with its test) and the award key of a like: 1 coin each, 20 a day, once per postcard (`like:<day>:<n>`) |
+| `mailboats.ts` | Up to three boats of followed chefs that bring a postcard not seen yet (`boatsOf` in `api/_lib/feed.ts` picks them); pressing one opens the card (`openCard` in `post.ts`, also used by the link `/@name/<post>`). Off switch on the stars page |
 | `photo.ts` | Photos on cooks: choosing, shrinking before the upload, thumbnails on the dish card and the large view |
 | `minimap.ts` | Small world map for picking and showing a home (map units, same as the endpoint) |
 | `motion.ts`, `motion.css` | UI motion: `play`, `pop`, `hop`, `stagger`, `fillBar`, button presses; panels enter and leave in CSS |

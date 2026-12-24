@@ -62,3 +62,9 @@ span.pcl{height:40px;color:var(--cream)}
 }
 #note .ferr:empty{display:none}
 #note .ff{justify-content:flex-end;flex-wrap:wrap}
+/* one postcard over the map */
+#pcard{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:20;box-shadow:0 0 0 100vmax rgba(14,9,6,.45);width:min(396px,calc(100% - 16px));max-height:calc(100% - 24px);display:flex;flex-direction:column;padding:0}
+#pcard .bh{gap:8px}
+#pcard .bh h2{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pcard .cb{align-items:center;overflow:auto}
+#pcard .pcd{width:min(332px,100%)}

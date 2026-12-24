@@ -1,5 +1,6 @@
 // @ts-nocheck
 // Ported from the single-file page; types are added module by module (see PLAN.md).
+import { mailNow } from './mailboats';
 import {openTravel} from "./travel";
 import { st } from './state';
 import { T, computeTD, drift, step, target } from './physics';
@@ -40,5 +41,5 @@ Promise.all([...[AR.terrain||'terrain.png',AR.info||'info.png',AR.atlas,'bloom.p
  for(let j=0;j<FH;j+=1)for(let i=(j*3)%5;i<FW;i+=5){const k=j*FW+i;if(!OWNI[k]&&DEP[k]===1){const key=Math.floor(i/FB)+','+Math.floor(j/FB);let A=FOAMB.get(key);if(!A)FOAMB.set(key,A=[]);A.push(i,j)}}
  computeTD();settlePlots(hubs,FS);growBack();settleHome();earthDishSlots();for(let i=0;i<900;i++)drift();dishes.forEach(o=>{[o.x,o.y]=target(o)});placeBoats();settleShop();settleLighthouses();settleSeason();recompose();
 }).catch(e=>{console.error(e);void openCover();const h=$('#hint');if(h){h.textContent='Map image failed to load.';h.hidden=false}});
-if(import.meta.env.DEV||location.search.includes("debug"))window.__fa={select,regionGlow,DB,HB,openSheet,fly,viewFor,boxOf,ready:()=>landReady,view:()=>({...V}),focusOn,travel:openTravel,clock:()=>T,wonders:()=>({serpent:whereSerpent(),compass:whereCompass()})};
+if(import.meta.env.DEV||location.search.includes("debug"))window.__fa={select,regionGlow,DB,HB,openSheet,fly,viewFor,boxOf,ready:()=>landReady,view:()=>({...V}),focusOn,travel:openTravel,clock:()=>T,mail:mailNow,wonders:()=>({serpent:whereSerpent(),compass:whereCompass()})};
 export { last, acc, tick, frame };
