@@ -215,7 +215,7 @@ export function memStore(seed: Partial<MemSeed> = {}): Store & {
     },
     async standings(ids) { return ids.flatMap(id => progress.get(id) ?? []).map(({ player, xp, cuisines }) => clone({ player, xp, cuisines })); },
     async insertPost(p) {
-      if (!postRows.some(x => x.cook === p.cook)) postRows.push({ ...clone(p), id: crypto.randomUUID(), photoOk: null, photoNo: null, photoTries: 0, hiddenAt: null });
+      if (!postRows.some(x => x.cook === p.cook)) postRows.push({ ...clone(p), id: crypto.randomUUID(), photoOk: null, photoNo: null, photoTries: 0, plate: null, hiddenAt: null });
     },
     async postsById(ids) { return postRows.filter(p => ids.includes(p.id)).map(clone); },
     async postOfCook(cook) { const p = postRows.find(x => x.cook === cook); return p ? clone(p) : null; },

@@ -56,6 +56,7 @@ npx --prefix web vite-node tools/shots_visit.ts # another chef's map at /@name, 
 npx --prefix web vite-node tools/shots_share.ts # share sheet and every card, with awkward names and notes (same dev server)
 npx --prefix web vite-node tools/shots_post.ts [desktop|phone] # Post page, keep private, following, blocks and reports; checks what each press sends (same dev server)
 npx --prefix web vite-node tools/shots_mail.ts # boats with postcards, one card from a boat and from its link (same dev server)
+npx --prefix web vite-node tools/shots_recap.ts [desktop|phone] [busy plain few year] # every recap picture and its viewer; your own photos go in build/recap_photos (same dev server)
 npx --prefix web vite-node tools/shots_pages.ts # every page at one size, levels and stars pages, dish pictures in lists (same dev server)
 npx --prefix web vite-node tools/film.ts [scene] # animation clips: newdish again feast rooms sprites map hud title queue phone (needs ffmpeg)
 npm run sprites && npm run paint && npm run export && npm run plan && npm run share   # after changing tree sprites or map painting
@@ -105,6 +106,7 @@ module (they start with `// @ts-nocheck`; new modules must be strict TypeScript)
 | `post.ts`, `social.ts`, `report.ts`, `heart.ts` | The Post page: postcards of followed chefs, your own, and the Chefs tab (search, following, followers, blocked). `social.ts` holds every call and what is new (badge, saved dishes); cards are drawn by `drawPaper` in `postcard.ts` as they scroll into view |
 | `game/publicPost.ts`, `game/likes.ts` | What another chef sees of one cook (`publicPost`, the only place that decides it, with its test) and the award key of a like: 1 coin each, 20 a day, once per postcard (`like:<day>:<n>`) |
 | `mailboats.ts` | Up to three boats of followed chefs that bring a postcard not seen yet (`boatsOf` in `api/_lib/feed.ts` picks them); pressing one opens the card (`openCard` in `post.ts`, also used by the link `/@name/<post>`). Off switch on the stars page |
+| `recap.ts`, `recapart.ts`, `game/recap.ts` | Recap of a month (once it is over, from 3 dated cooks) and of a year (from December 27, first 2027), opened from the calendar leaves on the Yours tab. `game/recap.ts` works out every fact from the cooks `api/_lib/recap.ts` sends; `recapart.ts` draws the pictures at 1080 x 1920 (`Page.food` cuts a photo along its plate, or shows it as a print, or the sprite as a sticker); `recap.ts` is the viewer and lets the player swap photos until they leave. Private cooks are left out unless ticked. Only words the printed thing would carry: no taglines |
 | `photo.ts` | Photos on cooks: choosing, shrinking before the upload, thumbnails on the dish card and the large view |
 | `minimap.ts` | Small world map for picking and showing a home (map units, same as the endpoint) |
 | `motion.ts`, `motion.css` | UI motion: `play`, `pop`, `hop`, `stagger`, `fillBar`, button presses; panels enter and leave in CSS |
@@ -178,7 +180,7 @@ Spec: `docs/superpowers/specs/2026-12-16-accounts-and-saves-design.md`. Supabase
 - Posts: `api/_lib/feed.ts` holds every route under `/api/social` for a signed-in chef, `posts.ts` when a cook becomes a
   postcard (profile public or private, cooked the day it was logged, not private, not imported, dish approved). `posts`, `follows`, `likes`, `saves`,
   `blocks`, `reports` have no client access at all. A photo is looked at by the AI (`photoCheck.ts`) before others see it;
-  until then the card shows the drawn dish. Reports land in the dish queue (`reports.ts`); three hide a postcard until decided.
+  until then the card shows the drawn dish. The same check finds the plate (`posts.plate`, an ellipse) for the recap pictures. Reports land in the dish queue (`reports.ts`); three hide a postcard until decided.
 - Files a function reads at run time are found from `import.meta.url`: on Vercel the working directory is not `web`.
 - `web/api` has 11 function files and the free plan allows 12: add routes to an existing one.
 - Cook photos live in the private bucket `cook-photos` (path in `cooks.photo_path`), written only by

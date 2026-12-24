@@ -202,8 +202,9 @@ Design: `docs/superpowers/specs/2026-12-23-sharing-design.md` (approved 2026-12-
 3. Post page: feed, follow, like, save, the "keep private" switch, photo check, block and report. Done, live 2026-12-23
    (PR 27, migration `posts` applied). Public and private profiles (follow requests,
    blocking only for private ones): done, live 2026-12-23 (PR 28, migration `follow_requests` applied). Second part, a link to one
-   postcard (`/@name/<post id>`) and the boats of chefs you follow on your map: built, no database change.
-4. Monthly recap.
+   postcard (`/@name/<post id>`) and the boats of chefs you follow on your map: done, live 2026-12-23 (PR 29).
+4. Monthly recap (five pictures with the cook photos) and year in review (seven, first for 2027): built (migration `post_plate`).
+   Still to see on real photos: how well the photo check finds plates.
 
 ## Phase 9: "Tell the chef" in the site
 

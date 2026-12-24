@@ -114,7 +114,7 @@ const FUTURE_SLACK_MINUTES = 10;
 const DAY = 24 * HOUR;
 
 /** Imported cooks first in input order, then dated cooks by time, ties by input order. */
-function replayOrder(cooks: Cook[]): Cook[] {
+export function replayOrder(cooks: Cook[]): Cook[] {
   const time = (c: Cook) => {
     if (c.at === null) return -Infinity;
     const t = Date.parse(c.at);

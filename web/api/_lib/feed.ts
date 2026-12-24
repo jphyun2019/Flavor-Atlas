@@ -7,6 +7,7 @@ import { kindOf } from '../../src/game/shop.js';
 import type { Result } from './handlers.js';
 import { photoState } from './photoCheck.js';
 import { isChef } from './posts.js';
+import { recapsOf } from './recap.js';
 import { recompute } from './progress.js';
 import { pageOf } from './social.js';
 import type { PostRow, Profile, SocialAct, Store } from './store.js';
@@ -145,12 +146,12 @@ export async function getMine(s: Store, uid: string, before: string | null): Pro
 
 /** GET mail: what is new since the last look, the saved dishes and your own numbers. Asked after the map is up. */
 export async function getMail(s: Store, uid: string): Promise<Result> {
-  const [seen, following, followers, saves, { got }] = await Promise.all([s.seenAt(uid), s.following(uid), s.followers(uid), s.saves(uid), s.followRequests(uid)]), since = seen ?? '1970-01-01T00:00:00.000Z';
+  const [seen, following, followers, saves, { got }, recaps] = await Promise.all([s.seenAt(uid), s.following(uid), s.followers(uid), s.saves(uid), s.followRequests(uid), recapsOf(s, uid)]), since = seen ?? '1970-01-01T00:00:00.000Z';
   const fresh = followers.filter(f => f.at > since), asked = got.filter(f => f.at > since);
   const [open, people] = await Promise.all([openTo(s, uid, following.map(f => f.player)), known(s, uid, [...fresh, ...asked].map(f => f.player))]);
   const chefs = [...open.keys()], count = (of: { player: string }[]) => of.filter(f => people.has(f.player)).length;
   const posts = chefs.length ? await s.countPosts(chefs, since) : 0;
-  return ok({ posts, boats: posts ? await boatsOf(s, open, since) : [], followers: count(fresh), requests: count(asked), saved: await savedOf(s, uid, saves), counts: { followers: followers.length, following: following.length } });
+  return ok({ posts, recaps, boats: posts ? await boatsOf(s, open, since) : [], followers: count(fresh), requests: count(asked), saved: await savedOf(s, uid, saves), counts: { followers: followers.length, following: following.length } });
 }
 async function savedOf(s: Store, uid: string, saves: Awaited<ReturnType<Store['saves']>>) {
   if (!saves.length) return [];

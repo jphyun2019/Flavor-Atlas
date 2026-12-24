@@ -4,6 +4,7 @@ import { closeX } from './art';
 import { D, esc } from './core';
 import { ingPic, loadDex } from './dex';
 import { cookCaption, earnedFrom, earnedLine, fileName, landCaption, rankCaption, type Earned } from './game/postcard';
+import { fullNameOf } from './game/recap';
 import type { Party } from './game/party';
 import type { PostView } from './game/publicPost';
 import { spriteCanvas } from './spriteCanvas';
@@ -16,7 +17,7 @@ import { CARD, drawCard, type Card, type CardSize, type Chef, type CookCard, typ
 import { levelFor } from './game/tables';
 
 /** One card in the sheet. Several get a tab each. */
-interface Item { tab: string; card: Card; chef: Chef; caption: string; file: string; /** Fetches the cook's photo. */ photo?: () => Promise<Blob>; /** The card's own page. */ link?: string }
+interface Item { tab: string; /** Null for a picture that is ready made, story size only. */ card: Card | null; picture?: () => HTMLCanvasElement; chef: Chef; caption: string; file: string; /** Fetches the cook's photo. */ photo?: () => Promise<Blob>; /** The card's own page. */ link?: string }
 
 const $ = <T extends HTMLElement = HTMLElement>(s: string): T => document.querySelector(s) as T;
 const nameOf = (land: string) => (D.cuisines as { id: string; name: string; native: string }[]).find(c => c.id === land);
@@ -84,6 +85,12 @@ export function shareLand(land: string): void {
 }
 export function shareRank(): void { openSheet([rankItem(currentState(), null)]); }
 
+/** The pictures of a recap, opened at the one that was looked at. */
+export function shareRecap(period: string, pictures: { tab: string; file: string; draw: () => HTMLCanvasElement }[], at: number): void {
+  const link = shown(myLink()), caption = `${fullNameOf(period)} on Flavor Atlas${link ? `\n${link}` : ''}`;
+  openSheet(pictures.map(p => ({ tab: p.tab, card: null, picture: p.draw, chef: chefNow(), caption, file: p.file })), at);
+}
+
 /* ---------- the sheet ---------- */
 const load = async (get: () => Promise<Blob>): Promise<Photo> => {
   const img = new Image();
@@ -91,20 +98,28 @@ const load = async (get: () => Promise<Blob>): Promise<Photo> => {
   await img.decode();
   return { img, w: img.naturalWidth, h: img.naturalHeight };
 };
+/** A copy, so that the picture stays where it was taken from. */
+function ready(from: HTMLCanvasElement): Drawn {
+  const cv = document.createElement('canvas');
+  cv.width = from.width;
+  cv.height = from.height;
+  cv.getContext('2d')!.drawImage(from, 0, 0);
+  return { cv, cut: false, slack: null, place: () => {} };
+}
 const canShare = (): boolean => { try { return navigator.canShare?.({ files: [new File([new Uint8Array(1)], 'a.png', { type: 'image/png' })] }) ?? false; } catch { return false; } };
 const copy = (text: string): Promise<boolean> => navigator.clipboard ? navigator.clipboard.writeText(text).then(() => true, () => false) : Promise.resolve(false);
 const check = (k: string, name: string, on: boolean) => `<button class="chk" role="checkbox" data-t="${k}" aria-checked="${on}"><i></i>${name}</button>`;
 
-function openSheet(items: Item[]): void {
+function openSheet(items: Item[], first = 0): void {
   const el = $('#share'), from = document.activeElement as HTMLElement | null, link = myLink(), files = canShare(), touch = matchMedia('(pointer:coarse)').matches;
-  let at = 0, size: CardSize = 'post', photoOn = true, noteOn = true, drawn: Drawn | null = null, blob: Blob | null = null, turn = 0, pan = 0.5;
+  let at = first, size: CardSize = items[first].picture ? 'story' : 'post', photoOn = true, noteOn = true, drawn: Drawn | null = null, blob: Blob | null = null, turn = 0, pan = 0.5;
   const photos = new Map<number, Promise<Photo | null>>();
   const send = files ? `<button class="mb ${touch ? 'main' : 'sm'}" data-a="send">Share</button>` : '';
   const save = `<button class="mb ${files && touch ? 'sm' : 'main'}" data-a="save">Save picture</button>`;
   el.innerHTML = `<div class="bh"><h2>Share</h2><button class="x" aria-label="Close">${imgHtml(closeX(), 'px')}</button></div>`
-    + `<div class="cb shb"><div class="shp" aria-busy="true"></div><div class="shc">`
+    + `<div class="cb shb"><div class="shp${items[first].picture ? ' tall' : ''}" aria-busy="true"></div><div class="shc">`
     + (items.length > 1 ? `<span class="seg tabs">${items.map((i, n) => `<button data-n="${n}">${esc(i.tab)}</button>`).join('')}</span>` : '')
-    + `<span class="seg"><button data-s="post">Post</button><button data-s="story">Story</button></span><div class="sht"></div>`
+    + (items[first].picture ? '' : '<span class="seg"><button data-s="post">Post</button><button data-s="story">Story</button></span>') + `<div class="sht"></div>`
     + `<div class="shg">${touch ? send + save : save + send}<button class="mb sm" data-a="caption">Copy caption</button>${link ? '<button class="mb sm" data-a="link">Copy link</button>' : ''}</div>`
     + `<p class="shs" role="status"></p></div></div>`;
   const stage = el.querySelector<HTMLElement>('.shp')!, status = el.querySelector<HTMLElement>('.shs')!, act = (a: string) => el.querySelector<HTMLButtonElement>(`[data-a="${a}"]`);
@@ -121,12 +136,12 @@ function openSheet(items: Item[]): void {
     hold(!b);
   };
   const draw = async () => {
-    const mine = ++turn, it = items[at], card: Card = it.card.kind === 'cook' && !noteOn ? { ...it.card, note: null } : it.card;
+    const mine = ++turn, it = items[at], card = it.card?.kind === 'cook' && !noteOn ? { ...it.card, note: null } : it.card;
     hold(true);
     stage.setAttribute('aria-busy', 'true');
     el.querySelectorAll<HTMLElement>('[data-n]').forEach(b => { const on = Number(b.dataset.n) === at; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
     el.querySelectorAll<HTMLElement>('[data-s]').forEach(b => { const on = b.dataset.s === size; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
-    el.querySelector('.sht')!.innerHTML = (it.photo ? check('photo', 'Use my photo', photoOn) : '') + (it.card.kind === 'cook' && it.card.note ? check('note', 'Show my note', noteOn) : '');
+    el.querySelector('.sht')!.innerHTML = (it.photo ? check('photo', 'Use my photo', photoOn) : '') + (it.card?.kind === 'cook' && it.card.note ? check('note', 'Show my note', noteOn) : '');
     try {
       let photo: Photo | null = null;
       if (it.photo && photoOn) {
@@ -135,7 +150,7 @@ function openSheet(items: Item[]): void {
         if (mine !== turn) return;
         if (!photo) { photos.delete(at); photoOn = false; say('The photo did not load.'); void draw(); return; }
       }
-      const d = await drawCard(card, it.chef, size, photo);
+      const d = card ? await drawCard(card, it.chef, size, photo) : ready(it.picture!());
       if (mine !== turn) return;
       drawn = d;
       if (d.slack) d.place(pan);

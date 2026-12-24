@@ -1,5 +1,6 @@
 // The game HUD: level circle with a chosen icon, name, rank and XP, gold, the date, a small
 // quest tracker, and the bottom dock. Every number shown here comes from the rules module.
+import { newRecap } from './recap';
 import { esc } from './core';
 import { st } from './state';
 import { DSPR as DSPR_, ISPR as ISPR_ } from './sprites';
@@ -288,7 +289,7 @@ function buildDock(): void {
   setBadge(player().pendingCount ?? 0);
   onMail(m => {
     setMail(m.boats);
-    const b = document.querySelector<HTMLElement>('.dk[data-key="6"] .bdg'), n = m.posts + m.followers + m.requests;
+    const b = document.querySelector<HTMLElement>('.dk[data-key="6"] .bdg'), n = m.posts + m.followers + m.requests + (newRecap() ? 1 : 0);
     if (!b) return;
     b.hidden = n === 0;
     b.textContent = n > 99 ? '99+' : String(n);

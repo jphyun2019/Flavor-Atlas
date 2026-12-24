@@ -14,6 +14,8 @@ import { hop, play, stagger } from './motion';
 import { imgHtml, up } from './pix';
 import { ApiError, player } from './player';
 import { drawPaper, type Photo } from './postcard';
+import { newRecap, openRecap, recaps } from './recap';
+import { fullNameOf, isYear, nameOf } from './game/recap';
 import { askReport } from './report';
 import { readMail } from './mailboats';
 import { answer, feed, findChefs, follow, like, mail, mailed, markSeen, mine, onePost, people, save, setBlock, unsave, type Follow, type PostView } from './social';
@@ -130,10 +132,16 @@ function chefsHtml(): string {
     + listHtml('blocked', 'Blocked', lists.blocked.map(c => `<li class="pcr"><span><b>${esc(c.name)}</b><small>@${esc(c.username)}</small></span><button class="mb sm" data-unblock="${esc(c.username)}">Unblock</button></li>`));
 }
 const afterHtml = (): string => listHtml('after', 'Cooked from your postcards', after.map(p => `<li class="pcr">${dishPicHtml(p.dish.id, storedSprite(p.dish.id, p.dish.sprite as SpriteData | null))}<span><b>${esc(p.dish.name)}</b><small>${chefLink(p.chef)}, ${shortDay(p.date)}</small></span></li>`));
+/** A leaf of a calendar for each month that is over, and each year. */
+function recapsHtml(): string {
+  const all = recaps(), fresh = newRecap();
+  const leaf = (r: { period: string }) => `<li><button class="rcb" data-recap="${r.period}" aria-label="Recap of ${fullNameOf(r.period)}"><i></i><b>${isYear(r.period) ? 'Year' : nameOf(r.period).slice(0, 3)}</b><small>${r.period.slice(0, 4)}</small>${r.period === fresh ? '<b class="bdg" aria-label="new"></b>' : ''}</button></li>`;
+  return listHtml('recaps', 'Recaps', all.map(leaf));
+}
 /** The lists over the cards, or the whole Chefs tab. */
 function rail(): void {
   const r = $('#post .prl');
-  r.innerHTML = tab === 'chefs' ? chefsHtml() : tab === 'yours' ? afterHtml() : '';
+  r.innerHTML = tab === 'chefs' ? chefsHtml() : tab === 'yours' ? recapsHtml() + afterHtml() : '';
   void fillDishPics(r);
 }
 function drawTabs(): void {
@@ -211,6 +219,8 @@ export async function openPost(): Promise<void> {
   fresh = mail().followers;
   const n = fresh + mail().requests;
   if (n && tab !== 'chefs') $('#post [data-tab="chefs"]').insertAdjacentHTML('beforeend', ` <b class="bdg" aria-label="${n} new">${n}</b>`);
+  if (newRecap() && tab !== 'yours') $('#post [data-tab="yours"]').insertAdjacentHTML('beforeend', ' <b class="bdg" aria-label="new recap">1</b>');
+  if (tab === 'yours') rail();
   markSeen();
 }
 
@@ -338,6 +348,7 @@ export function initPost(a: typeof act): void {
       if (c) askReport({ name: c.name, username: c.username, canBlock: true, blocked: () => { toast(`${c.name} is blocked.`); void loadChefs(); }, remove: async () => { await answer(c.username, false); gone(); } });
       return;
     }
+    if (b.dataset.recap) { await openRecap(b.dataset.recap); if (tab === 'yours') { b.querySelector('.bdg')?.remove(); el.querySelector('[data-tab="yours"] .bdg')?.remove(); } return; }
     if (b.dataset.open) { opened.add(b.dataset.open); rail(); return; }
     if (b.dataset.unblock) {
       b.disabled = true;
