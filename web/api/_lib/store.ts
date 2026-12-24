@@ -4,6 +4,7 @@ import type { CuisineState, DishState, IngredientState } from '../../src/game/ru
 import type { QuestSet } from '../../src/game/quests.js';
 import type { Course } from '../../src/game/course.js';
 import type { Owned } from '../../src/game/shop.js';
+import type { Plate } from '../../src/game/recap.js';
 import type { Size } from '../../src/game/types.js';
 import type { SpriteData, Step } from '../../src/sprite/types.js';
 
@@ -155,6 +156,8 @@ export interface PostRow {
   photoOk: string | null;
   photoNo: string | null;
   photoTries: number;
+  /** Where the plate is in the photo that passed (cx, cy, rx, ry as parts of it), or null. */
+  plate: Plate | null;
   hiddenAt: string | null;
 }
 export interface Dated { player: string; at: string }
@@ -315,7 +318,7 @@ export interface Store {
   postsOfDish(player: string, dish: string): Promise<PostRow[]>;
   /** Shown postcards that came after one of this chef's, newest first. */
   postsAfter(player: string, limit: number): Promise<PostRow[]>;
-  patchPost(id: string, patch: Partial<Pick<PostRow, 'postedAt' | 'earned' | 'nth' | 'photoOk' | 'photoNo' | 'photoTries' | 'hiddenAt'>>): Promise<void>;
+  patchPost(id: string, patch: Partial<Pick<PostRow, 'postedAt' | 'earned' | 'nth' | 'photoOk' | 'photoNo' | 'photoTries' | 'plate' | 'hiddenAt'>>): Promise<void>;
   deletePost(cook: string): Promise<void>;
 
   /** `pending`: a request that chef still has to accept. A follow already there stays as it is. */

@@ -1,12 +1,13 @@
 // Progress snapshots: the server reruns the rules module over a player's cook log and saves the
 // result. Players can read their snapshot but never write it.
-import { awardXp, coinsOf, derive, keptXp, type GameState } from '../../src/game/rules.js';
+import { awardXp, coinsOf, derive, keptXp, replayOrder, type GameState } from '../../src/game/rules.js';
 import { addDays, claim, keepDone, needsPick, swapped, withPicks, type QuestRef, type QuestSet, type Standing } from '../../src/game/quests.js';
 import { likeKey } from '../../src/game/likes.js';
 import { needsBoard, paidForBounties, withBoard } from '../../src/game/bounty.js';
 import { keepSailed, paidForCourses, type Course } from '../../src/game/course.js';
 import { spentOn, type Owned } from '../../src/game/shop.js';
 import { levelFor, RULES_VERSION } from '../../src/game/tables.js';
+import type { Mark } from '../../src/game/recap.js';
 import type { Snapshot } from '../../src/game/party.js';
 import type { Cook, Dish } from '../../src/game/types.js';
 import { parseOffset } from './validate.js';
@@ -28,7 +29,7 @@ export function toRulesCook(c: CookRow): Cook {
 }
 
 /** Reads the player's whole log; the result scores it, with the cooks of `held` dishes paying nothing. */
-async function scorer(store: Store, player: string): Promise<{ score: (quests: QuestSet[], courses: Course[], held?: string[]) => GameState; standing: () => Standing }> {
+async function scorer(store: Store, player: string): Promise<{ score: (quests: QuestSet[], courses: Course[], held?: string[]) => GameState; marks: () => Mark[]; standing: () => Standing }> {
   const [cooks, gone] = await Promise.all([store.cooks(player), store.deletedCooks(player)]);
   const ids = [...new Set(cooks.map(c => c.dish))];
   const [catalog, size] = await Promise.all([store.dishes(ids), store.cuisineSizes()]);
@@ -41,8 +42,19 @@ async function scorer(store: Store, player: string): Promise<{ score: (quests: Q
     ...cooks.map(c => ({ ...toRulesCook(c), pays: live.has(c.dish) && !held.includes(c.dish) })),
   ];
   const score = (quests: QuestSet[], courses: Course[], held: string[] = []) => derive(dishes, log(held), { size }, quests, courses);
-  return { score, standing: () => ({ dishes: dishes.filter(d => live.has(d.id)), state: score([], []), size }) };
+  const marks = (): Mark[] => {
+    // events name a cook by its place in the replay
+    const all = log([]), order = replayOrder(all.filter(c => !('deleted' in c))), ids = new Map<Cook, string>(all.slice(all.length - cooks.length).map((c, i) => [c, cooks[i].id]));
+    return derive(dishes, all, { size }).events.flatMap((e): Mark[] => {
+      const cook = ids.get(order[e.cook]);
+      return cook && e.kind === 'new_cuisine' ? [{ cook, land: e.cuisine, stars: null }] : cook && e.kind === 'region_star' ? [{ cook, land: e.cuisine, stars: e.stars }] : [];
+    });
+  };
+  return { score, marks, standing: () => ({ dishes: dishes.filter(d => live.has(d.id)), state: score([], []), size }) };
 }
+
+/** Every new land and star of the player's log, in order, with the cook that brought it. */
+export const milestones = async (store: Store, player: string): Promise<Mark[]> => (await scorer(store, player)).marks();
 
 /** The player's calendar day: the one they say it is when it can be right somewhere on Earth, else the UTC one. */
 export function dayOf(said: string | null | undefined, now: string): string {

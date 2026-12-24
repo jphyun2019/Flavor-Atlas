@@ -5,6 +5,7 @@ import { waitUntil } from '@vercel/functions';
 import { anthropicModel } from './_lib/ai.js';
 import { countsFor, getChefs, getFeed, getLook, getMail, getMine, getPeople, getPosted, getView, onePost, postAnswer, postBlock, postFollow, postLike, postReport, postSave, postSeenNow } from './_lib/feed.js';
 import { body, json, openRoute, route } from './_lib/http.js';
+import { getRecap } from './_lib/recap.js';
 import { retryPhotos } from './_lib/photoCheck.js';
 import { cardOf, cardOfPost, findChef, linkPage } from './_lib/social.js';
 import { supabaseStore } from './_lib/supabaseStore.js';
@@ -39,6 +40,7 @@ export default {
     if (!name && Object.hasOwn(signedIn, what)) return signedIn[what].fetch(req);
     if (what === 'look' && name && more === undefined) return route({ GET: (_req, uid) => getLook(supabaseStore(), uid, name) }).fetch(req);
     if (what === 'posted' && name && more === undefined) return route({ GET: (_req, uid) => getPosted(supabaseStore(), uid, name) }).fetch(req);
+    if (what === 'recap' && name && more === undefined) return route({ GET: (_req, uid) => getRecap(supabaseStore(), uid, name) }).fetch(req);
     if (what === 'view' && name && more === undefined) return route({ GET: (_req, uid) => getView(supabaseStore(), uid, name) }).fetch(req);
     if (rest.length || !['chef', 'page', 'card', 'open'].includes(what) || (more !== undefined && !['page', 'card'].includes(what))) return json({ status: 404, body: { error: 'not found' } });
     return openRoute(req, SECONDS, async () => {

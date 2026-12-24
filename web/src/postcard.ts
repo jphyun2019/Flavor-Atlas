@@ -24,16 +24,16 @@ export type Card = CookCard | LandCard | RankCard;
 
 const W = 360, K = 3;
 export const CARD = { post: { w: W * K, h: 450 * K }, story: { w: W * K, h: 640 * K } } as const;
-const B = '700 12px Galmuri11', M = '400 12px Galmuri11', S = '400 10px Galmuri9', T = '400 8px Galmuri7';
+export const B = '700 12px Galmuri11', M = '400 12px Galmuri11', S = '400 10px Galmuri9', T = '400 8px Galmuri7';
 const INK = '#3a2e26', SOFT = '#8a7462', RULE = '#cdbf9f', PAPER = '#fbf4e2', BLUE = '#2f4a78', STAMPED = '#a83224';
 const SMOOTH = "'Noto Sans','Segoe UI','Helvetica Neue',sans-serif";
 type Align = 'l' | 'c' | 'r';
 
 /* ---------- writing ---------- */
-const bigger = (cv: HTMLCanvasElement, k: number): HTMLCanvasElement => { const o = canvas(cv.width * k, cv.height * k); o.c.drawImage(cv, 0, 0, o.cv.width, o.cv.height); return o.cv; };
+export const bigger = (cv: HTMLCanvasElement, k: number): HTMLCanvasElement => { const o = canvas(cv.width * k, cv.height * k); o.c.drawImage(cv, 0, 0, o.cv.width, o.cv.height); return o.cv; };
 const inFont = new Map<string, boolean>();
 /** Whether the pixel font draws all of this. Its letters fall exactly on pixels; those of a fallback font leave soft edges. */
-function pixelated(s: string, font: string): boolean {
+export function pixelated(s: string, font: string): boolean {
   const key = font + s, hit = inFont.get(key);
   if (hit !== undefined) return hit;
   const { cv, c } = canvas(Math.max(1, s.length * 16 + 8), 24);
@@ -46,9 +46,9 @@ function pixelated(s: string, font: string): boolean {
   inFont.set(key, soft < 3);
   return soft < 3;
 }
-const smoothFont = (font: string, k: number) => font.replace(/(\d+)px .*/, (_, n) => `${Number(n) * k}px ${SMOOTH}`);
+export const smoothFont = (font: string, k: number) => font.replace(/(\d+)px .*/, (_, n) => `${Number(n) * k}px ${SMOOTH}`);
 const probe = canvas(1, 1).c;
-function widthOf(s: string, font: string, k = 1): number {
+export function widthOf(s: string, font: string, k = 1): number {
   if (!s) return 0;
   if (pixelated(s, font)) return crop(textMask(s, font, '#000')).width * k;
   probe.font = smoothFont(font, k);
@@ -99,7 +99,7 @@ function firstCol(m: HTMLCanvasElement): number {
 /* ---------- pieces ---------- */
 let wood: HTMLImageElement | null = null;
 /** Fonts, the table and the flags of these lands, all of which arrive on their own time. */
-async function ready(lands: string[]): Promise<void> {
+export async function ready(lands: string[]): Promise<void> {
   if (!wood) {
     const im = new Image();
     im.src = planks().replace(/^url\("?|"?\)$/g, '');
@@ -110,7 +110,7 @@ async function ready(lands: string[]): Promise<void> {
   const codes = lands.flatMap(l => FLAGS[l] ?? []), until = performance.now() + 4000;
   while (codes.map(flagImg).some(f => !f) && performance.now() < until) await new Promise(r => setTimeout(r, 40));
 }
-const frame = (c: Ctx, x: number, y: number, w: number, h: number, cols: string[]): void => cols.forEach((q, i) => {
+export const frame = (c: Ctx, x: number, y: number, w: number, h: number, cols: string[]): void => cols.forEach((q, i) => {
   put(c, x + i, y + i, q, w - 2 * i, 1); put(c, x + i, y + h - 1 - i, q, w - 2 * i, 1);
   put(c, x + i, y + i, q, 1, h - 2 * i); put(c, x + w - 1 - i, y + i, q, 1, h - 2 * i);
 });

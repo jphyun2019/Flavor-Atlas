@@ -54,7 +54,7 @@ const iso = (t: unknown): string => new Date(t as string).toISOString();
 const postOf = (r: Row): PostRow => ({
   id: r.id as string, cook: r.cook as string, player: r.player as string, dish: r.dish as string, createdAt: iso(r.created_at),
   postedAt: r.posted_at ? iso(r.posted_at) : null, earned: (r.earned as string[]) ?? [], nth: r.nth as number, after: (r.after_post as string) ?? null,
-  photoOk: (r.photo_ok as string) ?? null, photoNo: (r.photo_no as string) ?? null, photoTries: r.photo_tries as number, hiddenAt: (r.hidden_at as string) ?? null,
+  photoOk: (r.photo_ok as string) ?? null, photoNo: (r.photo_no as string) ?? null, photoTries: r.photo_tries as number, plate: (r.plate as PostRow['plate']) ?? null, hiddenAt: (r.hidden_at as string) ?? null,
 });
 const reportOf = (r: Row): ReportRow => ({ id: r.id as string, reporter: r.reporter as string, post: (r.post as string) ?? null, chef: (r.chef as string) ?? null, reason: r.reason as string, createdAt: r.created_at as string });
 /** Rows of a request that names many ids, in batches that keep its address short. */
@@ -392,6 +392,7 @@ export function supabaseStore(db: SupabaseClient = serviceClient()): Store {
       if (p.photoOk !== undefined) row.photo_ok = p.photoOk;
       if (p.photoNo !== undefined) row.photo_no = p.photoNo;
       if (p.photoTries !== undefined) row.photo_tries = p.photoTries;
+      if (p.plate !== undefined) row.plate = p.plate;
       if (p.hiddenAt !== undefined) row.hidden_at = p.hiddenAt;
       if (Object.keys(row).length) checkWrite(await db.from('posts').update(row).eq('id', id));
     },

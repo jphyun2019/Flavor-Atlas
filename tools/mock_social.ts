@@ -1,5 +1,6 @@
 // A pretend Post page for mock_game.ts: three chefs with postcards, and answers that change as buttons are pressed.
 import CD from '../data/cuisine_data.json';
+import { PERIOD, recapData, type RecapKind } from './mock_recap';
 import type { PostView } from '../web/src/game/publicPost';
 import { levelFor } from '../web/src/game/tables';
 import { EXAMPLES } from '../web/src/sprite/examples';
@@ -55,7 +56,8 @@ export function socialMock(kind: SocialKind) {
       asked.push(`${method} ${what}${body ? ` ${JSON.stringify(body)}` : ''}`);
       if (kind === 'broken' && what !== 'mail') return [500, { error: 'server error' }];
       if (one) { const p = [...cards, ...minePosts, VISIT].find(x => x.id === one[2]); return p ? [200, { post: p }] : [404, { error: 'gone' }]; }
-      if (what === 'mail') return [200, { boats: full ? [{ post: cards[0].id, name: 'Mina', land: 'korean', boat: 'dhow' }, { post: cards[1].id, name: 'Theo', land: 'italian', boat: null }, { post: cards[2].id, name: 'Ana Lucía Fernández', land: 'thai', boat: 'gondola' }] : [], posts: full ? 4 : 0, followers: full ? 2 : 0, requests: requests.length, saved, counts: { followers: fans.length, following: following.length } }];
+      if (what === 'mail') return [200, { recaps: kind === 'full' ? [{ period: '2027', cooks: 160 }, { period: '2026-12', cooks: 7 }, ...(['busy', 'plain', 'few'] as const).map(k => ({ period: PERIOD[k], cooks: recapData(k).cooks.length }))] : [], boats: full ? [{ post: cards[0].id, name: 'Mina', land: 'korean', boat: 'dhow' }, { post: cards[1].id, name: 'Theo', land: 'italian', boat: null }, { post: cards[2].id, name: 'Ana Lucía Fernández', land: 'thai', boat: 'gondola' }] : [], posts: full ? 4 : 0, followers: full ? 2 : 0, requests: requests.length, saved, counts: { followers: fans.length, following: following.length } }];
+      if (what.startsWith('recap/')) { const k = (Object.keys(PERIOD) as RecapKind[]).find(x => PERIOD[x] === what.slice(6)); return k ? [200, { recap: recapData(k) }] : [404, { error: 'no recap for that time' }]; }
       if (what === 'feed') return [200, { posts: q.get('before') ? [] : cards, next: null, following: following.length }];
       if (what === 'mine') return [200, { posts: minePosts, next: null, open: kind !== 'closed', after: kind === 'full' ? [card(THEO, own('bulgogi'), '2026-12-22', { after: { name: 'Jonny', username: 'jonny' } })] : [] }];
       if (what === 'people') return [200, { following, followers: fans.map(stand), requests: requests.map(stand), closed: kind === 'private', blocked }];

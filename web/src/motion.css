@@ -12,9 +12,9 @@
 .leaf{position:fixed;z-index:9;pointer-events:none;image-rendering:pixelated}
 
 /* ---------- panels ---------- */
-#book,#pantry,#profile,#cook,#queue,#questRoom,#sheet,#card,#travel,#shop,#levels,#starRoom,#questList,#toast,#note,#pcard,#photo,#share,#menu,#signup,#party{
+#book,#pantry,#profile,#cook,#queue,#questRoom,#sheet,#card,#travel,#shop,#levels,#starRoom,#questList,#toast,#note,#pcard,#recap,#photo,#share,#menu,#signup,#party{
  transition:opacity .16s var(--out),translate .24s var(--spring),scale .24s var(--spring),display .16s allow-discrete}
-#book[hidden],#pantry[hidden],#profile[hidden],#cook[hidden],#queue[hidden],#questRoom[hidden],#sheet[hidden],#card[hidden],#travel[hidden],#shop[hidden],#levels[hidden],#starRoom[hidden],#questList[hidden],#toast[hidden],#note[hidden],#pcard[hidden],#photo[hidden],#share[hidden],#menu[hidden],#signup[hidden],#party[hidden]{
+#book[hidden],#pantry[hidden],#profile[hidden],#cook[hidden],#queue[hidden],#questRoom[hidden],#sheet[hidden],#card[hidden],#travel[hidden],#shop[hidden],#levels[hidden],#starRoom[hidden],#questList[hidden],#toast[hidden],#note[hidden],#pcard[hidden],#recap[hidden],#photo[hidden],#share[hidden],#menu[hidden],#signup[hidden],#party[hidden]{
  opacity:0;pointer-events:none;transition-timing-function:ease-in;transition-duration:.12s}
 #book[hidden],#pantry[hidden],#profile[hidden],#cook[hidden],#queue[hidden],#questRoom[hidden],#sheet[hidden],#travel[hidden],#shop[hidden],#levels[hidden],#starRoom[hidden],#toast[hidden]{translate:0 20px}
 #card[hidden]{translate:32px 0}
@@ -26,7 +26,7 @@
  #questList{opacity:0;translate:-24px 0}
  #toast{opacity:0;translate:0 16px}
  #note,#pcard,#photo,#share,#signup{opacity:0;scale:.9}
- #menu,#party{opacity:0}
+ #menu,#party,#recap{opacity:0}
 }
 /* the box shadow that dims the screen must not grow with the panel */
 #note,#pcard,#photo,#signup{transform-origin:50% 50%}

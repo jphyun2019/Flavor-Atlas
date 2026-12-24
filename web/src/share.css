@@ -2,6 +2,7 @@
 #share{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:32;box-shadow:0 0 0 100vmax rgba(14,9,6,.7);width:min(760px,calc(100% - 24px));max-height:calc(100% - 24px);display:flex;flex-direction:column;padding:0;cursor:default;text-align:left}
 .shb{flex-direction:row;gap:20px;align-items:stretch}
 .shp{flex:none;width:min(400px,calc((100dvh - 150px)*.8));aspect-ratio:4/5;display:grid;place-items:center;background:#0f0b09;box-shadow:inset 0 0 0 2px #0b0806}
+.shp.tall{aspect-ratio:9/16;width:min(400px,calc((100dvh - 150px)*.5625))}
 .shp canvas{display:block;max-width:100%;max-height:100%;height:100%;width:auto;min-height:0}
 .shp canvas.drag{cursor:grab;touch-action:none}.shp canvas.drag:active{cursor:grabbing}
 .shp[aria-busy=true] canvas{opacity:.6}
@@ -16,6 +17,7 @@
 @media (max-width:640px){
  .shb{flex-direction:column;gap:10px;padding:10px}
  .shp{align-self:center;width:min(100%,calc((100dvh - 390px)*.8))}
+ .shp.tall{width:min(100%,calc((100dvh - 390px)*.5625))}
  .shc{flex:none;gap:8px}
  .sht{flex-direction:row;flex-wrap:wrap;gap:0 16px}
  .shg{display:grid;grid-template-columns:1fr 1fr;margin:0}

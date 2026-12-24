@@ -11,6 +11,7 @@ import { paidForCourses, setCourse, type Course } from '../web/src/game/course';
 import { arrange, buy, spentOn, type Owned } from '../web/src/game/shop';
 import { LEVEL_COST, levelFor } from '../web/src/game/tables';
 import { publicSave } from '../web/src/game/publicSave';
+import { recapPhoto } from './mock_recap';
 import { socialMock, type SocialKind } from './mock_social';
 import { PICKED } from '../web/src/sprite/drafts';
 import { EXAMPLES } from '../web/src/sprite/examples';
@@ -144,7 +145,7 @@ export async function page(b: any, w: number, h: number, opts: { pending?: numbe
       await r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(paths.map(path => ({ path, error: null, signedURL: `/object/sign/cook-photos/${path}?token=t` }))) });
       return;
     }
-    if (u.pathname.startsWith('/storage/v1/object/sign/')) { await r.fulfill({ status: 200, contentType: 'image/jpeg', body: photo }); return; }
+    if (u.pathname.startsWith('/storage/v1/object/sign/')) { await r.fulfill({ status: 200, contentType: 'image/jpeg', body: recapPhoto(u.pathname) ?? photo }); return; }
     const sel = u.searchParams.get('select') ?? '';
     const one = (r.request().headers().accept ?? '').includes('vnd.pgrst.object');
     let body: unknown = [];
