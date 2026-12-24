@@ -363,14 +363,14 @@ export function takePhotoFailure(): boolean {
 async function save(t: Target): Promise<void> {
   const el = $('#cook');
   const when = el.querySelector<HTMLSelectElement>('#cd')?.value ?? '0';
-  const time = when === 'import' ? { imported: true as const } : { at: atFor(Number(when)) };
+  const time = when === 'import' ? { imported: true as const, at: undefined } : { at: atFor(Number(when)) };
   const note = el.querySelector<HTMLTextAreaElement>('#cn')?.value.trim() || undefined;
   go({ k: 'wait', text: 'Saving...' });
   try {
     if (t.draft && t.checkId && t.pick) {
       const r = await submitDish({ checkId: t.checkId, pick: { draftId: t.pick.draftId, option: t.pick.option }, ...time, note, clientId: t.clientId });
       await sendPhoto(t, r.cook.id);
-      void done(t, r.dish.id, r.dish.name, true, was(r.before), r.progress);
+      void done(t, r.dish.id, r.dish.name, true, was(r.before), r.progress, note, time.at);
       return;
     }
     const body: CookBody = { dish: t.dish.id, ...time, note, clientId: t.clientId };
@@ -379,7 +379,7 @@ async function save(t: Target): Promise<void> {
     if (t.checkId) body.checkId = t.checkId;
     const r = await logCook(body);
     await sendPhoto(t, r.cook.id);
-    void done(t, t.dish.id, t.dish.name, t.dish.status === 'pending', was(r.before), r.progress);
+    void done(t, t.dish.id, t.dish.name, t.dish.status === 'pending', was(r.before), r.progress, note, time.at);
   } catch (e) {
     const b = (e instanceof ApiError ? e.body : {}) as { error?: string; sprite?: SpriteData };
     if (e instanceof ApiError && b.error === 'picked_first' && b.sprite) { go({ k: 'taken', t: { ...t, pick: undefined }, winner: b.sprite }); return; }
@@ -396,11 +396,16 @@ const was = (b: SavedProgress | null | undefined): SavedProgress | null => b ===
 /** Saved: play the reward, then close the iris and reload with the new save; the map picks the
  *  scene up from there (arrive.ts). If the page goes away in the middle, the next load shows the
  *  reward as a plain note instead. */
-async function done(t: Target, id: string, name: string, pending: boolean, before: SavedProgress | null, after: SavedProgress): Promise<void> {
+async function done(t: Target, id: string, name: string, pending: boolean, before: SavedProgress | null, after: SavedProgress, note?: string, at?: string): Promise<void> {
   const r: Reward = { id, name, pending, before, after }, p = partyOf(id, before, after, SIZES, t.draft?.cuisine ?? t.dish.cuisine);
   sessionStorage.setItem('fa.reward', JSON.stringify(r));
   $('#cook').hidden = true;
-  await celebrate(r, p, spriteFor(t)).catch(e => console.error(e));
+  const sprite = spriteFor(t), land = t.draft?.cuisine ?? t.dish.cuisine, jpeg = t.photo?.jpeg;
+  const share = async () => {
+    const flavors = t.draft?.ingredients ?? player().dishes.find(d => d.id === id)?.flavors ?? [];
+    await (await import('./sharesheet')).shareReward({ id, name, native: t.draft?.native ?? t.dish.native, land, sprite, flavors, note: note ?? null, date: at ? new Date(at) : null, photo: jpeg && (async () => jpeg) }, p, after);
+  };
+  await celebrate(r, p, sprite, share).catch(e => console.error(e));
   sessionStorage.removeItem('fa.reward');
   sendArrival({ ...arrivalOf(id, p), ...(pending ? { newCuisine: null } : {}) });
   const { V } = (await import('./view')) as unknown as { V: { cx: number; cy: number; S: number } };

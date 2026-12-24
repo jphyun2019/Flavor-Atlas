@@ -53,6 +53,7 @@ npx --prefix web vite-node tools/shots_bounty.ts # choosing a bounty, working on
 npx --prefix web vite-node tools/shots_levels.ts # locks for a new chef, the level-up scene and what is next (same dev server)
 npx --prefix web vite-node tools/shots_sky.ts # lighthouses, the map through a day, the star rewards on the profile (same dev server)
 npx --prefix web vite-node tools/shots_visit.ts # another chef's map at /@name, and who may visit yours (same dev server)
+npx --prefix web vite-node tools/shots_share.ts # share sheet and every card, with awkward names and notes (same dev server)
 npx --prefix web vite-node tools/shots_pages.ts # every page at one size, levels and stars pages, dish pictures in lists (same dev server)
 npx --prefix web vite-node tools/film.ts [scene] # animation clips: newdish again feast rooms sprites map hud title queue phone (needs ffmpeg)
 npm run sprites && npm run paint && npm run export && npm run plan && npm run share   # after changing tree sprites or map painting
@@ -98,6 +99,7 @@ module (they start with `// @ts-nocheck`; new modules must be strict TypeScript)
 | `seasons.ts`, `game/seasons.ts` | The four seasons at 50 stars, by the real month: snow, blossom, autumn colours (south six months apart, tropics unchanged). `land.ts` asks it for each pixel's colour and each tree's look while it puts the map together, so nothing runs per frame but falling leaves. The colours in `LAND` must match the climate palettes of `tools/paint_map.py`. `st.season` is the month painted or null; `?debug&month=10` holds it |
 | `wonders.ts` | Northern lights and shooting stars at 35 stars, the sea serpent at 75 (a new spot in the deep ocean each day) and the gold compass at 100 |
 | `visit.ts`, `game/publicSave.ts` | Another chef's map at `/@username` (`visitName` in `visitname.ts`): the page loads with that chef as the player, `signedIn` false and `player().visiting` set. `publicSave` is the only place that decides what strangers see; add nothing to it without its test. `visit.ts` also asks chefs from before this who may visit |
+| `sharesheet.ts`, `postcard.ts`, `landpic.ts`, `game/postcard.ts` | Share cards for social media: a postcard for a cook or a land, a luggage label for a rank, as a post (1080 x 1350) or a story (1080 x 1920). `postcard.ts` draws on a grid 360 wide shown at 3x, `landpic.ts` a stretch of the painted map in full colour, `game/postcard.ts` holds the words and `PLACES` (what each land is called on a card). Made in the browser and never uploaded; the link and @name appear only when the map is public |
 | `photo.ts` | Photos on cooks: choosing, shrinking before the upload, thumbnails on the dish card and the large view |
 | `minimap.ts` | Small world map for picking and showing a home (map units, same as the endpoint) |
 | `motion.ts`, `motion.css` | UI motion: `play`, `pop`, `hop`, `stagger`, `fillBar`, button presses; panels enter and leave in CSS |

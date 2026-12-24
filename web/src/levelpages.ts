@@ -9,12 +9,12 @@ import { MAP_STARS, RANKS } from './game/tables';
 import { stagger } from './motion';
 import { lockHtml, mapRewardHtml, openedHtml } from './opens';
 import { asEl, imgHtml } from './pix';
-import { currentState } from './player';
+import { currentState, player } from './player';
 import { SWITCHES, isOn, turn, type Switch } from './sky';
 
 const $ = <T extends HTMLElement = HTMLElement>(s: string): T => document.querySelector(s) as T;
 const num = (n: number) => n.toLocaleString('en-US');
-const head = (title: string) => `<div class="bh"><h2>${title}</h2><button class="x" aria-label="Close">${imgHtml(closeX(), 'px')}</button></div>`;
+const head = (title: string, more = '') => `<div class="bh"><h2>${title}</h2>${more}<button class="x" aria-label="Close">${imgHtml(closeX(), 'px')}</button></div>`;
 /** Levels that share a rank. */
 const PER_RANK = 5;
 
@@ -26,7 +26,7 @@ export async function openLevels(): Promise<void> {
       .map(o => `<div class="nx${o.level > lv.level ? ' off' : ''}">${o.level > lv.level ? lockHtml(o.level) : `<span class="lvn">Level ${o.level}</span>`}<span>${openedHtml([o], Infinity)}</span></div>`).join('');
     return `<section${i === at ? ' class="now"' : ''}><h3>${esc(rank)}<span class="soft">Levels ${from} to ${to}</span></h3>${rows}</section>`;
   }).join('');
-  el.innerHTML = head('Levels') + `<div class="cb lvs">${ranks}</div>`;
+  el.innerHTML = head('Levels', player().signedIn ? '<button class="mb sm" data-a="share">Share my rank</button>' : '') + `<div class="cb lvs">${ranks}</div>`;
   el.hidden = false;
   // past the first rank, start at the chef's own
   const box = el.querySelector<HTMLElement>('.lvs')!, now = el.querySelector<HTMLElement>('.now');
@@ -51,6 +51,7 @@ export function initLevelPages(): void {
   for (const id of ['#levels', '#starRoom']) $(id).addEventListener('click', e => {
     const t = e.target as HTMLElement, b = t.closest<HTMLElement>('[data-sw]');
     if (t.closest('.x')) { $(id).hidden = true; return; }
+    if (t.closest('[data-a="share"]')) void import('./sharesheet').then(m => m.shareRank());
     if (!b) return;
     const r = b.dataset.sw as Switch;
     turn(r, !isOn(r));
