@@ -1,6 +1,8 @@
 // The profile page, opened from the avatar: who the chef is, how far they have come, where home is
 // and what they cook most fondly; the icon picker; edit, main menu and sign out. Numbers come from
 // the saved progress (the rules module), never from this page.
+import { mail } from './social';
+import type { Counts } from './player';
 import { D, esc } from './core';
 import { currentState, player, setAvatar, signOut, type PlayerProfile } from './player';
 import { closeX } from './art';
@@ -59,6 +61,7 @@ function linkHtml(p: PlayerProfile | null): string {
     : `<div><span>Only you can see your map.</span><button class="mb sm" data-a="edit">Change</button></div>`}</section>`;
 }
 
+const countsHtml = (c: Counts | null): string => c ? `<span class="soft">${num(c.followers)} ${c.followers === 1 ? 'follower' : 'followers'}, ${num(c.following)} following</span>` : '';
 export async function openProfile(): Promise<void> {
   const el = $('#profile'), p = player(), prof = p.profile, lv = currentState().level;
   const fav = (D.cuisines as Cuisine[]).find(c => c.id === prof?.favoriteCuisine) ?? null;
@@ -70,6 +73,7 @@ export async function openProfile(): Promise<void> {
     + (buntingOf().length ? '<div class="bunt" aria-hidden="true"></div>' : '')
     + `<div class="pf">`
     + `<div class="pid"><span class="pav"></span><div class="plv"><b>${esc(lv.rank)}</b><span>Level ${lv.level}</span>`
+    + countsHtml(visit ? visit.counts : mail().counts)
     + (visit ? '</div></div>' : `<div class="xp"><i style="width:${lv.next ? (lv.into / lv.next) * 100 : 100}%"></i></div>`
       + `<span class="soft">${lv.next ? `${num(lv.into)} / ${num(lv.next)} XP` : 'Max level'}</span></div></div>`)
     + `<div class="pst">${stats().map(([k, v]) => `<div class="st"><b>${num(v)}</b><span>${k}</span></div>`).join('')}</div>`

@@ -79,7 +79,9 @@ class Sheet {
     const o = bigger(outlinedText(s, B, col, line), k);
     this.c.drawImage(o, al === 'c' ? Math.round(x - o.width / 2) : x, y);
   }
-  done(): HTMLCanvasElement {
+  /** Its writing did not all fit. */
+  cut = false;
+  done(K: number): HTMLCanvasElement {
     const o = canvas(W * K, this.h * K);
     o.c.drawImage(this.cv, 0, 0, o.cv.width, o.cv.height);
     o.c.scale(K, K);
@@ -226,6 +228,7 @@ function postcard(d: CookCard | LandCard, chef: Chef, size: CardSize, photo: boo
   const say = (d.kind === 'cook' ? d.note : null)?.trim();
   if (say || d.kind === 'land') {
     const lines = d.kind === 'land' ? listed(d.dishes, rows, wide) : wrap(say!, rows, t => widthOf(t, M) <= wide);
+    s.cut = !!say && lines.join(' ') !== say.split(/\s+/).join(' ');
     lines.forEach((l, i) => s.text(l, M, BLUE, px, at + i * 17));
     for (let i = 0; i < rows; i++) for (let q = 0; q < wide; q += 3) put(c, px + q, at + 14 + i * 17, RULE, 2);
   } else if (d.kind === 'cook') d.inside.slice(0, 6).forEach((p, i) => c.drawImage(p, px + i * 28 - 1, foot - 38));
@@ -306,25 +309,34 @@ function label(d: RankCard, chef: Chef, size: CardSize): Sheet {
 
 /* ---------- a finished card ---------- */
 export interface Photo { img: CanvasImageSource; w: number; h: number }
-export interface Drawn { cv: HTMLCanvasElement; /** Lays the photo in again, moved to `at` (0 to 1 along the side that is cut; 0.5 is the middle). */ place: (at: number) => void; /** The side of the photo that is cut, and by how many canvas pixels; null when nothing is. */ slack: { axis: 'x' | 'y'; px: number } | null }
+export interface Drawn { cv: HTMLCanvasElement; /** The note is longer than the card has room for. */ cut: boolean; /** Lays the photo in again, moved to `at` (0 to 1 along the side that is cut; 0.5 is the middle). */ place: (at: number) => void; /** The side of the photo that is cut, and by how many canvas pixels; null when nothing is. */ slack: { axis: 'x' | 'y'; px: number } | null }
 
-export async function drawCard(card: Card, chef: Chef, size: CardSize, photo: Photo | null): Promise<Drawn> {
+export async function drawCard(card: Card, chef: Chef, size: CardSize, photo: Photo | null, k = K): Promise<Drawn> {
   await ready(card.kind === 'rank' ? card.lands : [card.land]);
-  const s = card.kind === 'rank' ? label(card, chef, size) : postcard(card, chef, size, !!photo), layer = s.done(), win = s.window;
-  if (!photo || !win) return { cv: layer, place: () => {}, slack: null };
-  const { cv, c } = canvas(layer.width, layer.height), w = win.w * K, h = win.h * K, k = Math.max(w / photo.w, h / photo.h), dx = photo.w * k - w, dy = photo.h * k - h;
+  const s = card.kind === 'rank' ? label(card, chef, size) : postcard(card, chef, size, !!photo), layer = s.done(k), win = s.window;
+  if (!photo || !win) return { cv: layer, cut: s.cut, place: () => {}, slack: null };
+  const { cv, c } = canvas(layer.width, layer.height), w = win.w * k, h = win.h * k, zoom = Math.max(w / photo.w, h / photo.h), dx = photo.w * zoom - w, dy = photo.h * zoom - h;
   const place = (at: number) => {
     c.clearRect(0, 0, cv.width, cv.height);
     c.save();
     c.beginPath();
-    c.rect(win.x * K, win.y * K, w, h);
+    c.rect(win.x * k, win.y * k, w, h);
     c.clip();
     c.imageSmoothingEnabled = true;
     c.imageSmoothingQuality = 'high';
-    c.drawImage(photo.img, win.x * K - dx * (dx > 1 ? at : 0.5), win.y * K - dy * (dy > 1 ? at : 0.5), photo.w * k, photo.h * k);
+    c.drawImage(photo.img, win.x * k - dx * (dx > 1 ? at : 0.5), win.y * k - dy * (dy > 1 ? at : 0.5), photo.w * zoom, photo.h * zoom);
     c.restore();
     c.drawImage(layer, 0, 0);
   };
   place(0.5);
-  return { cv, place, slack: dy > 1 ? { axis: 'y', px: dy } : dx > 1 ? { axis: 'x', px: dx } : null };
+  return { cv, cut: s.cut, place, slack: dy > 1 ? { axis: 'y', px: dy } : dx > 1 ? { axis: 'x', px: dx } : null };
+}
+
+/** The size of a postcard's paper on the card grid. */
+export const PAPER_W = W - 28, PAPER_H = 402;
+/** A cook's postcard alone, without the table it lies on: how a feed shows it. */
+export async function drawPaper(card: CookCard, chef: Chef, photo: Photo | null, k: number): Promise<{ cv: HTMLCanvasElement; cut: boolean }> {
+  const d = await drawCard(card, chef, 'post', photo, k), { cv, c } = canvas(PAPER_W * k, PAPER_H * k);
+  c.drawImage(d.cv, -14 * k, -14 * k);
+  return { cv, cut: d.cut };
 }

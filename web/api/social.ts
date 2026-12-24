@@ -3,7 +3,7 @@
 // all the others need a sign-in and are never kept.
 import { waitUntil } from '@vercel/functions';
 import { anthropicModel } from './_lib/ai.js';
-import { countsFor, getChefs, getFeed, getLook, getMail, getMine, getPeople, postBlock, postFollow, postLike, postReport, postSave, postSeenNow } from './_lib/feed.js';
+import { countsFor, getChefs, getFeed, getLook, getMail, getMine, getPeople, getPosted, postBlock, postFollow, postLike, postReport, postSave, postSeenNow } from './_lib/feed.js';
 import { body, json, openRoute, route } from './_lib/http.js';
 import { retryPhotos } from './_lib/photoCheck.js';
 import { cardOf, findChef, linkPage } from './_lib/social.js';
@@ -37,6 +37,7 @@ export default {
     const u = new URL(req.url), [what, name = '', more] = (u.searchParams.get('route') ?? u.pathname.replace(/^\/api\/social\/?/, '')).split('/');
     if (!name && Object.hasOwn(signedIn, what)) return signedIn[what].fetch(req);
     if (what === 'look' && name && more === undefined) return route({ GET: (_req, uid) => getLook(supabaseStore(), uid, name) }).fetch(req);
+    if (what === 'posted' && name && more === undefined) return route({ GET: (_req, uid) => getPosted(supabaseStore(), uid, name) }).fetch(req);
     if (more !== undefined || !['chef', 'page', 'card'].includes(what)) return json({ status: 404, body: { error: 'not found' } });
     return openRoute(req, SECONDS, async () => {
       const found = await findChef(supabaseStore(), what === 'card' ? name.replace(/\.png$/, '') : name);

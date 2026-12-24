@@ -223,7 +223,7 @@ export function memStore(seed: Partial<MemSeed> = {}): Store & {
       return postRows.filter(p => players.includes(p.player) && shown(p) && (!before || p.postedAt! < before)).sort(newest).slice(0, limit).map(clone);
     },
     async countPosts(players, since) { return postRows.filter(p => players.includes(p.player) && shown(p) && p.postedAt! > since).length; },
-    async heldPosts(player, dish) { return postRows.filter(p => p.player === player && p.dish === dish && p.postedAt === null).sort((a, b) => a.createdAt.localeCompare(b.createdAt)).map(clone); },
+    async postsOfDish(player, dish) { return postRows.filter(p => p.player === player && p.dish === dish).sort((a, b) => a.createdAt.localeCompare(b.createdAt)).map(clone); },
     async postsAfter(player, limit) {
       const mine = new Set(postRows.filter(p => p.player === player).map(p => p.id));
       return postRows.filter(p => p.after !== null && mine.has(p.after) && shown(p)).sort(newest).slice(0, limit).map(clone);

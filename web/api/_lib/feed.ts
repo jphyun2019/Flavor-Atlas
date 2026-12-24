@@ -90,25 +90,21 @@ export async function getFeed(s: Store, uid: string, before: string | null): Pro
   return ok({ posts: await viewsOf(s, uid, posts), next: next(posts), following: open.size });
 }
 
-/** GET mine?before= : your own postcards, new followers, and chefs who cooked something they saved from you. */
+/** GET mine?before= : your own postcards, and those of chefs who cooked something they saved from you. */
 export async function getMine(s: Store, uid: string, before: string | null): Promise<Result> {
   const from = beforeOf(before), posts = await s.postsBy([uid], from, PAGE), views = await viewsOf(s, uid, posts);
   if (from) return ok({ posts: views, next: next(posts) });
-  const [after, followers, me] = await Promise.all([s.postsAfter(uid, 10), s.followers(uid), s.profile(uid)]);
-  const recent = followers.slice(0, 10), open = await openTo(s, uid, recent.map(f => f.player)), people = await peopleOf(s, [...open.values()]);
-  return ok({
-    posts: views, next: next(posts), after: (await viewsOf(s, uid, after)).filter(v => !v.mine), open: isOpenChef(me),
-    followers: recent.flatMap(f => { const p = people.get(f.player); return p ? [{ ...p, at: f.at }] : []; }),
-  });
+  const [after, me] = await Promise.all([s.postsAfter(uid, 10), s.profile(uid)]);
+  return ok({ posts: views, next: next(posts), after: (await viewsOf(s, uid, after)).filter(v => !v.mine), open: isOpenChef(me) });
 }
 
-/** GET mail: what is new since the last look, and the saved dishes. Asked after the map is up. */
+/** GET mail: what is new since the last look, the saved dishes and your own numbers. Asked after the map is up. */
 export async function getMail(s: Store, uid: string): Promise<Result> {
   const [seen, following, followers, saves] = await Promise.all([s.seenAt(uid), s.following(uid), s.followers(uid), s.saves(uid)]), since = seen ?? '1970-01-01T00:00:00.000Z';
   const fresh = followers.filter(f => f.at > since), open = await openTo(s, uid, [...following, ...fresh].map(f => f.player));
   const chefs = following.map(f => f.player).filter(id => open.has(id));
   const posts = chefs.length ? await s.countPosts(chefs, since) : 0;
-  return ok({ unseen: posts + fresh.filter(f => open.has(f.player)).length, saved: await savedOf(s, uid, saves) });
+  return ok({ posts, followers: fresh.filter(f => open.has(f.player)).length, saved: await savedOf(s, uid, saves), counts: { followers: followers.length, following: following.length } });
 }
 async function savedOf(s: Store, uid: string, saves: Awaited<ReturnType<Store['saves']>>) {
   if (!saves.length) return [];
@@ -117,6 +113,11 @@ async function savedOf(s: Store, uid: string, saves: Awaited<ReturnType<Store['s
     const d = dishes.find(y => y.id === x.dish && y.status === 'live'), from = open.get(posts.find(p => p.id === x.post)?.player ?? '');
     return d ? [{ id: d.id, name: d.name, native: d.native, land: d.cuisines[0], from: from ? from.chefName : null }] : [];
   });
+}
+
+/** GET posted/<dish>: which of your cooks of a dish have a postcard. */
+export async function getPosted(s: Store, uid: string, dish: string): Promise<Result> {
+  return ID.test(dish) ? ok({ cooks: (await s.postsOfDish(uid, dish)).map(p => p.cook) }) : err(404, 'no such dish');
 }
 
 /** POST seen */
