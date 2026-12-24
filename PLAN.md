@@ -203,7 +203,7 @@ Design: `docs/superpowers/specs/2026-12-23-sharing-design.md` (approved 2026-12-
    (PR 27, migration `posts` applied). Public and private profiles (follow requests,
    blocking only for private ones): done, live 2026-12-23 (PR 28, migration `follow_requests` applied). Second part, a link to one
    postcard (`/@name/<post id>`) and the boats of chefs you follow on your map: done, live 2026-12-23 (PR 29).
-4. Monthly recap (five pictures with the cook photos) and year in review (seven, first for 2027): done, live since 2026-12-24 (PR 30, migration `post_plate`). Second pass on Jonny's review: new lettering on the pixel grid, no choices left to the player, and scenes from the game world (market stall, pantry, picnic, island trail, harbor) in place of printed things.
+4. Monthly recap (five pictures with the cook photos) and year in review (seven, first for 2027): done, live since 2026-12-24 (PR 30, migration `post_plate`). Second pass on Jonny's review: new lettering on the pixel grid, no choices left to the player, and scenes from the game world (market stall, pantry, picnic, island trail, harbor) in place of printed things. Every surface repainted with detailed textures. Approved 2026-12-23 and merged (PR 31, no database change).
    Still to see on real photos: how well the photo check finds plates.
 
 ## Phase 9: "Tell the chef" in the site
